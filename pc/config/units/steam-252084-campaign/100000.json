@@ -135,7 +135,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -154,7 +154,7 @@
     "identification": "Complete typed-array destructor at RVA 0x100ab0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "68fa415340676826fdfd8cebb08a699a9dabec72ac56f3e1445e32e91ae083f3",
-      "inputs_sha256": "9caa72e6aa27edbf11cf18e58d4689535e993465f8e58fdbafcb366be0c75c16"
+      "inputs_sha256": "092e9347a4d860ee5f0a96dd77d1df0e5896df46841228ef4a76421eb4acf423"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -173,7 +173,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -208,7 +208,7 @@
     "identification": "Native class factory at RVA 0x100bc0; its allocation tag and reflected class name identify UMeshAnimation. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "5a8fedc3353cad50120ebc3887aab56679fa45ecf3f73947864041c3267ddb7f",
-      "inputs_sha256": "efde399c6eec1cf9180a84f510bf67474fc419492c8fa3eff6cb30a937d55bbe"
+      "inputs_sha256": "3350d34aa1c2fb42a34bbbb1493a1f34a0d9388161033985d09d239073e7bbb2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -364,7 +364,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -399,7 +399,7 @@
     "identification": "Native class factory at RVA 0x101660; its allocation tag and reflected class name identify USkeletalMeshInstance. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "755e1c14bccd6d6c73d715768b1d665861e148ef08789c9ca3629b30487161ec",
-      "inputs_sha256": "ae46cbf8b676a072f837f67e6c7abab2e28299bb25c6fc3d7c0bec286627797d"
+      "inputs_sha256": "5cdb937c2f903efef6eebb79f68767945a660c3f4cc2a1420f85d0440a55c61a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -418,7 +418,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -453,7 +453,7 @@
     "identification": "Native class factory at RVA 0x1030f0; its allocation tag and reflected class name identify UAnimInfo. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "2d8f7c8d737b6c709557f4e66b15e694e5e6ac8a2a5cb6f14443590045449e2f",
-      "inputs_sha256": "225c5d301483f21035fd2e4a33e572af727c747ae528f7c764c471934aa34d5e"
+      "inputs_sha256": "a4c9d7d1eca13ba75514da64781fde35e4f5bb73fe0a2f85828162df0389b887"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -546,7 +546,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -581,7 +581,7 @@
     "identification": "Native class factory at RVA 0x1031a0; its allocation tag and reflected class name identify USkeletalMesh. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "ccfc7110fc84366090937d9f8539781346d4825f010d97f374565f9470a5bcde",
-      "inputs_sha256": "540df7c01f60fa1832e2531cb8f0530e530441c2671f7664ad5b5af1cdc410e9"
+      "inputs_sha256": "3a7f6ad080f204cd6f99926ed4aa2ef95eeb74dbdc826b35f5f7f4bde8e55ded"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1246,19 +1246,19 @@
     "rebuilt_symbol": "?execSetViewTarget@APlayerController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/player_controller_view_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
-      "src/campaign/object/class.h",
-      "src/campaign/object/field.h",
+      "src/campaign/object/class_partial.h",
+      "src/campaign/object/field_partial.h",
       "src/campaign/engine/player.h",
-      "src/campaign/object/subsystem.h"
+      "src/campaign/object/subsystem_partial.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /Gy /O2 /c /Folocal/player_controller_view_natives.obj src/campaign/actor/player_controller_view_natives.cpp",
@@ -1279,7 +1279,7 @@
     },
     "match": {
       "bytes_sha256": "311e75c0af6e2a8192d92915f9657c67200ca00f16b06f81aef39b2a93882254",
-      "inputs_sha256": "e16c3d7dd9bb9c6993eba62adbfe3080dbaa81fe3ddfaa82476540dc1991a17b"
+      "inputs_sha256": "e54ffec38508892b7044b5fe4143190c58e89fd71722e9a28784ad9bb81024fd"
     }
   },
   {
@@ -1313,13 +1313,13 @@
     "rebuilt_symbol": "?execStopWaiting@AController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/level_info.h"
@@ -1343,7 +1343,7 @@
     },
     "match": {
       "bytes_sha256": "fd33640a7f82511cdd3965bb30047c919a742b51ad97d44b9d25e8b6f8b6dea7",
-      "inputs_sha256": "3ce894b50ae5342b0cae97bedb39a2fb508847fe1846c3e4da0c97063e74c287"
+      "inputs_sha256": "3e5d03fa4d400e7ee9ec15827fd1f2e735c36ac272a1f647b8ca35b20f4fa534"
     }
   },
   {
@@ -1353,13 +1353,13 @@
     "rebuilt_symbol": "?execAddController@AController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/level_info.h"
@@ -1383,7 +1383,7 @@
     },
     "match": {
       "bytes_sha256": "9a79774a8b784daa84361f90fbe935d7ad80a9fe0327ec667983cee89cc6ebfb",
-      "inputs_sha256": "46b4d2566e3c05769ca6b130dbf9e4d9325707b0d48487140ee019757495e7ff"
+      "inputs_sha256": "2a16363a01ca1f6d6242327a154cd0328c1d8d7fe070ab807a2cf2ef7eb1ee53"
     }
   },
   {
@@ -1393,13 +1393,13 @@
     "rebuilt_symbol": "?execRemoveController@AController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/level_info.h"
@@ -1423,7 +1423,7 @@
     },
     "match": {
       "bytes_sha256": "0c391332998d3921e5c065f185f0cd4be7ebdcf699aa838573db683fa0772208",
-      "inputs_sha256": "8fbb29d8416e271b8a62b1b09c1e26e0b7670144d02b5566463f400bafd4436e"
+      "inputs_sha256": "87dbea3cf36fdc255c5bcd77f906941bca41c9001634f54a333661136e9d2593"
     }
   },
   {
@@ -1433,13 +1433,13 @@
     "rebuilt_symbol": "?execWaitForLanding@AController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/level_info.h"
@@ -1463,7 +1463,7 @@
     },
     "match": {
       "bytes_sha256": "4187f1f3cb866c61f371b4434b8acbcd4e8de3206068f1633350f38b0ebe7f3a",
-      "inputs_sha256": "d80995825642e0c5e6c0c6705bd912b9fd79f40ab30a00d15e93827495b0618e"
+      "inputs_sha256": "9e5a9559067e7722a4671a9abbbfa6fb1872d7a16154aa7d26d57dd4d9e99a31"
     }
   },
   {
@@ -1472,17 +1472,17 @@
     "offset": 1063472,
     "inputs": [
       "src/campaign/script/math_and_controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/unreal_math.h",
-      "src/campaign/core/containers.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers_partial.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/pawn.h",
       "src/campaign/engine/engine_classes.h",
-      "src/campaign/object/subsystem.h"
+      "src/campaign/object/subsystem_partial.h"
     ],
     "rebuilt_symbol": "?execPickWallAdjust@AController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1508,7 +1508,7 @@
     },
     "match": {
       "bytes_sha256": "61bc6abb59963106165422f1e5f5abf22a5c09b559fc6052a2fe39474ebc5b26",
-      "inputs_sha256": "564b41c7538afae0a0b6f1276c97929f0732980411d1a2b9e42544dc7e30e507"
+      "inputs_sha256": "00e435d0acdf66e7d7e621e5ccf648b836c605e5844da1e7f9ea211ac16c6e47"
     }
   },
   {
@@ -1517,17 +1517,17 @@
     "offset": 1063600,
     "inputs": [
       "src/campaign/actor/actor_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/unreal_math.h",
-      "src/campaign/core/containers.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers_partial.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/pawn.h",
       "src/campaign/engine/engine_classes.h",
-      "src/campaign/object/subsystem.h",
+      "src/campaign/object/subsystem_partial.h",
       "src/campaign/mesh/mesh_classes.h",
       "src/campaign/engine/player.h",
       "src/campaign/actor/level_info.h"
@@ -1560,7 +1560,7 @@
     },
     "match": {
       "bytes_sha256": "2c738b618e25ceb690983651954e782a09f5c1276ded1d33305f6512d34bf937",
-      "inputs_sha256": "a2ea261a82972e2bd6282265a75c08ed52513629cc391096ec8ec0b74509d3a0"
+      "inputs_sha256": "dea6065321f2d2c484d13a9a8ae5baa4e93bcfa989c4a43e8a7bbba85f7e7a13"
     }
   },
   {
@@ -1569,17 +1569,17 @@
     "offset": 1063984,
     "inputs": [
       "src/campaign/script/math_and_controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/unreal_math.h",
-      "src/campaign/core/containers.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers_partial.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/pawn.h",
       "src/campaign/engine/engine_classes.h",
-      "src/campaign/object/subsystem.h"
+      "src/campaign/object/subsystem_partial.h"
     ],
     "rebuilt_symbol": "?execpointReachable@AController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1605,7 +1605,7 @@
     },
     "match": {
       "bytes_sha256": "808955056281ba5a3150aa72d7e1ffba7f1d218cf08911896fa817ab52dc7888",
-      "inputs_sha256": "72b74eb40aec4bfd5c9c2f28eeb702ca965627e73e2d8cae918dc443d443250b"
+      "inputs_sha256": "24a366513fe858aa7b7c7fead168e17faeb1d5feaf7270e322b99ec6f326b3a6"
     }
   },
   {
@@ -1614,17 +1614,17 @@
     "offset": 1064192,
     "inputs": [
       "src/campaign/script/math_and_controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/unreal_math.h",
-      "src/campaign/core/containers.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers_partial.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/pawn.h",
       "src/campaign/engine/engine_classes.h",
-      "src/campaign/object/subsystem.h"
+      "src/campaign/object/subsystem_partial.h"
     ],
     "rebuilt_symbol": "?execFindPathTo@AController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1650,7 +1650,7 @@
     },
     "match": {
       "bytes_sha256": "6e04334e910ee700ec8d163f1397e4a607d7c8cb4f6a0d786df2e9b2dfca2c72",
-      "inputs_sha256": "afad4a9802e06602e54a6d54cc4a5471ee6a2589092f452a59af8efc98985b25"
+      "inputs_sha256": "585ee18dca3e10a27d7aabe40551bc1cdd56bde0ed375a5d87fe314b5691a8d7"
     }
   },
   {
@@ -1660,13 +1660,13 @@
     "rebuilt_symbol": "?execClearPaths@AController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/level_info.h"
@@ -1694,7 +1694,7 @@
     },
     "match": {
       "bytes_sha256": "a8ffb9e4bb7f010a9597cb8afd5c14d22eeb1debb5332da074a8940420f70990",
-      "inputs_sha256": "36a80ce68a152c1ce591322eb4705cf69e1c610750d38b326fe82239a0d2be5f"
+      "inputs_sha256": "955028555c6d615497f8d9422f18856f89a14c14823f4de29ec183c38abeb3d2"
     }
   },
   {
@@ -1704,13 +1704,13 @@
     "rebuilt_symbol": "?execFinishRotation@AController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/level_info.h"
@@ -1734,7 +1734,7 @@
     },
     "match": {
       "bytes_sha256": "ba33aef4b6397ea9bf8bdb4c9966ef10c03433a0c98ad49781f27241142c9fee",
-      "inputs_sha256": "3542880ef0c1ee58c7545c51e601f45cdac0eabd3abb1cd418dc8fa65c43bdf0"
+      "inputs_sha256": "95b93cbba16d749bcafe8e109323611fc83c5b2aaf04a810a25f1f8aa5e90a2a"
     }
   },
   {
@@ -1859,7 +1859,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1894,7 +1894,7 @@
     "identification": "Native class factory at RVA 0x105070; its allocation tag and reflected class name identify UCheatManager. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "8fcb5fc0e23f2dc0b7c9d1e876df15005272c0cc4bf190e5fc89dca22fb02741",
-      "inputs_sha256": "db090924cc77498644aaeba1e8cc1aae08d292e4b214cd87f3c7c31448a7c8e9"
+      "inputs_sha256": "318ceff169a974d33fadb45aa4ea0e7f827e2ca083605f4214a17e85219a2cfe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1913,7 +1913,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1948,7 +1948,7 @@
     "identification": "Native class factory at RVA 0x1050e0; its allocation tag and reflected class name identify UPlayerInput. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "557fef13b6a3107c074b158fc1070225d09196ba963f13db59b10cf6768f018e",
-      "inputs_sha256": "a614b1fd6ff2ab436db95ada4a578259b4b0500f43142af6f729607b85678493"
+      "inputs_sha256": "5f49a0453bad881db14673d32c3dfc4c5c7c6ce7b13ab1e1d0e37eebae417170"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1966,17 +1966,17 @@
     "rebuilt_symbol": "?execGetEntryLevel@APlayerController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/player_controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/engine/engine_classes.h",
-      "src/campaign/object/subsystem.h"
+      "src/campaign/object/subsystem_partial.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /Gy /O2 /c /Folocal/player_controller_natives.obj src/campaign/actor/player_controller_natives.cpp",
@@ -1997,7 +1997,7 @@
     },
     "match": {
       "bytes_sha256": "3cda2b9a8a76c5048dab272442ebfc8411307e753c2a85af6805dba354313eb8",
-      "inputs_sha256": "fe976c463fe981958e51d6f7329cf0f62008f98aeb56dfc4febb404fbeb2b372"
+      "inputs_sha256": "a8b21e0e0af8cf6c10e528658e856113f8b7b1f65498792672759aadec583f9f"
     }
   },
   {
@@ -2007,19 +2007,19 @@
     "rebuilt_symbol": "?execResetKeyboard@APlayerController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/player_controller_view_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
-      "src/campaign/object/class.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
+      "src/campaign/object/class_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
-      "src/campaign/object/field.h",
+      "src/campaign/object/field_partial.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/engine/player.h",
-      "src/campaign/object/subsystem.h"
+      "src/campaign/object/subsystem_partial.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /Gy /O2 /c /Folocal/player_controller_view_natives.obj src/campaign/actor/player_controller_view_natives.cpp",
@@ -2052,7 +2052,7 @@
     },
     "match": {
       "bytes_sha256": "f4bf5ee3a1e782cb68f19c268e0e4a6a199d2fd94ae128e8379e2cc6e6aac3dd",
-      "inputs_sha256": "01edb586566e120d616ea8fffc72a7adddc7217c900c438849640631d8a7d79c"
+      "inputs_sha256": "e2c818a67b7409ab311a6e7f80b95224c9a32e62358029e50d6a5f9cd089472f"
     }
   },
   {
@@ -2098,13 +2098,13 @@
     "rebuilt_symbol": "?execCanSee@AController@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/actor/controller_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/actor/pawn.h",
-      "src/campaign/actor/actor.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/actor/actor_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/level_info.h"
@@ -2132,7 +2132,7 @@
     },
     "match": {
       "bytes_sha256": "b02931803191b2699289ab5cc6dc5c7deae6842aaa97623093ceca4fc062ff53",
-      "inputs_sha256": "6d51c99b65886ff56a240b828dd1d1bddb09923dfb65d39553f5d0a6332e3760"
+      "inputs_sha256": "d61f0f561303350f32be2eb6ceef12989a5ed489f604e92d582146f7c7328229"
     }
   },
   {
@@ -2206,7 +2206,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2222,7 +2222,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "473b264caee18c8d42a3451a97112c711e625ba4491e8a7f0fd6f43e1e150354"
+      "inputs_sha256": "fb9f09be2f90cc828bfd5ec599fd343f94ec96f67e5a3dab0f0d2162ea7ac1fa"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2344,7 +2344,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2367,7 +2367,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x106950, including RET. Incoming transfer decoded within analyzed function code at RVA 0x106a2b, 0x106a6b, 0x106b88. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "ca5b0b28c579c935060a52613142c7e06bc1e12194c9360eece3f0720e215e3f",
-      "inputs_sha256": "94ba7c065cda351578f28c6bfb6bc228b10e76924eeaa8988bc65cc69232149d"
+      "inputs_sha256": "6d7397a58b55252e8a65ac912478756c4e81f4809d9e2751847c800cf8e0bc17"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2450,7 +2450,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2469,7 +2469,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x106a20, 0x106a58). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x106950. Removes every element with stride 48 and releases remaining storage.",
     "match": {
       "bytes_sha256": "1338cd8ff4fcb260c629b6532cf0da970d1100c8bebed5fc72a48ba36dab6057",
-      "inputs_sha256": "b88878ffa1152ec7bf2820783f92616091088b17ca9a25ace549157682b5ee85"
+      "inputs_sha256": "7285dacac01eadc62b81e142567affb4684801026e3b5c84a376d5f47ad5dfd8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2489,7 +2489,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2508,7 +2508,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x106a60, 0x106a98). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x106950. Removes every element with stride 48 and releases remaining storage.",
     "match": {
       "bytes_sha256": "85e89a7d56e4907e119d854a44a9282fddc81a2b37682a93dfe07e7fb29fcc94",
-      "inputs_sha256": "18a17765d51f81cb1469618eca37a5c40dbb6555611218458dafc185329084fb"
+      "inputs_sha256": "2338385c977e8640ee312d2bd4f9757a9da3065d794dd05c9e70f6654392a325"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2617,7 +2617,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -2652,7 +2652,7 @@
     "identification": "Native class factory at RVA 0x106bf0; its allocation tag and reflected class name identify UECinInfo. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "71bc487f2e322786d79e3912fe2efdf00dd73db61ffbdeb102819dbea99b36bb",
-      "inputs_sha256": "ac4dccd811e66aa61d575d620253cc61fa9d9f5a6d0e7ceed659be22b5a332f3"
+      "inputs_sha256": "c47d829ee8b6156e9de18abca3b7628719abc1e5f3e22e6dbf48a1cb6e1ff8d4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3223,7 +3223,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -3258,7 +3258,7 @@
     "identification": "Native class factory at RVA 0x107190; its allocation tag and reflected class name identify UEHkObject. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "0d519e83bd4e9c028ea2dd648a92786233b0d03f8d00508d1d74a76a3d3ee9ff",
-      "inputs_sha256": "aa3b85506e0eb49ca1200c97b3a43ace15a58d024f3d0f20e3e8fdd9cc81c500"
+      "inputs_sha256": "09b27716662cc7185a41ea352b781a7897e16d617db05b7c809919feac5efe33"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3277,7 +3277,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -3312,7 +3312,7 @@
     "identification": "Native class factory at RVA 0x107200; its allocation tag and reflected class name identify UEHkRigidBody. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "8677f00e46c4249beea6f5b05bdf3593f33aeb6fac18226a7aaded2c69427cfe",
-      "inputs_sha256": "04f925cffa129815d133424d213e047140d5cfe32ba5447f5ce76c79cab038da"
+      "inputs_sha256": "e6154e1c8a92420b9bca44343f4bb8cf275041bbc30e11bd1e970c046cb56e4b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3925,7 +3925,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -3960,7 +3960,7 @@
     "identification": "Native class factory at RVA 0x108d40; its allocation tag and reflected class name identify UEHkSkeletalSystem. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "f32a23597a03fb13da090088a17a07bda948e00efcadf17a4f33f760705fef7a",
-      "inputs_sha256": "bd906d037b5e99782ae5f74c26e21cd6e8a102651ac9aec83f6ff86fed191392"
+      "inputs_sha256": "1ff7c390c70295948a34aef2f58deb151e51671bf78aa5b8bf6b3b0980ea986d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4165,7 +4165,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -4200,7 +4200,7 @@
     "identification": "Native class factory at RVA 0x10a8a0; its allocation tag and reflected class name identify UESList. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "39fdbc0298c334e27e710b94159e55b7bfeb92bb40283491eb8de0feeafa0a41",
-      "inputs_sha256": "21b756a53c9f55145aa6a88fe4f1ff1cf1213269e3763ebd1970a6472ce22a14"
+      "inputs_sha256": "49553039455934856b0bae5cb04195f458eb0d6ea9163096692fd2a115644e0a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4354,7 +4354,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -4389,7 +4389,7 @@
     "identification": "Native class factory at RVA 0x10ab80; its allocation tag and reflected class name identify UEListNode. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "084c7f4a459ee13f088a8297be212818124facd19addfde73ce18f639d4b5f89",
-      "inputs_sha256": "838bbeae8a4a6f33e048f1459dc51f40983b28bc769c52e5bbcb80f67df2f9aa"
+      "inputs_sha256": "ebbc81025f5c2bbe0b49665ad21694fa7a0811219148998ed90d024b5199b464"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4785,7 +4785,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -4820,7 +4820,7 @@
     "identification": "Native class factory at RVA 0x10b140; its allocation tag and reflected class name identify UEPatrolInfo. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "66756090fd23dbfd957363aca8b29a8a8da61af1893d66905b1ccb5a1bcabd20",
-      "inputs_sha256": "029a9246107066568317ae26ef46d1c064655f77d5714b9bfd716404159409f1"
+      "inputs_sha256": "e67fea175f27fa01d644434400d3a330b9628d4d03bfa8e4cc8c2349483c44b8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5067,7 +5067,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5102,7 +5102,7 @@
     "identification": "Native class factory at RVA 0x10b3f0; its allocation tag and reflected class name identify UEPCGameOptions. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "0294bac724493743015fe622b17bf323aca7050e3f484a54deea665f1b807896",
-      "inputs_sha256": "6165eb319fdaa2ad1b2d4175e7577314a74e4dce219756dc20cec1096bea2e91"
+      "inputs_sha256": "4bd1c9b9bcdfd099ac342a1121d36879add1d49aaed3a1a10e20f17e3d118806"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5178,16 +5178,16 @@
     "offset": 1094880,
     "inputs": [
       "src/campaign/classes/engine_class_destructors.cpp",
-      "src/campaign/object/object.h",
+      "src/campaign/object/object_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
-      "src/campaign/object/class.h",
-      "src/campaign/object/field.h",
+      "src/campaign/object/class_partial.h",
+      "src/campaign/object/field_partial.h",
       "src/campaign/containers/link_time_arrays.h",
-      "src/campaign/object/property.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/object/property_partial.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/actor/pawn.h",
       "src/campaign/actor/level_info.h",
       "src/campaign/engine/engine_native_classes.h",
@@ -5222,7 +5222,7 @@
     },
     "match": {
       "bytes_sha256": "afd26d5b85cd3a007bcfb7741d33c33b534bf3ccf96732ae406a66ecf2b9ef26",
-      "inputs_sha256": "c194c49daf5d9e412db26511938d14833137a182f12b62a11377b9b17707588c"
+      "inputs_sha256": "703e18ca17efabd3c7f5d601fb27802dff61b0db6d8625b7d91696c43d6b6e76"
     }
   },
   {
@@ -5267,16 +5267,16 @@
     "size": 46,
     "inputs": [
       "src/campaign/classes/engine_class_destructors.cpp",
-      "src/campaign/object/object.h",
+      "src/campaign/object/object_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
-      "src/campaign/object/class.h",
-      "src/campaign/object/field.h",
+      "src/campaign/object/class_partial.h",
+      "src/campaign/object/field_partial.h",
       "src/campaign/containers/link_time_arrays.h",
-      "src/campaign/object/property.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/object/property_partial.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/actor/pawn.h",
       "src/campaign/actor/level_info.h",
       "src/campaign/engine/engine_native_classes.h",
@@ -5307,7 +5307,7 @@
     },
     "match": {
       "bytes_sha256": "7019170d071bba046502b245271986e7551e759917b8ab40669377b6eee2aa41",
-      "inputs_sha256": "df222dfbb9157f39a5fff0f9fc8355e6834319c4b043a206e67d4781de6d8dab"
+      "inputs_sha256": "bdd9eb4d0df8cea211f5a751c83a5523734285b95ccb2f1462cfa9a1d548b69c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5325,7 +5325,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5341,7 +5341,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "e2201354b22e2250d08727caef46efaa949195c4b47bb5cddc2912bebfb56a40"
+      "inputs_sha256": "05f34e554d55459f89e57cb9b59a39b65c70507b5bc1c861755b743f24fd1563"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5497,7 +5497,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5532,7 +5532,7 @@
     "identification": "Native class factory at RVA 0x10b860; its allocation tag and reflected class name identify UInteractions. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "9f68095f7f53825771c1c14df8bee51c87fa2d434b303d0ca8dcd0fec5296283",
-      "inputs_sha256": "ee3bd4882c448abff97625033a42a2363ecac5dce9f33fec64bcfbc358fb6c23"
+      "inputs_sha256": "df1c1f005a2669370ad1a533377aa1c4036a6ff81f1870ed7617090024b0ca1c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5663,7 +5663,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5686,7 +5686,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x10b9a0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x10bd2b, 0x10be51, 0x10beab. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "a8a4c4ac260f092e1c683ae261d8f47502771d0e144b15c7b43dafe0ba01f442",
-      "inputs_sha256": "207fe06ea0ec94f806cbd87253aa339008f3c729d10619dd27463a6e6017c768"
+      "inputs_sha256": "c6b72d3d72cb9874d6df014e3bbedf6ab25e11d357bf8a285389da90d03a4d60"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5856,7 +5856,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5875,7 +5875,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x10bd20, 0x10bd58). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x10b9a0. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "928f1a21ca766984800dc5b9a16067ee7c4b5e67318125ff0585cf644345f53c",
-      "inputs_sha256": "8697fc06d1858a8903ae9f8e3a37846859f177e4b07237f2e7f97d8ad2132c9c"
+      "inputs_sha256": "724fa5f2f23a3de04f83584de80d9da6037a0ed3532674dcb2056f27607cc9f0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5895,7 +5895,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5914,7 +5914,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x10bea0, 0x10bed8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x10b9a0. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "7ac1993588ec034090072632cb7ba7cd8ef25db5f302d2d8171fb6e93b84eb17",
-      "inputs_sha256": "a7fa097d2be2c13de3593c3af8c540ebb7bf8a9a12dacde11e0bd9bef28aed8e"
+      "inputs_sha256": "116e22f5b73cf6204ccd9cab370f0e9db88513ab8749db4fe5b06605440b2e5a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5934,7 +5934,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5953,7 +5953,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x10bef0, 0x10bf28). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x10b9a0. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "011ccf6f3e9882828b3845d6ba2db8de0cdae7320793c6628c2663580eef54c4",
-      "inputs_sha256": "1d89d74d2f8b0a92ef233d29715c069f2b1848940444ada26d2b891b3007b097"
+      "inputs_sha256": "626e387c553e095d66074e17f47081e87d6050479f84faa2af4cf07cc6702f00"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5973,7 +5973,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5992,7 +5992,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x10bf40, 0x10bf78). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x10b9a0. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "7ea01663fd09df258cf45171ea7bb2e6b3b704d649ab9b0a6b95cc0ba3177c93",
-      "inputs_sha256": "39070a1b9316aab422dcac23e832b8ed444f61b051a6c560f0c73c789c2ad5eb"
+      "inputs_sha256": "42dc8e68ffa5842c8a79fbcfb6dff6077f860c596bf22c4fc9f8c37a315c75a5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6012,7 +6012,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6031,7 +6031,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x10bf90, 0x10bfc8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x10b9a0. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "90f98baa514799bdf9a1710b247001e46bafa4e790b504ed40417d6a9e9b6852",
-      "inputs_sha256": "f489b5cb9f2e2b332d0990e5ffad7a7b0799272cd1e69956196979001b1dd32e"
+      "inputs_sha256": "232980f65b7e2f66d2ce8dd23475516ab063061296cc1e2d0036e7e8a865f727"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6051,7 +6051,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6070,7 +6070,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x10bfe0, 0x10c018). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x10b9a0. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "cd5a4e03d6a0442d5f43dcab97d679dbd9fd4faabf9bd6786c990cfe5ae61a0f",
-      "inputs_sha256": "a905310092c10f654cacad22be14486998edb2a38aa35f28ec78a10332c4b61b"
+      "inputs_sha256": "80b64cac0158212f9446372be84189268dfcf673f2f789d027d9d86669018e8f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6090,7 +6090,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6109,7 +6109,7 @@
     "identification": "Complete stock array destructor at RVA 0x10c020, called from decoded game code at RVA 0x10c581. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "e664a4268068d0bcc1d889b5b30c3fd40c061b9702b9e33a5f78f64159c4109b",
-      "inputs_sha256": "1d7515d726efdc214cebe7966d86b048f0e858a6cef8fc7ee40750369051b068"
+      "inputs_sha256": "c37d5575ad258b0bed6fbf80cfae068a2539cab67d1370bd367b2c0b1fb4e5a3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6246,7 +6246,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6281,7 +6281,7 @@
     "identification": "Native class factory at RVA 0x10c5b0; its allocation tag and reflected class name identify UInteractionMaster. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "9b94ddc023c94d30d575d4b783beaff5d926c8ec13457b8eb112f5afef891927",
-      "inputs_sha256": "0b4fb382eed108b95c349701d91a82402d6e41af05bb5c0f25e071f127accb53"
+      "inputs_sha256": "29c9cc856f08fb603f7ecd11cc5d2f0ad3a1446fc62719cb3a950d2bb61a7c47"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6368,12 +6368,12 @@
     "rebuilt_symbol": "?eventInitialized@UInteraction@@QAEXXZ",
     "inputs": [
       "src/campaign/input/interaction_initialize.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/input/interaction.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6399,7 +6399,7 @@
     },
     "match": {
       "bytes_sha256": "aab314f75812973e64e94657ecb4917b148a8cb00a6d501b9b062c6189e8850c",
-      "inputs_sha256": "5ae4543aeca074d5aa6322b41a270d845bd86316d38db4ededc66ce49001c706"
+      "inputs_sha256": "8e10a53c85639c2aa293fe1bdc31be8dae85d93f65ea0d8cde48e07b8dba4f57"
     }
   },
   {
@@ -6573,12 +6573,12 @@
     "rebuilt_symbol": "?execInitialize@UInteraction@@QAEXAAUFFrame@@QAX@Z",
     "inputs": [
       "src/campaign/input/interaction_initialize.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/campaign/input/interaction.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6608,7 +6608,7 @@
     },
     "match": {
       "bytes_sha256": "dfe9c4fe7f7c3df8c33d146a9dcdc52c32f0655cb4a6d079decf6e51562de3db",
-      "inputs_sha256": "cd77fda4b19a18c53279bb96f62960e6656a077805ac061f41efa872ff86bc5f"
+      "inputs_sha256": "f81b174c752fe43ec8973f1f754975cfa771e1655d749da7a6e920dd9e814ca6"
     }
   },
   {
@@ -6654,7 +6654,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6689,7 +6689,7 @@
     "identification": "Native class factory at RVA 0x10cbd0; its allocation tag and reflected class name identify UInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "51b06c9b8377cd162aa9a7ab6656e610ca33d4b4723915a2fd5657ee715bd8f7",
-      "inputs_sha256": "3e3b601ed752ced73744362c7be4778df79eb8a4af53cd58bee6a457c709f0f6"
+      "inputs_sha256": "e76fbd889edb5c748b29c44b1712d2313cf9dfbcbafb8a85a9ac3ac80109c996"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6957,7 +6957,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6992,7 +6992,7 @@
     "identification": "Native class factory at RVA 0x10d490; its allocation tag and reflected class name identify UConsole. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "137c2d2bba7d53e40c5e0668e2eb6f2904604035f51c812617184230f390fe66",
-      "inputs_sha256": "e69c52a7feb357944d3ce5bbc623c09c781a6760d48a57a0f18800dbb77768de"
+      "inputs_sha256": "13171025f9185d16faacbd765b8f87c8f0b42b5524103b78f111bbc4f3933ffa"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7009,20 +7009,20 @@
     "offset": 1103104,
     "inputs": [
       "src/campaign/actor/actor_animation_natives.cpp",
-      "src/campaign/script/script_frame.h",
+      "src/campaign/script/script_frame_partial.h",
       "src/unreal_types.h",
-      "src/campaign/object/name.h",
-      "src/campaign/object/object.h",
+      "src/campaign/object/name_partial.h",
+      "src/campaign/object/object_partial.h",
       "src/unreal_math.h",
-      "src/campaign/core/containers.h",
-      "src/campaign/core/output_device.h",
-      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers_partial.h",
+      "src/campaign/core/output_device_partial.h",
+      "src/campaign/actor/actor_partial.h",
       "src/campaign/containers/link_time_arrays.h",
       "src/campaign/actor/pawn.h",
       "src/campaign/input/interaction.h",
-      "src/campaign/object/commandlet.h",
+      "src/campaign/object/commandlet_partial.h",
       "src/campaign/engine/engine_classes.h",
-      "src/campaign/object/subsystem.h"
+      "src/campaign/object/subsystem_partial.h"
     ],
     "rebuilt_symbol": "?execConsoleCommand@UInteraction@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7064,7 +7064,7 @@
     },
     "match": {
       "bytes_sha256": "3eae78d2e5b39d7ec05d94a8c7f8c801ff36eb3907bcabe59e6a48323471d6eb",
-      "inputs_sha256": "ada9f6d34e03fd1e3409f8f421e1adc4f402e113890d970878da026360d0001d"
+      "inputs_sha256": "205a2ef3f6bf7fc7d0c05ea81b950edbe2285f109895e0ed61ad965bfd008716"
     }
   },
   {
@@ -7842,7 +7842,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -7861,7 +7861,7 @@
     "identification": "Complete typed-array destructor at RVA 0x10f640; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "d2fbfa5c728e4f66d840f10383df9231e17832e5e13109deaa675156cf758266",
-      "inputs_sha256": "ddb22860658017302322b6511e174fcafe5f49d174707a321ef2f811ee5c18dd"
+      "inputs_sha256": "0224dfebf0e0bd5128d05d40cd1417f8b706b10d3cfff6aa611d5c14873f80d2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8416,7 +8416,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -8451,7 +8451,7 @@
     "identification": "Native class factory at RVA 0x10f8c0; its allocation tag and reflected class name identify USCMagmaInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "bb25a0b3370b5bc4c2fefa78e6101b8bc0a6fa7a6540f5392ea2db76c263d7e0",
-      "inputs_sha256": "84e3ced844e6ba1de20691f1f20696ba7c4e7506d71fc94cb8335176fef31c42"
+      "inputs_sha256": "2da310be53828bb1962e71a55b7381f70e4d357c7ac851eb3600035258590526"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

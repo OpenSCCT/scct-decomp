@@ -1,6 +1,6 @@
 // echelon_canvas_natives.cpp -- functions at file offsets 0x332a10 to 0x332a50.
 
-#include "../../script/script_frame.h"
+#include "../../script/script_frame_partial.h"
 #include "../../canvas/canvas.h"
 #include "../../engine/player.h"
 

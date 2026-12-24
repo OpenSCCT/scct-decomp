@@ -15,8 +15,6 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-#include "../sound/audio_subsystem.h"
-#include "gui_core.h"
 
 #define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
@@ -36,10 +34,13 @@ class UStruct;
 class USound;
 class ULevel;
 class UEngine;
-class UPlayer;
+class UViewport;
 class UInteractionMaster;
+class UAudioSubsystem;
 class AActor;
 class APlayerController;
+class UGUIComponent;
+class UGUIPage;
 
 typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
 extern Native GNatives[];              // 0x10c819d8
@@ -60,9 +61,28 @@ struct FFrame : public FOutputDevice {
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH         Stack.Code++
 
-class UEngine : public UObject {
+class USubsystem : public UObject, public FExec {
 public:
-    BYTE             unk_28[0x34 - 0x28];
+    virtual ~USubsystem();
+    virtual void Tick();
+};
+
+class UAudioSubsystem : public USubsystem {
+public:
+    virtual ~UAudioSubsystem();
+    virtual void Init();
+    virtual void SetViewport();
+    virtual void VirtualSlot25();
+    virtual void RegisterSound();
+    virtual void UnregisterSound();
+    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
+                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, INT Flags,
+                            FLOAT FadeDuration, FLOAT Priority, INT Unknown);
+};
+
+class UEngine : public USubsystem {
+public:
+    BYTE             unk_2c[0x8];
     UAudioSubsystem *Audio; // 0x34
 };
 
@@ -82,10 +102,97 @@ class APlayerController : public AActor {
 public:
 };
 
-class UPlayer : public UObject {
+class UViewport : public UObject {
 public:
     BYTE               unk_28[0x8];
     APlayerController *Actor; // 0x30
+};
+
+class UGUI : public UObject {
+public:
+    virtual ~UGUI();
+
+    BYTE Controller[0x4];
+};
+
+class UGUIComponent : public UGUI {
+public:
+    virtual ~UGUIComponent();
+    virtual void PreDraw();
+    virtual void Draw();
+    virtual void PerformHitTest();
+    virtual void UpdateBounds();
+    virtual void ActualWidth();
+    virtual void ActualHeight();
+    virtual void ActualLeft();
+    virtual void ActualTop();
+    virtual void SaveCanvasState();
+    virtual void RestoreCanvasState();
+    virtual void UnderCursor();
+    virtual void VirtualSlot33();
+    virtual UBOOL MousePressed(UBOOL IsRepeat); // slot 34 (+0x88)
+    virtual UBOOL MouseReleased();              // slot 35 (+0x8c)
+    virtual void VirtualSlot36();
+    virtual void NativeKeyType();
+    virtual void NativeKeyEvent();
+    virtual void SetDims();
+    virtual void CloneDims();
+    virtual void SpecialHit();
+    virtual void NativeInvalidate();            // slot 42 (+0xa8)
+    virtual void MyTextLength();
+};
+
+class UGUIPage : public UGUIComponent {
+public:
+    virtual ~UGUIPage();
+};
+
+class UInteractions : public UObject {
+public:
+    virtual ~UInteractions();
+};
+
+class UInteraction : public UInteractions {
+public:
+    virtual ~UInteraction();
+    virtual void VirtualSlot22();
+    virtual void NativeKeyType();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void NativePreRender();
+    virtual void VirtualSlot27();
+
+    UInteractionMaster *Master;        // 0x28
+    UViewport          *ViewportOwner; // 0x2c
+    DWORD               unk_30;        // 0x30
+};
+
+class UGUIController : public UInteraction {
+public:
+    virtual ~UGUIController();
+    virtual void ChangeFocus(UGUIComponent *Who); // slot 28 (+0x70)
+    virtual UBOOL MousePressed(UBOOL IsRepeat);   // slot 29 (+0x74)
+    virtual UBOOL MouseReleased();                // slot 30 (+0x78)
+
+    BYTE           unk_34[0xc4c];
+    UGUIPage      *ActivePage;            // 0xc80
+    BYTE           unk_c84[0x90];
+    UGUIComponent *FocusedControl;        // 0xd14
+    BYTE           unk_d18[0x24];
+    USound        *ClickSound;            // 0xd3c
+    USound        *EditSound;             // 0xd40
+    USound        *UpSound;               // 0xd44
+    USound        *DownSound;             // 0xd48
+    BYTE           TicSound[0x4];
+    DWORD          bForceMouseCheck : 1;  // 0xd50 bit 0
+    DWORD          bIgnoreUntilPress : 1; // 0xd50 bit 1
+
+    // Retail kept PlayInterfaceSound out of line across 5 callers.
+    __declspec(noinline) void PlayInterfaceSound(BYTE SoundType);
+    void PlaySound(USound *Sound);
+
+    DECLARE_NATIVE(execGetEAXStatus)
+    DECLARE_NATIVE(execSetEAXStatus)
 };
 
 // UGUIController::MousePressed (RVA 0x156dc0)
@@ -93,8 +200,8 @@ UBOOL UGUIController::MousePressed(UBOOL IsRepeat)
 {
     bIgnoreUntilPress = 0;
 
-    if (ActiveControl && ActiveControl != ActivePage)
-        return ActiveControl->MousePressed(IsRepeat);
+    if (FocusedControl && FocusedControl != ActivePage)
+        return FocusedControl->MousePressed(IsRepeat);
 
     if (ActivePage)
         ActivePage->NativeInvalidate();
@@ -105,15 +212,14 @@ UBOOL UGUIController::MousePressed(UBOOL IsRepeat)
 // UGUIController::MouseReleased (RVA 0x156e00)
 UBOOL UGUIController::MouseReleased()
 {
-    if (!bIgnoreUntilPress && ActiveControl)
-        return ActiveControl->MouseReleased();
+    if (!bIgnoreUntilPress && FocusedControl)
+        return FocusedControl->MouseReleased();
 
     return 0;
 }
 
 // UGUIController::PlayInterfaceSound (RVA 0x156e20)
-// Retail kept it out of line across 5 callers.
-__declspec(noinline) void UGUIController::PlayClickSound(BYTE SoundType)
+void UGUIController::PlayInterfaceSound(BYTE SoundType)
 {
     USound *Sound = 0;
     switch (SoundType) {
@@ -134,11 +240,11 @@ __declspec(noinline) void UGUIController::PlayClickSound(BYTE SoundType)
     }
 
     if (Sound)
-        PlayInterfaceSound(Sound);
+        PlaySound(Sound);
 }
 
 // UGUIController::PlaySound (RVA 0x156e70)
-void UGUIController::PlayInterfaceSound(USound *Sound)
+void UGUIController::PlaySound(USound *Sound)
 {
     if (ViewportOwner->Actor && ViewportOwner->Actor->XLevel &&
         ViewportOwner->Actor->XLevel->Engine && ViewportOwner->Actor->XLevel->Engine->Audio) {
@@ -179,6 +285,6 @@ void Escape(const void *);
 void Driver_156e20(UGUIController *C, BYTE SoundType, USound *Sound)
 {
     Escape(GMath_Zero.Vector);
-    C->PlayClickSound(SoundType);
-    C->PlayInterfaceSound(Sound);
+    C->PlayInterfaceSound(SoundType);
+    C->PlaySound(Sound);
 }

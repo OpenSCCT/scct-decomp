@@ -8,7 +8,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -27,7 +27,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x300170, 0x3001a8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x2ffee0. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "817d74dad2a67c9f13345b845b3568488d5b30ee2ab8f23cb558f0e4e005ba8c",
-      "inputs_sha256": "c0a9d19d7c674a8387f33579b4ab5e8a3ad89b170e2230c7f2cb101c39c035cd"
+      "inputs_sha256": "e6ee104683d007243b9431e8f96903c3d54ffac0417045bef12146e460967b04"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -47,7 +47,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -66,7 +66,7 @@
     "identification": "Complete stock array destructor at RVA 0x3001b0, called from decoded game code at RVA 0x300334, 0x300524. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "38f0a8f3901e7c0a3bae472e7d7b40a138f199e7bb77f55a37202485301f6d5e",
-      "inputs_sha256": "8b7587f72a2a948e78bd7ca0a2a3fed84fe90ecb8d51b08ae5ba8f49b6587d91"
+      "inputs_sha256": "fe5c2d316fbf287147c1287f4a3433d8b5529fd03a18dd0b7a1430863bd734fd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1228,7 +1228,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1263,7 +1263,7 @@
     "identification": "Native class factory at RVA 0x3008d0; its allocation tag and reflected class name identify AECoopShareEquipment. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "e440f6068eb5197a266941e8894ca23fc16588f3f35d7728d5126b77b3b9dae3",
-      "inputs_sha256": "941e55c74e152e55cef6d81012fc058721ba6e2506a00f332fb8faf21b2909c6"
+      "inputs_sha256": "0277111ede13f6f4e693c17e75eb6a0b756cd1ebd7dc93c3a766a1820db0142f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1282,7 +1282,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1317,7 +1317,7 @@
     "identification": "Native class factory at RVA 0x300940; its allocation tag and reflected class name identify AECoopRevive. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "c508f67dc3c65294182c89c62e46918400b9e4206f3565ca38a70cddec1f3f90",
-      "inputs_sha256": "af128ff9f0777bfc890125189110a2c5a186c2326306d757198bfc6982da2419"
+      "inputs_sha256": "7bc5648711095b6347d401ea6ea1314a7bae1a9f7969a03268a96b5f8bda1c77"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1336,7 +1336,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1371,7 +1371,7 @@
     "identification": "Native class factory at RVA 0x3009b0; its allocation tag and reflected class name identify AECoopHackRope. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "258083669289c6794c93c7c18809b798ce846b70c40bd3520361ae36a43dd98e",
-      "inputs_sha256": "59e1242cb9427f990eb3547bd2e5d6bf6ceabd8263a28e4b8b0091b352ae12e0"
+      "inputs_sha256": "505dcd077bf773f8402a31c05dcb1142ec277e33e32eb34bea1f8c060dde1748"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1390,7 +1390,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1425,7 +1425,7 @@
     "identification": "Native class factory at RVA 0x300a20; its allocation tag and reflected class name identify AECoopRplBtmInit. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "2d7cebb0f0c790b3acd53e369a86324bdab3d745808384993f04c204b1af6e91",
-      "inputs_sha256": "8607d095773c00159c462a113b5b1c679e51fd5904c3fd9d68c8b14f3e868188"
+      "inputs_sha256": "d214a9fd6aa080673cfef54cbc6451c10af605d8ed7158641c5c81e3ab15d0b5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1444,7 +1444,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1479,7 +1479,7 @@
     "identification": "Native class factory at RVA 0x300a90; its allocation tag and reflected class name identify AECoopRplBtmFinish. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "24ad9609618211256c2b08cf1d3de689c5f9d7b0fd73529f511dc96d737a6bc4",
-      "inputs_sha256": "ad3d11342a0b1bbf58f78b7c47709f0cc3073cc521793213cf2b036d14cbcd9a"
+      "inputs_sha256": "5050138f1f8063bac4502c5e8d5f2fb17cdd926721d84d61393071edfe206ef1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1498,7 +1498,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1533,7 +1533,7 @@
     "identification": "Native class factory at RVA 0x300b00; its allocation tag and reflected class name identify AECoopInteractDispatch. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "897af385adbe55f31023cbec2f7ef77e83afe0ff1519900bd9af64f3515ca8c9",
-      "inputs_sha256": "3b4d8378b30a2c5dfc6c8bb36ab3dcdbf0ad1287e7d630d9e21afe0e2864d675"
+      "inputs_sha256": "f799a04e303ac98c4081eedb1bc54ac273891de2874d3b95a64d6ddcadb5ab05"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1552,7 +1552,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1587,7 +1587,7 @@
     "identification": "Native class factory at RVA 0x300b70; its allocation tag and reflected class name identify AECoopTeammateShoulders. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "97c97cea29215c1c4bdb0657d6b65af9e1836a78699aed182a15495a50cc47f8",
-      "inputs_sha256": "6c91d2f05c252b72aaf1f923256f5fd2742f64adb54ede04b31fc7e122e6b98c"
+      "inputs_sha256": "2bb176fc86799a64444d1f116ab95b7cab6cf8821f2990b881be118e6f59c3bb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1606,7 +1606,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1641,7 +1641,7 @@
     "identification": "Native class factory at RVA 0x300be0; its allocation tag and reflected class name identify AECoopAltCommSync. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "2c383e23275268305e1db3cf73bc06a9bacc22a6ac0e57baca92fa9865bc3ff1",
-      "inputs_sha256": "8d4158b3db2ebb28a83828036e0a6109f58be2498f5536e43dac5d378a13b5c2"
+      "inputs_sha256": "de5e70ca3726d3f643823faf0aac5c100ed91505d3a02f402739da2289dd966c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1660,7 +1660,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1695,7 +1695,7 @@
     "identification": "Native class factory at RVA 0x300c50; its allocation tag and reflected class name identify AECoopExitInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "388eb2644a59addc079ec2714960a0c12e147d313e14e6609c0a28e3aa87c69f",
-      "inputs_sha256": "87371b642159d83ad703648b4b00e713eaf7e1080e7bceb552608e6ef44af0f2"
+      "inputs_sha256": "53d2a696f615ce840e2faa29732ea835179b678a71c90f13e8843b8091977660"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1714,7 +1714,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -1749,7 +1749,7 @@
     "identification": "Native class factory at RVA 0x300cc0; its allocation tag and reflected class name identify AEExitInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "dcd61864b9149cdb0f3af0ac3a772ac3f229bc59533365f18ac50d2c9e16593e",
-      "inputs_sha256": "ef8af30256ba5ac2f423432d254aefd45d160af3b7db56d0e5d0808afad2d810"
+      "inputs_sha256": "b96ea5d41401ace4a6147e35a74c9482875670f398711342c5a0c78f39942299"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2109,6 +2109,68 @@
     }
   },
   {
+    "id": "ae-npc-zone-interaction-exec-has-speech-303220",
+    "offset": 3158560,
+    "size": 116,
+    "inputs": [
+      "src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/game/mission/speech_dispatcher.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/npc_zone_interaction.h",
+      "src/campaign/game/interactions/interact_object.h"
+    ],
+    "rebuilt_symbol": "?execHasSpeech@AENpcZoneInteraction@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/npc_zone_interaction_methods_71.obj src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+    "identification": "AENpcZoneInteraction::execHasSpeech: script native. Whether the character has something to say.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SpeechAvailable@AESpeechDispatcher@@QAEHABW4eSpeechType@@@Z": {
+        "va": 281079248,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c9c70eda00db1df333d32a5cbaeaa80aead30906021cd601bf850f341729dec3",
+      "inputs_sha256": "3439c09ebd3a4cc656bdfd9f53e53bbffa0e31db1e964f409bd55266fc30b2c0"
+    }
+  },
+  {
     "id": "cast-aepawn",
     "offset": 3159200,
     "size": 85,
@@ -2150,6 +2212,290 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "ae-npc-zone-interaction-exec-entered-state-303ee0",
+    "offset": 3161824,
+    "size": 97,
+    "inputs": [
+      "src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/game/mission/speech_dispatcher.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/npc_zone_interaction.h",
+      "src/campaign/game/interactions/interact_object.h"
+    ],
+    "rebuilt_symbol": "?execEnteredState@AENpcZoneInteraction@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/npc_zone_interaction_methods_71.obj src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+    "identification": "AENpcZoneInteraction::execEnteredState: script native. The interaction has entered a state.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EnteredState@AENpcZoneInteraction@@QAEXABW4eNpcInteractionState@@@Z": {
+        "va": 281031552,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b72c5bde72bfd9290c017a74a6ef9382e6865834c4aeb5180f91c948c038830b",
+      "inputs_sha256": "367e2bd4415eb72982e6ffc445aea2ce99d388af811aac021373435b1f91429f"
+    }
+  },
+  {
+    "id": "ae-npc-zone-interaction-exec-release-303f50",
+    "offset": 3161936,
+    "size": 131,
+    "inputs": [
+      "src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/game/mission/speech_dispatcher.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/npc_zone_interaction.h",
+      "src/campaign/game/interactions/interact_object.h"
+    ],
+    "rebuilt_symbol": "?execRelease@AENpcZoneInteraction@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/npc_zone_interaction_methods_71.obj src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+    "identification": "AENpcZoneInteraction::execRelease: script native. The player lets the character go.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetCollision@AActor@@QAEXH@Z": {
+        "va": 278485104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetValidState@AENpcZoneInteraction@@QBE?AUFName@@ABH@Z": {
+        "va": 281030816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ENGINE_ActorGotoState@@3UFName@@A": {
+        "va": 287285124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@H@Z": {
+        "va": 281907920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "caadffcb8c2553fb30557abf355c06dc2dbe49fc44ccdef709bae2b21a94eff5",
+      "inputs_sha256": "49fd0a8c364c61b33de728f0bed5d9271b84a96b6a76c9e56acbd182ba567abd"
+    }
+  },
+  {
+    "id": "ae-npc-zone-interaction-exec-npc-grabbed-303fe0",
+    "offset": 3162080,
+    "size": 195,
+    "inputs": [
+      "src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/game/mission/speech_dispatcher.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/npc_zone_interaction.h",
+      "src/campaign/game/interactions/interact_object.h"
+    ],
+    "rebuilt_symbol": "?execNpcGrabbed@AENpcZoneInteraction@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/npc_zone_interaction_methods_71.obj src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+    "identification": "AENpcZoneInteraction::execNpcGrabbed: script native. The player has seized the character. One that can speak begins to.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?$S1@?3??execNpcGrabbed@AENpcZoneInteraction@@QAEXAAUFFrame@@QAX@Z@4IA": {
+        "va": 287502592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CO@HNEKIKEL@?$AAs?$AA_?$AAN?$AAp?$AAc?$AAS?$AAp?$AAe?$AAe?$AAc?$AAh?$AAI?$AAn?$AAt?$AAe?$AAr?$AAa?$AAc?$AAt?$AAi@": {
+        "va": 286215084,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SpeechState@?3??execNpcGrabbed@AENpcZoneInteraction@@QAEXAAUFFrame@@QAX@Z@4UFName@@A": {
+        "va": 287502588,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FName@@QAE@PBGW4EFindName@@@Z": {
+        "va": 281888656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SpeechAvailable@AESpeechDispatcher@@QAEHABW4eSpeechType@@@Z": {
+        "va": 281079248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ENGINE_ActorGotoState@@3UFName@@A": {
+        "va": 287285124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@H@Z": {
+        "va": 281907920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "983096f513e44f6aaf2113f805162729cfdc0be6f88cf15d15aeb486ff7ad851",
+      "inputs_sha256": "b2f83ac7a4a0e4088a800a0745dfaa3d2ec0cb7ac1b813ee4b6cf23edd6ea44f"
+    }
+  },
+  {
+    "id": "ae-npc-zone-interaction-exec-speech-ended-3040b0",
+    "offset": 3162288,
+    "size": 97,
+    "inputs": [
+      "src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/game/mission/speech_dispatcher.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/npc_zone_interaction.h",
+      "src/campaign/game/interactions/interact_object.h"
+    ],
+    "rebuilt_symbol": "?execSpeechEnded@AENpcZoneInteraction@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/npc_zone_interaction_methods_71.obj src/campaign/game/interactions/npc_zone_interaction_methods.cpp",
+    "identification": "AENpcZoneInteraction::execSpeechEnded: script native. The character has nothing more to say.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetValidState@AENpcZoneInteraction@@QBE?AUFName@@ABH@Z": {
+        "va": 281030816,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fde6af4002be50ba87eb708a68f9487dca4e7b1fdc249d094fdfad0e99cdfb9b",
+      "inputs_sha256": "e2382c3ceabd37745afea00fdab535aefd17ff33cd679864d4b56dd632f3454e"
     }
   },
   {
@@ -2273,7 +2619,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -2308,7 +2654,7 @@
     "identification": "Native class factory at RVA 0x304420; its allocation tag and reflected class name identify AENpcZoneInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "73cd601119a27cad099d96ca34f1596b9636e3d422edc5bc09491dcb39dfb5cf",
-      "inputs_sha256": "0eb9ca07dc8846bb19977c91bf83cd17311cb9100d2163d7ba8d87df2e7c9082"
+      "inputs_sha256": "1302a3a8ad8acc487de35b8a779a249a3dfa5e6d64209aea976179857f70da14"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2520,7 +2866,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -2555,7 +2901,7 @@
     "identification": "Native class factory at RVA 0x304690; its allocation tag and reflected class name identify AEObjectiveInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "1373fb41bf0f6aae329e9ca49e455b6557eb78fc90ce6d1925a3fc8ec09de0de",
-      "inputs_sha256": "34c0894fa667a787347b3d477fadc015a77b52d4ac74ff4aadd511f7bb38a576"
+      "inputs_sha256": "135481308ecb5e1db2987e84296d6df9b50d9fb51fdadacda25dc4e6416ed540"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2955,7 +3301,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -2990,7 +3336,7 @@
     "identification": "Native class factory at RVA 0x305360; its allocation tag and reflected class name identify AEPickupInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "5b9bf839880b026eedd65bd7c1f3122f78587fe7ad276c663adeac6e3b76b3d0",
-      "inputs_sha256": "73be4af42cfb85b1ed2570258bdd7911b93a279c2efb8682eb225dc224f32862"
+      "inputs_sha256": "916945041b5ef4a7db26bf0051401a7e6b28bc10d4dad13ca6d030a42bf5b21b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3202,7 +3548,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -3237,7 +3583,7 @@
     "identification": "Native class factory at RVA 0x305650; its allocation tag and reflected class name identify AESBSlashInteraction. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "0a9971f953570b28a0b731cf8ba20640780ad6831b7135ee1c1f783cdc5cd6c4",
-      "inputs_sha256": "7702d9cc7a6dbf7a9ea94c2b3781b06b555f223b2462348c6bd56122573a45e0"
+      "inputs_sha256": "0c07f65aeb52670ff897b8dbce75aaffe78010f1f8e769ed0effebf7b2b47152"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3291,7 +3637,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3307,7 +3653,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "f2034e34192a5ed03891015c250ba2e4cc6b92af1937b5df015c4bd7b2e95223"
+      "inputs_sha256": "5dc860b33a4388f7d3ac5623fa0745078371fc3f5cb179ee975b5767f52aceb4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3325,7 +3671,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3341,7 +3687,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "36b1265ddf8c80e2ad18f07296d8f32458c8e93b6b8cd772f698f145f8d7f01b"
+      "inputs_sha256": "92d6f0f679b60639fc28cd554abf76764774015d6985bfd9923d747d83a0eb15"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3359,7 +3705,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3375,7 +3721,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "23d681466bec1ac4043c0eb53e650b39ae07beacaa80ace40f41fa78fdf9451b"
+      "inputs_sha256": "d50935b802962773db7ed845ce30774a66d853db4ef46c9c17810969988ba71d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3393,7 +3739,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3409,7 +3755,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "87d1d7b0ce5778d41fb77cd9bac35e887ad51cb223d2bd04d06f219d350da215"
+      "inputs_sha256": "1a82393f3c7dcc51b3b1081c8aa9a694a61bfaf71c9759736b4618238c157b74"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3768,7 +4114,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3791,7 +4137,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x305e70, including RET. Incoming transfer decoded within analyzed function code at RVA 0x306bea. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "c8ca973f1270a1ae5adbf6d49b410ccaaaa62a1e8cb31c04a1878ddb9f2636af",
-      "inputs_sha256": "7edeb722534906c8909cb852d2df4c53fe78c9a413c95734d1e0571ea2abc384"
+      "inputs_sha256": "24d5b37390b645f1370970707b578849e21220a0e4505c43525c86ab84dc803b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3811,7 +4157,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3834,7 +4180,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x305f00, including RET. Incoming transfer decoded within analyzed function code at RVA 0x30665b, 0x30686b, 0x306d14. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "25c4b5e598a568b829f001c28ee2fee035ab34936e0f150099b19aa0b371de5b",
-      "inputs_sha256": "9bf4da7466c4bc5e6b1a58c710040bbbd0f49a047a1f0837bf2c60202396977d"
+      "inputs_sha256": "e7ce644d2b9f2bdf6a2c5f9e117937f3f69a6304381ec4089e42609d814a7933"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3854,7 +4200,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3877,7 +4223,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x305f90, including RET. Incoming transfer decoded within analyzed function code at RVA 0x306a4b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "f6dae66416835365a03510898cd562bfe622fa0b5b00a3d247bbbbcb30199de1",
-      "inputs_sha256": "8f017f30cb366fa0d8287a45a6c54cc357d10677580120614fd69fe90c6d581e"
+      "inputs_sha256": "b9bf648d4df0390277d249569e0e313db93ff11bfd610dc93b0efbc99dcb52dd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3897,7 +4243,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3920,7 +4266,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x306020, including RET. Incoming transfer decoded within analyzed function code at RVA 0x30669b, 0x3068bb, 0x30695b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "8a9df20fc72a708fb3ad165f65243a98d287911747700df105017934d4e13d78",
-      "inputs_sha256": "454171aa0c950bb3b2219a9800c48e926fe1d2a0b36d4c4a3ebec896cb61b0d0"
+      "inputs_sha256": "1bc91a15816bbec6bec93fe50bc818debbb0b0933e1ae5121cf859fa623045be"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4106,7 +4452,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4125,7 +4471,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x306650, 0x306688). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x305f00. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "74581837a60a072e28f9f3c3b53971773505852332efce256d0a279f6f1036e6",
-      "inputs_sha256": "e98a5a2292fdce7fc6bff1107c1b0ed0e86eea9a4b286473806a8c482fa334bb"
+      "inputs_sha256": "4a4e6e29f3c055102363d4f99fcaa5c9decf161217d5d815e5043e99ba2a855e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4145,7 +4491,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4164,7 +4510,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x306690, 0x3066c8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x306020. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "91b21316a2036df8e2451194f9f197e013fcdbe02250ed8f87ec79a4b1ce98c9",
-      "inputs_sha256": "dc16af83e87157fa03d3ac23739a1d1de3656854bad5d64bdda44e4bd6e4062b"
+      "inputs_sha256": "00f6d65bc3f2608297c4d159be39b02bd9422d9b502bed51bdcd113aaffaa5bf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4184,7 +4530,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4203,7 +4549,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x306860, 0x306898). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x305f00. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "e9e4cfeaf9f47031a2604fd24395365214b71d42ee45bba5ad6fe86168130a94",
-      "inputs_sha256": "9896fda76fcd0b411ecc43f878eb350e6ea90b298768b624071191b8a1dda951"
+      "inputs_sha256": "6e57131a88ad13cdddbc11720dd7ccdbe6db664c6ec0d327b95a06c1f8101e04"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4223,7 +4569,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4242,7 +4588,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x3068b0, 0x3068e8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x306020. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "993c31bb5764f986cd8bf31f43f749cad6486af409e2e03a5794acff69e1df59",
-      "inputs_sha256": "3573a31a9929c0c6e50680a897920fc09933d4f2c1909bbf25652510dbac5746"
+      "inputs_sha256": "c844b36c7e9511e50875c543f00126972460564269989d1451e8bb66ce0e334f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4309,7 +4655,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4328,7 +4674,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x306950, 0x306988). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x306020. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "83c9b542a9fbd3ec4f7fe8f1abf3a3efeb2b2af1a99138951555bda4de67279f",
-      "inputs_sha256": "ad037460b142a892af7fb46654811e114a76077aaf62a71ebe684f8213f96b4e"
+      "inputs_sha256": "72492ce45c98806cf1ea9487fb18ed3338bf9d47bc67ef0fbbe3abef4a323472"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4385,7 +4731,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4404,7 +4750,7 @@
     "identification": "Complete typed-array destructor at RVA 0x306a60; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "fbc533c3a852ee3d81db16db2403c91ea67824c27caa02d52345856c6a79b8e8",
-      "inputs_sha256": "d7194d9eec3d46bb3321864d9784478f29f0e7e2c38295497b267d86bd453d74"
+      "inputs_sha256": "8eaf37084fe4a9868e7c279421b141421dd81dfb977f25c6e8b07fd6ca888d33"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4425,7 +4771,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4444,7 +4790,7 @@
     "identification": "Complete typed-array destructor at RVA 0x306aa0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "f8ce623b87d2f0741c3cbf241e5a6c4ee16dff602bcf6fabfda80545cae8256c",
-      "inputs_sha256": "c3e071da127d774fc20eb8851b86d75fdd50065d66a1f06217572d3d5a49d825"
+      "inputs_sha256": "a50bda5222efbdbb09fa02998dacf3c7cd4c769e583b72865308fb36818f9c28"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4540,7 +4886,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4559,7 +4905,7 @@
     "identification": "Complete typed-array destructor at RVA 0x306c00; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "fbc533c3a852ee3d81db16db2403c91ea67824c27caa02d52345856c6a79b8e8",
-      "inputs_sha256": "0c013d3f3f53cbd2e6d7f7d22383f8df3cc3318f6aa47e5b198ab667e22fa551"
+      "inputs_sha256": "ffbb8488bfa06c4705caee074895d3b049513376c31f97c21c54369b5517cf02"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4580,7 +4926,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4599,7 +4945,7 @@
     "identification": "Complete typed-array destructor at RVA 0x306c40; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "f8ce623b87d2f0741c3cbf241e5a6c4ee16dff602bcf6fabfda80545cae8256c",
-      "inputs_sha256": "6741e87a9247efd2b6fdc7bf0f1eaf380b083fe7c67027cb28d3b690d159f13e"
+      "inputs_sha256": "3ba5a73f99cb06efe4be4d618f3711d5d0e1992e71902ace10095fba642285c3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4778,7 +5124,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -4813,7 +5159,7 @@
     "identification": "Native class factory at RVA 0x306de0; its allocation tag and reflected class name identify AELightning. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "eed3c3b2f619d18f048e8ae6e1e54d840e6cf66cdcb67394aa6ee9753fe0f2f4",
-      "inputs_sha256": "bea316d4710bd5815b06fbf62fe203c2596f4757080bb4528828e8df4a0b8cb3"
+      "inputs_sha256": "e0f1ca0a0fb8cfd215d64fe9d559033246c160f7abf4c48f3a7dba97b64eda1b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5064,7 +5410,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5083,7 +5429,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x3073c0, 0x3073f8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x2db4e0. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "473bdbf5dd54697e2f3175348cbaee909b2badb42affc070723a6f860f68c93f",
-      "inputs_sha256": "0e80e0b19e64635afbca3f17f78a0f6ed5928546c7504cfe3d0ccc4aa3edeeb9"
+      "inputs_sha256": "ed75b3ee045a611151f4da5737ec9682e3f9dc79fff35423334b7c3c2616fe88"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5341,7 +5687,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5376,7 +5722,7 @@
     "identification": "Native class factory at RVA 0x307570; its allocation tag and reflected class name identify UERandomSoundEvent. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "a8459fe185044fd88323fd8999e07590e69b195380b3a6eafca8251e12d977a8",
-      "inputs_sha256": "ddf03edb271bdbe7ac22279e2e44ff3f6d4498d3ab200513dd198f6e48c74e22"
+      "inputs_sha256": "019487af4e4e6a46a6ecb2e25a68e3f7bff0b6edc6aa0a84e5933a0ee3288d04"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5430,7 +5776,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5465,7 +5811,7 @@
     "identification": "Native class factory at RVA 0x307620; its allocation tag and reflected class name identify AEMusic. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "79447b4d99b3b043f30fb6e62e655baac36957a1be2fd0aa5c108d538080b79d",
-      "inputs_sha256": "0ad39d1afcbde347198743af72555553481cb656135c1e5de8feef845347714a"
+      "inputs_sha256": "3d9de6b5de5f6ef88f84f1a352bae53bafb2a1882b945354a7421960270ec315"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5796,6 +6142,541 @@
     }
   },
   {
+    "id": "ae-player-cam-update-rotation-for-other-308020",
+    "offset": 3178528,
+    "size": 294,
+    "inputs": [
+      "src/campaign/game/camera/player_cam_methods.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/camera/player_cam.h"
+    ],
+    "rebuilt_symbol": "?UpdateRotationForOther@AEPlayerCam@@QAEXPAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_cam_methods_71.obj src/campaign/game/camera/player_cam_methods.cpp",
+    "identification": "AEPlayerCam::UpdateRotationForOther: turns the player's view by hand while the camera follows another actor. The C++ block of the script class declares it.",
+    "link_bindings": {
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "51dbba72d406bee6ecbe6afadca90f708272a7a5a814c474bfa65648877b3cd7",
+      "inputs_sha256": "e82986adf412a1460eb8681fed3331c3a3057922b82b93518e42f7a9bcb093c6"
+    }
+  },
+  {
+    "id": "ae-player-cam-exec-set-mode-308bb0",
+    "offset": 3181488,
+    "size": 89,
+    "inputs": [
+      "src/campaign/game/camera/player_cam_methods.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/camera/player_cam.h"
+    ],
+    "rebuilt_symbol": "?execSetMode@AEPlayerCam@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_cam_methods_71.obj src/campaign/game/camera/player_cam_methods.cpp",
+    "identification": "AEPlayerCam::execSetMode: script native. Changes the kind of camera.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetMode@AEPlayerCam@@QAEXW4ECamMode@@@Z": {
+        "va": 281049328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a6fcd0b50ee62fd9faef4b645e6f3a0f66f880c75d3df59e73c528b3c72d0f1b",
+      "inputs_sha256": "fff96cc3347dc99af3ab5d9ccaff87d75ad935d5ef6d642db070fca878b73ef8"
+    }
+  },
+  {
+    "id": "ae-player-cam-exec-update-view-30d420",
+    "offset": 3200032,
+    "size": 146,
+    "inputs": [
+      "src/campaign/game/camera/player_cam_methods.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/camera/player_cam.h"
+    ],
+    "rebuilt_symbol": "?execUpdateView@AEPlayerCam@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_cam_methods_71.obj src/campaign/game/camera/player_cam_methods.cpp",
+    "identification": "AEPlayerCam::execUpdateView: script native. Turns the view.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateView@AEPlayerCam@@QAEXUFRotator@@H@Z": {
+        "va": 281052112,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ceebf5faf2040b1dbdfbc15b4c4b3bd0cbecf550c3dce1b992ac9687e3136afd",
+      "inputs_sha256": "0d0d08aefa3c56c63468c76be45148d239285cb22b98aa315c61d266fe52eb63"
+    }
+  },
+  {
+    "id": "ae-player-cam-exec-following-rotation-30d4c0",
+    "offset": 3200192,
+    "size": 192,
+    "inputs": [
+      "src/campaign/game/camera/player_cam_methods.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/camera/player_cam.h"
+    ],
+    "rebuilt_symbol": "?execFollowingRotation@AEPlayerCam@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_cam_methods_71.obj src/campaign/game/camera/player_cam_methods.cpp",
+    "identification": "AEPlayerCam::execFollowingRotation: script native. Turns the camera after the actor that it follows.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateRotationForSam@AEPlayerCam@@QAEXXZ": {
+        "va": 281056048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateRotationForOther@AEPlayerCam@@QAEXPAVAActor@@@Z": {
+        "va": 281051168,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "61733f81417b8caeeac72029cd8eaa289c689ee2c3d5c07004ea77edabc19e83",
+      "inputs_sha256": "d20706b2639633ce6171f9a51f16ab8a72845a346c45a8082d947283d4d4e343"
+    }
+  },
+  {
+    "id": "ae-player-cam-exec-following-calc-view-30d580",
+    "offset": 3200384,
+    "size": 720,
+    "inputs": [
+      "src/campaign/game/camera/player_cam_methods.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/camera/player_cam.h"
+    ],
+    "rebuilt_symbol": "?execFollowingCalcView@AEPlayerCam@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_cam_methods_71.obj src/campaign/game/camera/player_cam_methods.cpp",
+    "identification": "AEPlayerCam::execFollowingCalcView: script native. The view of the player: free, fixed or behind an actor.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPropAddr@@3PAEA": {
+        "va": 287507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@c69c4000": {
+        "va": 286164852,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@469c4000": {
+        "va": 286164848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetRotation@AActor@@QAEEABUFRotator@@@Z": {
+        "va": 278463456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@44160000": {
+        "va": 285985768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ToWorld@AActor@@QBE?AUFVector@@ABU2@@Z": {
+        "va": 278064352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetLocation@AActor@@QAEEABUFVector@@H@Z": {
+        "va": 278463024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateLocationForOther@AEPlayerCam@@QAEXPAVAActor@@@Z": {
+        "va": 281051472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UpdateLocationForSam@AEPlayerCam@@QAEXXZ": {
+        "va": 281063328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "538f20cb23c1890066798a3ea81f79c30640dd801ce921d26c457ba2478c02b0",
+      "inputs_sha256": "7b3728b66252c0c33a18ecd44e0ed93ed56299c9a5ca937394d41d80044b4f53"
+    }
+  },
+  {
+    "id": "ae-player-cam-exec-shake-30d850",
+    "offset": 3201104,
+    "size": 248,
+    "inputs": [
+      "src/campaign/game/camera/player_cam_methods.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/camera/player_cam.h"
+    ],
+    "rebuilt_symbol": "?execShake@AEPlayerCam@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_cam_methods_71.obj src/campaign/game/camera/player_cam_methods.cpp",
+    "identification": "AEPlayerCam::execShake: script native. Shakes the view and the controller.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventRumbleShake@AController@@QAEXMMM@Z": {
+        "va": 279609056,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fbdb453938c79e51486efb5a6564d6f27fc51672d0d6598471ec46aa70f7c449",
+      "inputs_sha256": "1643c01fc53952b25c8828e07c9acb22bba4616e2830878e72bfe0d8edb82922"
+    }
+  },
+  {
+    "id": "ae-player-cam-exec-init-camera-settings-30e830",
+    "offset": 3205168,
+    "size": 99,
+    "inputs": [
+      "src/campaign/game/camera/player_cam_methods.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/camera/player_cam.h"
+    ],
+    "rebuilt_symbol": "?execInitCameraSettings@AEPlayerCam@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/player_cam_methods_71.obj src/campaign/game/camera/player_cam_methods.cpp",
+    "identification": "AEPlayerCam::execInitCameraSettings: script native. Loads the settings of all kinds of camera.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GCamModeLoaded@@3PAHA": {
+        "va": 287502808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appMemset@@YAXPAXHH@Z": {
+        "va": 281849152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GCamModeLoading@@3PAHA": {
+        "va": 287502672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadCamMode@AEPlayerCam@@QAEHW4ECamMode@@@Z": {
+        "va": 281074944,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5444ab2bbc6a289eb9c9992e4ceb827931cf60ff29e26e8eba7d98f64c1c08d8",
+      "inputs_sha256": "20cf9c4fdd68b552a09db954c90c2fccc12fbc34f9132f695027a69c72aac51c"
+    }
+  },
+  {
     "id": "construct-actor-aeplayercam",
     "offset": 3205280,
     "size": 48,
@@ -5916,7 +6797,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5951,7 +6832,7 @@
     "identification": "Native class factory at RVA 0x30e940; its allocation tag and reflected class name identify AEPlayerCam. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "deaa7eb260d97c4b46d381658ca2d02b4644efecd053149a11d86e182c780e2e",
-      "inputs_sha256": "199312b531c457647984842951d969740123a8278f0dfe3a671c0098e36363ba"
+      "inputs_sha256": "c8beddaa83eccbe4cbffc1d943922447d744a864cff36f80aaf75caadd408edf"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6167,7 +7048,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6202,7 +7083,7 @@
     "identification": "Native class factory at RVA 0x30eb80; its allocation tag and reflected class name identify AEPlayerInfo. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "546aabc36cf4b90d6039e9e8350587b42d41eeb02d9cb96e7b2c327e72683e33",
-      "inputs_sha256": "a199372907a8cb8fa4299c3061130287739ee157895627c422689b6f371821b5"
+      "inputs_sha256": "da940c4c81a6c9d7e4e9582639a83217d8594b5d2b39ed3fde9a534e70fa7cfe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6220,7 +7101,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6236,7 +7117,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "a883dbf05077f01204c518f2ef86e87d51fd460ed3a5ecdb6f3c8e00a4c84b99"
+      "inputs_sha256": "45ed368f4630b145a2b50deac488705370331292a44d62ecb15ff837621a8464"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6398,7 +7279,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6421,7 +7302,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x30efb0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x30f06b, 0x30f0ab, 0x30f1a5. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "c25453257c3dc0d87fd5e034d3cd7ecaeec97108bbc7654b8bfbd0efbd2f51d0",
-      "inputs_sha256": "f02770f22c6a029918ee758844c996d5e3667a2f932eed1f1358288a0aab99bc"
+      "inputs_sha256": "35455310e8a1f898309ea64e0851ba39bef7eb07ba3d9e5b62929b9489f8197e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6473,7 +7354,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6492,7 +7373,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x30f060, 0x30f098). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x30efb0. Removes every element with stride 16 and releases remaining storage.",
     "match": {
       "bytes_sha256": "a1cad18a7a7c94af0e05a8403d8a76bb6abfb8464d9338d0ce78320694cf6e47",
-      "inputs_sha256": "8fccc048eea9069b2defc4f28c927d9e46810fc31e1d524e015d5f0af91b9bc5"
+      "inputs_sha256": "51a426224ce043a2fa3536c76b0b78eae7fbd729350c70423a8511516ad81b58"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6512,7 +7393,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6531,7 +7412,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x30f0a0, 0x30f0d8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x30efb0. Removes every element with stride 16 and releases remaining storage.",
     "match": {
       "bytes_sha256": "048a4d36123f9072d81eeb1d7ce872a7f9cf62a0c0deb14b725c1dcfd15b5397",
-      "inputs_sha256": "d57c6487657d627181baaa9e2333adefda564321857cff54722f0de66305e864"
+      "inputs_sha256": "aae3040410768a4ae4df29a8e6d8a361be3c4f66c2a8678abb9bd7a77218917f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6706,7 +7587,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6741,7 +7622,7 @@
     "identification": "Native class factory at RVA 0x30f210; its allocation tag and reflected class name identify AESpeechDispatcher. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "b3abba505643c2d9d6ba213c408d1129147c4de3a69370327e3cf286843fdc4f",
-      "inputs_sha256": "d59095e3a98b01ac54a0e3d92af3e226119b866dbe6cfca4612150972927acdf"
+      "inputs_sha256": "f607e610d044a3c3214260bb0f87aaae4659bb4677a1554a2e28f22a253a5599"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6875,6 +7756,67 @@
     }
   },
   {
+    "id": "aesra-exec-get-action-location-30f710",
+    "offset": 3208976,
+    "size": 195,
+    "inputs": [
+      "src/campaign/game/ai/sra_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/sra.h"
+    ],
+    "rebuilt_symbol": "?execGetActionLocation@AESRA@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sra_methods_71.obj src/campaign/game/ai/sra_methods.cpp",
+    "identification": "AESRA::execGetActionLocation: script native. Where a character has to stand to use the place.",
+    "link_bindings": {
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c983ae3185ff4e947f7f869f7689ff8f3a8b7b01f4d31720355efc976809689b",
+      "inputs_sha256": "b5e693b0a7e625b1b59cd9480b9ac9b48367ef54179235d186eb44c66e75113e"
+    }
+  },
+  {
     "id": "script-dispatch-echelon-esra-applyimpulse",
     "size": 100,
     "offset": 3209376,
@@ -6941,6 +7883,120 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "aesra-exec-get-focus-30fb30",
+    "offset": 3210032,
+    "size": 109,
+    "inputs": [
+      "src/campaign/game/ai/sra_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/sra.h"
+    ],
+    "rebuilt_symbol": "?execGetFocus@AESRA@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sra_methods_71.obj src/campaign/game/ai/sra_methods.cpp",
+    "identification": "AESRA::execGetFocus: script native. What a character looks at while it uses the place.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5ff59d009b0aa25cb4f5d0476a3f23e673ab4f0ef9d9f947608b42a71460e4c8",
+      "inputs_sha256": "fdece6f04035f91ee99f109285fa3e3687bb91a17b6f7ef1b7a05d7248d0bd9f"
+    }
+  },
+  {
+    "id": "aesra-exec-anim-notify-30fba0",
+    "offset": 3210144,
+    "size": 75,
+    "inputs": [
+      "src/campaign/game/ai/sra_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/game/ai/ai_controller.h",
+      "src/campaign/math/bspline.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/ai/sra.h"
+    ],
+    "rebuilt_symbol": "?execAnimNotify@AESRA@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sra_methods_71.obj src/campaign/game/ai/sra_methods.cpp",
+    "identification": "AESRA::execAnimNotify: script native. An animation has reached a mark. Nothing happens.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5dfd3f0b1a43392bf1dc8e39d3846ff5eda173e88044900514259acb61c0144c",
+      "inputs_sha256": "c0325ca9ccf50281b750acf6aff790122ed839877d6050ad83f6a0f989571efb"
     }
   },
   {
@@ -7060,7 +8116,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -7095,7 +8151,7 @@
     "identification": "Native class factory at RVA 0x30fc90; its allocation tag and reflected class name identify AESRA. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "0ae29c65fd17af8a3a7b35e6ba85c9b7a93cc1b6139b4f174cd068b9d7c54db2",
-      "inputs_sha256": "4a3121928fb3a50d23e260e765d585fd3eb89c482e9998d74ab4b4567289eb01"
+      "inputs_sha256": "0551d7b723644ffe0b6195d8fb396ed0048345202a06593ace11867c1dea45d4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

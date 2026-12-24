@@ -1,8 +1,8 @@
 // canvas_natives.cpp -- Campaign natives: canvas drawing and object lookup
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "../actor/actor.h"
+#include "../core/containers_partial.h"
+#include "../actor/actor_partial.h"
 #include "canvas.h"
 
 // UObject::execFindObject

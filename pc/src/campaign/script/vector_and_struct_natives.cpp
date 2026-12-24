@@ -1,9 +1,9 @@
 // vector_and_struct_natives.cpp -- Campaign natives: vector and rotator division, struct
 // comparison, string conversion
-#include "script_frame.h"
+#include "script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "../object/field.h"
+#include "../core/containers_partial.h"
+#include "../object/field_partial.h"
 
 // UObject::execDivide_VectorFloat
 // The release build compiles out the divide-by-zero script warning.

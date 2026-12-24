@@ -1,7 +1,5 @@
 // client_move.cpp -- the client moves the player, then tells the server
-
 #include "client_move_layout.h"
-#include "../../math/core_math.h"
 
 // SBase.SPlayerController.MyReplicateMove: moves the pawn at once. What the server has to know of
 // it waits until there is enough of it for the connection.
@@ -68,33 +66,4 @@ void EscapeNative(PlayerNative);
 void Driver_ReplicateMove()
 {
     EscapeNative(&ASPlayerController::execMyReplicateMove);
-}
-
-// MoveOnServer takes the time before the button here, against game/player/splayer_moves.h: only
-// then does its caller read the button before it pushes the time, as retail does.
-//
-// The bodies are those of 0x1ac370, 0x40570, 0x405a0, 0x40600 and 0x40630. Never a unit.
-
-// The link reads the functions below as context. Other sources record them.
-
-// Moves the pawn for one step of the client's movement, then rounds its acceleration the way the
-// network does. Name invented.
-void ASPlayerController::MoveOnServer(FLOAT DeltaTime, BYTE bNewJump, FVector NewAccel)
-{
-    bPressedJump = bNewJump;
-    eventScriptMyProcessMove(DeltaTime, NewAccel);
-    if (Pawn) {
-        Pawn->Acceleration.X = (INT)Pawn->Acceleration.X * 10 * .1f;
-        Pawn->Acceleration.Y = (INT)Pawn->Acceleration.Y * 10 * .1f;
-        Pawn->Acceleration.Z = (INT)Pawn->Acceleration.Z * 10 * .1f;
-        if (Pawn->Physics != PHYS_None)
-            Pawn->performPhysics(DeltaTime);
-    }
-}
-
-// Keeps a copy of the inline operator in this object. The link takes the first copy it meets.
-void ScaleElsewhere(FVector (FVector::*)(FLOAT) const);
-void KeepVectorScale()
-{
-    ScaleElsewhere(&FVector::operator*);
 }

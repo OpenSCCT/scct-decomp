@@ -1,107 +1,195 @@
-// containers.h -- the engine's allocator interface, dynamic array and string
-#ifndef UNREAL_CONTAINERS_H
-#define UNREAL_CONTAINERS_H
+// containers.h -- the engine's dynamic arrays and strings
+#ifndef CAMPAIGN_CORE_CONTAINERS_H
+#define CAMPAIGN_CORE_CONTAINERS_H
 
 #include "../../unreal_types.h"
+#include "../math/core_math.h"
+#include "app_memory.h"
+#include "archive.h"
+#include "app_strings.h"
+#include "memory_allocator.h"
 
-#ifdef SCCT_VERSUS
-#ifndef VERSUS_ARRAYS_H
+class AABTObject;
+class FArchive;
+struct FName;
+class UObject;
+struct AnalogTrack;
+struct FNameEntry;
 
-// The untyped storage of every dynamic array.
-class FArray {
+inline void *operator new(unsigned int, void *Place) { return Place; }
+
+// Names the constructors that leave an object as it is. The name of the constant is invented.
+enum ENoInit { E_NoInit };
+
+// The tag of an array's allocations: it names the element type where the original told the program its
+// name. The texts are the binary's, the name of the template is invented.
+template<class T> struct TArrayTag { static const TCHAR *Text() { return L"FArray"; } };
+#define DECLARE_ARRAY_TAG(Type, Name) \
+    template<> struct TArrayTag<Type> { static const TCHAR *Text() { return Name; } };
+DECLARE_ARRAY_TAG(BYTE, L"FArray::BYTE")
+DECLARE_ARRAY_TAG(_WORD, L"FArray::_WORD")
+DECLARE_ARRAY_TAG(INT, L"FArray::INT")
+DECLARE_ARRAY_TAG(DWORD, L"FArray::DWORD")
+DECLARE_ARRAY_TAG(unsigned __int64, L"FArray::QWORD")
+DECLARE_ARRAY_TAG(ANSICHAR, L"FArray::ANSICHAR")
+DECLARE_ARRAY_TAG(FVector, L"FArray::FVector")
+DECLARE_ARRAY_TAG(FName, L"FArray::FName")
+DECLARE_ARRAY_TAG(FNameEntry *, L"FArray::FNameEntry*")
+DECLARE_ARRAY_TAG(UObject *, L"FArray::UObject*")
+DECLARE_ARRAY_TAG(AABTObject *, L"FArray::AABTObject*")
+DECLARE_ARRAY_TAG(AnalogTrack, L"FArray::AnalogTrack")
+
+// The storage of an array of T. Every function takes the element size, although each element type has
+// functions of its own: retail keeps 422 copies of Remove that differ in the tag alone or not at all.
+// The name of the template is invented.
+template<class T> class TArrayStorage {
 public:
     void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
+    INT ArrayNum;
+    INT ArrayMax;
 
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-
-    void Insert(INT Index, INT Count, INT ElementSize);
-    void Remove(INT Index, INT Count, INT ElementSize);
-};
-
-// A dynamic array of T. Its destructor removes the elements, then frees the storage. The
-// Versus executable keeps the destructors out of line.
-template<class T> class TArray : public FArray {
-public:
-    ~TArray();
-};
-
-extern const TCHAR GEmptyString[];
-
-// A dynamic string: an array of TCHAR that includes the terminating zero.
-class FString : public TArray<TCHAR> {
-public:
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : GEmptyString; }
-    FString() {}
-    FString(const FString &Other);
-    FString(const ANSICHAR *In);
-    UBOOL operator==(const FString &Other) const;
-    UBOOL operator!=(const FString &Other) const;
-    ~FString();
-    FString &operator=(const FString &Other);
-    static FString __cdecl Printf(const TCHAR *Fmt, ...);
-};
-
-#endif // VERSUS_ARRAYS_H
-
-#else // Campaign
-
-#include "../../unreal_math.h"
-
-extern "C" void *__cdecl _alloca(unsigned int Size);
-extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
-#pragma intrinsic(memset)
-
-// Stack storage that lasts until the calling function returns.
-#define appAlloca(size) ((size == 0) ? 0 : _alloca((size + 7) & ~7))
-
-// appMemzero
-inline void appMemzero(void *Dest, INT Count)
-{
-    memset(Dest, 0, Count);
-}
-
-// The engine's allocator: 7 virtual functions; the units use Realloc and Free.
-class FMalloc {
-public:
-    virtual void *Malloc(DWORD Count, const TCHAR *Tag);
-    virtual void *Realloc(void *Original, DWORD Count, const TCHAR *Tag);
-    virtual void Free(void *Original);
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-};
-
-extern FMalloc *GMalloc;
-
-// The untyped storage of every dynamic array.
-class FArray {
-public:
-    void *Data;
-    INT   ArrayNum;
-    INT   ArrayMax;
-
-    FArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    ~FArray()
+    TArrayStorage() : Data(0), ArrayNum(0), ArrayMax(0) {}
+    TArrayStorage(ENoInit) {}
+    TArrayStorage(INT InNum, INT ElementSize) : Data(0), ArrayNum(InNum), ArrayMax(InNum) { Realloc(ElementSize); }
+    ~TArrayStorage()
     {
         if (Data)
             GMalloc->Free(Data);
         Data = 0;
         ArrayNum = ArrayMax = 0;
     }
-    void Remove(INT Index, INT Count, INT ElementSize);
-    void Realloc(INT ElementSize);
+
     INT Num() const { return ArrayNum; }
+    void Realloc(INT ElementSize)
+    {
+        Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, TArrayTag<T>::Text());
+    }
+    INT Add(INT Count, INT ElementSize)
+    {
+        INT Index = ArrayNum;
+        ArrayNum += Count;
+        if (ArrayNum > ArrayMax) {
+            ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 2;
+            Realloc(ElementSize);
+        }
+        return Index;
+    }
+    INT AddZeroed(INT ElementSize, INT Count)
+    {
+        INT Index = Add(Count, ElementSize);
+        appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
+        return Index;
+    }
+    void Insert(INT Index, INT Count, INT ElementSize)
+    {
+        INT OldNum = Add(Count, ElementSize);
+        appMemmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
+                   (OldNum - Index) * ElementSize);
+    }
+    void Remove(INT Index, INT Count, INT ElementSize)
+    {
+        if (Count) {
+            appMemmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
+                       (ArrayNum - Index - Count) * ElementSize);
+            ArrayNum -= Count;
+            if ((3 * ArrayNum < 2 * ArrayMax || (ArrayMax - ArrayNum) * ElementSize >= 16384)
+                && (ArrayMax - ArrayNum > 64 || ArrayNum == 0)) {
+                ArrayMax = ArrayNum;
+                Realloc(ElementSize);
+            }
+        }
+    }
+    void Empty(INT ElementSize, INT Slack = 0)
+    {
+        ArrayNum = 0;
+        ArrayMax = Slack;
+        Realloc(ElementSize);
+    }
+    void Shrink(INT ElementSize)
+    {
+        if (ArrayMax != ArrayNum) {
+            ArrayMax = ArrayNum;
+            Realloc(ElementSize);
+        }
+    }
+};
+
+// An array whose element type the code does not know, as the script machine handles them.
+class FArray : public TArrayStorage<void> {
+public:
+    FArray() {}
 };
 
 // A dynamic array of T.
-template<class T> class TArray : public FArray {
+template<class T> class TArray : public TArrayStorage<T> {
 public:
-    ~TArray() { Remove(0, ArrayNum, sizeof(T)); }
+    TArray() {}
+    TArray(ENoInit) : TArrayStorage<T>(E_NoInit) {}
+    TArray(INT InNum) : TArrayStorage<T>(InNum, sizeof(T)) {}
+    TArray(const TArray &Other) : TArrayStorage<T>(Other.ArrayNum, sizeof(T))
+    {
+        ArrayNum = 0;
+        for (INT i = 0; i < Other.ArrayNum; i++)
+            new (*this) T(Other(i));
+    }
+    ~TArray() { Remove(0, ArrayNum); }
+    TArray &operator=(const TArray &Other)
+    {
+        if (this != &Other) {
+            Empty(Other.ArrayNum);
+            for (INT i = 0; i < Other.ArrayNum; i++)
+                new (*this) T(Other(i));
+        }
+        return *this;
+    }
+
     T &operator()(INT i) { return ((T *)Data)[i]; }
-    T &Last() { return ((T *)Data)[ArrayNum - 1]; }
+    const T &operator()(INT i) const { return ((T *)Data)[i]; }
+    T &Last(INT Count = 0) { return ((T *)Data)[ArrayNum - Count - 1]; }
+    T Pop()
+    {
+        T Result = ((T *)Data)[ArrayNum - 1];
+        Remove(ArrayNum - 1);
+        return Result;
+    }
+    UBOOL IsValidIndex(INT Index) const { return Index >= 0 && Index < ArrayNum; }
+
+    // These change the number of elements and construct nothing.
+    INT Add(INT Count = 1) { return TArrayStorage<T>::Add(Count, sizeof(T)); }
+    INT AddZeroed(INT Count = 1) { return TArrayStorage<T>::AddZeroed(sizeof(T), Count); }
+    void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
+    void Insert(INT Index, INT Count = 1) { TArrayStorage<T>::Insert(Index, Count, sizeof(T)); }
+
+    void Remove(INT Index, INT Count = 1)
+    {
+        for (INT i = Index; i < Index + Count; i++)
+            (&(*this)(i))->~T();
+        TArrayStorage<T>::Remove(Index, Count, sizeof(T));
+    }
+    void Empty(INT Slack = 0);
+    void Shrink() { TArrayStorage<T>::Shrink(sizeof(T)); }
+
+    INT AddItem(const T &Item)
+    {
+        INT Index = Add();
+        (*this)(Index) = Item;
+        return Index;
+    }
+    INT AddUniqueItem(const T &Item)
+    {
+        for (INT Index = 0; Index < ArrayNum; Index++)
+            if ((*this)(Index) == Item)
+                return Index;
+        return AddItem(Item);
+    }
+    INT RemoveItem(const T &Item)
+    {
+        INT OldNum = ArrayNum;
+        for (INT Index = 0; Index < ArrayNum; Index++)
+            if ((*this)(Index) == Item)
+                Remove(Index--);
+        return OldNum - ArrayNum;
+    }
     // Whether Item is in the array; Index receives the position of its first copy.
     UBOOL FindItem(const T &Item, INT &Index) const
     {
@@ -110,65 +198,239 @@ public:
                 return 1;
         return 0;
     }
-    // Appends Count zeroed elements; returns the index of the first.
-    INT AddZeroed(INT Count = 1)
+    INT FindItemIndex(const T &Item) const
+    {
+        for (INT Index = 0; Index < ArrayNum; Index++)
+            if ((*this)(Index) == Item)
+                return Index;
+        return -1;
+    }
+};
+
+// Not inline: retail keeps a copy for every element type.
+template<class T> void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    TArrayStorage<T>::Empty(sizeof(T), Slack);
+}
+
+// An array that keeps no capacity: every change of its size allocates. The name FSArray comes from the engine's
+// error texts and the tag of its allocations.
+class FSArray {
+public:
+    void *Data;
+    INT ArrayNum;
+
+    FSArray() : Data(0), ArrayNum(0) {}
+    FSArray(ENoInit) {}
+    ~FSArray()
+    {
+        if (Data)
+            GMalloc->Free(Data);
+        Data = 0;
+        ArrayNum = 0;
+    }
+
+    INT Num() const { return ArrayNum; }
+    void Realloc(INT ElementSize);                          // 0x3cb3c0
+    INT Add(INT Count, INT ElementSize)
     {
         INT Index = ArrayNum;
         ArrayNum += Count;
-        Realloc(sizeof(T));
-        appMemzero((T *)Data + Index, Count * sizeof(T));
+        Realloc(ElementSize);
+        return Index;
+    }
+    INT AddZeroed(INT ElementSize, INT Count)
+    {
+        INT Index = Add(Count, ElementSize);
+        appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
+        return Index;
+    }
+    void Empty()
+    {
+        ArrayNum = 0;
+        if (Data)
+            GMalloc->Free(Data);
+        Data = 0;
+    }
+};
+
+// An array of T without capacity.
+template<class T> class TSArray : public FSArray {
+public:
+    TSArray() {}
+    TSArray(ENoInit) : FSArray(E_NoInit) {}
+
+    using FSArray::Empty;
+    void Empty(INT Slack);                  // the parameter is not used
+    T &operator()(INT i) { return ((T *)Data)[i]; }
+    const T &operator()(INT i) const { return ((T *)Data)[i]; }
+    INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
+    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
+    INT AddItem(const T &Item)
+    {
+        INT Index = Add();
+        (*this)(Index) = Item;
         return Index;
     }
 };
 
-INT appGetVarArgs(TCHAR *Dest, INT Count, const TCHAR *&Fmt);
-#define GET_VARARGS(Msg, Len, Fmt) appGetVarArgs(Msg, Len, Fmt)
+template<class T> void TSArray<T>::Empty(INT)
+{
+    ArrayNum = 0;
+    if (Data)
+        GMalloc->Free(Data);
+    Data = 0;
+}
 
-// A dynamic string: an array of TCHAR that includes the terminating zero.
+// Constructs an element at the end of an array. The one for TArray is not inline in retail.
+template<class T> inline void *operator new(unsigned int, TSArray<T> &Array)
+{
+    INT Index = Array.FSArray::Add(1, sizeof(T));
+    return &Array(Index);
+}
+template<class T> void *operator new(unsigned int, TArray<T> &Array)
+{
+    INT Index = Array.TArrayStorage<T>::Add(1, sizeof(T));
+    return &Array(Index);
+}
+
+// An array member that the class defaults have already filled when the constructor runs.
+template<class T> class TArrayNoInit : public TArray<T> {
+public:
+    TArrayNoInit() : TArray<T>(E_NoInit) {}
+    TArrayNoInit &operator=(const TArrayNoInit &Other)
+    {
+        TArray<T>::operator=(Other);
+        return *this;
+    }
+};
+
+// What the editor uses to undo changes. The names are invented; the game leaves GUndoBuffer empty.
+typedef void (*ElementSerializer)(FArchive &Ar, void *Element);
+typedef void (*ElementDestructor)(void *Element);
+
+class FUndoBuffer {
+public:
+    virtual void SaveObject(UObject *Object);                       // 0
+    // Change is 1 for new elements, 0 for changed ones and -1 for elements that go away.
+    virtual void SaveArray(UObject *Owner, FArray *Array, INT Index, INT Count, INT Change, INT ElementSize,
+                           ElementSerializer Serializer, ElementDestructor Destructor);     // 1
+};
+
+extern FUndoBuffer *GUndoBuffer;        // 0x11230560
+
+// An array that knows the object it belongs to, so that the editor can undo its changes.
+template<class T> class TTransArray : public TArray<T> {
+public:
+    UObject *Owner;
+
+    TTransArray(UObject *InOwner, INT InNum = 0) : TArray<T>(InNum), Owner(InOwner) {}
+
+    INT Add(INT Count = 1);
+    void Empty(INT Slack = 0);
+
+private:
+    static void SerializeItem(FArchive &Ar, void *Element) { Ar << *(T *)Element; }
+    static void DestructItem(void *Element) { ((T *)Element)->~T(); }
+};
+
+template<class T> INT TTransArray<T>::Add(INT Count)
+{
+    INT Index = TArray<T>::Add(Count);
+    if (GUndoBuffer)
+        GUndoBuffer->SaveArray(Owner, (FArray *)this, Index, Count, 1, sizeof(T), SerializeItem, DestructItem);
+    return Index;
+}
+
+template<class T> void TTransArray<T>::Empty(INT Slack)
+{
+    if (GUndoBuffer)
+        GUndoBuffer->SaveArray(Owner, (FArray *)this, 0, ArrayNum, -1, sizeof(T), SerializeItem, DestructItem);
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    TArrayStorage<T>::Empty(sizeof(T), Slack);
+}
+
+// A dynamic string: an array of characters that includes the terminating zero.
 class FString : public TArray<TCHAR> {
 public:
     FString() {}
-    FString(const FString &Other);
-    FString(const TCHAR *In);
-    FString(INT InCount, const TCHAR *InSrc);
-    ~FString()
+    FString(ENoInit) : TArray<TCHAR>(E_NoInit) {}
+    FString(const FString &Other) : TArray<TCHAR>(Other.ArrayNum)       // 0xb9a0
     {
-        ArrayNum = 0;
-        ArrayMax = 0;
-        Data = GMalloc->Realloc(Data, 0, (const TCHAR *)L"FArray::_WORD");
+        if (ArrayNum)
+            appMemcpy(Data, Other.Data, ArrayNum * sizeof(TCHAR));
     }
-    FString &operator=(const TCHAR *Other);
-    FString &operator=(const FString &Other);
-    FString operator+(const TCHAR *Str) const;
-    FString operator+(const FString &Str) const { return operator+(*Str); }
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : (const TCHAR *)L""; }
+    FString(const TCHAR *In);                                           // 0xba00, always a call
+    FString(INT InCount, const TCHAR *InSrc) : TArray<TCHAR>(InCount ? InCount + 1 : 0)
+    {
+        if (ArrayNum)
+            appStrncpy(&(*this)(0), InSrc, InCount + 1);
+    }
+    ~FString() { Empty(); }                                             // 0xba70
+    FString &operator=(const TCHAR *Other)
+    {
+        if (&(*this)(0) != Other) {
+            ArrayNum = ArrayMax = *Other ? appStrlen(Other) + 1 : 0;
+            Realloc(sizeof(TCHAR));
+            if (ArrayNum)
+                appMemcpy(&(*this)(0), Other, ArrayNum * sizeof(TCHAR));
+        }
+        return *this;
+    }
+    FString &operator=(const FString &Other)
+    {
+        if (this != &Other) {
+            ArrayNum = ArrayMax = Other.Num();
+            Realloc(sizeof(TCHAR));
+            if (ArrayNum)
+                appMemcpy(&(*this)(0), *Other, ArrayNum * sizeof(TCHAR));
+        }
+        return *this;
+    }
+
+    void Empty() { TArrayStorage<TCHAR>::Empty(sizeof(TCHAR)); }
+    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
-    FString Caps() const;
+
+    UBOOL operator==(const TCHAR *Other) const { return appStricmp(**this, Other) == 0; }
+    UBOOL operator==(const FString &Other) const { return appStricmp(**this, *Other) == 0; }
+    UBOOL operator!=(const TCHAR *Other) const { return appStricmp(**this, Other) != 0; }
+    UBOOL operator!=(const FString &Other) const { return appStricmp(**this, *Other) != 0; }
+
+    FString &operator+=(const TCHAR *Str);
+    FString &operator+=(const FString &Str) { return operator+=(*Str); }
+    FString operator+(const TCHAR *Str) const;
+    FString operator+(const FString &Str) const;
+    // Joins of two parts of a path, with one backslash between them.
+    FString &operator*=(const TCHAR *Str);                      // 0x1c190
+    FString operator*(const TCHAR *Str) const;                  // 0x1c110
+    FString operator*(const FString &Str) const;                // 0x1c1d0
+
+    FString Caps() const;                                   // 0x1d6950
     FString Left(INT Count) const { return FString(Clamp(Count, 0, Len()), **this); }
     FString Right(INT Count) const { return FString(**this + Len() - Clamp(Count, 0, Len())); }
-    FString Mid(INT Start, INT Count = 0x7fffffff) const
-    {
-        DWORD End = Start + Count;
-        Start = Clamp((DWORD)Start, (DWORD)0, (DWORD)Len());
-        End = Clamp((DWORD)End, (DWORD)Start, (DWORD)Len());
-        return FString(End - Start, **this + Start);
-    }
-    INT InStr(const TCHAR *SubStr, UBOOL Right = 0) const;
-    static FString Printf(const TCHAR *Fmt, ...);
+    FString Mid(INT Start, INT Count = 0x7fffffff) const;   // 0xc960
+    INT InStr(const TCHAR *SubStr, UBOOL Right = 0) const;  // 0x7d10
+    static FString Printf(const TCHAR *Fmt, ...);           // 0x3ce920
 };
 
-INT appAtoi(const TCHAR *Str);
-FLOAT appAtof(const TCHAR *Str);
-INT appStrcmp(const TCHAR *A, const TCHAR *B);
-INT appStricmp(const TCHAR *A, const TCHAR *B);
-const TCHAR *appStrstr(const TCHAR *String, const TCHAR *Find);
-TCHAR *appFromAnsi(const ANSICHAR *Str);
-TCHAR *appFromUnicode(const TCHAR *Str);
-void appClipboardCopy(const TCHAR *Str);
+// A string member that the class defaults have already filled when the constructor runs.
+class FStringNoInit : public FString {
+public:
+    FStringNoInit() : FString(E_NoInit) {}
+    FStringNoInit &operator=(const TCHAR *Other)
+    {
+        FString::operator=(Other);
+        return *this;
+    }
+    FStringNoInit &operator=(const FString &Other)
+    {
+        FString::operator=(Other);
+        return *this;
+    }
+};
 
-extern TCHAR GTrue[];           // "True"
-extern TCHAR GFalse[];          // "False"
-
-#endif // SCCT_VERSUS
-
-#endif // UNREAL_CONTAINERS_H
+#endif // CAMPAIGN_CORE_CONTAINERS_H

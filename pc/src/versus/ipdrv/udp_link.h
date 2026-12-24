@@ -5,7 +5,6 @@
 #ifndef VERSUS_IPDRV_UDP_LINK_H
 #define VERSUS_IPDRV_UDP_LINK_H
 
-#include "ip_addr.h"
 #include "ipdrv_sockets.h"
 #include "../core/name.h"
 #include "../actor/actor_types.h"
@@ -41,6 +40,11 @@ public:
     BYTE        unk_28[0x1a4 - 0x28];
     ALevelInfo *Level;              // +0x1a4
     BYTE        unk_1a8[0x2f8 - 0x1a8];
+};
+
+struct FIpAddr {
+    INT Addr;
+    INT Port;
 };
 
 class AInternetLink : public AActor {

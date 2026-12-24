@@ -120,7 +120,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -155,7 +155,7 @@
     "identification": "Native class factory at RVA 0x3107e0; its allocation tag and reflected class name identify AEWallHit. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "31e04ff46f149e3a5aa07c33b183f36f5202cf4bd977e67919efdbffbddd90c8",
-      "inputs_sha256": "d607e37cb6816e016c56e6c9365ef8cff35328d83652a5bfbe727554ed13e367"
+      "inputs_sha256": "5f8a28303c78f1e494b5cfeb0191fee1825f1a4d0f620cd60604b6f0ff848cff"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -270,6 +270,236 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "a-echelon-game-info-exec-add-player-in-zones-310c30",
+    "offset": 3214384,
+    "size": 240,
+    "inputs": [
+      "src/campaign/game/mission/echelon_game_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?execAddPlayerInZones@AEchelonGameInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_game_info_methods_71.obj src/campaign/game/mission/echelon_game_info_methods.cpp",
+    "identification": "AEchelonGameInfo::execAddPlayerInZones: script native. Switches on the zones in which a player begins.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EnableZone@AEAIZone@@QAEXHPAVAPawn@@@Z": {
+        "va": 278512752,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "15d74b949d93433de5860d975742d2379bf45f01786baa4fa4021836b61370de",
+      "inputs_sha256": "a523da6e4dc66b9743b3dbca7e039ce186201e3848c2397125e3e20f547e9e2c"
+    }
+  },
+  {
+    "id": "a-echelon-game-info-exec-get-key-binding-310d20",
+    "offset": 3214624,
+    "size": 187,
+    "inputs": [
+      "src/campaign/game/mission/echelon_game_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?execGetKeyBinding@AEchelonGameInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_game_info_methods_71.obj src/campaign/game/mission/echelon_game_info_methods.cpp",
+    "identification": "AEchelonGameInfo::execGetKeyBinding: script native. The key that a name means.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetKeyBinding@AEchelonGameInfo@@SA?AW4eKEY_BIND@@PBG@Z": {
+        "va": 281086048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
+        "va": 277903120,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "aeec7e98ad0eff6b1186312c81541338516e5ebda89dae157ee70be3f4e7965b",
+      "inputs_sha256": "bed68917885ecda1fe48a16b69956be2f44e55ac0d17bcfa610c5a73cbac05ff"
+    }
+  },
+  {
+    "id": "a-echelon-game-info-exec-get-string-binding-310fe0",
+    "offset": 3215328,
+    "size": 186,
+    "inputs": [
+      "src/campaign/game/mission/echelon_game_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/actor/info_points.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/game/mission/echelon_game_info.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/game/echelon_enums.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?execGetStringBinding@AEchelonGameInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_game_info_methods_71.obj src/campaign/game/mission/echelon_game_info_methods.cpp",
+    "identification": "AEchelonGameInfo::execGetStringBinding: script native. The name of a key.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetStringBinding@AEchelonGameInfo@@SA?AVFString@@W4eKEY_BIND@@@Z": {
+        "va": 281087456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@ABV0@@Z": {
+        "va": 277911520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
+        "va": 277903120,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a3123c4bac58c9aa130a0cb9306a9e7e1b8346c01a47710aba16ec0f4510c3ee",
+      "inputs_sha256": "0ba88752eda8d652d66f26db6ba211041e472a60e9d44c088d2668a584b20785"
     }
   },
   {
@@ -409,7 +639,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -444,7 +674,7 @@
     "identification": "Native class factory at RVA 0x311180; its allocation tag and reflected class name identify AEchelonGameInfo. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "01f347943c10c1272e3153ca8540faa72ec24c95cdbbe107456afdd7fef1ada2",
-      "inputs_sha256": "083f8739ccf0131a45a30ea668472a8138fcb64f9be724c708947c12f73360be"
+      "inputs_sha256": "9812dbd2c41aeabe6ddb927693ec7603690db2555b5e93a9c2ed51fae2ddb585"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -462,7 +692,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -478,7 +708,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "a353c1ea92d187e0104f889e504011a42a3a355a32bd04b86b8853ddf48f83ea"
+      "inputs_sha256": "3b4e41d0941c9a860ff32665f3523ac597f04cbf8a36400574f6d2d66764ae84"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -660,7 +890,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -683,7 +913,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x3116b0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x31182b, 0x31186b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "06b387d74a1f91ad41456b5ce0d88f8eb31924d31eb3aa585c73de451216dc34",
-      "inputs_sha256": "abb6f21c3c86aaf8a10c4b7e3d0ef458913e9dbcae687569d559668a79f33968"
+      "inputs_sha256": "dec125fc448eca981eb4541d802af28aef2d937417e6fcedfb9b1bac1ad8947e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -735,7 +965,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -754,7 +984,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x311820, 0x311858). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x3116b0. Removes every element with stride 44 and releases remaining storage.",
     "match": {
       "bytes_sha256": "7b7e73f6338fea047f10520a3d9744b41091309c99daf1adcda5adbc948ddf8c",
-      "inputs_sha256": "369f2f480259e67e1f712fef727bf1ee6723f9f364ea74f6b3883a2ff0131cd7"
+      "inputs_sha256": "0f9186e3086c4c3b6042e7c29bddc37251f2615e27b5af49aafbee78971a0685"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -774,7 +1004,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -793,7 +1023,7 @@
     "identification": "Complete stock array destructor at RVA 0x311860, called from decoded game code at RVA 0x3118f4. Removes every element with stride 44 and releases remaining storage.",
     "match": {
       "bytes_sha256": "c5f08ea02812d68db1fe8d25293f44f58e0ae5851f09a97d411dc7fc39314125",
-      "inputs_sha256": "41f5c82f9252b62e93551a492f1ca6c508284f283594a129a6d1f6bdcaff3c62"
+      "inputs_sha256": "e7bf36831169e019cb4449fc83448c882130a81d58e4f378230c79b382a14e0a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -929,7 +1159,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -964,7 +1194,7 @@
     "identification": "Native class factory at RVA 0x311960; its allocation tag and reflected class name identify AEZoneInfo. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "998ad7343725daf571a3e3d597eed23ccf49b4513bdc5da6fb05235ecc8deee9",
-      "inputs_sha256": "7f76483e0f1cc5a348613a8b039cd1f9954360a72f17b120acbfce583637d839"
+      "inputs_sha256": "52c107d4824834807503a475c494e5abdb32482da9d0d58d0cd34af58ae182d1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1006,7 +1236,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1022,7 +1252,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "34fd3513ebc25948dde31c4006a663e752ac111ece51633bf12d6b6abc43dd0e"
+      "inputs_sha256": "89b70a63a83e4e65736f88f9c975d5ffbe13e1b00b51698c32c7d6bd59fd2ab7"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1198,7 +1428,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1214,7 +1444,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "8d338cfe20e6fca37afa666ac6649bb5c066c2367fd3082326d3067e3f6f5bf3"
+      "inputs_sha256": "e3011d7ae76e2831c06561a372d4b743d68bd48cb473903b657655ef3a23138a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1232,7 +1462,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1248,7 +1478,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "ec42c58ff6fd94c7d8d5dbd82cf1ee3c8217fc0c10c4fda230a4505367fac846"
+      "inputs_sha256": "5f178c3bfa79f353a362acfb640b78a542793588daf9a7b07f6387400c50f4eb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1266,7 +1496,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1282,7 +1512,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "63537b792d82877a0e3f8b834ff0b4d620dd92950399b5362aaff8c7674558f6"
+      "inputs_sha256": "491a3416a29d36a7401adaadded9e38cc9331f731d7604d9e63a10ddd4e9a564"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1300,7 +1530,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1316,7 +1546,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "4d7aeb2743a3620c700d6c3120b14673e80a1813c844bb7c72029cba03d838d3"
+      "inputs_sha256": "4ecd7fe78747b7bf2a1c69a2c4434419b0741000596f92eda40ba2bcc7ac13ad"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1334,7 +1564,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1350,7 +1580,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "ac18cd156258dcaf66a5fa7a1f585ef43b3ed668c0707935eadc9a87ca39d361"
+      "inputs_sha256": "fb9764a7cc929bb95172d96b2e8042c9802fd38f7329f053e57a34760dabeb09"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1368,7 +1598,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1384,7 +1614,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "b401c8ee2bca4cf374f50d2a3981380f7a250fa28877608e53c526300d2ddfa9"
+      "inputs_sha256": "7fcee61daeb91981b9119d2762ec5793f2cb80644c09c6c6b29168989d36e3c5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1402,7 +1632,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1418,7 +1648,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "1b3402f9df7cb2d5bf61b3f8409140742b07b5447003294b12272c6cea0f1ba3"
+      "inputs_sha256": "0b9624bb0cf90b4e88453c5c39ef8dbf2b825cabf2f5ade62010a36ae366e875"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1436,7 +1666,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1452,7 +1682,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "3b1d13baac25472ba1bd47ca86adf8cf467686c3e296c22d6bd7119a680019c8"
+      "inputs_sha256": "27a1b90b213ae33d3452419d9f676f432b3f85c3f55090f5d7ca13d76fc6fb01"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1544,6 +1774,314 @@
     }
   },
   {
+    "id": "a-echelon-level-info-exec-is-ladder-locked-3121a0",
+    "offset": 3219872,
+    "size": 150,
+    "inputs": [
+      "src/campaign/game/mission/echelon_level_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/hud/map_system.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/mission/global_mission_manager.h",
+      "src/campaign/game/mission/zone_info.h"
+    ],
+    "rebuilt_symbol": "?execIsLadderLocked@AEchelonLevelInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_level_info_methods_71.obj src/campaign/game/mission/echelon_level_info_methods.cpp",
+    "identification": "AEchelonLevelInfo::execIsLadderLocked: script native. Whether anybody keeps a ladder for himself.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLadderLock@AEchelonLevelInfo@@QAE?AUFSLadderLock@@H@Z": {
+        "va": 281092400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "55e535679ffae0a2748c44623a7cb97660c1692fd9bf7d6a2ed28f8554714da8",
+      "inputs_sha256": "ba4cd55a045f38ba4546c146d03fb0e3875c179e4c8dd02c13e5f7491ef30f47"
+    }
+  },
+  {
+    "id": "a-echelon-level-info-exec-is-ladder-locked-by-312240",
+    "offset": 3220032,
+    "size": 153,
+    "inputs": [
+      "src/campaign/game/mission/echelon_level_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/hud/map_system.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/mission/global_mission_manager.h",
+      "src/campaign/game/mission/zone_info.h"
+    ],
+    "rebuilt_symbol": "?execIsLadderLockedBy@AEchelonLevelInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_level_info_methods_71.obj src/campaign/game/mission/echelon_level_info_methods.cpp",
+    "identification": "AEchelonLevelInfo::execIsLadderLockedBy: script native. Whether a character keeps a ladder for himself.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLadderLock@AEchelonLevelInfo@@QAE?AUFSLadderLock@@H@Z": {
+        "va": 281092400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "83ff10df48fcb5e6c1f9d1ee315ee6a0a37306d404448812882c9c9941deae63",
+      "inputs_sha256": "ef3f0907e8aae574f28e9763480a9bfe768a4d7342b5c73c3a36eb8b6b9d2527"
+    }
+  },
+  {
+    "id": "a-echelon-level-info-exec-native-begin-play-312310",
+    "offset": 3220240,
+    "size": 144,
+    "inputs": [
+      "src/campaign/game/mission/echelon_level_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/hud/map_system.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/mission/global_mission_manager.h",
+      "src/campaign/game/mission/zone_info.h"
+    ],
+    "rebuilt_symbol": "?execNativeBeginPlay@AEchelonLevelInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_level_info_methods_71.obj src/campaign/game/mission/echelon_level_info_methods.cpp",
+    "identification": "AEchelonLevelInfo::execNativeBeginPlay: script native. Makes the manager of the missions.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UEGlobalMissionManager@@2PAVUClass@@A": {
+        "va": 287503312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@LFAGIDN@?$AAE?$AAc?$AAh?$AAe?$AAl?$AAo?$AAn?$AA?$AA@": {
+        "va": 285964944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUEGlobalMissionManager@UEGlobalMissionManager@@SAPAVUClass@@PBG@Z": {
+        "va": 281235264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUEGlobalMissionManager@UEGlobalMissionManager@@SAXXZ": {
+        "va": 281234128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GError@@3PAVFOutputDevice@@A": {
+        "va": 287082644,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@K1PAVFOutputDevice@@11@Z": {
+        "va": 281936800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UEGlobalMissionManager@@QAE@XZ": {
+        "va": 281234848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7f9fb0545c51c3547de6cb44c3e8dc6dfe07c20e5d22a68504baba233051d724",
+      "inputs_sha256": "d1dd50d49a4aef2b2d0c4530e2453e27a6f0ea6829a1ed71278995bee06e45e8"
+    }
+  },
+  {
+    "id": "a-echelon-level-info-exec-notify-visited-zone-3123e0",
+    "offset": 3220448,
+    "size": 98,
+    "inputs": [
+      "src/campaign/game/mission/echelon_level_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/hud/map_system.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/mission/global_mission_manager.h",
+      "src/campaign/game/mission/zone_info.h"
+    ],
+    "rebuilt_symbol": "?execNotifyVisitedZone@AEchelonLevelInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_level_info_methods_71.obj src/campaign/game/mission/echelon_level_info_methods.cpp",
+    "identification": "AEchelonLevelInfo::execNotifyVisitedZone: script native. Shows a zone on the map after a visit.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?NotifyVisitedZone@AE3DMapSystem@@QAEXPAVAEZoneInfo@@@Z": {
+        "va": 280848720,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "62790d67cef49e7c5d4c097d06a1810ef7068baaa9c9a8e4d940cdb36e30a533",
+      "inputs_sha256": "9f9cf1d097d78085690a8e485965af01bc83d14bd5a0a23e0f0e96b8b5ca10e1"
+    }
+  },
+  {
     "id": "campaign-leaf-312570",
     "offset": 3220848,
     "size": 45,
@@ -1565,6 +2103,73 @@
     "match": {
       "bytes_sha256": "f55f942eac3e30d1651ca3bf8b08178fbd4070a356ecf78eaf8e8c1f090613fe",
       "inputs_sha256": "6ef055154f18f80aae33080c2d7fa59562cc079d26ad6158cccae320356f5502"
+    }
+  },
+  {
+    "id": "a-echelon-level-info-exec-is-playing-online-312640",
+    "offset": 3221056,
+    "size": 87,
+    "inputs": [
+      "src/campaign/game/mission/echelon_level_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/hud/map_system.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/mission/global_mission_manager.h",
+      "src/campaign/game/mission/zone_info.h"
+    ],
+    "rebuilt_symbol": "?execIsPlayingOnline@AEchelonLevelInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_level_info_methods_71.obj src/campaign/game/mission/echelon_level_info_methods.cpp",
+    "identification": "AEchelonLevelInfo::execIsPlayingOnline: script native. Whether the game goes over a network.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "76fa0433fb7b6365d3e9f5272ede9267406ba01e5eb3139c0df130094ecc40ca",
+      "inputs_sha256": "b1dcb8fe4d13b01761ec8e1a774c0c99357679d26a393c9c80a482a9cbc1ef3e"
     }
   },
   {
@@ -2154,7 +2759,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2177,7 +2782,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x312c70, including RET. Incoming transfer decoded within analyzed function code at RVA 0x3136eb, 0x31489f. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "f21ecdac0bd191ff721c7664acd71ccd5594645654f5fa1ade1f662f7f2837ce",
-      "inputs_sha256": "192eaca09a5dc79484c954988291898eaaaff92fda9b2c166e8c1455f56f2350"
+      "inputs_sha256": "d54c9c9867a530b0fa6f657554d91682b19f1c216ae31321581ef0966b9e4c0e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2234,7 +2839,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2257,7 +2862,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x312d50, including RET. Incoming transfer decoded within analyzed function code at RVA 0x3168f2. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "212bf3587b787729e3e3c4e5fd3a3af2708f69ec7f50687e50a1cd24bfd152f2",
-      "inputs_sha256": "057c94c7fb2e04430a2cc5af9fb59a5a5c807c5c7e631bd125f071d67547be60"
+      "inputs_sha256": "933c05df9e0b373a06c83acce585e654e3d714e9d54158a115c416cd3a15f6e2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2277,7 +2882,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2300,7 +2905,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x312de0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x3139cb, 0x314b4b, 0x316c6d. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "59f4b3caec0fd9452d21c737d76c131271c94042b4d5cc655cad02a1ad53061d",
-      "inputs_sha256": "182c17bcad095018cb994654d4106f4d69ff8f2303f87a9fde99f32a85607930"
+      "inputs_sha256": "e678e6936fe7023e258dca1579e763524807607d8c242eb0ffa0081082fa3a4b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2320,7 +2925,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2343,7 +2948,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x312e70, including RET. Incoming transfer decoded within analyzed function code at RVA 0x315e2d. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "37451b5be7468e8d672bcee4dd101cc31c309a13c577ad18bdd5b6a21b992d8a",
-      "inputs_sha256": "fd5c760899c241449623930219fa60fedcb1359568e25ed5d7327b8d50458e0e"
+      "inputs_sha256": "768850966fd9c36559450ef8c3a8f259e36f4409ef958aa468b85b63f088022d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2363,7 +2968,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2386,7 +2991,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x312f00, including RET. Incoming transfer decoded within analyzed function code at RVA 0x313a0b, 0x314b8b, 0x316b7a. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "dd4a1fa5ab0f0a2aa0c3b11656b27ae76450ebe74c363f4169cc20109d5cbb2c",
-      "inputs_sha256": "8e87828c13387b3cd22b0b630d88c32ea9b805b21bbe0c08d9df9fcd64908f74"
+      "inputs_sha256": "84fd4cdc522759b7ba952e28f16a4eb033814b0708f5236f1b0ef39a0d7250aa"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2406,7 +3011,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2429,7 +3034,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x312f90, including RET. Incoming transfer decoded within analyzed function code at RVA 0x313a4b, 0x314bcb, 0x316b49. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "03c4e50d342aaf04844a05d5d884ef1f275472d487c2322cfa5c4c0fddef3541",
-      "inputs_sha256": "6f26b511eff0f5466a40966980d75cb458b7ff9a531de284ed1c572ed6a54d89"
+      "inputs_sha256": "aae995dbff6f04f1edc708f9f85043ade33ae457505765855c11bf9b05741c79"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2449,7 +3054,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2472,7 +3077,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x313020, including RET. Incoming transfer decoded within analyzed function code at RVA 0x313a8b, 0x314c0b, 0x316b18. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "4b11a835bb2c851098e6e54577b94799ab5f585b408934b2cdd0e147ea02093a",
-      "inputs_sha256": "e717fbce31afd5b5a2cded46fc99a7bb57057de4dd895466dd1372c81f268eba"
+      "inputs_sha256": "bd3c8773362df0ad463e8dc4df8c27dd81c65e038b9c74a4605c9190b30df16f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2492,7 +3097,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2515,7 +3120,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x3130b0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x313acb, 0x314c4b, 0x316ab6. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "afd4a977790f6d40e8e7586ee636886dc374e5048514b335019e457ae3dd9a1c",
-      "inputs_sha256": "e0ae707f03eb8482aa2f933226c9c7529dc7a698f6d5117dec88d97c7bdb040a"
+      "inputs_sha256": "99a271ff9610090273c293c97648e291ea95b44493b94a4fb6883119ed629dd3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2535,7 +3140,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2558,7 +3163,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x313140, including RET. Incoming transfer decoded within analyzed function code at RVA 0x313b0b, 0x314c8b, 0x316a54. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "0c8bbc5bb0c3715bca0b17ea7c3c3c1df0114a4cc959a4d107cf9ab22cc645e7",
-      "inputs_sha256": "f1b6dbf9c9360010fdfa0b866fc3a56e191af37fb751b0020a95fb9f65b17e77"
+      "inputs_sha256": "994246f4146f8cf275ff428b3cad7749ff712d24a49ea871977b60de3692c2d1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3074,7 +3679,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3093,7 +3698,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x3136e0, 0x313718). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x312c70. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "098cf7ddeb28b297869d32f56a5e87bfe132652e941b7a783a712ed31bcc5381",
-      "inputs_sha256": "054670fa19fd69bae5127495f55a6342630b5d91e267ffa62be2202c5b203921"
+      "inputs_sha256": "a0bd4e06e680d905e4b1203c1e5c011774f8801bbf947ea5f46210e9ef24bdcb"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3347,7 +3952,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3366,7 +3971,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x3139c0, 0x3139f8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x312de0. Removes every element with stride 16 and releases remaining storage.",
     "match": {
       "bytes_sha256": "a40b2bec296b3a8e1b78dd68698126400cd9b8a5208d85a825859f11ac66ab19",
-      "inputs_sha256": "d18dc183d57621e8a768b4ee6f514d51c7d2d21b30ca90aa31714c6fb5b6c395"
+      "inputs_sha256": "5b3638f22ba27cba698314f355f0aff88254b9f0f07f9686d07f5a93394c59d2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3386,7 +3991,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3405,7 +4010,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x313a00, 0x313a38). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x312f00. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "b91dce3371affbdafbfa6322ad0ae9ef0dfda6febbd50ec0e580b0a5fd3840b7",
-      "inputs_sha256": "cc855bda84542b63d5292d1b6bb9fbf71fd0fb677af4f81b0ca217a74c07f101"
+      "inputs_sha256": "d27ce3568bfa7d54e88c1c9f0f982e8fd9acbdaf6be1c9c7ba4b66003e57637d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3425,7 +4030,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3444,7 +4049,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x313a40, 0x313a78). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x312f90. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "777feacc67c2987a802632814917e3e68acdab53658239824f9358c0befc6e95",
-      "inputs_sha256": "fd817fb726e15b54635926bf2109600bce305fd1172e691cf2cf9fac2eb3049f"
+      "inputs_sha256": "d2a67d3cf3e3d25e37001e1a25754f3c00283731e8434c3226dae81ed72b165d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3464,7 +4069,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3483,7 +4088,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x313a80, 0x313ab8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x313020. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "43466b64262467e3e20fbe653253697233947987c57f950045e935618e3fd55d",
-      "inputs_sha256": "9acd19add983c99f3a90c312d618e9ab170e4592bfc764173593e80b69c36c3f"
+      "inputs_sha256": "157589bbea1179f11c41458dcdde97ffef57399849ffab844db8b7628449cfdc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3503,7 +4108,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3522,7 +4127,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x313ac0, 0x313af8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x3130b0. Removes every element with stride 24 and releases remaining storage.",
     "match": {
       "bytes_sha256": "0ecad4022169502586f6762e40d360194ea41a8e90f24ae859556dc6daf508b6",
-      "inputs_sha256": "34bca769c9b901f5ab6aac5570e1686940030cc7bbd1a725de6141e2576f191c"
+      "inputs_sha256": "2759d1ce61e11a6277d72ce5ba706766b4373d9081c2c41c19ea387332e7c63a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3542,7 +4147,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3561,7 +4166,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x313b00, 0x313b38). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x313140. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "f5579d85f5aa214ba3fbe824026ecacd69b226e60f690495cfa0e82112ad5405",
-      "inputs_sha256": "3ada92ee683fc5a7529c6ea88bfcc4d072b03dbbb8ebc25df341df6841540284"
+      "inputs_sha256": "f38b40447286b7f6d4744c302a235f43dcffe8036aae3fb819146de639038069"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3570,6 +4175,77 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "a-echelon-level-info-exec-lock-ladder-313c10",
+    "offset": 3226640,
+    "size": 335,
+    "inputs": [
+      "src/campaign/game/mission/echelon_level_info_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/game/hud/map_system.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/mission/global_mission_manager.h",
+      "src/campaign/game/mission/zone_info.h"
+    ],
+    "rebuilt_symbol": "?execLockLadder@AEchelonLevelInfo@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_level_info_methods_71.obj src/campaign/game/mission/echelon_level_info_methods.cpp",
+    "identification": "AEchelonLevelInfo::execLockLadder: script native. Keeps a ladder for a character.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LockLadder@AEchelonLevelInfo@@QAEXHPAVAPawn@@E@Z": {
+        "va": 281099072,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a815e65b79ec06ad100fd46bc2b4c5a4ae7b477fafff92fccb86a7e90dbe0df3",
+      "inputs_sha256": "5f907de5ebd5029d36ab2e7982b7357505b3aea82489d9ea8bc436a27def16c0"
     }
   },
   {
@@ -3620,7 +4296,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3639,7 +4315,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x314b40, 0x314b78). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x312de0. Removes every element with stride 16 and releases remaining storage.",
     "match": {
       "bytes_sha256": "ed40d17da35920f64e122dc60bb38ff5fb29cb1f66c15cdd1276a6d0d02c1d1a",
-      "inputs_sha256": "c8411e1522c902fd8c915a51e615adf3f0de7ed47cda2c731483fc8d2e959975"
+      "inputs_sha256": "0a944fcb5e7706e9e78c300980808379d9fea0a1169809d78401dc16418e661c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3659,7 +4335,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3678,7 +4354,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x314b80, 0x314bb8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x312f00. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "c14fe0427ef015e857558e2ccb8d84df487ab3640d8c1a475a19255608969273",
-      "inputs_sha256": "febba271fd194696fc4f049f44a0e4dfbf0101e212d991c4be5bb10fb8b5ad1d"
+      "inputs_sha256": "ae703a993dadfe97287f72707bc4008a7d1f2a84cfcd9d0413f96e4543c82bc5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3698,7 +4374,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3717,7 +4393,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x314bc0, 0x314bf8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x312f90. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "98e4a94ea397801357cdd7088dc4a770e1d2bebe319b4827ce9a26dda3426359",
-      "inputs_sha256": "af9286e0890893140d4abfcd640e41899937bc5d51983dd1eee42253ba77109f"
+      "inputs_sha256": "f1dc53a3e04ac8a7cf8e5dbf136a6a5298474b7a8d06670d822029f8903b1943"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3737,7 +4413,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3756,7 +4432,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x314c00, 0x314c38). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x313020. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "d5eeca6945c22e412e82e76a72545b6572cb6735f05a0a1fbe41da57ed0d356b",
-      "inputs_sha256": "a005979f941b7ad1c0384d259fa37fd799582a0c1b15f9472061b9c352944371"
+      "inputs_sha256": "1f8a3870eb73cfe0ab54d4bed411ff58814559f4938c6d55b96462eedd74f089"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3776,7 +4452,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3795,7 +4471,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x314c40, 0x314c78). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x3130b0. Removes every element with stride 24 and releases remaining storage.",
     "match": {
       "bytes_sha256": "37dae234d69c72f935910715ee6173925d9e312baaf9c6d5d340c50a6e3afd64",
-      "inputs_sha256": "e65937ee0f11cb8af5391139851b28affaa217fb0e9c5c179e3052bcaec22916"
+      "inputs_sha256": "f9003a89236f7e8985a1dac764e64e298f0727a02f8ddec70dce7f001117a8e9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3815,7 +4491,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3834,7 +4510,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x314c80, 0x314cb8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x313140. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "d38f786738d59a5118985c0424327cfa215f231f19c71f043a30086860305545",
-      "inputs_sha256": "8e2c32748689d91050fa5d80951cebde6e671e56e0512c86ff3005addec51369"
+      "inputs_sha256": "abab7b10465dcd1ec0c8f3e3bfa0052a5d7acb3f2041ed560563b7bcd788d734"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3962,7 +4638,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3981,7 +4657,7 @@
     "identification": "Complete typed-array destructor at RVA 0x316900; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "2c98ee86e100afce0d3a0fb072037b8df543c9aa111bb4ed66fb4cb8aeff20dd",
-      "inputs_sha256": "b7ae9b69ce79112953ab6a765107062bb1e0903e01cbea379f7bec24ee739c73"
+      "inputs_sha256": "45f0cad8b19d6f3f9cf6b6612d068a550724f3a3b01d9f60d7c1b29dd15428d8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4002,7 +4678,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4021,7 +4697,7 @@
     "identification": "Complete typed-array destructor at RVA 0x316940; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "f8ce623b87d2f0741c3cbf241e5a6c4ee16dff602bcf6fabfda80545cae8256c",
-      "inputs_sha256": "97c9e93657b29e84dd60c4f23c909f61c46d4cb90bbf9e21c443e9257a922377"
+      "inputs_sha256": "30b863f0e8b31c7bf61a58625e4a76f8bc37f7da690913ef13e45bcbb5b0b3a9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4042,7 +4718,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4061,7 +4737,7 @@
     "identification": "Complete typed-array destructor at RVA 0x316990; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "b9ad680b14fca512cc1e7b2b01fc70974580b20731d7313a05ff6c804b3a9437",
-      "inputs_sha256": "7c06acf135916d133e4c7c404882a7ba1ad36d7cf6d6b8ed631aac67bb33618f"
+      "inputs_sha256": "7de92f6ffd5897cdc500a5ce926136cca3c63e86e57198d286baad663f54bcbd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4186,7 +4862,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -4221,7 +4897,7 @@
     "identification": "Native class factory at RVA 0x316cf0; its allocation tag and reflected class name identify AEchelonLevelInfo. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "1fccd096b1803e24574996ac612f865020a6673cc38f8935fa395046e0a4b344",
-      "inputs_sha256": "fd91739b216d041b2650ca723723960293432f37d57f884c675f583fc4f0df78"
+      "inputs_sha256": "27fa557740f98cd7f4284380f49ad5208ca830d9e3c202f33c1e08ddf4f64531"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4298,7 +4974,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4314,7 +4990,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "15e1b9905c888802763f67dcdbbabe45eb93759b8fd16c0f5e15bf397e36c42a"
+      "inputs_sha256": "b6d973ae0dbf3fe44f0732aac5ef49fb26cebd5e5839b89894d4e6b6764244c3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4431,6 +5107,60 @@
     }
   },
   {
+    "id": "ae-light-exec-process-turn-317350",
+    "offset": 3240784,
+    "size": 125,
+    "inputs": [
+      "src/campaign/game/objects/echelon_light_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/game/objects/echelon_light.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h"
+    ],
+    "rebuilt_symbol": "?execProcessTurn@AELight@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_light_methods_71.obj src/campaign/game/objects/echelon_light_methods.cpp",
+    "identification": "AELight::execProcessTurn: script native. Switches the light on or off.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ddc6df1402ba7ec7b3fe2630e567192caef88203496ef2f685db42203f4d3854",
+      "inputs_sha256": "3a8b3086ae2aebdeeebf405be2a50645ad50c2568dec771b37e5ccbe7f374bf7"
+    }
+  },
+  {
     "id": "array-resize-317480",
     "size": 37,
     "offset": 3241088,
@@ -4469,6 +5199,64 @@
     }
   },
   {
+    "id": "ae-light-exec-flicker-3174c0",
+    "offset": 3241152,
+    "size": 128,
+    "inputs": [
+      "src/campaign/game/objects/echelon_light_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/game/objects/echelon_light.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h"
+    ],
+    "rebuilt_symbol": "?execFlicker@AELight@@QAEXAAUFFrame@@QAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/echelon_light_methods_71.obj src/campaign/game/objects/echelon_light_methods.cpp",
+    "identification": "AELight::execFlicker: script native. Lets the light flicker or stops it.",
+    "link_bindings": {
+      "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": {
+        "va": 288434104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsFlickering@AELight@@QBEHXZ": {
+        "va": 281112960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "bf57dfaf6d8a8f58902e1c613f5ebcf8f7fba6d3f00218a56299e2f03dd056a9",
+      "inputs_sha256": "297518ef785995fc7193c8ca0121657a1aded260d00c00e2a945737ca3415835"
+    }
+  },
+  {
     "id": "array-remove-317590",
     "size": 138,
     "offset": 3241360,
@@ -4477,7 +5265,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4500,7 +5288,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x317590, including RET. Incoming transfer decoded within analyzed function code at RVA 0x317fab, 0x31806b, 0x3180d2. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "ad6de649cde2dbf5a4c4f353213d40d1c94d42f9a21e129b159639c0ce5ddef3",
-      "inputs_sha256": "f62ccfe236ee7ea99b1b24fd0af08ec584cdff38d1b44d7256da2fd1e41c1799"
+      "inputs_sha256": "784cccba2cac09630d62347cc996fdb0a2ef3fb0ebedb0122a0cd1ffc3089af5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4590,7 +5378,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4609,7 +5397,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x317fa0, 0x317fd8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x317590. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "98b5b47382be07b53f36c7b347ba4bcad38db7e67c4474ab17e29e81537b09d0",
-      "inputs_sha256": "07409db768cfc97301b95f607209d937875f293e1d4caa085411a1fec9b32f07"
+      "inputs_sha256": "716dd820e7a54b86a688281207f1e2007e95853ffaf10f317157a5961f71b415"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4629,7 +5417,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4648,7 +5436,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x318060, 0x318098). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x317590. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "aa5ec1a364b562a7a76a9a2e65997f0d1f9638e7de6cc5df0c89e3c42376e971",
-      "inputs_sha256": "3ebf63b805e0ec153c4ac302494b2b35415e2414bc32975ccc9517a91cfd47b4"
+      "inputs_sha256": "363cf156034cf217ddb65b4c64f66f1fc31a909c143b8081d9576034e187cb27"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4932,7 +5720,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -4967,7 +5755,7 @@
     "identification": "Native class factory at RVA 0x318260; its allocation tag and reflected class name identify AELight. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "08c1efe4dd5accdca63955e0159cf83ab6caa02588d5d574e2be0f1faeaca7f7",
-      "inputs_sha256": "90fadc8e9dc062b579516a9b4a6cd8f292cbb9609255b7b2382132179605c6a0"
+      "inputs_sha256": "171e0931032ae99e455e978e81a9e5f24ba9ea6c8a28a649c2315f6485d06f72"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4986,7 +5774,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5021,7 +5809,7 @@
     "identification": "Native class factory at RVA 0x3182d0; its allocation tag and reflected class name identify AEDynamicLight. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "beda20499d31448dfe8e9173e2933c668b03820a2e6799e123b5e48725372051",
-      "inputs_sha256": "4d6d0d38cd2286cdf47d38b022a54c6ff199b794c4359bbcf67579a2734b52f2"
+      "inputs_sha256": "57148ec81e8a6cd92edf3687846dbb68a473733ce57cbcd7ef3d1146c3e00319"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5753,7 +6541,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5788,7 +6576,7 @@
     "identification": "Native class factory at RVA 0x31e080; its allocation tag and reflected class name identify AEAIPawn. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "b9cf6d53995ffdd0672b008fac2f40ebe7fd1540cc12494e0162d1cb1cf7dc20",
-      "inputs_sha256": "a888117c94154cf957d726cc763bc48c6c58ce3aa5e8813965b4d92cf3ea6a29"
+      "inputs_sha256": "6be20e1bfbb733c6baa1b1ddc274bf91d75e1d02db33015dcb4b3838727d39b9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6000,7 +6788,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6035,7 +6823,7 @@
     "identification": "Native class factory at RVA 0x31e340; its allocation tag and reflected class name identify AEFurniture. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "38de6af438c751183744458b9237077e84d73f35149415a5fe8f93b9e2e9f22a",
-      "inputs_sha256": "8428c0506a5515d1bb85b9d68b7d6829afcc80447885a6a208e6b64352101404"
+      "inputs_sha256": "4f0883705d1d5dc5cafb0dd038294ffb1bd2d56ad80085e84bdb65e28209a2f2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6053,7 +6841,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6069,7 +6857,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "f33c229742af6ff6303f9286d55c0462dc831c6e89ca3ecca91b5c6475135b46"
+      "inputs_sha256": "c2f1b0ec89fcb8037c5f013ef595d7e2001fda77ce031276e006f0266edb2d98"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6087,7 +6875,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6103,7 +6891,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "26bdfabe15143ec93f78c1863f3f8a6a694be2e714d57f7a1a41b379dfe4870b"
+      "inputs_sha256": "61912f07d457b5cc8ff9d1407865417254ec096c139ebdefbf452b7f095e1d85"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6334,7 +7122,7 @@
       "src/campaign/containers/array_insert_range.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6358,7 +7146,7 @@
     "identification": "Array range insertion at RVA 0x31ec30; the inferred Array::Insert<Tag> method extends the live range, grows storage when needed, and moves the suffix to make room.",
     "match": {
       "bytes_sha256": "951484d3e87e205845dc6334009a3ac1478e0a66c0aa5a0ccee6cebeb50b2f2e",
-      "inputs_sha256": "7cfb3a55cc04012519d3d7792015d3bb40fa3ce746d4e16143873f9f4d51217f"
+      "inputs_sha256": "3c940ec7aa8a4add2023a4cc16a9e218e7e74bb14b84379f262e1294d49110c1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6490,7 +7278,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6513,7 +7301,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x31ed90, including RET. Incoming transfer decoded within analyzed function code at RVA 0x31f11b, 0x31f33b, 0x32023b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "9fc1ef451b020004c0a07b0a2487cc71562722c8355e01bdd4cdff395271543d",
-      "inputs_sha256": "f6b8f7cf41ddd07714718d2332b240b11327f2bdfcb49e8e9071f35d2c1cb355"
+      "inputs_sha256": "7efe0c2eff5531b178e8125b17bf6156676cca76fdb4aa5e2fce603b56ef824e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6533,7 +7321,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6556,7 +7344,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x31ee20, including RET. Incoming transfer decoded within analyzed function code at RVA 0x31f76b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "f4dd3366f6ad5883d34a3a57dba0524acde24e9274248804230f2eedcbbcf52e",
-      "inputs_sha256": "68594f09e656491d929d4103a7204ffc5e8f45db0aafbab5c06500abd6abfb92"
+      "inputs_sha256": "60465b903c97a063ef04f903b2b480c871e5863e246ed2938931c2e6357d139d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6684,7 +7472,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6703,7 +7491,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x31f110, 0x31f148). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x31ed90. Removes every element with stride 20 and releases remaining storage.",
     "match": {
       "bytes_sha256": "fd168eaf18c0c4da8da3cbcf9c9d0732cbb69538f46fe3a486fa8b5f8bbf492f",
-      "inputs_sha256": "e63f1435703f9894fa013b1fb3caa44915f65ca6447b5a5b6853ea120316ed20"
+      "inputs_sha256": "fabb9996c966bc4163659a0014024680281025b4b0dc04f2866e724a62e9a019"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6723,7 +7511,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6742,7 +7530,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x31f330, 0x31f368). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x31ed90. Removes every element with stride 20 and releases remaining storage.",
     "match": {
       "bytes_sha256": "c71d406c96640c19ca81f1ebeaed63c437fdb506165c2081a32a67193a656c86",
-      "inputs_sha256": "a816d5d5319b247581b577613c08a6843836121eb2f937b612a5e8ab63ce196d"
+      "inputs_sha256": "82e74bc10416eb1ff46532bec07670d15b7af941fafd5b05e5fa2eab216731a8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6834,7 +7622,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6853,7 +7641,7 @@
     "identification": "Complete typed-array destructor at RVA 0x31fbe0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "a5b751ff5a17a019de7a03798b0ad11c3e2e93f98a87b988aac90ae0e0ef2d5b",
-      "inputs_sha256": "37c28e6efaa66f777b3e83015c49399098f20ea294052c3bbb50eeaa5946bae2"
+      "inputs_sha256": "bd9684d8b5c1421be885242376d15772b5dec9cfecb7ffea7b70d1a84540abb1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6874,7 +7662,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -6893,7 +7681,7 @@
     "identification": "Complete typed-array destructor at RVA 0x31fff0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "80d8bcbe0200169c9abded3c0f3521cc8dc789e8d2060dbc6c68e762bb8f377b",
-      "inputs_sha256": "f24cdd64571cb4a3cacc5850cc4521862c1bca8675cd9cc8c2715cb7b16cca8d"
+      "inputs_sha256": "74d1d3df2676f6c608688d141b2c588030e5275145b6d9cb8fb157d6e26c1317"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

@@ -1,9 +1,9 @@
 // actor_bone_natives.cpp -- Campaign natives: skeletal bones and canvas lines
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "../object/class.h"
-#include "actor.h"
+#include "../core/containers_partial.h"
+#include "../object/class_partial.h"
+#include "actor_partial.h"
 #include "../mesh/mesh_classes.h"
 #include "../canvas/canvas.h"
 

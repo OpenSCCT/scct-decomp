@@ -1857,16 +1857,43 @@
     }
   },
   {
-    "id": "campaign-leaf-47ccc0",
-    "offset": 4705472,
-    "size": 17,
-    "rebuilt_symbol": "?Unk_10d7ccc0@UnkType_10d7ccc0@@QAEHXZ",
+    "id": "quazal-allocate-block-47cc90",
+    "offset": 4705424,
+    "size": 35,
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "?AllocateBlock@Quazal@@YAPAXIPBGIW4AllocationKind@1@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Thiscall at VA 0x10d7ccc0; returns 0 when the pointer at offset 0 is null, else the result of passing it to the free function at VA 0x10f32740. All names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Quazal::AllocateBlock: A block of the default manager, with the place in the source that asks for it. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -1875,28 +1902,308 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
+    "match": {
+      "bytes_sha256": "a2eb41592c780bdc29e28e5faa7845381d3402a6b330dacca433a26485e67f88",
+      "inputs_sha256": "77b95fb3398b7642e2440f8b74f18cb312f43d3e1f706a68d02390bfb4e32626"
+    }
+  },
+  {
+    "id": "campaign-leaf-47ccc0",
+    "offset": 4705472,
+    "size": 17,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "?GetLength@String@Quazal@@QBEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "GetLength: the number of characters, 0 without a text. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
     "link_bindings": {
-      "?Unk_10f32740@@YAHPAX@Z": {
+      "_wcslen": {
         "va": 284370752,
-        "basis": "Call or jump at +0x9 of ?Unk_10d7ccc0@UnkType_10d7ccc0@@QAEHXZ; the retail operand gives VA 0x10f32740 (file offset 0x632740), a function entry in the function map."
+        "basis": "Retail operand at the same position of the complete function."
       }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
     },
     "match": {
       "bytes_sha256": "ee3e8b25e792d45f4b9b0395a4919918bf453bde1a5541ee0fdff7e2ee838a70",
-      "inputs_sha256": "378883118b368589517c172cdc1f88fff3d3f77d755ddca134c027f4884869ad"
+      "inputs_sha256": "2d7f45f38bfe6de9bca6191584aeecda93b71fb68975f5f112516a79feb8548a"
+    }
+  },
+  {
+    "id": "d-allocate-array-47cce0",
+    "offset": 4705504,
+    "size": 44,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??$AllocateArray@D@Quazal@@YAPADIPBGI@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "D::AllocateArray: An array with its length in front of the first element. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f5d7b0c5abac13dc6d7a99aa998ca9cba8a0328dcd53ab25fd376d60ed69744c",
+      "inputs_sha256": "f562194116986b4ecbf8f47f097e8ab10773cf3c5f94067e0d9a0289048af029"
+    }
+  },
+  {
+    "id": "g-allocate-array-47cd10",
+    "offset": 4705552,
+    "size": 45,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??$AllocateArray@G@Quazal@@YAPAGIPBGI@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "G::AllocateArray: An array with its length in front of the first element. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "27fa13afead7695c1f43b5649249ab0472ab9eaec39e2e34ac3b33bb14632ce6",
+      "inputs_sha256": "2256c6d93f06a8e2048ea7d6247c4fd972d1df6f8d0c77a3b9adf7621345ab91"
+    }
+  },
+  {
+    "id": "g-release-array-47cd40",
+    "offset": 4705600,
+    "size": 25,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??$ReleaseArray@G@Quazal@@YAXPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "G::ReleaseArray: Gives an array of AllocateArray back. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ba95ed011315b031989af436485c904e249e97f603315b9f21fe9344b5d99a21",
+      "inputs_sha256": "1b0f4cd42009fcc1a22e839704f57bab51d9e6acff98b306302ae65517700d27"
+    }
+  },
+  {
+    "id": "d-release-array-47cd60",
+    "offset": 4705632,
+    "size": 25,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??$ReleaseArray@D@Quazal@@YAXPAD@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "D::ReleaseArray: Gives an array of AllocateArray back. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "003a088fcfa779adffc0a93e18b063fd2a0bb493beda3cbfe70a60d4f8763c00",
+      "inputs_sha256": "abd3a0fd1a9ea0f044d44b580bad6eeb7736b1e5eaf76de37e8bf0ea8c77a212"
     }
   },
   {
     "id": "campaign-leaf-47cd80",
     "offset": 4705664,
     "size": 92,
-    "rebuilt_symbol": "?Unk_10d7cd80@@YAXPAPAGPBD@Z",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "?CreateCopy@String@Quazal@@SAXPAPAGPBD@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Cdecl function at VA 0x10d7cd80 (String.cpp line 47, from the wide file name and line passed to the allocator); converts a byte string to a newly allocated length-prefixed 16-bit buffer with MultiByteToWideChar, or stores null for no text. Function and parameter names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "CreateCopy: a new wide copy of an ANSI text, or none of none. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
+        "va": 286507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__MultiByteToWideChar@24": {
+        "va": 285962888,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -1905,40 +2212,61 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
-        "va": 286507776,
-        "basis": "Absolute operand at +0x2c of ?Unk_10d7cd80@@YAXPAPAGPBD@Z; the retail operand gives VA 0x1113c300."
-      },
-      "?Unk_10d8b460@@YAPAXXZ": {
-        "va": 282637408,
-        "basis": "Call or jump at +0x32 of ?Unk_10d7cd80@@YAXPAPAGPBD@Z; the retail operand gives VA 0x10d8b460 (file offset 0x48b460), a function entry in the function map."
-      },
-      "?Unk_10d8b4e0@@YAPAXPAXHPBGHH@Z": {
-        "va": 282637536,
-        "basis": "Call or jump at +0x38 of ?Unk_10d7cd80@@YAXPAPAGPBD@Z; the retail operand gives VA 0x10d8b4e0 (file offset 0x48b4e0), a function entry in the function map."
-      },
-      "__imp__MultiByteToWideChar@24": {
-        "va": 285962888,
-        "basis": "Absolute operand at +0x55 of ?Unk_10d7cd80@@YAXPAPAGPBD@Z; the retail operand gives VA 0x110b7288."
-      }
-    },
     "match": {
       "bytes_sha256": "4b1c4faffd11f31d5fcc2895dd409a0a99e76a052c7f78b8d2d500f61069c056",
-      "inputs_sha256": "8cb1633d06768f44bacaf02868fb554c2ffcb431a2b13e13e23ea8e1d690df26"
+      "inputs_sha256": "0ef083c8e89c1dc387a1e43fc09f959309de1a6601076f41d3fa520d89b0d32f"
     }
   },
   {
     "id": "campaign-leaf-47cde0",
     "offset": 4705760,
     "size": 90,
-    "rebuilt_symbol": "?Unk_10d7cde0@@YAXPAPADPBG@Z",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "?CreateCopy@String@Quazal@@SAXPAPADPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Cdecl function at VA 0x10d7cde0 (String.cpp line 57, from the wide file name and line passed to the allocator); converts a 16-bit string to a newly allocated length-prefixed byte buffer with WideCharToMultiByte, or stores null for no text. Function and parameter names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "CreateCopy: a new ANSI copy of a wide text, or none of none. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "_wcslen": {
+        "va": 284370752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
+        "va": 286507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__WideCharToMultiByte@32": {
+        "va": 285963020,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -1947,44 +2275,175 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
+    "match": {
+      "bytes_sha256": "bd1da2b648e49b237054ee1d5877fd6843c4c82ebd851447773c247e1e7df39f",
+      "inputs_sha256": "e83410b5adae6c792675aacbd11d530f4213c4a5406cfb9f0d8d8e1952a4b5b0"
+    }
+  },
+  {
+    "id": "string-create-copy-47ce40",
+    "offset": 4705856,
+    "size": 79,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "CreateCopy: a new copy of a wide text, or none of none. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
     "link_bindings": {
-      "?Unk_10f32740@@YAIPBG@Z": {
+      "_wcslen": {
         "va": 284370752,
-        "basis": "Call or jump at +0x14 of ?Unk_10d7cde0@@YAXPAPADPBG@Z; the retail operand gives VA 0x10f32740 (file offset 0x632740), a function entry in the function map."
+        "basis": "Retail operand at the same position of the complete function."
       },
       "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
         "va": 286507776,
-        "basis": "Absolute operand at +0x26 of ?Unk_10d7cde0@@YAXPAPADPBG@Z; the retail operand gives VA 0x1113c300."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10d8b460@@YAPAXXZ": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
         "va": 282637408,
-        "basis": "Call or jump at +0x2c of ?Unk_10d7cde0@@YAXPAPADPBG@Z; the retail operand gives VA 0x10d8b460 (file offset 0x48b460), a function entry in the function map."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "?Unk_10d8b4e0@@YAPAXPAXHPBGHH@Z": {
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
         "va": 282637536,
-        "basis": "Call or jump at +0x32 of ?Unk_10d7cde0@@YAXPAPADPBG@Z; the retail operand gives VA 0x10d8b4e0 (file offset 0x48b4e0), a function entry in the function map."
+        "basis": "Retail operand at the same position of the complete function."
       },
-      "__imp__WideCharToMultiByte@32": {
-        "va": 285963020,
-        "basis": "Absolute operand at +0x53 of ?Unk_10d7cde0@@YAXPAPADPBG@Z; the retail operand gives VA 0x110b730c."
+      "_wcscpy": {
+        "va": 284373433,
+        "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
-      "bytes_sha256": "bd1da2b648e49b237054ee1d5877fd6843c4c82ebd851447773c247e1e7df39f",
-      "inputs_sha256": "ffa0c4efdce98cea204ca496f92bbfee11328840ec27c04c020e5e867fbf0db0"
+      "bytes_sha256": "4371276bf4bd77cec99d02095e8a36e921981b7cec7617233a78dcca551ae54f",
+      "inputs_sha256": "be5b0dbfee7f33bbe8f00aead519b835402f0b1aa435e00130d4011c2bb5c610"
+    }
+  },
+  {
+    "id": "string-constructor-47ce90",
+    "offset": 4705936,
+    "size": 71,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??0String@Quazal@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Constructor of an empty text. The file name String.cpp names the class.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 286507744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_wcslen": {
+        "va": 284370752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
+        "va": 286507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_wcscpy": {
+        "va": 284373433,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f0654b08a59107a660fc02175d94a1cfd2922f2468dcac8d059d834c7b3220a6",
+      "inputs_sha256": "bc6ddf6f37722657b73ea7acd20f8940f6f7cd986ad979cafb352238909cbd11"
     }
   },
   {
     "id": "campaign-leaf-47cee0",
     "offset": 4706016,
     "size": 23,
-    "rebuilt_symbol": "?Unk_10d7cee0@UnkType_10d7cee0@@QAEAAV1@H@Z",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "??0String@Quazal@@QAE@PBD@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Thiscall at VA 0x10d7cee0; calls the free function at VA 0x10d7cd80 with the object and its argument, and returns the object. All names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Constructor from an ANSI text. The file name String.cpp names the class.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBD@Z": {
+        "va": 282578304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -1993,28 +2452,45 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "?Unk_10d7cd80@@YAXPAVUnkType_10d7cee0@@H@Z": {
-        "va": 282578304,
-        "basis": "Call or jump at +0xa of ?Unk_10d7cee0@UnkType_10d7cee0@@QAEAAV1@H@Z; the retail operand gives VA 0x10d7cd80 (file offset 0x47cd80), a function entry in the function map."
-      }
-    },
     "match": {
       "bytes_sha256": "adcd5f3cc8c913687a47a6f4941ee32d5f21e7ac50d0740ac8c6320e09160759",
-      "inputs_sha256": "777b3af779b38a391049dd26b40815fc8783519af71c9b8f00f6bef63a607dc4"
+      "inputs_sha256": "0e0414ba9e754da60e665411263b796562c781a4ea30c599e791038c73f13cf1"
     }
   },
   {
     "id": "campaign-leaf-47cf00",
     "offset": 4706048,
     "size": 23,
-    "rebuilt_symbol": "?Unk_10d7cf00@UnkType_10d7cf00@@QAEAAV1@H@Z",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "??0String@Quazal@@QAE@PBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Thiscall at VA 0x10d7cf00; calls the free function at VA 0x10d7ce40 with the object and its argument, and returns the object. All names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Constructor from a wide text. The file name String.cpp names the class.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z": {
+        "va": 282578496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -2023,28 +2499,45 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "?Unk_10d7ce40@@YAXPAVUnkType_10d7cf00@@H@Z": {
-        "va": 282578496,
-        "basis": "Call or jump at +0xa of ?Unk_10d7cf00@UnkType_10d7cf00@@QAEAAV1@H@Z; the retail operand gives VA 0x10d7ce40 (file offset 0x47ce40), a function entry in the function map."
-      }
-    },
     "match": {
       "bytes_sha256": "c008634dd4dfea66945e5824d5690bbf4015a6638d289aa70afe0dddd5f9eb16",
-      "inputs_sha256": "430ef07acbee1c74a247fce3c327cdcb82ee9f2987279416bff7441482d61de0"
+      "inputs_sha256": "d7cbde79c858c6680d18b6013e73f86a76c707841528edc78a3988d94e82793e"
     }
   },
   {
     "id": "campaign-leaf-47cf20",
     "offset": 4706080,
     "size": 25,
-    "rebuilt_symbol": "?Unk_10d7cf20@UnkType_10d7cf20@@QAEAAV1@ABH@Z",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "??0String@Quazal@@QAE@ABV01@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Thiscall at VA 0x10d7cf20; calls the free function at VA 0x10d7ce40 with the object and the dword its argument refers to, and returns the object. All names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Copy constructor. The file name String.cpp names the class.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z": {
+        "va": 282578496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -2053,28 +2546,273 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "?Unk_10d7ce40@@YAXPAVUnkType_10d7cf20@@H@Z": {
-        "va": 282578496,
-        "basis": "Call or jump at +0xc of ?Unk_10d7cf20@UnkType_10d7cf20@@QAEAAV1@ABH@Z; the retail operand gives VA 0x10d7ce40 (file offset 0x47ce40), a function entry in the function map."
-      }
-    },
     "match": {
       "bytes_sha256": "9f1b2e895d33d365aab4ed9778a4607b5e533e1cedc6e5a6443b2663490440df",
-      "inputs_sha256": "fe4587090715506e5928ea34197f6d5f1a157a5cfdc20ebe845d097a6b8d80d6"
+      "inputs_sha256": "ff567a72066056c540b4ced858adc8c2bcfb6cee3c3cbc8419886b7b2fea4898"
+    }
+  },
+  {
+    "id": "string-destructor-47cf40",
+    "offset": 4706112,
+    "size": 27,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??1String@Quazal@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "String::~String: Destructor: gives the text back. The file name String.cpp names the class.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "27c717ea377639764181b8c0ab9d1296c21293aba1f6a05077bbf13d2d412774",
+      "inputs_sha256": "7991efb0e04908504c422dfd647bf2fd4ad2c70c09e02f8e226e3581084483ce"
+    }
+  },
+  {
+    "id": "string-operator-assign-47cf60",
+    "offset": 4706144,
+    "size": 49,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??4String@Quazal@@QAEAAV01@PBD@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "String::operator=: Assignment of an ANSI text.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBD@Z": {
+        "va": 282578304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3bb38e5183ba637ae288fd0debd5ade2887114207381081d8ee7c1ab0cc4de35",
+      "inputs_sha256": "25daa52ceb8ae5a0f747639051d292abdf33077ce1c1f81b9c4d5619a2af33c9"
+    }
+  },
+  {
+    "id": "string-operator-assign-47cfa0",
+    "offset": 4706208,
+    "size": 55,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??4String@Quazal@@QAEAAV01@PBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "String::operator=: Assignment of a wide text.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z": {
+        "va": 282578496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d6d2faa61c2b6d8664ebe16c45bdeaebf4ef846003703b6c3ab3854861f17aac",
+      "inputs_sha256": "fafabb3e799671aae48fea7147bf722634a613d88867727402877bc3c42432c1"
+    }
+  },
+  {
+    "id": "string-operator-assign-47cfe0",
+    "offset": 4706272,
+    "size": 57,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "??4String@Quazal@@QAEAAV01@ABV01@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "String::operator=: Assignment of another text.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z": {
+        "va": 282578496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8005cdea9159dba6f6b6e5b5185786f4ab39f189e5cef124cc77f9ebd26beb5e",
+      "inputs_sha256": "9924f45b96ba6a5814163e9a9845f7e2de700efc3e2d3a1fd40f899fbccad2a7"
     }
   },
   {
     "id": "campaign-leaf-47d160",
     "offset": 4706656,
     "size": 82,
-    "rebuilt_symbol": "?Unk_10d7d160@UnkType_10d7d160@@QAEXH@Z",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "?Reserve@String@Quazal@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Thiscall method at VA 0x10d7d160 (String.cpp line 191, from the wide file name and line passed to the allocator); frees the length-prefixed 16-bit buffer at 0x00 and allocates an empty one for the given length. Class, method and parameter names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Reserve: replaces the text by an empty one with room for a number of characters. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
+        "va": 286507752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -2083,40 +2821,45 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "?Unk_10d8b460@@YAPAXXZ": {
-        "va": 282637408,
-        "basis": "Call or jump at +0x11 of ?Unk_10d7d160@UnkType_10d7d160@@QAEXH@Z; the retail operand gives VA 0x10d8b460 (file offset 0x48b460), a function entry in the function map."
-      },
-      "?Unk_10d8b550@@YAXPAX0H@Z": {
-        "va": 282637648,
-        "basis": "Call or jump at +0x17 of ?Unk_10d7d160@UnkType_10d7d160@@QAEXH@Z; the retail operand gives VA 0x10d8b550 (file offset 0x48b550), a function entry in the function map."
-      },
-      "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
-        "va": 286507752,
-        "basis": "Absolute operand at +0x2e of ?Unk_10d7d160@UnkType_10d7d160@@QAEXH@Z; the retail operand gives VA 0x1113c2e8."
-      },
-      "?Unk_10d8b4e0@@YAPAXPAXHPBGHH@Z": {
-        "va": 282637536,
-        "basis": "Call or jump at +0x3a of ?Unk_10d7d160@UnkType_10d7d160@@QAEXH@Z; the retail operand gives VA 0x10d8b4e0 (file offset 0x48b4e0), a function entry in the function map."
-      }
-    },
     "match": {
       "bytes_sha256": "87680671dbcad8a2ef3b86ae527875446faa4c612c2284da67a9dd08b6503397",
-      "inputs_sha256": "f46b88ccae80306cb273695a10ced704d9d6c1df1d2582f6dfc819479dbea045"
+      "inputs_sha256": "1a9334a7a2009aabcea871f1a395c2bc2bc9e8366a46c0e1f6db427d964fe3cb"
     }
   },
   {
     "id": "campaign-leaf-47d1c0",
     "offset": 4706752,
     "size": 19,
-    "rebuilt_symbol": "?Unk_10d7d1c0@UnkType_10d7d1c0@@QAEXH@Z",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "?CopyTo@String@Quazal@@QBEXPAPAD@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Thiscall at VA 0x10d7d1c0; calls the free function at VA 0x10d7cde0 with its argument and the dword at offset 0. All names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "CopyTo: an ANSI copy that the caller gives back with ReleaseCopy. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?CreateCopy@String@Quazal@@SAXPAPADPBG@Z": {
+        "va": 282578400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -2125,28 +2868,112 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "?Unk_10d7cde0@@YAXHH@Z": {
-        "va": 282578400,
-        "basis": "Call or jump at +0x9 of ?Unk_10d7d1c0@UnkType_10d7d1c0@@QAEXH@Z; the retail operand gives VA 0x10d7cde0 (file offset 0x47cde0), a function entry in the function map."
-      }
-    },
     "match": {
       "bytes_sha256": "4ee33fec57135907cc12b559f153c553bf8b5497ab742a8fc5dc325037e08e38",
-      "inputs_sha256": "417eee0d534a811b2b1ba8371dfe9eae354580b28488a2d9594d9d4016d1fe16"
+      "inputs_sha256": "3eda2d5c223ab02ec628718a9b022e5bd775574aed56a966286bddd0f42c2d35"
+    }
+  },
+  {
+    "id": "string-release-copy-47d1e0",
+    "offset": 4706784,
+    "size": 31,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "?ReleaseCopy@String@Quazal@@QBEXPAD@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "ReleaseCopy: gives an ANSI copy of CopyTo back. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6de09cc27be48e859324651c7e5731e601c19a29f88a4987300ac37eba85757e",
+      "inputs_sha256": "fd2548c6be9e11d577b31e2b89a31123342ba79c3a920bd2b5d994175c1f63b2"
     }
   },
   {
     "id": "campaign-leaf-47d200",
     "offset": 4706816,
     "size": 108,
-    "rebuilt_symbol": "?Unk_10d7d200@@YAXPAUUnkType_10d7d200_String@@PBGZZ",
     "inputs": [
-      "src/campaign/lib/quazal/quazal_string.cpp"
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
     ],
+    "rebuilt_symbol": "?Format@String@Quazal@@SAXPAV12@PBGZZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /Gy /O2 /c /Folocal/quazal_string.obj src/campaign/lib/quazal/quazal_string.cpp",
-    "identification": "Variadic cdecl function at VA 0x10d7d200; formats into a 0x1000-character local buffer with 0x10f33887 and, unless the string already points at it, frees the string's length-prefixed buffer and copies the text in with 0x10d7ce40. Function, class and parameter names invented.",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Format: writes a formatted text of at most 4,096 characters into a string. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "__chkstk": {
+        "va": 284365296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__vsnwprintf": {
+        "va": 284375175,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z": {
+        "va": 282578496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -2155,31 +2982,186 @@
       ],
       "basis": "evidence/campaign-vc71-o2.md"
     },
-    "link_bindings": {
-      "__chkstk": {
-        "va": 284365296,
-        "basis": "Call or jump at +0x6 of ?Unk_10d7d200@@YAXPAUUnkType_10d7d200_String@@PBGZZ; the retail operand gives VA 0x10f311f0 (file offset 0x6311f0), a function entry in the function map."
-      },
-      "?Unk_10f33887@@YAHPAGHPBGPAD@Z": {
-        "va": 284375175,
-        "basis": "Call or jump at +0x26 of ?Unk_10d7d200@@YAXPAUUnkType_10d7d200_String@@PBGZZ; the retail operand gives VA 0x10f33887 (file offset 0x633887), a function entry in the function map."
-      },
-      "?Unk_10d8b460@@YAPAXXZ": {
-        "va": 282637408,
-        "basis": "Call or jump at +0x49 of ?Unk_10d7d200@@YAXPAUUnkType_10d7d200_String@@PBGZZ; the retail operand gives VA 0x10d8b460 (file offset 0x48b460), a function entry in the function map."
-      },
-      "?Unk_10d8b550@@YAXPAX0H@Z": {
-        "va": 282637648,
-        "basis": "Call or jump at +0x4f of ?Unk_10d7d200@@YAXPAUUnkType_10d7d200_String@@PBGZZ; the retail operand gives VA 0x10d8b550 (file offset 0x48b550), a function entry in the function map."
-      },
-      "?Unk_10d7ce40@@YAXPAUUnkType_10d7d200_String@@PBG@Z": {
-        "va": 282578496,
-        "basis": "Call or jump at +0x5d of ?Unk_10d7d200@@YAXPAUUnkType_10d7d200_String@@PBGZZ; the retail operand gives VA 0x10d7ce40 (file offset 0x47ce40), a function entry in the function map."
-      }
-    },
     "match": {
       "bytes_sha256": "4888071be308fa0e31f2a84d12cb8db098166c32b7cc13cfff88acb51d38141c",
-      "inputs_sha256": "686b16511b66e3d1f2f204e5715938cec1d923ce9c1fc4a85649b089f0635e22"
+      "inputs_sha256": "691f9a81b48b8f11ddd1e562b7604ea09002b5fe9ee4a28f32a479c7aaed0035"
+    }
+  },
+  {
+    "id": "string-copy-to-47d270",
+    "offset": 4706928,
+    "size": 19,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "?CopyTo@String@Quazal@@QBEXPAPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "CopyTo: a wide copy that the caller gives back with ReleaseCopy. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z": {
+        "va": 282578496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f641346bbc2185538c30bcae7c95f4be6bd35f0139979f25f525cecffcc2e895",
+      "inputs_sha256": "2e349fcf3eded703c56d74aa96a0bb01ae71913e108548109bb9d1a49ca54911"
+    }
+  },
+  {
+    "id": "string-release-copy-47d290",
+    "offset": 4706960,
+    "size": 31,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "?ReleaseCopy@String@Quazal@@QBEXPAG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "ReleaseCopy: gives a wide copy of CopyTo back. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5ccb4d22c3141c9b755f6fa33b79864181a63cb1732dc37f1371511c51d911cb",
+      "inputs_sha256": "b18c782a769f73b98125362d89ff1032072df006548f2c8733ad69c9f425215b"
+    }
+  },
+  {
+    "id": "string-left-47d380",
+    "offset": 4707200,
+    "size": 188,
+    "inputs": [
+      "src/campaign/lib/quazal/quazal_string.cpp",
+      "src/campaign/lib/quazal/platform_api.h",
+      "src/campaign/lib/quazal/quazal_string.h",
+      "src/campaign/lib/quazal/memory_manager.h"
+    ],
+    "rebuilt_symbol": "?Left@String@Quazal@@QBE?AV12@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quazal_string_71.obj src/campaign/lib/quazal/quazal_string.cpp",
+    "identification": "Left: the first characters of the text. The name is invented.",
+    "system_headers": {
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 286507744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_wcslen": {
+        "va": 284370752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@NANPCAGC@?$AAS?$AAt?$AAr?$AAi?$AAn?$AAg?$AA?4?$AAc?$AAp?$AAp?$AA?$AA@": {
+        "va": 286507776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDefault@MemoryManager@Quazal@@SAPAV12@XZ": {
+        "va": 282637408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Allocate@MemoryManager@Quazal@@SAPAXPAV12@IPBGIW4AllocationKind@2@@Z": {
+        "va": 282637536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_wcscpy": {
+        "va": 284373433,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Reserve@String@Quazal@@QAEXH@Z": {
+        "va": 282579296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateCopy@String@Quazal@@SAXPAPAGPBG@Z": {
+        "va": 282578496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@MemoryManager@Quazal@@SAXPAV12@PAXW4AllocationKind@2@@Z": {
+        "va": 282637648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4b59c237b1ee63d24d252cdd2d48f9e3078090197054e454ad0408e30d46c161",
+      "inputs_sha256": "947f5fb2b7d8f028171bdcd4f1b7a721ac065dbdab985a4a687f39e04707efe9"
     }
   },
   {
@@ -2245,7 +3227,7 @@
     "rebuilt_symbol": "??0UnkType_10d7d5b0@@QAE@XZ",
     "inputs": [
       "src/campaign/lib/quazal/string_pairs.cpp",
-      "src/campaign/lib/quazal/root_object.h"
+      "src/campaign/lib/quazal/root_object_partial.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /Gy /O2 /c /Folocal/string_pairs.obj src/campaign/lib/quazal/string_pairs.cpp",
@@ -2270,7 +3252,7 @@
     },
     "match": {
       "bytes_sha256": "720841e0e58436c922d407fafc156b06d50b0f58392cd0b09c4a6e80af66250f",
-      "inputs_sha256": "7b3a802ad31bbf86aa0072752297caee9314d6bacb2b6c5d9c6b62958dd2648b"
+      "inputs_sha256": "2d8d36d52be010dcd342f5c212769aad9d36506172691cc3a750e06f5286927c"
     }
   },
   {
@@ -2280,7 +3262,7 @@
     "rebuilt_symbol": "??1UnkType_10d7d600@@QAE@XZ",
     "inputs": [
       "src/campaign/lib/quazal/string_pairs.cpp",
-      "src/campaign/lib/quazal/root_object.h"
+      "src/campaign/lib/quazal/root_object_partial.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /Gy /O2 /c /Folocal/string_pairs.obj src/campaign/lib/quazal/string_pairs.cpp",
@@ -2305,7 +3287,7 @@
     },
     "match": {
       "bytes_sha256": "1d52c826c44cab36cb54041073b868d1f50c91f9f159b19ce25be86a5cbdf663",
-      "inputs_sha256": "a627c5fcec0c42e18506a99d96ae57efdb9887a4d19b688be9a4b349bd2a8e75"
+      "inputs_sha256": "e112d8910698ffcccd469bbd958270b65f5537f646a640724c53765c9f8229ac"
     }
   },
   {
@@ -2792,7 +3774,7 @@
     "rebuilt_symbol": "??0UnkType_10d7deb0@@QAE@XZ",
     "inputs": [
       "src/campaign/lib/quazal/station_string_pair.cpp",
-      "src/campaign/lib/quazal/root_object.h"
+      "src/campaign/lib/quazal/root_object_partial.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /Gy /O2 /c /Folocal/station_string_pair.obj src/campaign/lib/quazal/station_string_pair.cpp",
@@ -2817,7 +3799,7 @@
     },
     "match": {
       "bytes_sha256": "2e8ce2c36286ffd833cbb2e7c79da5c201136d90a8ec7ac31d58e495c121b1c4",
-      "inputs_sha256": "a8f7d47acde8b44388a21b1533f55a9a332c0677a9a4f875b5fb948980fa5492"
+      "inputs_sha256": "919009a083fba2b5115acc31bcf3591a40fc63b1a5634058ded27e6a03d09847"
     }
   },
   {
@@ -2827,7 +3809,7 @@
     "rebuilt_symbol": "??1UnkType_10d7ded0@@QAE@XZ",
     "inputs": [
       "src/campaign/lib/quazal/station_string_pair.cpp",
-      "src/campaign/lib/quazal/root_object.h"
+      "src/campaign/lib/quazal/root_object_partial.h"
     ],
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /Gy /O2 /c /Folocal/station_string_pair.obj src/campaign/lib/quazal/station_string_pair.cpp",
@@ -2852,7 +3834,7 @@
     },
     "match": {
       "bytes_sha256": "6c41689e5ec5ec4ad7a46ccd9d04e5f20869de9a4641554a760142ac938165df",
-      "inputs_sha256": "c42e15b147afc531ba01203b40f99b5dac133aa986fb4f3c58944d27021c70e8"
+      "inputs_sha256": "809fffef45dda83d8a738196700b4cc298b5f70889a37f5825985e53ce952acd"
     }
   },
   {

@@ -39,13 +39,13 @@ UBOOL UGUIMultiColumnListHeader::MousePressed(UBOOL IsRepeat)
                 if (MyList->SortColumn == i) {
                     MyList->SortDescending = !MyList->SortDescending;
                     if (MyList->SortDescending)
-                        Controller->PlayClickSound(4);
+                        Controller->PlayInterfaceSound(4);
                     else
-                        Controller->PlayClickSound(3);
+                        Controller->PlayInterfaceSound(3);
                 } else if (MyList->SortColumn != -1) {
                     MyList->SortColumn = i;
                     MyList->SortDescending = 0;
-                    Controller->PlayClickSound(3);
+                    Controller->PlayInterfaceSound(3);
                 }
                 MyList->eventOnSortChanged();
                 return 1;

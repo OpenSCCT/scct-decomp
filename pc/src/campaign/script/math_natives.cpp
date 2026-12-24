@@ -1,6 +1,6 @@
 // math_natives.cpp -- by content; UObject::execAbs.
 
-#include "script_frame.h"
+#include "script_frame_partial.h"
 #include "../../unreal_math.h"
 
 // UObject::execAbs

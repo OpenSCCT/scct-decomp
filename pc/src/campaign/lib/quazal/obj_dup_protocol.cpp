@@ -1,6 +1,6 @@
 // obj_dup_protocol.cpp -- functions at file offsets 0x4a73f0 to 0x4a7ed0.
 
-#include "root_object.h"
+#include "root_object_partial.h"
 
 // Constructor at VA 0x10da73f0: runs the empty base constructor at VA 0x10d9d560 and clears the
 // dword at offset 0. All names are invented.

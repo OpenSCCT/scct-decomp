@@ -1,8 +1,6 @@
 // sbase_pawn_basic_actions.cpp -- the animations an SBasePawn starts a way of moving with
-
 #include "sbase_pawn_mesh_channels.h"
 #include "sbase_pawn_actions.h"
-#include "sbase_pawn_moves.h"
 
 // How a pawn holds a horizontal pipe, with the names of the SBase script enumeration PipHFire_.
 enum { NOPipH, NoPipHFire, PipH4, PipH2, PipH4NoFire };
@@ -253,25 +251,4 @@ void ASBasePawn::execInitializeBasicActions(FFrame &Stack, RESULT_DECL)
         }
         break;
     }
-}
-
-// Link context, not a unit: it gives the calls the register conventions retail uses.
-
-// The link reads the functions below as context. Other sources record them.
-
-// ASBasePawn::SetFenceAnimations (recorded elsewhere).
-__declspec(noinline) void ASBasePawn::SetFenceAnimations()
-{
-    fBlendCoeffWalkAnim = 120.f;
-    fRunSpeedLimit = fWalkSpeedLimit = 1000.f;
-    RightAnim = NAME_FencStAlRt0;
-    ForwardAnim = NAME_FencStAlUp0;
-}
-
-void Escape(void *);
-
-// Lets the link see that code elsewhere may change where the up vector is.
-void Driver_BasicActions()
-{
-    Escape((void *)&GMath_UnitZ);
 }

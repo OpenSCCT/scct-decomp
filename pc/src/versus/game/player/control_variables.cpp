@@ -1,7 +1,5 @@
 // control_variables.cpp -- where the player wants to go, as script flags
-
 #include "player_control_layout.h"
-#include "../../math/core_math.h"
 
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
@@ -134,23 +132,4 @@ void EscapeNative(PlayerNative);
 void Driver_ControlVariables()
 {
     EscapeNative(&ASPlayerController::execNativeComputeControlVariables);
-}
-
-// Link context, not a unit: game/player/control_math_users.cpp holds both functions to
-// their ordinary conventions.
-
-// The link reads the functions below as context. Other sources record them.
-
-// FVector::Normalize (recorded elsewhere)
-__declspec(noinline) UBOOL FVector::Normalize()
-{
-    FLOAT SquareSum = X * X + Y * Y + Z * Z;
-    if (SquareSum >= 1.e-8f) {
-        FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
-        X *= Scale;
-        Y *= Scale;
-        Z *= Scale;
-        return 1;
-    }
-    return 0;
 }

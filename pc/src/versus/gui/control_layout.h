@@ -18,7 +18,6 @@
 #include "multi_column_sort_data.h"
 #include "../core/array_insert.h"
 #include "../materials/material.h"
-#include "gui_controls.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -43,6 +42,7 @@ inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src
 class UClass;
 class UFunction;
 class UProperty;
+class UGUIFont;
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -62,6 +62,11 @@ template<class T> inline T Clamp(const T Value, const T Low, const T High)
     return Value < Low ? Low : Value < High ? Value : High;
 }
 
+struct FScriptDelegate {
+    UObject *Object;
+    FName    FunctionName;
+};
+
 template<class T> TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 template<class T> void TArray<T>::Remove(INT Index, INT Count)
@@ -77,6 +82,30 @@ template<class T> void TArray<T>::Empty(INT Slack)
         (&(*this)(i))->~T();
     FArray::Empty(sizeof(T), Slack);
 }
+
+struct FGUIController_GetMenuFont_Parms {
+    FString   FontName;
+    UGUIFont *ReturnValue;
+};
+
+struct FBaseGUIController_CloseMenu_Parms {
+    BITFIELD bCanceled;
+    FName    fnameParam;
+    FString  Param1;
+    FString  Param2;
+    BITFIELD ReturnValue;
+
+    __declspec(noinline) ~FBaseGUIController_CloseMenu_Parms() {}  // out of line in retail
+};
+
+struct FGUIPage_OnCanClose_Parms {
+    BITFIELD bCanceled;
+    BITFIELD ReturnValue;
+};
+
+struct FGUISlider_OnDrawCaption_Parms {
+    FString ReturnValue;
+};
 
 class UStruct : public UField {
 public:
@@ -140,18 +169,39 @@ class UTexture : public UMaterial {
 };
 
 class APlayerController;
+class UBaseGUIController;
 class UCanvas;
 class UFont;
+class UGUIButton;
 class UGUIComboButton;
+class UGUIComponent;
+class UGUIController;
 class UGUIEditBox;
+class UGUIFont;
 class UGUILabel;
+class UGUIList;
+class UGUIListBase;
 class UGUIListBox;
+class UGUIPage;
 class UGUIScrollBarBase;
+class UGUIStyles;
+class UGUITabButton;
+class UGUITabPanel;
+class UInteraction;
+class UInteractionMaster;
 class UPlayer;
 class USound;
 class UTexture;
 class UViewport;
 class UmoNumericEdit;
+
+struct FGUIListElem {
+    FString Item;
+    UObject *ExtraData;
+    FString ExtraStrData;
+
+    __declspec(noinline) ~FGUIListElem() {}     // out of line in retail
+};
 
 // Engine.Player: 0x68 bytes
 class UPlayer : public UObject {
@@ -180,6 +230,822 @@ public:
 
 #include "../canvas/canvas.h"
 
+// Engine.Interactions: 0x28 bytes
+class UInteractions : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+};
+
+// Engine.Interaction: 0x34 bytes
+class UInteraction : public UInteractions {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BITFIELD bActive : 1;
+    BITFIELD bVisible : 1;
+    BITFIELD bRequiresTick : 1;
+    BITFIELD bNativeEvents : 1;
+    UPlayer *ViewportOwner;
+    UInteractionMaster *Master;
+};
+
+// Engine.BaseGUIController: 0xc50 bytes
+class UBaseGUIController : public UInteraction {
+public:
+    BITFIELD eventCloseMenu(BITFIELD bCanceled, FName fnameParam, const FString &Param1,
+        const FString &Param2);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString LocalizedKeyName[256];
+    UMaterial *DefaultPens[3];
+    INT SaveOfOldPage;
+    BITFIELD bFirstTime : 1;
+    BITFIELD bInGame : 1;
+    BITFIELD bInMatch : 1;
+    BITFIELD bNewProfile : 1;
+    FScriptDelegate __OnAdminReply__Delegate;
+};
+
+// GUI.GUI: 0x2c bytes
+class UGUI : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UGUIController *Controller;
+};
+
+// The parameters of the script functions and delegates a component calls.
+struct FGUIComponent_SetFocus_Parms {
+    UGUIComponent *Who;
+};
+
+struct FGUIComponent_MenuStateChange_Parms {
+    BYTE NewState;
+};
+
+struct FGUIComponent_OnClick_Parms {
+    UGUIComponent *Sender;
+    BITFIELD ReturnValue;
+};
+
+struct FGUIComponent_OnDraw_Parms {
+    UCanvas *Canvas;
+    BITFIELD ReturnValue;
+};
+
+// GUI.GUIComponent: 0x190 bytes
+class UGUIComponent : public UGUI {
+public:
+    DECLARE_NATIVE(execKillTimer)
+
+    virtual void PreDraw(UCanvas *Canvas);
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL PerformInBounds(INT MouseX, INT MouseY);
+    virtual void UpdateBounds();
+    virtual FLOAT ActualWidth();
+    virtual FLOAT ActualHeight();
+    virtual FLOAT ActualLeft();
+    virtual FLOAT ActualTop();
+    virtual void SaveCanvasState(UCanvas *Canvas);
+    virtual void RestoreCanvasState(UCanvas *Canvas);
+    virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY);
+    virtual UBOOL MouseMove(INT XDelta, INT YDelta);
+    virtual UBOOL MousePressed(UBOOL IsRepeat);
+    virtual UBOOL MouseReleased();
+    virtual UBOOL MouseHover();
+    virtual UBOOL NativeKeyType(BYTE &iKey, TCHAR Unicode);
+    virtual UBOOL NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta);
+    virtual void SetPosition(FLOAT Width, FLOAT Height, FLOAT Left, FLOAT Top);  // slot 39
+    virtual void VirtualSlot40();
+    virtual UBOOL VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual INT VirtualSlot43(UCanvas *Canvas);         // the width of the text shown
+
+    void eventSetFocus(UGUIComponent *Who)
+    {
+        FGUIComponent_SetFocus_Parms Parms;
+        Parms.Who = Who;
+        ProcessEvent(FindFunctionChecked(NAME_SetFocus, 0), &Parms, 0);
+    }
+
+    void eventMenuStateChange(BYTE NewState)
+    {
+        FGUIComponent_MenuStateChange_Parms Parms;
+        Parms.NewState = NewState;
+        ProcessEvent(FindFunctionChecked(NAME_MenuStateChange, 0), &Parms, 0);
+    }
+
+    BITFIELD delegateOnClick(UGUIComponent *Sender)
+    {
+        FGUIComponent_OnClick_Parms Parms;
+        Parms.ReturnValue = 0;
+        Parms.Sender = Sender;
+        ProcessDelegate(NAME_OnClick, &__OnClick__Delegate, &Parms, 0);
+        return Parms.ReturnValue;
+    }
+
+    BITFIELD delegateOnDraw(UCanvas *Canvas)
+    {
+        FGUIComponent_OnDraw_Parms Parms;
+        Parms.ReturnValue = 0;
+        Parms.Canvas = Canvas;
+        ProcessDelegate(NAME_OnDraw, &__OnDraw__Delegate, &Parms, 0);
+        return Parms.ReturnValue;
+    }
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UGUIComponent *MenuOwner;
+    BYTE MenuState;
+    FString IniDefault;
+    FString StyleName;
+    FLOAT SelTop;
+    FLOAT SelLeft;
+    FLOAT SelWidth;
+    FLOAT SelHeight;
+    BITFIELD bBoundToParent : 1;
+    BITFIELD bScaleToParent : 1;
+    BITFIELD bHasFocus : 1;
+    BITFIELD bVisible : 1;
+    BITFIELD bAcceptsInput : 1;
+    BITFIELD bCaptureTabs : 1;
+    BITFIELD bCaptureMouse : 1;
+    BITFIELD bNeverFocus : 1;
+    BITFIELD bRepeatClick : 1;
+    BITFIELD bRequireReleaseClick : 1;
+    UGUIComponent *FocusInstead;
+    FString Hint;
+    FLOAT WinTop;
+    FLOAT WinLeft;
+    FLOAT WinWidth;
+    FLOAT WinHeight;
+    FLOAT ComponentLeft;
+    INT MouseCursorIndex;
+    BITFIELD bTabStop : 1;
+    BITFIELD bFocusOnWatch : 1;
+    INT Tag;
+    UGUILabel *FriendlyLabel;
+    BITFIELD bMouseOverSound : 1;
+    BYTE OnClickSound;
+    UGUIStyles *Style;
+    FLOAT Bounds[4];
+    FLOAT ClientBounds[4];
+    BITFIELD bPendingFocus : 1;
+    INT TimerIndex;
+    BITFIELD bTimerRepeat : 1;
+    FLOAT TimerCountdown;
+    FLOAT TimerInterval;
+    FLOAT SaveX;
+    FLOAT SaveY;
+    FColor SaveColor;
+    UFont *SaveFont;
+    BYTE SaveStyle;
+    FScriptDelegate __OnPreDraw__Delegate;
+    FScriptDelegate __OnDraw__Delegate;
+    FScriptDelegate __OnActivate__Delegate;
+    FScriptDelegate __OnDeActivate__Delegate;
+    FScriptDelegate __OnWatch__Delegate;
+    FScriptDelegate __OnHitTest__Delegate;
+    FScriptDelegate __OnRender__Delegate;
+    FScriptDelegate __OnMessage__Delegate;
+    FScriptDelegate __OnInvalidate__Delegate;
+    FScriptDelegate __OnClick__Delegate;
+    FScriptDelegate __OnDblClick__Delegate;
+    FScriptDelegate __OnRightClick__Delegate;
+    FScriptDelegate __OnMousePressed__Delegate;
+    FScriptDelegate __OnMouseRelease__Delegate;
+    FScriptDelegate __OnChange__Delegate;
+    FScriptDelegate __OnKeyType__Delegate;
+    FScriptDelegate __OnKeyEvent__Delegate;
+    FScriptDelegate __OnCapturedMouseMove__Delegate;
+    FScriptDelegate __OnLoadINI__Delegate;
+    FScriptDelegate __OnSaveINI__Delegate;
+    FScriptDelegate __OnValidate__Delegate;
+};
+
+// GUI.GUIMultiComponent: 0x1a0 bytes
+class UGUIMultiComponent : public UGUIComponent {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL PerformInBounds(INT MouseX, INT MouseY);
+    virtual UBOOL NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    TArray<UGUIComponent *> Controls;
+    UGUIComponent *FocusedControl;
+};
+
+// GUI.GUIPage: 0x2e0 bytes
+class UGUIPage : public UGUIMultiComponent {
+public:
+    virtual void ProcessState(FLOAT DeltaSeconds);
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta);
+
+    BITFIELD delegateOnCanClose(BITFIELD bCanceled);
+
+    DECLARE_NATIVE(execSleep)
+    DECLARE_NATIVE(execPollSleep)
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UMaterial *TexButton;
+    FColor BackgroundBlockColor;
+    UMaterial *BackgroundBlock;
+    UMaterial *OnlineTex;
+    INT BackgroundBlockLeft;
+    INT BackgroundBlockTop;
+    FString ButtonA;
+    FString ButtonB;
+    FString ButtonY;
+    FString ButtonX;
+    BITFIELD bAffBouton : 1;
+    BITFIELD bAffBoutonA : 1;
+    BITFIELD bAffBoutonB : 1;
+    BITFIELD bAffBoutonY : 1;
+    BITFIELD bAffBoutonX : 1;
+    BITFIELD bBackgroundBlock : 1;
+    BITFIELD bGlowButA : 1;
+    BITFIELD bGlowButB : 1;
+    BITFIELD bGlowButY : 1;
+    BITFIELD bGlowButX : 1;
+    BITFIELD bValidate : 1;
+    BITFIELD bDisplayGameInvite : 1;
+    BITFIELD bDisplayFriendRequest : 1;
+    FName InitialState;
+    FLOAT LatentFloat;
+    UGUIComponent *LastFocused;
+    UGUIPage *ParentPage;
+    TArray<UGUIComponent *> Timers;
+    USound *OpenSound;
+    USound *CloseSound;
+    UMaterial *Background;
+    UMaterial *BackgroundUBICom;
+    FColor BackgroundColor;
+    FColor InactiveFadeColor;
+    BYTE BackgroundRStyle;
+    BITFIELD bAffBalayage : 1;
+    BITFIELD bRenderWorld : 1;
+    BITFIELD bPauseIfPossible : 1;
+    BITFIELD bCheckResolution : 1;
+    BITFIELD bRequire640x480 : 1;
+    BITFIELD bPersistent : 1;
+    BITFIELD bScriptInitialized : 1;
+    BITFIELD bAllowedAsLast : 1;
+    BITFIELD bRememberFocus : 1;
+    UMaterial *MatFlash;
+    FLOAT fFlashTime;
+    FLOAT fPressTime;
+    BITFIELD bPress : 1;
+    FLOAT FlashTime;
+    FLOAT PressTime;
+    FLOAT fDstX1;
+    FLOAT fDstY1;
+    FLOAT fDstX2;
+    FLOAT fDstY2;
+    FLOAT fDstX3;
+    FLOAT fDstY3;
+    FLOAT fDstX4;
+    FLOAT fDstY4;
+    FLOAT fSrcX1;
+    FLOAT fSrcY1;
+    FLOAT fSrcX2;
+    FLOAT fSrcY2;
+    FLOAT fSrcX3;
+    FLOAT fSrcY3;
+    FLOAT fSrcX4;
+    FLOAT fSrcY4;
+    FString TitlePage;
+    FLOAT TimeTitle;
+    INT oldTimeTitle;
+    FLOAT fDestX;
+    FLOAT fDestY;
+    FLOAT fSrcX;
+    FLOAT fSrcY;
+    FLOAT fCurX;
+    FLOAT fCurY;
+    UGUIButton *GUIButtonA;
+    UGUIButton *GUIButtonB;
+    UGUIButton *GUIButtonY;
+    UGUIButton *GUIButtonX;
+    BITFIELD bProcessButtons : 1;
+    FScriptDelegate __OnOpen__Delegate;
+    FScriptDelegate __OnReOpen__Delegate;
+    FScriptDelegate __OnCanClose__Delegate;
+    FScriptDelegate __OnClose__Delegate;
+};
+
+// GUI.GUIFont: 0x58 bytes
+class UGUIFont : public UGUI {
+public:
+    UFont *eventGetFont(INT XRes);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString KeyName;
+    BITFIELD bFixedSize : 1;
+    TArray<FName> FontArrayNames;
+    TArray<UFont *> FontArrayFonts;
+    FName FontPackage;
+};
+
+// GUI.GUIStyles: 0xf8 bytes
+class UGUIStyles : public UGUI {
+public:
+    UBOOL delegateOnDraw(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width,
+        FLOAT Height);
+    UBOOL delegateOnDrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width,
+        FLOAT Height, BYTE Align, const FString &Text);
+    void Draw(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
+    void DrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height,
+        BYTE Just, const TCHAR *Text);
+    void TextSize(UCanvas *Canvas, BYTE State, const TCHAR *Text, INT &XL, INT &YL);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString KeyName;
+    BYTE RStyles[5];
+    UMaterial *Images[5];
+    BYTE ImgStyle[5];
+    FColor FontColors[5];
+    FColor ImgColors[5];
+    UGUIFont *Fonts[5];
+    INT BorderOffsets[4];
+    FString FontNames[5];
+    BITFIELD CatchCorners : 1;
+    BITFIELD CheckTRCButton : 1;
+    BITFIELD bRegistered : 1;
+    FScriptDelegate __OnDraw__Delegate;
+    FScriptDelegate __OnDrawText__Delegate;
+};
+
+// GUI.GUIController: 0xe9c bytes
+class UGUIController : public UBaseGUIController {
+public:
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void SetMoveTarget(UGUIComponent *Target, UBOOL bFlag);     // slot 28, name invented
+
+    void PlaySound(USound *Sound);
+    void PlayInterfaceSound(BYTE SoundNum);
+    UBOOL HasMouseMoved();              // name invented
+
+    // Out of line in retail.
+    __declspec(noinline) UGUIFont *eventGetMenuFont(const FString &FontName)
+    {
+        FGUIController_GetMenuFont_Parms Parms;
+        Parms.ReturnValue = 0;
+        Parms.FontName = FontName;
+        ProcessEvent(FindFunctionChecked(NAME_GetMenuFont, 0), &Parms, 0);
+        return Parms.ReturnValue;
+    }
+
+    DECLARE_NATIVE(execLANParty_MatchFinished)
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString serverSaidInvalidCdKey;
+    FString portAlreadyUsed1;
+    FString portAlreadyUsed2;
+    TArray<UGUIPage *> MenuStack;
+    UGUIPage *ActivePage;
+    TArray<UGUIFont *> FontStack;
+    TArray<UGUIStyles *> StyleStack;
+    TArray<FName> StyleNames;
+    TArray<UMaterial *> MouseCursors;
+    TArray<FVector> MouseCursorOffset;
+    TArray<UGUIPage *> PersistentStack;
+    INT MouseX;
+    INT MouseY;
+    INT LastMouseX;
+    INT LastMouseY;
+    BITFIELD ShiftPressed : 1;
+    BITFIELD AltPressed : 1;
+    BITFIELD CtrlPressed : 1;
+    FLOAT DblClickWindow;
+    FLOAT LastClickTime;
+    INT LastClickX;
+    INT LastClickY;
+    FLOAT ButtonRepeatDelay;
+    BYTE RepeatKey;
+    FLOAT RepeatDelta;
+    FLOAT RepeatTime;
+    FLOAT CursorFade;
+    INT CursorStep;
+    FLOAT FastCursorFade;
+    INT FastCursorStep;
+    UGUIComponent *FocusedControl;
+    UGUIComponent *ActiveControl;
+    UGUIComponent *SkipControl;
+    UGUIComponent *MoveControl;
+    BITFIELD bIgnoreNextRelease : 1;
+    BITFIELD bModAuthor : 1;
+    BITFIELD bDesignMode : 1;
+    BITFIELD bHighlightCurrent : 1;
+    BITFIELD bCurMenuInitialized : 1;
+    FString GameResolution;
+    FLOAT MenuMouseSens;
+    BITFIELD MainNotWanted : 1;
+    USound *MouseOverSound;
+    USound *ClickSound;
+    USound *EditSound;
+    USound *UpSound;
+    USound *DownSound;
+    USound *TicSound;
+    BITFIELD bForceMouseCheck : 1;
+    BITFIELD bIgnoreUntilPress : 1;
+    TArray<FString> StateGame;
+    INT iLastLobby;
+    FString CorruptedMap;
+    FString CorruptedLegend;
+    FString MissingMap;
+    FString ServerFull;
+    FString Kicked;
+    FString Banned;
+    FString NeedPassword;
+    FString WrongPassword;
+    TArray<FString> NameMode;
+    TArray<FString> TextSpy;
+    TArray<FString> TextSentry;
+    TArray<UMaterial *> ImageMode;
+    FString ErrVersionMisMatch;
+    FString ErrPunkMisMatch;
+    UMaterial *WhiteBorder;
+    INT PadUp;
+    INT PadDown;
+    INT PadLeft;
+    INT PadRight;
+    INT PadValidate;
+    INT PadCancel;
+    INT PadBack;
+    INT PadDelete;
+    INT PadRefresh;
+    INT PadOption;
+    INT PadLegend;
+    INT PadStart;
+    INT OnlineMenuCurrentTab;
+    INT Ping;
+    INT GameModeMask;
+    BITFIELD FullServer : 1;
+    BITFIELD PunkServer : 1;
+    BITFIELD Locked : 1;
+    BITFIELD Version : 1;
+    BITFIELD bUseBlackList : 1;
+    INT iTutorat;
+    INT iAlternate;
+    INT LadderGame;
+    BITFIELD bGameSettingChanged : 1;
+    BITFIELD bAccesToChangeMap : 1;
+    INT GamesInRow;
+    BITFIELD bDebugMode : 1;
+    BITFIELD bLaunched : 1;
+    BITFIELD bCanHandleRJ45Events : 1;
+    INT minPlayerDedicatedServer;
+    BITFIELD bDedicatedServerHidingMatch : 1;
+    INT CreateMatchWantedLobby;
+    FString CreateMatchWantedPassWord;
+    FString CreateMatchWantedName;
+    FScriptDelegate __OnNeedRawKeyPress__Delegate;
+    FScriptDelegate __OnGetMessage__Delegate;
+};
+
+// GUI.GUIButton: 0x1b0 bytes
+class UGUIButton : public UGUIComponent {
+public:
+    virtual void Draw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FLOAT CaptionLeft;
+    FString Caption;
+    BYTE CaptionJustification;
+    BITFIELD bHorizontal : 1;
+    BITFIELD bGetTextSize : 1;
+    BITFIELD bCenter : 1;
+    BITFIELD bRight : 1;
+    FLOAT TextWidth;
+    FLOAT TextHeight;
+};
+
+// GUI.GUINumericEdit: 0x1c4 bytes
+class UGUINumericEdit : public UGUIMultiComponent {
+public:
+    virtual void Draw(UCanvas *Canvas);
+    virtual INT VirtualSlot43(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString Value;
+    BYTE Justified;
+    INT MinValue;
+    INT MaxValue;
+    INT Step;
+    BITFIELD bZeroInfinit : 1;
+    BITFIELD bNegInfinit : 1;
+    BITFIELD bMaxInfinit : 1;
+    UmoNumericEdit *MyMoNumericEdit;
+};
+
+// GUI.GUIListBase: 0x1d0 bytes
+class UGUIListBase : public UGUIComponent {
+public:
+    // Slot 44: draws one item.
+    virtual void DrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height);
+
+    void delegateOnDrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT Y, FLOAT W, FLOAT H,
+        UBOOL bSelected);
+    void delegateOnAdjustTop(UGUIComponent *Sender);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BITFIELD bSorted : 1;
+    FColor SelectedBKColor;
+    UMaterial *SelectedImage;
+    INT Top;
+    INT Index;
+    INT OldIndex;
+    INT ItemsPerPage;
+    INT ItemHeight;
+    INT ItemWidth;
+    INT ItemCount;
+    BITFIELD bHotTrack : 1;
+    BITFIELD bVisibleWhenEmpty : 1;
+    BITFIELD bCanUnselect : 1;
+    UGUIScrollBarBase *MyScrollBar;
+    FScriptDelegate __OnDrawItem__Delegate;
+    FScriptDelegate __OnAdjustTop__Delegate;
+};
+
+// GUI.GUIVertList: 0x1d0 bytes
+class UGUIVertList : public UGUIListBase {
+public:
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL MouseReleased();
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+};
+
+struct FGUIList_CompareItem_Parms {
+    FGUIListElem ElemA;
+    FGUIListElem ElemB;
+    INT          ReturnValue;
+
+    __declspec(noinline) ~FGUIList_CompareItem_Parms() {}   // out of line in retail
+};
+
+// GUI.GUIList: 0x1ec bytes
+class UGUIList : public UGUIVertList {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE TextAlign;
+    TArray<FGUIListElem> Elements;
+    BITFIELD bInComboBox : 1;
+    FScriptDelegate __CompareItem__Delegate;
+};
+
+// GUI.GUIListFriends: 0x1f8 bytes
+class UGUIListFriends : public UGUIList {
+public:
+    virtual void DrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height);
+    virtual UBOOL MouseReleased();
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UTexture *TexOnline;
+    UTexture *TexInvited;
+    UTexture *TexPlaying;
+};
+
+// GUI.GUICircularList: 0x1d8 bytes
+class UGUICircularList : public UGUIListBase {
+public:
+    virtual void Draw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BITFIELD bCenterInBounds : 1;
+    BITFIELD bFillBounds : 1;
+    BITFIELD bIgnoreBackClick : 1;
+    BITFIELD bAllowSelectEmpty : 1;
+    INT FixedItemsPerPage;
+};
+
+// GUI.GUIHorzList: 0x1d0 bytes
+class UGUIHorzList : public UGUIListBase {
+public:
+    virtual void Draw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+};
+
+// GUI.GUIPanel: 0x1a8 bytes
+class UGUIPanel : public UGUIMultiComponent {
+public:
+    virtual void Draw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UMaterial *Background;
+    BITFIELD bDrawBoundingBox : 1;
+};
+
+// GUI.GUITabPanel: 0x1b0 bytes
+class UGUITabPanel : public UGUIPanel {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BITFIELD bFillHeight : 1;
+    UGUITabButton *MyButton;
+};
+
+// GUI.GUITabButton: 0x1b8 bytes
+class UGUITabButton : public UGUIButton {
+public:
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL MousePressed(UBOOL IsRepeat);
+    virtual UBOOL MouseReleased();
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BITFIELD bForceFlash : 1;
+    BITFIELD bActive : 1;
+    UGUITabPanel *MyPanel;
+};
+
+// GUI.GUITabControl: 0x1d0 bytes
+class UGUITabControl : public UGUIMultiComponent {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+    virtual UBOOL VirtualSlot41();
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BITFIELD bDockPanels : 1;
+    TArray<UGUITabButton *> TabStack;
+    UGUITabButton *ActiveTab;
+    FString BackgroundStyleName;
+    UGUIStyles *BackgroundStyle;
+    UMaterial *BackgroundImage;
+    FLOAT TabHeight;
+    BITFIELD bFillSpace : 1;
+};
+
+// GUI.GUIComboBox: 0x1c8 bytes
+class UGUIComboBox : public UGUIMultiComponent {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    INT MaxVisibleItems;
+    BITFIELD bListItemsOnly : 1;
+    BITFIELD bShowListOnFocus : 1;
+    BITFIELD bReadOnly : 1;
+    INT Index;
+    FString TextStr;
+    UGUIList *List;
+    UGUIEditBox *Edit;
+    UGUIListBox *ListBox;
+    UGUIComboButton *DownButton;
+};
+
+// GUI.GUISlider: 0x1b8 bytes
+class UGUISlider : public UGUIComponent {
+public:
+    virtual void Draw(UCanvas *Canvas);
+
+    FString delegateOnDrawCaption()
+    {
+        FGUISlider_OnDrawCaption_Parms Parms;
+        ProcessDelegate(NAME_OnDrawCaption, &__OnDrawCaption__Delegate, &Parms, 0);
+        return Parms.ReturnValue;
+    }
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FLOAT MinValue;
+    FLOAT MaxValue;
+    FString CaptionStyleName;
+    FLOAT Value;
+    UGUIStyles *CaptionStyle;
+    BITFIELD bIntSlider : 1;
+    FScriptDelegate __OnDrawCaption__Delegate;
+};
+
+// GUI.GUIMenuOption: 0x1e4 bytes
+class UGUIMenuOption : public UGUIMultiComponent {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UGUILabel *MyLabel;
+    UGUIComponent *MyComponent;
+    FName ComponentClassName;
+    FString Caption;
+    FString LabelFont;
+    FColor LabelColor;
+    FString LabelStyle;
+    BYTE LabelJustification;
+    BYTE ComponentJustification;
+    FLOAT CaptionWidth;
+    FLOAT ComponentWidth;
+    BITFIELD bHeightFromComponent : 1;
+    BITFIELD bHeightToComponent : 1;
+    BITFIELD bFlipped : 1;
+    BITFIELD bSquare : 1;
+    BITFIELD bVerticalLayout : 1;
+    BITFIELD bLabelMultiline : 1;
+    BITFIELD bLabelOnBottom : 1;
+};
+
+// GUI.GUISplitter: 0x1b8 bytes
+class UGUISplitter : public UGUIPanel {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+    virtual UBOOL MousePressed(UBOOL IsRepeat);
+    virtual UBOOL MouseHover();
+
+    void SplitterUpdatePositions();
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE SplitOrientation;
+    FLOAT SplitPosition;
+    BITFIELD bFixedSplitter : 1;
+    BITFIELD bDrawSplitter : 1;
+    FLOAT SplitAreaSize;
+};
+
+// GUI.GUITitleBar: 0x1a8 bytes
+class UGUITitleBar : public UGUIComponent {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString Caption;
+    BYTE Justification;
+    BITFIELD bDockTop : 1;
+    BITFIELD bUseTextHeight : 1;
+    UMaterial *Effect;
+};
+
+// GUI.moImageListMap: 0x1f0 bytes
+class UmoImageListMap : public UGUIMenuOption {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FColor SelectedColor;
+    FColor UnSelectedColor;
+    UObject *MapSetting;
+};
+
 // Engine.Viewport, as far as the GUI reads it
 class UViewport : public UPlayer {
 public:
@@ -192,6 +1058,12 @@ class UClient : public UObject {
 public:
     BYTE                unk_28[0x4];
     TArray<UViewport *> Viewports;
+};
+
+// Engine.InteractionMaster, as far as the GUI reads it
+class UInteractionMaster : public UInteractions {
+public:
+    UClient *Client;
 };
 
 // Fails to compile when a class does not have the size its package records.

@@ -15,7 +15,7 @@
 #define VERSUS_LTCG_H
 
 #include "../../unreal_types.h"
-#include "../core/containers.h"
+#include "../core/containers_partial.h"
 
 struct UnkType_4 { BYTE unk_0[0x4]; };
 struct UnkType_8 { BYTE unk_0[0x8]; };

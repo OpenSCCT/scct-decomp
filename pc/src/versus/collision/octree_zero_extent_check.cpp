@@ -2,7 +2,6 @@
 //
 // The line is walked child by child in the order it enters them. The names of the functions and
 // members are invented where collision/level_collision_layout.h does not take them from evidence.
-
 #include "level_collision_layout.h"
 
 #define MAX_FLOAT 3.402823466e+38f
@@ -135,55 +134,4 @@ void Driver_FOctreeNode_ActorZeroExtentLineCheck(FOctreeNode *Node, FCollisionOc
                    const FOctreeNodeBounds *Bounds, DWORD TraceFlags)
 {
     Node->ActorZeroExtentLineCheck(Octree, T[0], T[1], T[2], T[3], T[4], T[5], Bounds, TraceFlags);
-}
-
-// The link reads the functions below as context. Other sources record them.
-
-// FOctreeNodeBounds::FOctreeNodeBounds
-__declspec(noinline) FOctreeNodeBounds::FOctreeNodeBounds(const FOctreeNodeBounds &Parent, INT Index)
-{
-    HalfExtent = Parent.HalfExtent * 0.5f;
-    Center.X = (((Index >> 1) & 2) - 1) * HalfExtent + Parent.Center.X;
-    Center.Y = ((Index & 2) - 1) * HalfExtent + Parent.Center.Y;
-    Center.Z = ((Index & 1) * 2 - 1) * HalfExtent + Parent.Center.Z;
-}
-
-// FirstNode
-__declspec(noinline) INT FirstNode(FLOAT tx0, FLOAT ty0, FLOAT tz0, FLOAT txm, FLOAT tym, FLOAT tzm)
-{
-    INT Answer = 0;
-    if (tx0 > ty0)
-    {
-        if (tx0 > tz0) // plane YZ
-        {
-            if (tym < tx0)
-                Answer |= 2;
-            if (tzm < tx0)
-                Answer |= 1;
-            return Answer;
-        }
-        // plane XY
-        if (txm < tz0)
-            Answer |= 4;
-        if (tym < tz0)
-            Answer |= 2;
-        return Answer;
-    }
-    else
-    {
-        if (ty0 > tz0) // plane XZ
-        {
-            if (txm < ty0)
-                Answer |= 4;
-            if (tzm < ty0)
-                Answer |= 1;
-            return Answer;
-        }
-        // plane XY
-        if (txm < tz0)
-            Answer |= 4;
-        if (tym < tz0)
-            Answer |= 2;
-        return Answer;
-    }
 }

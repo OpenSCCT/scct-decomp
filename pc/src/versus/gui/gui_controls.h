@@ -324,7 +324,7 @@ struct FGUIListElem {
     UObject *ExtraData;
     FString ExtraStrData;
 
-    ~FGUIListElem();        // list_elem_destroy.h
+    __declspec(noinline) ~FGUIListElem() {}     // out of line in retail
 };
 
 struct FGUIList_CompareItem_Parms {

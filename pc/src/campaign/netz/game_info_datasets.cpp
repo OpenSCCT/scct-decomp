@@ -1,6 +1,6 @@
 // game_info_datasets.cpp -- functions at file offsets 0x73a670 to 0x73bc40.
 
-#include "../lib/quazal/root_object.h"
+#include "../lib/quazal/root_object_partial.h"
 
 // File offset 0x73a670, VA 0x1103a670: a destructor: it installs the vtable at VA 0x111713a8,
 // destroys the member at 0x44 (destructor at VA 0x1103b0d0) and runs the base destructor at VA

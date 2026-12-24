@@ -1,7 +1,7 @@
 // ecanvas_drawing_and_damping.cpp -- UECanvas line drawing and the damping helpers
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
+#include "../core/containers_partial.h"
 #include "canvas.h"
 
 // UECanvas::DrawLine

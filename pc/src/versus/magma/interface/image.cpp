@@ -9,6 +9,20 @@
 #include "image.h"
 #include "../../menus/mgm_menu_system.h"
 
+// FAKEMATCH: the original is the class template of <sstream> itself. Retail calls the constructor
+// (0x1512a0) where this build expands it; members without bodies here keep the calls.
+template <>
+class std::basic_ostringstream<char, std::char_traits<char>, MagmaAllocator<char> >
+    : public std::basic_ostream<char, std::char_traits<char> > {
+public:
+    explicit basic_ostringstream(std::ios_base::openmode Mode = std::ios_base::out);
+    virtual ~basic_ostringstream();
+    MagmaString str() const;
+
+private:
+    char Buffer[0x48];
+};
+
 TCHAR *appFromAnsi(const ANSICHAR *Str, TCHAR *UCh = 0);
 
 // Gives a vertex its color for the canvas.

@@ -1129,7 +1129,8 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/core/archive.h"
+      "src/versus/core/archive.h",
+      "src/versus/collision/model_hull_check_link.cpp"
     ],
     "rebuilt_symbol": "??0FModelHullCheck@@QAE@AAUFCheckResult@@PAVUModel@@PAVAActor@@UFVector@@K@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1245,13 +1246,37 @@
       "symbols": {
         "__imp_?GMath_UnitX@@3UFVector@@B": 268447729,
         "__imp_?GMath_Zero@@3UFVector@@B": 268447730,
-        "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": 268447072,
-        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446592,
+        "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": 268446032,
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268447232,
         "?GIdentityMatrix@@3UFMatrix@@A": 268447727
       }
     },
     "ltcg_callees": [
       "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-collision-model-hull-check-link",
+        "inputs": [
+          "src/versus/collision/model_hull_check_link.cpp",
+          "src/versus/collision/model_hull_check.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/integer_types.h",
+          "src/versus/math/core_math.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/level/primitive.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/archive.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/model_hull_check_link_ctx.obj src/versus/collision/model_hull_check_link.cpp"
+      }
     ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -1263,7 +1288,7 @@
     },
     "match": {
       "bytes_sha256": "b51894c94028b16c760759d5edb771c0b760b9fca46add8c733f9917662b3f22",
-      "inputs_sha256": "4881bad690fd495601175ce6aad265bdc1c751ee6c01ebf99c9821c77306203a"
+      "inputs_sha256": "1870008d09d5113a8586b0ac183b17d6ad7b617d2b5c87229cbfe76a017c1a65"
     }
   },
   {
@@ -1286,7 +1311,8 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/core/archive.h"
+      "src/versus/core/archive.h",
+      "src/versus/collision/model_hull_check_link.cpp"
     ],
     "rebuilt_symbol": "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1430,11 +1456,11 @@
         ]
       ],
       "symbols": {
-        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446032,
-        "__real@00000000": 268452092,
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446672,
+        "__real@00000000": 268452088,
         "__imp_?GMath_UnitX@@3UFVector@@B": 268447729,
         "__imp_?GMath_Zero@@3UFVector@@B": 268447730,
-        "??YFBox@@QAEAAU0@ABUFVector@@@Z": 268446832
+        "??YFBox@@QAEAAU0@ABUFVector@@@Z": 268447472
       },
       "constants": {
         "__real@00000000": 4
@@ -1442,6 +1468,30 @@
     },
     "ltcg_callees": [
       "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-collision-model-hull-check-link",
+        "inputs": [
+          "src/versus/collision/model_hull_check_link.cpp",
+          "src/versus/collision/model_hull_check.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/integer_types.h",
+          "src/versus/math/core_math.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/level/primitive.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/archive.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/model_hull_check_link_ctx.obj src/versus/collision/model_hull_check_link.cpp"
+      }
     ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -1453,7 +1503,7 @@
     },
     "match": {
       "bytes_sha256": "9389e00d691155469e2a33784c7078db2d80b4b08a5a7d3eb988fe9a49fdc044",
-      "inputs_sha256": "99c2b323195a9fe9781cc0b0a8acbc6175e4f4e1111a521787627fcb5a749d07"
+      "inputs_sha256": "bd5b7a9dd1aaa50456a2f5dfbe392fcecf32c8b7b55ee40f78ce3883764a9a18"
     }
   },
   {
@@ -1642,7 +1692,8 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/core/archive.h"
+      "src/versus/core/archive.h",
+      "src/versus/collision/model_hull_check_link.cpp"
     ],
     "rebuilt_symbol": "?Filter@FModelPointHullCheck@@QAEKHHK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -1923,9 +1974,9 @@
         "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z": 268439824,
         "?ClipPlane@FModelPointHullCheck@@QAEKABUFPlane@@H@Z": 268440544,
         "__real@3fb999999999999a": 268452112,
-        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446032,
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446672,
         "__real@3f8ccccd": 268452120,
-        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446592
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268447232
       },
       "constants": {
         "__real@3fb999999999999a": 8,
@@ -1934,6 +1985,30 @@
     },
     "ltcg_callees": [
       "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-collision-model-hull-check-link",
+        "inputs": [
+          "src/versus/collision/model_hull_check_link.cpp",
+          "src/versus/collision/model_hull_check.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/integer_types.h",
+          "src/versus/math/core_math.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/level/primitive.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/archive.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/model_hull_check_link_ctx.obj src/versus/collision/model_hull_check_link.cpp"
+      }
     ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -1945,7 +2020,7 @@
     },
     "match": {
       "bytes_sha256": "a10d649138f1589691c3615eeb249f013155aa0815e3c480919e4e99763d7d94",
-      "inputs_sha256": "d13c29e933545fdd3c69c05d4f4e24bba335a9986c0dd58285c1d25a94ddfc64"
+      "inputs_sha256": "713a7678a32d3f6607ee438b7b2685e1573216e360c7c73cadb0a4a60173d6cd"
     }
   },
   {
@@ -1968,7 +2043,8 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/core/archive.h"
+      "src/versus/core/archive.h",
+      "src/versus/collision/model_hull_check_link.cpp"
     ],
     "rebuilt_symbol": "?PointCheck@UModel@@UAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2137,11 +2213,11 @@
         "__real@4f800000": 268452124,
         "??0FModelPointHullCheck@@QAE@AAUFCheckResult@@PAVUModel@@PAVAActor@@ABUFVector@@3M@Z": 268440448,
         "?Filter@FModelPointHullCheck@@QAEKHHK@Z": 268440928,
-        "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": 268447072,
-        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446592,
+        "?LocalToWorld@AActor@@QBEAAUFMatrix@@AAU2@@Z": 268446032,
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268447232,
         "?GIdentityMatrix@@3UFMatrix@@A": 268447727,
-        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446032,
-        "__real@00000000": 268452092
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446672,
+        "__real@00000000": 268452088
       },
       "constants": {
         "__real@4f800000": 4,
@@ -2150,6 +2226,30 @@
     },
     "ltcg_callees": [
       "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-collision-model-hull-check-link",
+        "inputs": [
+          "src/versus/collision/model_hull_check_link.cpp",
+          "src/versus/collision/model_hull_check.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/integer_types.h",
+          "src/versus/math/core_math.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/level/primitive.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/archive.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/model_hull_check_link_ctx.obj src/versus/collision/model_hull_check_link.cpp"
+      }
     ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -2161,7 +2261,7 @@
     },
     "match": {
       "bytes_sha256": "9c828bb0f032c481407b051028c49c7a85efc2655f0b30576aa95bd144305b45",
-      "inputs_sha256": "c043d713d9efea4f11f9b95973e38b88c607743b6ccdf035533f6f70328d5eb4"
+      "inputs_sha256": "da63e2b612cac6ab40c2e6ad433130afc80d85ae698ab6f864a6dfc381e892ed"
     }
   },
   {
@@ -2505,7 +2605,7 @@
     "identification": "Complete Versus function at RVA 0x142480. Direct call at RVA 0x142943 in the retail function at RVA 0x142620.",
     "match": {
       "bytes_sha256": "284f231404da9270cc21b5ee85792a99344641533e68eee5e1316b0c8a240e63",
-      "inputs_sha256": "a900050a0845cb47f40ef706c2c5b2bfe34085f1cfb496da20ac3a577315d25a"
+      "inputs_sha256": "cd90f70f9e6b07cf4f7c47bc78cc8aa27cf6737a347e28b19509d93b001877be"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2567,6 +2667,7 @@
         "??3@YAXPAX@Z",
         "??6@YAAAVFArchive@@AAV0@AAUFBox@@@Z",
         "??6@YAAAVFArchive@@AAV0@AAUFSphere@@@Z",
+        "??YFBox@@QAEAAU0@ABUFVector@@@Z",
         "?AddRef@FUnknown@@UAGKXZ",
         "?CallFunction@UObject@@UAEXAAUFFrame@@QAXPAVUFunction@@@Z",
         "?Destroy@UObject@@UAEXXZ",
@@ -2601,13 +2702,14 @@
         "?ScriptConsoleExec@UObject@@UAEKPBGAAVFOutputDevice@@PAV1@@Z",
         "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
         "?ShutdownAfterError@UObject@@UAEXXZ",
-        "?TransformFPlane@FMatrix@@QBE?AUFPlane@@ABU2@@Z",
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z",
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ",
         "?UseCylinderCollision@UPrimitive@@UAEKPBVAActor@@@Z",
         "__fltused",
         "__ftol2"
       ],
-      "rebuilt_offset": 3856,
-      "rebuilt_address": 268442384,
+      "rebuilt_offset": 3792,
+      "rebuilt_address": 268442320,
       "fields": [
         [
           156,
@@ -2626,9 +2728,9 @@
         ]
       ],
       "symbols": {
-        "__real@ba83126f": 268448000,
-        "__real@00000000": 268447996,
-        "__real@3a83126f": 268447992
+        "__real@ba83126f": 268447992,
+        "__real@00000000": 268447988,
+        "__real@3a83126f": 268447984
       },
       "constants": {
         "__real@ba83126f": 4,
@@ -2657,7 +2759,8 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/core/archive.h"
+      "src/versus/core/archive.h",
+      "src/versus/collision/model_hull_check_link.cpp"
     ],
     "rebuilt_symbol": "?Filter@FModelLineHullCheck@@QAEXHHHK@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2962,15 +3065,15 @@
         ]
       ],
       "symbols": {
-        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446032,
+        "?TransformByUsingAdjointT@FPlane@@QBE?AU1@ABUFMatrix@@0@Z": 268446672,
         "__real@3f8ccccd": 268452120,
         "?SetupHull@FModelHullCheck@@QAEXABUFBspNode@@@Z": 268439824,
         "__imp_?GMath_Zero@@3UFVector@@B": 268447730,
         "?ClipPlane@FModelLineHullCheck@@QAEKABUFPlane@@H@Z": 268442384,
         "__real@3fb999999999999a": 268452112,
-        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268446592,
+        "?TransposeAdjoint@FMatrix@@QBE?AU1@XZ": 268447232,
         "__real@bf800000": 268452104,
-        "__real@00000000": 268452092
+        "__real@00000000": 268452088
       },
       "constants": {
         "__real@3f8ccccd": 4,
@@ -2982,6 +3085,30 @@
     "ltcg_callees": [
       "versus-actor-local-to-world"
     ],
+    "ltcg_context": [
+      {
+        "id": "ctx-collision-model-hull-check-link",
+        "inputs": [
+          "src/versus/collision/model_hull_check_link.cpp",
+          "src/versus/collision/model_hull_check.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/integer_types.h",
+          "src/versus/math/core_math.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/level/primitive.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/archive.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/model_hull_check_link_ctx.obj src/versus/collision/model_hull_check_link.cpp"
+      }
+    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -2992,7 +3119,7 @@
     },
     "match": {
       "bytes_sha256": "163682ade8557a058a3ff6c39c1fe7a08fdcef7aeafd5858deae076737a06b16",
-      "inputs_sha256": "340682364b3162c6c598ee83def243febfcd733069f4f4d9296c013aeb101dd4"
+      "inputs_sha256": "d28cddcfd439cd22b7ecd697647090c3a6577b5a53dbfc5422ebc79f792893dc"
     }
   },
   {
@@ -3015,7 +3142,8 @@
       "src/versus/object/hardcoded_names.inl",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/core/archive.h"
+      "src/versus/core/archive.h",
+      "src/versus/collision/model_hull_check_link.cpp"
     ],
     "rebuilt_symbol": "?FindHitNode@@YAHPAVUModel@@ABUFVector@@H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3113,7 +3241,7 @@
         ]
       ],
       "symbols": {
-        "__real@00000000": 268452092
+        "__real@00000000": 268452088
       },
       "constants": {
         "__real@00000000": 4
@@ -3121,6 +3249,30 @@
     },
     "ltcg_callees": [
       "versus-actor-local-to-world"
+    ],
+    "ltcg_context": [
+      {
+        "id": "ctx-collision-model-hull-check-link",
+        "inputs": [
+          "src/versus/collision/model_hull_check_link.cpp",
+          "src/versus/collision/model_hull_check.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/integer_types.h",
+          "src/versus/math/core_math.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/level/primitive.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/archive.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/model_hull_check_link_ctx.obj src/versus/collision/model_hull_check_link.cpp"
+      }
     ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
@@ -3132,7 +3284,7 @@
     },
     "match": {
       "bytes_sha256": "7667beb3038ff473c332f4dc8940308b524faa3f0073f39be0426014447a2a81",
-      "inputs_sha256": "55674fb798c33d80f678792d748ec6f76f04858699da1476ac26be08d9ae97c2"
+      "inputs_sha256": "5450759d4aaca89476aeeeb56cfe7e8f3c9d3d72df9584528325e0cd08778bbe"
     }
   },
   {
@@ -4600,21 +4752,21 @@
         ]
       ],
       "symbols": {
-        "?GMalloc@@3PAVFMalloc@@A": 268448042,
+        "?GMalloc@@3PAVFMalloc@@A": 268448090,
         "__real@00000000": 268451924,
         "?Remove@?$TArray@UFStaticLODModel@@@@QAEXHH@Z": 268441120,
         "?Add@FArray@@QAEHHH@Z": 268439552,
         "??0FStaticLODModel@@QAE@XZ": 268441248,
         "?Clear@FStaticLODModel@@QAEXXZ": 268442480,
         "__real@3f800000": 268451912,
-        "?Max@@YAMMM@Z": 268448049,
-        "?appRound@@YAHM@Z": 268448059,
+        "?Max@@YAMMM@Z": 268448097,
+        "?appRound@@YAHM@Z": 268448107,
         "?AddItem@?$TArray@UFMeshFace@@@@QAEHABUFMeshFace@@@Z": 268441072,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268451880,
         "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268451864,
-        "?OrderFaces@@YAXPAUFStaticLODModel@@@Z": 268446592,
-        "?CompactModel@@YAXPAUFStaticLODModel@@@Z": 268448038,
-        "?BuildSkinningStreams@@YAXPAUFStaticLODModel@@PAVUSkeletalMesh@@@Z": 268443824
+        "?OrderFaces@@YAXPAUFStaticLODModel@@@Z": 268446656,
+        "?CompactModel@@YAXPAUFStaticLODModel@@@Z": 268448086,
+        "?BuildSkinningStreams@@YAXPAUFStaticLODModel@@PAVUSkeletalMesh@@@Z": 268444000
       },
       "constants": {
         "__real@00000000": 4,
@@ -4751,7 +4903,7 @@
     },
     "match": {
       "bytes_sha256": "7cd9f614a483eae610137489213f9a532ccc458484536cc35b22196a10e7d792",
-      "inputs_sha256": "a6522f47b7deb66dc9318be990a4b3f8015edbf21de6f51d98ef7522c7a46765"
+      "inputs_sha256": "c579f675c2a75b231d7de28338a5a09b588715384a2fb735c39ec68b6e829d5c"
     }
   },
   {

@@ -1,4 +1,4 @@
-#include "../../core/containers.h"
+#include "../../core/containers_partial.h"
 
 extern "C" {
 extern void __stdcall release_73c870(void *pointer);

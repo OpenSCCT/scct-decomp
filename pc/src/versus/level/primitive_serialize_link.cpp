@@ -1,0 +1,28 @@
+// primitive_serialize_link.cpp -- the box and sphere serializers, as link context
+//
+// The link derives the registers a function takes its arguments in from its body.
+#include "../build.h"
+#include "../../unreal_types.h"
+#include "../core/archive.h"
+#include "../math/core_math.h"
+
+// operator<<
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FSphere &Sphere)
+{
+    if (Ar.Ver() <= 61)
+        return Ar << Sphere.X << Sphere.Y << Sphere.Z;
+    else
+        return Ar << Sphere.X << Sphere.Y << Sphere.Z << Sphere.W;
+}
+
+// operator<<
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FBox &Box)
+{
+    BYTE IsValid = (Box.Min[0] - Box.Max[0] != 1.f);
+    Ar << Box.Min[0] << Box.Min[1] << Box.Min[2] << Box.Max[0] << Box.Max[1] << Box.Max[2] << IsValid;
+    if (Ar.IsLoading() && !IsValid) {
+        Box.Max[0] = 0.f;
+        Box.Min[0] = 1.f;
+    }
+    return Ar;
+}

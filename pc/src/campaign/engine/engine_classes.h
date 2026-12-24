@@ -2,9 +2,9 @@
 #ifndef CAMPAIGN_ENGINE_ENGINE_CLASSES_H
 #define CAMPAIGN_ENGINE_ENGINE_CLASSES_H
 
-#include "../actor/actor.h"
-#include "../core/containers.h"
-#include "../object/subsystem.h"
+#include "../actor/actor_partial.h"
+#include "../core/containers_partial.h"
+#include "../object/subsystem_partial.h"
 
 // The result of a collision query; a linked list when a query returns several hits.
 struct FCheckResult {

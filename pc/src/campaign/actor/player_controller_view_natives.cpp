@@ -1,8 +1,8 @@
 // player_controller_view_natives.cpp -- script native APlayerController::execSetViewTarget.
 
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "pawn.h"
-#include "../object/class.h"
+#include "../object/class_partial.h"
 #include "../engine/player.h"
 
 // APlayerController::execSetViewTarget

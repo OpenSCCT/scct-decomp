@@ -2,7 +2,7 @@
 #ifndef CAMPAIGN_INPUT_INTERACTION_H
 #define CAMPAIGN_INPUT_INTERACTION_H
 
-#include "../object/object.h"
+#include "../object/object_partial.h"
 
 #ifdef SCCT_VERSUS
 
@@ -27,7 +27,7 @@ public:
 };
 
 #else // Campaign
-#include "../core/containers.h"
+#include "../core/containers_partial.h"
 
 extern FName name_Initialized;     // constructed from the retail name "Initialized"
 

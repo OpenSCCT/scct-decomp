@@ -2,9 +2,9 @@
 #ifndef CAMPAIGN_ENGINE_PLAYER_H
 #define CAMPAIGN_ENGINE_PLAYER_H
 
-#include "../object/object.h"
-#include "../script/script_frame.h"
-#include "../object/subsystem.h"
+#include "../object/object_partial.h"
+#include "../script/script_frame_partial.h"
+#include "../object/subsystem_partial.h"
 
 // Engine.Player: 0x58 bytes, 29 virtual functions, the FOutputDevice vtable at 0x28 and the
 // FExec vtable at 0x2c

@@ -1,72 +1,76 @@
-// name.h -- FName, an index into the engine's global name table
-#ifndef UNREAL_NAME_H
-#define UNREAL_NAME_H
+// name.h -- names: indices into the engine's global name table
+#ifndef CAMPAIGN_OBJECT_NAME_H
+#define CAMPAIGN_OBJECT_NAME_H
 
-#include "../../unreal_types.h"
+#define UNREAL_NAME_H                   // this header takes the place of unreal_name.h
 
-// Indices of names the Campaign executable registers before any package loads.
+#include "../core/containers.h"
+
+// Hardcoded names, by their index in the name table.
 enum EName {
-    NAME_None      = 0,
-    NAME_Log       = 760,
-    NAME_Critical  = 761,
-    NAME_ScriptLog = 770
+#define REGISTER_NAME(Symbol, Index, Flags, Text) NAME_##Symbol = Index,
+#include "hardcoded_names.inl"
+#undef REGISTER_NAME
+    NAME_ForceDword = 0x7fffffff        // the name is invented
 };
 
-// FNameEntry::Flags bit. The name is open: no symbol evidence names it.
+// The names that a state can switch off: one bit of its 64-bit mask each. Both names are invented.
+enum { NAME_ProbeFirst = NAME_Spawned, NAME_ProbeEnd = NAME_ProbeFirst + 64 };
+
+// What a name constructed from text does when the table lacks it.
+enum EFindName { FNAME_Find, FNAME_Add, FNAME_Intrinsic };
+
+// FNameEntry::Flags. The names are invented.
 enum {
-    NameFlag_00001000 = 0x00001000      // output for this name is suppressed
+    NAMEFLAG_00000400 = 0x00000400,     // on 122 of the hardcoded names
+    NAMEFLAG_Suppress = 0x00001000,     // log output under this name is off
+    NAMEFLAG_Native   = 0x04000000      // the program itself uses the name
 };
 
-// One entry of the global name table.
+// One entry of the name table. The text is one byte a character, unlike in the Versus executable.
 struct FNameEntry {
-    INT   Index;
-    DWORD Flags;                // NameFlag_ bits
-#ifndef SCCT_VERSUS
-    BYTE     unk_8[0x4];
-    ANSICHAR Name[1];           // the name's text; each entry is allocated to fit it
-#endif
+    INT         Index;
+    DWORD       Flags;                  // NAMEFLAG_ bits
+    FNameEntry *HashNext;               // the next entry of the same hash bucket
+    ANSICHAR    Name[1];                // the text; each entry is allocated to fit it
 };
 
-#ifndef SCCT_VERSUS
-// The ring of 1024 buffers FName::operator* widens names into, and the index of the next one.
-// Names and types invented from their uses.
-extern TCHAR GUnk_112d7fb8[1024][100];
-extern INT   GUnk_1130dfbc;
+// The ring of 1024 buffers that names are widened into, and the index of the next one. The names are invented.
+extern TCHAR GNameTexts[1024][100];     // 0x112d7fb8
+extern INT GNameTextIndex;              // 0x1130dfbc
 
-// Widens Src into Dest and returns Dest, or returns 0 for a null Src.
-TCHAR *Unk_10cccde0(TCHAR *Dest, const ANSICHAR *Src);
-#endif
-
-#ifdef SCCT_VERSUS
-class FName {
-public:
-#else
+// An index into the global name table.
 struct FName {
-#endif
     INT Index;
 
     FName() {}
-    FName(EName N) : Index(N) {}
+    FName(EName Name) : Index(Name) {}
+    FName(const TCHAR *Name, EFindName FindType = FNAME_Add);   // 0x3d4790
+
+    INT GetIndex() const { return Index; }
     UBOOL operator==(const FName &Other) const { return Index == Other.Index; }
     UBOOL operator!=(const FName &Other) const { return Index != Other.Index; }
-#ifndef SCCT_VERSUS
-    // The name's text, widened into the next buffer of a ring of 1024.
+
+    // The text, widened into the next buffer of the ring.
     const TCHAR *operator*() const
     {
-        TCHAR *Buffer = GUnk_112d7fb8[GUnk_1130dfbc];
-        GUnk_1130dfbc = (GUnk_1130dfbc + 1) % 1024;
-        return Unk_10cccde0(Buffer, Names[Index]->Name);
+        TCHAR *Buffer = GNameTexts[GNameTextIndex];
+        GNameTextIndex = (GNameTextIndex + 1) % 1024;
+        return CopyAnsiToUnicode(Buffer, Names(Index)->Name);
     }
-#endif
+    DWORD GetFlags() const { return Names(Index)->Flags; }
+    // Whether log output under this name is off.
+    static UBOOL SafeSuppressed(EName Index) { return Initialized && (Names(Index)->Flags & NAMEFLAG_Suppress); }
 
-    static UBOOL        Initialized;    // the name table exists
-    static FNameEntry **Names;          // the name table, indexed by FName::Index
+    static void StaticInit();                                   // 0x3d4970
+    static void Hardcode(FNameEntry *AutoName);                 // 0x3d46d0
 
-    // Whether log output tagged with this name is switched off.
-    static UBOOL SafeSuppressed(EName Index)
-    {
-        return Initialized && (Names[Index]->Flags & NameFlag_00001000);
-    }
+    static UBOOL                Initialized;    // 0x1130dfb8: the name table exists
+    static TArray<FNameEntry *> Names;          // 0x1130dfc0: the table, by index
+    static TArray<INT>          Available;      // 0x1130dfcc: free indices
+    static FNameEntry          *NameHash[4096]; // 0x11309fb8
 };
 
-#endif // UNREAL_NAME_H
+FNameEntry *AllocateNameEntry(const TCHAR *Name, INT Index, DWORD Flags, FNameEntry *HashNext);     // 0x3d42d0
+
+#endif // CAMPAIGN_OBJECT_NAME_H

@@ -1,7 +1,7 @@
 // backpack_can_use.cpp -- finds the teammate whose backpack has something for a player
-
 #define VERSUS_ROTATOR_VECTOR_CALLED
 #include "defense_engine.h"
+
 
 // FVector::Normalize (retail also holds it out of line at 0x4f7a0)
 inline UBOOL FVector::Normalize()
@@ -90,15 +90,4 @@ UBOOL ASBackPackInteraction::CanUse(ASPlayerController *TheController)
 UBOOL Driver_CanUse(ASBackPackInteraction *Interaction, ASPlayerController *Player)
 {
     return Interaction->ASBackPackInteraction::CanUse(Player);
-}
-
-// The link reads the functions below as context. Other sources record them.
-
-// ASBackPackInteraction::eventReplicateMate (0x1b9a70, recorded as
-// versus-script-event-replicate-mate-1b9a70)
-__declspec(noinline) void ASBackPackInteraction::eventReplicateMate(ASBasePawn *Mate)
-{
-    ASMateInteraction_eventReplicateMate_Parms Parms;
-    Parms.Mate = Mate;
-    ProcessEvent(FindFunctionChecked(NAME_ReplicateMate, 0), &Parms, 0);
 }

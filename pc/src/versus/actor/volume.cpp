@@ -1,5 +1,4 @@
 // volume.cpp -- an actor entered in the volumes that hold it
-
 #include "../collision/level_collision_layout.h"
 
 inline FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
@@ -45,16 +44,4 @@ void AActor::SetVolumes()
             }
         }
     }
-}
-
-// Not a reconstruction and never a unit: the link takes the register convention from this body.
-
-// AVolume::Encompasses
-UBOOL AVolume::Encompasses(FVector Point)
-{
-    if (!Brush)
-        return 0;
-
-    FCheckResult Hit(1.f);
-    return !Brush->PointCheck(Hit, this, Point, GMath_Zero, 0);
 }

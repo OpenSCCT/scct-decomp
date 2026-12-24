@@ -5,6 +5,8 @@
 #include "../game/hud/hud_globals.h"
 
 enum { MSAT_Disabled = 5 };     // name invented
+enum { IST_Press = 1, IST_Hold = 2, IST_Release = 3 };
+enum { IK_RightMouse = 2, IK_Enter = 13, IK_Escape = 27 };
 
 // Set while the program shuts down or restarts; launch/win_main_unrecorded.cpp sets both.
 

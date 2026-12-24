@@ -1,6 +1,6 @@
 // operator_natives.cpp -- functions at file offsets 0x3ef6a0 to 0x3f14c0.
 
-#include "script_frame.h"
+#include "script_frame_partial.h"
 
 // UObject::execXorXor_BoolBool
 void UObject::execXorXor_BoolBool(FFrame &Stack, RESULT_DECL)

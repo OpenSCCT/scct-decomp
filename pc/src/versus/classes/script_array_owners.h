@@ -32,7 +32,6 @@ public:
 };
 
 #include "../particles/particle_data.h"
-#include "../gui/gui_core.h"
 
 class USparkEmitter : public UParticleEmitter {
 public:
@@ -171,6 +170,19 @@ public:
     virtual ~UMaterialSwitch();
     BYTE unk_50[0x54 - 0x50];
     TArrayNoInit<UMaterial *> Materials;
+};
+
+// GUI.GUIMultiComponent
+class UGUIComponent : public UObject {
+public:
+    virtual ~UGUIComponent();
+    BYTE unk_28[0x190 - 0x28];
+};
+
+class UGUIMultiComponent : public UGUIComponent {
+public:
+    virtual ~UGUIMultiComponent();
+    TArrayNoInit<UGUIComponent *> Controls;
 };
 
 // SBase.SMapSettings

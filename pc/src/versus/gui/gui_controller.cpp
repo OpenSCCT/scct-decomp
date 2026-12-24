@@ -202,11 +202,11 @@ UBOOL UGUIController::NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta)
             UGUIComponent *OldControl = MoveControl;
             if (OldControl) {
                 MoveControl = 0;
-                OldControl->SpecialHit();
+                OldControl->VirtualSlot41();
                 if (MoveControl != OldControl)
                     MoveControl = 0;
             }
-            if (!ActivePage->SpecialHit() || MoveControl == OldControl)
+            if (!ActivePage->VirtualSlot41() || MoveControl == OldControl)
                 MoveControl = 0;
             return 1;
         }
@@ -275,7 +275,7 @@ UBOOL UGUIController::NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta)
                 return 1;
             }
         }
-        LookUnderCursor(DeltaX, DeltaY);
+        MouseMove(DeltaX, DeltaY);
     }
 
     GGUIRepeatAction = State;
@@ -344,12 +344,12 @@ void UGUIController::execPlaySound(FFrame &Stack, RESULT_DECL)
     P_GET_OBJECT(USound, Sound);
     P_FINISH;
     if (Sound)
-        PlayInterfaceSound(Sound);
+        PlaySound(Sound);
 }
 
 // UGUIController::MouseMove
 // Finds the control under the mouse and tells the old and the new one that it moved.
-void UGUIController::LookUnderCursor(FLOAT XDelta, FLOAT YDelta)
+void UGUIController::MouseMove(FLOAT XDelta, FLOAT YDelta)
 {
     FLOAT Y = MouseY;
     FLOAT X = MouseX;
@@ -366,7 +366,7 @@ void UGUIController::LookUnderCursor(FLOAT XDelta, FLOAT YDelta)
             if (NewControl && NewControl->MenuState == 0) {
                 NewControl->eventMenuStateChange(1);
                 if (NewControl->bMouseOverSound && ActiveControl != NewControl)
-                    PlayInterfaceSound(MouseOverSound);
+                    PlaySound(MouseOverSound);
             }
         }
         ActiveControl = NewControl;
@@ -383,7 +383,7 @@ void UGUIController::LookUnderCursor(FLOAT XDelta, FLOAT YDelta)
         if (NewControl->MenuState == 0) {
             NewControl->eventMenuStateChange(1);
             if (ActiveControl->bMouseOverSound)
-                PlayInterfaceSound(MouseOverSound);
+                PlaySound(MouseOverSound);
         }
         if (ActivePage) {
             if (!ActiveControl)

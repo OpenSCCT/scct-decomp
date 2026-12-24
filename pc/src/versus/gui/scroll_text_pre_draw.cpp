@@ -1,13 +1,6 @@
 // scroll_text_pre_draw.cpp -- the scrolling text wraps its content into lines
 #include "scroll_text_layout.h"
 #include "../core/app_memzero.h"
-#include "list_elem_destroy.h"
-
-// UGUIScrollBarBase::eventAlignThumb
-inline void UGUIScrollBarBase::eventAlignThumb()
-{
-    ProcessEvent(FindFunctionChecked(NAME_AlignThumb, 0), 0, 0);
-}
 
 // Kept out of line.
 template<> __declspec(noinline) TArray<FString>::~TArray() { Remove(0, ArrayNum); }

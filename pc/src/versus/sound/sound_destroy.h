@@ -20,14 +20,14 @@ template <> __declspec(noinline) inline UObject *&TArray<UObject *>::operator()(
     return ((UObject **)Data)[Index];
 }
 
-// FAKEMATCH: the original is Sounds(i). The frame of USound::Destroy shows an inline step between
+// FAKEMATCH: the original is SubSounds(i). The frame of USound::Destroy shows an inline step between
 // it and the function for arrays of objects, which both kinds of array share in retail.
 template <class T> inline T &ElementOf(TArray<T> &Array, INT i)
 {
     return (T &)((TArray<UObject *> &)Array)(i);
 }
 
-// FAKEMATCH: the original is Sounds.Empty() and names no UnusedA and UnusedB. The frame of
+// FAKEMATCH: the original is SubSounds.Empty() and names no UnusedA and UnusedB. The frame of
 // USound::Destroy holds two slots for them that nothing reads or writes, from an inline step that is
 // not known. The indexing without effect stands for the destructor call a pointer does not need.
 template <class T> __forceinline void EmptySounds(TArray<T> &Array)
@@ -41,7 +41,7 @@ template <class T> __forceinline void EmptySounds(TArray<T> &Array)
     Array.FArray::Empty(sizeof(T), 0);
 }
 
-// FAKEMATCH: the original is Choices.Empty(). Retail links the copy another,
+// FAKEMATCH: the original is SubSoundWeights.Empty(), 0x1ef90. Retail links the copy another,
 // optimised source file made of it. A function ahead of the unoptimised code stands in for that copy.
 inline void EmptyWeights(TArray<INT> &Array, INT Slack)
 {
@@ -95,17 +95,15 @@ public:
     }
     ~TObjectIterator() { ReportVisits(); }
     void ReportVisits() { LogVisits(T::StaticClass()->GetName(), Objects->Num(), Index); }
-    // FAKEMATCH: the original has no Object. The frames of this function, 0xe5a40, and of its
-    // callers hold a slot for it that nothing uses. The names decide the order of the slots.
+    // FAKEMATCH: the original names no Unused. The frames of this function, 0xe5a40, and of its
+    // callers hold a slot for it that nothing reads or writes.
     TObjectIterator &operator++()
     {
         UBOOL    bSkip;
-        INT      End;
-        UObject *Object;
+        UObject *Unused;
         do {
             Index++;
-            End = Objects->ArrayNum;
-            bSkip = Index < End &&
+            bSkip = Index < Objects->Num() &&
                     (!(*Objects)(Index) || !(*Objects)(Index)->IsA(T::StaticClass()));
         } while (bSkip);
         return *this;
@@ -116,4 +114,4 @@ public:
 
 void RemoveListedSound(USound *Sound);
 
-#endif
+#endif // VERSUS_SOUND_DESTROY_H

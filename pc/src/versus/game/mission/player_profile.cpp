@@ -1,12 +1,10 @@
 // player_profile.cpp -- script natives that store and read a player's profile
-
 #include "player_profile_natives.h"
 #include "../../script/core_natives.h"
 #include "profile_directory.h"
 #include "../../ubi/ubi_globals.h"
 #include "player_profile_files.h"
 #include "../../core/array_destroy.h"
-#include "player_profile_keyboard.h"
 
 typedef void (USPlayerProfile::*FProfileNative)(FFrame &Stack, RESULT_DECL);
 
@@ -16,6 +14,8 @@ FProfileNative GProfileNatives[] = {
     &USPlayerProfile::execSetMapTutorialDone, &USPlayerProfile::execGetMapTutorialDone,
     &USPlayerProfile::execisMapAlreadyPlayed
 };
+
+typedef unsigned int UINT;
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
@@ -225,84 +225,4 @@ void USPlayerProfile::execisMapAlreadyPlayed(FFrame &Stack, RESULT_DECL)
 void Driver_player_profile_natives()
 {
     Escape(GProfileNatives);
-}
-
-// Never a unit of its own: the body follows the unit versus-vd-c660.
-
-// The link reads the functions below as context. Other sources record them.
-
-void TArray<FString>::Empty(INT Slack)
-{
-    for (INT i = 0; i < ArrayNum; i++)
-        (*this)(i).~FString();
-    FArray::Empty(sizeof(FString), Slack);
-}
-
-// Never a unit of its own. The two bodies are stand-ins that give the link the conventions the two
-// functions have in the executable.
-
-// Stands for the work on each input object. The name is invented.
-void KeyboardPart(UObject *Input, const TCHAR *Filename);
-
-// USPlayerProfile::LoadKeyboard
-// FAKEMATCH: the original is 0x18d320, 2424 bytes, matched in
-// game/mission/player_profile_keyboard.cpp. This body goes over all objects, where the original
-// goes over the input objects and loads their
-// keys.
-void USPlayerProfile::LoadKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
-{
-    bKeyboardConfigHasChanged = 1;
-
-    TCHAR Filename[400];
-    TCHAR IniName[256];
-    appSprintf(Filename, L"%s\\%s_kbd_%u", GProfileDirectory, ProfileName, ConfigNumber);
-    wcscpy(IniName, Filename);
-    wcscat(IniName, L".ini");
-    if (GFileManager->FileSize(IniName) == -1)
-        appSprintf(Filename, L"Default_kbd_%u", ConfigNumber);
-    for (INT Index = 0; Index < GObjObjects.Num(); Index++) {
-        GConfig->SetString(ANSI_TO_TCHAR("Engine.Input"), 0, ANSI_TO_TCHAR("IK_MouseX"),
-                           ANSI_TO_TCHAR("Axis aMouseX Speed=6.0"), Filename);
-        GConfig->SetString(ANSI_TO_TCHAR("Engine.Input"), 0, ANSI_TO_TCHAR("IK_MouseY"),
-                           ANSI_TO_TCHAR("Axis aMouseY Speed=6.0"), Filename);
-        KeyboardPart(GObjObjects(Index), Filename);
-    }
-}
-
-// USPlayerProfile::SaveKeyboard
-// FAKEMATCH: the original is 0x18dd60, matched in game/mission/player_profile_keyboard_save.cpp.
-// This body is shortened.
-void USPlayerProfile::SaveKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
-{
-    TCHAR Filename[400];
-    appSprintf(Filename, L"%s\\%s_kbd_%u", GProfileDirectory, ProfileName, ConfigNumber);
-    for (INT Index = 0; Index < GObjObjects.Num(); Index++)
-        GObjObjects(Index)->SaveConfig(0x4000, Filename, 1);
-}
-
-// Never a unit of its own: the body stands for the function, so that the link chooses
-// the convention it has in the original.
-
-// FAKEMATCH: the original is the member FString::Right (0x40310), which the shared header does not
-// declare.
-FString MapNumberText(const FString &Map, INT Count);
-
-// USPlayerProfile::HasPlayedMap: a map's number is the last two characters of its name.
-bool USPlayerProfile::HasPlayedMap(FString Map)
-{
-    TCHAR Digits[4];
-    wcscpy(Digits, *MapNumberText(Map, 2));
-    if (Digits[0] >= '0' && Digits[0] <= '9' && Digits[1] >= '0' && Digits[1] <= '9') {
-        INT Number = (Digits[0] - '0') * 10 + Digits[1] - '0';
-        if (Number >= 0 && Number <= 63) {
-            INT *Played = &MapsPlayed[0];
-            if (Number >= 32) {
-                Played = &MapsPlayed[1];
-                Number -= 32;
-            }
-            if ((*Played | 1 << Number) != *Played)
-                return false;
-        }
-    }
-    return true;
 }

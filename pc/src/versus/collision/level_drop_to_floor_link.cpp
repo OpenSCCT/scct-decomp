@@ -1,0 +1,19 @@
+// level_drop_to_floor_link.cpp -- what ULevel::DropToFloor calls, linked in as context
+#include "../math/core_math.h"
+
+#include "level_drop_to_floor.h"
+
+extern "C" double __cdecl sqrt(double);
+extern "C" double __cdecl atan2(double, double);
+#pragma intrinsic(sqrt, atan2)
+
+// FVector::Rotation
+__declspec(noinline) FRotator FVector::Rotation()
+{
+    FRotator R;
+    R.Yaw = (INT)((FLOAT)atan2(Y, X) * (FLOAT)MAXWORD / (2.f * 3.1415926535897932f));
+    R.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * (FLOAT)MAXWORD
+                    / (2.f * 3.1415926535897932f));
+    R.Roll = 0;
+    return R;
+}

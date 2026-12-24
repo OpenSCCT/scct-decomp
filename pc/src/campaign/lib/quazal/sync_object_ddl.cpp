@@ -1,7 +1,7 @@
 // sync_object_ddl.cpp -- functions at file offsets 0x4f4290 to 0x4f4d00.
 
 #include "simulation_checksum_value.h"
-#include "root_object.h"
+#include "root_object_partial.h"
 
 // Empty value destructor at VA 0x10df4290.
 

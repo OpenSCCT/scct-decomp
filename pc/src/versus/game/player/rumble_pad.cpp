@@ -1,7 +1,5 @@
 // rumble_pad.cpp -- the pad's vibration natives of SPlayerController
 #include "splayer_geometry.h"
-#include "../../engine/interactions.h"
-#include "../../magma/interface/interface_interaction.h"
 
 // What reads the pad and the mouse. Method names invented.
 class UPlayer : public UObject {
@@ -21,6 +19,18 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
+// The controller of the menus, as far as this native reads it.
+class UInteraction : public UObject {
+public:
+    BYTE     unk_28[0x34 - 0x28];
+    BITFIELD unk_34_0 : 1;
+    BITFIELD unk_34_1 : 1;
+    BITFIELD bMenuOpen : 1;     // name invented
+
+    bool IsMenuOpen() const { return bMenuOpen; }
+};
+extern UInteraction *GGUIController;
+
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     for (UClass *TempClass = Class; TempClass; TempClass = (UClass *)TempClass->SuperField) {
@@ -31,9 +41,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 0;
 }
 
-// UMagmaInteraction::IsInMenus
-inline BYTE UMagmaInteraction::IsInMenus() const { return bInMenus; }
-
 // SBase.SPlayerController.RumblePadStart
 void ASPlayerController::execRumblePadStart(FFrame &Stack, RESULT_DECL)
 {
@@ -41,7 +48,7 @@ void ASPlayerController::execRumblePadStart(FFrame &Stack, RESULT_DECL)
     P_GET_INT(HighFrequency);
     P_GET_FLOAT(Duration);
     P_FINISH;
-    if (Player && Player->IsA(UViewport::StaticClass()) && !static_cast<UMagmaInteraction *>(GMagmaInteraction)->IsInMenus()) {
+    if (Player && Player->IsA(UViewport::StaticClass()) && !GGUIController->IsMenuOpen()) {
         Player->StartRumble(-1, LowFrequency, HighFrequency, Duration);
     }
 }

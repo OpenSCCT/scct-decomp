@@ -1,45 +1,65 @@
-// class.h -- UClass
+// class.h -- UClass, and what needs it: IsA, Cast, FindObject and ConstructObject
 #ifndef CAMPAIGN_OBJECT_CLASS_H
 #define CAMPAIGN_OBJECT_CLASS_H
 
-#include "../core/containers.h"
+#define UNREAL_CLASS_H                  // this header takes the place of unreal_class.h
+
+#include "../core/guid.h"
 #include "field.h"
 
-#ifdef SCCT_VERSUS
-#include "../containers/link_time_arrays.h"
-
-// Core.Class: 0x114 bytes, 34 virtual functions
-class UClass : public UState {
-public:
-    virtual ~UClass();
-
-    BYTE              unk_88[0xc];
-    TArray<UnkType_8> unk_94;
-    TArray<UnkType_4> unk_a0;
-    TArray<BYTE>      Defaults;
-    UObject *GetDefaultObject() const { return static_cast<UObject *>(Defaults.Data); }
-    BYTE              unk_b8[0x10];
-    FString           unk_c8;
-    TArray<UnkType_C> unk_d4;
-    TArray<UnkType_4> unk_e0;
-    TArray<UnkType_4> unk_ec;
-    TArray<UnkType_4> unk_f8;
-    BYTE              unk_104[0x10];
+// UClass::ClassFlags. The names are open where the code shows no more than the value.
+enum {
+    CLASS_Abstract      = 0x0001,       // unproved
+    ClassFlag_00004000  = 0x4000        // suppresses the class default object
 };
 
-#else // Campaign
+// A class this one was compiled against. The class and both numbers are stored with it.
+struct FDependency {
+    UClass *Class;
+    UBOOL   Deep;                       // unproved
+    DWORD   ScriptTextCRC;              // unproved
 
-// Core.Class: 0x2e0 bytes, 35 virtual functions
-enum { ClassFlag_00004000 = 0x4000 };   // suppresses the class default object
+    FDependency() {}
+    FDependency(UClass *InClass, UBOOL InDeep);                     // 0x3e5110
 
+    friend FArchive &operator<<(FArchive &Ar, FDependency &Dependency); // 0x3e44b0
+};
+
+// Core.Class: 0x2e0 bytes, 35 virtual functions (table at 0x11133468)
 class UClass : public UState {
 public:
-    virtual ~UClass();
+    // Constructs an object of the class over memory that holds its defaults, and sets up its script variables.
+    typedef void (*ConstructorType)(void *);
+    typedef void (UObject::*StaticConstructorType)();
 
-    DWORD        ClassFlags;
-    BYTE         unk_288[0x14];
-    TArray<BYTE> Defaults;      // the class's default property values
-    BYTE         unk_2a8[0x38];
+    UClass();
+    UClass(ENativeConstructor, INT InSize, DWORD InClassFlags, FGuid InGuid, const TCHAR *InName,
+           const TCHAR *InPackageName, const TCHAR *InConfigName, DWORD InFlags, ConstructorType InClassConstructor,
+           StaticConstructorType InClassStaticConstructor);     // 0x3e6240
+
+    void PostLoad();                                    // 0x3e4490
+    void Destroy();                                     // 0x3e5050
+    void Serialize(FArchive &Ar);                       // 0x3e5860
+    void Register();                                    // 0x3e4ef0
+    void Bind();                                        // 0x3e43f0
+    UBOOL MergeBools();                                 // 0x3e5f10
+    UStruct *GetInheritanceSuper();                     // 0x3e5f20
+    void Link(FArchive &Ar, UBOOL Props);               // 0x3e74f0
+    const TCHAR *GetNameCPP();                          // 0x3e5f30
+
+    DWORD                 ClassFlags;
+    INT                   unk_288;              // set to 0 when the class has been loaded
+    UClass               *ClassWithin;          // the class its objects must lie in
+    FName                 ClassConfigName;      // the configuration file
+    TSArray<FDependency>  Dependencies;
+    TSArray<BYTE>         Defaults;             // the default object: the default values of all properties
+    ConstructorType       ClassConstructor;
+    StaticConstructorType ClassStaticConstructor;
+    TSArray<INT>          unk_2ac;              // the element type is open
+    TSArray<FName>        PackageImports;       // unproved
+    TSArray<FName>        HideCategories;       // unproved
+    FString               DefaultPropText;      // the source text of the default values
+    FGuid                 ClassGuid;
 
     UClass *GetSuperClass() const { return (UClass *)SuperField; }
     UObject *GetDefaultObject() const
@@ -50,6 +70,11 @@ public:
     DECLARE_LAZY_CLASS_IN(UClass, L"Core")
 };
 
+inline FArchive &operator<<(FArchive &Ar, FDependency &Dependency)
+{
+    return Ar << Dependency.Class << Dependency.Deep << Dependency.ScriptTextCRC;
+}
+
 // UObject::IsA: whether the object's class is SomeBase or derives from it
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -59,17 +84,29 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return SomeBase == 0;
 }
 
-inline void UObject::operator delete(void *Object)
-{
-    GMalloc->Free(Object);
-}
-
 // The object as a T, or 0 when it is not one.
 template<class T> T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
 
-#endif // SCCT_VERSUS
+// Finds an object of class T by its name. Unproved.
+template<class T> T *FindObject(UObject *Outer, const TCHAR *Name, UBOOL ExactClass = 0)
+{
+    return (T *)UObject::StaticFindObject(T::StaticClass(), Outer, Name, ExactClass);
+}
+
+// Loads an object of class T from its package. Unproved.
+template<class T> T *LoadObject(UObject *Outer, const TCHAR *Name, const TCHAR *Filename, DWORD LoadFlags,
+                                void *Sandbox)
+{
+    return (T *)UObject::StaticLoadObject(T::StaticClass(), Outer, Name, Filename, LoadFlags, Sandbox);
+}
+
+// The default object of class T. Unproved.
+template<class T> T *GetDefault()
+{
+    return (T *)T::StaticClass()->GetDefaultObject();
+}
 
 #endif // CAMPAIGN_OBJECT_CLASS_H

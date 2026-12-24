@@ -1,8 +1,8 @@
 // actor_trace_check.cpp -- AActor::TraceCheck and skeletal mesh instance methods
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "actor.h"
+#include "../core/containers_partial.h"
+#include "actor_partial.h"
 #include "../engine/engine_classes.h"
 #include "../mesh/mesh_classes.h"
 

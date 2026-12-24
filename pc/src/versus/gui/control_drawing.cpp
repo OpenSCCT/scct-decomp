@@ -30,7 +30,7 @@ void UGUIHorzList::Draw(UCanvas *Canvas)
         ItemsPerPage = (INT)floor((ClientBounds[2] - ClientBounds[0]) / ItemWidth);
         INT X = (INT)ClientBounds[0];
         FLOAT Selected = (FLOAT)Index;
-        if (bHotTrack && PerformHitTest(Controller->MouseX, Controller->MouseY))
+        if (bHotTrack && PerformInBounds(Controller->MouseX, Controller->MouseY))
             Selected = (FLOAT)(Top + appFloor((Controller->MouseX - ClientBounds[0]) / ItemWidth));
 
         for (INT i = 0; i < ItemsPerPage; i++) {
@@ -86,7 +86,7 @@ void UGUICircularList::Draw(UCanvas *Canvas)
             Gap = (FLOAT)((Width - ItemsPerPage * ItemWidth) / ItemsPerPage);
 
         FLOAT Selected = (FLOAT)Index;
-        if (bHotTrack && PerformHitTest(Controller->MouseX, Controller->MouseY))
+        if (bHotTrack && PerformInBounds(Controller->MouseX, Controller->MouseY))
             Selected = (FLOAT)(Top + appFloor((Controller->MouseX - ClientBounds[0]) / ItemWidth));
 
         for (INT i = 0; i < ItemsPerPage; i++) {
@@ -152,8 +152,8 @@ void UGUIComboBox::PreDraw(UCanvas *Canvas)
 
     FLOAT Width = ActualWidth();
     FLOAT ListWidth = ActualWidth();
-    Controls(0)->SetDims(Width, ActualHeight(), ActualLeft(), ActualTop());
-    Controls(1)->SetDims(ActualHeight() * 0.5f, ActualHeight() * 0.5f,
+    Controls(0)->SetPosition(Width, ActualHeight(), ActualLeft(), ActualTop());
+    Controls(1)->SetPosition(ActualHeight() * 0.5f, ActualHeight() * 0.5f,
         ActualLeft() + ActualHeight() * 0.25f, ActualTop() + ActualHeight() * 0.25f);
     if (!List)
         return;
@@ -174,7 +174,7 @@ void UGUIComboBox::PreDraw(UCanvas *Canvas)
         FLOAT Right = Canvas->ClipX - 22.f;
         if (ActualLeft() + ActualWidth() * (1.f / 6.f) + ActualWidth() > Right)
             ListWidth = Right - (ActualLeft() + ActualWidth() * (1.f / 6.f));
-        Controls(2)->SetDims(ListWidth, (FLOAT)ListHeight,
+        Controls(2)->SetPosition(ListWidth, (FLOAT)ListHeight,
             ActualLeft() + ActualWidth() * (1.f / 6.f), (FLOAT)Y);
     }
 }
@@ -210,7 +210,7 @@ void UGUITabControl::PreDraw(UCanvas *Canvas)
                     *TabStack(First)->Caption, XL, YL);
                 FLOAT W = (FLOAT)(XL + TabStack(First)->Style->BorderOffsets[0]
                     + TabStack(First)->Style->BorderOffsets[2] + Extra + 10);
-                TabStack(First)->SetDims(W, Height, (FLOAT)X, (FLOAT)Y);
+                TabStack(First)->SetPosition(W, Height, (FLOAT)X, (FLOAT)Y);
                 X = (INT)(X + W);
                 First++;
                 Bottom = ActualTop() + Y + Height;
@@ -230,7 +230,7 @@ void UGUITabControl::PreDraw(UCanvas *Canvas)
                 *TabStack(First)->Caption, XL, YL);
             FLOAT W = (FLOAT)(XL + TabStack(First)->Style->BorderOffsets[0]
                 + TabStack(First)->Style->BorderOffsets[2] + Extra + 10);
-            TabStack(First)->SetDims(W, Height, (FLOAT)X, (FLOAT)Y);
+            TabStack(First)->SetPosition(W, Height, (FLOAT)X, (FLOAT)Y);
             X = (INT)(X + W);
             First++;
             Bottom = ActualTop() + Y + Height;

@@ -2,7 +2,7 @@
 #ifndef CAMPAIGN_CANVAS_CANVAS_H
 #define CAMPAIGN_CANVAS_CANVAS_H
 
-#include "../object/object.h"
+#include "../object/object_partial.h"
 #include "../../unreal_math.h"
 
 // Engine.Material: 0x48 bytes, 53 virtual functions

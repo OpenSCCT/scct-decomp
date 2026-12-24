@@ -1,31 +1,34 @@
-// script_frame.h -- the script interpreter's frame and the helpers script natives use
+// script_frame.h -- the frame of a running script function and the macros that script natives read it with
 #ifndef CAMPAIGN_SCRIPT_SCRIPT_FRAME_H
 #define CAMPAIGN_SCRIPT_SCRIPT_FRAME_H
 
-#include "../../unreal_types.h"
-#include "../object/name.h"
-#include "../object/object.h"
+#define UNREAL_SCRIPT_H                 // this header takes the place of unreal_script.h
 
-// A sink for text; FFrame is one so that script errors can be logged through it.
-class __declspec(novtable) FOutputDevice {
-public:
-    virtual void Serialize(const TCHAR *V, EName Event) = 0;
-    void Logf(EName Event, const TCHAR *Fmt, ...);
-    void Logf(const TCHAR *Fmt, ...);
-    void Log(const TCHAR *S);
+#include "../core/containers.h"
+#include "../core/output_device.h"
+#include "../object/function.h"
+
+extern Native GNatives[];               // 0x113127b8, by bytecode token
+
+// Bytecode tokens that the program itself looks for.
+enum {
+    EX_EndFunctionParms = 0x16,
+    EX_DebugInfo        = 0x42      // the record of a source line, for the debugger
 };
 
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
-
-#define EX_DebugInfo 0x42       // bytecode token of a debugger line record
-
-// The state of one executing script function.
+// The state of one running script function (table at 0x1113255c).
 struct FFrame : public FOutputDevice {
-    class UStruct *Node;        // the function or state being executed
-    UObject       *Object;      // the object it executes on
-    BYTE          *Code;        // next bytecode to read
-    BYTE          *Locals;
+    UStruct *Node;              // the function or state that runs
+    UObject *Object;            // the object it runs on
+    BYTE    *Code;              // the next bytecode
+    BYTE    *Locals;            // parameters and local variables
+
+    FFrame(UObject *InObject)
+        : Node(InObject ? (UStruct *)InObject->GetClass() : 0), Object(InObject), Code(0), Locals(0) {}
+    FFrame(UObject *InObject, UStruct *InNode, INT CodeOffset, void *InLocals)
+        : Node(InNode), Object(InObject), Code((BYTE *)InNode->Script.Data + CodeOffset), Locals((BYTE *)InLocals) {}
+
+    void Serialize(const TCHAR *V, EName Event);
 
     // Executes one bytecode expression and stores its value in Result.
     void Step(UObject *Context, RESULT_DECL)
@@ -33,13 +36,24 @@ struct FFrame : public FOutputDevice {
         INT B = *Code++;
         (Context->*GNatives[B])(*this, Result);
     }
+    INT ReadInt()
+    {
+        INT Result = *(INT *)Code;
+        Code += sizeof(INT);
+        return Result;
+    }
+    FLOAT ReadFloat()
+    {
+        FLOAT Result = *(FLOAT *)Code;
+        Code += sizeof(FLOAT);
+        return Result;
+    }
     INT ReadWord()
     {
         INT Result = *(_WORD *)Code;
         Code += sizeof(_WORD);
         return Result;
     }
-#ifndef SCCT_VERSUS
     // The EX_Skip token and the byte count of its optional operand.
     _WORD ReadSkipCount()
     {
@@ -48,7 +62,6 @@ struct FFrame : public FOutputDevice {
         Code += sizeof(Count);
         return Count;
     }
-#endif
     UObject *ReadObject()
     {
         UObject *Result = *(UObject **)Code;
@@ -63,22 +76,25 @@ struct FFrame : public FOutputDevice {
     }
 };
 
-// The frame of an object that runs state code.
+#pragma pack(push, 4)
+
+// The frame of an object that runs state code (table at 0x11132560): 0x2c bytes.
 struct FStateFrame : public FFrame {
-#ifdef SCCT_VERSUS
-    BYTE unk_14[0x14];
-#else
-    BYTE          unk_14[0x8];
-    class UState *StateNode;    // the state the object is in
-    BYTE          unk_20[0x8];
-#endif
-    INT  LatentAction;          // native index of the latent function in progress, or 0
+    FFrame  *CurrentFrame;      // unproved
+    INT      unk_18;            // 0 at first
+    UState  *StateNode;         // the state the object is in
+    unsigned __int64 ProbeMask; // the probe functions that the state answers, one bit each
+    INT      LatentAction;      // native index of the latent function in progress, or 0
+
+    FStateFrame(UObject *InObject);     // 0x3d7260
 };
 
-// the property the last variable expression addressed
-extern BYTE            *GPropAddr;
-extern UObject         *GPropObject;
-extern class UProperty *GProperty;
+#pragma pack(pop)
+
+// The property that the last variable expression named: its value, its object and the property itself.
+extern BYTE      *GPropAddr;    // 0x11230540
+extern UObject   *GPropObject;  // 0x11230544
+extern UProperty *GProperty;
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token; the
 // Campaign interpreter also executes a debugger line record that follows it.
@@ -119,10 +135,6 @@ extern class UProperty *GProperty;
 #define P_GET_ROTATOR_REF(Var) \
     FRotator Var##T; GPropAddr = 0; Stack.Step(Stack.Object, &Var##T); \
     FRotator *Var = GPropAddr ? (FRotator *)GPropAddr : &Var##T
-#ifdef SCCT_VERSUS
-#define P_FINISH Stack.Code++
-#else
 #define P_FINISH Stack.Code++; if (*Stack.Code == EX_DebugInfo) Stack.Step(Stack.Object, 0)
-#endif
 
 #endif // CAMPAIGN_SCRIPT_SCRIPT_FRAME_H

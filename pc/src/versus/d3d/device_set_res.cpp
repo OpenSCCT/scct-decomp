@@ -1,5 +1,4 @@
 // device_set_res.cpp -- changing the display mode of the Direct3D render device
-
 #include "device_set_res.h"
 #include "../core/app_memzero.h"
 #include "../lib/d3dx/buffer.h"
@@ -619,61 +618,4 @@ UBOOL UD3DRenderDevice::SetRes(UViewport *Viewport, INT NewX, INT NewY, UBOOL Fu
     UpdateGamma(Viewport);
     Viewport->unk_150 = 0;
     return 1;
-}
-
-// Context for the link of d3d/device_set_res.cpp. The body is that of retail 0x5ffe0, also
-// recorded from d3d/device_shaders_release_resources.cpp under a placeholder class name.
-
-// The link reads the functions below as context. Other sources record them.
-
-#define SAFE_RELEASE(Resource) { if (Resource) { (Resource)->Release(); (Resource) = 0; } }
-
-// UD3DRenderDevice::ReleaseResources: gives back every surface and texture that SetRes makes.
-void UD3DRenderDevice::ReleaseResources()
-{
-    SAFE_RELEASE(BackBuffer);
-    SAFE_RELEASE(DepthBuffer);
-    for (INT i = 0; i < 4; i++)
-        SAFE_RELEASE(ShadowMaps[i]);
-    SAFE_RELEASE(ShadowDepthSurface);
-    SAFE_RELEASE(ShadowColorTexture);
-    SAFE_RELEASE(GlowTextures[0]);
-    SAFE_RELEASE(GlowTextures[1]);
-    SAFE_RELEASE(GlowTextures[2]);
-    SAFE_RELEASE(GlowTextures[3]);
-    SAFE_RELEASE(GlowTextures[4]);
-    SAFE_RELEASE(GlowTextures[5]);
-    SAFE_RELEASE(GlowTextures[6]);
-    SAFE_RELEASE(GlowTextures[7]);
-    SAFE_RELEASE(GlowTextures[8]);
-    SAFE_RELEASE(ScreenSurface);
-    SAFE_RELEASE(ScreenTexture);
-    SAFE_RELEASE(ShadowDepthRamp);
-    SAFE_RELEASE(HeatTexture);
-    SAFE_RELEASE(HeatDepthSurface);
-    SAFE_RELEASE(HeatBlurTexture);
-    SAFE_RELEASE(ScratchSurface);
-    SAFE_RELEASE(ScratchTexture);
-    for (INT j = 0; j < 2; j++)
-        SAFE_RELEASE(QuerySurfaces[j]);
-}
-
-// Scaffolding for the link, not part of the unit.
-void Driver_5ffe0(UD3DRenderDevice *Device)
-{
-    Device->ReleaseResources();
-    Device->ReleaseResources();
-}
-
-// Never a unit of its own. The body is that of versus-vd-5f990 with its parameters in the order the
-// callers evaluate them, which is also the order of CreatePixelShaderFromAsm.
-
-extern "C" __declspec(dllimport) void __stdcall DebugBreak();
-
-// UD3DRenderDevice::CreatePixelShaderFromCode: makes a pixel shader from compiled code.
-// FAKEMATCH: the original is the one function at 0x5f990, recorded with the two parameters swapped.
-void UD3DRenderDevice::CreatePixelShaderFromCode(const DWORD *Function, DWORD *Handle)
-{
-    if (Direct3DDevice8->CreatePixelShader(Function, Handle) < 0)
-        DebugBreak();
 }

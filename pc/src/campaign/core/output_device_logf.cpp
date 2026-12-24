@@ -1,8 +1,8 @@
 // output_device_logf.cpp -- FString::Printf and FOutputDevice::Logf
 //
 // Built with stack cookies (/GS), like the retail object.
-#include "../script/script_frame.h"
-#include "containers.h"
+#include "../script/script_frame_partial.h"
+#include "containers_partial.h"
 
 // FString::Printf
 FString FString::Printf(const TCHAR *Fmt, ...)

@@ -1,8 +1,8 @@
 // math_and_controller_natives.cpp -- Campaign script natives: math, sound, controller and logging
-#include "script_frame.h"
+#include "script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "../actor/actor.h"
+#include "../core/containers_partial.h"
+#include "../actor/actor_partial.h"
 #include "../actor/pawn.h"
 #include "../engine/engine_classes.h"
 

@@ -1,11 +1,7 @@
 // sbase_pawn_native_tick.cpp -- what an SBasePawn does every tick
-
 #define VERSUS_VECTOR_NEGATE_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_SIZE_SQUARED_CALLED   // retail calls the copy out of line
 #include "sbase_pawn_mesh_channels.h"
-#include "../../math/core_math.h"
-
-#include "sbase_pawn_moves.h"
 
 #define ANY_PACKAGE ((UObject *)-1)
 #define CHANNEL_NoVelocity 17               // name invented
@@ -87,38 +83,4 @@ void ASBasePawn::execNativeTick(FFrame &Stack, RESULT_DECL)
             Skins(0) = MAT_SelfIlluminated;
         }
     }
-}
-
-// Link context, not a unit: it gives the calls the register conventions retail uses.
-
-// The link reads the functions below as context. Other sources record them.
-
-// AController::eventPawnTakeDamage (recorded elsewhere): calls the script event PawnTakeDamage.
-void AController::eventPawnTakeDamage(INT Damage, APawn *EventInstigator, FVector HitLocation,
-                                      FVector Momentum, BYTE DamageType, INT PillTag,
-                                      INT PercentDamageRefillable)
-{
-    struct FParms {
-        INT Damage;
-        APawn *EventInstigator;
-        FVector HitLocation;
-        FVector Momentum;
-        BYTE DamageType;
-        INT PillTag;
-        INT PercentDamageRefillable;
-    } Parms;
-    Parms.Damage = Damage;
-    Parms.EventInstigator = EventInstigator;
-    Parms.HitLocation = HitLocation;
-    Parms.Momentum = Momentum;
-    Parms.DamageType = DamageType;
-    Parms.PillTag = PillTag;
-    Parms.PercentDamageRefillable = PercentDamageRefillable;
-    ProcessEvent(FindFunctionChecked(NAME_PawnTakeDamage, 0), &Parms, 0);
-}
-
-// FVector::SizeSquared (recorded elsewhere).
-__declspec(noinline) FLOAT FVector::SizeSquared() const
-{
-    return X * X + Y * Y + Z * Z;
 }

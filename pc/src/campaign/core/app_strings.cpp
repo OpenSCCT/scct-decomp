@@ -1,6 +1,6 @@
 // app_strings.cpp -- functions at file offsets 0x3cadc0 to 0x3cae50.
 
-#include "containers.h"
+#include "containers_partial.h"
 #include "../../unreal_types.h"
 
 // Wrappers for Campaign CRT string routines.

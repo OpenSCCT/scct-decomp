@@ -1,8 +1,8 @@
 // actor_methods.cpp -- AActor methods the script natives call
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "actor.h"
+#include "../core/containers_partial.h"
+#include "actor_partial.h"
 #include "../engine/engine_classes.h"
 
 // AActor::SetLocation

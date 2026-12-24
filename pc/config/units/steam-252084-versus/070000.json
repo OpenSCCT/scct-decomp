@@ -5296,7 +5296,8 @@
       "src/versus/d3d/bitmap_material.cpp",
       "src/versus/d3d/setup_lookup.cpp",
       "src/versus/d3d/setup_opacity.cpp",
-      "src/versus/d3d/setup_sets_link.cpp"
+      "src/versus/d3d/setup_sets_link.cpp",
+      "src/versus/d3d/setup_heat_link.cpp"
     ],
     "rebuilt_symbol": "?SetParticleStages@FD3DSetup2c@@QAEXPAVFD3DRenderInterface@@PAVUParticleMaterial@@UFModifierInfo@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -5395,7 +5396,7 @@
       ],
       "symbols": {
         "$cases_0": 268440512,
-        "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z": 268447072
+        "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVFBaseTexture@@@Z": 268446688
       },
       "tables": {
         "$cases_0": 7
@@ -5741,6 +5742,41 @@
           "src/versus/d3d/shadow_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_sets_link_ctx.obj src/versus/d3d/setup_sets_link.cpp"
+      },
+      {
+        "id": "ctx-d3d-setup-heat-link",
+        "inputs": [
+          "src/versus/d3d/setup_heat_link.cpp",
+          "src/versus/d3d/vision_modifiers.h",
+          "src/versus/d3d/setup_classes.h",
+          "src/versus/d3d/setups.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/math/core_math.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_add.h",
+          "src/versus/core/array_empty_all.h",
+          "src/versus/lib/directx/d3d8_device.h",
+          "src/versus/lib/directx/d3d8_viewport.h",
+          "src/versus/lib/unicows/windows_dispatch_types.h",
+          "src/versus/lib/directx/d3d8_format.h",
+          "src/versus/core/windows_iunknown.h",
+          "src/campaign_import_GUID.h",
+          "src/campaign_import_HRESULT.h",
+          "src/versus/core/windows_gdi_types.h",
+          "src/versus/materials/material.h",
+          "src/versus/d3d/shader_declaration.h",
+          "src/versus/render/vertex_component.h",
+          "src/versus/d3d/shadow_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_heat_link_ctx.obj src/versus/d3d/setup_heat_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -5753,7 +5789,7 @@
     },
     "match": {
       "bytes_sha256": "adad520e9401de991e3e158d784aec7e17fa35ac66cfcde6e5611d3d7c4290f8",
-      "inputs_sha256": "fc34c15b15afccd2068a6fbaef9928acd63c9465f9523d30fee57f4f5fb82424"
+      "inputs_sha256": "812ff3b03d42f18ff8c25f6d0b46b1e227670c4acba0955f4cdf1f00f50e32d4"
     }
   },
   {
@@ -5804,6 +5840,7 @@
       "src/versus/d3d/setup_lookup.cpp",
       "src/versus/d3d/setup_opacity.cpp",
       "src/versus/d3d/setup_sets_link.cpp",
+      "src/versus/d3d/setup_heat_link.cpp",
       "src/versus/core/program_size_link.cpp"
     ],
     "rebuilt_symbol": "?SetMaterial@FD3DSetup2c@@UAEXPAVFD3DRenderInterface@@PAVUMaterial@@PAH@Z",
@@ -5995,16 +6032,16 @@
         ]
       ],
       "symbols": {
-        "??0FModifierInfoCalled@@QAE@XZ": 268459856,
-        "?CheckMaterial@?$@VUParticleMaterial@@@@YAPAVUParticleMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268458448,
+        "??0FModifierInfoCalled@@QAE@XZ": 268459664,
+        "?CheckMaterial@?$@VUParticleMaterial@@@@YAPAVUParticleMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268458256,
         "?SetParticleStages@FD3DSetup2c@@QAEXPAVFD3DRenderInterface@@PAVUParticleMaterial@@UFModifierInfo@@@Z": 268439552,
-        "?InitPass@FD3DSetup2c@@QAEXPAVFD3DRenderInterface@@@Z": 268464464,
+        "?InitPass@FD3DSetup2c@@QAEXPAVFD3DRenderInterface@@@Z": 268464080,
         "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A": 268464963,
         "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A": 268464965,
         "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A": 268464972,
-        "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457696,
-        "?SetBitmapMaterial@FD3DRenderInterface@@QAEKPAVUMaterial@@UFModifierInfo@@@Z": 268460144,
-        "?SetOpacityStage@FD3DFixedFunctionSetup@@QAEXPAVFD3DRenderInterface@@PAVUMaterial@@PAVFD3DMaterialState@@@Z": 268463232
+        "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457504,
+        "?SetBitmapMaterial@FD3DRenderInterface@@QAEKPAVUMaterial@@UFModifierInfo@@@Z": 268459760,
+        "?SetOpacityStage@FD3DFixedFunctionSetup@@QAEXPAVFD3DRenderInterface@@PAVUMaterial@@PAVFD3DMaterialState@@@Z": 268462848
       }
     },
     "ltcg_callees": [
@@ -6347,6 +6384,41 @@
           "src/versus/d3d/shadow_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_sets_link_ctx.obj src/versus/d3d/setup_sets_link.cpp"
+      },
+      {
+        "id": "ctx-d3d-setup-heat-link",
+        "inputs": [
+          "src/versus/d3d/setup_heat_link.cpp",
+          "src/versus/d3d/vision_modifiers.h",
+          "src/versus/d3d/setup_classes.h",
+          "src/versus/d3d/setups.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/math/core_math.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_add.h",
+          "src/versus/core/array_empty_all.h",
+          "src/versus/lib/directx/d3d8_device.h",
+          "src/versus/lib/directx/d3d8_viewport.h",
+          "src/versus/lib/unicows/windows_dispatch_types.h",
+          "src/versus/lib/directx/d3d8_format.h",
+          "src/versus/core/windows_iunknown.h",
+          "src/campaign_import_GUID.h",
+          "src/campaign_import_HRESULT.h",
+          "src/versus/core/windows_gdi_types.h",
+          "src/versus/materials/material.h",
+          "src/versus/d3d/shader_declaration.h",
+          "src/versus/render/vertex_component.h",
+          "src/versus/d3d/shadow_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_heat_link_ctx.obj src/versus/d3d/setup_heat_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -6359,7 +6431,7 @@
     },
     "match": {
       "bytes_sha256": "9ca64dd91c5a58112a9a4e580676e331668793336ea06e3dded86b07f3889f34",
-      "inputs_sha256": "50a9890d3c0b5b0c005b357771c10b922a65b5ae28c7714f8f4749e52b71ef84"
+      "inputs_sha256": "226b640fd422faef4d3fa5ed2c56638178b0a493527f6031f3c7a2a56a18e6d9"
     }
   },
   {
@@ -7658,7 +7730,8 @@
       "src/versus/d3d/bitmap_material.cpp",
       "src/versus/d3d/setup_lookup.cpp",
       "src/versus/d3d/setup_opacity.cpp",
-      "src/versus/d3d/setup_sets_link.cpp"
+      "src/versus/d3d/setup_sets_link.cpp",
+      "src/versus/d3d/setup_heat_link.cpp"
     ],
     "rebuilt_symbol": "?SetMaterial@FD3DSetup34@@UAEXPAVFD3DRenderInterface@@PAVUMaterial@@PAH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -7844,15 +7917,15 @@
       ],
       "symbols": {
         "?Identity@FMatrix@@2U1@A": 268464957,
-        "?CheckMaterial@?$@VUParticleMaterial@@@@YAPAVUParticleMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268458448,
-        "?SetParticleStages@FD3DSetup34@@QAEXPAVFD3DRenderInterface@@PAVUParticleMaterial@@UFModifierInfo@@@Z": 268443184,
-        "?ResetStage@FD3DSetup34@@QAEXPAVFD3DRenderInterface@@H@Z": 268464704,
+        "?CheckMaterial@?$@VUParticleMaterial@@@@YAPAVUParticleMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268458256,
+        "?SetParticleStages@FD3DSetup34@@QAEXPAVFD3DRenderInterface@@PAVUParticleMaterial@@UFModifierInfo@@@Z": 268464560,
+        "?ResetStage@FD3DSetup34@@QAEXPAVFD3DRenderInterface@@H@Z": 268464320,
         "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A": 268464962,
         "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A": 268464964,
         "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A": 268464971,
-        "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457696,
-        "?SetBitmapMaterial@FD3DRenderInterface@@QAEKPAVUMaterial@@UFModifierInfo@@@Z": 268460144,
-        "?SetOpacityStage@FD3DFixedFunctionSetup@@QAEXPAVFD3DRenderInterface@@PAVUMaterial@@PAVFD3DMaterialState@@@Z": 268463232
+        "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457504,
+        "?SetBitmapMaterial@FD3DRenderInterface@@QAEKPAVUMaterial@@UFModifierInfo@@@Z": 268459760,
+        "?SetOpacityStage@FD3DFixedFunctionSetup@@QAEXPAVFD3DRenderInterface@@PAVUMaterial@@PAVFD3DMaterialState@@@Z": 268462848
       }
     },
     "ltcg_callees": [
@@ -8195,6 +8268,41 @@
           "src/versus/d3d/shadow_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_sets_link_ctx.obj src/versus/d3d/setup_sets_link.cpp"
+      },
+      {
+        "id": "ctx-d3d-setup-heat-link",
+        "inputs": [
+          "src/versus/d3d/setup_heat_link.cpp",
+          "src/versus/d3d/vision_modifiers.h",
+          "src/versus/d3d/setup_classes.h",
+          "src/versus/d3d/setups.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/math/core_math.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_add.h",
+          "src/versus/core/array_empty_all.h",
+          "src/versus/lib/directx/d3d8_device.h",
+          "src/versus/lib/directx/d3d8_viewport.h",
+          "src/versus/lib/unicows/windows_dispatch_types.h",
+          "src/versus/lib/directx/d3d8_format.h",
+          "src/versus/core/windows_iunknown.h",
+          "src/campaign_import_GUID.h",
+          "src/campaign_import_HRESULT.h",
+          "src/versus/core/windows_gdi_types.h",
+          "src/versus/materials/material.h",
+          "src/versus/d3d/shader_declaration.h",
+          "src/versus/render/vertex_component.h",
+          "src/versus/d3d/shadow_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_heat_link_ctx.obj src/versus/d3d/setup_heat_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -8207,7 +8315,7 @@
     },
     "match": {
       "bytes_sha256": "c8da26f676dd69bb18d0141a195431b13d823acbba784c6ae3e7669cc23e5f2e",
-      "inputs_sha256": "aa7016a5cc9a022946235253dd60dcbce1777c7584cc6cc17ddd573fe0d1f03b"
+      "inputs_sha256": "8f280e24b9b4559d1139be81e8c52f726da29047a2033ba3dd4c5e91e97ea424"
     }
   },
   {
@@ -9468,7 +9576,8 @@
       "src/versus/d3d/bitmap_material.cpp",
       "src/versus/d3d/setup_lookup.cpp",
       "src/versus/d3d/setup_opacity.cpp",
-      "src/versus/d3d/setup_sets_link.cpp"
+      "src/versus/d3d/setup_sets_link.cpp",
+      "src/versus/d3d/setup_heat_link.cpp"
     ],
     "rebuilt_symbol": "?SetMaterial@FD3DSetup30@@UAEXPAVFD3DRenderInterface@@PAVUMaterial@@PAH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -9602,7 +9711,7 @@
         "?PrivateStaticClass@UEMFTextureModifier@@2VUClass@@A": 268464962,
         "?PrivateStaticClass@UHeatTextureModifier@@2VUClass@@A": 268464964,
         "?PrivateStaticClass@USpecialVisionTextureModifier@@2VUClass@@A": 268464971,
-        "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457696
+        "?CheckMaterial@?$@VUTexture@@@@YAPAVUTexture@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457504
       }
     },
     "ltcg_callees": [
@@ -9945,6 +10054,41 @@
           "src/versus/d3d/shadow_globals.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_sets_link_ctx.obj src/versus/d3d/setup_sets_link.cpp"
+      },
+      {
+        "id": "ctx-d3d-setup-heat-link",
+        "inputs": [
+          "src/versus/d3d/setup_heat_link.cpp",
+          "src/versus/d3d/vision_modifiers.h",
+          "src/versus/d3d/setup_classes.h",
+          "src/versus/d3d/setups.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/math/core_math.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_add.h",
+          "src/versus/core/array_empty_all.h",
+          "src/versus/lib/directx/d3d8_device.h",
+          "src/versus/lib/directx/d3d8_viewport.h",
+          "src/versus/lib/unicows/windows_dispatch_types.h",
+          "src/versus/lib/directx/d3d8_format.h",
+          "src/versus/core/windows_iunknown.h",
+          "src/campaign_import_GUID.h",
+          "src/campaign_import_HRESULT.h",
+          "src/versus/core/windows_gdi_types.h",
+          "src/versus/materials/material.h",
+          "src/versus/d3d/shader_declaration.h",
+          "src/versus/render/vertex_component.h",
+          "src/versus/d3d/shadow_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/setup_heat_link_ctx.obj src/versus/d3d/setup_heat_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -9957,7 +10101,7 @@
     },
     "match": {
       "bytes_sha256": "ecfcdcc3f4fb4942787bf0061c2c23b8b5fa5d9f0906c91f463b4d23b10a056f",
-      "inputs_sha256": "7316f48519935f1f37abfcd96768900fa84bdb267359df7c1c3bb12d408982bf"
+      "inputs_sha256": "258854d2dc83c1970fc031b3c7ef021cb90f7c2ac2789197726a77e35c6e83e7"
     }
   },
   {
@@ -17013,7 +17157,7 @@
     },
     "match": {
       "bytes_sha256": "2474b1cc04b597eb07539eb36aab99716242d8333ef06c22eadb3e560688c36d",
-      "inputs_sha256": "42ef1d2ea0f4e13c90c92ce8b2e167a3fd8fb325c0308782b8cdacaf83ef80b6"
+      "inputs_sha256": "1fb552cdf4c069bcfe37152ffc2fc4e9b288539a862981153bdb98298327d8e7"
     }
   },
   {
@@ -17037,6 +17181,7 @@
       "src/versus/core/windows_gdi_types.h",
       "src/versus/core/link_bss_base.cpp",
       "src/versus/core/program_size_link.cpp",
+      "src/versus/d3d/light_math_users.cpp",
       "src/versus/math/core_math_users.cpp"
     ],
     "rebuilt_symbol": "?SetLight@FD3DLitSetup@@UAEXPAVFD3DRenderInterface@@HPAVFDynamicLight@@@Z",
@@ -17522,6 +17667,26 @@
         "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/program_size_link_ctx.obj src/versus/core/program_size_link.cpp"
       },
       {
+        "id": "ctx-d3d-light-math-users",
+        "inputs": [
+          "src/versus/d3d/light_math_users.cpp",
+          "src/versus/d3d/set_light.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/app_memzero.h",
+          "src/versus/math/core_math.h",
+          "src/versus/lib/directx/d3d8_device.h",
+          "src/versus/lib/directx/d3d8_viewport.h",
+          "src/versus/lib/unicows/windows_dispatch_types.h",
+          "src/versus/lib/directx/d3d8_format.h",
+          "src/versus/core/windows_iunknown.h",
+          "src/campaign_import_GUID.h",
+          "src/campaign_import_HRESULT.h",
+          "src/versus/core/windows_gdi_types.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /Ob1 /c /Folocal/light_math_users_ctx.obj src/versus/d3d/light_math_users.cpp"
+      },
+      {
         "id": "ctx-math-core-math-users",
         "inputs": [
           "src/versus/math/core_math_users.cpp",
@@ -17543,7 +17708,7 @@
     },
     "match": {
       "bytes_sha256": "3fa4d6356260d6082e2707accaf16ed9cb9b62620dd71584ece3cc359d0cf16b",
-      "inputs_sha256": "0bc72806ca9a162d711a4a403653bfe1c949360c52af67881965f0cc01933d5e"
+      "inputs_sha256": "002918b8c34dcc6ccd5e9ddb0e1883af728d75cbc5533b693d934829230290e4"
     }
   },
   {
@@ -17795,7 +17960,7 @@
     },
     "match": {
       "bytes_sha256": "4942f7393624f335e50130bdd8edde14f63759848297cedb5c553fb5fdb3ea6f",
-      "inputs_sha256": "996232a19d92aabc2b81517ac5f66f7e1f3da0f0f3a89e80ef07df39563f5a20"
+      "inputs_sha256": "09f9d55bb069fa0c05630df4d25d9b27b19dd27a127857f4337d78cd2f3378c2"
     }
   },
   {
@@ -18484,6 +18649,7 @@
       "src/versus/object/cache_ids.h",
       "src/versus/d3d/normalization_cubemap_link.cpp",
       "src/versus/d3d/d3d_projector_link.cpp",
+      "src/versus/d3d/lit_set_material_link.cpp",
       "src/versus/d3d/state_array_users.cpp",
       "src/versus/d3d/setups.h",
       "src/versus/core/array_empty_all.h",
@@ -18882,23 +19048,23 @@
         "??_C@_1CC@KOPOLOAH@?$AAD?$AA3?$AAD?$AAM?$AAa?$AAt?$AAe?$AAr?$AAi?$AAa?$AAl?$AAS?$AAt?$AAa?$AAt?$AAe?$AA?$AA@": 268488740,
         "??0FD3DMaterialState@@QAE@XZ": 268481312,
         "?appMemcpy@@YAXPAXPBXH@Z": 268481537,
-        "?SetLightingOnly@FD3DRenderInterface@@QAEXXZ": 268441888,
+        "?SetLightingOnly@FD3DRenderInterface@@QAEXXZ": 268481200,
         "?Identity@FMatrix@@2U1@A": 268481517,
-        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268456144,
-        "?SetBitmapMaterial@FD3DRenderInterface@@QAEKPAVUMaterial@@UFModifierInfo@@@Z": 268460704,
-        "?CheckMaterial@?$@VULitSpecularMaterial@@@@YAPAVULitSpecularMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268477616,
-        "?SetLitSpecularMaterial@FD3DRenderInterface@@QAEKPAVULitSpecularMaterial@@UFModifierInfo@@@Z": 268447312,
+        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268455936,
+        "?SetBitmapMaterial@FD3DRenderInterface@@QAEKPAVUMaterial@@UFModifierInfo@@@Z": 268460496,
+        "?CheckMaterial@?$@VULitSpecularMaterial@@@@YAPAVULitSpecularMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268477408,
+        "?SetLitSpecularMaterial@FD3DRenderInterface@@QAEKPAVULitSpecularMaterial@@UFModifierInfo@@@Z": 268446912,
         "?Get@FD3DMaterialStateArray@@QAEPAVFD3DMaterialState@@PAV2@@Z": 268439664,
-        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268448992,
-        "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": 268450576,
-        "?CheckMaterial@?$@VUShader@@@@YAPAVUShader@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268476864,
-        "?SetShaderMaterial@FD3DRenderInterface@@QAEKPAVUShader@@UFModifierInfo@@@Z": 268462288,
-        "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457648,
-        "?CheckMaterial@?$@VUParticleMaterial@@@@YAPAVUParticleMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268459904,
-        "?SetParticleMaterial@FD3DRenderInterface@@QAEKPAVUParticleMaterial@@UFModifierInfo@@@Z": 268468864,
-        "?CheckMaterial@?$@VUProjectorMaterial@@@@YAPAVUProjectorMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268478368,
-        "?SetProjectorMaterial@FD3DRenderInterface@@QAEKPAVUProjectorMaterial@@UFModifierInfo@@@Z": 268471472,
-        "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268458400,
+        "?SetStageTexture@FD3DRenderInterface@@QAEXPAVUBitmapMaterial@@PAUFD3DStageState@@@Z": 268448592,
+        "?SetStageTransform@FD3DRenderInterface@@QAEXPAUFD3DStageState@@PAUFModifierInfo@@@Z": 268450176,
+        "?CheckMaterial@?$@VUShader@@@@YAPAVUShader@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268476656,
+        "?SetShaderMaterial@FD3DRenderInterface@@QAEKPAVUShader@@UFModifierInfo@@@Z": 268462080,
+        "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268457440,
+        "?CheckMaterial@?$@VUParticleMaterial@@@@YAPAVUParticleMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268459696,
+        "?SetParticleMaterial@FD3DRenderInterface@@QAEKPAVUParticleMaterial@@UFModifierInfo@@@Z": 268468656,
+        "?CheckMaterial@?$@VUProjectorMaterial@@@@YAPAVUProjectorMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268478160,
+        "?SetProjectorMaterial@FD3DRenderInterface@@QAEKPAVUProjectorMaterial@@UFModifierInfo@@@Z": 268471264,
+        "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268458192,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268488792,
         "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268488776
       },
@@ -19324,6 +19490,35 @@
         "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/d3d_projector_link_ctx.obj src/versus/d3d/d3d_projector_link.cpp"
       },
       {
+        "id": "ctx-d3d-lit-set-material-link",
+        "inputs": [
+          "src/versus/d3d/lit_set_material_link.cpp",
+          "src/versus/d3d/lit_set_material.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/math/core_math.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_add.h",
+          "src/versus/lib/directx/d3d8_device.h",
+          "src/versus/lib/directx/d3d8_viewport.h",
+          "src/versus/lib/unicows/windows_dispatch_types.h",
+          "src/versus/lib/directx/d3d8_format.h",
+          "src/versus/core/windows_iunknown.h",
+          "src/campaign_import_GUID.h",
+          "src/campaign_import_HRESULT.h",
+          "src/versus/core/windows_gdi_types.h",
+          "src/versus/materials/material.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/lit_set_material_link_ctx.obj src/versus/d3d/lit_set_material_link.cpp"
+      },
+      {
         "id": "ctx-d3d-state-array-users",
         "inputs": [
           "src/versus/d3d/state_array_users.cpp",
@@ -19401,7 +19596,7 @@
     },
     "match": {
       "bytes_sha256": "713d12992876305ee36ed1f611cbb2dc2d93f4504df18dd4ef391b324edeef90",
-      "inputs_sha256": "570e66fe8767e1f86a059b6e30e50ac9b5d7f3df1b0a6c1da24d0b447c8bc040"
+      "inputs_sha256": "2f559b252c082d4f2762214d7b5d57ceebaf75183a1c26c552c6ceb4098fa3a1"
     }
   },
   {
@@ -20039,49 +20234,14 @@
     "offset": 502816,
     "size": 163,
     "inputs": [
-      "src/versus/math/color.cpp",
+      "src/versus/math/color_operators.cpp",
       "src/versus/build.h",
-      "src/versus/math/light_color.h",
-      "src/versus/window/property_items.h",
-      "src/versus/object/property_core_2.h",
       "src/unreal_types.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/core/config_cache.h",
-      "src/versus/core/core_globals.h",
-      "src/versus/core/name.h",
-      "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/containers.h",
-      "src/versus/core/array_free.h",
-      "src/versus/core/array_destroy.h",
-      "src/versus/core/array_remove.h",
-      "src/versus/core/array_add_item.h",
-      "src/versus/core/array_find.h",
-      "src/versus/core/array_empty_all.h",
-      "src/versus/core/string_compare.h",
-      "src/versus/core/name_table.h",
-      "src/versus/core/output_device.h",
-      "src/versus/object/property_classes.h",
-      "src/versus/object/field_iterator.h",
-      "src/versus/object/class_flags.h",
-      "src/versus/object/field.h",
-      "src/versus/object/object.h",
-      "src/versus/core/unknown.h",
-      "src/versus/object/object_flags.h",
-      "src/versus/core/notify_hook.h",
-      "src/versus/core/archive.h",
-      "src/versus/core/app_instance.h",
-      "src/versus/window/window_globals.h",
-      "src/versus/core/windows_gdi_types.h",
-      "src/versus/lib/unicows/windows_dispatch_types.h",
-      "src/versus/window/geometry.h",
-      "src/versus/window/delegate.h",
-      "src/versus/window/tree_item.h",
-      "src/versus/window/window.h",
       "src/versus/math/core_math.h"
     ],
     "rebuilt_symbol": "??HFColor@@QBE?AU0@U0@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/color_vc70_ltcg_o2gygl.obj src/versus/math/color.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/color_operators_vc70_ltcg_o2gygl.obj src/versus/math/color_operators.cpp",
     "identification": "Complete Versus function at RVA 0x7ac20. Direct call at RVA 0x90f7c in the retail function at RVA 0x90e60.",
     "link_bindings": {},
     "ltcg_link": {
@@ -20089,11 +20249,7 @@
         "?Driver_7ac20@@YAXPBUFColor@@U1@@Z"
       ],
       "stubs": [
-        "?Escape@@YAXPAX@Z",
-        "?GMath_One@@3UFConstantVector@@A",
-        "?Sink@@YAXPAUFColor@@@Z",
-        "__fltused",
-        "__ftol2"
+        "?Sink@@YAXPAUFColor@@@Z"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -20102,7 +20258,7 @@
     },
     "match": {
       "bytes_sha256": "f778834a7dd98a03c286c736738722da18ca9645f397df4bfa11cabedf496514",
-      "inputs_sha256": "19156ca54ca09f730a43e6565946c9bf294f599cee5bef949e4200309ace5fb4"
+      "inputs_sha256": "6353a2d89d4ecaea623d51ac4406a63ed1649607f789e5bd7971dc0834a43721"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -25206,6 +25362,7 @@
       "src/versus/d3d/shader_material.cpp",
       "src/versus/d3d/stage_setup.cpp",
       "src/versus/d3d/setup_lookup.cpp",
+      "src/versus/d3d/lit_setup_material_link.cpp",
       "src/versus/d3d/lit_setup_shader.cpp",
       "src/versus/d3d/state_array_users.cpp",
       "src/versus/d3d/material_state_link.cpp",
@@ -25507,13 +25664,13 @@
         "??0FD3DMaterialState@@QAE@XZ": 268458864,
         "?appMemcpy@@YAXPAXPBXH@Z": 268459103,
         "?Identity@FMatrix@@2U1@A": 268459069,
-        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268452608,
-        "?CheckMaterial@?$@VULitSpecularMaterial@@@@YAPAVULitSpecularMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268456448,
-        "?SetBitmapStages@FD3DLitOpacitySetup@@QAEKPAVFD3DRenderInterface@@PAVUMaterial@@UFModifierInfo@@@Z": 268441184,
-        "?CheckMaterial@?$@VUShader@@@@YAPAVUShader@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268455696,
+        "?CheckMaterial@?$@VUBitmapMaterial@@@@YAPAVUBitmapMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268451808,
+        "?CheckMaterial@?$@VULitSpecularMaterial@@@@YAPAVULitSpecularMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268455648,
+        "?SetBitmapStages@FD3DLitOpacitySetup@@QAEKPAVFD3DRenderInterface@@PAVUMaterial@@UFModifierInfo@@@Z": 268456400,
+        "?CheckMaterial@?$@VUShader@@@@YAPAVUShader@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268454896,
         "?SetShaderStages@FD3DLitOpacitySetup@@QAEKPAVFD3DRenderInterface@@PAVUShader@@UFModifierInfo@@@Z": 268457200,
-        "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268454112,
-        "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268454864,
+        "?CheckMaterial@?$@VUCombiner@@@@YAPAVUCombiner@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268453312,
+        "?CheckMaterial@?$@VUConstantMaterial@@@@YAPAVUConstantMaterial@@PAVFD3DRenderInterface@@PAVUMaterial@@PAUFModifierInfo@@K@Z": 268454064,
         "??_C@_1BI@EOMAHLKO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAA?$AAd?$AAd?$AA?$AA@": 268464216,
         "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": 268464200
       }
@@ -25857,6 +26014,41 @@
         "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/setup_lookup_ctx.obj src/versus/d3d/setup_lookup.cpp"
       },
       {
+        "id": "ctx-d3d-lit-setup-material-link",
+        "inputs": [
+          "src/versus/d3d/lit_setup_material_link.cpp",
+          "src/versus/d3d/lit_setup_material.h",
+          "src/versus/d3d/setup_classes.h",
+          "src/versus/d3d/setups.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/math/core_math.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h",
+          "src/versus/core/output_device.h",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_add.h",
+          "src/versus/core/array_empty_all.h",
+          "src/versus/lib/directx/d3d8_device.h",
+          "src/versus/lib/directx/d3d8_viewport.h",
+          "src/versus/lib/unicows/windows_dispatch_types.h",
+          "src/versus/lib/directx/d3d8_format.h",
+          "src/versus/core/windows_iunknown.h",
+          "src/campaign_import_GUID.h",
+          "src/campaign_import_HRESULT.h",
+          "src/versus/core/windows_gdi_types.h",
+          "src/versus/materials/material.h",
+          "src/versus/d3d/shader_declaration.h",
+          "src/versus/render/vertex_component.h",
+          "src/versus/d3d/shadow_globals.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /GF- /c /Folocal/lit_setup_material_link_ctx.obj src/versus/d3d/lit_setup_material_link.cpp"
+      },
+      {
         "id": "ctx-d3d-lit-setup-shader",
         "inputs": [
           "src/versus/d3d/lit_setup_shader.cpp",
@@ -25969,7 +26161,7 @@
     },
     "match": {
       "bytes_sha256": "5524aee970e7e4be1c304504a4457cc21ff0f2b2bf3c61ee0ab9057c670700ad",
-      "inputs_sha256": "be2e1b969e5a4803ae09e2bd123446e7392f7dd2fe2814f87d1a2e04da860411"
+      "inputs_sha256": "82ee3ebac3320f8e0c6c43c8ae2ca6b37733d1c6062696ecc982527ade0714fa"
     }
   },
   {
@@ -33412,7 +33604,7 @@
     },
     "match": {
       "bytes_sha256": "c4407c56883988c6ebda4f33763ed96969417fd1f861ee2e1a34bdb218dcdc01",
-      "inputs_sha256": "8faf6bfc7b9230eabd8c163d2124470224df7e5880095895fec2ac6f6a861f8c"
+      "inputs_sha256": "91868669955e4afbef0f20c5d24b1a84a3c3d88da8c73889013e1823fdb39929"
     }
   },
   {

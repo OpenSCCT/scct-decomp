@@ -1,7 +1,7 @@
 // session_info.cpp -- functions at file offsets 0x4b47e0 to 0x4b4d90.
 
 #include "session_parts.h"
-#include "root_object.h"
+#include "root_object_partial.h"
 
 // File offset 0x4b47e0, VA 0x10db47e0: the constructor runs the base constructor at 0x10d9d560 and
 // clears the int at offset 0 and the short at offset 4. The class and member names are invented;

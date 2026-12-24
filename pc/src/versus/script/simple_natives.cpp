@@ -33,7 +33,7 @@ void ASGadget::execGetUniqueIDByClass(FFrame &Stack, RESULT_DECL)
 // ASBasePawn::execExecuteAction
 void ASBasePawn::execExecuteAction(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(Action);
+    P_GET_INT(A0);
     P_FINISH;
-    ExecuteAction(Action);
+    ExecuteAction(A0);
 }

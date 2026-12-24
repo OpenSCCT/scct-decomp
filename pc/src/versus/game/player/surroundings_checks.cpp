@@ -1,5 +1,4 @@
 // surroundings_checks.cpp -- can the player leave a ledge or grab one with the arms
-
 #include "splayer_moves.h"
 
 // The distance of a point to a line, and the nearest point of the line.
@@ -123,21 +122,4 @@ void Driver_LedgeTests()
     EscapeNative(&ASPlayerController::execTestTopLedge);
     EscapeNative(&ASPlayerController::execbTestGrabLedgeGeo);
     EscapeNative(&ASPlayerController::execbTestTopLadder);
-}
-
-// Never a unit of its own: the callers take the register conventions the link gives them from these
-// bodies.
-
-// The link reads the functions below as context. Other sources record them.
-
-// The distance of a point to a line, and the nearest point of the line (recorded elsewhere).
-__declspec(noinline) FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point,
-                                          const FVector &Start, const FVector &End)
-{
-    FVector Offset = Point - Start;
-    FVector Line = End - Start;
-    FVector Projected = Line * ((Line | Offset) / Line.SizeSquared());
-    OutClosest = Projected + Start;
-    Offset = Offset - Projected;
-    return Offset.Size();
 }

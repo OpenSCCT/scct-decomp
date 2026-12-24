@@ -1,0 +1,115 @@
+// reliable_link.cpp -- the ubi.com library's messages over its reliable protocol
+
+#include "link.h"
+
+// clSRPGSClient::~clSRPGSClient
+clSRPGSClient::~clSRPGSClient()
+{
+}
+
+// clSRProtocol::Connect: a protocol that does not say how cannot connect.
+bool clSRProtocol::Connect( unsigned int Address, unsigned short Port, unsigned short LocalPort,
+    int unk_arg4 )
+{
+    return false;
+}
+
+// clSRPGSConnect::clSRPGSConnect
+clSRPGSConnect::clSRPGSConnect( clSRProtocol* InLink, unsigned InKeepAliveTime,
+    unsigned char InSender, unsigned char InReceiver, int InTimeout )
+    : clConnectElem( 0, 0, InKeepAliveTime, InSender, InReceiver, InTimeout )
+{
+    Link = InLink;
+    Link->KeepAliveTime = InKeepAliveTime;
+    Link->Timeout = InTimeout;
+}
+
+// clSRPGSConnect::~clSRPGSConnect
+clSRPGSConnect::~clSRPGSConnect()
+{
+    ( Link->*Link->Close )();
+    delete Link;
+}
+
+// clSRPGSConnect::Tick: reads what arrived, sends what waits and runs the protocol.
+bool clSRPGSConnect::Tick()
+{
+    if ( !ReceiveMessages() ) {
+        Disconnect();
+        return false;
+    }
+    SendMessages();
+    return ( Link->*Link->Tick )();
+}
+
+// clSRPGSConnect::Disconnect
+bool clSRPGSConnect::Disconnect()
+{
+    ( Link->*Link->Disconnect )();
+    return true;
+}
+
+// clSRPGSConnect::IsConnected
+bool clSRPGSConnect::IsConnected()
+{
+    if ( Link->State == clSRProtocol::Connected ) {
+        return true;
+    }
+    return false;
+}
+
+// clSRPGSConnect::GetMessage: takes the oldest message, handling the key exchange itself.
+clMessage* clSRPGSConnect::GetMessage()
+{
+    clMessage* Message = Incoming.Take();
+
+    if ( Message != 0 && Message->MessageKind == clMessage::Service
+        && Message->Type == MESSAGE_KEYS ) {
+        HandleKeyMessage( ( (clGSMessage*)Message )->Data );
+        delete Message;
+        return 0;
+    }
+    return Message;
+}
+
+// clSRPGSConnect::SendMessages: hands waiting messages to the protocol while it takes them.
+bool clSRPGSConnect::SendMessages()
+{
+    while ( Outgoing.size() != 0 ) {
+        clSendElement* Message = Outgoing.front();
+
+        if ( SendData( Message->Bytes, Message->Size ) == 0 ) {
+            break;
+        }
+        Outgoing.RemoveFirst();
+        Outgoing.Total = Outgoing.size();
+    }
+    return true;
+}
+
+// clSRPGSClient::clSRPGSClient
+clSRPGSClient::clSRPGSClient( unsigned KeepAliveTime, unsigned char Sender,
+    unsigned char Receiver, int Timeout )
+    : clSRPGSConnect( new clSRPClient, KeepAliveTime, Sender, Receiver, Timeout )
+{
+}
+
+// clSRPGSClient::Connect: resolves the address and waits until the link is up.
+bool clSRPGSClient::Connect( const char* Name, unsigned short InPort, unsigned short LocalPort )
+{
+    ResolveAddress( Name, &Address );
+    if ( !Link->Connect( Address, InPort, LocalPort, 0 ) ) {
+        return false;
+    }
+    do {
+        if ( !Tick() ) {
+            return false;
+        }
+    } while ( !IsConnected() );
+    return true;
+}
+
+// clSRPClient::~clSRPClient
+clSRPClient::~clSRPClient()
+{
+}

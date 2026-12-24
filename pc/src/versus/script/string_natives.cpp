@@ -59,7 +59,7 @@ void UObject::execMid(FFrame &Stack, RESULT_DECL)
 // UObject::execPSX2NetCnfGetCombinationList: a console service this build does not have
 void UObject::execPSX2NetCnfGetCombinationList(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_STR(Netdb);
+    P_GET_STR(S);
     P_FINISH;
     *(INT *)Result = 0;
 }

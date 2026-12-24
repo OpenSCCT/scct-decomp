@@ -9,7 +9,7 @@ void UGUIVertList::Draw(UCanvas *Canvas)
 
         INT Y = (INT)ClientBounds[1];
         if (bHotTrack && Controller->HasMouseMoved()
-            && PerformHitTest(Controller->MouseX, Controller->MouseY)) {
+            && PerformInBounds(Controller->MouseX, Controller->MouseY)) {
             Index = appFloor((Controller->MouseY - ClientBounds[1]) / ItemHeight) + Top;
             if (Index >= ItemCount)
                 Index = ItemCount - 1;
@@ -185,10 +185,10 @@ void UGUIChatBox::PreDraw(UCanvas *Canvas)
         INT XL = 0, YL;
         Controls(2)->Style->TextSize(Canvas, MenuState, *TypeBox->Caption, XL, YL);
         XL += Style->BorderOffsets[0] + Style->BorderOffsets[2];
-        Controls(0)->SetDims(Width, Height - ChatHeight, ActualLeft(), ActualTop());
-        Controls(1)->SetDims(Width - XL, ChatHeight, ActualLeft() + XL,
+        Controls(0)->SetPosition(Width, Height - ChatHeight, ActualLeft(), ActualTop());
+        Controls(1)->SetPosition(Width - XL, ChatHeight, ActualLeft() + XL,
             ActualTop() + Controls(0)->ActualHeight());
-        Controls(2)->SetDims(XL, ChatHeight, ActualLeft(),
+        Controls(2)->SetPosition(XL, ChatHeight, ActualLeft(),
             ActualTop() + Controls(0)->ActualHeight());
     }
 }

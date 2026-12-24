@@ -1,5 +1,4 @@
 // font_draw.cpp -- draws a run of characters of a Magma font
-
 #include "font_draw.h"
 
 // FMagmaFont::DrawText. Every glyph is a quad of the canvas; a bold one is drawn twice.
@@ -179,30 +178,4 @@ void FMagmaFont::DrawText(const TCHAR *Text, INT X, INT Y, const MgmTextStyle &S
             Points, U1, V1, U2, V2, Textures[(INT)Glyphs[Index].U1], Color, Blending, bZWrite,
             bAlphaTest);
     }
-}
-
-// The link reads the functions below as context. Other sources record them.
-
-template <class T> inline T Min(const T A, const T B) { return (A < B) ? A : B; }
-
-// FAKEMATCH: the original is FMagmaManager::ComputeAspectScale, 0x152560, which reads
-// both sizes from the object. The two locals only make the caller give up edx over the call.
-// The scale that fits a 4:3 page into the screen
-__declspec(noinline) FLOAT FMagmaManager::ComputeAspectScale(INT Width, INT Height)
-{
-    INT ScreenX = CanvasWidth;
-    INT ScreenY = CanvasHeight;
-    if ((FLOAT)ScreenX > (FLOAT)ScreenY * (4.0f / 3.0f))
-        return (1.0f / (FLOAT)Width) * (FLOAT)ScreenY * (4.0f / 3.0f);
-    return (1.0f / (FLOAT)Height) * (FLOAT)ScreenX * (3.0f / 4.0f);
-}
-
-// a packed color with its three components scaled
-__declspec(noinline) FColor ScalePackedColor(DWORD Color, FLOAT Scale)
-{
-    INT R = (INT)Min((FLOAT)(Color & 0xFF) * Scale, 255.0f);
-    INT G = (INT)Min((FLOAT)((Color >> 8) & 0xFF) * Scale, 255.0f);
-    INT B = (INT)Min((FLOAT)((Color >> 16) & 0xFF) * Scale, 255.0f);
-    BYTE A = (BYTE)(Color >> 24);
-    return FColor((BYTE)R, (BYTE)G, (BYTE)B, A);
 }

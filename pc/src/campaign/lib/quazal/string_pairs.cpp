@@ -1,6 +1,6 @@
 // string_pairs.cpp -- functions at file offsets 0x47d5b0 to 0x47d600.
 
-#include "root_object.h"
+#include "root_object_partial.h"
 
 // Constructor at VA 0x10d7d5b0: runs the empty base constructor at VA 0x10d9d560, then constructs
 // the members at offsets 0 and 4 with the constructor at VA 0x10d7ce90. All names are invented.

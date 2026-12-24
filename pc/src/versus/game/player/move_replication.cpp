@@ -1,9 +1,5 @@
 // move_replication.cpp -- the movement of a player on its way from the client to the server
-
 #include "splayer_moves.h"
-#include "../../build.h"
-#include "../../../unreal_types.h"
-#include "../../math/core_math.h"
 
 extern "C" int __cdecl abs(int Value);
 #pragma intrinsic(abs)
@@ -547,10 +543,3 @@ void Driver_ReplicateStill()
 {
     EscapeNative(&ASPlayerController::execMyReplicateMoveWithoutMoving);
 }
-
-// The link reads the functions below as context. Other sources record them.
-
-extern "C" double __cdecl sqrt(double Value);
-#pragma intrinsic(sqrt)
-
-FLOAT KeepSize(FVector *V) { return V->Size(); }

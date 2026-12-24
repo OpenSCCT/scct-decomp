@@ -3881,7 +3881,8 @@
       "src/versus/core/containers.h",
       "src/versus/core/array_empty_all_call.h",
       "src/versus/core/name_table.h",
-      "src/versus/core/output_device.h"
+      "src/versus/core/output_device.h",
+      "src/versus/core/config_section_find_link.cpp"
     ],
     "rebuilt_symbol": "?GetStr@FConfigCacheIni@@UAEPBGPBGK00@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3980,6 +3981,28 @@
         "??_C@_11LOCGONAA@?$AA?$AA@": 2
       }
     },
+    "ltcg_context": [
+      {
+        "id": "ctx-core-config-section-find-link",
+        "inputs": [
+          "src/versus/core/config_section_find_link.cpp",
+          "src/versus/core/config_maps.h",
+          "src/versus/core/misc.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/config_cache.h",
+          "src/versus/core/core_globals.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_empty_all_call.h",
+          "src/versus/core/name_table.h",
+          "src/versus/core/output_device.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/config_section_find_link_ctx.obj src/versus/core/config_section_find_link.cpp"
+      }
+    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3990,7 +4013,7 @@
     },
     "match": {
       "bytes_sha256": "f57788537d48457000bfb952690a34238230cb30945eab823d47f601e39d89f9",
-      "inputs_sha256": "3c8a0c213ae33a9644922a7cdeae25e5cad42257a30f73b0418a8ceb13280335"
+      "inputs_sha256": "c516e1dc7140f0141d85d9edb6f5bc947b314afccdb484d2373dd4dc20c7ebd0"
     }
   },
   {
@@ -15865,19 +15888,17 @@
       "src/versus/core/name.h",
       "src/versus/object/hardcoded_names.inl",
       "src/versus/sound/wave_mod_info.h",
-      "src/versus/sound/sound.h",
-      "src/versus/core/lazy_array.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
+      "src/versus/core/lazy_array.h",
+      "src/versus/sound/audio_subsystem.h",
+      "src/versus/core/exec.h",
+      "src/versus/object/subsystem.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/sound/audio_subsystem.h",
-      "src/versus/core/exec.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/core/array_construct.h",
-      "src/versus/core/lazy_array_load.h"
+      "src/versus/sound/sound.h"
     ],
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_object.obj src/versus/sound/sound_object.cpp",
@@ -15891,7 +15912,7 @@
     },
     "match": {
       "bytes_sha256": "6661223cf1aded7e6bbeaa55e9e6ec3b3d12797c366d19a054555d95cbf34463",
-      "inputs_sha256": "0745a8cbc8686d644f2647d6367143e1ba95bf66ad28084027590875455b6d12"
+      "inputs_sha256": "a4a6fdb921a96ed6eabedd4555601deb70a21716e877644bff3aa1a786ff6aca"
     }
   },
   {
@@ -16109,10 +16130,7 @@
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
       "src/versus/core/memory_operators.h",
-      "src/versus/object/object_destroy.h",
-      "src/versus/object/subsystem_includes.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/window/manager.h"
+      "src/versus/object/object_destroy.h"
     ],
     "rebuilt_symbol": "??1UPackage@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16138,7 +16156,7 @@
     "identification": "UPackage::~UPackage at RVA 0x155b0 of the Versus executable. It installs the vtable at RVA 0x30d1f0 (22 slots), runs the inlined UObject::ConditionalDestroy (Destroy is slot 9) and calls the UObject destructor at RVA 0x15ee0. Name: the UClass registration at RVA 0x3f940 registers Core.Package (hardcoded name table), 0x34 bytes, with the placement constructor at RVA 0x3e380, which installs this vtable.",
     "match": {
       "bytes_sha256": "6122b5f11a24191f45af2618c17a1e5d02f7879793d04987edd404984c64f1d8",
-      "inputs_sha256": "c8f6aab67a8d514e7ce43ef853af52584b7b8a3f6e38b06a4b0dff4765bdcb08"
+      "inputs_sha256": "2e676c60d003bc931ec1d9172c85a32366e4fa4a3000fe60cea6f8e458d6ac55"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16222,10 +16240,7 @@
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
       "src/versus/core/memory_operators.h",
-      "src/versus/object/object_destroy.h",
-      "src/versus/object/subsystem_includes.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/window/manager.h"
+      "src/versus/object/object_destroy.h"
     ],
     "rebuilt_symbol": "??_GUPackage@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
@@ -16252,7 +16267,7 @@
     },
     "match": {
       "bytes_sha256": "4976713081c3203033d6cf5011bf33466cf7bb2c34492a6d61a234a11b4530fc",
-      "inputs_sha256": "3046a965d6f868f75523e5407abb48848dc02041990999f6ad1548f142986fc7"
+      "inputs_sha256": "00ac3913f0ceea329b2da6d825d0b18f1683b36891b0250ca6ebb5fab76c57cc"
     }
   },
   {
@@ -16469,7 +16484,7 @@
     },
     "match": {
       "bytes_sha256": "10d50ff5ca84b5ee2ee1829b67a6b20f99a5f4b67727d65b8bab0d3286a6f6f7",
-      "inputs_sha256": "cd0c1348197763b13623b439de369bd1f66fe4d25c371456840f17a7be28ab77"
+      "inputs_sha256": "3293dd892bbaae77e743ae966751387793dc184acccef05161283eb529b0a2cd"
     },
     "inputs": [
       "src/versus/classes/multibase_object_destructors.cpp",
@@ -16488,8 +16503,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/exec.h",
       "src/versus/core/memory_operators.h",
-      "src/versus/object/object_destroy.h",
-      "src/versus/sound/audio_subsystem.h"
+      "src/versus/object/object_destroy.h"
     ],
     "rebuilt_symbol": "??1UTextBuffer@@UAE@XZ",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
@@ -16537,7 +16551,7 @@
     },
     "match": {
       "bytes_sha256": "5ad63a41a9e10e1f9fac9fe8910e2f9f1497aa209447132a97e5c563645e7c7c",
-      "inputs_sha256": "184ad279aaff6015a51e836229ef19fd91d2c8d2b04d775a121d164f54d4de94"
+      "inputs_sha256": "7b2b3eb24212270686a01468bc1d55d19281ad703c2cdeb9d8d7ec19d4a71a00"
     },
     "inputs": [
       "src/versus/classes/multibase_object_destructors.cpp",
@@ -16556,8 +16570,7 @@
       "src/versus/core/memory_allocator.h",
       "src/versus/core/exec.h",
       "src/versus/core/memory_operators.h",
-      "src/versus/object/object_destroy.h",
-      "src/versus/sound/audio_subsystem.h"
+      "src/versus/object/object_destroy.h"
     ],
     "rebuilt_symbol": "??_GUTextBuffer@@UAEPAXI@Z",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/multibase_object_destructors_71gx.obj src/versus/classes/multibase_object_destructors.cpp",
@@ -17276,7 +17289,7 @@
     "size": 109,
     "offset": 89088,
     "inputs": [
-      "src/versus/classes/object_destructors.cpp",
+      "src/versus/classes/more_object_destructors.cpp",
       "src/versus/build.h",
       "src/versus/object/field_unmerged.h",
       "src/versus/object/object_unmerged.h",
@@ -17288,22 +17301,23 @@
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/object/field.h",
-      "src/versus/object/function.h",
-      "src/versus/engine/interaction.h",
-      "src/versus/engine/interactions.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/core/string_no_init.h",
-      "src/versus/script/script_delegate.h",
-      "src/versus/input/input_keys.h",
       "src/versus/object/property.h",
+      "src/versus/object/subsystem_includes.h",
+      "src/versus/object/subsystem.h",
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
       "src/versus/actor/actor_partial.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
       "src/unreal_math.h",
       "src/versus/object/commandlet.h",
+      "src/versus/engine/interaction.h",
+      "src/versus/engine/interactions.h",
+      "src/versus/core/string_no_init.h",
+      "src/versus/script/script_delegate.h",
+      "src/versus/input/input_keys.h",
       "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
@@ -17332,25 +17346,20 @@
       "src/versus/softbody/softbody.h",
       "src/versus/magma/interface/interface_interaction.h",
       "src/versus/game/mission/persistent_data_types.h",
-      "src/versus/gui/gui_classes.h",
-      "src/versus/gui/list_types.h",
-      "src/versus/gui/multi_column_sort_data.h",
-      "src/versus/game/sbase_classes.h",
       "src/versus/ipdrv/ipdrv_classes.h",
+      "src/versus/game/sbase_classes.h",
       "src/versus/game/objects/objects_interaction_types.h",
       "src/versus/game/camera/player_cam.h",
       "src/versus/game/mission/player_profile.h",
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
+      "src/versus/window/manager.h",
       "src/versus/core/memory_operators.h",
-      "src/versus/object/object_destroy.h",
-      "src/versus/object/subsystem_includes.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/window/manager.h"
+      "src/versus/object/object_destroy.h"
     ],
     "rebuilt_symbol": "??1UTextBufferFactory@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/object_destructors.obj src/versus/classes/object_destructors.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/more_object_destructors.obj src/versus/classes/more_object_destructors.cpp",
     "link_bindings": {
       "__ehhandler$??1UTextBufferFactory@@UAE@XZ": {
         "va": 280834232,
@@ -17381,7 +17390,7 @@
     },
     "match": {
       "bytes_sha256": "7bcfaa71a618f9ad10f1e3d6f799f797222c733866fa613635feb45f42ee0751",
-      "inputs_sha256": "c8c0225e645d4d228076f5a5bfc2d6b3d186f669d34cc3b97c1cb7904cb231a8"
+      "inputs_sha256": "d66fcf943ee39a2a9f460d468c9dae6e8dca216d76141e1a7ccfe68800aa14c3"
     }
   },
   {
@@ -17389,7 +17398,7 @@
     "offset": 89200,
     "size": 33,
     "inputs": [
-      "src/versus/classes/object_destructors.cpp",
+      "src/versus/classes/more_object_destructors.cpp",
       "src/versus/build.h",
       "src/versus/object/field_unmerged.h",
       "src/versus/object/object_unmerged.h",
@@ -17401,22 +17410,23 @@
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
       "src/versus/object/field.h",
-      "src/versus/object/function.h",
-      "src/versus/engine/interaction.h",
-      "src/versus/engine/interactions.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/core/string_no_init.h",
-      "src/versus/script/script_delegate.h",
-      "src/versus/input/input_keys.h",
       "src/versus/object/property.h",
+      "src/versus/object/subsystem_includes.h",
+      "src/versus/object/subsystem.h",
       "src/versus/core/classes.h",
       "src/versus/net/net_channel.h",
       "src/versus/engine/engine_classes.h",
       "src/versus/actor/actor_partial.h",
+      "src/versus/core/containers.h",
+      "src/versus/core/memory_allocator.h",
       "src/versus/core/array_no_init.h",
       "src/unreal_math.h",
       "src/versus/object/commandlet.h",
+      "src/versus/engine/interaction.h",
+      "src/versus/engine/interactions.h",
+      "src/versus/core/string_no_init.h",
+      "src/versus/script/script_delegate.h",
+      "src/versus/input/input_keys.h",
       "src/versus/actor/pawn_partial.h",
       "src/versus/canvas/canvas_constants.h",
       "src/versus/canvas/canvas.h",
@@ -17445,25 +17455,20 @@
       "src/versus/softbody/softbody.h",
       "src/versus/magma/interface/interface_interaction.h",
       "src/versus/game/mission/persistent_data_types.h",
-      "src/versus/gui/gui_classes.h",
-      "src/versus/gui/list_types.h",
-      "src/versus/gui/multi_column_sort_data.h",
-      "src/versus/game/sbase_classes.h",
       "src/versus/ipdrv/ipdrv_classes.h",
+      "src/versus/game/sbase_classes.h",
       "src/versus/game/objects/objects_interaction_types.h",
       "src/versus/game/camera/player_cam.h",
       "src/versus/game/mission/player_profile.h",
       "src/versus/game/mission/player_profile_class.h",
       "src/versus/softbody/softbody_classes.h",
+      "src/versus/window/manager.h",
       "src/versus/core/memory_operators.h",
-      "src/versus/object/object_destroy.h",
-      "src/versus/object/subsystem_includes.h",
-      "src/versus/object/subsystem.h",
-      "src/versus/window/manager.h"
+      "src/versus/object/object_destroy.h"
     ],
     "rebuilt_symbol": "??_GUTextBufferFactory@@UAEPAXI@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/object_destructors_71gx.obj src/versus/classes/object_destructors.cpp",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/more_object_destructors_71gx.obj src/versus/classes/more_object_destructors.cpp",
     "identification": "Stock UTextBufferFactory vtable at RVA 0x30d128, slot 3, points to entry RVA 0x15c70. Registration at RVA 0x3f995 passes placement callback RVA 0x3f500, which installs the table at RVA 0x3f525. The full wrapper destroys the object and conditionally frees it through the engine allocator.",
     "link_bindings": {
       "??1UTextBufferFactory@@UAE@XZ": {
@@ -17486,7 +17491,7 @@
     },
     "match": {
       "bytes_sha256": "4976713081c3203033d6cf5011bf33466cf7bb2c34492a6d61a234a11b4530fc",
-      "inputs_sha256": "68de8c1b7db6efe828819707635da38680e97a74ac2aad3d02654d36623036f3"
+      "inputs_sha256": "b1163731cbded95b87921ed2ad46157f328e8a0888695847976a790db87c6933"
     }
   },
   {
@@ -20074,7 +20079,8 @@
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/versus/object/field_iterator_link.cpp"
+      "src/versus/object/field_iterator_link.cpp",
+      "src/versus/core/localized_prop_link.cpp"
     ],
     "rebuilt_symbol": "?LoadLocalizedStruct@@YAXPAVUStruct@@PBGVFName@@22PAE@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -20242,15 +20248,15 @@
         ]
       ],
       "symbols": {
-        "?IterateToNext@?$TFieldIterator@VUProperty@@@@QAEXXZ": 268441312,
+        "?IterateToNext@?$TFieldIterator@VUProperty@@@@QAEXXZ": 268441168,
         "?PrivateStaticClass@UStructProperty@@2VUClass@@A": 268441419,
         "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": 268441418,
         "?LocalizedMemberArrayFormat@@3PAGA": 268447780,
         "?appSprintf@@YAHPAGPBGZZ": 268441421,
-        "?LoadLocalizedProp@@YAXPAVUProperty@@PBG1VFName@@2PAE@Z": 268440192,
+        "?LoadLocalizedProp@@YAXPAVUProperty@@PBG1VFName@@2PAE@Z": 268441264,
         "?LocalizedMemberFormat@@3PAGA": 268447800,
         "?LocalizedArrayFormat@@3PAGA": 268447812,
-        "??0FName@@QAE@PBGW4EFindName@@@Z": 268440512
+        "??0FName@@QAE@PBGW4EFindName@@@Z": 268440368
       }
     },
     "ltcg_callees": [
@@ -20283,6 +20289,32 @@
           "src/versus/object/object_flags.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/field_iterator_link_ctx.obj src/versus/object/field_iterator_link.cpp"
+      },
+      {
+        "id": "ctx-core-localized-prop-link",
+        "inputs": [
+          "src/versus/core/localized_prop_link.cpp",
+          "src/versus/object/class_core.h",
+          "src/versus/core/base.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/config_cache.h",
+          "src/versus/core/core_globals.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_empty_all.h",
+          "src/versus/core/name_table.h",
+          "src/versus/core/output_device.h",
+          "src/versus/object/field_iterator.h",
+          "src/versus/object/class_flags.h",
+          "src/versus/object/field.h",
+          "src/versus/object/object.h",
+          "src/versus/core/unknown.h",
+          "src/versus/object/object_flags.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/localized_prop_link_ctx.obj src/versus/core/localized_prop_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -20296,7 +20328,7 @@
     },
     "match": {
       "bytes_sha256": "b774c7b6f1b248efe585b890706f11c6bc2580d0b9d50b004e2ee26d4a7d6428",
-      "inputs_sha256": "2d7ad5773e2ad98ac62ec29c78ef4bb5b26045282f7098877d947329a325c6e6"
+      "inputs_sha256": "940d06ef8f02ef8ac4c1f123919a54f39eb58722603dfb3b080e005ab662d5e5"
     }
   },
   {
@@ -41874,7 +41906,8 @@
       "src/versus/core/core_link.cpp",
       "src/versus/core/fstring_link.cpp",
       "src/versus/core/array_construct.h",
-      "src/versus/core/string_users.cpp"
+      "src/versus/core/string_users.cpp",
+      "src/versus/core/string_pair_map_link.cpp"
     ],
     "rebuilt_symbol": "?Remove@TStringMap@@QAEHPBG@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -41955,9 +41988,9 @@
       "symbols": {
         "?EmptyFStringText@@3QBGB": 268448008,
         "__imp___wcsicmp": 268440634,
-        "??1TPairStringString@@QAE@XZ": 268439824,
-        "?Remove@FArray@@QAEXHHH@Z": 268440336,
-        "?Rehash@TStringMap@@QAEXXZ": 268439904
+        "??1TPairStringString@@QAE@XZ": 268440352,
+        "?Remove@FArray@@QAEXHHH@Z": 268440064,
+        "?Rehash@TStringMap@@QAEXXZ": 268440432
       }
     },
     "ltcg_context": [
@@ -41994,6 +42027,32 @@
           "src/versus/core/memory_allocator.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /GF- /c /Folocal/string_users_ctx.obj src/versus/core/string_users.cpp"
+      },
+      {
+        "id": "ctx-core-string-pair-map-link",
+        "inputs": [
+          "src/versus/core/string_pair_map_link.cpp",
+          "src/versus/core/string_pair_map.h",
+          "src/versus/object/property_core_2.h",
+          "src/versus/build.h",
+          "src/unreal_types.h",
+          "src/versus/core/memory_allocator.h",
+          "src/versus/core/config_cache.h",
+          "src/versus/core/core_globals.h",
+          "src/versus/core/name.h",
+          "src/versus/object/hardcoded_names.inl",
+          "src/versus/core/containers.h",
+          "src/versus/core/array_free.h",
+          "src/versus/core/array_destroy.h",
+          "src/versus/core/array_remove.h",
+          "src/versus/core/array_add_item.h",
+          "src/versus/core/array_find.h",
+          "src/versus/core/array_empty_all.h",
+          "src/versus/core/string_compare.h",
+          "src/versus/core/name_table.h",
+          "src/versus/core/output_device.h"
+        ],
+        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/string_pair_map_link_ctx.obj src/versus/core/string_pair_map_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -42009,7 +42068,7 @@
     },
     "match": {
       "bytes_sha256": "f9c8d5d0d5206c66619ff23d524c6211753bbaa0540b136ef46670da9d93047d",
-      "inputs_sha256": "d9df50d80dac7d6272f95cec018b7cdb230504b7836f06a92611f238288a278e"
+      "inputs_sha256": "d33afa43dc9b97377703093b17006b6eb0d22985fc8edabf7f6b02cc5aae4ef0"
     }
   },
   {

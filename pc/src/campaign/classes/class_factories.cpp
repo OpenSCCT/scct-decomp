@@ -4,7 +4,7 @@ struct RuntimeClass;
 extern "C" {
 #include "class_factory_symbols.h"
 }
-#include "../core/containers.h"
+#include "../core/containers_partial.h"
 
 struct EngineGuid { unsigned int a, b, c, d; };
 

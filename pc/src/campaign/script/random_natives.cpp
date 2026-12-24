@@ -1,6 +1,6 @@
 // random_natives.cpp -- by content; UObject::execRand.
 
-#include "script_frame.h"
+#include "script_frame_partial.h"
 #include "../../unreal_math.h"
 
 INT Unk_10ccac00();

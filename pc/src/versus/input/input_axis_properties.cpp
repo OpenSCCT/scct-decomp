@@ -1,5 +1,4 @@
 // input_axis_properties.cpp -- UInput: feeding held keys and axes to the player's properties
-
 #include "input_axis_properties.h"
 
 // MakeCacheID: the low eight bits of a cache id hold the kind of the item.
@@ -89,39 +88,4 @@ void Driver_InputAxes(UInput *Input, UStruct *Struct, UClass *Class, FMemCache::
     Escape(GetInputProperties(Class, Item));
     Input->UInput::DirectAxis(IK_None, 1.0f, 2.0f);
     Input->UInput::ReadInput(1.0f, *GLog);
-}
-
-// Its callers pass the item in ebx and the alignment in eax, as link-time code generation chose.
-// The function is a unit of core/mem_cache_get.cpp; noinline stands for its other callers.
-// The executable names neither the class nor its members. FMemCache, Get and COST_INFINITE follow
-// common usage for this engine and are not confirmed by evidence. The code shows only that Get adds
-
-// The link reads the functions below as context. Other sources record them.
-
-// Align
-template <class T> inline T Align(const T Ptr, INT Alignment)
-{
-    return (T)(((DWORD)Ptr + Alignment - 1) & ~(Alignment - 1));
-}
-
-// FMemCache::Get
-__declspec(noinline) BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
-{
-    if (Id == MruId) {
-        Item = MruItem;
-        MruItem->Cost += COST_INFINITE;
-        return Align(MruItem->Data, Alignment);
-    }
-    for (FCacheItem *HashItem = HashItems[GHash((DWORD)Id)]; HashItem;
-         HashItem = HashItem->HashNext) {
-        if (HashItem->Id == Id) {
-            MruId = Id;
-            MruItem = HashItem;
-            Item = HashItem;
-            HashItem->Time = Time;
-            HashItem->Cost += COST_INFINITE;
-            return Align(HashItem->Data, Alignment);
-        }
-    }
-    return 0;
 }

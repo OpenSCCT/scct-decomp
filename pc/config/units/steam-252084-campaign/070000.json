@@ -146,7 +146,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -169,7 +169,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x71d10, including RET. Incoming transfer decoded within analyzed function code at RVA 0x71f1e, 0x71f5e. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "42e856dc76033f203af9f26fc2990b0d1b43c6fc8c63bb154ff9d84d0d8041f7",
-      "inputs_sha256": "58a402b9df3e63f16b0f7ece9dad574268a26876bcc4b19726ddc8a80a616125"
+      "inputs_sha256": "f17b4eaf7b965065795747d69489ed177e7c906028296742ef7aabea04696a9d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -221,7 +221,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -240,7 +240,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x71f10, 0x71f4b). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x71d10. Removes every element with stride 416 and releases remaining storage.",
     "match": {
       "bytes_sha256": "edfde2f314fafb7b6614ad2e7ef5bf5445536ebe2d13bcaa551a8d08a760e324",
-      "inputs_sha256": "990cb2c9b2ed004414e1665b64874c30785fea473d5e12c8950bab9df8419643"
+      "inputs_sha256": "a2f676f33849cce2c939dd124af7df35a6fa8fca4d6c16b30bd87c268fd7b7be"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -260,7 +260,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -279,7 +279,7 @@
     "identification": "Complete stock array destructor at RVA 0x71f50, called from decoded game code at RVA 0x72231. Removes every element with stride 416 and releases remaining storage.",
     "match": {
       "bytes_sha256": "4dafcc8d282d7a54e9d3118c09cf69528d5caf8a2b32c9a3875f8f6141d1d909",
-      "inputs_sha256": "4ca16840ba9f2515da0234b49391d92846b7788d7cd7c630ec36fdcdf80cc8f4"
+      "inputs_sha256": "e1b4f613fbbd4c80e7cf63942d1cc2e58c5f39f21127ed433ca7d0bb88e46f58"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -425,7 +425,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -460,7 +460,7 @@
     "identification": "Native class factory at RVA 0x722b0; its allocation tag and reflected class name identify UPolys. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "679ef7dda7fa9deef4fd268b167a9da722f69f9f503911d81c532e611de7efbe",
-      "inputs_sha256": "1935d7bb0e06dc2c76708e3ab0fa9eab5f5ea056756c5fe15a6dfa5fb4e8e6a0"
+      "inputs_sha256": "d5ab181deb073f8167203f547938236f5bf95e0d15d88fc1b5d155f6af765eef"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -690,6 +690,65 @@
     }
   },
   {
+    "id": "u-primitive-constructor-732b0",
+    "offset": 471728,
+    "size": 89,
+    "inputs": [
+      "src/campaign/level/primitive_object.cpp",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/level/check_result.h"
+    ],
+    "rebuilt_symbol": "??0UPrimitive@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/primitive_object_71.obj src/campaign/level/primitive_object.cpp",
+    "identification": "UPrimitive::UPrimitive",
+    "link_bindings": {
+      "??0UObject@@QAE@XZ": {
+        "va": 281901360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UPrimitive@@6B@": {
+        "va": 286002072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "00ea712b73cb9b94651fd79bb9517c5364b62e2be1582c2f3987963c937f8f46",
+      "inputs_sha256": "2b3d61491db13836238f5c77b24238e535e6797425ddc10c1329da364f74db6e"
+    }
+  },
+  {
     "id": "virtual-umesh-29-073310",
     "size": 3,
     "offset": 471824,
@@ -796,7 +855,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -831,7 +890,7 @@
     "identification": "Native class factory at RVA 0x73360; its allocation tag and reflected class name identify UPrimitive. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "316635a6f51c9fed9d906cead3a4e55c860bb617c849b9289b0e5482049c7198",
-      "inputs_sha256": "da1c143ae0cebd9269f9b8942a09b2eb1313de6be088fee84cbafe4349d8f9cf"
+      "inputs_sha256": "15d823c65c56f85a597228c88dcceb70165169e2c655cd99b886aabbfec42afe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -965,7 +1024,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -981,7 +1040,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "6cd84ff7476f9757a784dce35be063ce6b2bb6ea084b809b6fbd12d5fa22cc10"
+      "inputs_sha256": "aa7a50e96d1a472572e89e94a9b8a7dbb782fd8e2326af092403ddc93f690314"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -999,7 +1058,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1015,7 +1074,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "91cb36c3763d92624c2da8f4fa1fcb98fcafd4d120f03f08a388e16e2dadc871"
+      "inputs_sha256": "6306937c15b61b2ab0eb537651f583e0151c398d0a7962c1d57bd33269a6b0be"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1533,7 +1592,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1556,7 +1615,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x73a40, including RET. Incoming transfer decoded within analyzed function code at RVA 0x73efc. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "2da6f7052a00ea7f8c75a115f548e31f3fe8198be615fca1003edcd920bf7797",
-      "inputs_sha256": "b2b9727721187c42ad6ec8dd8f351c660ab3882058db2b23066443298a8fbe44"
+      "inputs_sha256": "9ab23aa39e82bc108e4679b24608dacccfcdd678ee3591b0d314fbadb3d77968"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1576,7 +1635,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1599,7 +1658,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x73ad0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x73e5b, 0x7412e. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "ec15fece5f1836660aff5d2a7d5e382d3c5a2f1ea40b42aa3e453a4739202439",
-      "inputs_sha256": "1cf8637c608d58d02016f4d35feabfb6f4fd75b614c284cdd28d542de5993720"
+      "inputs_sha256": "cc3ae7f80b21acf86a6989082e30654d432701af318728ccc8857f81dc1b7cd2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1912,7 +1971,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1931,7 +1990,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x73e50, 0x73e88). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x73ad0. Removes every element with stride 16 and releases remaining storage.",
     "match": {
       "bytes_sha256": "9e351fc7ad48023f7440840668bfc1bce0055fc67945ea24519b0480f65ef9b5",
-      "inputs_sha256": "7a3f86b7fddd57eea6b86ea990d6b7215f90440ce67863061737ac5238ac8f28"
+      "inputs_sha256": "ce1b485f96b64ccd57a21fbbab88e48b9e0c716528c4a523c72428c5cbc88b9e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2033,7 +2092,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2052,7 +2111,7 @@
     "identification": "Complete typed-array destructor at RVA 0x73fe0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "67837f1eae9e92c9e6f7700fdcc10a04d5adbd7e5cb7df3dc31b264621f5c505",
-      "inputs_sha256": "448712c8a917ae82316bd6bb19c3fcb81574d342bfe2f40af439e4b7497ac14e"
+      "inputs_sha256": "4c7930bd006890aacf3af24015c81b132b01bd3a1d14a78eea8afe86d24cfb55"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2264,7 +2323,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -2299,7 +2358,7 @@
     "identification": "Native class factory at RVA 0x74190; its allocation tag and reflected class name identify UConvexVolume. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "23f4ff7c460c622de1d088b3fd541c39848b059fbe80e0d2a6a28411c027b44b",
-      "inputs_sha256": "021a0630a91ed03314a6f1b30ea7e8250e4f0c3dcda52bb5be25f99b0d680ae7"
+      "inputs_sha256": "350133ad8bf0d0923ccf10f3d1a133c6c587234acc24e64d08d373be84c0b0c5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2720,7 +2779,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2736,7 +2795,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "cb515b2ca5dee2935ca43eba39fe31c72df45177dd02baef677c2ed23108280a"
+      "inputs_sha256": "2a1bebc03d496d642ff4e774aa326d516c3a9716d422e2e3a975fe8932306717"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2754,7 +2813,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2770,7 +2829,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "f03462b2d698c51bf460eb7e0cb2ada8580741d172869f34b0f261656d546399"
+      "inputs_sha256": "3fd804d802d030498a2ec94c8d35ebaaabad8f25d45e90fc51c83cf1358cddd3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2812,7 +2871,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2828,7 +2887,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "dc94c43228f195375288266d39dd0d6901d3d2af0c41f323ba46bb516fa2bdde"
+      "inputs_sha256": "b6e4434733b7fa8842f9990726db85a6897d81c23f5a9b3a82ea3f8b00cbd9ea"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2846,7 +2905,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2862,7 +2921,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "b4ca3b47fa2b936eebfc2d0e04e02f7fd6bf25b5fdec7b9f9440996cc0e9d4f1"
+      "inputs_sha256": "68a1a52cf2586e5d61aa8874e86b420aa3a52aa1829bb044c6825274a61f9041"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2880,7 +2939,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2896,7 +2955,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "7a1a0600ed5355fa4069243aa4e25ee368fc5c9742e404ff0534e97a38fdae54"
+      "inputs_sha256": "4b25868480e5e39b8412a8f82e67508f49903f735f5cab66183e6b9d36bd8bfc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2940,7 +2999,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2956,7 +3015,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "e9ec81d7c961998ceee8b250d5c236e8873152590dada6de8573c61c53b54c7d"
+      "inputs_sha256": "213fea1f8910f2dfff818d596b0f4eee8fe9a6b791a4f38d12f5d8d14d8d6006"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2974,7 +3033,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2990,7 +3049,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "27de394b81be156d626959150b63ccb39fa4720df5b5852ba6bbe5ecf901d3b8"
+      "inputs_sha256": "48d4add98d83cdce8d0577246c58b298b738afacd056a0c2b35ba789000ecd62"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3032,7 +3091,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3048,7 +3107,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "1af3cce164d2483a6d2de566288f27abad87f35022db9ce3a69b9757a41fbdb6"
+      "inputs_sha256": "ee57e12f59c3349a50c9ff7929b1622adc25e79a738a1178795e88622ce60454"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3066,7 +3125,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3082,7 +3141,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "673fdf7c58401afb39c61d992b35705bfadc14f0740064369c33f4b3970b9183"
+      "inputs_sha256": "90f7d8ef83f13ea578817dd509ec2b6e4e3594c837f5fbf698398de1cdc7b3cd"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3895,7 +3954,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3918,7 +3977,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x77520, including RET. Incoming transfer decoded within analyzed function code at RVA 0x7afda. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "6e716dda00afa4c814ac95480f14a4baea756cce9598cf2e746c43a315387e1b",
-      "inputs_sha256": "c778476092b72c30a553b3790374fb257630aae4f2b68ecdbe9b77bf62df5a86"
+      "inputs_sha256": "00401b1c84b0995937653979c52c2da4a04bae65c52af5498f4a0797d3f08ce1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3938,7 +3997,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3961,7 +4020,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x775b0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x787bb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "d7969229e4b78bdc648e48beca9b1cd2dc0d8fe0473f9b8cdb5ae64984e12f5f",
-      "inputs_sha256": "1ff09a659619c9839512eee99d50d5067f4143b637d1c19abfa029ca4f879ce5"
+      "inputs_sha256": "bb06c2f298f0b1f09b19ccb5c933c4316136f56be7dd47d5f7c39f61d54773bc"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4018,7 +4077,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4041,7 +4100,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x77690, including RET. Incoming transfer decoded within analyzed function code at RVA 0x785cb, 0x7884b, 0x7b020. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "3d4f435ec49c1ce9b8c333ac6e6d486ab134fac186aa5a8823b9474c9f248d53",
-      "inputs_sha256": "738f24ad690956dbb1d07b460695087fd16913eb674c5ec28174f8f99277a1a3"
+      "inputs_sha256": "04395eeaa3f6c39d9c5424e8b899c7b7e4dd1a159184ccef46790d42c59e6256"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4061,7 +4120,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4084,7 +4143,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x77720, including RET. Incoming transfer decoded within analyzed function code at RVA 0x7b05b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "1c7dc817dea799414680e684dea937daba055fcc821b24cce739b209936d0aa8",
-      "inputs_sha256": "18635b956186f2c91009137b2abb249d4f7a1f42a9916754dc50643befd644e6"
+      "inputs_sha256": "8b9ee09773f311c40e08669afdf3eba846b824e48f2506748163fe07f28f96a5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4104,7 +4163,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4127,7 +4186,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x777b0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x786db. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "8d4663d32135a1182b09ba8931cb2ae1649022fd18ad65ddb80b0cc521265919",
-      "inputs_sha256": "eb1cf348fdab4c0ecc8cb374d82464acd903c0f98c1256351f9f400071010cd2"
+      "inputs_sha256": "4d0e4f1c3ad87fd0581f6e2f37b732702ef54e9e5d5f89b2fb5ea8345f2fe83e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4147,7 +4206,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4170,7 +4229,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x77840, including RET. Incoming transfer decoded within analyzed function code at RVA 0x7871b, 0x7ae18, 0x7b178. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "c118b82bbc2322b2433a59107f5bd0a3a5c037f3b394bd1a397428ba227eaaa7",
-      "inputs_sha256": "2f7e71c807cf41f9fe48cf5daed858ab00ddd9cffcc132a8cb25bc63a1d21ba5"
+      "inputs_sha256": "46f53f764879627f99090844bed3ff4abaeabcc9ba24f1e5233c8227859cf4f9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4190,7 +4249,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4213,7 +4272,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x778d0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x787db, 0x7aec8, 0x7b1e8. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "6efbf5a4697a6b72a3b9f78b7c697436c7b1dcfba35d8c5284dc9958f9ce7f68",
-      "inputs_sha256": "03345cff93eb2de070bbf6d23d445da2f5fc2cc97ede8b3a324f00516b78a775"
+      "inputs_sha256": "df5f7e96f410fa034fac0679d435b8238a3ae243c19b7c391f767429cd1328a9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4233,7 +4292,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4256,7 +4315,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x77960, including RET. Incoming transfer decoded within analyzed function code at RVA 0x788eb, 0xa9798, 0xc2221. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "6d4c5814d99f10d39c8258959f3a2dee515df2681e719d5b075a9525c72e87ad",
-      "inputs_sha256": "ef6d8ce4a715805f7b75254d1ebbcf2120a7bb794bc27c5a510b0e43a6284b5f"
+      "inputs_sha256": "11d0bee6a6564ab7a86167df719e1e909cb5d01f4e3d676ecb0cfa873fe9b34f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4276,7 +4335,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4299,7 +4358,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x779f0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x78a0c. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "e23c5be34a993164834a0a8d96fc0a4a1bd95f55b427ed63b913863989b55184",
-      "inputs_sha256": "76ff8dba759bc5e4873c7649ab4af7c08fdae252c9d38cf3accbd7be3034f621"
+      "inputs_sha256": "68c6cd134a52a56ac0b7c8881d9092297dbc5fef8e2ac37bf19df1721a503db0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4819,7 +4878,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4838,7 +4897,7 @@
     "identification": "Complete stock array destructor at RVA 0x785c0, called from decoded game code at RVA 0x1b1a33. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "91b023a83feeec6a6ecc7ed44cf039a3da71e18d3fa92c40e86a7a322f57a9f0",
-      "inputs_sha256": "2b0259965bee17b5986dfecc01d71db3a673e35f42fc3a8bbe02519a3de0391e"
+      "inputs_sha256": "3915ed59ce8b8160bd9ed5275029a40808f36ecfa93810e818fada2183a91f24"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4936,7 +4995,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4955,7 +5014,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x786d0, 0x78708). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x777b0. Removes every element with stride 16 and releases remaining storage.",
     "match": {
       "bytes_sha256": "e5bee475739d4fd99e8d7deecc9865b83988e7dd55a8b586412466e09ab2d769",
-      "inputs_sha256": "dbc44dd8f70ab4a9d95f46f898bc289563defab692b4988fb3672bb6b9947994"
+      "inputs_sha256": "7c5e59059b7925b35eb94817abe0dbe44139c366c5647c3dac54df6a7414f18a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -4975,7 +5034,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -4994,7 +5053,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x78710, 0x78748). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x77840. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "37f460ec5d45da5f6a8730f0c0ae84d19e15945ae69cb4c826d4216dfde34b67",
-      "inputs_sha256": "f137915d720f100dd79899cd3779ed0c82dd50b6f9a9ff1aefd85b86908a7954"
+      "inputs_sha256": "0dc2c48cde00cd3f8f953478deff7884221d6f49b613d77c4447003e53c9fc13"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5054,7 +5113,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5073,7 +5132,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x787d0, 0x78808). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x778d0. Removes every element with stride 12 and releases remaining storage.",
     "match": {
       "bytes_sha256": "91d17bb57d8fc7201e3438aefb5e40a06597428c725a837e228e40a67f6eb084",
-      "inputs_sha256": "0ef63e9fa777075ebfe7dcead263a12674bee9935ae4ca6acbbbed4c7506b827"
+      "inputs_sha256": "de1a9877fdb222da2c6f718ecc00a9298d5f3626316eba2972545c2199c19b8d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5197,7 +5256,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5216,7 +5275,7 @@
     "identification": "Complete stock array destructor at RVA 0x788e0, called from decoded game code at RVA 0x7b0c1. Removes every element with stride 4 and releases remaining storage.",
     "match": {
       "bytes_sha256": "0938d1089c0899f4868dbc73c655e92a2158e55af53e8ddff7f144782859e05c",
-      "inputs_sha256": "8840cae733bb6dd04c78a3085788d2647afb15b1a34d8371669fb67f0b1ecc9b"
+      "inputs_sha256": "fa60263edf702eaaceda2574acdae9a4addbe595533098fe40986e8455be0b5c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5454,7 +5513,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5473,7 +5532,7 @@
     "identification": "Complete typed-array destructor at RVA 0x7ae40; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "82510ebfc0a517cb845b2215f0d617a3fe7570353b13550c766bafed99bc15da",
-      "inputs_sha256": "ec6bc029ba5ab5a0b63383601a562b6fb48fb21fb0ec84699f96cf88be50877d"
+      "inputs_sha256": "d6f527b1f742fa5b77dfb0145d565ed887d3d046ccf11efb7dcbd7401d98ea8f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5655,7 +5714,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5674,7 +5733,7 @@
     "identification": "Complete typed-array destructor at RVA 0x7b0f0; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "5988d99de4e846d7d7f0b2d9dac3a5e4e6371ed066c51dc74613df074d727947",
-      "inputs_sha256": "57224badac575679d052e0922f874cce84565da9e22f48df8aa69efdb9a3a0da"
+      "inputs_sha256": "ca3e628f5b31e9b8bb323d5a1cb7ef7de56a327ebf9deaa9d3b5caa3be7556f9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5765,7 +5824,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -5800,7 +5859,7 @@
     "identification": "Native class factory at RVA 0x7b460; its allocation tag and reflected class name identify UPalette. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "04596989b0a285b010b270a4746393d3ee996a315406fbf312e6ed1c4160ea61",
-      "inputs_sha256": "23ae6d484f5538428e4a7026bbc1bdec73cced16f1052594f1a43c9d7d5b6a57"
+      "inputs_sha256": "a03ba4c8d1b936474f83d6c5d3e4cbc4a79a2c9af0da0c1851a8f0f1fc50bbb2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5851,7 +5910,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5870,7 +5929,7 @@
     "identification": "Complete typed-array destructor at RVA 0x7b540; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "b9bafac163a36dcb99ccf425f440f6f70351cbc61cdd0b6f14d1031b190ef622",
-      "inputs_sha256": "c145a74b91a10d80c392488487c0a607df9bd3a0fad450704bca3e1c79950a0b"
+      "inputs_sha256": "d3c964da91a6cf3eab4bfe6d9da65569076d4467f454e94f12befc23702cd082"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5891,7 +5950,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5910,7 +5969,7 @@
     "identification": "Complete typed-array destructor at RVA 0x7b580; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "44711041676423604a7f16b28011367535e6661274f519b50973cdbafe20dcb4",
-      "inputs_sha256": "ce800ce1fb9d79d3382801b340e82c05df6fc67b2b745c13c716ee1e127689db"
+      "inputs_sha256": "6d7df1ca11950fcd8269bbcd73a759e8e7eefd41f69e39781d8b155fe0767575"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6409,7 +6468,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6444,7 +6503,7 @@
     "identification": "Native class factory at RVA 0x7c060; its allocation tag and reflected class name identify UTexture. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "9d7d93ce051445b24266dced3bb1ac528719c906dcb2c53f28399f5f40d9eeee",
-      "inputs_sha256": "afaa822091a99f50708fa0d2fa0086098e6b06bbfab3931cc4d89bb4d9bb369d"
+      "inputs_sha256": "f2b12d7fc68091e7777319aa72e0ba4d026f7eb0628085d20767c35c542290ee"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6818,7 +6877,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6853,7 +6912,7 @@
     "identification": "Native class factory at RVA 0x7c980; its allocation tag and reflected class name identify UProceduralTexture. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "f2cb22aadc8cbeb74a7cefe11c360c3f54052b55ee157ebab3055976cd657e5d",
-      "inputs_sha256": "c47a15c34a651b9ee2a2f0053a9cb085941861ca20339ea78544b6ed4f86dc1b"
+      "inputs_sha256": "de2f3df2fa3b998408ccc2cefbb7909283803f8825067f5c3a817e1583ed4446"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -6952,7 +7011,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -6987,7 +7046,7 @@
     "identification": "Native class factory at RVA 0x7cb00; its allocation tag and reflected class name identify UCubemap. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "3fb184d56fdd0b28c0538b4eb0e34c3b6f125a22600a92c6569a9a6b9844ee83",
-      "inputs_sha256": "db2f65d37d9dbb211e75d0935d909fef3c0f9d20d48fe39430873dc2bd9e05e5"
+      "inputs_sha256": "d8a8c8b275eb07d734ca6821afacf42393439c2c2ec341d5073215c12dca1f28"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7086,7 +7145,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -7121,7 +7180,7 @@
     "identification": "Native class factory at RVA 0x7cc80; its allocation tag and reflected class name identify UVolumeTexture. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "3b0fcbab39cb75d32608d833824dbcf956bffcbb739b67095daa870ce74e3b57",
-      "inputs_sha256": "a848061d4d70a13d5a8d4d15a6da6b86e9636dc3a84d3903d296ba4a0dc20f05"
+      "inputs_sha256": "c6668aae9cfc12a7f351aba5f1d315b09d93a946aa2be1ce39be40030cf75c63"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7295,7 +7354,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -7311,7 +7370,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "7ceeafdb9eb7d17c69f8b30277d5f8353812fc80c8a308dc46565517c7f33ed5"
+      "inputs_sha256": "61f587e6c5e4852edd95279faa8b2f166a4d2e9dad102bd06f66ab0022ad1ab8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7355,7 +7414,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -7371,7 +7430,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "bea87b155074f519285a1fdb93122d33cbf83a80c1b1e1d00c0d827c8c703ac1"
+      "inputs_sha256": "c4dd98eac0a25a752612aaf62ee5deb2feba8fc3671dd051967e247128296d1f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7389,7 +7448,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -7405,7 +7464,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "ac605f5d5a7a81e43087af03c9dd3af2b6e42de0da5b1056d4559cb10a8aa775"
+      "inputs_sha256": "91a3224b61445467de2c6fa9d61c9369077f48ea0761c6017f96d257f9278542"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -7753,7 +7812,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -7776,7 +7835,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x7d430, including RET. Incoming transfer decoded within analyzed function code at RVA 0x7da5b, 0x7dce1, 0x7dd71. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "adb4d45617259ebc8c4aa951b1fe615b69874a0b60268aa547633c8c3ac635a1",
-      "inputs_sha256": "834579fbc18acea511363752115526d7f1760ee64b9fbef0be8729dbdd194cec"
+      "inputs_sha256": "e88e53e5a299428e8e4ba7319a44e54cfc7bcca1cb1699a5a14c312411e0925f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8177,7 +8236,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -8200,7 +8259,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x7d780, including RET. Incoming transfer decoded within analyzed function code at RVA 0x7de90. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "4a63174a589ffdea9541e9791c28b7abf1e187b1346ff434eace2269439e8183",
-      "inputs_sha256": "7756c5fab3b82987ab024ef94f7251731977d747c01d2fa5198ed4cd268d23b1"
+      "inputs_sha256": "8c5b5c973a4c369cddba60bf2c35157ee62fa7cb8294ee721d7d520529e8718a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8252,7 +8311,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -8275,7 +8334,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x7d830, including RET. Incoming transfer decoded within analyzed function code at RVA 0x7dbbb, 0x7dca8, 0x7ddf8. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "6768a81040f65a540d47f50f4fee34bc7def79e95a002802ec6c87a257732a0a",
-      "inputs_sha256": "10d95e47356c0e82ea301a949356727939d1cc136fcb86ea4a872c94f4ca4fb6"
+      "inputs_sha256": "0fc503130c4e002dce2684f3d6812f2de3d6434ed24f67c4fcb2fa59af264c07"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8451,7 +8510,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -8470,7 +8529,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x7da50, 0x7da88). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x7d430. Removes every element with stride 16 and releases remaining storage.",
     "match": {
       "bytes_sha256": "7de26a779c5a21a71dcf048fded23b54168bb26da724935c73edcf23d3c3c6f9",
-      "inputs_sha256": "07ab342e122945f0a53ee63ce021276dc93853d93b7704999492e167fbf21d8e"
+      "inputs_sha256": "f5253d20274697ec4928dc50ac7d013524073905029ee9b57df84be17d1f8315"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8522,7 +8581,7 @@
       "src/campaign/containers/array_destroy.cpp",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -8541,7 +8600,7 @@
     "identification": "Default Ghidra analysis independently identified the isolated range [0x7dbb0, 0x7dbe8). The 16-byte-aligned entry follows a completed function or INT3 padding, and the final RET precedes INT3 padding. The direct call resolves to the previously rebuilt array removal at RVA 0x7d830. Removes every element with stride 8 and releases remaining storage.",
     "match": {
       "bytes_sha256": "8445fb797178a323d0a0d4762fe729da3d15307fe2952870dfe456732b952cf6",
-      "inputs_sha256": "1f7222e575a809fd964d888205fbd98769d239496479e0bd3fecb434d74b1a49"
+      "inputs_sha256": "a31dcb21a220832fe500a679e1f5e0cea9526510f137a9c10a19e527d79314df"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8749,7 +8808,7 @@
       "src/campaign/containers/typed_array_object.h",
       "src/campaign_array_object.h",
       "src/campaign_globals.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -8768,7 +8827,7 @@
     "identification": "Complete typed-array destructor at RVA 0x7df80; the TypedArray name is an invented shared view of the array layout. Removes the live range through the type's Remove method, then releases any remaining allocation.",
     "match": {
       "bytes_sha256": "e97c4bd47f48a7d15d298401941066ff74d41c46ffc822a8d9c9a434287496f3",
-      "inputs_sha256": "ee4203b95899d475af50a864f703a9929f013ffd9d9e7b646e2f02dd7300086c"
+      "inputs_sha256": "5f68a3ddc1485a16208423db0b6991f6c1ced1549a46c2f9f674aa1fb29a3805"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -8912,7 +8971,7 @@
     "inputs": [
       "src/campaign/classes/class_factories.cpp",
       "src/campaign/classes/class_factory_symbols.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_types.h",
       "src/unreal_math.h"
     ],
@@ -8947,7 +9006,7 @@
     "identification": "Native class factory at RVA 0x7e210; its allocation tag and reflected class name identify UFont. The successful construction and null-allocation returns both belong to this complete symbol. RuntimeClassBuilder and Construct are analyst-invented names for the stock descriptor construction call. EngineGuid is an analyst-invented label for the 16-byte zero GUID argument.",
     "match": {
       "bytes_sha256": "b68276e9a1f3997d4ab36fc86241893d8f6a425f69bef00d042f33c5c5f364b9",
-      "inputs_sha256": "dd9f957e66f81dedd6c3247806a260a72165cd781b32b000058d83431dea6a20"
+      "inputs_sha256": "1687124ce5dc99fbe03b845e8d41f30b62e1cafdfd4193d7dd976d9ec12677e8"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9416,7 +9475,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9432,7 +9491,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "8f355db2c02cfd332c527c7f09daa3d079c2e889643bad998bf4dea7a24abe90"
+      "inputs_sha256": "d5131f4061ec9f4e861874e0e11a3a32679d3c8830d56cd5056f4227ea20a8a0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9450,7 +9509,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9466,7 +9525,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "d64aae8431348863c1a229448f51d0779168984a62a8be299b0680c10a12a6d1"
+      "inputs_sha256": "907444068d5c468fe3af2792c585d394b0103380c11e11111e0474d8ebd7cf7e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9484,7 +9543,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9500,7 +9559,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "0e84be9f210eb458f655cd7933333e457dd43bdbd918ae30092c056cdb2d6bf9"
+      "inputs_sha256": "90b22ae17743e5d22e6c799c6be257b2c63106f2d511a58af9424afb2b0590b1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9518,7 +9577,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9534,7 +9593,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "aec64a5363a43f36d017fdfe8f010afbf248fe4f366285f0b53a75af6d2607e1"
+      "inputs_sha256": "465181bc867dd0e8816cbe84b46cf35e27689aadedb87ac94e19bbbcc190fc8a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9552,7 +9611,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9568,7 +9627,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "b3cd938d105741965e25aedd7f2f46144f299b854c7966388e76979f85bd2346"
+      "inputs_sha256": "3ec2adff401cc2a010a9a06917dc2a11374e173ae85242b93454a86bfdfcfb17"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9586,7 +9645,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9602,7 +9661,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "9f22c483649d9b052931f41dd2121b1c85b509bee805a0c904b3379232d271bd"
+      "inputs_sha256": "806278ac77dee839726a620bc9a43fc9bd57cbd51f4768340397328db8d5b7ac"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9620,7 +9679,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9636,7 +9695,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "9024fb49f0fd8ecbcfb798898b156c13e17e6a654d2cd920b52a502cba4c44bd"
+      "inputs_sha256": "fc2d4ffa939fcbcddd814ba28f9f45f0d1ea01687f355dcda6e710340cd74b46"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9654,7 +9713,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9670,7 +9729,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "d36a615cb574749f29ca04da40724d095d89d0de298ad00a0c3f6eff9f414b51"
+      "inputs_sha256": "f960e44ffb80f69bc77d4adc24244ba3aa5765caffbec8e36ca8a9ee0a49d0ad"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9688,7 +9747,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9704,7 +9763,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "6e4cb588236798c8973a10712cfea1e6c9408ffbdbf54fd2780fa5a39498ab85"
+      "inputs_sha256": "afac3ecd272c599b06ea12940052856c865f35910bc3d61841d10712530f05c9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9722,7 +9781,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9738,7 +9797,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "4701f745e15c8f172183b5a04e9910a000cf758c258c4b878637005f8789023f"
+      "inputs_sha256": "16710828e658f97a20cb9652f2638326d71e6b082c0a4c06f80b053f4731f2c5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -9756,7 +9815,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -9772,7 +9831,7 @@
     "identification": "Default Ghidra function extent and full retail body identical to the unwind-referenced array release at RVA 0x55b0. Releases nonnull storage through the engine heap and clears all three array fields. Caller and class identity are unknown.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "194f4ffbdfca5b1d3dc4d74ff1d555dc10b3f069b7f12ba850e01e40245cd8a3"
+      "inputs_sha256": "7dd0bf5f887db26db378449322424523cef2788d4a1ca351af92860c2053cb3b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

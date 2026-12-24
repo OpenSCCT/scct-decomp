@@ -1,0 +1,22 @@
+// control_math_link.cpp -- vector bodies for the link of the controls
+//
+// Link context, not a unit: game/player/control_math_users.cpp holds both functions to
+// their ordinary conventions.
+#include "../../math/core_math.h"
+
+#include "player_control_layout.h"
+
+// FVector::Normalize (recorded elsewhere)
+__declspec(noinline) UBOOL FVector::Normalize()
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum >= 1.e-8f) {
+        FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        return 1;
+    }
+    return 0;
+}
+

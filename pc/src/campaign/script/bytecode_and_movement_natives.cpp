@@ -1,12 +1,12 @@
 // bytecode_and_movement_natives.cpp -- Campaign natives: bytecode primitives, vectors, actor
 // movement
-#include "script_frame.h"
+#include "script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "../object/field.h"
-#include "../object/class.h"
-#include "../object/property.h"
-#include "../actor/actor.h"
+#include "../core/containers_partial.h"
+#include "../object/field_partial.h"
+#include "../object/class_partial.h"
+#include "../object/property_partial.h"
+#include "../actor/actor_partial.h"
 
 // UObject::execJumpIfNot
 void UObject::execJumpIfNot(FFrame &Stack, RESULT_DECL)

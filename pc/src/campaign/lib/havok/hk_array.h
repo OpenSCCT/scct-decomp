@@ -1,0 +1,152 @@
+// hk_array.h -- the growing array of the Havok library
+//
+// hkArray is the name in the library's own type table ("hkArray<%s>"). The names of the members and functions are
+// invented.
+#ifndef CAMPAIGN_LIB_HAVOK_HK_ARRAY_H
+#define CAMPAIGN_LIB_HAVOK_HK_ARRAY_H
+
+#include "havok_base.h"
+
+inline void* operator new(unsigned int, void* place) { return place; }
+
+// The parts of an array that do not depend on its element type.
+struct hkArrayFunctions {
+    // 0x4fc3c0: gives the array room for numElements elements.
+    static void __cdecl reserve(void* array, int numElements, int elementSize);
+    // 0x4fc430: doubles the room of the array.
+    static void __cdecl reserveMore(void* array, int elementSize);
+};
+
+// Asks for room for numElements elements (0x59fa40 for bool). The name is invented.
+template<class T> inline T* hkAllocateChunk(int numElements, int use)
+{
+    return static_cast<T*>(hkMemoryInstance->allocateChunk(numElements * sizeof(T), use));
+}
+
+// Gives the room of numElements elements back. The name is invented.
+template<class T> inline void hkDeallocateChunk(T* p, int numElements, int use)
+{
+    hkMemory* memory = hkMemoryInstance;
+    memory->deallocateChunk(p, numElements * sizeof(T), use);
+}
+
+// Retail has the long functions inside every caller, whatever their size.
+template<class T> class hkArray {
+public:
+    enum { NOT_OWNED = 0x80000000, CAPACITY_MASK = 0x7fffffff };
+
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(NOT_OWNED) {}
+    __forceinline ~hkArray()
+    {
+        if ((m_capacityAndFlags & NOT_OWNED) == 0) {
+            hkDeallocateChunk(m_data, (m_capacityAndFlags & CAPACITY_MASK), HK_USE_ARRAY);
+        }
+    }
+
+    // Gives the room back when it is the array's own (0x57cf00).
+    void releaseMemory()
+    {
+        if ((m_capacityAndFlags & NOT_OWNED) == 0) {
+            hkDeallocateChunk(m_data, getCapacity(), HK_USE_ARRAY);
+        }
+    }
+
+    int getSize() const { return m_size; }
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    T* begin() { return m_data; }
+    const T* begin() const { return m_data; }
+    T* end() { return m_data + m_size; }
+    const T* end() const { return m_data + m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+
+    void clear() { m_size = 0; }
+    void reserve(int numElements)
+    {
+        if (getCapacity() < numElements) {
+            hkArrayFunctions::reserve(this, numElements, sizeof(T));
+        }
+    }
+    // Room for more elements comes in doubling steps.
+    __forceinline void reserveDoubling(int numElements)
+    {
+        int capacity = getCapacity();
+        if (capacity < numElements) {
+            int doubled = 2 * capacity;
+            hkArrayFunctions::reserve(this, numElements < doubled ? doubled : numElements, sizeof(T));
+        }
+    }
+    __forceinline void setSize(int numElements)
+    {
+        reserveDoubling(numElements);
+        m_size = numElements;
+    }
+    // The new elements are copies of value.
+    __forceinline void setSize(int numElements, const T& value)
+    {
+        int oldSize = m_size;
+        if (numElements > oldSize) {
+            reserveDoubling(numElements);
+            for (int i = oldSize; i < numElements; ++i) {
+                m_data[i] = value;
+            }
+        }
+        m_size = numElements;
+    }
+    __forceinline hkArray& operator=(const hkArray& other)
+    {
+        if (getCapacity() < other.m_size) {
+            if ((m_capacityAndFlags & NOT_OWNED) == 0) {
+                hkDeallocateChunk(m_data, getCapacity(), HK_USE_ARRAY);
+            }
+            m_data = hkAllocateChunk<T>(other.m_size, HK_USE_ARRAY);
+            m_capacityAndFlags = other.m_size;
+        }
+        m_size = other.m_size;
+        copy(m_data, other.m_data, other.m_size);
+        return *this;
+    }
+    static __forceinline void copy(T* to, const T* from, int numElements)
+    {
+        for (int i = 0; i < numElements; ++i) {
+            to[i] = from[i];
+        }
+    }
+    void pushBack(const T& value)
+    {
+        if (m_size == getCapacity()) {
+            hkArrayFunctions::reserveMore(this, sizeof(T));
+        }
+        m_data[m_size++] = value;
+    }
+
+    // One more element, which the caller fills in.
+    __forceinline T& expandOne()
+    {
+        if (m_size == getCapacity()) {
+            hkArrayFunctions::reserveMore(this, sizeof(T));
+        }
+        return m_data[m_size++];
+    }
+    void popBack() { --m_size; }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+protected:
+    hkArray(T* data, int size, int capacityAndFlags)
+        : m_data(data), m_size(size), m_capacityAndFlags(capacityAndFlags)
+    {
+    }
+};
+
+// An array with room for some elements in itself.
+template<class T, int NUM_ELEMENTS> class hkInplaceArray : public hkArray<T> {
+public:
+    hkInplaceArray() : hkArray<T>(reinterpret_cast<T*>(m_storage), 0, NUM_ELEMENTS | NOT_OWNED) {}
+
+    __declspec(align(16)) char m_storage[NUM_ELEMENTS * sizeof(T)];
+};
+
+#endif // CAMPAIGN_LIB_HAVOK_HK_ARRAY_H

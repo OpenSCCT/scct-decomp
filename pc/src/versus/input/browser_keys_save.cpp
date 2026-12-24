@@ -41,7 +41,6 @@ inline TCHAR* winToUNICODE( TCHAR* ACh, const ANSICHAR* InACh, INT Count )
     winToUNICODE((TCHAR*)appAlloca(winGetSizeUNICODE(str)*sizeof(TCHAR)),str,winGetSizeUNICODE(str))
 
 #include "../core/string_output_device_construct.h"
-#include "../gui/gui_controls.h"
 
 struct FFrame;
 
@@ -77,6 +76,25 @@ class APlayerController {
 public:
     BYTE unk_00[0x4a4];
     UPlayer* Player;
+};
+
+// GUI.GUIController
+class UGUIController {
+public:
+    BYTE unk_00[0x2c];
+    UPlayer* ViewportOwner;
+};
+
+// GUI.Browser_Keys
+class UBrowser_Keys : public UObject {
+public:
+    UGUIController* Controller;
+    BYTE unk_2c[0x498 - 0x2c];
+    FString Alias[45];
+    BYTE bSection[0x6c0 - 0x6b4];
+    INT Key[45];
+
+    void execNativeSaveAllkey( FFrame& Stack, void* const Result );
 };
 
 // UBrowser_Keys::execNativeSaveAllkey

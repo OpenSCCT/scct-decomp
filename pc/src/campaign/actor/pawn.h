@@ -2,8 +2,8 @@
 #ifndef CAMPAIGN_ACTOR_PAWN_H
 #define CAMPAIGN_ACTOR_PAWN_H
 
-#include "actor.h"
-#include "../core/containers.h"
+#include "actor_partial.h"
+#include "../core/containers_partial.h"
 
 #ifdef SCCT_VERSUS
 #include "../containers/link_time_arrays.h"

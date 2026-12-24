@@ -1,5 +1,5 @@
 #include "typed_array_object.h"
-#include "../core/containers.h"
+#include "../core/containers_partial.h"
 
 extern "C" {
 #include "../../campaign_globals.h"

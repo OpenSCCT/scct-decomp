@@ -15,7 +15,6 @@
 #include "../object/field.h"
 #include "../core/containers.h"
 #include "../core/array_insert.h"
-#include "gui_controls.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -40,6 +39,7 @@ inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src
 class UClass;
 class UFunction;
 class UProperty;
+class UGUIFont;
 class FArchive;
 struct FFrame;
 struct FStateFrame;
@@ -58,6 +58,11 @@ template<class T> inline T Clamp(const T Value, const T Low, const T High)
 {
     return Value < Low ? Low : Value < High ? Value : High;
 }
+
+struct FScriptDelegate {
+    UObject *Object;
+    FName    FunctionName;
+};
 
 template<class T> TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
@@ -103,12 +108,297 @@ template<class T> inline T *Cast(UObject *Object)
 
 class UCanvas;
 class UFont;
+class UGUIComponent;
 class UGUIController;
+class UGUIFont;
 class UGUILabel;
+class UGUIList;
+class UGUIListBase;
+class UGUIScrollBarBase;
+class UGUIScrollText;
+class UGUIStyles;
 class UMaterial;
 class UViewport;
 
+struct FGUIListElem {
+    FString Item;
+    UObject *ExtraData;
+    FString ExtraStrData;
+
+    ~FGUIListElem() {}
+};
+
 #include "../canvas/canvas.h"
+
+// GUI.GUI: 0x2c bytes
+class UGUI : public UObject {
+public:
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UGUIController *Controller;
+};
+
+// GUI.GUIComponent: 0x190 bytes
+class UGUIComponent : public UGUI {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL PerformInBounds(INT MouseX, INT MouseY);
+    virtual void UpdateBounds();
+    virtual FLOAT ActualWidth();
+    virtual FLOAT ActualHeight();
+    virtual FLOAT ActualLeft();
+    virtual FLOAT ActualTop();
+    virtual void SaveCanvasState(UCanvas *Canvas);
+    virtual void RestoreCanvasState(UCanvas *Canvas);
+    virtual UGUIComponent *UnderCursor(FLOAT MouseX, FLOAT MouseY);
+    virtual UBOOL MouseMove(INT XDelta, INT YDelta);
+    virtual UBOOL MousePressed(UBOOL IsRepeat);
+    virtual UBOOL MouseReleased();
+    virtual UBOOL MouseHover();
+    virtual UBOOL NativeKeyType(BYTE &iKey, TCHAR Unicode);
+    virtual UBOOL NativeKeyEvent(BYTE &iKey, BYTE &State, FLOAT Delta);
+    virtual void SetPosition(FLOAT Width, FLOAT Height, FLOAT Left, FLOAT Top);  // slot 39
+    virtual void VirtualSlot40();
+    virtual UBOOL VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UGUIComponent *MenuOwner;
+    BYTE MenuState;
+    FString IniDefault;
+    FString StyleName;
+    FLOAT SelTop;
+    FLOAT SelLeft;
+    FLOAT SelWidth;
+    FLOAT SelHeight;
+    BITFIELD bBoundToParent : 1;
+    BITFIELD bScaleToParent : 1;
+    BITFIELD bHasFocus : 1;
+    BITFIELD bVisible : 1;
+    BITFIELD bAcceptsInput : 1;
+    BITFIELD bCaptureTabs : 1;
+    BITFIELD bCaptureMouse : 1;
+    BITFIELD bNeverFocus : 1;
+    BITFIELD bRepeatClick : 1;
+    BITFIELD bRequireReleaseClick : 1;
+    UGUIComponent *FocusInstead;
+    FString Hint;
+    FLOAT WinTop;
+    FLOAT WinLeft;
+    FLOAT WinWidth;
+    FLOAT WinHeight;
+    FLOAT ComponentLeft;
+    INT MouseCursorIndex;
+    BITFIELD bTabStop : 1;
+    BITFIELD bFocusOnWatch : 1;
+    INT Tag;
+    UGUILabel *FriendlyLabel;
+    BITFIELD bMouseOverSound : 1;
+    BYTE OnClickSound;
+    UGUIStyles *Style;
+    FLOAT Bounds[4];
+    FLOAT ClientBounds[4];
+    BITFIELD bPendingFocus : 1;
+    INT TimerIndex;
+    BITFIELD bTimerRepeat : 1;
+    FLOAT TimerCountdown;
+    FLOAT TimerInterval;
+    FLOAT SaveX;
+    FLOAT SaveY;
+    FColor SaveColor;
+    UFont *SaveFont;
+    BYTE SaveStyle;
+    FScriptDelegate __OnPreDraw__Delegate;
+    FScriptDelegate __OnDraw__Delegate;
+    FScriptDelegate __OnActivate__Delegate;
+    FScriptDelegate __OnDeActivate__Delegate;
+    FScriptDelegate __OnWatch__Delegate;
+    FScriptDelegate __OnHitTest__Delegate;
+    FScriptDelegate __OnRender__Delegate;
+    FScriptDelegate __OnMessage__Delegate;
+    FScriptDelegate __OnInvalidate__Delegate;
+    FScriptDelegate __OnClick__Delegate;
+    FScriptDelegate __OnDblClick__Delegate;
+    FScriptDelegate __OnRightClick__Delegate;
+    FScriptDelegate __OnMousePressed__Delegate;
+    FScriptDelegate __OnMouseRelease__Delegate;
+    FScriptDelegate __OnChange__Delegate;
+    FScriptDelegate __OnKeyType__Delegate;
+    FScriptDelegate __OnKeyEvent__Delegate;
+    FScriptDelegate __OnCapturedMouseMove__Delegate;
+    FScriptDelegate __OnLoadINI__Delegate;
+    FScriptDelegate __OnSaveINI__Delegate;
+    FScriptDelegate __OnValidate__Delegate;
+};
+
+// GUI.GUIMultiComponent: 0x1a0 bytes
+class UGUIMultiComponent : public UGUIComponent {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL PerformInBounds(INT MouseX, INT MouseY);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    TArray<UGUIComponent *> Controls;
+    UGUIComponent *FocusedControl;
+};
+
+// GUI.GUIFont: 0x58 bytes
+class UGUIFont : public UGUI {
+public:
+    __declspec(noinline) UFont *eventGetFont(INT XRes);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString KeyName;
+    BITFIELD bFixedSize : 1;
+    TArray<FName> FontArrayNames;
+    TArray<UFont *> FontArrayFonts;
+    FName FontPackage;
+};
+
+// GUI.GUIStyles: 0xf8 bytes
+class UGUIStyles : public UGUI {
+public:
+    UBOOL delegateOnDraw(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width,
+        FLOAT Height);
+    UBOOL delegateOnDrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width,
+        FLOAT Height, BYTE Align, const FString &Text);
+    void Draw(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height);
+    void DrawText(UCanvas *Canvas, BYTE State, FLOAT Left, FLOAT Top, FLOAT Width, FLOAT Height,
+        BYTE Just, const TCHAR *Text);
+    void TextSize(UCanvas *Canvas, BYTE State, const TCHAR *Text, INT &XL, INT &YL);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString KeyName;
+    BYTE RStyles[5];
+    UMaterial *Images[5];
+    BYTE ImgStyle[5];
+    FColor FontColors[5];
+    FColor ImgColors[5];
+    UGUIFont *Fonts[5];
+    INT BorderOffsets[4];
+    FString FontNames[5];
+    BITFIELD CatchCorners : 1;
+    BITFIELD CheckTRCButton : 1;
+    BITFIELD bRegistered : 1;
+    FScriptDelegate __OnDraw__Delegate;
+    FScriptDelegate __OnDrawText__Delegate;
+};
+
+// GUI.GUIListBase: 0x1d0 bytes
+class UGUIListBase : public UGUIComponent {
+public:
+    // Slot 44: draws one item.
+    virtual void DrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height);
+
+    void delegateOnDrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT Y, FLOAT W, FLOAT H,
+        UBOOL bSelected);
+    void delegateOnAdjustTop(UGUIComponent *Sender);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BITFIELD bSorted : 1;
+    FColor SelectedBKColor;
+    UMaterial *SelectedImage;
+    INT Top;
+    INT Index;
+    INT OldIndex;
+    INT ItemsPerPage;
+    INT ItemHeight;
+    INT ItemWidth;
+    INT ItemCount;
+    BITFIELD bHotTrack : 1;
+    BITFIELD bVisibleWhenEmpty : 1;
+    BITFIELD bCanUnselect : 1;
+    UGUIScrollBarBase *MyScrollBar;
+    FScriptDelegate __OnDrawItem__Delegate;
+    FScriptDelegate __OnAdjustTop__Delegate;
+};
+
+// GUI.GUIVertList: 0x1d0 bytes
+class UGUIVertList : public UGUIListBase {
+public:
+    virtual void Draw(UCanvas *Canvas);
+    virtual UBOOL MouseReleased();
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+};
+
+struct FGUIList_CompareItem_Parms {
+    FGUIListElem ElemA;
+    FGUIListElem ElemB;
+    INT          ReturnValue;
+
+    __declspec(noinline) ~FGUIList_CompareItem_Parms() {}   // out of line in retail
+};
+
+// GUI.GUIList: 0x1ec bytes
+class UGUIList : public UGUIVertList {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    BYTE TextAlign;
+    TArray<FGUIListElem> Elements;
+    BITFIELD bInComboBox : 1;
+    FScriptDelegate __CompareItem__Delegate;
+};
+
+// GUI.GUIScrollBarBase: 0x1a4 bytes
+class UGUIScrollBarBase : public UGUIMultiComponent {
+public:
+    void eventAlignThumb() { ProcessEvent(FindFunctionChecked(NAME_AlignThumb, 0), 0, 0); }
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    UGUIListBase *MyList;
+};
+
+// GUI.GUIScrollText: 0x244 bytes
+class UGUIScrollText : public UGUIList {
+public:
+    virtual void PreDraw(UCanvas *Canvas);
+    virtual void Draw(UCanvas *Canvas);
+    virtual void DrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT Y, FLOAT Width, FLOAT Height);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
+
+    FString Content;
+    FString Separator;
+    INT VisibleLines;
+    INT VisibleChars;
+    INT oldWidth;
+    BYTE ScrollState;
+    BITFIELD bNewContent : 1;
+    BITFIELD bStopped : 1;
+    INT MaxHistory;
+    FString NewText;
+    BITFIELD bRepeat : 1;
+    BITFIELD bNoTeletype : 1;
+    FLOAT InitialDelay;
+    FLOAT CharDelay;
+    FLOAT EOLDelay;
+    FLOAT RepeatDelay;
+    FScriptDelegate __OnEndOfLine__Delegate;
+};
 
 // Fails to compile when a class does not have the size its package records.
 #define GUI_SIZE(Class, Size) typedef char SizeOf_##Class[sizeof(Class) == Size ? 1 : -1];

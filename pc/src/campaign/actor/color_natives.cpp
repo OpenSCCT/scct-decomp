@@ -1,7 +1,7 @@
 // color_natives.cpp -- script native AActor::execAdd_ColorColor.
 
-#include "../script/script_frame.h"
-#include "actor.h"
+#include "../script/script_frame_partial.h"
+#include "actor_partial.h"
 
 // AActor::execAdd_ColorColor
 // The alpha of A passes through unchanged.

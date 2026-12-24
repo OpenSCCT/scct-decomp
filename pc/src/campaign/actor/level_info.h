@@ -2,7 +2,7 @@
 #ifndef CAMPAIGN_ACTOR_LEVEL_INFO_H
 #define CAMPAIGN_ACTOR_LEVEL_INFO_H
 
-#include "actor.h"
+#include "actor_partial.h"
 
 // Engine.Info: 0x2b4 bytes, 166 virtual functions
 class AInfo : public AActor {

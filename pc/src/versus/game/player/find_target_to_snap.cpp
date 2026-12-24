@@ -1,10 +1,8 @@
 // find_target_to_snap.cpp -- the opponent the pad's aim is drawn to
-
 #define VERSUS_COORDS_SUBTRACT_POINT_CALLED   // retail calls the copy out of line
 #include <stdlib.h>
 #include "splayer_geometry.h"
 #include "../../object/stock_class_objects.h"
-#include "../../math/core_math.h"
 
 // ASBasePawn's own class object.
 
@@ -120,26 +118,4 @@ void Driver_find_target()
 {
     Escape(&GMath);
     EscapeNative(&ASPlayerController::execNativeFindTargetToSnap);
-}
-
-// Never a unit of its own. FCoords::operator/= (retail 0x40ff0) only reads the rotator it is
-// given. The link has to see that to load NativeFindTargetToSnap's rotator the way retail does.
-
-// The link reads the functions below as context. Other sources record them.
-
-// FCoords::operator/=
-__declspec(noinline) FCoords &FCoords::operator/=(const FRotator &Rot)
-{
-    FLOAT S, C;
-
-    GMath.SinCos(Rot.Roll, &S, &C);
-    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, C, S), FVector(0.f, -S, C));
-
-    GMath.SinCos(Rot.Pitch, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(C, 0.f, -S), GMath_UnitY, FVector(S, 0.f, C));
-
-    GMath.SinCos(Rot.Yaw, &S, &C);
-    *this *= FCoords(GMath_Zero, FVector(C, -S, 0.f), FVector(S, C, 0.f), GMath_UnitZ);
-
-    return *this;
 }

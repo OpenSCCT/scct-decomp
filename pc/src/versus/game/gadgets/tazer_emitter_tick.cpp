@@ -1,7 +1,5 @@
 // tazer_emitter_tick.cpp -- ASTazerEmitter::Tick
-
 #include "defense_layout.h"
-
 #pragma intrinsic(sqrt)
 
 // SBase.STazerEmitter: 0x308 bytes
@@ -125,25 +123,4 @@ UBOOL ASTazerEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)
 void Driver_TazerEmitterTick(ASTazerEmitter *Emitter, FVector *V)
 {
     Emitter->ASTazerEmitter::Tick(V->X, LEVELTICK_All);
-}
-
-// Never a unit of its own. FVector::Rotation is recorded from math/coords_pivot_inverse.cpp, which
-// also defines functions that other context files define.
-
-// The link reads the functions below as context. Other sources record them.
-
-extern "C" double __cdecl atan2(double Y, double X);
-#pragma intrinsic(sqrt, atan2)
-
-#define PI 3.1415926535897932f
-#define MAXWORD 0xffff
-
-// FVector::Rotation (retail 0x500c0)
-FRotator FVector::Rotation()
-{
-    FRotator R;
-    R.Yaw = (INT)((FLOAT)atan2(Y, X) * (FLOAT)MAXWORD / (2.f * PI));
-    R.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * (FLOAT)MAXWORD / (2.f * PI));
-    R.Roll = 0;
-    return R;
 }

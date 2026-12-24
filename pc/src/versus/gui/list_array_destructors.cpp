@@ -11,7 +11,6 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "gui_controls.h"
-#include "list_elem_destroy.h"
 
 // TArray::Remove
 template<class T> void TArray<T>::Remove(INT Index, INT Count)

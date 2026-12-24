@@ -1,5 +1,35 @@
 [
   {
+    "id": "splash-dialog-proc-1000",
+    "offset": 4096,
+    "size": 20,
+    "inputs": [
+      "src/campaign/launch/splash.cpp"
+    ],
+    "rebuilt_symbol": "?SplashDialogProc@@YGHPAUHWND__@@IIJ@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/splash_71.obj src/campaign/launch/splash.cpp",
+    "identification": "SplashDialogProc: The dialog procedure of the splash picture: it only ends the picture's message loop. The name is invented; the function next to it hands this one to CreateDialogParam.",
+    "link_bindings": {
+      "__imp__PostQuitMessage@4": {
+        "va": 285963444,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "63534d956f4c9d2d86d1a43b267920c6e3c2d2b8d0f3346b85c6fb8086cfe1cd",
+      "inputs_sha256": "dc288e4013d46d938adc4cf4886b180fd294bc7a92d45970f5a63ca40a76c5a2"
+    }
+  },
+  {
     "id": "campaign-leaf-001190",
     "offset": 4496,
     "size": 40,
@@ -107,7 +137,7 @@
     "size": 17,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -123,7 +153,7 @@
     "identification": "Direct call at RVA 0x1ca501 in the independently delineated function at RVA 0x1ca4e0. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "dcb4e22a2dd20651e53d33ad49315eba28c049dc7c8a00f4658191a134b4377a",
-      "inputs_sha256": "f60364e78bd9def8cbd6242d224a02f239e665dcb14ef76c914acd698e34c26d"
+      "inputs_sha256": "479697b13cf54a600a710b2e771efcb2c8ed8056e55cc9e235cae25b07ea7aed"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -140,7 +170,7 @@
     "size": 17,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -156,7 +186,7 @@
     "identification": "Direct call at RVA 0x1ca467 in the independently delineated function at RVA 0x1ca460. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "dcb4e22a2dd20651e53d33ad49315eba28c049dc7c8a00f4658191a134b4377a",
-      "inputs_sha256": "3054ee631c5130fa6afafa686a2eed27fb2c1d5a13136e2473236802aecdf9e6"
+      "inputs_sha256": "edad02cef6af7d118265e4a76aa795149f0d5c02115bbc93ce33dceea0786d7a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -333,6 +363,197 @@
     }
   },
   {
+    "id": "f-file-manager-constructor-18e0",
+    "offset": 6368,
+    "size": 9,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "??0FFileManager@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Constructor of FFileManager as the compiler generates it from the members and bases.",
+    "link_bindings": {
+      "??_7FFileManager@@6B@": {
+        "va": 285964768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "a89a09417052a41969e8f9cbaf24d0938d31ec0ae33258e40bf41f2cb10e3bec",
+      "inputs_sha256": "a1e17abc85c3172c5e4931a0e5428606442cafecd2d1b0337d09e2b5801a798a"
+    }
+  },
+  {
+    "id": "f-file-manager-init-18f0",
+    "offset": 6384,
+    "size": 3,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?Init@FFileManager@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "inputs_sha256": "515f92b74dc6d6729dcb727055b3d9a95dfcdc6385ffe82badb40b310da5c8a8"
+    }
+  },
+  {
+    "id": "f-file-manager-shutdown-1900",
+    "offset": 6400,
+    "size": 1,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?Shutdown@FFileManager@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "d08c080116ba9b2aa299980094d09b1c5a7457c1571ffb8fb565c9715445132d"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot16-1910",
+    "offset": 6416,
+    "size": 3,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot16@FFileManager@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "inputs_sha256": "73bc1f495c018a938abb44cd36bed0c97355007b7519a9946c1f1662fd296b17"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot17-1920",
+    "offset": 6432,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot17@FFileManager@@UAEHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "5fed5afb29946811bf02359627a94bc01d08d31b779528feaadde3866af9c855",
+      "inputs_sha256": "c441abe5423d307306e2220de4e31564068f1099c4d6031eacbaad0796148fcf"
+    }
+  },
+  {
     "id": "campaign-leaf-001930",
     "offset": 6448,
     "size": 22,
@@ -354,6 +575,450 @@
     "match": {
       "bytes_sha256": "c285b97e78c4ebd9ae105b835d8acb790d4a1aed85b96ef15b678d9fd64d04e4",
       "inputs_sha256": "39cbbb099d5d6d16f037c5c77482238fe4f973d14fc0fddddf27aa9be77cf3b5"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot20-1950",
+    "offset": 6480,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot20@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "0ac878ab543a3dd281b1c8b8605c14a4e505c080e9d17233e7f3f01e00ef0b31"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot21-1960",
+    "offset": 6496,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot21@FFileManager@@UAEHHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "531db4852a682340f10d91199822e1a1aed030bae016ff1e2c9f32d13b9cc9a1",
+      "inputs_sha256": "0208123cf95c34f2737f17ac92d24be123a2c0f61a556fe5142008327b71285f"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot22-1970",
+    "offset": 6512,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot22@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "0bec32d34a48257e8d22fe1e73ea30b3d4555ed3989613a86aef3ece327651fe"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot23-1980",
+    "offset": 6528,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot23@FFileManager@@UAEHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "5fed5afb29946811bf02359627a94bc01d08d31b779528feaadde3866af9c855",
+      "inputs_sha256": "2d11cf1d8e6a98ccddd450c29951154d21b12f7fbd865f29574a8d43f7973cc9"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot24-1990",
+    "offset": 6544,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot24@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "838f26e99a434c1301aa7684610b8ed6f2022b977d701fa9a3930eeb31c99f01"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot25-19a0",
+    "offset": 6560,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot25@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "74b62731223d1a347a2e443b893ed189a5b5a58d837f45aaca572560250201c0"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot26-19b0",
+    "offset": 6576,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot26@FFileManager@@UAEHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "5fed5afb29946811bf02359627a94bc01d08d31b779528feaadde3866af9c855",
+      "inputs_sha256": "22c2efe8e49693ec726f6130bf7cde7a65d69729c6987e45c446152eda62a689"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot27-19c0",
+    "offset": 6592,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot27@FFileManager@@UAEHHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "531db4852a682340f10d91199822e1a1aed030bae016ff1e2c9f32d13b9cc9a1",
+      "inputs_sha256": "4e690cd06f43cb79fa1ea81745a0547d67599a2befeabae80d92e6895df4d975"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot28-19d0",
+    "offset": 6608,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot28@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "df8c3fb5cec982bea25bbe48f75a11c9170a9f8fff37f52d1c0e71b06126c150"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot29-19e0",
+    "offset": 6624,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot29@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "a74bacf82daa204dc3f2bc19958f77d2ef7e38fe9cdf5f0db7f599cdd8c07078"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot30-19f0",
+    "offset": 6640,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot30@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "e8680775f855218e607cdd8f30c0f3d6a76a45c58f52321066db7d6200b441e7"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot31-1a00",
+    "offset": 6656,
+    "size": 5,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot31@FFileManager@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3df6af1ec778d46a61b8d7160523ba89fe1af814222acb1175be5a7b1748e06b",
+      "inputs_sha256": "91e8db1d5e64bcf247ff2596397a4f70cff3071474477386aa316d7fac7e7714"
     }
   },
   {
@@ -426,6 +1091,43 @@
     "match": {
       "bytes_sha256": "6fe8ecb84220ebaa231802dfcd815b40c70f020bf4a33ae758816b6b6b7156dd",
       "inputs_sha256": "5de9a627a0ef6f8c61ad34e0d695643a98ce796effd4bd6f1864ccd5510d181e"
+    }
+  },
+  {
+    "id": "f-file-manager-virtual-slot35-1a40",
+    "offset": 6720,
+    "size": 3,
+    "inputs": [
+      "src/campaign/core/null_file_manager.cpp",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?VirtualSlot35@FFileManager@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/null_file_manager_71g.obj src/campaign/core/null_file_manager.cpp",
+    "identification": "Virtual function of the file manager that stands in before the program installs its own, or of its base class FFileManager, by its slot in the table at 0x11130920 behind GFileManager's first value. The class name FNullFileManager and the VirtualSlot names are invented, the others are those of the same slots in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "inputs_sha256": "fc5ac128df8702a29d7b2e8a12c5bf8e0219b81a7f8443385c9e02d7f40db1a2"
     }
   },
   {
@@ -13409,7 +14111,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -13425,7 +14127,7 @@
     "identification": "Complete FArray storage release at RVA 0x55b0. Microsoft C++ frame handler RVA 0x795c58 uses FuncInfo RVA 0x87add4. State 0 in unwind map RVA 0x87adcc selects cleanup thunk RVA 0x795c50, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "358678e03158d70b70b82bcc5596262206d3a6d519dc32fc2eeb8292ec847777"
+      "inputs_sha256": "388836329a2e9530f1b6d35939f19e5b28787e6fedc312ba0953e0e57a5076ff"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15292,7 +15994,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -15308,7 +16010,7 @@
     "identification": "Complete FArray storage release at RVA 0x5e00. Microsoft C++ frame handler RVA 0x795c78 uses FuncInfo RVA 0x87adf8. State 0 in unwind map RVA 0x87adf0 selects cleanup thunk RVA 0x795c70, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "79eb60965b229d0fee2006cef252027494cc587f607f3e631054a5eeae1276c4"
+      "inputs_sha256": "9f108a9588e8e0a0d99c4e2937c072b79079bc54e8414a41fa7716f022b00937"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15799,7 +16501,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -15815,7 +16517,7 @@
     "identification": "Complete FArray storage release at RVA 0x6050. Microsoft C++ frame handler RVA 0x795d78 uses FuncInfo RVA 0x87af24. State 0 in unwind map RVA 0x87af1c selects cleanup thunk RVA 0x795d70, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "89999c2a189bd6868b6b4ef2a479af85e81602ab2920dd7742adadb0c10efc0f"
+      "inputs_sha256": "d1ecec30257d26c7ee5c6ca2924178034a2f6b3ea19640287ef4d72caf7ed944"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15833,7 +16535,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -15849,7 +16551,7 @@
     "identification": "Complete FArray storage release at RVA 0x6080. Microsoft C++ frame handler RVA 0x797528 uses FuncInfo RVA 0x87c900. State 0 in unwind map RVA 0x87c8f8 selects cleanup thunk RVA 0x797520, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "df74de5c6b1a82e03752f89f12ab0f2ffb39765cc719680ad73b3ecf8e07084a"
+      "inputs_sha256": "14b32633134d9a12c8a683b7f0d04c9c84d01e26e07680fb48bf97b744c7feb3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -15867,7 +16569,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -15883,7 +16585,7 @@
     "identification": "Complete FArray storage release at RVA 0x60c0. Microsoft C++ frame handler RVA 0x797588 uses FuncInfo RVA 0x87c96c. State 0 in unwind map RVA 0x87c964 selects cleanup thunk RVA 0x797580, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "dd8a113089650235f11f40233b61583b8987030740cfa11382b006f93b4a60e5"
+      "inputs_sha256": "fda27e31cba1c6bae25545c24460da08599506c8955d0921b4b18dc2ed564723"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19610,7 +20312,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -19626,7 +20328,7 @@
     "identification": "Complete FArray storage release at RVA 0x7590. Microsoft C++ frame handler RVA 0x795ab8 uses FuncInfo RVA 0x87ac24. State 0 in unwind map RVA 0x87ac1c selects cleanup thunk RVA 0x795ab0, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "a81e54b29b8579d52b543a0623fc5f32e2b8bff822b08ac44d86d636d9553cbc"
+      "inputs_sha256": "fde1d361c920f8ca517a0cae48439ffc6f0f786cd0d62fe7a1b1ff2d507d18b1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19680,7 +20382,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -19696,7 +20398,7 @@
     "identification": "Complete FArray storage release at RVA 0x7620. Microsoft C++ frame handler RVA 0x796318 uses FuncInfo RVA 0x87b5c0. State 0 in unwind map RVA 0x87b5b8 selects cleanup thunk RVA 0x796310, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "14390c817c910baf1adf7c46fa7558048a8616fc0c5dcee9b2619b5ff5ec4da2"
+      "inputs_sha256": "77846f66445373af7047f194429a7153d2ca0500be4b61a8dcbb770f65e97364"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19714,7 +20416,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -19730,7 +20432,7 @@
     "identification": "Complete FArray storage release at RVA 0x7660. Microsoft C++ frame handler RVA 0x796ec8 uses FuncInfo RVA 0x87c254. State 0 in unwind map RVA 0x87c24c selects cleanup thunk RVA 0x796ec0, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "1d1a89272e5923fc813e82708f4f4985bf4d8afcfed76d47fbe26399e813c77f"
+      "inputs_sha256": "e537de78047cc8384d5fc38138e7cb5e451730a2da269d387cb950996443834f"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19748,7 +20450,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -19764,7 +20466,7 @@
     "identification": "Complete FArray storage release at RVA 0x76a0. Microsoft C++ frame handler RVA 0x795c98 uses FuncInfo RVA 0x87ae1c. State 0 in unwind map RVA 0x87ae14 selects cleanup thunk RVA 0x795c90, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "657e4c4ca898a99f3344b5f5b50317f48f8626cb54a1fbac9a82229ec84ef19a"
+      "inputs_sha256": "e9591d5f83773caea0172866b87d196ad3205282930cf1d186bbacc4c90da8e2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19782,7 +20484,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -19798,7 +20500,7 @@
     "identification": "Complete FArray storage release at RVA 0x76e0. Microsoft C++ frame handler RVA 0x795cb8 uses FuncInfo RVA 0x87ae40. State 0 in unwind map RVA 0x87ae38 selects cleanup thunk RVA 0x795cb0, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "013c0a29ecfa249a7139442d70af1beb6bed9401dea6acf737252cd81783c13b"
+      "inputs_sha256": "cde5ca118b765f6289ce0692e756c6ffade4df9bb3eb8706978b37ee8f498308"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19818,7 +20520,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -19841,7 +20543,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x7710, including RET. Incoming transfer decoded within analyzed function code at RVA 0xb61d, 0x5fcda, 0x5fd61. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "06aebe6bb27f712bc4b2b508524146258c22a470d9d62f44b3a50c42b13f865b",
-      "inputs_sha256": "1266044488315b70c0ae719a242708045d07af7bb82229b89004c2c695b03209"
+      "inputs_sha256": "b6f017743723b64531288e825c7608b009dcb19f06a7e2b0918fdc7e0a502afe"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -19874,6 +20576,84 @@
     "match": {
       "bytes_sha256": "4e3b28a0b1a1d33c84ca7b1cdfcfcf7fae8359c88f358703c2c7df6196943317",
       "inputs_sha256": "d77cde21888d406ec192754dcb65f55420f7f2cba190d6fb3cc92af6edee4b6e"
+    }
+  },
+  {
+    "id": "u-object-is-a-7890",
+    "offset": 30864,
+    "size": 45,
+    "inputs": [
+      "src/campaign/game/objects/gameplay_object_methods.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/volumes.h",
+      "src/campaign/engine/check_sum.h",
+      "src/campaign/engine/game_info_class.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/game/ai/ai_manager.h",
+      "src/campaign/game/mission/echelon_level_info.h",
+      "src/campaign/game/interactions/interact_object.h",
+      "src/campaign/game/mission/hollywood_manager.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/sound/noise.h",
+      "src/campaign/game/objects/gameplay_coll.h",
+      "src/campaign/game/objects/gameplay_object_light.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/power_box.h",
+      "src/campaign/game/objects/secondary_ammo.h"
+    ],
+    "rebuilt_symbol": "?IsA@UObject@@QBEHPAVUClass@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/gameplay_object_methods_71.obj src/campaign/game/objects/gameplay_object_methods.cpp",
+    "identification": "UObject::IsA: whether the object's class is SomeBase or derives from it",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ab59bdfaf0fe80061bb03d50b5f498529e33897f2de58336407934eb192185f2",
+      "inputs_sha256": "c9948cbf1218d417a7f0b2e2ceaa22ce372cc2e5931fde67302ed0a6b33ec5be"
     }
   },
   {
@@ -19934,6 +20714,36 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "f-string-operator-multiply-7a70",
+    "offset": 31344,
+    "size": 16,
+    "inputs": [
+      "src/campaign/core/fstring.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "??DFString@@QBEPBGXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /Ob1 /c /Folocal/fstring_71xob1.obj src/campaign/core/fstring.cpp",
+    "identification": "FString::operator*: the path of Str inside the folder this text names",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "51c5bc96ccaf2751bd5a1720bd9f4a9a3f577c8e978c2264f340993b3c2f5edb",
+      "inputs_sha256": "addf206e2d03712013acef428692cccea98664cc00353ec0c1cf8434c6f78258"
     }
   },
   {
@@ -20004,6 +20814,238 @@
     "match": {
       "bytes_sha256": "71f414d2e8578654f3e4123d59640467478d8d3d62a9c47b096a7aeb45eb21b5",
       "inputs_sha256": "7559f2733ad51148aeabe718f8b40a1ff2310b6e49b7382ad874c45498da40f5"
+    }
+  },
+  {
+    "id": "f-string-in-str-7d10",
+    "offset": 32016,
+    "size": 167,
+    "inputs": [
+      "src/campaign/core/fstring.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?InStr@FString@@QBEHPBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/fstring_71x.obj src/campaign/core/fstring.cpp",
+    "identification": "FString::InStr: the position of the first or last copy of SubStr, or -1",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrstr@@YAPBGPBG0@Z": {
+        "va": 281849328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "16ef45ce27cc85c7fc306d19e5507c52b74df254eb81e33e3339ea158778b928",
+      "inputs_sha256": "fd1e01f60661a79fe9da6e739c8f0f738e8dd58c0927c475072740501fa16583"
+    }
+  },
+  {
+    "id": "f-file-manager-generic-file-size-8d40",
+    "offset": 36160,
+    "size": 58,
+    "inputs": [
+      "src/campaign/core/file_manager_generic.cpp",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?FileSize@FFileManagerGeneric@@UAEHPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_generic_71g.obj src/campaign/core/file_manager_generic.cpp",
+    "identification": "FFileManagerGeneric::FileSize: the size of a file, or -1 without one. The name is that of the same function in Versus.",
+    "link_bindings": {
+      "?GNull@@3PAVFOutputDevice@@A": {
+        "va": 287082648,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "b7078faf780ab295cc7a0bb419edc9936c46f956983bdd2e929d8b68276f7b46",
+      "inputs_sha256": "317bc9a0cf7a7a7906215729babada892fdbf81d8aefdc17ab1bf2bb98d26c84"
+    }
+  },
+  {
+    "id": "f-file-manager-generic-move-8d80",
+    "offset": 36224,
+    "size": 71,
+    "inputs": [
+      "src/campaign/core/file_manager_generic.cpp",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?Move@FFileManagerGeneric@@UAEHPBG0HHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_generic_71g.obj src/campaign/core/file_manager_generic.cpp",
+    "identification": "FFileManagerGeneric::Move: copies a file and deletes the old one. The name is that of the same function in Versus.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "6dba6c809c1ac2df06e5de82915b7842d8a4096d409cdc66213a59433b6ae79a",
+      "inputs_sha256": "2da2c0466251bcd880ac91149a0a45f934600bc02dbfb6433173be10a5770139"
+    }
+  },
+  {
+    "id": "f-file-manager-generic-make-directory-8fc0",
+    "offset": 36800,
+    "size": 207,
+    "inputs": [
+      "src/campaign/core/file_manager_generic.cpp",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?MakeDirectory@FFileManagerGeneric@@UAEHPBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_generic_71g.obj src/campaign/core/file_manager_generic.cpp",
+    "identification": "FFileManagerGeneric::MakeDirectory: makes each directory of a path that does not exist. The name is that of the same function in Versus.",
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsDrive@FFileManagerGeneric@@QAEHPBG@Z": {
+        "va": 277909648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "a350cd7acd7c04337fde49e1a32f4c224814f3c7a09dc6e53911b81c34c9f683",
+      "inputs_sha256": "e405522ea90942671abe9a7d06504f0b43f458a92ff67c65bb55c3237b3cb1f3"
+    }
+  },
+  {
+    "id": "f-file-manager-generic-is-drive-9090",
+    "offset": 37008,
+    "size": 244,
+    "inputs": [
+      "src/campaign/core/file_manager_generic.cpp",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "?IsDrive@FFileManagerGeneric@@QAEHPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_generic_71g.obj src/campaign/core/file_manager_generic.cpp",
+    "identification": "FFileManagerGeneric::IsDrive: whether a path names a drive, a network share or a root. The name is that of the same function in Versus.",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStricmp@@YAHPBG0@Z": {
+        "va": 281849392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appToLower@@YAGG@Z": {
+        "va": 277909904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_13FPGAJAPJ@?$AA?2?$AA?$AA@": {
+        "va": 285965616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_15LEKKCGMK@?$AA?2?$AA?2?$AA?$AA@": {
+        "va": 285965608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrchr@@YAPBGPBGG@Z": {
+        "va": 281849344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3c37440ff87dea5c9d0f37556adc4f92b775bdb7b12fa5680f0cf9e5f9b52fc7",
+      "inputs_sha256": "d353ebc072b4d564e85594eb6a1b479d2026e0f00aa005a7dde53be099e01382"
     }
   },
   {
@@ -20264,6 +21306,40 @@
     }
   },
   {
+    "id": "t-array-constructor-9560",
+    "offset": 38240,
+    "size": 48,
+    "inputs": [
+      "src/campaign/core/fstring.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "??0?$TArray@G@@QAE@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/fstring_71x.obj src/campaign/core/fstring.cpp",
+    "identification": "TArray::TArray: A dynamic array of T.",
+    "link_bindings": {
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "8eeb74bd27d61021662163e2cd0e48c3b4e74d54f1af5ef7096d4846ad4eee38",
+      "inputs_sha256": "19fcdd036d2e0e899c8687c69f3aa60c187920f870686cbb2f63f6b159674e4b"
+    }
+  },
+  {
     "id": "add-records-009590",
     "offset": 38288,
     "size": 72,
@@ -20419,7 +21495,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -20442,7 +21518,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0x9690, including RET. Incoming transfer decoded within analyzed function code at RVA 0xd08b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "713123fe853d8d8cd6624c1d074c8173cbca8894d313b2b5c206fe0f784fa2f0",
-      "inputs_sha256": "4f20bc05c29765c5236ee2149fa9a25ab93eb81746cf06feea7935196838043a"
+      "inputs_sha256": "a7959adde65921cd93b878cf22cf58e7b5d49025b560319f7c1b9168402cd4a0"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -20723,6 +21799,70 @@
     }
   },
   {
+    "id": "f-archive-set-limit-9ad0",
+    "offset": 39632,
+    "size": 10,
+    "inputs": [
+      "src/campaign/core/archive.cpp",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?SetLimit@FArchive@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_71.obj src/campaign/core/archive.cpp",
+    "identification": "FArchive::SetLimit: vtable slot 14; the name is invented",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "dab808b8879a3e26a72cdebff8e414f446eb490366d19f755864ab3b69ddc2b9",
+      "inputs_sha256": "5c3d88f586eb30f02ef4caaba9627f7d69c90f2621451b81bad2d40542989a25"
+    }
+  },
+  {
+    "id": "f-archive-get-error-9b20",
+    "offset": 39712,
+    "size": 4,
+    "inputs": [
+      "src/campaign/core/archive.cpp",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?GetError@FArchive@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_71.obj src/campaign/core/archive.cpp",
+    "identification": "FArchive::GetError: vtable slot 22",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3b2eded1bf6b0f7390191ad1371a956a736f9d18c2a7de0db7e90886555b69e1",
+      "inputs_sha256": "87c99f06824176e45af63fadb2f094ea29f1cf167aea23e1db9c2f94f4fd974d"
+    }
+  },
+  {
     "id": "campaign-leaf-009b30",
     "offset": 39728,
     "size": 89,
@@ -20763,6 +21903,38 @@
     "match": {
       "bytes_sha256": "6568361c5800699e541df416c729a5d800ab2a0e345baa559561782c6768ba11",
       "inputs_sha256": "0689753ae0fc445269a3858bf7f5a282182f791f3344b838c3160b83a7f8a4ff"
+    }
+  },
+  {
+    "id": "f-archive-close-9be0",
+    "offset": 39904,
+    "size": 11,
+    "inputs": [
+      "src/campaign/core/archive.cpp",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?Close@FArchive@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_71.obj src/campaign/core/archive.cpp",
+    "identification": "FArchive::Close: whether everything went well. Vtable slot 21.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "509933e67040496692bdcc9860cc90f78bdab85965668a8d6274ca0fd68399f1",
+      "inputs_sha256": "d4e7cfda9327741e9e2b19c9d2a3165b858a92e0631159ca8dfff23f25f2c0fc"
     }
   },
   {
@@ -20830,6 +22002,70 @@
     "match": {
       "bytes_sha256": "817658b005ccd0e103ca8d6a5372efec93c51c68cc68c1688eaf8a5d4fa05654",
       "inputs_sha256": "4c28ca5437be023ce9309f129d7c542fc642364e7c3f295ccaf0c64242eb1bd3"
+    }
+  },
+  {
+    "id": "f-archive-serialize-bits-abd0",
+    "offset": 43984,
+    "size": 78,
+    "inputs": [
+      "src/campaign/core/archive.cpp",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?SerializeBits@FArchive@@UAEXPAXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_71.obj src/campaign/core/archive.cpp",
+    "identification": "FArchive::SerializeBits: whole bytes, the unused bits of the last one cleared after reading. Vtable slot 2.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7987d4d2712d62cb5356f36e9b058bf3ec178446bbfa4c661771b17a5f57dfda",
+      "inputs_sha256": "29419e39780410b0708b05c7939d65f3c7d8ea5670f0352f3195ebf583cd291a"
+    }
+  },
+  {
+    "id": "f-archive-serialize-int-ac20",
+    "offset": 44064,
+    "size": 13,
+    "inputs": [
+      "src/campaign/core/archive.cpp",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?SerializeInt@FArchive@@UAEXAAKK@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/archive_71.obj src/campaign/core/archive.cpp",
+    "identification": "FArchive::SerializeInt: a whole word, whatever the largest value. Vtable slot 3.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8b0a34ed8cd561ab6b9c9e6efa3de7a8421f8e82d42212668e6c8e5d6b37bbae",
+      "inputs_sha256": "9f653d9b6c8df246d5f4e840cecc5cfd416ad65e6f224cfd731c8127f1477333"
     }
   },
   {
@@ -20990,7 +22226,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21013,7 +22249,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb320, including RET. Incoming transfer decoded within analyzed function code at RVA 0xcbbd. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "a888bbeb03aa770e249034f4aefcd9d1d75103103eff0dc0568e5b5bc5f947e8",
-      "inputs_sha256": "13f3c55971b77c062cc9850554a2369a4d3dd19747d5e46f8eb0dee50d8b8318"
+      "inputs_sha256": "5339d4376d5c2a9fd65a2d661ddab4fb174b22ae1881b49e3a70d38cacf1638c"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21033,7 +22269,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21056,7 +22292,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb3b0, including RET. Incoming transfer decoded within analyzed function code at RVA 0x2209b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "8e614747631d3610f3600146143827f3dbbede1c83300361328fc6963762b103",
-      "inputs_sha256": "9ca655f7f6645a0252f2ab2308a689ccadf976e9b53f759cef304b6a94ca31df"
+      "inputs_sha256": "7d47956285f5c679c8a76f599dc52a244bb3b8c56dcdd20a4fc323b8a8b9bbc2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21076,7 +22312,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21099,7 +22335,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb440, including RET. Incoming transfer decoded within analyzed function code at RVA 0xcc2d. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "96b8e696c20fd032434690175bd764c26d25e84a879ef95a379f01b9570c8102",
-      "inputs_sha256": "8748bae7b315647e6d618e65e2268658a3922510e3028a8df9e152d656cb082c"
+      "inputs_sha256": "1673b52c107f0a9660a0b3d488717cd7d65a961e1beb0db26d115251585c20b5"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21119,7 +22355,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21142,7 +22378,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb4d0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xccdb. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "d734f8a6dbd2aef82ec04fcaa627296f7814063b780e81e5a6846977b01345c1",
-      "inputs_sha256": "09ae07aa77f4d9928962aa9cd3c25eb3a94761c38b91ebb0306da6b8909e5145"
+      "inputs_sha256": "6d32dbf28248760f9f8829298ebbf051926d6993b6d4c1ec06d67d06951b0a09"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21162,7 +22398,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21185,7 +22421,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb560, including RET. Incoming transfer decoded within analyzed function code at RVA 0x21eab. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "1098b0fbb7fc9a32a67e2c7c23ab45be8aab2702de3ac680837e52e1d469b9f4",
-      "inputs_sha256": "dc7a7f2a2bd831fdefd6831939e537fcaac2fef5bc20043f0832cc810f2fb873"
+      "inputs_sha256": "511a6511ddc525da90d8811f5d5c555d03870fba1c3a74a8bc362a02f6d42c7e"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21205,7 +22441,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21228,7 +22464,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb660, including RET. Incoming transfer decoded within analyzed function code at RVA 0x1359b. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "4d02186df1376df0e64cb8a9f5d9cfe968557a615b6978d2cde96067863da138",
-      "inputs_sha256": "f896e11500ae28151b6fe42bb2af1b49d20837166efaebe405232ec97a9092b8"
+      "inputs_sha256": "b584cf655d9e4d31740d56650d108442ca98a87a286b7563b1404fdbced38e15"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21285,7 +22521,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21308,7 +22544,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb740, including RET. Incoming transfer decoded within analyzed function code at RVA 0xcd1d. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "47f0a29a8b9f6312187819e4af180fe10555f180e49763cd67fd50a5d49d5c49",
-      "inputs_sha256": "ea421c2bcb4de776159af14b348c444fddddd394bcc8c50338c05519f48a6f5d"
+      "inputs_sha256": "380d6dabf4cc9b540984ef43269e5e39d7b580feb9c5d2841cd3d4a56b457cf4"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21365,7 +22601,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21388,7 +22624,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb820, including RET. Incoming transfer decoded within analyzed function code at RVA 0x407e6b, 0x7b393f, 0x7b398f. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "ce145ac1a4be7e659f635fcd89386740d1f421c858d6cf9d270a1418aa448f11",
-      "inputs_sha256": "7619506a2863e35f1cd3de623c6cdeb99c09eb2aac4261985bc7df51299a773e"
+      "inputs_sha256": "2f20552b5d5bc5aa617da7d49ee01347290f61f455cc9b562d32caaed67543e6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21445,7 +22681,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -21468,7 +22704,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xb900, including RET. Incoming transfer decoded within analyzed function code at RVA 0xcfad. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "7a6a603a33ace0684ac3fc974a4b765a8bba4ae3d4f09b41cea4b65fc323606f",
-      "inputs_sha256": "d05b87b138a3529ff94b441c4a64b8f5383557f1cdd4c92f35516ac3072e7584"
+      "inputs_sha256": "b2e7e1a272f39734ac69727bbaef0f2c18c837154f4a6d2134bc01a7440e8fe1"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -21512,6 +22748,52 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "f-string-constructor-ba00",
+    "offset": 47616,
+    "size": 97,
+    "inputs": [
+      "src/campaign/core/fstring_caps.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "??0FString@@QAE@PBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/fstring_caps_71.obj src/campaign/core/fstring_caps.cpp",
+    "identification": "FString::FString: a copy of plain characters",
+    "link_bindings": {
+      "?appStrlen@@YAHPBG@Z": {
+        "va": 281849280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "af4da2979baafdbd20db751704123f538fbe331bdc164056ca60cbbf6dba5d85",
+      "inputs_sha256": "309d598095115c23c0f5bedc2250f72e516ab3bd4c646f748838aa20780dc050"
     }
   },
   {
@@ -21821,6 +23103,40 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "f-string-mid-c960",
+    "offset": 51552,
+    "size": 105,
+    "inputs": [
+      "src/campaign/core/fstring.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?Mid@FString@@QBE?AV1@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/fstring_71x.obj src/campaign/core/fstring.cpp",
+    "identification": "FString::Mid: Count characters from Start on",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@HPBG@Z": {
+        "va": 277920656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c38bab5a9dbfd27ea4447360ddcdd27046ef8a28ce57f968af8fd2f6afe596dd",
+      "inputs_sha256": "667919224a274854b819ebd14070b144faa61b94fb13070e4a310cd3a31caa27"
     }
   },
   {
@@ -22244,7 +23560,7 @@
     "inputs": [
       "src/campaign/containers/array_release.cpp",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -22260,7 +23576,7 @@
     "identification": "Complete FArray storage release at RVA 0xd5b0. Microsoft C++ frame handler RVA 0x795d38 uses FuncInfo RVA 0x87aed4. State 0 in unwind map RVA 0x87aecc selects cleanup thunk RVA 0x795d30, which loads the receiver from the frame and jumps to this specific release function.",
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
-      "inputs_sha256": "6856199fabd91332314cf9b659b56e7daa899b33db7562befd1590c14295a43b"
+      "inputs_sha256": "205bba3e1bd38eac52ac86b99f40231d59c8154c4777c9132d6652dad5f0bf7d"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -22280,7 +23596,7 @@
       "src/campaign/containers/array_remove.cpp",
       "src/campaign_globals.h",
       "src/campaign_array_object.h",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -22303,7 +23619,7 @@
     "identification": "Stock contiguous FArray routine at RVA 0xd5e0, including RET. Incoming transfer decoded within analyzed function code at RVA 0xd56d. Moves the suffix, decrements the element count and shrinks storage under the original slack thresholds.",
     "match": {
       "bytes_sha256": "cedb4f391042dec8616441cbd304ce88b155528acdcb5235f0f85c9f8e636385",
-      "inputs_sha256": "795016c251117be5d18323be9f79c692e355819448a692dd93f0b6299e8cd9cd"
+      "inputs_sha256": "2bf6a05e25b192e012f9f9209e20279ad8b060420f9da49a1a752200342ef7b9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",

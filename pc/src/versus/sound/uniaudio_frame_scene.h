@@ -20,7 +20,6 @@
 #include "../core/lazy_array.h"
 #include "sound.h"
 #include "../math/core_math.h"
-#include "audio_subsystem.h"
 
 extern "C" double sqrt(double X);
 
@@ -652,6 +651,67 @@ enum ESourceFade {
 class UUNIAudioSubsystem;
 // The subsystem that plays the sounds, 0 while there is none.
 
+class USubsystem : public UObject {
+public:
+    virtual ~USubsystem();
+    virtual void Tick();
+};
+
+// The slots named here are the ones the recorded script functions of the actor call through.
+class UAudioSubsystem : public USubsystem, public FExec {
+public:
+    virtual ~UAudioSubsystem();
+    virtual UBOOL Init();
+    virtual void SetViewport(UViewport *Viewport);
+    virtual void Update(FSceneNode *Scene);
+    virtual void RegisterSound(USound *Sound);                      // slot 26, invented name
+    virtual void UnregisterSound(USound *Sound);                    // slot 27, invented name
+    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
+                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, DWORD Flags,
+                            FLOAT FadeInTime, FLOAT Priority, INT Bone);
+    virtual UBOOL StopSound(AActor *Actor, USound *Sound);
+    virtual void VirtualSlot30();
+    virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);          // slot 31, invented name
+    virtual UBOOL StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
+    virtual INT StopAllMusic(FLOAT FadeOutTime);
+    virtual USound *GetCurrentMusic();
+    virtual void VirtualSlot35();
+    virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
+    virtual void EnterVoiceChat();
+    virtual void LeaveVoiceChat();
+    virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
+    virtual UBOOL IsVoiceChatter(BYTE Id);                          // slot 40, invented name
+    virtual void OpenOwnVoice(UBOOL bOpen);                         // slot 41, invented name
+    virtual void SetVoiceMask(INT Mask);                            // slot 42, invented name
+    virtual BYTE GetVoiceMask();
+    virtual void VirtualSlot44();
+    virtual UBOOL IsVoiceToSpeakers();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void NoteDestroy(AActor *Actor);
+    virtual void VirtualSlot49();
+    virtual void RenderAudioGeometry();                             // slot 50, invented name
+    virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
+    virtual FLOAT GetSoundVolume();
+    virtual void SetSoundVolume(FLOAT Volume);
+    virtual FLOAT GetMusicVolume();
+    virtual void SetMusicVolume(FLOAT Volume);
+    virtual FLOAT GetAmbientVolume();
+    virtual void SetAmbientVolume(FLOAT Volume);
+    virtual FLOAT GetVoiceVolume();
+    virtual void SetVoiceVolume(FLOAT Volume);
+    virtual UBOOL IsEAXEnabled();
+    virtual void UpdateRadius(FSceneNode *SceneNode);              // slot 61, invented name
+    virtual void SetZoom(FLOAT Zoom);                               // slot 62, invented name
+    virtual void SetWeirdSounds(FLOAT Amount);                      // slot 63, invented name
+    virtual void SetMap();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void Mute();                                            // slot 68, invented name
+    virtual void FadeOut();                                         // slot 69, invented name
+};
+
 #pragma pack(push, 4)
 class UUNIAudioSubsystem : public UAudioSubsystem {
 public:
@@ -673,15 +733,15 @@ public:
     virtual UBOOL StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
     virtual INT StopAllMusic(FLOAT FadeOutTime);
     virtual void NoteDestroy(AActor *Actor);
-    virtual void CleanUp();
+    virtual void RenderAudioGeometry();
     virtual void UpdateRadius(FSceneNode *SceneNode);
     virtual void SetZoom(FLOAT Zoom);
-    virtual void SetWeirdEffect(FLOAT Amount);
+    virtual void SetWeirdSounds(FLOAT Amount);
     virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     virtual void EnterVoiceChat();
     virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
     virtual UBOOL IsVoiceChatter(BYTE Id);
-    virtual void SetVoiceLoopBack(UBOOL bOpen);
+    virtual void OpenOwnVoice(UBOOL bOpen);
     virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
     virtual void SetSoundVolume(FLOAT Volume);
     virtual void SetMusicVolume(FLOAT Volume);

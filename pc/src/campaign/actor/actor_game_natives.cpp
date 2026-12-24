@@ -1,7 +1,7 @@
 // actor_game_natives.cpp -- script native AActor::execPlayerCanSeeMe.
 
-#include "../script/script_frame.h"
-#include "actor.h"
+#include "../script/script_frame_partial.h"
+#include "actor_partial.h"
 #include "../engine/engine_classes.h"
 
 // AActor::execPlayerCanSeeMe: whether the time at 0x50 is less than a second behind the level's

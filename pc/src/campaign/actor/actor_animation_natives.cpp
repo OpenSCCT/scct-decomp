@@ -1,12 +1,12 @@
 // actor_animation_natives.cpp -- Campaign script natives: animation, physics and console commands
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
-#include "../core/output_device.h"
-#include "actor.h"
+#include "../core/containers_partial.h"
+#include "../core/output_device_partial.h"
+#include "actor_partial.h"
 #include "pawn.h"
 #include "../input/interaction.h"
-#include "../object/commandlet.h"
+#include "../object/commandlet_partial.h"
 #include "../engine/engine_classes.h"
 
 // AActor::execSetRelativeRotation

@@ -1,9 +1,9 @@
 // actor_animation_state_natives.cpp -- script native AActor::execStopAnimating.
 
-#include "../script/script_frame.h"
-#include "actor.h"
+#include "../script/script_frame_partial.h"
+#include "actor_partial.h"
 #include "../mesh/mesh_classes.h"
-#include "../object/class.h"
+#include "../object/class_partial.h"
 
 // AActor::execStopAnimating
 void AActor::execStopAnimating(FFrame &Stack, RESULT_DECL)

@@ -1,5 +1,4 @@
 // line_of_sight_trigger.cpp -- the trigger that fires when a player looks at an actor
-
 #include "../../actor/actor_tick_layout.h"
 
 #define TRACE_Sight 0x286       // name invented
@@ -45,27 +44,4 @@ void ALineOfSightTrigger::TickAuthoritative(FLOAT DeltaTime)
 void Driver_12f990(ALineOfSightTrigger *Trigger, FLOAT DeltaTime)
 {
     Trigger->ALineOfSightTrigger::TickAuthoritative(DeltaTime);
-}
-
-// Linked beside game/objects/line_of_sight_trigger.cpp. The body is retail's.
-
-// The link reads the functions below as context. Other sources record them.
-
-struct ALineOfSightTrigger_eventPlayerSeesMe_Parms {
-    APlayerController *Player;
-};
-
-// ALineOfSightTrigger::eventPlayerSeesMe, 0x131350
-void ALineOfSightTrigger::eventPlayerSeesMe(APlayerController *Player)
-{
-    ALineOfSightTrigger_eventPlayerSeesMe_Parms Parms;
-    Parms.Player = Player;
-    ProcessEvent(FindFunctionChecked(NAME_PlayerSeesMe, 0), &Parms, 0);
-}
-
-// Scaffolding for the link, not part of the unit.
-void Driver_PlayerSeesMe(ALineOfSightTrigger *A, ALineOfSightTrigger *B, APlayerController *Player)
-{
-    A->eventPlayerSeesMe(Player);
-    B->eventPlayerSeesMe(Player);
 }

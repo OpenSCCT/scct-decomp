@@ -1,0 +1,175 @@
+// level.h -- ULevel, a loaded map and the actors in it
+#ifndef CAMPAIGN_LEVEL_LEVEL_H
+#define CAMPAIGN_LEVEL_LEVEL_H
+
+#include "../actor/level_infos.h"
+#include "../collision/aabb_tree.h"
+#include "../engine/url.h"
+#include "../math/perlin_noise.h"
+#include "check_result.h"
+
+class AStaticMeshActor;
+class UWeather;
+struct FLevelLight;         // the actor at 0, a radius at 0x3c (0x198b00); name invented
+class ABrush;
+class APawn;
+class FMemStack;
+class UEngine;
+class UModel;
+
+// Engine.LevelBase: 0x80 bytes, 24 virtual functions
+class ULevelBase : public UObject {
+public:
+    ULevelBase() : Actors(this), URL((const TCHAR *)0) {}
+    ULevelBase(UEngine *InOwner, const FURL &InURL = FURL((const TCHAR *)0))
+        : Actors(this), Engine(InOwner), URL(InURL) {}
+    virtual ~ULevelBase() { ConditionalDestroy(); }
+    virtual void Destroy();                 // 9: 0x12fc80
+    virtual void Serialize(FArchive &Ar);   // 10: 0x132a50
+
+    TTransArray<AActor *> Actors;   // 0x28, element 0 is the ALevelInfo
+    UEngine              *Engine;   // 0x38
+    FURL                  URL;      // 0x3c
+
+    DECLARE_LAZY_CLASS_IN(ULevelBase, L"Engine")
+};
+
+// The level's spatial index of colliding actors: 10 virtual functions (the count of the
+// implementation that ULevel creates).
+class FCollisionHashBase {
+public:
+    virtual ~FCollisionHashBase();
+    virtual void Tick();
+    virtual void AddActor(AActor *Actor);
+    virtual void RemoveActor(AActor *Actor);
+    virtual void VirtualSlot4();
+    virtual void VirtualSlot5();
+    // The actors that a box touches, as a list on the memory stack. The name is invented.
+    virtual FCheckResult *ActorBoxCheck(FMemStack &Mem, const FVector &Center, const FVector &Extent);
+    // The actors within a radius of a place, as a list on the memory stack. The name is that of the Versus function.
+    virtual FCheckResult *ActorRadiusCheck(FMemStack &Mem, FVector Location, FLOAT Radius, INT Option);
+    virtual void VirtualSlot8();
+    virtual void VirtualSlot9();
+
+    AABT *StaticActorTree;      // 0x04, the level's tree of the actors that do not move; name invented
+};
+
+// Makes the FCollisionHash of a level (0x1e64a0). The name is invented.
+FCollisionHashBase *NewCollisionHash();
+
+#pragma pack(push, 4)
+
+// Engine.Level: 0x3ad0 bytes, 58 virtual functions (table at 0x110d3e20)
+class ULevel : public ULevelBase {
+public:
+    ULevel();                                                   // 0x133d10
+    // An empty level with its info and the brush of the editor. 0x134060
+    ULevel(UEngine *InEngine, UBOOL InRootOutside);
+    virtual ~ULevel() { ConditionalDestroy(); }
+    virtual void PostLoad();                                    // 8: 0x1338f0
+    virtual void Destroy();                                     // 9: 0x12fcf0
+    virtual void Serialize(FArchive &Ar);                       // 10: 0x134370
+    virtual void Modify(UBOOL DoTransArrays);                   // 24: 0x12fcc0
+    virtual void SetActorCollision(UBOOL bCollision, UBOOL Option2);    // 25: 0x130700
+    // Builds the tree of the actors that do not move. The name is invented.
+    virtual void BuildStaticActorTree();                        // 26: 0x1307f0
+    virtual void VirtualSlot27(INT Option1, INT Option2);
+    virtual void ReconcileActors();                             // 28: 0x131320
+    // Keeps where the viewports look and takes their actors away. The name is invented.
+    virtual void RememberActors();                              // 29: 0x1308f0
+    virtual UBOOL VirtualSlot30(INT Option1, INT Option2);      // 0x12fd20
+    virtual void ShrinkLevel();                                 // 31: 0x12fcb0, name invented
+    virtual void VirtualSlot32();
+    virtual UBOOL MoveActor(AActor *Actor, FVector Delta, FRotator NewRotation, FCheckResult &Hit,
+                            UBOOL bTest = 0, UBOOL bIgnorePawns = 0, UBOOL bIgnoreBases = 0,
+                            UBOOL bNoFail = 0);
+    virtual UBOOL FarMoveActor(AActor *Actor, FVector DestLocation, UBOOL bTest = 0, UBOOL bNoCheck = 0,
+                               UBOOL bAttachedMove = 0);
+    virtual UBOOL DestroyActor(AActor *ThisActor, UBOOL bNetForce = 0);
+    virtual void VirtualSlot36(INT Option);
+    virtual AActor *SpawnActor(UClass *Class, FName InName, FVector Location, FRotator Rotation,
+                               AActor *Template = 0, UBOOL bNoCollisionFail = 0, UBOOL bRemoteOwned = 0,
+                               AActor *Owner = 0, APawn *Instigator = 0);
+    virtual ABrush *SpawnBrush();                               // 38: 0x193940
+    virtual void VirtualSlot39(AActor *Actor);
+    virtual void VirtualSlot40(INT Option1, INT Option2, INT Option3, INT Option4, INT Option5);
+    // Moves Location to a place near it where a box of this extent fits. The name is invented.
+    virtual UBOOL FindSpot(AActor *Actor, FVector Extent, FVector &Location, DWORD TraceFlags);
+    // Moves Location off the surface that a box around it touches. The name is invented.
+    virtual UBOOL AdjustSpot(FVector &Location, FVector Extent, FCheckResult *&Hit, DWORD TraceFlags);
+    // Whether the actor would touch something at a place. The name is invented.
+    virtual UBOOL CheckEncroachment(AActor *Actor, FVector Location, FRotator Rotation, UBOOL bTouchNotify);
+    virtual UBOOL SinglePointCheck(FCheckResult &Hit, FVector Location, FVector Extent, DWORD TraceFlags,
+                                   INT Option);
+    virtual FCheckResult *MultiPointCheck(FMemStack &Mem, FVector Location, FVector Extent, DWORD TraceFlags,
+                                          INT Option);
+    // Finds the closest navigation point or light of a place. A guess, the name is invented.
+    virtual void VirtualSlot46(FCheckResult &Hit, const FVector &Location, FLOAT Radius);
+    virtual void *VirtualSlot47(const FVector &Min, const FVector &Max);
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49(const FVector &Start, const FVector &End, INT Option);
+    virtual void VirtualSlot50(INT Option1, INT Option2, INT Option3);
+    // Whether rain falls on a place. The name is that of the native.
+    virtual UBOOL IsRainingOnLocation(const FVector &Location);
+    virtual UBOOL VirtualSlot52(INT Option);
+    // How much light falls on a place. RelevantLights and RelevantAmbientColor belong to the actor
+    // and keep what the last call found. The name is invented.
+    virtual FLOAT GetPointLuminosity(const FVector &Point, TArray<AActor *> &RelevantLights, FColor &RelevantAmbientColor,
+                                     AActor *Actor);
+    virtual FLOAT GetActorLuminosity(AActor *Actor, INT Option1, INT Option2);
+    virtual UBOOL SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
+                                  const FVector &Start, DWORD TraceFlags, FVector Extent = FVector(0, 0, 0),
+                                  INT Option7 = 0, INT Option8 = 0);
+    virtual FCheckResult *MultiLineCheck(FMemStack &Mem, FVector End, FVector Start, FVector Extent,
+                                         ALevelInfo *Level, DWORD TraceFlags, AActor *SourceActor,
+                                         INT Option);
+    virtual void VirtualSlot57(INT Option);
+
+    UModel             *Model;          // 0x80
+    UObject            *unk_84[16];     // saved as objects
+    DOUBLE              TimeSeconds;    // game time; execPlayerCanSeeMe subtracts from it (name
+                                        // invented)
+    FString             unk_cc;
+    FPerlinNoise        Noise;          // 0xd8: moves soft bodies in the wind; the name is invented
+    FLevelTree          Tree;           // 0x3910, name invented
+    FStaticActorTree    StaticActorTree;    // 0x3950, name invented
+    TArray<AABTObject *> TreeResult;    // 0x399c, filled by a search in Tree (0x131700); name invented
+    INT                 unk_39a8;
+    INT                 unk_39ac[2];    // saved as one piece of eight bytes
+    INT                 unk_39b4;
+    INT                 unk_39b8;
+    INT                 unk_39bc;
+    TArray<AActor *>    unk_39c0;
+    TArray<AActor *>    unk_39cc;
+    TArray<AActor *>    unk_39d8;
+    TArray<UWeather *>  Weathers;       // 0x39e4, each adds itself (0x12e5f0); name invented
+    TArray<FLevelLight *> Lights;       // 0x39f0, of the last scene (0x1f9d00); names invented
+    INT                 unk_39fc;
+    INT                 unk_3a00;
+    TArray<AStaticMeshActor *> unk_3a04;    // filled by the renderer (0x1f9f60)
+    FCollisionHashBase *Hash;           // 0x3a10
+    AActor             *FirstDeleted;   // 0x3a14, unproved
+    BYTE                unk_3a18[0xc];
+    INT                 iFirstDynamicActor;     // 0x3a24
+    BYTE                unk_3a28[0xc];
+    INT                 unk_3a34;
+    BYTE                unk_3a38[0x78];
+    INT                 unk_3ab0;
+    INT                 unk_3ab4;
+    INT                 unk_3ab8;
+    INT                 unk_3abc;
+    INT                 unk_3ac0;
+    INT                 unk_3ac4;
+    INT                 unk_3ac8;
+    INT                 unk_3acc;
+
+    void HavokCreateWorld();                                    // 0x8a010, an export
+
+    ALevelInfo *GetLevelInfo() { return (ALevelInfo *)Actors(0); }
+
+    DECLARE_LAZY_CLASS_IN(ULevel, L"Engine")
+};
+
+#pragma pack(pop)
+
+#endif // CAMPAIGN_LEVEL_LEVEL_H

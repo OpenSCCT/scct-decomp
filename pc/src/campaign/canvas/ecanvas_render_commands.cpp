@@ -1,7 +1,7 @@
 // ecanvas_render_commands.cpp -- ECanvas render commands consumed by the PC interpreter
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "canvas.h"
-#include "../object/class.h"
+#include "../object/class_partial.h"
 
 class APlayerController;
 

@@ -1,6 +1,6 @@
 // controller_natives.cpp -- script native AController::execStopWaiting.
 
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "pawn.h"
 #include "level_info.h"
 

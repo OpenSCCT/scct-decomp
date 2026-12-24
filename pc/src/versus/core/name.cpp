@@ -9,7 +9,6 @@
 #include "file_manager.h"
 #include "output_device.h"
 #include "core_globals.h"
-#include "array_add.h"
 
 extern "C" __declspec(dllimport) char *__cdecl strchr(const char *Text, int Find);
 extern "C" __declspec(dllimport) int __cdecl atoi(const char *Text);
@@ -147,33 +146,4 @@ void Driver_NameExit(FOutputDevice &Ar)
 {
     ExitNames();
     LogNameHashStatistics(Ar);
-}
-
-// Never a unit of its own.
-
-// The link reads the functions below as context. Other sources record them.
-
-DWORD appStrihash(const TCHAR *Data);
-
-inline INT appStrcmp(const TCHAR *A, const TCHAR *B)
-{
-    return wcscmp(A, B);
-}
-
-// FName::Hardcode
-__declspec(noinline) void FName::Hardcode(FNameEntry *AutoName)
-{
-    for (INT i = FName::Names.Num(); i <= AutoName->Index; i++)
-        FName::Names(FName::Names.Add(1)) = 0;
-
-    if (FName::Names(AutoName->Index)
-        && appStrcmp(FName::Names(AutoName->Index)->Name, AutoName->Name) == 0) {
-        GMalloc->Free(AutoName);
-        return;
-    }
-    FName::Names(AutoName->Index) = AutoName;
-
-    INT Hash = appStrihash(AutoName->Name) & 4095;
-    AutoName->HashNext = FName::NameHash[Hash];
-    FName::NameHash[Hash] = AutoName;
 }

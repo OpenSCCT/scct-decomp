@@ -28,15 +28,14 @@ void UObject::execGotoState(FFrame &Stack, RESULT_DECL)
 // UObject::execEnable
 void UObject::execEnable(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_NAME(ProbeFunc);
-    if (ProbeFunc.GetIndex() >= NAME_ProbeFirst && ProbeFunc.GetIndex() < NAME_ProbeEnd
-        && StateFrame) {
+    P_GET_NAME(N);
+    if (N.GetIndex() >= NAME_ProbeFirst && N.GetIndex() < NAME_ProbeEnd && StateFrame) {
         QWORD BaseProbeMask = (Class->ProbeMask | StateFrame->StateNode->ProbeMask)
             & StateFrame->StateNode->IgnoreMask;
         QWORD &ProbeMask = StateFrame->ProbeMask;
-        ProbeMask |= BaseProbeMask & ((QWORD)1 << (ProbeFunc.GetIndex() - NAME_ProbeFirst));
+        ProbeMask |= BaseProbeMask & ((QWORD)1 << (N.GetIndex() - NAME_ProbeFirst));
     } else {
-        Stack.Logf(L"Enable: '%s' is not a probe function", *ProbeFunc);
+        Stack.Logf(L"Enable: '%s' is not a probe function", *N);
     }
     P_FINISH;
 }
@@ -44,14 +43,13 @@ void UObject::execEnable(FFrame &Stack, RESULT_DECL)
 // UObject::execDisable
 void UObject::execDisable(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_NAME(ProbeFunc);
+    P_GET_NAME(N);
     P_FINISH;
-    if (ProbeFunc.GetIndex() >= NAME_ProbeFirst && ProbeFunc.GetIndex() < NAME_ProbeEnd
-        && StateFrame) {
+    if (N.GetIndex() >= NAME_ProbeFirst && N.GetIndex() < NAME_ProbeEnd && StateFrame) {
         QWORD &ProbeMask = StateFrame->ProbeMask;
-        ProbeMask &= ~((QWORD)1 << (ProbeFunc.GetIndex() - NAME_ProbeFirst));
+        ProbeMask &= ~((QWORD)1 << (N.GetIndex() - NAME_ProbeFirst));
     } else {
-        Stack.Logf(L"Enable: '%s' is not a probe function", *ProbeFunc);
+        Stack.Logf(L"Enable: '%s' is not a probe function", *N);
     }
 }
 

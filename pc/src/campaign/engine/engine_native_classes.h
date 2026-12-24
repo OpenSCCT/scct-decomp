@@ -2,9 +2,9 @@
 #ifndef CAMPAIGN_ENGINE_ENGINE_NATIVE_CLASSES_H
 #define CAMPAIGN_ENGINE_ENGINE_NATIVE_CLASSES_H
 
-#include "../object/object.h"
-#include "../actor/actor.h"
-#include "../core/containers.h"
+#include "../object/object_partial.h"
+#include "../actor/actor_partial.h"
+#include "../core/containers_partial.h"
 
 // Engine.Sound: 0x54 bytes
 class USound : public UObject {

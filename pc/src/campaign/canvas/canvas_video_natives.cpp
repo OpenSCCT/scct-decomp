@@ -1,5 +1,5 @@
 // canvas_video_natives.cpp -- UCanvas::execVideoStop
-#include "../script/script_frame.h"
+#include "../script/script_frame_partial.h"
 #include "canvas.h"
 
 // UCanvas::execVideoStop

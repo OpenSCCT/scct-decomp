@@ -1,235 +1,232 @@
-// quazal_string.cpp -- functions at file offsets 0x47ccc0 to 0x47d200.
+// quazal_string.cpp -- the wide text class of the Quazal Net-Z library (String.cpp)
+#include <string.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include "platform_api.h"
+#include "quazal_string.h"
 
-// Thiscall at VA 0x10d7ccc0: returns 0 when the pointer at offset 0 is null, else the result of
-// passing it to the free function at VA 0x10f32740. All names are invented.
+namespace Quazal {
 
-int Unk_10f32740(void* Pointer);
-
-class UnkType_10d7ccc0
+// GetLength: the number of characters, 0 without a text. The name is invented.
+int String::GetLength() const
 {
-public:
-    int Unk_10d7ccc0();
-
-private:
-    void* unk_00;
-};
-
-// UnkType_10d7ccc0::Unk_10d7ccc0
-int UnkType_10d7ccc0::Unk_10d7ccc0()
-{
-    if (!unk_00) {
+    if (m_szContent == 0) {
         return 0;
     }
-    return Unk_10f32740(unk_00);
+    return wcslen(m_szContent);
 }
 
-// Function at VA 0x10d7cd80, from String.cpp (line 47 with the wide file name at 0x1113c300). Given
-// no text it stores a null pointer. Otherwise it allocates room for the text's characters and
-// terminator as 16-bit characters plus a length word in front, stores the length, hands the caller
-// the character buffer and fills it with MultiByteToWideChar (code page 0). The function and
-// parameter names are invented.
-
-extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned int CodePage,
-    unsigned long Flags, const char* Text, int TextLength, unsigned short* Wide, int WideLength);
-
-extern "C" unsigned int strlen(const char* Text);
-
-void* Unk_10d8b460();
-
-void* Unk_10d8b4e0(void* Heap, int Size, const unsigned short* File, int Line, int Tag);
-
-// Unk_10d7cd80
-void Unk_10d7cd80(unsigned short** Result, const char* Text)
+// CreateCopy: a new wide copy of an ANSI text, or none of none. The name is invented.
+inline void String::CreateCopy(wchar_t **copy, const char *text)
 {
-    int Length;
-    int* Block;
-    unsigned short* Buffer;
-
-    if ( Text == 0 )
-    {
-        *Result = 0;
+    if (text == 0) {
+        *copy = 0;
         return;
     }
-    Length = strlen(Text) + 1;
-    Block = (int*)Unk_10d8b4e0(Unk_10d8b460(), Length * 2 + 4, L"String.cpp", 0x2f, 9);
-    Buffer = (unsigned short*)(Block + 1);
-    *Block = Length;
-    *Result = Buffer;
-    MultiByteToWideChar(0, 0, Text, -1, Buffer, Length);
+    int length = strlen(text) + 1;
+    *copy = AllocateArray<wchar_t>(length, L"String.cpp", 47);
+    MultiByteToWideChar(CP_ACP, 0, text, -1, *copy, length);
 }
 
-// Function at VA 0x10d7cde0, from String.cpp (line 57 with the wide file name at 0x1113c300). Given
-// no text it stores a null pointer. Otherwise it measures the 16-bit text with the function at
-// 0x10f32740, allocates room for its characters and terminator as bytes plus a length word in
-// front, stores the length, hands the caller the byte buffer and fills it with WideCharToMultiByte
-// (code page 0). The function and parameter names are invented.
-
-extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int CodePage,
-    unsigned long Flags, const unsigned short* Wide, int WideLength, char* Text, int TextLength,
-    const char* DefaultChar, int* UsedDefaultChar);
-
-unsigned int Unk_10f32740(const unsigned short* Text);
-
-// Unk_10d7cde0
-void Unk_10d7cde0(char** Result, const unsigned short* Text)
+// CreateCopy: a new ANSI copy of a wide text, or none of none. The name is invented.
+inline void String::CreateCopy(char **copy, const wchar_t *text)
 {
-    int Length;
-    int* Block;
-    char* Buffer;
-
-    if ( Text == 0 )
-    {
-        *Result = 0;
+    if (text == 0) {
+        *copy = 0;
         return;
     }
-    Length = Unk_10f32740(Text) + 1;
-    Block = (int*)Unk_10d8b4e0(Unk_10d8b460(), Length + 4, L"String.cpp", 0x39, 9);
-    Buffer = (char*)(Block + 1);
-    *Block = Length;
-    *Result = Buffer;
-    WideCharToMultiByte(0, 0, Text, -1, Buffer, Length, 0, 0);
+    int length = wcslen(text) + 1;
+    *copy = AllocateArray<char>(length, L"String.cpp", 57);
+    WideCharToMultiByte(CP_ACP, 0, text, -1, *copy, length, 0, 0);
 }
 
-// Thiscall at VA 0x10d7cee0: calls the free function at VA 0x10d7cd80 with the object and its
-// argument, and returns the object. All names are invented.
-
-class UnkType_10d7cee0;
-
-void Unk_10d7cd80(UnkType_10d7cee0* Object, int Value);
-
-class UnkType_10d7cee0
+// CreateCopy: a new copy of a wide text, or none of none. The name is invented.
+inline void String::CreateCopy(wchar_t **copy, const wchar_t *text)
 {
-public:
-    UnkType_10d7cee0& Unk_10d7cee0(int Value);
-};
-
-// UnkType_10d7cee0::Unk_10d7cee0
-UnkType_10d7cee0& UnkType_10d7cee0::Unk_10d7cee0(int Value)
-{
-    Unk_10d7cd80(this, Value);
-    return *this;
-}
-
-// Thiscall at VA 0x10d7cf00: calls the free function at VA 0x10d7ce40 with the object and its
-// argument, and returns the object. All names are invented.
-
-class UnkType_10d7cf00;
-
-void Unk_10d7ce40(UnkType_10d7cf00* Object, int Value);
-
-class UnkType_10d7cf00
-{
-public:
-    UnkType_10d7cf00& Unk_10d7cf00(int Value);
-};
-
-// UnkType_10d7cf00::Unk_10d7cf00
-UnkType_10d7cf00& UnkType_10d7cf00::Unk_10d7cf00(int Value)
-{
-    Unk_10d7ce40(this, Value);
-    return *this;
-}
-
-// Thiscall at VA 0x10d7cf20: calls the free function at VA 0x10d7ce40 with the object and the dword
-// its argument refers to, and returns the object. All names are invented.
-
-class UnkType_10d7cf20;
-
-void Unk_10d7ce40(UnkType_10d7cf20* Object, int Value);
-
-class UnkType_10d7cf20
-{
-public:
-    UnkType_10d7cf20& Unk_10d7cf20(const int& Value);
-};
-
-// UnkType_10d7cf20::Unk_10d7cf20
-UnkType_10d7cf20& UnkType_10d7cf20::Unk_10d7cf20(const int& Value)
-{
-    Unk_10d7ce40(this, Value);
-    return *this;
-}
-
-// Thiscall method at VA 0x10d7d160, from String.cpp (the wide file name and line 191 it passes to
-// the allocator). It frees the current buffer at 0x00, whose length word sits just before it, then
-// allocates room for the given number of 16-bit characters plus that length word, stores the
-// length, points 0x00 just past it and empties the string. The class, method and parameter names
-// are invented.
-
-void Unk_10d8b550(void* Heap, void* Block, int Tag);
-
-class UnkType_10d7d160
-{
-public:
-    void Unk_10d7d160(int Length);
-
-private:
-    unsigned short* unk_0;
-};
-
-// UnkType_10d7d160::Unk_10d7d160
-void UnkType_10d7d160::Unk_10d7d160(int Length)
-{
-    int* Block;
-    unsigned short* Text;
-
-    if ( unk_0 )
-    {
-        Unk_10d8b550(Unk_10d8b460(), (int*)unk_0 - 1, 9);
+    if (text == 0) {
+        *copy = 0;
+        return;
     }
-    Block = (int*)Unk_10d8b4e0(Unk_10d8b460(), Length * 2 + 4, L"String.cpp", 0xbf, 9);
-    Text = (unsigned short*)(Block + 1);
-    *Block = Length;
-    unk_0 = Text;
-    *Text = 0;
+    int length = wcslen(text) + 1;
+    *copy = AllocateArray<wchar_t>(length, L"String.cpp", 66);
+    wcscpy(*copy, text);
 }
 
-// Thiscall at VA 0x10d7d1c0: calls the free function at VA 0x10d7cde0 with its argument and the
-// dword at offset 0. All names are invented.
-
-void Unk_10d7cde0(int Value, int Member);
-
-class UnkType_10d7d1c0
+// Constructor of an empty text. The file name String.cpp names the class.
+String::String()
 {
-public:
-    void Unk_10d7d1c0(int Value);
-
-private:
-    int unk_00;
-};
-
-// UnkType_10d7d1c0::Unk_10d7d1c0
-void UnkType_10d7d1c0::Unk_10d7d1c0(int Value)
-{
-    Unk_10d7cde0(Value, unk_00);
+    CreateCopy(&m_szContent, L"");
 }
 
-// Variadic function at VA 0x10d7d200. It formats its arguments into a local buffer of 0x1000 16-bit
-// characters with the function at 0x10f33887 and, unless the string already points at that buffer,
-// frees the string's length-prefixed buffer and copies the formatted text into it with 0x10d7ce40.
-// The function, class and parameter names are invented.
-
-int Unk_10f33887(unsigned short* Dest, int Count, const unsigned short* Format, char* Args);
-
-struct UnkType_10d7d200_String
+// Constructor from an ANSI text. The file name String.cpp names the class.
+String::String(const char *text)
 {
-    unsigned short* unk_0;
-};
+    CreateCopy(&m_szContent, text);
+}
 
-void Unk_10d7ce40(UnkType_10d7d200_String* String, const unsigned short* Text);
-
-// Unk_10d7d200
-void Unk_10d7d200(UnkType_10d7d200_String* String, const unsigned short* Format, ...)
+// Constructor from a wide text. The file name String.cpp names the class.
+String::String(const wchar_t *text)
 {
-    unsigned short Buffer[0x1000];
+    CreateCopy(&m_szContent, text);
+}
 
-    Unk_10f33887(Buffer, 0x1000, Format, (char*)( &Format + 1 ));
-    if ( String->unk_0 != Buffer )
-    {
-        if ( String->unk_0 )
-        {
-            Unk_10d8b550(Unk_10d8b460(), (int*)String->unk_0 - 1, 9);
+// Copy constructor. The file name String.cpp names the class.
+String::String(const String &other)
+{
+    CreateCopy(&m_szContent, other.m_szContent);
+}
+
+// Destructor: gives the text back. The file name String.cpp names the class.
+String::~String()
+{
+    if (m_szContent != 0) {
+        ReleaseArray(m_szContent);
+    }
+}
+
+// Assignment of an ANSI text.
+String &String::operator=(const char *text)
+{
+    if (m_szContent != 0) {
+        ReleaseArray(m_szContent);
+    }
+    CreateCopy(&m_szContent, text);
+    return *this;
+}
+
+// Assignment of a wide text.
+String &String::operator=(const wchar_t *text)
+{
+    if (m_szContent != text) {
+        if (m_szContent != 0) {
+            ReleaseArray(m_szContent);
         }
-        Unk_10d7ce40(String, Buffer);
+        CreateCopy(&m_szContent, text);
+    }
+    return *this;
+}
+
+// Assignment of another text.
+String &String::operator=(const String &other)
+{
+    if (m_szContent != other.m_szContent) {
+        if (m_szContent != 0) {
+            ReleaseArray(m_szContent);
+        }
+        CreateCopy(&m_szContent, other.m_szContent);
+    }
+    return *this;
+}
+
+// Comparison for equality: no text equals the empty text.
+bool String::operator==(const String &other) const
+{
+    const wchar_t *otherContent = other.m_szContent;
+    if (m_szContent == otherContent) {
+        return true;
+    }
+    if (m_szContent == 0) {
+        return String("") == other;
+    }
+    if (other.m_szContent == 0) {
+        return *this == String("");
+    }
+    return wcscmp(m_szContent, other.m_szContent) == 0;
+}
+
+// Comparison of the order: no text counts as the empty text.
+bool String::operator<(const String &other) const
+{
+    const wchar_t *otherContent = other.m_szContent;
+    if (m_szContent == otherContent) {
+        return false;
+    }
+    if (m_szContent == 0) {
+        return String("") < other;
+    }
+    if (other.m_szContent == 0) {
+        return *this < String("");
+    }
+    return wcscmp(m_szContent, other.m_szContent) < 0;
+}
+
+// Reserve: replaces the text by an empty one with room for a number of characters. The name is invented.
+void String::Reserve(int length)
+{
+    if (m_szContent != 0) {
+        ReleaseArray(m_szContent);
+    }
+    m_szContent = AllocateArray<wchar_t>(length, L"String.cpp", 191);
+    m_szContent[0] = 0;
+}
+
+// CopyTo: an ANSI copy that the caller gives back with ReleaseCopy. The name is invented.
+void String::CopyTo(char **copy) const
+{
+    CreateCopy(copy, m_szContent);
+}
+
+// ReleaseCopy: gives an ANSI copy of CopyTo back. The name is invented.
+void String::ReleaseCopy(char *copy) const
+{
+    if (copy != 0) {
+        ReleaseArray(copy);
     }
 }
+
+// Format: writes a formatted text of at most 4,096 characters into a string. The name is invented.
+void String::Format(String *result, const wchar_t *format, ...)
+{
+    wchar_t text[4096];
+    va_list arguments;
+    va_start(arguments, format);
+    _vsnwprintf(text, 4096, format, arguments);
+    *result = text;
+}
+
+// CopyTo: a wide copy that the caller gives back with ReleaseCopy. The name is invented.
+void String::CopyTo(wchar_t **copy) const
+{
+    CreateCopy(copy, m_szContent);
+}
+
+// ReleaseCopy: gives a wide copy of CopyTo back. The name is invented.
+void String::ReleaseCopy(wchar_t *copy) const
+{
+    if (copy != 0) {
+        ReleaseArray(copy);
+    }
+}
+
+// The text with another one behind it.
+String String::operator+(const wchar_t *text) const
+{
+    if (m_szContent == 0) {
+        return String(text);
+    }
+    if (text == 0 || text[0] == 0) {
+        return String(m_szContent);
+    }
+    String sum;
+    int length = GetLength();
+    sum.Reserve(length + wcslen(text) + 1);
+    wcscpy(sum.m_szContent, m_szContent);
+    wcscpy(sum.m_szContent + length, text);
+    return sum;
+}
+
+// Left: the first characters of the text. The name is invented.
+String String::Left(int length) const
+{
+    String start;
+    int available = GetLength();
+    if (available < length) {
+        length = available;
+    }
+    start.Reserve(length + 1);
+    memcpy(start.m_szContent, m_szContent, length * sizeof(wchar_t));
+    start.m_szContent[length] = 0;
+    return start;
+}
+
+} // namespace Quazal

@@ -1,12 +1,10 @@
 // hud_objectives.cpp -- the objectives a player sees through the
 // binoculars: marked where they are, described when aimed at, pointed to when out of view
-
 #define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "../../math/core_math.h"
 
 #include "hud_kind_of.h"
 #include "../../object/stock_class_objects.h"
-#include "hud_layout.h"
 
 extern "C" double __cdecl atan2(double Y, double X);
 #pragma intrinsic(atan2, sqrt)
@@ -198,31 +196,4 @@ void ASHud::execDrawObjectivesBinocularsAtt(FFrame &Stack, RESULT_DECL)
 void Driver_HudBinocularObjectives(Native *Natives)
 {
     Natives[0] = (Native)&ASHud::execDrawObjectivesBinocularsAtt;
-}
-
-// The link reads the functions below as context. Other sources record them.
-
-INT GetVarArgs(TCHAR *Dest, INT Count, const TCHAR *Format, void *Arguments);
-void DrawJustifiedText(UCanvas *Canvas, BYTE Justification, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2,
-                       const TCHAR *Text);
-
-// UCanvas::DrawTextJustified
-// FAKEMATCH: the original is UCanvas::DrawTextJustified, 0x102e40; this keeps only its use of the
-// arguments
-__declspec(noinline) void __cdecl UCanvas::DrawTextJustified(BYTE Justification, FLOAT X1, FLOAT Y1,
-                                                             FLOAT X2, FLOAT Y2,
-                                                             const TCHAR *Format, ...)
-{
-    TCHAR Text[4096];
-    GetVarArgs(Text, 4096, Format, &Format + 1);
-    CurX = 0;
-    CurY = 0;
-    DrawJustifiedText(this, Justification, X1, Y1, X2, Y2, Text);
-}
-
-// Scaffolding for the link, not part of the unit.
-void Driver_HudJustifiedText(UCanvas *Canvas, const TCHAR *Text)
-{
-    Canvas[0].DrawTextJustified(0, 1.0f, 2.0f, 3.0f, 4.0f, Text);
-    Canvas[1].DrawTextJustified(1, 2.0f, 3.0f, 4.0f, 5.0f, Text + 1);
 }

@@ -1,5 +1,5 @@
 // short_circuit_natives.cpp -- short-circuit boolean operators
-#include "script_frame.h"
+#include "script_frame_partial.h"
 
 // UObject::execAndAnd_BoolBool
 void UObject::execAndAnd_BoolBool(FFrame &Stack, RESULT_DECL)

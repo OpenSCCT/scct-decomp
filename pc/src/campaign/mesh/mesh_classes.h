@@ -2,9 +2,9 @@
 #ifndef CAMPAIGN_MESH_MESH_CLASSES_H
 #define CAMPAIGN_MESH_MESH_CLASSES_H
 
-#include "../object/object.h"
+#include "../object/object_partial.h"
 #include "../../unreal_math.h"
-#include "../core/containers.h"
+#include "../core/containers_partial.h"
 
 // Engine.Primitive: 0x54 bytes, 32 virtual functions
 class UPrimitive : public UObject {

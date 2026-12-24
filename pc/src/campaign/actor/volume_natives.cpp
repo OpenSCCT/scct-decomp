@@ -1,6 +1,6 @@
 // volume_natives.cpp -- AVolume::execEncompasses
-#include "../script/script_frame.h"
-#include "actor.h"
+#include "../script/script_frame_partial.h"
+#include "actor_partial.h"
 #include "../engine/engine_native_classes.h"
 
 // AVolume::execEncompasses: whether Other's location is inside the volume

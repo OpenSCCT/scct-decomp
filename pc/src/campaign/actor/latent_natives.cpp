@@ -1,7 +1,7 @@
 // latent_natives.cpp -- script native AActor::execSleep.
 
-#include "../script/script_frame.h"
-#include "actor.h"
+#include "../script/script_frame_partial.h"
+#include "actor_partial.h"
 
 // AActor::execSleep
 void AActor::execSleep(FFrame &Stack, RESULT_DECL)

@@ -5,7 +5,6 @@
 #ifndef VERSUS_IPDRV_IPDRV_LINKS_H
 #define VERSUS_IPDRV_IPDRV_LINKS_H
 
-#include "ip_addr.h"
 #include "ipdrv_sockets.h"
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
@@ -29,6 +28,11 @@ public:
     virtual INT Tick(FLOAT DeltaTime, ELevelTick TickType);     // +0x50
 
     BYTE unk_28[0x2d0];
+};
+
+struct FIpAddr {
+    INT Addr;
+    INT Port;
 };
 
 // A host name being resolved by a thread of its own; 0x308 bytes.

@@ -5,22 +5,96 @@
 #include "../core/unknown.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-#include "gui_controls.h"
 
 struct FGuid;
 struct FFrame;
 struct FStateFrame;
 class UClass;
 
+class UGUI : public UObject {
+public:
+    virtual ~UGUI();
+
+    BYTE Controller[0x4];
+};
+
+class UGUIComponent : public UGUI {
+public:
+    virtual ~UGUIComponent();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual FLOAT ActualWidth();
+    virtual FLOAT ActualHeight();
+    virtual FLOAT ActualLeft();
+    virtual FLOAT ActualTop();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    // Sets child component bounds (width, height, left, top).
+    virtual void VirtualSlot39(FLOAT Width, FLOAT Height, FLOAT Left, FLOAT Top);
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+
+    BYTE     unk_2c[0x8];
+    FString  IniDefault;
+    FString  StyleName;
+    BYTE     unk_4c[0x10];
+    // Bit 3 of flags at 0x5c; exact UnrealScript property name not yet verified.
+    BITFIELD bBoundToParent : 1;
+    BITFIELD bScaleToParent : 1;
+    BITFIELD bHasFocus : 1;
+    BITFIELD unk_5c_bit3 : 1;
+    BYTE     FocusInstead[0x4];
+    FString  Hint;
+    BYTE     unk_70[0x120];
+};
+
+class UGUIMultiComponent : public UGUIComponent {
+public:
+    virtual ~UGUIMultiComponent();
+
+    TArray<UGUIComponent *> Controls;
+    BYTE                    FocusedControl[0x4];
+};
+
+class UGUIPanel : public UGUIMultiComponent {
+public:
+    virtual ~UGUIPanel();
+
+    BYTE unk_1a0[0x8];
+};
+
 enum EGUISplitterType {
     SPLIT_Vertical   = 0,
     SPLIT_Horizontal = 1
 };
 
+class UGUISplitter : public UGUIPanel {
+public:
+    virtual ~UGUISplitter();
+
+    BYTE  SplitOrientation;
+    FLOAT SplitPosition;
+    BYTE  unk_1b0[0x4];
+    FLOAT SplitAreaSize;
+
+    void SplitterUpdatePositions();
+};
+
 // UGUISplitter::SplitterUpdatePositions
 void UGUISplitter::SplitterUpdatePositions()
 {
-    if (!bVisible)
+    if (!unk_5c_bit3)
         return;
 
     if (Controls.Num() < 2)
@@ -35,14 +109,14 @@ void UGUISplitter::SplitterUpdatePositions()
     switch (SplitOrientation) {
     case SPLIT_Vertical: {
         FLOAT H1 = (H - SplitAreaSize) * SplitPosition;
-        Controls(0)->SetDims(W, H1, 0.0f, 0.0f);
-        Controls(1)->SetDims(W, H - H1 - SplitAreaSize, 0.0f, H1 + SplitAreaSize);
+        Controls(0)->VirtualSlot39(W, H1, 0.0f, 0.0f);
+        Controls(1)->VirtualSlot39(W, H - H1 - SplitAreaSize, 0.0f, H1 + SplitAreaSize);
         break;
     }
     case SPLIT_Horizontal: {
         FLOAT W1 = (W - SplitAreaSize) * SplitPosition;
-        Controls(0)->SetDims(W1, H, 0.0f, 0.0f);
-        Controls(1)->SetDims(W - W1 - SplitAreaSize, H, W1 + SplitAreaSize, 0.0f);
+        Controls(0)->VirtualSlot39(W1, H, 0.0f, 0.0f);
+        Controls(1)->VirtualSlot39(W - W1 - SplitAreaSize, H, W1 + SplitAreaSize, 0.0f);
         break;
     }
     }

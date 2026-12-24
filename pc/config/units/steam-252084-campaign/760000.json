@@ -1,5 +1,43 @@
 [
   {
+    "id": "limit-vector-760020",
+    "offset": 7733280,
+    "size": 79,
+    "inputs": [
+      "src/campaign/lib/dare/eax_reverb.cpp",
+      "src/campaign/lib/dare/eax_reverb.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h"
+    ],
+    "rebuilt_symbol": "?LimitVector@@YAXPAUEAXVECTOR@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/eax_reverb_71g.obj src/campaign/lib/dare/eax_reverb.cpp",
+    "identification": "LimitVector: shortens the vector to length 1 if it is longer",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "1eb31a19dc79dec3d4cecff5921516ca23a8af0705a1f4f388fb2e7ab32c66fa",
+      "inputs_sha256": "0f74f7be762de0b6952c91821e475e3e3694b4eafba5eec364cac0b40974b69c"
+    }
+  },
+  {
     "id": "campaign-leaf-7607d0",
     "offset": 7735248,
     "size": 84,
@@ -123,7 +161,7 @@
     "offset": 7737296,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -139,7 +177,7 @@
     "identification": "Complete indexed Campaign function RVA 0x760fd0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "6460728926ef73880e5b1fab61eeb78ae70febcb1ae4891468715806516a90c8",
-      "inputs_sha256": "77718a32d1e1864d161ff70d852d694ca7da9b584c17498b5a7b398a932de947"
+      "inputs_sha256": "5b564fe42e4d0ac63feffad1dbd175995fa74257d90c3dfdd51229ca96b8f112"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -156,7 +194,7 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -172,7 +210,7 @@
     "identification": "Direct call at RVA 0x755150 in the independently delineated function at RVA 0x755140. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "e8b7a50b968a8df2a8d8f93e737d008e36a48b2c5dca560ba74779c3836ab73c",
-      "inputs_sha256": "b5503bc86e4a4704b75a1fc8a7244aecc72857b0b78f81ec58524a56c0672d70"
+      "inputs_sha256": "f97ec1a6be2231c18a6fc3da4f803221d140d25b5c6bd30f091fc18e3a031631"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1643,12 +1681,149 @@
     }
   },
   {
+    "id": "check-direct-sound-result-765080",
+    "offset": 7753856,
+    "size": 821,
+    "inputs": [
+      "src/campaign/lib/dare/async_buffer_write.cpp",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound_error.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "?CheckDirectSoundResult@@YAHJPBD@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/async_buffer_write_71g.obj src/campaign/lib/dare/async_buffer_write.cpp",
+    "identification": "Turns a DirectSound error code into a message, sends it to the debugger and says whether the call succeeded. The name is invented. Each source file that uses it has its own copy.",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DO@CGLNDICG@Direct?5Sound?5?3?5The?5requested?5COM@": {
+        "va": 286737036,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CL@OMAOHIII@Direct?5Sound?5?3?5Unsupported?5funct@": {
+        "va": 286736992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CC@FKJKOMNO@Direct?5Sound?5?3?5Undetermined?5erro@": {
+        "va": 286736956,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DD@BJIDOBGB@Direct?5Sound?5?3?5Object?5does?5not?5s@": {
+        "va": 286736904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0BN@LEHKLHCG@Direct?5Sound?5?3?5Out?5of?5memory?$AA@": {
+        "va": 286736872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CP@HDDMEFAB@Direct?5Sound?5?3?5Control?5requested@": {
+        "va": 286736824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DC@BHBDACNF@Direct?5Sound?5?3?5Requested?5resourc@": {
+        "va": 286736772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DD@EGCNDCKB@Direct?5Sound?5?3?5Invalid?5parameter@": {
+        "va": 286736720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DH@PHEBMILL@Direct?5Sound?5?3?5Invalid?5call?5for?5@": {
+        "va": 286736664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CK@LOENONKH@Direct?5Sound?5?3?5Object?5already?5in@": {
+        "va": 286736620,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CJ@MEKKBPPK@Direct?5Sound?5?3?5Wave?5format?5not?5s@": {
+        "va": 286736576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DA@GCFPMILM@Direct?5Sound?5?3?5Buffer?5lost?5and?5m@": {
+        "va": 286736528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CJ@BLANBMCF@Direct?5Sound?5?3?5No?5sound?5driver?5a@": {
+        "va": 286736484,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0DM@BANEGDF@Direct?5Sound?5?3?5Caller?5does?5not?5h@": {
+        "va": 286736424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0IN@ONKKNGKA@Direct?5Sound?5?3?5The?5IDirectSound?3@": {
+        "va": 286736280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0GG@FCHDIMHM@Direct?5Sound?5?3?5Another?5applicati@": {
+        "va": 286736176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CH@HANFHFKI@Direct?5Sound?5?3?5Undetermined?5erro@": {
+        "va": 286736132,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sprintf": {
+        "va": 284369247,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0N@GPMOMGBL@?6on?5calling?6?$AA@": {
+        "va": 286736116,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_SND_fn_vDisplayError@8": {
+        "va": 285460432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "20f89a4d6938ac01b01d616d5dda172820a2586be69d34670e99bb3d0e8e949c",
+      "inputs_sha256": "d4156e9ef7fb3196a3cfb7dc776398440bbc3ab68279d509a48e3342eb702e3c"
+    }
+  },
+  {
     "id": "release-route-twin-7653c0",
     "size": 11,
     "offset": 7754688,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1664,7 +1839,7 @@
     "identification": "Complete indexed Campaign function RVA 0x7653c0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "d09cea2f5e94d051c660a9c8cf4749c95ed8c92d9f174da8d18db0c3ef1eee72",
-      "inputs_sha256": "062ff21d95aa93148ae78d5fbff9287f27d3d5b5bf078b8bee1db1cc39c731c6"
+      "inputs_sha256": "81c09ca302e4b2705219bf3871e9674fe52c1475d25aba0a2be5c9d6423d691b"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1681,7 +1856,7 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1697,7 +1872,7 @@
     "identification": "Direct call at RVA 0x75e270 in the independently delineated function at RVA 0x75e260. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "f344abb7defb118fccbd790447df5ce517d4a07832adf1ee338021eda57377ba",
-      "inputs_sha256": "d5c873397ec970efe2db1dddb3bd6ef2b8675af9875b815a07f316156af3fbb5"
+      "inputs_sha256": "3d09eb393359f218c6258fb93a58934bee02758f1422a9d9bcc957aa41317e25"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1757,6 +1932,671 @@
     }
   },
   {
+    "id": "async-buffer-write-lock-765420",
+    "offset": 7754784,
+    "size": 78,
+    "inputs": [
+      "src/campaign/lib/dare/async_buffer_write.cpp",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound_error.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "?Lock@AsyncBufferWrite@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/async_buffer_write_71g.obj src/campaign/lib/dare/async_buffer_write.cpp",
+    "identification": "AsyncBufferWrite::Lock",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??_C@_0FJ@DPPFIEHL@m_lpDSBuffer8?9?$DOLock?$CI0?0?5m_dwNbByt@": {
+        "va": 286745848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckDirectSoundResult@@YAHJPBD@Z": {
+        "va": 285626496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Copy@AsyncBufferWrite@@AAEXXZ": {
+        "va": 285627632,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "7c7f1929c2e65c87af57d613ce5500a25dc656bf558a60475ad8818897c70622",
+      "inputs_sha256": "42abe0385a60b3f36691cb5aeeba8a078d2e328883144dbba63a4354886a18d3"
+    }
+  },
+  {
+    "id": "async-buffer-write-unlock-765470",
+    "offset": 7754864,
+    "size": 56,
+    "inputs": [
+      "src/campaign/lib/dare/async_buffer_write.cpp",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound_error.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "?Unlock@AsyncBufferWrite@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/async_buffer_write_71g.obj src/campaign/lib/dare/async_buffer_write.cpp",
+    "identification": "AsyncBufferWrite::Unlock",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??_C@_0EE@PAANDCNP@m_lpDSBuffer8?9?$DOUnlock?$CIm_lpvPtr1?0@": {
+        "va": 286745944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckDirectSoundResult@@YAHJPBD@Z": {
+        "va": 285626496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "750cf958d28f4277aa638afc74092758be790ce93aa547bdcea61d5a9c49b5d4",
+      "inputs_sha256": "a34aac70ac5e1530d80d34b1098d37573cf5b8ddd1d00b076d330f6de6ed5cbf"
+    }
+  },
+  {
+    "id": "async-buffer-write-get-result-7654b0",
+    "offset": 7754928,
+    "size": 28,
+    "inputs": [
+      "src/campaign/lib/dare/async_buffer_write.cpp",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound_error.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "?GetResult@AsyncBufferWrite@@QAE?AW4Result@1@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/async_buffer_write_71g.obj src/campaign/lib/dare/async_buffer_write.cpp",
+    "identification": "AsyncBufferWrite::GetResult",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "3ddebabd01e4e13359d8cc26145f40033ae6f851e2306b5218d493995a9e2bc4",
+      "inputs_sha256": "63d6db43e2124170abd8a3f46e5b137faa9f30b0d4c44724a1dcd7186e9ebc49"
+    }
+  },
+  {
+    "id": "async-buffer-write-step-7654d0",
+    "offset": 7754960,
+    "size": 30,
+    "inputs": [
+      "src/campaign/lib/dare/async_buffer_write.cpp",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound_error.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "?Step@AsyncBufferWrite@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/async_buffer_write_71g.obj src/campaign/lib/dare/async_buffer_write.cpp",
+    "identification": "AsyncBufferWrite::Step",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?Unlock@AsyncBufferWrite@@AAEXXZ": {
+        "va": 285627504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Copy@AsyncBufferWrite@@AAEXXZ": {
+        "va": 285627632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Lock@AsyncBufferWrite@@AAEXXZ": {
+        "va": 285627424,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "47789364e3e00ffabcc85ef654307df90f663d76b7cdd73009d7b6b56bc94b46",
+      "inputs_sha256": "9631693d656e3c4163a9145d599aa6709f9e78a4852c2701f9159cc1bfb42af6"
+    }
+  },
+  {
+    "id": "async-buffer-write-copy-7654f0",
+    "offset": 7754992,
+    "size": 135,
+    "inputs": [
+      "src/campaign/lib/dare/async_buffer_write.cpp",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound_error.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "?Copy@AsyncBufferWrite@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/async_buffer_write_71g.obj src/campaign/lib/dare/async_buffer_write.cpp",
+    "identification": "AsyncBufferWrite::Copy",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_vMemCopySnd@12": {
+        "va": 285459920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Unlock@AsyncBufferWrite@@AAEXXZ": {
+        "va": 285627504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "394ffdb6efab95b378c3ff03ca2b09ba7169765842fd170ace4e1555556b1f01",
+      "inputs_sha256": "00d5b3ddf416df806980acc832187358a6fbfe23854dbc0b1bb1f79a5fbe95b6"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-constructor-7658c0",
+    "offset": 7755968,
+    "size": 51,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "??0SampleBufferLoader@@QAE@PAUIDirectSound8@@PAUSample@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::SampleBufferLoader",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "6607b0e639b735be5c924fc84025dfbd1dc9deb1a858836d55e354b66aef5911",
+      "inputs_sha256": "e83b8212a9efc8a8ae1b34fa4ef889e30860e35888b2485e67e4d4c735c9bbf1"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-get-result-765900",
+    "offset": 7756032,
+    "size": 29,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?GetResult@SampleBufferLoader@@QAE?AW4Result@1@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::GetResult",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "324c4156c57e47585e664f55b8718e93a63742188e5cc88632e4d71634926c37",
+      "inputs_sha256": "43e41fa051e8268a9bbcf747acafa2e557b86fdf84a8ef48b7ffbfc2c218fb08"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-init-765920",
+    "offset": 7756064,
+    "size": 269,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?Init@SampleBufferLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::Init",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "_SND_fn_vMemsetSnd@12": {
+        "va": 285460048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Get3DAlgorithm@RDSound3D@@SA?AUGUID@@XZ": {
+        "va": 285549168,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "12d19e04c43413d877c156ac080dec685a4a915401a8400b8e5cbd4ae33c6b12",
+      "inputs_sha256": "b0ddccad4bbafa8dcc03e5600b1e7b3e6ae8dbc86332505861d7e5a35f1d14c3"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-create-attack-buffer-765a30",
+    "offset": 7756336,
+    "size": 302,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?CreateAttackBuffer@SampleBufferLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::CreateAttackBuffer",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??2DSBufferEx@@SAPAXI@Z": {
+        "va": 277877888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0DSBufferEx@@QAE@XZ": {
+        "va": 285597696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@be4ccccd": {
+        "va": 285985456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0EL@DLDDCHLC@m_lpDSObject8?9?$DOCreateSoundBuffer@": {
+        "va": 286746016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckDirectSoundResult@@YAHJPBD@Z": {
+        "va": 285627776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsEAXSupported@RDSound3D@@SAHXZ": {
+        "va": 285548912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetBuffer@DSBufferEx@@QAEHPAUIDirectSoundBuffer@@HH@Z": {
+        "va": 285598336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BeginWrite@DSBufferEx@@QAEPAVAsyncBufferWrite@@PBEK@Z": {
+        "va": 285598240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Step@SampleBufferLoader@@QAEXXZ": {
+        "va": 285629632,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "b6f57217a6dbcd6aa05d26ed190172246d50fdcc385e7f55639b63db73004585",
+      "inputs_sha256": "30d987ace79d48709b192b7cb49940f8ae9b34d8d5b66a024ed166b3843333b3"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-write-attack-buffer-765b60",
+    "offset": 7756640,
+    "size": 68,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?WriteAttackBuffer@SampleBufferLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::WriteAttackBuffer",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?ContinueWrite@DSBufferEx@@QAE?AW4Result@AsyncBufferWrite@@PAV3@@Z": {
+        "va": 285598960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "2929cece5224de5d15b3c93a414285efc0b6ff9e9814f3d8cfaa5b9c849b7d83",
+      "inputs_sha256": "bccbea4286e33de6c33684045d9ddb7633e022aa8f26e66d54d0834d40c05fa6"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-write-loop-buffer-765bb0",
+    "offset": 7756720,
+    "size": 68,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?WriteLoopBuffer@SampleBufferLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::WriteLoopBuffer",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?ContinueWrite@DSBufferEx@@QAE?AW4Result@AsyncBufferWrite@@PAV3@@Z": {
+        "va": 285598960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "a25e7804b631f7020e2c7e1f67f7a1cc326055b4df0d46e24c48ebb19ef6289d",
+      "inputs_sha256": "cc11451e77429a712fe5a813f9e45b88e8fa6b9bd4a31a3e30b6a0ed2035420c"
+    }
+  },
+  {
     "id": "campaign-leaf-765c10",
     "offset": 7756816,
     "size": 117,
@@ -1805,12 +2645,237 @@
     }
   },
   {
+    "id": "sample-buffer-loader-step-765cc0",
+    "offset": 7756992,
+    "size": 112,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?Step@SampleBufferLoader@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::Step",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?Init@SampleBufferLoader@@AAEXXZ": {
+        "va": 285628704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateAttackBuffer@SampleBufferLoader@@AAEXXZ": {
+        "va": 285628976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WriteAttackBuffer@SampleBufferLoader@@AAEXXZ": {
+        "va": 285629280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateLoopBuffer@SampleBufferLoader@@AAEXXZ": {
+        "va": 285629744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WriteLoopBuffer@SampleBufferLoader@@AAEXXZ": {
+        "va": 285629360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Release@SampleBufferLoader@@AAEXXZ": {
+        "va": 285629456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "bee56bbb8e09fc47fa660e5c4b23ea10b85e59361dd557c0cb77c90c57785cd0",
+      "inputs_sha256": "f9b0bf3edaca08b1d81d36d783ff2d8f7169fa002f8e26d887975afde50cd6f1"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-create-loop-buffer-765d30",
+    "offset": 7757104,
+    "size": 247,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?CreateLoopBuffer@SampleBufferLoader@@AAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::CreateLoopBuffer",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??2DSBufferEx@@SAPAXI@Z": {
+        "va": 277877888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0DSBufferEx@@QAE@XZ": {
+        "va": 285597696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0EJ@DPAHAAHI@m_lpDSObject8?9?$DOCreateSoundBuffer@": {
+        "va": 286746096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckDirectSoundResult@@YAHJPBD@Z": {
+        "va": 285627776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsEAXSupported@RDSound3D@@SAHXZ": {
+        "va": 285548912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetBuffer@DSBufferEx@@QAEHPAUIDirectSoundBuffer@@HH@Z": {
+        "va": 285598336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BeginWrite@DSBufferEx@@QAEPAVAsyncBufferWrite@@PBEK@Z": {
+        "va": 285598240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Step@SampleBufferLoader@@QAEXXZ": {
+        "va": 285629632,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "d429f5016f25d48383ec630fa38d4ed2512e273c4c3b5325d601ca7d88085d71",
+      "inputs_sha256": "ebebc8061f30e631f62cd4ad19b487453fae58d2cdeb4fb2573e815bc3f3971c"
+    }
+  },
+  {
+    "id": "sample-buffer-loader-cancel-765e30",
+    "offset": 7757360,
+    "size": 12,
+    "inputs": [
+      "src/campaign/lib/dare/sample_buffer_loader.cpp",
+      "src/campaign/lib/dare/sample_loader.h",
+      "src/campaign/lib/dare/rdsound3d.h",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/linked_list.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h",
+      "src/campaign/lib/dare/sound_list.h",
+      "src/campaign/lib/dare/voice_param.h",
+      "src/campaign/lib/dare/voice_pool.h",
+      "src/campaign/lib/dare/direct_sound_error.h"
+    ],
+    "rebuilt_symbol": "?Cancel@SampleBufferLoader@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/sample_buffer_loader_71g.obj src/campaign/lib/dare/sample_buffer_loader.cpp",
+    "identification": "SampleBufferLoader::Cancel",
+    "system_headers": {
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?Release@SampleBufferLoader@@AAEXXZ": {
+        "va": 285629456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "ffec60ea5d00bafa2ee36a1f092f82389701dc3ba4c3de1aa60aa6db71b62f62",
+      "inputs_sha256": "02bff62fd6ae4aa10047187615daea15121c875d72d74d809222df72214238b0"
+    }
+  },
+  {
     "id": "release-route-twin-765e40",
     "size": 11,
     "offset": 7757376,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1826,7 +2891,7 @@
     "identification": "Complete indexed Campaign function RVA 0x765e40. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "3bbefdce240b51259f4aaf6e43909c25639f6c2b7a3bbb48966ba1935a8b2a25",
-      "inputs_sha256": "ce161465cf67458124ff71f3e8b715065d506a31984b6372ccde7f01297dc2d1"
+      "inputs_sha256": "4c3efabed005095d0f7a7c857ee89e7d41fe03a713c32608517cffa99d7ebc52"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -1843,7 +2908,7 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -1859,7 +2924,7 @@
     "identification": "Direct call at RVA 0x761060 in the independently delineated function at RVA 0x761050. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "e7e59d174ec0550dadf26124ceccb93bdc6e119e48cfdf18671d6a8396a9f47d",
-      "inputs_sha256": "b123ac22d441b9aef1e69088fbe01d4036e7d33632c6e68b63abdf01ed7acd60"
+      "inputs_sha256": "0587d1fd373b01b837df66065249140bd2fb32d4af201ab5be5de6a1aa6c16e9"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2474,7 +3539,7 @@
     "offset": 7762240,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2490,7 +3555,7 @@
     "identification": "Complete indexed Campaign function RVA 0x767140. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "5c36c67b282484349b59bd483636981bd570f86d59a03cf8c235f53f4703a4f3",
-      "inputs_sha256": "92947635e4c38750df358cb1097927f936d8cc5d0891aee2258fc06451f46b36"
+      "inputs_sha256": "37ec0b4916d79009b0ce8c280e65161c842fe5c672fda7e8d232cfcb5e02c05a"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2507,7 +3572,7 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2523,7 +3588,7 @@
     "identification": "Direct call at RVA 0x7661a0 in the independently delineated function at RVA 0x766190. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "5ae4b7b16fdb84a312c5cde1b0623913c0735ba4ff595bfbde4dd74f5bbd499a",
-      "inputs_sha256": "453218099ac7b6ea9a8c575e97b43975b716f9a172223618faddab59356628cb"
+      "inputs_sha256": "a0cea4e666c0a40fe5b01fcb9a962f3e2b810284bf4423b510ee462c3ab9a9a2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -2982,7 +4047,7 @@
     "offset": 7764480,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -2998,7 +4063,7 @@
     "identification": "Complete indexed Campaign function RVA 0x767a00. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "33dec47d4854af9aa55abd60a0a50a9ac0438f99b5eced37e4c122de77c3a845",
-      "inputs_sha256": "2c106a732f46f89c3e8bff62eaced892bde213c96349a6332db36cc53c28b5e0"
+      "inputs_sha256": "4eb395256f13ef77ac096964b3d56ed6a02b5e9ff20a443ed60c8d630e6885a2"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -3015,7 +4080,7 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -3031,7 +4096,7 @@
     "identification": "Direct call at RVA 0x761c3c in the independently delineated function at RVA 0x761bf0. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "559f0c355414bf0de8698804ac1c52e9f5a0779349f22ec2b04c2fd703534a2a",
-      "inputs_sha256": "d33147d959dfa1e639c3897cb4a1cee4b1bdf64a0e0659d4e14973caed4e3cf1"
+      "inputs_sha256": "50c3170e6252c8c02a844ba4145417d12d2b642fb40f9cc98767b9b84967d1b3"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5775,7 +6840,7 @@
     "offset": 7796640,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5791,7 +6856,7 @@
     "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
     "match": {
       "bytes_sha256": "091539f772ed7ead3337d13907fcab671b9fd03bbed4c43c1916c71997157805",
-      "inputs_sha256": "b009d3539fe05d11c27d4b2d1ac662db3a2dd19683d8c53c1696d0c3b0da5c8d"
+      "inputs_sha256": "832d71f6396e35bd1944306f5a2a7624455584fafecb455b493524399d003ee6"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
@@ -5808,7 +6873,7 @@
     "size": 11,
     "inputs": [
       "src/campaign/lib/dare/release_routes.cpp",
-      "src/campaign/core/containers.h",
+      "src/campaign/core/containers_partial.h",
       "src/unreal_math.h",
       "src/unreal_types.h"
     ],
@@ -5824,7 +6889,7 @@
     "identification": "Direct call at RVA 0x767170 in the independently delineated function at RVA 0x767160. Forwards the allocation pointer to the campaign engine heap.",
     "match": {
       "bytes_sha256": "4ec0068be3abf7ac2132e07c54499337be802fe3df29a4ea15e0ff2d1a1df5e7",
-      "inputs_sha256": "907b03eec9746b8d8ce6cbd5dfcfb04f8e41b3ed297c1e211552bdc229388da1"
+      "inputs_sha256": "285b0dc7b43bd36348bda273b763aa852670538d6d306b5833a2624bfe4ef345"
     },
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
