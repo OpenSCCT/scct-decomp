@@ -18,6 +18,9 @@ public:
     virtual void Execute();
     virtual int GetType() const { return ACTION_GotoFrame; }
 
+    AreaLink &GetLink() { return link; }
+    void SetFrame(int value) { frame = value; }
+
     AreaLink link;
     int frame;
 };
@@ -31,6 +34,8 @@ public:
     virtual void Execute();
     virtual int GetType() const { return ACTION_Continue; }
 
+    AreaLink &GetLink() { return link; }
+
     AreaLink link;
 };
 
@@ -42,6 +47,8 @@ public:
     virtual void Accept(Visitor &visitor) { visitor.VisitStopAction(*this); }
     virtual void Execute();
     virtual int GetType() const { return ACTION_Stop; }
+
+    AreaLink &GetLink() { return link; }
 
     AreaLink link;
 };
@@ -55,6 +62,10 @@ public:
     virtual void Accept(Visitor &visitor);
     virtual void Execute();
     virtual int GetType() const;
+
+    AreaLink &GetLink() { return link; }
+    void SetTopLevel(bool value) { topLevel = value; }
+    void SetPriority(unsigned char value) { priority = value; }
 
     AreaLink link;
     bool topLevel;
@@ -70,6 +81,8 @@ public:
     virtual void Accept(Visitor &visitor);
     virtual void Execute();
     virtual int GetType() const;
+
+    void SetMaxPriority(unsigned char value) { maxPriority = value; }
 
     unsigned char maxPriority;
 };

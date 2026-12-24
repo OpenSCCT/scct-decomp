@@ -36,6 +36,10 @@ public:
 
     bool IsMasked() const { return maskCharacter != 0; }
 
+    AreaLink &GetBackground() { return background; }
+    AreaLink &GetCaret() { return caret; }
+    void SetLimit(unsigned short value) { limit = value; }
+
     // The first text of the background area shows what is typed.
     Child *FindLabel() const;
     // Gives the cursor the size and the font of the label.

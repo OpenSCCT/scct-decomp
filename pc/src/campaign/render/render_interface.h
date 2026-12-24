@@ -5,6 +5,7 @@
 #include "../math/core_math.h"
 
 class FRenderTarget;
+class FIndexBuffer;
 class FVertexStream;
 class USCX_ALL_unlit_material;
 class USCX_BSP_basic_material;
@@ -48,61 +49,139 @@ struct FMaterialPass {
     INT State;                  // 0x18: 0 the default look, 1 switched off, 2 damaged
 };
 
-// Its functions carry the names of the Versus twin where the code agrees, the others are invented.
+// Two materials or numbers and how far the change from one to the other has come. The name is invented.
+struct FRenderBlend {
+    INT First;
+    INT Second;
+    FLOAT Alpha;
+    INT unk_c;
+    INT unk_10;
+
+    FRenderBlend() : Alpha(0.f)
+    {
+        Second = First = 0;
+        unk_10 = unk_c = 0;
+    }
+};
+
+// Its functions carry the names of the Versus twin where the code agrees, the others are invented. 0x1a4 bytes (table
+// 0x110cc3a8).
 class FRenderInterface {
 public:
-    virtual void PushState();                                       // 0
-    virtual void PopState();                                        // 1
-    virtual UBOOL SetRenderTarget(FRenderTarget *RenderTarget);     // 2
-    virtual void SetViewport(INT X, INT Y, INT Width, INT Height);  // 3
-    virtual void VirtualSlot4(INT, INT, INT, INT);                  // 4
-    virtual void VirtualSlot5(INT, INT, INT, INT, INT, INT);        // 5
-    virtual void VirtualSlot6(INT, INT);
-    virtual void VirtualSlot7(INT, INT);
-    virtual void VirtualSlot8(INT, INT, INT);
-    virtual void VirtualSlot9(INT);
-    virtual void VirtualSlot10(INT);
-    virtual void VirtualSlot11(INT, INT, INT, INT, INT, INT);
-    virtual void VirtualSlot12(INT, INT, INT, INT, INT, INT);
-    virtual void SetTransform(INT Type, const FMatrix &Matrix, FLOAT, FLOAT);   // 13
-    virtual void VirtualSlot14(INT, INT, INT, INT);
-    virtual INT SetDynamicStream(FVertexStream *Stream, INT, INT);  // 15: returns the first vertex
-    virtual void DrawPrimitive(INT Type, INT FirstVertex, INT Count);   // 16
-    virtual void VirtualSlot17(INT, INT, INT, INT, INT);
-    virtual void VirtualSlot18(INT);
-    virtual void VirtualSlot19(INT);
+    INT      unk_4;
+    INT      unk_8;                 // 1 at first
+    FMatrix  unk_c;
+    INT      PassType;              // 0x4c: 1 at first
+    INT      PassKind;              // 0x50: the FMaterialPass::Kind of the pass; 1 depth, 0xb state; unproved
+    INT      PassIndex;             // 0x54
+    FMatrix  unk_58;
+    FMatrix  unk_98;
+    FMatrix  unk_d8;
+    void    *unk_118;
+    FPlane   unk_11c;
+    INT      unk_12c;
+    INT      unk_130;
+    INT      unk_134;
+    INT      unk_138;
+    bool     bMirrored;             // 0x13c
+    INT      unk_140;
+    INT      unk_144;
+    INT      unk_148;
+    FRenderBlend unk_14c;
+    FRenderBlend unk_160;
+    FVector  unk_174;
+    FVector  unk_180;
+    FLOAT    unk_18c;
+    INT      unk_190;
+    INT      unk_194;
+    INT      unk_198;
+    INT      unk_19c;
+    bool     unk_1a0;
+
+    FRenderInterface();                                             // 0x1c4250
+
+    void SetMirrored(bool Mirrored);                                // 0x1c4130
+
+    virtual void PushState() = 0;                                   // 0
+    virtual void PopState() = 0;                                    // 1
+    virtual void SetRenderTarget(FRenderTarget *RenderTarget) = 0;  // 2
+    virtual void SetViewport(INT X, INT Y, INT Width, INT Height) = 0;          // 3
+    virtual void GetViewport(INT &X, INT &Y, INT &Width, INT &Height) = 0;      // 4
+    virtual void Clear(UBOOL UseColor, FColor Color, UBOOL UseDepth, FLOAT Depth, UBOOL UseStencil,
+                       DWORD Stencil) = 0;                           // 5
+    virtual void VirtualSlot6(INT, INT) = 0;
+    virtual void VirtualSlot7(INT, INT) = 0;
+    virtual void VirtualSlot8(INT, INT, INT) = 0;
+    virtual bool VirtualSlot9(DWORD &Value) = 0;                    // 9
+    virtual void SetCullMode(INT Mode) = 0;                         // 10
+    virtual void SetFog(UBOOL Enable, FLOAT Start, FLOAT End, BYTE unused_1, FColor Color, BYTE unused_2) = 0;     // 11
+    virtual void GetFog(UBOOL &Enable, FLOAT &Start, FLOAT &End, BYTE &unused_1, FColor &Color, BYTE &unused_2) = 0;  // 12
+    virtual void SetTransform(INT Type, const FMatrix &Matrix, FLOAT, FLOAT) = 0;           // 13
+    virtual void SetVertexStreams(FVertexStream **Streams, DWORD Count, FIndexBuffer *IndexBuffer,
+                                  INT BaseVertexIndex) = 0;         // 14
+    // 15: returns the first index, without an index buffer the first vertex
+    virtual INT SetDynamicStream(FVertexStream *Stream, FIndexBuffer *IndexBuffer, bool bDynamicIndices) = 0;
+    virtual void DrawPrimitive(INT Type, INT FirstVertex, INT Count) = 0;       // 16
+    virtual void DrawIndexedPrimitive(INT Type, INT FirstIndex, INT Count, INT MinIndex, INT MaxIndex) = 0;   // 17
+    virtual void SetMirroredView(bool Mirrored) = 0;                // 18
+    virtual void SetStencilMode(INT Mode) = 0;                      // 19
 
     // 41 down to 20: the shader for the first pass of a material
-    virtual void SetMaterial(USCX_basic_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_canvas_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_combine_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_depth_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_decal_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_eev_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_glass_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_glow_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_gui_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_particle_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_rain_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_reflection_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_skin_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_state_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_thermalvision_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_unlit_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_volumetric_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_water_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_ALL_unlit_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_BSP_basic_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_CHR_basic_material *Material, FMaterialPass *Pass);
-    virtual void SetMaterial(USCX_STM_basic_material *Material, FMaterialPass *Pass);
+    virtual void SetMaterial(USCX_basic_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_canvas_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_combine_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_depth_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_decal_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_eev_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_glass_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_glow_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_gui_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_particle_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_rain_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_reflection_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_skin_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_state_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_thermalvision_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_unlit_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_volumetric_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_water_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_ALL_unlit_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_BSP_basic_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_CHR_basic_material *Material, FMaterialPass *Pass) {}
+    virtual void SetMaterial(USCX_STM_basic_material *Material, FMaterialPass *Pass) {}
 
     // 46 down to 42: the second pass, for the materials that have one
-    virtual bool SetSecondPass(USCX_basic_material *Material, FMaterialPass *Pass);
-    virtual bool SetSecondPass(USCX_glass_material *Material, FMaterialPass *Pass);
-    virtual bool SetSecondPass(USCX_glow_material *Material, FMaterialPass *Pass);
-    virtual bool SetSecondPass(USCX_particle_material *Material, FMaterialPass *Pass);  // class unproved
-    virtual bool SetSecondPass(USCX_reflection_material *Material, FMaterialPass *Pass);
-    virtual void SetThirdPass(USCX_basic_material *Material, FMaterialPass *Pass);      // 47
+    virtual bool SetSecondPass(USCX_basic_material *Material, FMaterialPass *Pass) = 0;
+    virtual bool SetSecondPass(USCX_glass_material *Material, FMaterialPass *Pass) = 0;
+    virtual bool SetSecondPass(USCX_glow_material *Material, FMaterialPass *Pass) = 0;
+    virtual bool SetSecondPass(USCX_particle_material *Material, FMaterialPass *Pass) = 0;  // class unproved
+    virtual bool SetSecondPass(USCX_reflection_material *Material, FMaterialPass *Pass) = 0;
+    virtual void SetThirdPass(USCX_basic_material *Material, FMaterialPass *Pass) {}      // 47
+
+    virtual void VirtualSlot48(INT, INT, INT, INT, INT, INT);       // 0x1c4420
+    virtual void VirtualSlot49(INT, INT) {}
+    virtual void VirtualSlot50(INT, INT) {}
+    virtual void VirtualSlot51(INT, INT) {}
+    virtual void VirtualSlot52(INT) {}
+    virtual void VirtualSlot53(INT) {}
+    virtual void VirtualSlot54(INT, INT) {}
+    virtual void VirtualSlot55(INT, INT, INT, INT) {}
+    virtual void SetVertexShaderMatrices(const FLOAT *Values, INT Count) = 0;   // 56: from constant 0x24, three rows each
+    virtual INT VirtualSlot57(INT) { return 0; }
+    virtual void SetPassIndex(INT Index) { PassIndex = Index; }                 // 58
+    virtual void VirtualSlot59(const FMatrix &Matrix) { unk_58 = Matrix; }
+    virtual void VirtualSlot60(const FMatrix &Matrix) { unk_d8 = Matrix; }
+    virtual void VirtualSlot61(const FMatrix &Matrix) { unk_98 = Matrix; }
+    virtual void VirtualSlot62(void *Value) { unk_118 = Value; }
+    virtual void VirtualSlot63() {}
+    virtual void VirtualSlot64(const FPlane &Value) { unk_11c = Value; }
+    virtual void VirtualSlot65(INT Value) { unk_12c = Value; }
+    virtual void VirtualSlot66(INT) = 0;
+    virtual void VirtualSlot67() = 0;
+    virtual void SetPassKind(INT Kind) { PassKind = Kind; }                     // 68
+    virtual void SetPointSize(FLOAT Size) = 0;                                  // 69
+    virtual void VirtualSlot70(INT Value) = 0;
+    virtual INT VirtualSlot71() = 0;
 };
 
 #endif // CAMPAIGN_RENDER_RENDER_INTERFACE_H

@@ -182,6 +182,8 @@ public:
     INT GetNextGoalID();  // 0x2d8a20; the name is invented
 
     // Functions of the class with an address. Parameters come from the script natives that call them.
+    // 0x2d87e0
+    AEPawn *GetFinalApproachNPC(APawn *Enemy);
     // 0x2d8890
     FVector GetNPCLastKnownLoc(APawn *Enemy);
     // 0x2dd080

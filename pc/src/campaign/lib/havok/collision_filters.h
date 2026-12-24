@@ -7,7 +7,10 @@
 #include "hk_array.h"
 #include "hk_serializable.h"
 
+class hkCollisionBody;
+class hkCollisionInput;
 class hkEntity;
+class hkShapeCollection;
 
 // The four questions that the library asks a filter, each for another way to find a pair.
 class hkCollidablePairFilter {
@@ -17,8 +20,9 @@ public:
 
 class hkShapeCollectionFilter {
 public:
-    virtual hkBool isCollisionEnabled(
-        const void* input, const void* a, const void* b, int key) const = 0;
+    virtual hkBool isCollisionEnabled(const hkCollisionInput& input, const hkCollisionBody& a,
+                                      const hkCollisionBody& b, const hkShapeCollection& collection,
+                                      int key) const = 0;
 };
 
 class hkRayShapeCollectionFilter {
@@ -47,7 +51,9 @@ public:
     virtual ~hkCollisionFilterList();
     virtual const hkClass* getClass() const;
     virtual hkBool isCollisionEnabled(const void* a, const void* b) const;
-    virtual hkBool isCollisionEnabled(const void* input, const void* a, const void* b, int key) const;
+    virtual hkBool isCollisionEnabled(const hkCollisionInput& input, const hkCollisionBody& a,
+                                      const hkCollisionBody& b, const hkShapeCollection& collection,
+                                      int key) const;
     virtual hkBool isCollisionEnabled(const void* input, const void* shape, int key) const;
 
     void addFilter(hkCollisionFilter* filter); // 0x8b180
@@ -71,7 +77,9 @@ public:
     virtual ~hkPairwiseCollisionFilter();
     virtual const hkClass* getClass() const;
     virtual hkBool isCollisionEnabled(const void* a, const void* b) const;
-    virtual hkBool isCollisionEnabled(const void* input, const void* a, const void* b, int key) const;
+    virtual hkBool isCollisionEnabled(const hkCollisionInput& input, const hkCollisionBody& a,
+                                      const hkCollisionBody& b, const hkShapeCollection& collection,
+                                      int key) const;
     virtual hkBool isCollisionEnabled(const void* input, const void* shape, int key) const;
 
     void disableCollisionsBetween(hkEntity* a, hkEntity* b); // 0x571400
@@ -89,7 +97,9 @@ public:
     virtual ~hkGroupCollisionFilter();
     virtual const hkClass* getClass() const;
     virtual hkBool isCollisionEnabled(const void* a, const void* b) const;
-    virtual hkBool isCollisionEnabled(const void* input, const void* a, const void* b, int key) const;
+    virtual hkBool isCollisionEnabled(const hkCollisionInput& input, const hkCollisionBody& a,
+                                      const hkCollisionBody& b, const hkShapeCollection& collection,
+                                      int key) const;
     virtual hkBool isCollisionEnabled(const void* input, const void* shape, int key) const;
 
     void enableCollisionGroups(unsigned int groupsA, unsigned int groupsB);  // 0x57bf80

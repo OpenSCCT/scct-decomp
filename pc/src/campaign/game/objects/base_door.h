@@ -152,18 +152,17 @@ public:
     virtual void OpenerChanged(UBOOL bFrontOpener);  // 183
     virtual void Close(AEPawn *pawn);  // 184
     virtual void ForceStatus(const eDoorStatus &status, const eDoorSide &side = eSide_None);  // 185
-    virtual void ResetStatus();  // 186
-    virtual FRotator GetOpenedRotation(const eDoorSide &side);  // 187
-    virtual void DoOpen();  // 188
-    virtual void DoClose();  // 189
-    virtual void FinishedClosing();  // 190
-    virtual AEInteractObject *GetInteraction(APawn *pawn);  // 191
+    virtual FRotator GetOpenedRotation(const eDoorSide &side);  // 186
+    virtual void DoOpen();  // 187
+    virtual void DoClose();  // 188
+    virtual void FinishedClosing();  // 189
+    virtual AEInteractObject *GetInteraction(APawn *pawn);  // 190
     virtual void GetActions(APawn *pawn, stDoorAction &op, stDoorAction &st, stDoorAction &ba,
-        stDoorAction &br, stDoorAction &cl, stDoorAction &pi, stDoorAction &opt) {}  // 192
-    virtual void Toggle(UBOOL b);  // 193
-    virtual void OpenerTrigger(AEDoorOpener *other, APawn *instigator);  // 194
-    virtual UBOOL CanDoTrigger(AActor *other, APawn *instigator);  // 195
-    virtual UBOOL CanGetInteraction(APawn *pawn);  // 196
+        stDoorAction &br, stDoorAction &cl, stDoorAction &pi, stDoorAction &opt) {}  // 191
+    virtual void Toggle(UBOOL b);  // 192
+    virtual void OpenerTrigger(AEDoorOpener *other, APawn *instigator);  // 193
+    virtual UBOOL CanDoTrigger(AActor *other, APawn *instigator);  // 194
+    virtual UBOOL CanGetInteraction(APawn *pawn);  // 195
 
     void physMovingBrush(FLOAT DeltaTime);
     void InterpolateTo(eInterpolateTo it);

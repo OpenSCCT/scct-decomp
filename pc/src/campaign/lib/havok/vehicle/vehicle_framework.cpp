@@ -47,7 +47,7 @@ void hkVehicleFramework::updateSkidMarks(const hkVector4& offset)
         m_vehicle->m_chassis->m_rightAxis);
     for (int i = 0; i < numWheels; ++i) {
         const hkWheelsComponent* wheels = m_vehicle->m_wheels;
-        const hkWheelsComponent::Wheel& wheel = wheels->m_wheels[i];
+        const hkWheelsComponent::Wheel& wheel = wheels->getWheel(i);
         hkReal strength = wheel.m_skidEnergy - m_minSkidmarkEnergy;
         if (strength > 0.0f) {
             strength = strength / (m_maxSkidmarkEnergy - m_minSkidmarkEnergy) * maxStrength;
@@ -81,7 +81,7 @@ void hkVehicleFramework::getSkidMarks(int wheel, SkidMark* marks) const
     const hkWheelSkidMarks& skidMarks = m_skidMarks.m_wheels[wheel];
     int numPoints = skidMarks.m_numPoints;
     for (int i = 0; i < numPoints; ++i) {
-        const hkSkidMarkPoint& point = skidMarks.m_points[(skidMarks.m_nextPoint + i) % skidMarks.m_numPoints];
+        const hkSkidMarkPoint& point = skidMarks.getPoint(i);
         marks[i].m_left = point.m_left;
         marks[i].m_right = point.m_right;
     }

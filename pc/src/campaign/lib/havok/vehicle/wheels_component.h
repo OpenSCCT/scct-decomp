@@ -69,6 +69,7 @@ public:
 
     virtual const hkClass* getClass() const;
 
+    const Wheel& getWheel(int i) const { return m_wheels[i]; }
     void getCinfo(Cinfo& cinfo) const;
     void updateFromCinfo(const Cinfo& cinfo);
     void reinitialize(const Cinfo& cinfo);
@@ -100,6 +101,7 @@ public:
 
     virtual const hkClass* getClass() const;
 
+    const Wheel& getWheel(int i) const { return m_wheels[i]; }
     void getCinfo(Cinfo& cinfo) const;
     void updateFromCinfo(const Cinfo& cinfo);
     void reinitialize(const Cinfo& cinfo);

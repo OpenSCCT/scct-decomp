@@ -61,7 +61,7 @@ hkReal hkDefaultTransmission::getRPM() const
     const hkReal revolutionsPerMinute = 9.549296379f;
     hkReal rpm = 0.0f;
     for (int i = 0; i < wheels->m_numWheels; ++i) {
-        hkReal wheelRPM = wheels->m_wheels[i].m_spinVelocity * revolutionsPerMinute;
+        hkReal wheelRPM = wheels->getWheel(i).m_spinVelocity * revolutionsPerMinute;
         rpm += wheelRPM * m_wheelsTorqueRatio[i];
     }
     return rpm * getCurrentRatio();

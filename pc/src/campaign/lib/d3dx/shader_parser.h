@@ -201,12 +201,37 @@ enum Intrinsic {
     INTRINSIC_COLOR_TO_BYTES
 };
 
+// One parameter of an intrinsic function, or its name and result. A class or a base number says
+// which parameters must agree; Classes and Bases list what is allowed and end in CLASS_COUNT or
+// BASE_COUNT. A negative number of rows or columns is the complement of a shared size.
+struct ShaderIntrinsicParameter {
+    const char *Name;
+    int Usage;
+    int ClassIndex;
+    const int *Classes;
+    int BaseIndex;
+    const int *Bases;
+    int Rows;
+    int Columns;
+};
+struct ShaderIntrinsic {
+    int Id;
+    ShaderIntrinsicParameter Parameters[5];
+};
+extern const ShaderIntrinsic Intrinsics[78];                                        // 0x11167dc8
+
 class CShaderParser;
+
+class CShaderComment;
+struct ShaderConstantInfo;
 
 // Finds what a name of the shader stands for while an asm block is read (0x6b44cf).
 class CShaderNameLookup {
 public:
     CShaderNameLookup(CShaderParser *parser, CNodeScope *scope);
+    int FindConstant(const ShaderToken *token, const char *name, unsigned int *count);  // 0x6b4596
+    int AddConstant(CShaderComment *comment, ShaderConstantInfo *info, const char *name,
+        unsigned int index, unsigned int version);                                  // 0x6b474d
 
     CShaderParser *Parser;
     CNodeScope *Scope;

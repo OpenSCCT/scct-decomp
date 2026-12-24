@@ -466,6 +466,8 @@ public:
     void LockTriangle(INT TriangleIdx);
     // 0x29e490
     void SelectEnemy(AActor *Enemy, UBOOL a, UBOOL b);
+    // 0x2a26b0
+    void UnlockDoor(UBOOL bUnknown);
     // 0x2a6180
     void UpdateEnemy(AActor *Enemy, UBOOL a, UBOOL b, UBOOL c, UBOOL d);
     // 0x2a9cf0
@@ -699,6 +701,10 @@ public:
         ProcessEvent(FindFunctionChecked(ECHELON_ThrowGrenade), &Parms);
         return Parms.ReturnValue;
     }
+
+    // Methods that retail has only inside its script natives, whose names they carry.
+    UBOOL CanIBeStand();
+    UBOOL ShouldCloseDoor(AEBaseDoor *Door);
 
     DECLARE_LAZY_CLASS_IN(AEAIController, L"Echelon")
 };

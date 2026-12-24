@@ -170,7 +170,7 @@ private:
             new (&data[i]) T;
         }
     }
-    static void destroy(T* data, int numElements)
+    void destroy(T* data, int numElements)
     {
         for (int i = 0; i < numElements; ++i) {
             data[i].~T();

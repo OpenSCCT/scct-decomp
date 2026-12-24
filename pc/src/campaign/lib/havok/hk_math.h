@@ -83,6 +83,14 @@ public:
         z = a.z + b.z;
         w = a.w + b.w;
     }
+    // The sum of the coordinates; the fourth number is that of the first vector.
+    void setAdd3(const hkVector4& a, const hkVector4& b)
+    {
+        x = a.x + b.x;
+        y = a.y + b.y;
+        z = a.z + b.z;
+        w = a.w;
+    }
     void setSub(const hkVector4& a, const hkVector4& b)
     {
         x = a.x - b.x;
@@ -135,6 +143,7 @@ public:
     // Turns a direction. The first one is a call in retail (0x56ee10), the second one stands inside its callers.
     void setRotated(const hkRotation& rotation, const hkVector4& direction);
     void setRotatedInline(const hkRotation& rotation, const hkVector4& direction);
+    void setProductColumn(const hkRotation& rotation, const hkVector4& direction);
     hkReal lengthSquared3() const { return x * x + y * y + z * z; }
     void setMul(hkReal s)
     {
@@ -183,6 +192,19 @@ public:
         bool lessZ = z < other.z;
         bool lessW = w < other.w;
         return lessX * 8 | lessY * 4 | lessZ * 2 | lessW;
+    }
+    // One divided by the length; 0 for a zero vector.
+    hkReal inverseLength3() const
+    {
+        hkReal lengthSquared = lengthSquared3();
+        return lengthSquared != 0.0f ? 1.0f / (hkReal)sqrt(lengthSquared) : 0.0f;
+    }
+    // Makes the length 1 and returns what it was.
+    __forceinline hkReal normalizeWithLength3()
+    {
+        hkReal length = length3();
+        setMul(1.0f / length);
+        return length;
     }
     hkReal length3() const { return (hkReal)sqrt(lengthSquared3()); }
     // Some vector at a right angle to this one, of another length.
@@ -249,22 +271,39 @@ public:
     hkReal length4() const { return (hkReal)sqrt(dot4(*this)); }
     hkReal sum3() const { return x + y + z; }
     // Whether no coordinate differs by more than the tolerance.
-    bool equals3(const hkVector4& other, hkReal tolerance) const
+    __forceinline bool equals3(const hkVector4& other, hkReal tolerance) const
     {
         hkVector4 difference;
         difference.setSub(*this, other);
         difference.setAbs(difference);
-        int larger = (tolerance < difference.x ? -8 : 0) | ((int)(tolerance < difference.y) << 2)
-            | ((int)(tolerance < difference.z) << 1) | (int)(tolerance < difference.w);
-        return (larger & 0xe) == 0;
+        bool largerX = tolerance < difference.x;
+        bool largerY = tolerance < difference.y;
+        bool largerZ = tolerance < difference.z;
+        bool largerW = tolerance < difference.w;
+        return (((largerX * -8) | (largerY * 4) | (largerZ * 2) | largerW) & 0xe) == 0;
     }
     // Turns a direction the other way round, inside its callers.
+    // Does no number differ from the other one by more than tolerance (0x598bc0)?
+    __forceinline hkBool equals4(const hkVector4& other, hkReal tolerance) const
+    {
+        hkVector4 difference;
+        difference.setSub(*this, other);
+        difference.setAbs(difference);
+        bool largerX = tolerance < difference.x;
+        bool largerY = tolerance < difference.y;
+        bool largerZ = tolerance < difference.z;
+        bool largerW = tolerance < difference.w;
+        return (largerX * 8 | largerY * 4 | largerZ * 2 | largerW) == 0;
+    }
     void setInverseRotatedInline(const hkRotation& rotation, const hkVector4& direction);
     // Whether the numbers are numbers.
     hkBool isOk3() const;                         // 0x56ec60
     hkBool isOk4() const;                         // 0x56eca0
     hkBool isNormalized3(hkReal tolerance) const; // 0x56ece0
 };
+
+// 0x1131be30: four zeros. The name is invented.
+extern hkVector4 hkZeroVector;
 
 // 0x111cf450: the unit vectors.
 extern hkVector4 hkUnitVectors[4];
@@ -340,6 +379,12 @@ public:
         m_column1(1) = b;
         m_column2(2) = c;
     }
+    void setRows(const hkVector4& a, const hkVector4& b, const hkVector4& c)
+    {
+        m_column0.set(a(0), b(0), c(0));
+        m_column1.set(a(1), b(1), c(1));
+        m_column2.set(a(2), b(2), c(2));
+    }
     hkReal getDeterminant() const
     {
         hkVector4 cross;
@@ -378,6 +423,19 @@ public:
 
 __forceinline void hkVector4::setRotatedInline(const hkRotation& rotation, const hkVector4& direction)
 {
+    hkReal dx = direction(0);
+    hkReal dy = direction(1);
+    hkReal dz = direction(2);
+    x = dx * rotation.m_column0.x + dy * rotation.m_column1.x + dz * rotation.m_column2.x;
+    y = dx * rotation.m_column0.y + dy * rotation.m_column1.y + dz * rotation.m_column2.y;
+    z = dx * rotation.m_column0.z + dy * rotation.m_column1.z + dz * rotation.m_column2.z;
+    (*this)(3) = 0.0f;
+}
+
+// A column of a product of two rotations. It is setRotatedInline with the columns named first, which retail shows by
+// the order of its sums.
+__forceinline void hkVector4::setProductColumn(const hkRotation& rotation, const hkVector4& direction)
+{
     const hkVector4& column0 = rotation.m_column0;
     const hkVector4& column1 = rotation.m_column1;
     const hkVector4& column2 = rotation.m_column2;
@@ -411,6 +469,10 @@ public:
     hkVector4 m_translation;
 
     hkTransform() {}
+    __forceinline hkTransform(const hkTransform& other)
+        : m_rotation(other.m_rotation), m_translation(other.m_translation)
+    {
+    }
     // Takes the numbers of another transform over; the name is invented.
     __forceinline void set(const hkTransform& other)
     {

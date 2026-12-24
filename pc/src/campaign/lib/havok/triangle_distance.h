@@ -17,6 +17,15 @@ public:
     hkReal m_inverseNormalLength;
 };
 
+// The edges and the normal of a triangle: what the agents for capsules keep.
+class hkTriangleEdgeCache {
+public:
+    // One divided by the length of the edges opposite to each corner, except for the order: 1-2, 2-0, 0-1.
+    hkReal m_inverseEdgeLength[3];
+    hkReal m_inverseNormalLength;
+    hkReal m_normalLength;
+};
+
 // The direction from the nearest point of the triangle to the point, and the distance.
 class hkTrianglePoint {
 public:
@@ -25,6 +34,7 @@ public:
 };
 
 void hkSetTriangleDistanceCache(const hkVector4* corners, hkTriangleDistanceCache& cache);
+void hkSetTriangleEdgeCache(const hkVector4* corners, hkTriangleEdgeCache& cache);
 
 // Returns 0 when the nearest point lies inside the triangle, 1 when it lies on an edge or a corner.
 int hkClosestPointOnTriangle(const hkVector4& point, const hkVector4* corners, const hkTriangleDistanceCache& cache,

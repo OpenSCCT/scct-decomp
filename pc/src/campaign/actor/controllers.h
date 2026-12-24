@@ -99,6 +99,9 @@ public:
     virtual void VirtualSlot174(INT, INT);  // 174: 0x946a0
     virtual void VirtualSlot175(INT);  // 175: 0x946b0
 
+    // Whether nothing hides Other from the controller's view. The name is an invented one of the Versus sources.
+    UBOOL LineOfSightTo(AActor *Other, UBOOL bUseLOSFlag);                   // 0x104410
+
     void execTestSearchPoint(FFrame &Stack, void *const Result);
     void execMoveToDestination(FFrame &Stack, void *const Result);
     void execPickAnyTarget(FFrame &Stack, void *const Result);
@@ -124,7 +127,9 @@ public:
     // Events that the scripts define.
     void eventDestroyed()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        if (IsProbing(NAME_Destroyed)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        }
     }
     void eventPreBeginPlay()
     {
@@ -136,8 +141,8 @@ public:
             FVector ShotDirection;
             FVector ReturnValue;
         } Parms;
-        Parms.ShotDirection = ShotDirection;
         Parms.ReturnValue = FVector(0, 0, 0);
+        Parms.ShotDirection = ShotDirection;
         ProcessEvent(FindFunctionChecked(ENGINE_AdjustTarget), &Parms);
         return Parms.ReturnValue;
     }
@@ -237,17 +242,21 @@ public:
     }
     void eventMayFall()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_MayFall), 0);
+        if (IsProbing(NAME_MayFall)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_MayFall), 0);
+        }
     }
     void eventAIHearSound(AActor *Actor, USound *S)
     {
-        struct {
-            AActor *Actor;
-            USound *S;
-        } Parms;
-        Parms.Actor = Actor;
-        Parms.S = S;
-        ProcessEvent(FindFunctionChecked(ENGINE_AIHearSound), &Parms);
+        if (IsProbing(NAME_AIHearSound)) {
+            struct {
+                AActor *Actor;
+                USound *S;
+            } Parms;
+            Parms.Actor = Actor;
+            Parms.S = S;
+            ProcessEvent(FindFunctionChecked(ENGINE_AIHearSound), &Parms);
+        }
     }
     void eventLongFall()
     {
@@ -259,9 +268,11 @@ public:
             APhysicsVolume *NewVolume;
             UBOOL ReturnValue;
         } Parms;
-        Parms.NewVolume = NewVolume;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(ENGINE_NotifyPhysicsVolumeChange), &Parms);
+        if (IsProbing(NAME_NotifyPhysicsVolumeChange)) {
+            Parms.NewVolume = NewVolume;
+            ProcessEvent(FindFunctionChecked(ENGINE_NotifyPhysicsVolumeChange), &Parms);
+        }
         return Parms.ReturnValue;
     }
     UBOOL eventNotifyLanded(FVector HitNormal, AActor *HitActor)
@@ -271,10 +282,12 @@ public:
             AActor *HitActor;
             UBOOL ReturnValue;
         } Parms;
-        Parms.HitNormal = HitNormal;
-        Parms.HitActor = HitActor;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(ENGINE_NotifyLanded), &Parms);
+        if (IsProbing(NAME_NotifyLanded)) {
+            Parms.HitNormal = HitNormal;
+            Parms.HitActor = HitActor;
+            ProcessEvent(FindFunctionChecked(ENGINE_NotifyLanded), &Parms);
+        }
         return Parms.ReturnValue;
     }
     UBOOL eventNotifyHitWall(FVector HitNormal, AActor *wall)
@@ -284,10 +297,12 @@ public:
             AActor *wall;
             UBOOL ReturnValue;
         } Parms;
-        Parms.HitNormal = HitNormal;
-        Parms.wall = wall;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(ENGINE_NotifyHitWall), &Parms);
+        if (IsProbing(NAME_NotifyHitWall)) {
+            Parms.HitNormal = HitNormal;
+            Parms.wall = wall;
+            ProcessEvent(FindFunctionChecked(ENGINE_NotifyHitWall), &Parms);
+        }
         return Parms.ReturnValue;
     }
     UBOOL eventNotifyBump(AActor *Other, INT Pill)
@@ -297,10 +312,12 @@ public:
             INT Pill;
             UBOOL ReturnValue;
         } Parms;
-        Parms.Other = Other;
-        Parms.Pill = Pill;
         Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(ENGINE_NotifyBump), &Parms);
+        if (IsProbing(NAME_NotifyBump)) {
+            Parms.Other = Other;
+            Parms.Pill = Pill;
+            ProcessEvent(FindFunctionChecked(ENGINE_NotifyBump), &Parms);
+        }
         return Parms.ReturnValue;
     }
     void eventNotifyHitMover(FVector HitNormal, AMover *wall)
@@ -329,25 +346,31 @@ public:
     }
     void eventHearNoise(FLOAT Loudness, AActor *NoiseMaker)
     {
-        struct {
-            FLOAT Loudness;
-            AActor *NoiseMaker;
-        } Parms;
-        Parms.Loudness = Loudness;
-        Parms.NoiseMaker = NoiseMaker;
-        ProcessEvent(FindFunctionChecked(ENGINE_HearNoise), &Parms);
+        if (IsProbing(NAME_HearNoise)) {
+            struct {
+                FLOAT Loudness;
+                AActor *NoiseMaker;
+            } Parms;
+            Parms.Loudness = Loudness;
+            Parms.NoiseMaker = NoiseMaker;
+            ProcessEvent(FindFunctionChecked(ENGINE_HearNoise), &Parms);
+        }
     }
     void eventSeePlayer(APawn *Seen)
     {
-        struct {
-            APawn *Seen;
-        } Parms;
-        Parms.Seen = Seen;
-        ProcessEvent(FindFunctionChecked(ENGINE_SeePlayer), &Parms);
+        if (IsProbing(NAME_SeePlayer)) {
+            struct {
+                APawn *Seen;
+            } Parms;
+            Parms.Seen = Seen;
+            ProcessEvent(FindFunctionChecked(ENGINE_SeePlayer), &Parms);
+        }
     }
     void eventEnemyNotVisible()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_EnemyNotVisible), 0);
+        if (IsProbing(NAME_EnemyNotVisible)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_EnemyNotVisible), 0);
+        }
     }
 
     DECLARE_LAZY_CLASS_IN(AController, L"Engine")
@@ -418,6 +441,8 @@ public:
     INT translateMagmaKeys;
     BYTE bStrafe;
     UEInteractionManager *IManager;
+
+    APlayerController *GetPeerEPC();
     AECoopInteractObject *shareInteraction;
     AECoopInteractObject *reviveInteraction;
     INT ShowFlags;
@@ -501,8 +526,8 @@ public:
             UBOOL bPause;
             UBOOL ReturnValue;
         } Parms;
-        Parms.bPause = bPause;
         Parms.ReturnValue = 0;
+        Parms.bPause = bPause;
         ProcessEvent(FindFunctionChecked(ENGINE_SetPause), &Parms);
         return Parms.ReturnValue;
     }
@@ -535,11 +560,11 @@ public:
             INT iKey;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.Key = Key;
         Parms.Action = Action;
         Parms.Delta = Delta;
         Parms.iKey = iKey;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ENGINE_KeyEvent), &Parms);
         return Parms.ReturnValue;
     }
@@ -549,18 +574,20 @@ public:
             UBOOL bPause;
             UBOOL ReturnValue;
         } Parms;
-        Parms.bPause = bPause;
         Parms.ReturnValue = 0;
+        Parms.bPause = bPause;
         ProcessEvent(FindFunctionChecked(ENGINE_GameFlowSetPause), &Parms);
         return Parms.ReturnValue;
     }
     void eventPlayerTick(FLOAT DeltaTime)
     {
-        struct {
-            FLOAT DeltaTime;
-        } Parms;
-        Parms.DeltaTime = DeltaTime;
-        ProcessEvent(FindFunctionChecked(ENGINE_PlayerTick), &Parms);
+        if (IsProbing(NAME_PlayerTick)) {
+            struct {
+                FLOAT DeltaTime;
+            } Parms;
+            Parms.DeltaTime = DeltaTime;
+            ProcessEvent(FindFunctionChecked(ENGINE_PlayerTick), &Parms);
+        }
     }
     void eventEnterViewSharing()
     {
@@ -604,9 +631,9 @@ public:
             UBOOL bPauseAllSounds;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.bPause = bPause;
         Parms.bPauseAllSounds = bPauseAllSounds;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ENGINE_PauseGame), &Parms);
         return Parms.ReturnValue;
     }
@@ -629,8 +656,8 @@ public:
             AEInteractObject *IntObj;
             UBOOL ReturnValue;
         } Parms;
-        Parms.IntObj = IntObj;
         Parms.ReturnValue = 0;
+        Parms.IntObj = IntObj;
         ProcessEvent(FindFunctionChecked(ENGINE_CanAddInteract), &Parms);
         return Parms.ReturnValue;
     }
@@ -663,7 +690,9 @@ public:
     }
     void eventDestroyed()
     {
-        ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        if (IsProbing(NAME_Destroyed)) {
+            ProcessEvent(FindFunctionChecked(ENGINE_Destroyed), 0);
+        }
     }
     void eventPlayerCalcView(AActor *&ViewActor, FVector &CameraLocation, FRotator &CameraRotation)
     {
@@ -682,6 +711,12 @@ public:
     }
 
     DECLARE_LAZY_CLASS_IN(APlayerController, L"Engine")
+};
+
+// Engine.Camera: 0x494 bytes, what a viewport of the editor looks through
+class ACamera : public APlayerController {
+public:
+    DECLARE_LAZY_CLASS_IN(ACamera, L"Engine")
 };
 
 #endif // CAMPAIGN_ACTOR_CONTROLLERS_H

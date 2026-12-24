@@ -25,7 +25,9 @@ enum StressSteps {
 
 // The numbers under which the interpreter polls the latent functions of a pattern. The names are invented.
 enum EPatternPoll {
+    EPATTERN_PollSleep = 384,
     EPATTERN_PollWaitForSound = 1333,
+    EPATTERN_PollWaitForGoal = 1414,
     EPATTERN_PollWaitForBark = 2234,
 };
 
@@ -306,6 +308,9 @@ public:
     void SendPatternEvent(FName PatternID, FName JumpLabel, UBOOL bUnknown);
     // 0x2976f0
     void AddCurrentBehaviorToTop(FName StateName, FName Label, FEAIEvent AIEvent, INT OwnerID);
+    // 0x298040
+    void Speak(FString Text, USound *SoundData, INT CharacterIndex, BYTE Event, FLOAT progression,
+        UBOOL bUnknown);
     // 0x299180
     void AddBehavior(FName StateName, FName Label, FEAIEvent AIEvent, INT OwnerID, UBOOL
         bInsertAfterCurrent);
@@ -477,6 +482,10 @@ public:
         Parms.Obj = Obj;
         ProcessEvent(FindFunctionChecked(ECHELON_SendThrownOject), &Parms);
     }
+
+    // Methods that retail has only inside its script natives, whose names they carry.
+    void SendOtherGroupMemberInPostSearch();;
+    void Talk(USound *SoundData, INT CharacterIndex, FLOAT Delay, UBOOL blatent, FLOAT progression, UBOOL DontCheck);;
 
     DECLARE_LAZY_CLASS_IN(AEPattern, L"Echelon")
 };

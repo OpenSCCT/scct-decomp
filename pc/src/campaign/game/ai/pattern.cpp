@@ -2,20 +2,25 @@
 // The names, numbers and parameters of the script natives come from the retail script packages. A method that
 // a native calls has the name of the native.
 
-#include "../../script/script_params.h"
 #include "../../actor/level_infos.h"
+#include "../../actor/volumes.h"
 #include "../../engine/engine.h"
 #include "../../engine/game_info_class.h"
 #include "../../level/level.h"
+#include "../../mesh/skeletal_mesh.h"
 #include "../../navigation/nav_mesh.h"
 #include "../../object/class.h"
+#include "../../script/script_params.h"
 #include "../camera/player_cam.h"
 #include "../event_names.h"
 #include "../mission/echelon_level_info.h"
 #include "../mission/mission_manager.h"
 #include "../mission/zone_info.h"
-#include "../pawn/ai_pawn.h"
+#include "../objects/action_component.h"
 #include "../objects/changed_actor_manager.h"
+#include "../objects/gameplay_object.h"
+#include "../objects/laser_mic_volume.h"
+#include "../pawn/ai_pawn.h"
 #include "../player/echelon_player_controller.h"
 #include "ai_controller.h"
 #include "ai_manager.h"
@@ -46,6 +51,41 @@ void AEPattern::execProcessAI(FFrame &Stack, void *const Result)
     P_FINISH;
 
     ProcessState(0);
+}
+
+// AEPattern::execWaitForGoal (0x28d2e0) -- script native 1410.
+void AEPattern::execWaitForGoal(FFrame &Stack, void *const Result)
+{
+    P_GET_BYTE(Type);
+    P_GET_INT_OPTX(CharacterIndex, 1);
+    P_GET_NAME(Label);
+    P_GET_NAME(GoalID);
+    P_GET_UBOOL(bBlocking);
+    P_GET_NAME(TransID);
+    P_FINISH;
+
+    AEAIController *Member = (AEAIController *)Members[CharacterIndex];
+    if (Member && Member->EPawn && Member->EPawn->Health > 0) {
+        if (Member->EPawn->bDisableAI && Member->EPawn->IsReallyDisable()) {
+            GetStateFrame()->LatentAction = EPATTERN_PollSleep;
+            LatentFloat = 0.1f;
+            return;
+        }
+        CurrentCharacter = CharacterIndex;
+        CurrentJumpLabel = Label;
+        CurrentGoalExpected = Type;
+        CurrentGoalID = GoalID;
+        CurrentTransKey = TransID;
+        bPolling = 0;
+        this->bBlocking = bBlocking;
+        if (Member->EPawn && Member->EPawn->Health > 0)
+            GetStateFrame()->LatentAction = EPATTERN_PollWaitForGoal;
+        else
+            GetStateFrame()->LatentAction = 0;
+    } else {
+        GetStateFrame()->LatentAction = EPATTERN_PollSleep;
+        LatentFloat = 0.1f;
+    }
 }
 
 // AEPattern::execWaitForBark (0x28d6f0) -- script native 2232.
@@ -159,25 +199,25 @@ void AEPattern::execCheckForDrawGun(FFrame &Stack, void *const Result)
 // GoToLocation gets the place to go to.
 UBOOL AEPattern::IsBodyReachableForRevive(AActor *body, FVector &GoToLocation)
 {
-    if (body && AI && AI->EPawn) {
-        UENavMesh *NavMesh = AI->CurrentNavMesh;
-        FVector Location = body->Location + FVector(0.0f, 0.0f, 35.0f);
-        INT Triangle = -1;
-        FVector Point;
-        NavMesh->FindTriangle(AI->CurrentSubNavMesh, Location, Triangle, Point, -1, 1, 0, 0, 0x1001);
-        if (Triangle < 0) {
-            NavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, body->Location, Triangle, Point, 0x1001, -1, 0, 0);
-            if (Point != GDefaultVector && (Point - body->Location).Size() < 70.0f) {
-                GoToLocation = Point;
-                GoToLocation.Z += 10.0f;
-                return 1;
-            }
-        } else {
-            GoToLocation = Location;
+    if (!body || !AI || !AI->EPawn)
+        return 0;
+
+    UENavMesh *NavMesh = AI->CurrentNavMesh;
+    FVector Location = body->Location + FVector(0.0f, 0.0f, 35.0f);
+    INT Triangle = -1;
+    FVector Point;
+    NavMesh->FindTriangle(AI->CurrentSubNavMesh, Location, Triangle, Point, -1, 1, 0, 0, 0x1001);
+    if (Triangle < 0) {
+        NavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, body->Location, Triangle, Point, 0x1001, -1, 0, 0);
+        if (Point != GDefaultVector && (Point - body->Location).Size() < 70.0f) {
+            GoToLocation = Point;
+            GoToLocation.Z = Point.Z + 10.0f;
             return 1;
         }
+        return 0;
     }
-    return 0;
+    GoToLocation = Location;
+    return 1;
 }
 
 // AEPattern::execSetEnemy (0x28e930) -- script native 2338.
@@ -199,6 +239,76 @@ void AEPattern::execSetEnemy(FFrame &Stack, void *const Result)
             Member->UpdateEnemy(Enemy, 0, 1, 0, 0);
             Member->SelectEnemy(Enemy, 1, 1);
         }
+    }
+}
+
+// AEPattern::execFollowerLeader (0x28ec90) -- script native 2336.
+void AEPattern::execFollowerLeader(FFrame &Stack, void *const Result)
+{
+    P_GET_UBOOL(bStart);
+    P_GET_INT(MemberFollower);
+    P_GET_INT_OPTX(MemberLeader, -1);
+    P_FINISH;
+
+    AEAIController *Member = (AEAIController *)Members[MemberFollower];
+    if (Member && Member->Pattern &&
+        !(Member->EPawn && Member->EPawn->bDisableAI && Member->EPawn->IsReallyDisable())) {
+        AEAIController *Leader = 0;
+        if (MemberLeader != -1) {
+            Leader = (AEAIController *)Members[MemberLeader];
+            if (!Leader || Leader->EPawn && Leader->EPawn->bDisableAI && Leader->EPawn->IsReallyDisable())
+                return;
+        }
+        if (Member->Pattern) {
+            if (bStart) {
+                if (!Member->Pattern->Leader && !Member->Pattern->Follower && !Member->Pattern->HelpRequester &&
+                    !Member->Pattern->Helper && Leader->Pattern && !Leader->Pattern->Leader &&
+                    !Leader->Pattern->Follower && !Leader->Pattern->HelpRequester && !Leader->Pattern->Helper) {
+                    Member->Pattern->bTeamFromPattern = 1;
+                    Leader->Pattern->bTeamFromPattern = 1;
+                    Member->Pattern->Leader = (AEAIPawn *)Leader->EPawn;
+                    Leader->Pattern->Follower = (AEAIPawn *)Member->EPawn;
+                    Member->AIEvent.EventType = AI_GO_STATE_FOLLOWER_FROMSCRIPTEDPATTERN;
+                    Member->AIManager->AIEventCallBack(Member, Member->AIEvent);
+                }
+            } else {
+                Member->Pattern->bTeamFromPattern = 0;
+                if (Member->Pattern->Leader)
+                    Leader = Member->Pattern->Leader->AI;
+                if (Leader && Leader->Pattern) {
+                    Leader->Pattern->bTeamFromPattern = 0;
+                    Leader->Pattern->Follower = 0;
+                }
+                Member->AIEvent.EventType = AI_STOP_FOLLOW;
+                Member->AIManager->AIEventCallBack(Member, Member->AIEvent);
+            }
+        }
+    }
+}
+
+// AEPattern::execSendAIEvent (0x28ef00) -- script native 2333.
+void AEPattern::execSendAIEvent(FFrame &Stack, void *const Result)
+{
+    P_GET_INT(MemberIndex);
+    P_GET_BYTE(aAIEventType);
+    P_GET_NAME(RefActorTag);
+    P_FINISH;
+
+    AEAIController *Member = (AEAIController *)Members[MemberIndex];
+    if (Member && Member->EPawn && Member->EPawn->bDisableAI && Member->EPawn->IsReallyDisable())
+        return;
+    AActor *RefActor = FindActorByTag(RefActorTag);
+    if (Member && Member->EPawn && Member->AIManager) {
+        INT Type = aAIEventType;
+        Member->AIEvent.EventType = Type;
+        Member->AIEvent.EventActor = RefActor;
+        if (RefActor)
+            Member->AIEvent.EventLocation = RefActor->Location;
+        if (Type == 0xbb) {
+            Member->UpdateEnemy(Member->Enemy, 0, 1, 0, 0);
+            Member->AIEvent.EventTarget = Member->Enemy;
+        }
+        Member->AIManager->AIEventCallBack(Member, Member->AIEvent);
     }
 }
 
@@ -285,6 +395,34 @@ void AEPattern::execStopDisplayingSleep(FFrame &Stack, void *const Result)
     }
 }
 
+// AEPattern::execGoToBaseAlert (0x28f4c0) -- script native 2274.
+void AEPattern::execGoToBaseAlert(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(EAIZoneActorTag);
+    P_FINISH;
+
+    if (Level->CurrentAlertLevel != 3) {
+        if (EAIZoneActorTag == NAME_None) {
+            if (Level->EAIZones.Num() > 0 && Level->EAIZones(0)) {
+                Level->CurrentAlertLevel = 3;
+                Level->EAIZones(0)->StartAlarm(0, 0, Level->Game->pPlayerList(0)->Location, 1, 0);
+                Level->VirtualSlot175(8, 0);
+                if (((AEchelonLevelInfo *)Level)->LaserMicVolume)
+                    ((AEchelonLevelInfo *)Level)->LaserMicVolume->Deactivated = 1;
+            }
+        } else {
+            AEAIZone *Zone = (AEAIZone *)FindActorByTag(EAIZoneActorTag);
+            if (Zone) {
+                Level->CurrentAlertLevel = 3;
+                Zone->StartAlarm(0, 0, Level->Game->pPlayerList(0)->Location, 1, 0);
+                Level->VirtualSlot175(8, 0);
+                if (((AEchelonLevelInfo *)Level)->LaserMicVolume)
+                    ((AEchelonLevelInfo *)Level)->LaserMicVolume->Deactivated = 1;
+            }
+        }
+    }
+}
+
 // AEPattern::execDisplaySleep (0x28f640) -- script native 2272.
 void AEPattern::execDisplaySleep(FFrame &Stack, void *const Result)
 {
@@ -302,6 +440,33 @@ void AEPattern::execDisplaySleep(FFrame &Stack, void *const Result)
             AEPlayerController *Player = (AEPlayerController *)Members[0];
             Player->MISSION->m_fCountdown = SleepTime;
             Player->VirtualSlot184(9, 1, 0);
+        }
+    }
+}
+
+// AEPattern::execChangeNavigationMesh (0x28f730) -- script native 2269.
+void AEPattern::execChangeNavigationMesh(FFrame &Stack, void *const Result)
+{
+    P_GET_INT(MemberIndex);
+    P_GET_NAME(NavMesh);
+    P_GET_NAME(SubNavMesh);
+    P_GET_NAME(RetreatHelperActorTag);
+    P_FINISH;
+
+    AEAIController *Member = (AEAIController *)Members[MemberIndex];
+    if (Member && !(Member->EPawn && Member->EPawn->bDisableAI && Member->EPawn->IsReallyDisable()) &&
+        Member->EPawn) {
+        ANavMeshActor *Mesh = (ANavMeshActor *)FindActorByTag(NavMesh);
+        if (Mesh) {
+            Member->EPawn->PendingNavMesh = Mesh;
+            Member->EPawn->PendingSubNavMesh = SubNavMesh;
+            if (Member->EPawn->PendingSubNavMesh != Member->CurrentSubNavMesh) {
+                Member->CurrentSubNavMesh = NAME_None;
+                Member->AIEvent.EventType = AI_NAVMESH_CHANGED;
+                Member->AIEvent.EventActor = FindActorByTag(RetreatHelperActorTag);
+                Member->AIEvent.Label = SubNavMesh;
+                Member->AIManager->AIEventCallBack(Member, Member->AIEvent);
+            }
         }
     }
 }
@@ -351,6 +516,63 @@ void AEPattern::execShakeCamera(FFrame &Stack, void *const Result)
     AEPlayerController *Player = (AEPlayerController *)Members[0];
     if (Player->bIsPlayer)
         Player->m_camera->Shake(strength, speed, FadeOut, 0);
+}
+
+// AEPattern::execGoal_Default (0x290010) -- script native 1440.
+void AEPattern::execGoal_Default(FFrame &Stack, void *const Result)
+{
+    P_GET_INT(MemberIndex);
+    P_GET_BYTE(Type);
+    P_GET_NAME(GoalID);
+    P_GET_BYTE(Priority);
+    P_GET_VECTOR_OPTX(Location, GDefaultVector);
+    P_GET_NAME(FocusTag);
+    P_GET_NAME(TargetTag);
+    P_GET_NAME(Tag);
+    P_GET_NAME(Anim);
+    P_GET_UBOOL(Flag);
+    P_GET_FLOAT(value);
+    P_GET_BYTE(MoveFlag);
+    P_GET_VECTOR_OPTX(Direction, GDefaultVector);
+    P_GET_BYTE(WaitFlags);
+    P_GET_FLOAT(fValueE);
+    P_GET_FLOAT_OPTX(fValueF, -1.0f);
+    P_FINISH;
+
+    AEAIController *Member = (AEAIController *)Members[MemberIndex];
+    FVector Focus(0, 0, 0);
+    if (Member) {
+        if (Member->EPawn && Member->EPawn->bDisableAI && Member->EPawn->IsReallyDisable())
+            return;
+        if (!Member->bNotResponsive) {
+            AActor *Target = FindActorByTag(TargetTag);
+            if (Target)
+                Location = Target->Location;
+            AActor *FocusActor = FindActorByTag(FocusTag);
+            if (FocusActor)
+                Focus = FocusActor->Location;
+            UEGoal *Goal = new(GetOuter()) UEGoal(XLevel);
+            Goal->eType = Type;
+            Goal->Priority = Priority;
+            Goal->GoalID = GoalID;
+            Goal->Location = Location;
+            Goal->Direction = Direction;
+            Goal->Focus = Focus;
+            Goal->Target = Target;
+            Goal->Tag = Tag;
+            Goal->Anim = Anim;
+            Goal->bFlag = Flag;
+            Goal->fValue = value;
+            Goal->MoveFlag = MoveFlag;
+            Goal->WaitFlag = WaitFlags;
+            Goal->fValueE = fValueE;
+            Goal->fValueF = fValueF;
+            Member->AddGoal(Goal, 1);
+            return;
+        }
+    }
+    GetStateFrame()->LatentAction = EPATTERN_PollSleep;
+    LatentFloat = 0.1f;
 }
 
 // AEPattern::execGotoPatternLabel (0x290c50) -- script native 1434.
@@ -477,6 +699,191 @@ void AEPattern::execWaitForSound(FFrame &Stack, void *const Result)
         CurrentCharacter = CharacterIndex;
         GetStateFrame()->LatentAction = EPATTERN_PollWaitForSound;
     }
+}
+
+// AEPattern::execGOAL_MoveTo (0x291930) -- script native 1442.
+void AEPattern::execGOAL_MoveTo(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(GoalID);
+    P_GET_INT(Priority);
+    P_GET_VECTOR(Location);
+    P_GET_BYTE(MoveFlag);
+    P_GET_VECTOR_OPTX(Focus, GDefaultVector);
+    P_GET_UBOOL(bForcedPath);
+    P_GET_UBOOL(bBackward);
+    P_GET_UBOOL(bUseCoverPath);
+    P_GET_UBOOL(bShoot);
+    P_GET_NAME(Anim);
+    P_GET_FLOAT(speed);
+    P_GET_NAME(BlenOverAnim);
+    P_GET_UBOOL(bInfiniteBlendOver);
+    P_GET_NAME(BlenOverBone);
+    P_GET_UBOOL(bUseShortestEnemy);
+    P_GET_UBOOL_OPTX(bStopAtGoal, 1);
+    P_FINISH;
+
+    UEGoal *Goal = new(GetOuter()) UEGoal(XLevel);
+    if (MoveFlag == MOVE_StandWalkSearch && IsStressed())
+        MoveFlag = MOVE_StandWalkSearchStressed;
+    Goal->GoalID = GoalID;
+    Goal->eType = GOAL_MoveTo;
+    Goal->Priority = Priority;
+    Goal->Location = Location;
+    Goal->MoveFlag = MoveFlag;
+    Goal->bFlagB = bForcedPath;
+    Goal->bFlagC = bBackward;
+    Goal->Focus = Focus;
+    Goal->bFlagD = bUseCoverPath;
+    Goal->bFlagE = bShoot;
+    Goal->Anim = Anim;
+    Goal->fValue = speed;
+    Goal->fValueD = -1.0f;
+    Goal->AnimB = BlenOverAnim;
+    Goal->bFlagF = bInfiniteBlendOver;
+    Goal->Tag = BlenOverBone;
+    Goal->FocusB = GDefaultVector;
+    Goal->fValueB = 0.0f;
+    Goal->bFlagH = bUseShortestEnemy;
+    Goal->bFlagI = bStopAtGoal;
+    AI->AddGoal(Goal, 0);
+}
+
+// AEPattern::execGOAL_Wait (0x291d30) -- script native 1443.
+void AEPattern::execGOAL_Wait(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(GoalID);
+    P_GET_INT(Priority);
+    P_GET_BYTE(WaitFlag);
+    P_GET_VECTOR_OPTX(Focus, GDefaultVector);
+    P_GET_FLOAT(Timer);
+    P_GET_NAME(LoopAnim);
+    P_GET_OBJECT(AActor, Target);
+    P_GET_FLOAT(BlendToAlpha);
+    P_GET_UBOOL(bAimAtFocus);
+    P_GET_NAME(OverlayBone);
+    P_GET_UBOOL(bNoResetBlendChannel);
+    P_GET_FLOAT_OPTX(fSpeedRatio, -1.0f);
+    P_FINISH;
+
+    UEGoal *Goal = new(GetOuter()) UEGoal(XLevel);
+    Goal->GoalID = GoalID;
+    Goal->eType = GOAL_Wait;
+    Goal->Priority = Priority;
+    Goal->Target = Target;
+    Goal->Focus = Focus;
+    Goal->Anim = LoopAnim;
+    Goal->fValue = Timer;
+    Goal->WaitFlag = WaitFlag;
+    Goal->MoveFlag = WaitFlag;
+    Goal->fValueB = BlendToAlpha;
+    Goal->bFlagC = bAimAtFocus;
+    Goal->Tag = OverlayBone;
+    Goal->bFlagG = bNoResetBlendChannel;
+    Goal->fValueF = fSpeedRatio;
+    AI->AddGoal(Goal, 0);
+}
+
+// AEPattern::execGOAL_Anim (0x292000) -- script native 1444.
+void AEPattern::execGOAL_Anim(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(GoalID);
+    P_GET_NAME(TransID);
+    P_GET_INT_OPTX(Priority, 10);
+    P_GET_NAME(Anim);
+    P_GET_BYTE(WaitFlag);
+    P_GET_OBJECT(AActor, Target);
+    P_GET_VECTOR_OPTX(Focus, GDefaultVector);
+    P_GET_UBOOL(bBackward);
+    P_GET_FLOAT(ForwardDist);
+    P_GET_VECTOR_OPTX(Location, AI->EPawn->Location);
+    P_GET_VECTOR_OPTX(dir, GDefaultVector);
+    P_GET_UBOOL_OPTX(bTween, 1);
+    P_GET_NAME(OverlayBone);
+    P_GET_INT_OPTX(DynEventIdx, -1);
+    P_GET_UBOOL(bRootMotion);
+    P_GET_UBOOL(bDummyAttach);
+    P_GET_UBOOL(bMirrorAnim);
+    P_GET_UBOOL(bLookAtDuringAnim);
+    P_GET_UBOOL(bFastHurtAnim);
+    P_GET_NAME(TagE);
+    P_GET_FLOAT_OPTX(AnimRate, 1.0f);
+    P_GET_FLOAT_OPTX(TweeningTime, 0.2f);
+    P_GET_UBOOL(bAccelerateIfInAttack);
+    P_GET_UBOOL(bErasable);
+    P_GET_INT_OPTX(iNumCycles, 1);
+    P_GET_UBOOL(bHeadFocus);
+    P_FINISH;
+
+    UEGoal *Goal = new(GetOuter()) UEGoal(XLevel);
+    Goal->GoalID = GoalID;
+    Goal->TransKey = TransID;
+    Goal->eType = GOAL_Anim;
+    Goal->Priority = Priority;
+    Goal->Location = Location;
+    Goal->Direction = dir;
+    Goal->Anim = Anim;
+    Goal->WaitFlag = WaitFlag;
+    Goal->Target = Target;
+    Goal->Focus = Focus;
+    Goal->bFlagB = bBackward;
+    Goal->fValueB = ForwardDist;
+    Goal->fValueC = AnimRate;
+    Goal->bFlagC = bTween;
+    Goal->TagC = OverlayBone;
+    Goal->IndexB = DynEventIdx;
+    Goal->bFlag = bRootMotion;
+    Goal->bFlagE = bDummyAttach;
+    Goal->bFlagA = bMirrorAnim;
+    Goal->bFlagG = bLookAtDuringAnim;
+    Goal->IndexC = iNumCycles;
+    Goal->bFlagH = bFastHurtAnim;
+    Goal->TagE = TagE;
+    Goal->fValueE = TweeningTime;
+    Goal->bFlagK = bAccelerateIfInAttack;
+    Goal->bFlagL = bErasable;
+    Goal->bFlagO = bHeadFocus;
+    if (Goal->MoveFlag == MOVE_NotSpecified) {
+        if (AI->EPawn->bWantsToCrouch || AI->EPawn->bIsCrouched)
+            Goal->MoveFlag = MOVE_CrouchWalk;
+        else
+            Goal->MoveFlag = MOVE_StandWalk;
+    }
+    AI->AddGoal(Goal, 0);
+}
+
+// AEPattern::execGOAL_Shoot (0x292620) -- script native 2223.
+void AEPattern::execGOAL_Shoot(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(GoalID);
+    P_GET_INT(Priority);
+    P_GET_OBJECT(AActor, Target);
+    P_GET_BYTE(WaitFlag);
+    P_GET_UBOOL(bForceFire);
+    P_GET_NAME(Anim);
+    P_GET_FLOAT(Timer);
+    P_GET_VECTOR_OPTX(StrictFocus, GDefaultVector);
+    P_GET_UBOOL(bSpecialFire);
+    P_GET_UBOOL(bCoverFire);
+    P_GET_UBOOL(bNoTween);
+    P_GET_UBOOL(bForceGunUp);
+    P_FINISH;
+
+    UEGoal *Goal = new(GetOuter()) UEGoal(XLevel);
+    Goal->GoalID = GoalID;
+    Goal->eType = GOAL_Shoot;
+    Goal->Priority = Priority;
+    Goal->Anim = Anim;
+    Goal->WaitFlag = WaitFlag;
+    Goal->MoveFlag = WaitFlag;
+    Goal->Target = Target;
+    Goal->bFlag = bForceFire;
+    Goal->fValue = Timer;
+    Goal->Focus = StrictFocus;
+    Goal->bFlagB = bSpecialFire;
+    Goal->bFlagE = bCoverFire;
+    Goal->bFlagH = bForceGunUp;
+    Goal->Index = bNoTween;
+    AI->AddGoal(Goal, 0);
 }
 
 // AEPattern::execGOAL_UseMachinery (0x292910) -- script native 1447.
@@ -611,6 +1018,27 @@ void AEPattern::execCheckNPCState(FFrame &Stack, void *const Result)
     CheckNPCState(MemberIndex, JumpLabel, (eNPCState)NPCState);
 }
 
+// AEPattern::execSetStaticBlend (0x2938c0) -- script native 1446.
+void AEPattern::execSetStaticBlend(FFrame &Stack, void *const Result)
+{
+    static FName s_BSpine1(L"B Spine1", FNAME_Intrinsic);
+
+    P_GET_NAME(Anim);
+    P_GET_FLOAT(Alpha);
+    P_GET_NAME_OPTX(RootBone, s_BSpine1);
+    P_FINISH;
+
+    if (AI && AI->EPawn) {
+        if (Alpha != 0.0f) {
+            AI->EPawn->BlendAnimOverCurrent(Anim, Alpha, RootBone, 1.0f, 0.5f, 18, 0, 0.1f, 0, -1.0f);
+        } else if (AI->EPawn->Mesh) {
+            USkeletalMeshInstance *Instance =
+                Cast<USkeletalMeshInstance>(AI->EPawn->Mesh->MeshGetInstance(AI->EPawn));
+            Instance->AnimBlendToAlpha(18, 0.0f, 0.5f, 1);
+        }
+    }
+}
+
 // AEPattern::execSendUnrealEvent (0x293a30) -- script native 1436.
 void AEPattern::execSendUnrealEvent(FFrame &Stack, void *const Result)
 {
@@ -686,6 +1114,19 @@ void AEPattern::execSetStress(FFrame &Stack, void *const Result)
     }
 }
 
+// AEPattern::execAddNote (0x2958b0) -- script native 2331.
+void AEPattern::execAddNote(FFrame &Stack, void *const Result)
+{
+    P_GET_STR(Package);
+    P_GET_STR(section);
+    P_GET_STR(Key);
+    P_FINISH;
+
+    AEPlayerController *Player = Members[0]->bIsPlayer ? (AEPlayerController *)Members[0] : 0;
+    if (Player && Player->MISSION)
+        Player->MISSION->AddNote(Package, section, Key);
+}
+
 // AEPattern::execTeleport (0x295a80) -- script native 2265.
 void AEPattern::execTeleport(FFrame &Stack, void *const Result)
 {
@@ -710,6 +1151,56 @@ void AEPattern::EventJump(FName JumpLabel)
     } else {
         BackupLabels.AddItem(JumpLabel);
     }
+}
+
+// AEPattern::execGOAL_Throw (0x2960c0) -- script native 1445.
+void AEPattern::execGOAL_Throw(FFrame &Stack, void *const Result)
+{
+    P_GET_NAME(GoalID);
+    P_GET_INT(Priority);
+    P_GET_STR(ObjectType);
+    P_GET_NAME(Anim);
+    P_GET_VECTOR(Target);
+    P_GET_FLOAT_OPTX(ReleasePercentage, 1.0f);
+    P_GET_FLOAT_OPTX(ExplodeTime, 2.0f);
+    P_GET_UBOOL_OPTX(bIsUnderThrow, 1);
+    P_GET_UBOOL_OPTX(bIsLeftThrow, 1);
+    P_GET_UBOOL(bAlreadyExists);
+    P_GET_OBJECT(AActor, Object);
+    P_FINISH;
+
+    UEGoal *Goal = new(GetOuter()) UEGoal(XLevel);
+    Goal->GoalID = GoalID;
+    Goal->eType = GOAL_ThrowGrenade;
+    Goal->Priority = Priority;
+    Goal->Tag = FName(*ObjectType, FNAME_Add);
+    Goal->Anim = Anim;
+    Goal->Focus = Target;
+    Goal->fValue = ReleasePercentage;
+    Goal->fValueB = ExplodeTime;
+    Goal->bFlagB = bIsUnderThrow;
+    Goal->bFlagC = bIsLeftThrow;
+    Goal->bFlagD = bAlreadyExists;
+    Goal->Target = Object;
+    AI->AddGoal(Goal, 0);
+}
+
+// AEPattern::execEnd (0x296bc0) -- script native 1433.
+void AEPattern::execEnd(FFrame &Stack, void *const Result)
+{
+    P_FINISH;
+
+    if (BackupLabels.Num() > 0 && !CurrConvType) {
+        FName Label = BackupLabels(0);
+        BackupLabels.Remove(0);
+        EventJump(Label);
+        return;
+    }
+    TArrayNoInit<FName> &Labels = BackupLabels;
+    Labels.ArrayNum = 0;
+    if (bIsRunning)
+        eventClose(0);
+    Stack.Code = 0;
 }
 
 // AEPattern::execEventJump (0x296ce0) -- script native 1431.
@@ -749,6 +1240,21 @@ void AEPattern::execAddCurrentBehaviorToTop(FFrame &Stack, void *const Result)
     AddCurrentBehaviorToTop(StateName, Label, AIEvent, OwnerID);
 }
 
+// AEPattern::execSpeech (0x298ca0) -- script native 1407.
+void AEPattern::execSpeech(FFrame &Stack, void *const Result)
+{
+    P_GET_STR(Text);
+    P_GET_OBJECT(USound, SoundData);
+    P_GET_INT(CharacterIndex);
+    P_GET_BYTE(Event);
+    P_GET_BYTE(Type);
+    P_GET_FLOAT(progression);
+    P_GET_UBOOL(bGameOver);
+    P_FINISH;
+
+    Speak(Text, SoundData, CharacterIndex, Event, progression, bGameOver);
+}
+
 // AEPattern::execAddBehavior (0x299510) -- script native 2247.
 void AEPattern::execAddBehavior(FFrame &Stack, void *const Result)
 {
@@ -762,20 +1268,28 @@ void AEPattern::execAddBehavior(FFrame &Stack, void *const Result)
     AddBehavior(StateName, Label, AIEvent, OwnerID, bInsertAfterCurrent);
 }
 
-// AEPattern::execSendOtherGroupMemberInPostSearch (0x29a1a0) -- script native 1441.
-void AEPattern::execSendOtherGroupMemberInPostSearch(FFrame &Stack, void *const Result)
+// AEPattern::execSendPreSearchPatternEvent (0x299e90) -- script native 2225.
+void AEPattern::execSendPreSearchPatternEvent(FFrame &Stack, void *const Result)
 {
     P_FINISH;
 
-    if (AI && AI->EPawn && AI->AIManager && AI->Pattern) {
-        TArray<AEAIPawn *> Members;
-        AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 0);
-        for (INT i = 0; i < Members.Num(); i++) {
-            AEAIPawn *Member = Members(i);
-            if (Member && Member->AI && Member->AI->Pattern &&
-                AI->Pattern->CurrentNPCChokeZone == Member->AI->Pattern->CurrentNPCChokeZone &&
-                Member->AI->Pattern->IsInState(FName(L"s_Default", FNAME_Add)))
-                Member->AI->Pattern->SendPostSearchPatternEvent();
+    if (!bPreSearchDone) {
+        bPreSearchDone = 1;
+        if (AI && AI->EPawn) {
+            AI->EPawn->DropAttachedItems(0);
+            AI->EPawn->StopAllSoundsActor(1, 0, 0);
+        }
+        if (AI->EPawn->PreSearchT.PatternID != NAME_None && AI->EPawn->PreSearchT.JumpLabel != NAME_None)
+            SendPatternEvent(AI->EPawn->PreSearchT.PatternID, AI->EPawn->PreSearchT.JumpLabel, 0);
+        static FName s_Begin(L"Begin", FNAME_Intrinsic);
+        for (INT i = 0; i < AI->EPawn->PreSearchA.Num(); i++) {
+            AEGameplayObject *Object = (AEGameplayObject *)AI->EPawn->PreSearchA(i).ObjectRef;
+            if (Object->ActionComponent && Object->ActionComponent->NbTriggerLeft &&
+                !Object->ActionComponent->Locked) {
+                NewEvent = ResettedEvent;
+                NewEvent.EventTarget = Object;
+                AddAndGoToNextBehavior(StateAction, s_Begin, NewEvent, -1);
+            }
         }
     }
 }

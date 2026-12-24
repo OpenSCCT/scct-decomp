@@ -13,6 +13,7 @@ class UStaticMesh;
 
 // The lowest byte of a cache identifier says what it stands for. The names are invented.
 enum ECacheIDBase {
+    CID_DynamicTexture = 0x34,
     CID_BspVertexStream = 0x36,
     CID_RawIndexBuffer = 0x39
 };

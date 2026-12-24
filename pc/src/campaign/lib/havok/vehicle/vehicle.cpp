@@ -1,4 +1,5 @@
 // vehicle.cpp -- hkHavokVehicle: holds the parts of a vehicle and steps them in order
+#include "../timer_stream.h"
 #include "vehicle.h"
 #include "vehicle_classes.h"
 
@@ -33,6 +34,24 @@ void hkHavokVehicle::updateComponents(const hkVehicleStepInfo& stepInfo)
     m_brake->update(stepInfo);
     m_suspension->update(stepInfo);
     m_aerodynamics->update(stepInfo);
+}
+
+// hkHavokVehicle::applyAction: one step of the vehicle, the wheels first, the forces last. The library's timer calls it
+// "Vehicle". The name is invented.
+void hkHavokVehicle::applyAction(const hkVehicleStepInfo& stepInfo)
+{
+    HK_TIMER_BEGIN("Vehicle");
+    m_time += stepInfo.m_deltaTime;
+    updateWheels(stepInfo);
+    m_driverInput->update(stepInfo);
+    m_steering->update(stepInfo);
+    m_engine->update(stepInfo);
+    m_transmission->update(stepInfo);
+    m_brake->update(stepInfo);
+    m_suspension->update(stepInfo);
+    m_aerodynamics->update(stepInfo);
+    applyForces(stepInfo);
+    HK_TIMER_END();
 }
 
 // hkHavokVehicle::setTime: sets the clock of the vehicle. The name is invented.

@@ -17,7 +17,7 @@ void hkDefaultBrake::update(const hkVehicleStepInfo& stepInfo)
             isPedalPressedHard = true;
         }
 
-        const hkWheelsComponent::Wheel& wheel = wheels->m_wheels[i];
+        const hkWheelsComponent::Wheel& wheel = wheels->getWheel(i);
         hkReal radius = wheels->m_wheelsRadius[i];
         // The torque that stops the wheel within this step.
         hkReal impulse = -((radius * wheel.m_spinVelocity) * (invDeltaTime * wheel.m_mass));

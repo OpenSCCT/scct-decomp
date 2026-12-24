@@ -20,8 +20,26 @@ public:
     INT            DefaultChunkSize;
     FTaggedMemory *TopChunk;
 
+    // Size bytes from the top of the stack
+    BYTE *PushBytes(INT Size, INT Align)
+    {
+        BYTE *Result = (BYTE *)(((INT)Top + Align - 1) & ~(Align - 1));
+        Top = Result + Size;
+        if (Top > End) {
+            AllocateNewChunk(Size + Align);
+            Result = (BYTE *)(((INT)Top + Align - 1) & ~(Align - 1));
+            Top = Result + Size;
+        }
+        return Result;
+    }
+
+    BYTE *AllocateNewChunk(INT MinSize);            // 0x401de0
     void FreeChunks(FTaggedMemory *NewTopChunk);    // 0x401cf0
 };
+
+// Takes the memory of a new object from a memory stack.
+inline void *operator new(unsigned int Size, FMemStack &Mem) { return Mem.PushBytes(Size, 8); }
+inline void operator delete(void *, FMemStack &) {}
 
 extern FMemStack GMem;                      // 0x11230548
 

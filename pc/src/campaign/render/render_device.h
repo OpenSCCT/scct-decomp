@@ -32,10 +32,10 @@ public:
     virtual void UpdateGamma(UViewport *Viewport);                           // 33
     virtual void SaveSettings();                                             // 34
     virtual bool VirtualSlot35();                                            // 35
-    virtual UBOOL VirtualSlot36();                                           // 36
+    virtual bool VirtualSlot36();                                           // 36
     virtual UBOOL SupportsShaderModel3();                                    // 37
-    virtual UBOOL VirtualSlot38();                                           // 38
-    virtual UBOOL VirtualSlot39();                                           // 39
+    virtual bool VirtualSlot38();                                           // 38
+    virtual bool VirtualSlot39();                                           // 39
     virtual UBOOL VirtualSlot40();                                           // 40
     virtual UBOOL VirtualSlot41();                                           // 41
     virtual void SetHWShadowMapping(bool Enable);                            // 42
@@ -55,7 +55,7 @@ public:
     virtual bool VirtualSlot56();                                            // 56
     virtual void VirtualSlot57();                                            // 57
     virtual FRenderInterface *Lock(UViewport *Viewport, BYTE *HitData, INT *HitSize); // 58
-    virtual void Unlock(UViewport *Viewport);                                // 59
+    virtual void Unlock(FRenderInterface *RI);                                // 59
     virtual void Present(UViewport *Viewport, UBOOL Wait);                   // 60
     virtual void FlushAllResources();                                        // 61
     virtual void VirtualSlot62(INT, INT);                                    // 62

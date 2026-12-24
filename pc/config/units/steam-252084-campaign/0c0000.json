@@ -4570,6 +4570,56 @@
     }
   },
   {
+    "id": "operator-write-c8680",
+    "offset": 820864,
+    "size": 170,
+    "inputs": [
+      "src/campaign/mesh/mesh_archive_operators.cpp",
+      "src/campaign/mesh/skeletal_mesh.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/unreal_types.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAUFCoords@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_archive_operators_71.obj src/campaign/mesh/mesh_archive_operators.cpp",
+    "identification": "operator<<(FCoords): a coordinate system",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b8522df66678d9b794b9ce5508530a9b3eb9647bc86f0a25b468b71d3251fe4e",
+      "inputs_sha256": "8c1908e7bb3af160c950a991337a061f034753464a81ddeb3398709b126dd139"
+    }
+  },
+  {
     "id": "campaign-leaf-0c8790",
     "offset": 821136,
     "size": 39,
@@ -4591,6 +4641,99 @@
     "match": {
       "bytes_sha256": "7c21a01bdde96244ab682c039ad4c742b186047723f1a026a47ce3e47baa1713",
       "inputs_sha256": "1e52a47af9141941602b8d424c052e64a0792937d76521a1206d37513f29e827"
+    }
+  },
+  {
+    "id": "f-quat-normalize-c8d00",
+    "offset": 822528,
+    "size": 133,
+    "inputs": [
+      "src/campaign/math/quat_conversions.cpp",
+      "src/campaign/math/quat_conversions.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h"
+    ],
+    "rebuilt_symbol": "?Normalize@FQuat@@QAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/quat_conversions_71.obj src/campaign/math/quat_conversions.cpp",
+    "identification": "FQuat::Normalize: brings the length to 1. The result is 0 when there is no turn to bring to length 1.",
+    "link_bindings": {
+      "__real@3727c5ac": {
+        "va": 286056840,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSqrt@@YANN@Z": {
+        "va": 281848768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d71542a368437f84b3277648ed50d5d75da0f4c53d60c5e41c34dc9275b36572",
+      "inputs_sha256": "8cc5ce3793f730c9ab701b6c2048c0426fe9664d63c9fabf1905ead1591bb9b2"
+    }
+  },
+  {
+    "id": "f-compressed-quat32-unpack-c9160",
+    "offset": 823648,
+    "size": 786,
+    "inputs": [
+      "src/campaign/mesh/compressed_quat.cpp",
+      "src/campaign/mesh/compressed_quat.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/math/app_math.h"
+    ],
+    "rebuilt_symbol": "?Unpack@FCompressedQuat32@@QBE?AUFQuat@@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/compressed_quat_71.obj src/campaign/mesh/compressed_quat.cpp",
+    "identification": "FCompressedQuat32::Unpack: the turn that was packed. The name is invented.",
+    "link_bindings": {
+      "__real@4f800000": {
+        "va": 285991696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ab504f3": {
+        "va": 286061456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f3504f3": {
+        "va": 286061452,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSqrt@@YANN@Z": {
+        "va": 281848768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7f0728c5e53ab577f7244f0e1d45dbb73706efabd16ac0ad52a6535aaeb8ef0c",
+      "inputs_sha256": "0d82dffcd767f1b66f18cb30ab50b20b44b150e2ab18a57090a0bc4a84eba0c4"
     }
   },
   {
@@ -4685,6 +4828,62 @@
     "match": {
       "bytes_sha256": "8aa61fdcad065db883e2ced6ed56cfd16e45753ae96358bdf8537ed4434ff826",
       "inputs_sha256": "cf0176f648205eae5e261f9d1ae74512900c1df6579c1f167aaeabd8da5ad070"
+    }
+  },
+  {
+    "id": "operator-write-ca160",
+    "offset": 827744,
+    "size": 259,
+    "inputs": [
+      "src/campaign/mesh/mesh_archive_operators.cpp",
+      "src/campaign/mesh/skeletal_mesh.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/unreal_types.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAUFBoneControl@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_archive_operators_71.obj src/campaign/mesh/mesh_archive_operators.cpp",
+    "identification": "operator<<(FCoords): a coordinate system",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCoords@@@Z": {
+        "va": 278693504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b53ad27d8c02648381993e528d1a9ccf8972e80a4246c650ad80b3b869efc66a",
+      "inputs_sha256": "1954e56dde423bb9b944ce34e21b0a61f121784aa1f85e64d57fe8b063645509"
     }
   },
   {
@@ -8203,6 +8402,62 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "operator-write-ce120",
+    "offset": 844064,
+    "size": 62,
+    "inputs": [
+      "src/campaign/mesh/mesh_archive_operators.cpp",
+      "src/campaign/mesh/skeletal_mesh.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/unreal_types.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/level/check_result.h"
+    ],
+    "rebuilt_symbol": "??6@YAAAVFArchive@@AAV0@AAUFBoneScaler@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mesh_archive_operators_71.obj src/campaign/mesh/mesh_archive_operators.cpp",
+    "identification": "operator<<(FCoords): a coordinate system",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCoords@@@Z": {
+        "va": 278693504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7a0affc0f675b36d04cd796d9d3e7211ec646fe8a7b14f566b3384522805aa76",
+      "inputs_sha256": "c2d5800bb2de4c41ae88089cd64b7a8c23260f1a5daaf9f01370a2abe33563ac"
     }
   },
   {

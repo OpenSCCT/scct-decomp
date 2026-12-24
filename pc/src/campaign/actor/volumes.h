@@ -82,14 +82,18 @@ public:
     FLOAT DistanceFogEnd;
     BYTE DistanceFogDensity;
 
+    virtual void SetZone(UBOOL bTest, UBOOL bForceRefresh);  // 78: 0x194840
+
     // Events that the scripts define.
     void eventTouch(AActor *Other)
     {
-        struct {
-            AActor *Other;
-        } Parms;
-        Parms.Other = Other;
-        ProcessEvent(FindFunctionChecked(ENGINE_Touch), &Parms);
+        if (IsProbing(NAME_Touch)) {
+            struct {
+                AActor *Other;
+            } Parms;
+            Parms.Other = Other;
+            ProcessEvent(FindFunctionChecked(ENGINE_Touch), &Parms);
+        }
     }
     void eventPawnLeavingVolume(APawn *Other)
     {
@@ -125,6 +129,12 @@ public:
     }
 
     DECLARE_LAZY_CLASS_IN(APhysicsVolume, L"Engine")
+};
+
+// Engine.DefaultPhysicsVolume: 0x3a8 bytes
+class ADefaultPhysicsVolume : public APhysicsVolume {
+public:
+    DECLARE_LAZY_CLASS_IN(ADefaultPhysicsVolume, L"Engine")
 };
 
 // Engine.EAIVolume: 0x3ec bytes
@@ -193,6 +203,7 @@ public:
     void execEnableZone(FFrame &Stack, void *const Result);
     void execStartAlarm(FFrame &Stack, void *const Result);
 
+    UBOOL IsAlarmAllowed();  // 0x99cf0, the name is invented
     void EnableZone(UBOOL _bEnabled, APawn *Player);  // 0x9c470
     void StartAlarm(UBOOL bCallFromZone = 0, APawn *Starter = 0, FVector _Loc = GDefaultVector,
         UBOOL bForceAlarm = 0, AActor *InstigatorActor = 0);  // 0x9bb50

@@ -61,4 +61,9 @@ struct hkTimerEntry {
 #define HK_TIMER_BEGIN(NAME) HK_TIMER_ENTRY("Tt" NAME)
 #define HK_TIMER_END() HK_TIMER_ENTRY("Et")
 
+// The same for a timed part made of several pieces.
+#define HK_TIMER_LIST_BEGIN(NAME) HK_TIMER_ENTRY("Lt" NAME)
+#define HK_TIMER_SPLIT(NAME) HK_TIMER_ENTRY("St" NAME)
+#define HK_TIMER_LIST_END() HK_TIMER_ENTRY("lt")
+
 #endif // CAMPAIGN_LIB_HAVOK_TIMER_STREAM_H

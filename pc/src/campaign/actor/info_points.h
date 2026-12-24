@@ -107,9 +107,9 @@ public:
             AActor *Source;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.Incoming = Incoming;
         Parms.Source = Source;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ENGINE_Accept), &Parms);
         return Parms.ReturnValue;
     }
@@ -119,8 +119,8 @@ public:
             APawn *Seeker;
             INT ReturnValue;
         } Parms;
-        Parms.Seeker = Seeker;
         Parms.ReturnValue = 0;
+        Parms.Seeker = Seeker;
         ProcessEvent(FindFunctionChecked(ENGINE_SpecialCost), &Parms);
         return Parms.ReturnValue;
     }
@@ -130,8 +130,8 @@ public:
             APawn *Other;
             UBOOL ReturnValue;
         } Parms;
-        Parms.Other = Other;
         Parms.ReturnValue = 0;
+        Parms.Other = Other;
         ProcessEvent(FindFunctionChecked(ENGINE_SuggestMovePreparation), &Parms);
         return Parms.ReturnValue;
     }
@@ -141,8 +141,8 @@ public:
             UBOOL bNoReverse;
             ANavigationPoint *ReturnValue;
         } Parms;
-        Parms.bNoReverse = bNoReverse;
         Parms.ReturnValue = 0;
+        Parms.bNoReverse = bNoReverse;
         ProcessEvent(FindFunctionChecked(ENGINE_GetNext), &Parms);
         return Parms.ReturnValue;
     }

@@ -78,6 +78,7 @@
       "src/campaign/lib/havok/shapes.h",
       "src/campaign/lib/havok/hk_math.h",
       "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
       "src/campaign/lib/havok/hk_array.h",
       "src/campaign/lib/havok/timer_stream.h"
     ],
@@ -99,7 +100,7 @@
     },
     "match": {
       "bytes_sha256": "773c4d1fd9fc1a760d307dc5057425775b853bf2d180a0b547e8a27ac0bafb88",
-      "inputs_sha256": "1bfe87649c7a82cc5aa8dda66c8719f7301d592b75219df614b024bbe773dbf9"
+      "inputs_sha256": "194e1d345abb140a63829ddbb3677343c8ab098386aedbb7d27a38e1982522fb"
     }
   },
   {
@@ -113,6 +114,7 @@
       "src/campaign/lib/havok/shapes.h",
       "src/campaign/lib/havok/hk_math.h",
       "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
       "src/campaign/lib/havok/hk_array.h",
       "src/campaign/lib/havok/timer_stream.h"
     ],
@@ -134,7 +136,7 @@
     },
     "match": {
       "bytes_sha256": "ed76d052c6585d06455a5ae9e2105d2f9dcbe6e1b670068c69828e24d31d1d91",
-      "inputs_sha256": "83452fbaf7df77d4742660f3faee186f510aa5919af64d3f226037acb62ae85e"
+      "inputs_sha256": "220f48c540cb5b8aa26d837d53713f6758f8bb992037917d135c81aa37c2b8d9"
     }
   },
   {
@@ -148,6 +150,7 @@
       "src/campaign/lib/havok/shapes.h",
       "src/campaign/lib/havok/hk_math.h",
       "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
       "src/campaign/lib/havok/hk_array.h",
       "src/campaign/lib/havok/timer_stream.h"
     ],
@@ -169,7 +172,7 @@
     },
     "match": {
       "bytes_sha256": "c77da5e1e31fd25247143a1030b09def420c58d61e5c6379c5d7db693f807b5c",
-      "inputs_sha256": "227d23a606f17e9500e077368d766cde001e6d897ade84f2f751d18ec4ea052b"
+      "inputs_sha256": "6c824ec8f7fd03ed18cc115647bfafbc20bf7b03a890943a0681c1503a42f61b"
     }
   },
   {
@@ -204,6 +207,84 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "hk-set-triangle-distance-cache-542700",
+    "offset": 5515008,
+    "size": 257,
+    "inputs": [
+      "src/campaign/lib/havok/triangle_distance.cpp",
+      "src/campaign/lib/havok/triangle_distance.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/segment_distance.h"
+    ],
+    "rebuilt_symbol": "?hkSetTriangleDistanceCache@@YAXPBVhkVector4@@AAVhkTriangleDistanceCache@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/triangle_distance_71.obj src/campaign/lib/havok/triangle_distance.cpp",
+    "identification": "hkSetTriangleDistanceCache: Prepares hkClosestPointOnTriangle.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a3a56bb6b3aa502b7e2959cf9c1f6c01b6893d6c8ef24056610eada5b2a88e55",
+      "inputs_sha256": "8c7c2644cd9ba344f6b96ade178033ea6b045e73326accb8a68918078702125d"
+    }
+  },
+  {
+    "id": "hk-set-triangle-edge-cache-542810",
+    "offset": 5515280,
+    "size": 375,
+    "inputs": [
+      "src/campaign/lib/havok/triangle_distance.cpp",
+      "src/campaign/lib/havok/triangle_distance.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/segment_distance.h"
+    ],
+    "rebuilt_symbol": "?hkSetTriangleEdgeCache@@YAXPBVhkVector4@@AAVhkTriangleEdgeCache@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/triangle_distance_71.obj src/campaign/lib/havok/triangle_distance.cpp",
+    "identification": "hkSetTriangleEdgeCache: Measures the edges and the normal of a triangle.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fd17d62fb3d4fc6861cf0f773b84c637a1d2990b57313f1fd40066c4b839ff80",
+      "inputs_sha256": "db8674e743cef0b85a8b1eeef240b55835c6a956384c8fcc092feee95954403c"
     }
   },
   {
@@ -324,6 +405,78 @@
     "match": {
       "bytes_sha256": "a74fd6245bf9709c86bd77f9c789e633470982bf6b297a9350ab19876de883e4",
       "inputs_sha256": "a35f12f31127fda22cb742a132e6940aeede86219ab5c9524bb59d3bd3b2e780"
+    }
+  },
+  {
+    "id": "hk-flag-penetration-collector-add-pair-54d040",
+    "offset": 5558336,
+    "size": 7,
+    "inputs": [
+      "src/campaign/lib/havok/point_collectors.cpp",
+      "src/campaign/lib/havok/point_collectors.h",
+      "src/campaign/lib/havok/collision.h",
+      "src/campaign/lib/havok/shapes.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/timer_stream.h"
+    ],
+    "rebuilt_symbol": "?addPair@hkFlagPenetrationCollector@@UAEXABVhkCollisionBody@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/point_collectors_71.obj src/campaign/lib/havok/point_collectors.cpp",
+    "identification": "hkFlagPenetrationCollector::addPair: Notes the penetration.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "335509bd932bc1ccd1aa71655e1ddeddc92e04c744230c09b8ef9808bca88748",
+      "inputs_sha256": "5c47f9919787fe53c7d387a106ee8537fdfd2c10cc4860792cb7b5efce2fcb76"
+    }
+  },
+  {
+    "id": "hk-closest-point-collector-add-point-54d050",
+    "offset": 5558352,
+    "size": 84,
+    "inputs": [
+      "src/campaign/lib/havok/point_collectors.cpp",
+      "src/campaign/lib/havok/point_collectors.h",
+      "src/campaign/lib/havok/collision.h",
+      "src/campaign/lib/havok/shapes.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/timer_stream.h"
+    ],
+    "rebuilt_symbol": "?addPoint@hkClosestPointCollector@@UAEXABVhkBodyContactPoint@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/point_collectors_71.obj src/campaign/lib/havok/point_collectors.cpp",
+    "identification": "hkClosestPointCollector::addPoint: Keeps the point if it is closer than the one kept before.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b567c906deb6986f63cb029e2f3d9a1118d7cd0add471a182b57e6ec62ba38e9",
+      "inputs_sha256": "9f90004a9b766d1aa7a96da893fec4075f35511e654335040b87b04420965cbf"
     }
   },
   {

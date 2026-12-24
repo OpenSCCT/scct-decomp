@@ -10,19 +10,35 @@
 #include "timer_stream.h"
 
 class hkCollisionDispatcher;
+class hkShapeCollectionFilter;
 
-// Where a body is.
 class hkMotionState {
 public:
-    int unk_00[8];
+    hkVector4 unk_00;
+    hkVector4 unk_10;
     hkTransform m_transform;
 };
 
 // A shape in the world.
 class hkCollisionBody {
 public:
+    hkCollisionBody() {}
+    // Another shape of a body.
+    hkCollisionBody(const hkMotionState* motion, const hkCollisionBody* parent)
+    {
+        m_motion = motion;
+        m_parent = parent;
+    }
+    // Takes a shape that stands for that of the parent, with the same number.
+    void setShape(const hkShape* shape)
+    {
+        m_shapeKey = m_parent->m_shapeKey;
+        m_shape = shape;
+    }
+
     const hkShape* m_shape;
-    int unk_04;
+    // The number of the shape in the collection it is a part of.
+    int m_shapeKey;
     const hkMotionState* m_motion;
     const hkCollisionBody* m_parent;
 };
@@ -38,7 +54,7 @@ public:
 class hkCollisionInput {
 public:
     hkCollisionDispatcher* m_dispatcher;
-    int unk_04;
+    const hkShapeCollectionFilter* m_shapeFilter;
     hkReal m_tolerance;
     const hkCollisionSettings* m_settings;
 };
@@ -156,8 +172,11 @@ public:
 
     // Forgets the contact points and deletes the agent.
     virtual void cleanup() = 0;
-    virtual hkBool unk_18() { return false; } // 0x540820
-    virtual void unk_1c(int, int, int) {}     // 0x5174d0
+    // True when linearCast exchanges the bodies. The name is invented.
+    virtual hkBool flipsCast() { return false; } // 0x540820
+    // Makes and deletes the agents for parts of the shapes after the collision filter changed. The name is invented.
+    virtual void updateFilter(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
+                              const hkCollisionInput& input) {} // 0x5174d0
 
     hkContactManager* m_manager;
 

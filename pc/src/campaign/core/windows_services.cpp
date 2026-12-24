@@ -1,5 +1,6 @@
 // windows_services.cpp -- what the engine asks of Windows: messages, clipboard, clock, processes and names
 #include "app_text.h"
+#include "file_stream.h"
 #include "platform_windows.h"
 
 typedef DWORD (__stdcall *TimeFunction)();
@@ -8,6 +9,26 @@ extern "C" __declspec(dllimport) DWORD __stdcall timeGetTime();
 extern DWORD GStartTime;            // 0x112d7160, name invented
 extern DWORD GLastTime;             // 0x112d716c, name invented
 extern TimeFunction GTimeFunction;  // 0x111c8d40, name invented
+
+// winToANSI: narrows Count characters of a text. No text gives an empty one.
+ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Src, INT Count)
+{
+    if (Src) {
+        for (INT i = 0; i < Count; i++)
+            Dest[i] = (ANSICHAR)Src[i];
+        return Dest;
+    }
+    *Dest = 0;
+    return Dest;
+}
+
+// winGetSizeANSI: the bytes that a text takes in the characters of Windows, its end included
+INT winGetSizeANSI(const TCHAR *Str)
+{
+    if (Str)
+        return wcslen(Str) + 1;
+    return 1;
+}
 
 // appGetSystemErrorMessage: the text of an error of Windows, the last one for 0, without the end of the line.
 // The name is that of the same function in Versus.
@@ -170,6 +191,50 @@ void *appCreateProc(const TCHAR *URL, const TCHAR *Parms)
 UBOOL appGetProcReturnCode(void *ProcHandle, INT *ReturnCode)
 {
     return GetExitCodeProcess(ProcHandle, (LPDWORD)ReturnCode) && *(DWORD *)ReturnCode != STILL_ACTIVE;
+}
+
+// FFileStream::Read: reads the next Size bytes of a file. The name is invented.
+UBOOL FFileStream::Read(INT Id, DWORD Size)
+{
+    if (!Streams[Id].Handle || !Streams[Id].Data || Streams[Id].Type != ST_Regular)
+        return 0;
+    DWORD Count = 0;
+    UBOOL Result = ReadFile(Streams[Id].Handle, Streams[Id].Data, Size, &Count, 0);
+    if (Result)
+        Streams[Id].Data += Count;
+    if (Count != Size)
+        Streams[Id].EndOfFile = 1;
+    return Result;
+}
+
+// FFileStream::Create: opens the file of a stream. The name is invented.
+UBOOL FFileStream::Create(INT Id, const TCHAR *Filename)
+{
+    if (Streams[Id].Type != ST_Regular)
+        return 0;
+    HANDLE Handle = GUnicodeOS
+        ? CreateFileW(Filename, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0)
+        : CreateFileA(TCHAR_TO_ANSI(Filename), GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING,
+                      FILE_ATTRIBUTE_NORMAL, 0);
+    if (Handle == INVALID_HANDLE_VALUE) {
+        Streams[Id].Handle = 0;
+        return 0;
+    }
+    Streams[Id].Handle = Handle;
+    return 1;
+}
+
+// FFileStream::Destroy: closes the file of a stream. The name is invented.
+UBOOL FFileStream::Destroy(INT Id)
+{
+    if (Streams[Id].Type != ST_Regular)
+        return 0;
+    if (Streams[Id].Handle)
+        CloseHandle(Streams[Id].Handle);
+    Streams[Id].Owner = 0;
+    Streams[Id].Handle = 0;
+    Streams[Id].Used = 0;
+    return 1;
 }
 
 // appBaseDir: the folder of the program, with the slash at its end.

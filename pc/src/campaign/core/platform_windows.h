@@ -14,13 +14,7 @@ extern UBOOL GIsRequestingExit; // 0x112327bc
 extern DOUBLE GSeconds;         // 0x112d7978, name invented
 extern DOUBLE GTickSeconds;     // 0x112d7980, name invented
 
-// Bytes that a text takes in the characters of Windows, its end included.
-inline INT winGetSizeANSI(const TCHAR *Str)
-{
-    if (Str)
-        return wcslen(Str) + 1;
-    return 1;
-}
+INT winGetSizeANSI(const TCHAR *Str);                                   // 0x3d0d50
 ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Src, INT Count);       // 0x3d0d10
 
 // A text for the functions of Windows that end in A, on the stack of the calling function.

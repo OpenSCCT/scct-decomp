@@ -179,6 +179,14 @@ struct D3DXCOLOR {
     {
         return D3DXCOLOR(r - color.r, g - color.g, b - color.b, a - color.a);
     }
+    __forceinline D3DXCOLOR operator+(const D3DXCOLOR &color) const
+    {
+        return D3DXCOLOR(r + color.r, g + color.g, b + color.b, a + color.a);
+    }
+    __forceinline D3DXCOLOR operator*(FLOAT scale) const
+    {
+        return D3DXCOLOR(r * scale, g * scale, b * scale, a * scale);
+    }
     __forceinline BOOL operator==(const D3DXCOLOR &color) const
     {
         return r == color.r && g == color.g && b == color.b && a == color.a;

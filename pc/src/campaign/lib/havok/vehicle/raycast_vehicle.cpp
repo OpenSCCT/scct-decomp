@@ -84,11 +84,11 @@ void hkRaycastVehicle::reinitialize(const Cinfo& cinfo)
 // hkRaycastVehicle::getAabb: the box around the rays of all wheels. The name is invented.
 void hkRaycastVehicle::getAabb(hkAabb& aabb) const
 {
-    aabb.m_min.setMin(m_wheels->m_wheels[0].m_hardpoint, m_wheels->m_wheels[0].m_rayEnd);
-    aabb.m_max.setMax(m_wheels->m_wheels[0].m_hardpoint, m_wheels->m_wheels[0].m_rayEnd);
+    aabb.m_min.setMin(getWheel(0).m_hardpoint, getWheel(0).m_rayEnd);
+    aabb.m_max.setMax(getWheel(0).m_hardpoint, getWheel(0).m_rayEnd);
     const hkWheelsComponent* wheels = m_wheels;
     for (int i = 1; i < wheels->m_numWheels; ++i) {
-        const hkWheelsComponent::Wheel& wheel = m_wheels->m_wheels[i];
+        const hkWheelsComponent::Wheel& wheel = getWheel(i);
         aabb.m_min.setMin(aabb.m_min, wheel.m_rayEnd);
         aabb.m_min.setMin(aabb.m_min, wheel.m_hardpoint);
         aabb.m_max.setMax(aabb.m_max, wheel.m_rayEnd);
@@ -99,7 +99,7 @@ void hkRaycastVehicle::getAabb(hkAabb& aabb) const
 // hkRaycastVehicle::castRay: looks for the ground under one wheel. The name is invented.
 void hkRaycastVehicle::castRay(int wheel, hkRayCastOutput& output) const
 {
-    const hkWheelsComponent::Wheel& ray = m_wheels->m_wheels[wheel];
+    const hkWheelsComponent::Wheel& ray = getWheel(wheel);
     hkRayCastInput input;
     input.m_from = ray.m_hardpoint;
     input.m_to = ray.m_rayEnd;

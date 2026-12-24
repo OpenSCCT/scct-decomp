@@ -37,7 +37,7 @@ public:
 // The agent AGENT with the bodies exchanged.
 template<class AGENT> class hkFlippedAgent : public AGENT {
 public:
-    hkFlippedAgent(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB, const hkCollisionInput& input,
+    __forceinline hkFlippedAgent(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB, const hkCollisionInput& input,
                    hkContactManager* manager)
         : AGENT(bodyB, bodyA, input, manager)
     {
@@ -67,7 +67,11 @@ public:
             normal.setNeg(normal);
         }
     }
-    virtual void unk_1c(int, int, int) {}
+    virtual void updateFilter(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
+                              const hkCollisionInput& input)
+    {
+        AGENT::updateFilter(bodyB, bodyA, input);
+    }
 
     static hkCollisionAgent* create(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
                                     const hkCollisionInput& input, hkContactManager* manager)
@@ -99,6 +103,39 @@ public:
         } else {
             AGENT::findCastContacts(bodyB, bodyA, flippedInput, flipped, 0);
         }
+    }
+};
+
+// The same for an agent whose cast depends on the order of the bodies.
+template<class AGENT> class hkFlippedCastAgent : public hkFlippedAgent<AGENT> {
+public:
+    __forceinline hkFlippedCastAgent(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB, const hkCollisionInput& input,
+                       hkContactManager* manager)
+        : hkFlippedAgent<AGENT>(bodyA, bodyB, input, manager)
+    {
+    }
+    // For an agent that keeps nothing of the bodies.
+    explicit hkFlippedCastAgent(hkContactManager* manager) : hkFlippedAgent<AGENT>(manager) {}
+
+    virtual void linearCast(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB, const hkLinearCastInput& input,
+                            hkPointCollector& collector, hkPointCollector* startCollector)
+    {
+        hkLinearCastInput flippedInput;
+        flippedInput.setFlipped(input);
+        hkFlippedCastCollector flipped(input.m_path, collector);
+        if (startCollector) {
+            hkFlippedCastCollector flippedStart(input.m_path, *startCollector);
+            AGENT::linearCast(bodyB, bodyA, flippedInput, flipped, &flippedStart);
+        } else {
+            AGENT::linearCast(bodyB, bodyA, flippedInput, flipped, 0);
+        }
+    }
+    virtual hkBool flipsCast() { return true; }
+
+    static hkCollisionAgent* create(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
+                                    const hkCollisionInput& input, hkContactManager* manager)
+    {
+        return new hkFlippedCastAgent(bodyA, bodyB, input, manager);
     }
 };
 

@@ -7,6 +7,7 @@
 
 #include "../rigid_body.h"
 #include "constraint.h"
+#include "constraint_rows.h"
 #include "motor_controller.h"
 
 // Changes the commands while they run, or gives a value to them.
@@ -14,18 +15,6 @@ class hkConstraintModifier {
 public:
     virtual void modify(void* state, int index) = 0;
     virtual hkReal getValue(void* state, int index) = 0;
-};
-
-// What the solver finds out for one row.
-struct hkConstraintResult {
-    void clear()
-    {
-        unk_00 = 0.0f;
-        unk_04 = 0.0f;
-    }
-
-    hkReal unk_00;
-    hkReal unk_04;
 };
 
 // The construction record of the constraint.
@@ -94,6 +83,21 @@ struct hkGenericConstraintScheme {
     hkArray<hkConstraintResult> m_results;
 };
 
+// What the commands have set so far, all of it in world space.
+struct hkGenericConstraintState {
+    const hkVector4& getAxisA(int axis) const { return (&m_basisA.m_column0)[axis]; }
+    const hkVector4& getAxisB(int axis) const { return (&m_basisB.m_column0)[axis]; }
+
+    hkVector4 m_pivotA;
+    hkVector4 m_pivotB;
+    hkVector4 m_linearAxes[3];
+    hkRotation m_basisA;
+    hkRotation m_basisB;
+    hkEntity* m_bodyA;
+    hkEntity* m_bodyB;
+    int m_resultIndex;
+};
+
 class hkGenericConstraint : public hkRigidConstraint {
 public:
     typedef hkGenericConstraintCinfo Cinfo;
@@ -112,9 +116,37 @@ public:
     void getCinfo(Cinfo& cinfo) const;
     void updateFromCinfo(const Cinfo& cinfo);
     hkGenericConstraintScheme* getScheme();
+    // Replaces some of the stored numbers.
+    void setData(int first, int count, const hkVector4* data); // 0x71a840
     // Obeys the commands (0x71b800).
     void runScheme(
-        const hkGenericConstraintScheme& scheme, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintScheme& scheme, const hkConstraintInput& input, hkConstraintOutput& output);
+
+    // One command each. They take the numbers that follow the command from both lists.
+    void constrainAllLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void constrainLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void constrainToAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void constrainAllAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void limitTwist(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void rubAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void rubLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void limitLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void limitAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void limitCone(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void driveAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+    void driveLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
+        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
 
     hkGenericConstraintScheme m_scheme;
 };

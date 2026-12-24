@@ -25,7 +25,7 @@ public:
 
     void WriteDataSets(Message *message, void *context);
     void ReadDataSets(Message *message);
-    bool Update(DataSet *dataSet, const Time &time);
+    bool Update(DataSet *dataSet, const unsigned __int64 &time);
     bool Read(Message *message, unsigned char id);
     bool Forget(DataSet *dataSet, void *context);
 

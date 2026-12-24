@@ -7,6 +7,7 @@
 #include "hk_math.h"
 #include "hk_serializable.h"
 
+class hkAabbPhantom;
 class hkAction;
 class hkCollisionFilter;
 class hkConstraint;
@@ -21,8 +22,9 @@ public:
     void addConstraint(hkConstraint* constraint);                             // 0x554cf0
     void addAction(hkAction* action);                                         // 0x5562b0
     hkEntity* addEntity(hkEntity* entity);                                    // 0x557a40
-
     void removeAction(hkAction* action);                                      // 0x550d80
+    void addPhantom(hkAabbPhantom* phantom);                                  // 0x556380
+    void removePhantom(hkAabbPhantom* phantom);                               // 0x556720
     // The body that never moves, for constraints and actions with only one body.
     hkRigidBody* getFixedRigidBody() const; // 0x550d70
 

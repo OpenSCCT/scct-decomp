@@ -78,6 +78,16 @@ bool __stdcall UbiFinishHash( HashAlgorithm* Hash, unsigned char* Digest )
     return Hash->GetDigest( Digest );
 }
 
+// UbiFinishHashText: the same as a text.
+bool __stdcall UbiFinishHashText( HashAlgorithm* Hash, char* Text )
+{
+    if ( Hash == 0 || Hash->bFinal == true ) {
+        return false;
+    }
+    Hash->Final();
+    return Hash->GetDigestText( Text );
+}
+
 // UbiResetHash
 bool __stdcall UbiResetHash( HashAlgorithm* Hash )
 {
@@ -221,6 +231,34 @@ bool __stdcall UbiUpdateHash( HashAlgorithm* Hash, const unsigned char* Data, un
     return true;
 }
 
+// UbiGetRandomBit
+unsigned char __stdcall UbiGetRandomBit( PRNGAlgorithm* Random )
+{
+    if ( Random == 0 ) {
+        return 0;
+    }
+    return Random->GetBit();
+}
+
+// UbiGetRandomByte
+unsigned char __stdcall UbiGetRandomByte( PRNGAlgorithm* Random )
+{
+    if ( Random == 0 ) {
+        return 0;
+    }
+    return Random->GetByte();
+}
+
+// UbiGetRandomInRange
+unsigned __int64 __stdcall UbiGetRandomInRange( PRNGAlgorithm* Random, unsigned __int64 High,
+    unsigned __int64 Low )
+{
+    if ( Random == 0 ) {
+        return 0;
+    }
+    return Random->GetRange( High, Low );
+}
+
 // UbiGetRandomBytes
 void __stdcall UbiGetRandomBytes( PRNGAlgorithm* Random, unsigned char* Output,
     unsigned int Size )
@@ -229,6 +267,17 @@ void __stdcall UbiGetRandomBytes( PRNGAlgorithm* Random, unsigned char* Output,
     if ( Random != 0 ) {
         Random->GetBytes( Output, Size );
     }
+}
+
+// UbiSetCipherKey
+bool __stdcall UbiSetCipherKey( CryptoAlgorithm* Cipher, const unsigned char* Key,
+    unsigned int KeySize )
+{
+    if ( Cipher == 0 ) {
+        return false;
+    }
+    Cipher->Reset();
+    return Cipher->SetKey( Key, KeySize );
 }
 
 // UbiEncrypt
@@ -270,6 +319,26 @@ bool __stdcall UbiPublicEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data
         return false;
     }
     return Cipher->PublicEncrypt( Data, Size, Output, OutputSize, Key, Random );
+}
+
+// UbiPrivateEncrypt
+bool __stdcall UbiPrivateEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
+    unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPrivateKey* Key )
+{
+    if ( Cipher == 0 ) {
+        return false;
+    }
+    return Cipher->PrivateEncrypt( Data, Size, Output, OutputSize, Key );
+}
+
+// UbiPublicDecrypt
+bool __stdcall UbiPublicDecrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
+    unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPublicKey* Key )
+{
+    if ( Cipher == 0 ) {
+        return false;
+    }
+    return Cipher->PublicDecrypt( Data, Size, Output, OutputSize, Key );
 }
 
 // UbiPrivateDecrypt

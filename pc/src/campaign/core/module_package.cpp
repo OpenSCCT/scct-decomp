@@ -160,18 +160,18 @@ UBOOL MatchPackedName(const TCHAR *Pattern, const TCHAR *Name)
         Pattern++;
         Name++;
     }
-    Pattern++;
     do {
-        if (MatchPackedName(Pattern, Name))
+        if (MatchPackedName(Pattern + 1, Name))
             return 1;
     } while (*Name++);
     return 0;
 }
 
+inline FString Wrap(const TCHAR *Name) { return NormalizePackedName(Name); }
 // FFileManagerPacked::FindPackedFile: the entry of a packed file, or 0
 FPackedFile *FFileManagerPacked::FindPackedFile(const TCHAR *Name)
 {
-    FString PackedName = NormalizePackedName(Name);
+    FString PackedName = Wrap(Name);
     for (INT i = 0; i < Table.Files.Num(); i++)
         if (MatchPackedName(*PackedName, *Table.Files(i).Filename))
             return &Table.Files(i);
@@ -215,11 +215,11 @@ void FFileManagerPacked::Init(UBOOL Startup)
     Size -= 20;
     Reader->Seek(Size);
     *Reader << Table;
-    if (bCheckProgram && FString(Filename).Right(4) == L".exe") {
+    if (bCheckProgram && FString(Filename).Right(4) != L".exe") {
         Reader->Seek(0);
         BYTE Buffer[16384];
-        for (; Size > 0; Size -= sizeof(Buffer))
-            Reader->Serialize(Buffer, Min(Size, (INT)sizeof(Buffer)));
+        for (INT Pos = 0; Pos < Size; Pos += sizeof(Buffer))
+            Reader->Serialize(Buffer, Min(Size - Pos, (INT)sizeof(Buffer)));
     }
     Reader->Seek(Table.TableOffset);
     *Reader << Table.Files;

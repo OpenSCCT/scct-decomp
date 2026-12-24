@@ -117,7 +117,7 @@ struct FBspSurf {
     INT         unk_50;
     DWORD       unk_54;
     DWORD       unk_58;
-    UObject    *unk_5c[4];          // objects
+    UObject    *Lights[4];          // 0x5c, the lights that shine on it
     FLOAT       unk_6c;             // 0.9 at first
     FLOAT       unk_70;             // 1000 at first
     FLOAT       unk_74;             // 1 at first

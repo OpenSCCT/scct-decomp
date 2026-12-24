@@ -8,9 +8,11 @@
 #include "../win32/user32.h"
 #include "pixel_codec.h"
 
-// The first flag of Lock: the pixels are only read. The second: they go through a copy in system memory.
+// The flags of Lock: the pixels are only read, they go through a copy in system memory, the whole surface may
+// be thrown away.
 #define D3DX_LOCK_READONLY 1
 #define D3DX_LOCK_COPY 0x10000
+#define D3DX_LOCK_DISCARD 0x20000
 
 class CD3DXSurfaceLock {
 public:
@@ -21,7 +23,7 @@ public:
                  DWORD colorKey, DWORD flags);
     HRESULT Unlock();
 
-    BOOL m_readOnly;
+    DWORD m_flags;
     IDirect3DSurface9 *m_surface;
     IDirect3DSurface9 *m_copy;
     IDirect3DTexture9 *m_copyTexture;

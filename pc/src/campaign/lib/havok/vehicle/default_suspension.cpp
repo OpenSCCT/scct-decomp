@@ -7,7 +7,7 @@ void hkDefaultSuspension::update(const hkVehicleStepInfo&)
     const hkWheelsComponent* wheels = m_vehicle->m_wheels;
     hkReal mass = m_vehicle->m_chassisMotionState->m_motion->getMass();
     for (int i = 0; i < m_numSprings; ++i) {
-        const hkWheelsComponent::Wheel& wheel = wheels->m_wheels[i];
+        const hkWheelsComponent::Wheel& wheel = wheels->getWheel(i);
         if (wheel.m_isInContact) {
             hkReal force = (m_wheelsLength[i] - wheel.m_suspensionLength) * m_wheelsStrength[i] * wheel.m_forceScale;
             hkReal speed = wheel.m_closingSpeed;

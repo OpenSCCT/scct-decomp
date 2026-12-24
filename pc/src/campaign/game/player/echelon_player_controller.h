@@ -459,19 +459,40 @@ public:
     void execFlipCameraLocalTarget(FFrame &Stack, void *const Result);
 
     // Functions of the class with an address. Parameters come from the script natives that call them.
+    // 0x2bc100
+    void UpdateLookAtState();
+    // 0x2bc200
+    void LookAtState2();
+    // 0x2bca30
+    UBOOL CanStandAt(const FVector &Place, const FVector &StandExtent, const FVector &Extent);
     // 0x2bd960
     UBOOL IsPushingToward(const FVector &dir, FLOAT Angle);
+    // 0x2bee20
+    UBOOL CheckAttackSpace(const FVector &Front, const FVector &Right);
     // 0x2bfb30
     UBOOL ValidateSTWPeek(const FVector &destPos, const FRotator &destRot, BYTE Side, UBOOL
         bUnknown);
     // 0x2bfef0
     UBOOL ValidateSTW(const FVector &destPos, const FRotator &destRot, BYTE Side);
+    // 0x2c0230
+    UBOOL IsWallInDirection(const FVector &Offset, const FVector &Extent);
+    // 0x2c1530
+    void LookAtState4();
+    // 0x2c1690
+    void LookAtState5();
+    // 0x2c1990
+    void LookAtDefault(INT &inMode);
+    // 0x2c28e0
+    UBOOL CanHoistAt(const FVector &locationEnd, const FRotator &orientationEnd, const FVector
+        &offsetCrouch);
     // 0x2c33a0
     void GetRelativeLocation(const FVector &Direction, const FRotator &InRotation, INT &relLocation,
         FLOAT &CosAngle);
     // 0x2c4250
     void GetClosestFoldPoint(const FVector &Location, const FRotator &Rotation, FVector &foldPoint,
         UBOOL bUnknown);
+    // 0x2cae80
+    void LookAtState1();
     // 0x2cf5c0
     FstCameraInfo *AddCamera(AActor *Owner);
     // 0x2d2550
@@ -527,9 +548,9 @@ public:
             FRotator orientationEnd;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_Pipe), &Parms);
         return Parms.ReturnValue;
     }
@@ -540,9 +561,9 @@ public:
             FRotator orientationEnd;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_HandOverHand), &Parms);
         return Parms.ReturnValue;
     }
@@ -554,10 +575,10 @@ public:
             INT NLType;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
         Parms.NLType = NLType;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_NarrowLadder), &Parms);
         return Parms.ReturnValue;
     }
@@ -577,10 +598,10 @@ public:
             INT LType;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
         Parms.LType = LType;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_Ledge), &Parms);
         return Parms.ReturnValue;
     }
@@ -596,10 +617,10 @@ public:
             INT ZLType;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
         Parms.ZLType = ZLType;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_ZipLine), &Parms);
         return Parms.ReturnValue;
     }
@@ -621,10 +642,10 @@ public:
             INT PType;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
         Parms.PType = PType;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_Poutre), &Parms);
         return Parms.ReturnValue;
     }
@@ -647,9 +668,9 @@ public:
             FRotator orientationEnd;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_NarrowGap), &Parms);
         return Parms.ReturnValue;
     }
@@ -660,9 +681,9 @@ public:
             FRotator orientationEnd;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_FeetLedge), &Parms);
         return Parms.ReturnValue;
     }
@@ -677,9 +698,9 @@ public:
             FRotator orientationEnd;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_TopPipe), &Parms);
         return Parms.ReturnValue;
     }
@@ -699,9 +720,9 @@ public:
             FRotator orientationEnd;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_TopNarrowLadder), &Parms);
         return Parms.ReturnValue;
     }
@@ -715,8 +736,8 @@ public:
             INT O;
             UBOOL ReturnValue;
         } Parms;
-        Parms.O = O;
         Parms.ReturnValue = 0;
+        Parms.O = O;
         ProcessEvent(FindFunctionChecked(ECHELON_FinishDoorOpening), &Parms);
         return Parms.ReturnValue;
     }
@@ -756,9 +777,9 @@ public:
             FRotator orientationEnd;
             UBOOL ReturnValue;
         } Parms;
+        Parms.ReturnValue = 0;
         Parms.locationEnd = locationEnd;
         Parms.orientationEnd = orientationEnd;
-        Parms.ReturnValue = 0;
         ProcessEvent(FindFunctionChecked(ECHELON_WaistLedge), &Parms);
         return Parms.ReturnValue;
     }
@@ -832,8 +853,8 @@ public:
             BYTE eNextPlayerView;
             UBOOL ReturnValue;
         } Parms;
-        Parms.eNextPlayerView = eNextPlayerView;
         Parms.ReturnValue = 0;
+        Parms.eNextPlayerView = eNextPlayerView;
         ProcessEvent(FindFunctionChecked(ECHELON_IsActiveView), &Parms);
         return Parms.ReturnValue;
     }
@@ -843,8 +864,8 @@ public:
             BYTE eNextPlayerView;
             UBOOL ReturnValue;
         } Parms;
-        Parms.eNextPlayerView = eNextPlayerView;
         Parms.ReturnValue = 0;
+        Parms.eNextPlayerView = eNextPlayerView;
         ProcessEvent(FindFunctionChecked(ECHELON_ChangeView), &Parms);
         return Parms.ReturnValue;
     }
@@ -854,8 +875,8 @@ public:
             UBOOL bPause;
             UBOOL ReturnValue;
         } Parms;
-        Parms.bPause = bPause;
         Parms.ReturnValue = 0;
+        Parms.bPause = bPause;
         ProcessEvent(FindFunctionChecked(ECHELON_PauseGameNotSound), &Parms);
         return Parms.ReturnValue;
     }
@@ -869,8 +890,8 @@ public:
             BYTE eFROMPlayerView;
             UBOOL ReturnValue;
         } Parms;
-        Parms.eFROMPlayerView = eFROMPlayerView;
         Parms.ReturnValue = 0;
+        Parms.eFROMPlayerView = eFROMPlayerView;
         ProcessEvent(FindFunctionChecked(ECHELON_RestoreView), &Parms);
         return Parms.ReturnValue;
     }
@@ -970,6 +991,14 @@ public:
     {
         ProcessEvent(FindFunctionChecked(ECHELON_PC_SendLandWarriorView), 0);
     }
+
+    // The object that the player handles from close by, made of a class when there is none. Both names are invented.
+    AEGameplayObject *GetHandledObject(const eObjectType &Type, UClass *Class);       // 0x2cc290
+    void AdjustHandItem();
+    void ShowHandledObject(const eObjectType &Type, UBOOL bShow, UBOOL bKeepView);    // 0x2c3290
+
+    // Methods that retail has only inside its script natives, whose names they carry.
+    UBOOL IsPushingHarderThan(FLOAT Force);
 
     DECLARE_LAZY_CLASS_IN(AEPlayerController, L"Echelon")
 };

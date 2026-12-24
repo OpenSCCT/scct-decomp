@@ -83,7 +83,8 @@ public:
     virtual void PutHelmet();  // 189: 0x31dda0
     virtual void ChooseDeath(INT PillTag, const FVector &Momentum, EDamageType DamageType);  // 190: 0x319830
     virtual void VirtualSlot192(INT);  // 192: 0x318aa0
-    virtual void VirtualSlot193(INT, INT, INT);  // 193: 0x319010
+    virtual void GetEyeInfo(FVector &EyeLocation, FVector &EyeDirection,
+        FCoords *pEyeCoords = 0);  // 193: 0x319010
     virtual void VirtualSlot194(INT, INT);  // 194: 0x31bec0
     virtual void VirtualSlot197(INT);  // 197: 0x31d2d0
     virtual void VirtualSlot200(INT);  // 200: 0x31d310
@@ -163,7 +164,6 @@ public:
     UBOOL TestRunStopFeet(FName &SmallStepAnim, FLOAT fInitialSpeed, FLOAT fFinalSpeed,
         FLOAT fDistance, FLOAT &fStopTime, UBOOL bRight);
     UBOOL TestRunFinalFrame(FLOAT fPercentAtGoal, UBOOL bRight, FLOAT fSlowdownDistance);
-    UBOOL CanPerform180DegreeTurn();
     void GetTurnAnims(eCommandAnimType eAnimType, FLOAT fAngle, AEPawn *EPawn, FName &out_Anim1,
         FName &out_Anim2);
     void GetSwitchAnim(MoveFlags eCurrentMoveFlag, AEAIPawn *pOther, FLOAT &out_fRate,
@@ -173,6 +173,10 @@ public:
     void execFindDistanceToFirstDoorOnPath(FFrame &Stack, void *const Result);
     void execSetupHelmet(FFrame &Stack, void *const Result);
     void execCheckForBreathing(FFrame &Stack, void *const Result);
+
+    // Functions of the class with an address. Parameters come from the script natives that call them.
+    // 0x31a1c0
+    UBOOL CanPerform180DegreeTurn();
 
     // Events that the scripts define.
     BYTE eventUpdateMoveFlagState(BYTE NewMoveFlags, UBOOL _bForceAware)

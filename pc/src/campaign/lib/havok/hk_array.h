@@ -138,6 +138,14 @@ public:
         return m_data + oldSize;
     }
     void popBack() { --m_size; }
+    T& back() { return m_data[m_size - 1]; }
+
+    // The last element takes the place of the removed one.
+    __forceinline void removeAt(int index)
+    {
+        --m_size;
+        m_data[index] = m_data[m_size];
+    }
 
     T* m_data;
     int m_size;

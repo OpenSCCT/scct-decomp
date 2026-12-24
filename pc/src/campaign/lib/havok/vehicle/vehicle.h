@@ -42,11 +42,12 @@ public:
     // Gives the forces of all parts to the body.
     virtual void applyForces(const hkVehicleStepInfo& stepInfo) = 0;
 
+    const hkWheelsComponent::Wheel& getWheel(int i) const { return m_wheels->getWheel(i); }
     void getCinfo(Cinfo& cinfo) const;
     void setTime(hkReal time);
     void setMembers(const Cinfo& cinfo);
     void updateComponents(const hkVehicleStepInfo& stepInfo);
-    void step(const hkVehicleStepInfo& stepInfo);
+    void applyAction(const hkVehicleStepInfo& stepInfo);
 
     hkReal m_time;
     hkWheelsComponent* m_wheels;

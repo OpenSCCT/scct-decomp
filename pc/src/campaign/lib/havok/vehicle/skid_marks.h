@@ -33,6 +33,8 @@ public:
     }
 
     // Makes room for numPoints points without strength.
+    // Point 0 is the oldest one.
+    const hkSkidMarkPoint& getPoint(int i) const { return m_points[(m_nextPoint + i) % m_numPoints]; }
     void setNumPoints(int numPoints);
     void addPoint(const hkSkidMarkPoint& point);
 

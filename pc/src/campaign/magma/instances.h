@@ -53,6 +53,11 @@ public:
     virtual void Tick(int milliseconds, int elapsed);
     virtual void SetTime(int milliseconds);
 
+    AreaLink &GetLink() { return link; }
+    void SetDefaultText(const wchar_t *text) { defaultText = text; }
+    void SetDefaultText(const WideString &text) { defaultText = text; }
+    void SetDefaultMaterial(Material *material) { defaultMaterial = material; }
+
     // What the instance shows for a child of the area, by the child's name or number. None gives 0.
     const wchar_t *FindText(Id id) const;
     const wchar_t *FindText(const char *name) const;
@@ -127,7 +132,7 @@ public:
 };
 
 // Vtable at VA 0x1113a750.
-class RadioButtonInst : public ButtonInst {
+class RadioButtonInst : public CheckBoxInst {
 public:
     DECLARE_MAGMA_POOL(RadioButtonInst)
 

@@ -5,9 +5,10 @@
 // invented.
 void hkSuspensionComponent::setMembers(const Cinfo& cinfo)
 {
-    m_numWheels = cinfo.m_wheelsHardpointCS.getSize();
+    const hkArray<hkVector4>& hardpoints = cinfo.m_wheelsHardpointCS;
+    m_numWheels = hardpoints.getSize();
     m_wheelsForce.setSize(m_numWheels, 0.0f);
-    m_wheelsHardpointCS = cinfo.m_wheelsHardpointCS;
+    m_wheelsHardpointCS = hardpoints;
     m_wheelsDirectionCS = cinfo.m_wheelsDirectionCS;
     m_wheelsLength = cinfo.m_wheelsLength;
 }

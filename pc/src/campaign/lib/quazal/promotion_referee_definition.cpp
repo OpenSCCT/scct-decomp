@@ -342,7 +342,7 @@ void PromotionRefereeData::ReadDataSets(Message *message)
 }
 
 // PromotionRefereeData::Update -- sends one data set or all of them. The name is invented.
-bool PromotionRefereeData::Update(DataSet *dataSet, const Time &time)
+bool PromotionRefereeData::Update(DataSet *dataSet, const unsigned __int64 &time)
 {
     return RootDO::Update(dataSet, time);
 }

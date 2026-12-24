@@ -27,7 +27,9 @@ enum NodeKind {
     NODE_VALUE,
     NODE_ASSEMBLY,
     NODE_STATE,
-    NODE_SEMANTIC
+    NODE_SEMANTIC,
+    NODE_CODE,
+    NODE_REGISTER
 };
 
 // What the tokenizer hands to the parser.
@@ -216,7 +218,8 @@ enum TypeClass {
     CLASS_VECTOR,
     CLASS_MATRIX,
     CLASS_OBJECT,
-    CLASS_STRUCTURE
+    CLASS_STRUCTURE,
+    CLASS_COUNT
 };
 
 // The names come from the text that the compiler prints for a type (0x6c31e3).
