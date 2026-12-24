@@ -1,34 +1,32 @@
 // interaction_master_more.cpp -- UInteractionMaster::eventAddInteraction
-//
-// Script event thunk.
+#include "interactions.h"
 
-#include "../core/name.h"
-#include "../object/object.h"
+struct FInteractionMaster_AddInteraction_Parms {
+    FName PackageName;
+    FName InteractionName;
+    UPlayer *AttachTo;
+    UInteraction *ReturnValue;
 
-class UFunction;
-
-class UInteractionMaster : public UObject
-{
-public:
-    __declspec(noinline) DWORD eventAddInteraction(FLOAT A, FLOAT B, DWORD C);
+    FInteractionMaster_AddInteraction_Parms() {}
 };
 
-DWORD UInteractionMaster::eventAddInteraction(FLOAT A, FLOAT B, DWORD C)
+// UInteractionMaster::eventAddInteraction: runs the script event of this name
+// Retail kept it out of line.
+__declspec(noinline) UInteraction *UInteractionMaster::eventAddInteraction(FName PackageName,
+    FName InteractionName, UPlayer *AttachTo)
 {
-    struct
-    {
-        FLOAT A;
-        FLOAT B;
-        DWORD C;
-        DWORD ReturnValue;
-    } Parms;
-    Parms.A = A;
-    Parms.B = B;
+    FInteractionMaster_AddInteraction_Parms Parms;
+    Parms.PackageName = PackageName;
+    Parms.InteractionName = InteractionName;
     Parms.ReturnValue = 0;
-    Parms.C = C;
+    Parms.AttachTo = AttachTo;
     ProcessEvent(FindFunctionChecked(NAME_AddInteraction), &Parms);
     return Parms.ReturnValue;
 }
 
-// Scaffolding for the link, not part of the units.
-DWORD Driver_ee1c0(UInteractionMaster *P, FLOAT A, FLOAT B, DWORD C) { return P->eventAddInteraction(A, B, C); }
+// Scaffolding for the link, not part of the unit.
+UInteraction *Driver_ee1c0(UInteractionMaster *Master, FName PackageName, FName InteractionName,
+    UPlayer *AttachTo)
+{
+    return Master->eventAddInteraction(PackageName, InteractionName, AttachTo);
+}

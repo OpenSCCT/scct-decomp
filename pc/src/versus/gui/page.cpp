@@ -2,14 +2,14 @@
 #include "script_layout.h"
 
 // UGUIMultiComponent::PerformInBounds
-UBOOL UGUIMultiComponent::PerformInBounds(INT MouseX, INT MouseY)
+UBOOL UGUIMultiComponent::PerformHitTest(INT MouseX, INT MouseY)
 {
     if (!bVisible)
         return 0;
     for (INT i = 0; i < Controls.Num(); i++)
-        if (Controls(i)->PerformInBounds(MouseX, MouseY))
+        if (Controls(i)->PerformHitTest(MouseX, MouseY))
             return 1;
-    return UGUIComponent::PerformInBounds(MouseX, MouseY);
+    return UGUIComponent::PerformHitTest(MouseX, MouseY);
 }
 
 // UGUIMultiComponent::PreDraw

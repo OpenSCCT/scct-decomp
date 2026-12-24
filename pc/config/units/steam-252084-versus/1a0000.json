@@ -3355,8 +3355,7 @@
       "src/versus/object/subsystem.h",
       "src/versus/materials/material.h",
       "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h",
-      "src/versus/game/gadgets/spy_bullet_launch_link.cpp"
+      "src/versus/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "?execUseSpyBullet@ASSpyBulletLauncher@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3405,7 +3404,8 @@
         "?FindBoneIndex@USkeletalMeshInstance@@QAEHVFName@@@Z",
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z",
-        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z"
+        "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z",
+        "__fltused"
       ],
       "rebuilt_offset": 1024,
       "rebuilt_address": 268439552,
@@ -3508,32 +3508,6 @@
         "__real@466a6000": 4
       }
     },
-    "ltcg_context": [
-      {
-        "id": "ctx-game-gadgets-spy-bullet-launch-link",
-        "inputs": [
-          "src/versus/game/gadgets/spy_bullet_launch_link.cpp",
-          "src/versus/game/gadgets/spy_bullet_launch.h",
-          "src/versus/game/gadgets/sticky_cam_launch.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/math/core_math.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/sound/audio_subsystem.h",
-          "src/versus/core/exec.h",
-          "src/versus/object/subsystem.h",
-          "src/versus/materials/material.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/spy_bullet_launch_link_ctx.obj src/versus/game/gadgets/spy_bullet_launch_link.cpp"
-      }
-    ],
     "recipe_evidence": {
       "basis": "evidence/versus-recorded-recipe.md",
       "compiler": "Microsoft C/C++ 13.00.9466 for x86",
@@ -3544,7 +3518,7 @@
     },
     "match": {
       "bytes_sha256": "26304d813326358aa272b2a33557732a1f36415060da9ad67bb6b88d59b53223",
-      "inputs_sha256": "50bcd4a72b2651806b18009f424ac0a3665b9abf048d1c21dab859dd86cae9ba"
+      "inputs_sha256": "a6f0716e61e48adc6fb3f4406bce66bed560d94c62a9da85dce87a574d82808e"
     }
   },
   {
@@ -3591,7 +3565,6 @@
       "src/versus/actor/detail_mode.h",
       "src/versus/core/mem_stack.h",
       "src/versus/actor/actor_spawn_tagged_link.cpp",
-      "src/versus/game/gadgets/spy_bullet_events_link.cpp",
       "src/versus/game/gadgets/gadget_events_link.cpp",
       "src/versus/game/gadgets/launcher_events.cpp",
       "src/versus/game/gadgets/gadget_users.cpp",
@@ -3889,17 +3862,17 @@
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A+0x10c": 268445194,
         "?PrivateStaticClass@ASLaserProjector@@2VUClass@@A": 268444928,
         "?PrivateStaticClass@ASLaserProjector@@2VUClass@@A+0x10c": 268445196,
-        "?eventHitBySpyBullet@ASBasePawnEvents@@QAEXH@Z": 268443440,
+        "?eventHitBySpyBullet@ASBasePawnEvents@@QAEXH@Z": 268440832,
         "?PrivateStaticClass@ASPAWNDEFENSE@@2VUClass@@A": 268444929,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268439552,
         "?PrivateStaticClass@ASGameMessages@@2VUClass@@A": 268444927,
-        "?eventBroadcastTeamLocalizedMessage@ASGameInfo@@QAEXEPAVUClass@@HPAVAPlayerReplicationInfo@@1PAVUObject@@@Z": 268443360,
+        "?eventBroadcastTeamLocalizedMessage@ASGameInfo@@QAEXEPAVUClass@@HPAVAPlayerReplicationInfo@@1PAVUObject@@@Z": 268440752,
         "?PrivateStaticClass@ASPAWNDEFENSE@@2VUClass@@A+0x10c": 268445197,
         "?PrivateStaticClass@ASProjMarqueurSpy@@2VUClass@@A": 268444930,
         "?PrivateStaticClass@ASProjMarqueurSpy@@2VUClass@@A+0x10c": 268445198,
-        "?eventRemoveActorInList@ASProjMarqueurSpy@@QAEXPAVASPAWNDEFENSE@@@Z": 268443312,
+        "?eventRemoveActorInList@ASProjMarqueurSpy@@QAEXPAVASPAWNDEFENSE@@@Z": 268440704,
         "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443760,
-        "?SpawnTagged@AActor@@QAEPAV1@PAVUClass@@PAV1@VFName@@UFVector@@UFRotator@@@Z": 268443232,
+        "?SpawnTagged@AActor@@QAEPAV1@PAVUClass@@PAV1@VFName@@UFVector@@UFRotator@@@Z": 268443408,
         "?eventLocalMessage@ASSpyBulletLauncher@@QAEXABVFString@@M@Z": 268443488
       }
     },
@@ -3965,46 +3938,6 @@
           "src/versus/materials/material.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/actor_spawn_tagged_link_ctx.obj src/versus/actor/actor_spawn_tagged_link.cpp"
-      },
-      {
-        "id": "ctx-game-gadgets-spy-bullet-events-link",
-        "inputs": [
-          "src/versus/game/gadgets/spy_bullet_events_link.cpp",
-          "src/versus/game/gadgets/spy_bullet_events.h",
-          "src/versus/game/gadgets/launchers_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/core/core_globals.h",
-          "src/versus/service/travel_globals.h",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/math/core_math.h",
-          "src/versus/level/primitive.h",
-          "src/versus/core/archive.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/core/array_empty_all.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/geometric/level_index.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ladder.h",
-          "src/versus/geometric/ledge.h",
-          "src/versus/sound/audio_subsystem.h",
-          "src/versus/core/exec.h",
-          "src/versus/object/subsystem.h",
-          "src/versus/materials/material.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/spy_bullet_events_link_ctx.obj src/versus/game/gadgets/spy_bullet_events_link.cpp"
       },
       {
         "id": "ctx-game-gadgets-gadget-events-link",
@@ -4220,7 +4153,7 @@
     },
     "match": {
       "bytes_sha256": "3d796fbcb67c38aedcf06f354f68f054eecf2e4c9fe1c2ef912bcf81a71c81b0",
-      "inputs_sha256": "18dceb980c9222655ab16dd7ead31185ef729d5828f621ed0f1dde48c2c6b88c"
+      "inputs_sha256": "b354431be8fc076388a89ed803687344ab41f3b48ca0d64e56a7e2d8f19c04de"
     }
   },
   {
@@ -4245,7 +4178,6 @@
       "src/versus/materials/material.h",
       "src/versus/core/containers.h",
       "src/versus/core/memory_allocator.h",
-      "src/versus/game/gadgets/sticky_cam_launch_link.cpp",
       "src/versus/game/gadgets/sticky_cam_launch_users.cpp"
     ],
     "rebuilt_symbol": "?execUseStickyCam@ASGadStickyCam@@QAEXAAUFFrame@@QAX@Z",
@@ -4384,8 +4316,8 @@
         "__imp__qsort",
         "_atexit"
       ],
-      "rebuilt_offset": 4160,
-      "rebuilt_address": 268439616,
+      "rebuilt_offset": 4240,
+      "rebuilt_address": 268439696,
       "fields": [
         [
           47,
@@ -4741,27 +4673,27 @@
       "symbols": {
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268450066,
         "?GGlobalContext@@3PAUFGlobalContext@@A": 268450058,
-        "?eventCurLevelIsTutorial@USPersistentData@@QAEKAAH0@Z": 268445984,
+        "?eventCurLevelIsTutorial@USPersistentData@@QAEKAAH0@Z": 268443456,
         "?MeshGetInstance@UMesh@@QAEPAVUMeshInstance@@PBVAActor@@@Z": 268450068,
         "?FindBoneIndex@USkeletalMeshInstance@@QAEHVFName@@@Z": 268450055,
-        "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z": 268443728,
+        "?GetBoneCoords@USkeletalMeshInstance@@QAE?AUFCoords@@KK@Z": 268444928,
         "__real@41200000": 268451884,
         "?GMath_Zero@@3UFConstantVector@@A": 268450064,
-        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268442336,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268443616,
         "?PrivateStaticClass@ASBasicGamePlayObject@@2VUClass@@A": 268450070,
         "?IsA@UObject@@QBEKPAVUClass@@@Z": 268450067,
-        "?eventAcceptStickableGPO@ASBasicGamePlayObject@@QAEKXZ": 268445936,
+        "?eventAcceptStickableGPO@ASBasicGamePlayObject@@QAEKXZ": 268443408,
         "?PrivateStaticClass@ABlockingVolume@@2VUClass@@A": 268450069,
         "?PrivateStaticClass@ASLaserProjector@@2VUClass@@A": 268450071,
         "__real@00000000": 268451852,
         "__real@40200000": 268451880,
-        "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268445728,
-        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268439552,
+        "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443200,
+        "?Vector@FRotator@@QAE?AUFVector@@XZ": 268439632,
         "__real@40b00000": 268451876,
         "__real@40a00000": 268451872,
         "?GMath_UnitZ@@3UFConstantVector@@A": 268450063,
         "__real@358637bd": 268451868,
-        "?eventSpawnCam@ASGadStickyCam@@QAEXPAVUClass@@PAVASBasePawn@@UFVector@@UFRotator@@HPAVAActor@@@Z": 268445808
+        "?eventSpawnCam@ASGadStickyCam@@QAEXPAVUClass@@PAVASBasePawn@@UFVector@@UFRotator@@HPAVAActor@@@Z": 268443280
       },
       "constants": {
         "__real@41200000": 4,
@@ -4777,29 +4709,6 @@
       "versus-skeletal-get-bone-coords"
     ],
     "ltcg_context": [
-      {
-        "id": "ctx-game-gadgets-sticky-cam-launch-link",
-        "inputs": [
-          "src/versus/game/gadgets/sticky_cam_launch_link.cpp",
-          "src/versus/game/gadgets/sticky_cam_launch.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/math/core_math.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/sound/audio_subsystem.h",
-          "src/versus/core/exec.h",
-          "src/versus/object/subsystem.h",
-          "src/versus/materials/material.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/memory_allocator.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/sticky_cam_launch_link_ctx.obj src/versus/game/gadgets/sticky_cam_launch_link.cpp"
-      },
       {
         "id": "ctx-game-gadgets-sticky-cam-launch-users",
         "inputs": [
@@ -4834,7 +4743,7 @@
     },
     "match": {
       "bytes_sha256": "422c33a54297e0914a120bbb8508c3688c73587c4cd3368fed0f8267cf8701df",
-      "inputs_sha256": "6e3b241e493f0bf969a64b4ceb67b083c0be43b8847f737ff2d3a5191433ecdb"
+      "inputs_sha256": "5724063ea2bac957cbd52a48b123cc02e1eb648db00c642df19ce56995baa0c3"
     }
   },
   {
@@ -4949,7 +4858,7 @@
     },
     "match": {
       "bytes_sha256": "ed14e592a6948b3caba236afded946c9585318c6318db759728f3ca4a227e1a3",
-      "inputs_sha256": "768b6031451f04b38913cf9af0e8289b2c437dd659f5c021d6c4b41467e90560"
+      "inputs_sha256": "b50e00c7db85aa8415bc9edf9682d84338c2596f8f68525c693929bf050a114b"
     }
   },
   {
@@ -5257,25 +5166,23 @@
     "offset": 1715136,
     "size": 114,
     "inputs": [
-      "src/versus/script/event_wide_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventSpawnCam@UnkType_10aa2bc0@@QAEXHHMMMMMMMM@Z",
+    "rebuilt_symbol": "?eventSpawnCam@UnkType_10aa2bc0@@QAEXPAVUClass@@PAVAPawn@@UFVector@@UFRotator@@HPAVAActor@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_wide_thunks.obj src/versus/script/event_wide_thunks.cpp",
-    "identification": "Script event thunk for SpawnCam. It fills a parameter block of INT, INT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, passes hardcoded name 213367 (SpawnCam in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a2851 (function 0x1a1e30); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2bc0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchWideScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASGadStickyCam::eventSpawnCam, the C++ side of a script event. Retail call sites: 0x1a2851 (function 0x1a1e30). The script packages declare it as void eventSpawnCam(UClass *CamClass, APawn *P, FVector Loc, FRotator Rot, INT NbGasCharge, AActor *HitActor); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2bc0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5284,14 +5191,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchWideScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEM@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1328,
-      "rebuilt_address": 268439856,
+      "rebuilt_offset": 1104,
+      "rebuilt_address": 268439632,
       "fields": [
         [
           96,
@@ -5300,7 +5207,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440480
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5313,7 +5220,7 @@
     },
     "match": {
       "bytes_sha256": "5abe3a438914d3fe10c6fc8589b81d7fac42ee57ec30b15d147d42940bf6867f",
-      "inputs_sha256": "9de31f4be32452c2d7a94f5f648fb499b0fe757de3159ccfc966a31bf8056212"
+      "inputs_sha256": "5daf8d0f3e70506672f46f8a0303adc69b87d06caa44554b147639e761bc2c04"
     }
   },
   {
@@ -5322,24 +5229,22 @@
     "size": 40,
     "inputs": [
       "src/versus/script/script_event_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventRemoveActorInList@UnkType_10aa2c40@@QAEXH@Z",
+    "rebuilt_symbol": "?eventRemoveActorInList@UnkType_10aa2c40@@QAEXPAVASPAWNDEFENSE@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks.obj src/versus/script/script_event_thunks.cpp",
-    "identification": "Script event thunk for RemoveActorInList. It passes hardcoded name 1161063 (RemoveActorInList in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1a1cdf (function 0x1a1a00); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2c40, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASProjMarqueurSpy::eventRemoveActorInList, the C++ side of a script event. It passes hardcoded name 1161063 (RemoveActorInList in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1a1cdf (function 0x1a1a00). The script packages declare it as void eventRemoveActorInList(ASPAWNDEFENSE *ActorToRemove); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2c40. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5348,13 +5253,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
       ],
-      "rebuilt_offset": 1328,
-      "rebuilt_address": 268439856,
+      "rebuilt_offset": 1232,
+      "rebuilt_address": 268439760,
       "fields": [
         [
           26,
@@ -5363,7 +5269,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5376,7 +5282,7 @@
     },
     "match": {
       "bytes_sha256": "2a93316bd6e3677d064b895de1e15bf1bfdc9e701b3cc07fa3c92f3d52dd7ad1",
-      "inputs_sha256": "288a2a4c8942af054d1b6e43abedf7f51a125c68acc58fe1917dd83663ac2580"
+      "inputs_sha256": "693bfff259c77199ea3507e6136bc96c71fd201c06c45b40d2a3c98ec30c127b"
     }
   },
   {
@@ -5384,25 +5290,23 @@
     "offset": 1715312,
     "size": 78,
     "inputs": [
-      "src/versus/script/event_wide_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventBroadcastTeamLocalizedMessage@UnkType_10aa2c70@@QAEXEHHMMM@Z",
+    "rebuilt_symbol": "?eventBroadcastTeamLocalizedMessage@UnkType_10aa2c70@@QAEXEPAVUClass@@HPAVAPlayerReplicationInfo@@1PAVUObject@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_wide_thunks.obj src/versus/script/event_wide_thunks.cpp",
-    "identification": "Script event thunk for BroadcastTeamLocalizedMessage. It fills a parameter block of BYTE, INT, INT, FLOAT, FLOAT, FLOAT, passes hardcoded name 213527 (BroadcastTeamLocalizedMessage in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a1baa (function 0x1a1a00), 0x1bd687 (function 0x1bd2d0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2c70, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchWideScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASGameInfo::eventBroadcastTeamLocalizedMessage, the C++ side of a script event. Retail call sites: 0x1a1baa (function 0x1a1a00), 0x1bd687 (function 0x1bd2d0). The script packages declare it as void eventBroadcastTeamLocalizedMessage(BYTE Team, UClass *MessageClass, INT Switch, APlayerReplicationInfo *RelatedPRI_1, APlayerReplicationInfo *RelatedPRI_2, UObject *OptionalObject); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2c70. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5411,14 +5315,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchWideScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEM@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1456,
-      "rebuilt_address": 268439984,
+      "rebuilt_offset": 1280,
+      "rebuilt_address": 268439808,
       "fields": [
         [
           60,
@@ -5427,7 +5331,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440480
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5440,7 +5344,7 @@
     },
     "match": {
       "bytes_sha256": "82e404b75b871556749abeeabb51470e82c8daabc89dbd4c7b3530aff1cfa6e4",
-      "inputs_sha256": "63bda29fcf04dadd40bba0d0fb767f612dbcd596bd6beb9f794c76aa5cc29d3e"
+      "inputs_sha256": "47c6b389b71dd4ef9efc0c7383820671ba68120dd2fb65d6fc6c7670101f33de"
     }
   },
   {
@@ -5449,24 +5353,22 @@
     "size": 40,
     "inputs": [
       "src/versus/script/script_event_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventHitBySpyBullet@UnkType_10aa2cc0@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks.obj src/versus/script/script_event_thunks.cpp",
-    "identification": "Script event thunk for HitBySpyBullet. It passes hardcoded name 214500 (HitBySpyBullet in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1a1b36 (function 0x1a1a00); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2cc0, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASBasePawn::eventHitBySpyBullet, the C++ side of a script event. It passes hardcoded name 214500 (HitBySpyBullet in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1a1b36 (function 0x1a1a00). The script packages declare it as void eventHitBySpyBullet(INT Team); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2cc0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5475,13 +5377,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
       ],
-      "rebuilt_offset": 1376,
-      "rebuilt_address": 268439904,
+      "rebuilt_offset": 1360,
+      "rebuilt_address": 268439888,
       "fields": [
         [
           26,
@@ -5490,7 +5393,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5503,7 +5406,7 @@
     },
     "match": {
       "bytes_sha256": "9150fe4f64b0b885634107b42ec32815bb7c1f594ad5f052aec3ad606d269f53",
-      "inputs_sha256": "eb29f3103b2081fc7f6076a021fb289a86163a36cadbab641335910441635530"
+      "inputs_sha256": "456cb7af9efb61e68b500b15d8aec52c2f2ba2245516239b619a9150d43c5e08"
     }
   },
   {
@@ -5511,25 +5414,23 @@
     "offset": 1715440,
     "size": 90,
     "inputs": [
-      "src/versus/script/event_parameter_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventThrowBullet@UnkType_10aa2cf0@@QAEXUFVector@@0@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_parameter_thunks.obj src/versus/script/event_parameter_thunks.cpp",
-    "identification": "Script event thunk for ThrowBullet. It fills a parameter block of FVector, FVector, passes hardcoded name 213380 (ThrowBullet in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a19e8 (function 0x1a17d0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2cf0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASSpyBulletLauncher::eventThrowBullet, the C++ side of a script event. Retail call sites: 0x1a19e8 (function 0x1a17d0). The script packages declare it as void eventThrowBullet(FVector GrOrigin, FVector GrRotation); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2cf0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5538,14 +5439,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1072,
-      "rebuilt_address": 268439600,
+      "rebuilt_offset": 1408,
+      "rebuilt_address": 268439936,
       "fields": [
         [
           72,
@@ -5554,7 +5455,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5567,7 +5468,7 @@
     },
     "match": {
       "bytes_sha256": "c40c9213fab4cb1e2572f6f6eb9cda84d353ed3e5ecf40a9c7e873409ecdcb19",
-      "inputs_sha256": "34776b41552a54c5d231a67b4128e78b763e659c5eaf2ac684a140debcfd0a2c"
+      "inputs_sha256": "dcc76be11fa94b39eb21f1c39a1bb1d4d4c01d43acc61f078aaab93aac5e4937"
     }
   },
   {
@@ -5575,25 +5476,23 @@
     "offset": 1715536,
     "size": 106,
     "inputs": [
-      "src/versus/script/event_mixed_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventSpawnNoiseEmitter@UnkType_10aa2d50@@QAEXHHUFVector@@0M@Z",
+    "rebuilt_symbol": "?eventSpawnNoiseEmitter@UnkType_10aa2d50@@QAEXPAVUClass@@PAVAPawn@@UFVector@@UFRotator@@PAVAActor@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_mixed_thunks.obj src/versus/script/event_mixed_thunks.cpp",
-    "identification": "Script event thunk for SpawnNoiseEmitter. It fills a parameter block of INT, INT, FVector, FVector, FLOAT, passes hardcoded name 213364 (SpawnNoiseEmitter in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a1556 (function 0x1a1240); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2d50, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchMixedScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASGadNoiseEmitter::eventSpawnNoiseEmitter, the C++ side of a script event. Retail call sites: 0x1a1556 (function 0x1a1240). The script packages declare it as void eventSpawnNoiseEmitter(UClass *NoiseEmitterClass, APawn *P, FVector Loc, FRotator Rot, AActor *HitActor); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2d50. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5602,14 +5501,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchMixedScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1VFName@@2M@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1216,
-      "rebuilt_address": 268439744,
+      "rebuilt_offset": 1504,
+      "rebuilt_address": 268440032,
       "fields": [
         [
           88,
@@ -5618,7 +5517,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440832
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5631,7 +5530,7 @@
     },
     "match": {
       "bytes_sha256": "a1f4b9f581093cc63ab0ff65aa0f0800c3654e2233d78ae8007660aa7fbed493",
-      "inputs_sha256": "5c04e0efae5bc169836e943b65ead59ba407edd0f79917c5dd62d11135de32b8"
+      "inputs_sha256": "a49e71aa1d92a22e87f2f57026ba2c006732057fe4af992222935efee6aea1f8"
     }
   },
   {
@@ -5639,25 +5538,23 @@
     "offset": 1715648,
     "size": 48,
     "inputs": [
-      "src/versus/script/event_parameter_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventAcceptStickableGPO@UnkType_10aa2dc0@@QAEKXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_parameter_thunks.obj src/versus/script/event_parameter_thunks.cpp",
-    "identification": "Script event thunk for AcceptStickableGPO. It fills a parameter block and a UBOOL result that it clears first and returns, passes hardcoded name 1034093 (AcceptStickableGPO in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a1456 (function 0x1a1240), 0x1a20d0 (function 0x1a1e30); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2dc0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASBasicGamePlayObject::eventAcceptStickableGPO, the C++ side of a script event. Retail call sites: 0x1a1456 (function 0x1a1240), 0x1a20d0 (function 0x1a1e30). The script packages declare it as UBOOL eventAcceptStickableGPO(); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2dc0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5666,14 +5563,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1168,
-      "rebuilt_address": 268439696,
+      "rebuilt_offset": 1616,
+      "rebuilt_address": 268440144,
       "fields": [
         [
           30,
@@ -5682,7 +5579,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5695,7 +5592,7 @@
     },
     "match": {
       "bytes_sha256": "78bd2524bb489d99732ba8ef31b3a6f810f22ca01076aaeb23840f72efc3012f",
-      "inputs_sha256": "59ccf3081b66b1f533c8a1387a224691bfa61fe3e44d4b2b9f2c113ceda20445"
+      "inputs_sha256": "65b2dc69911d302659e7eb50273eef3e297e615622476aadefc57291595e4a84"
     }
   },
   {
@@ -5703,25 +5600,23 @@
     "offset": 1715696,
     "size": 106,
     "inputs": [
-      "src/versus/script/event_mixed_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventDamagePawn@UnkType_10aa2df0@@QAEXHHUFVector@@0VFName@@@Z",
+    "rebuilt_symbol": "?eventDamagePawn@UnkType_10aa2df0@@QAEXPAVAPawn@@0UFVector@@1H@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_mixed_thunks.obj src/versus/script/event_mixed_thunks.cpp",
-    "identification": "Script event thunk for DamagePawn. It fills a parameter block of INT, INT, FVector, FVector, FName, passes hardcoded name 213375 (DamagePawn in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a0f2e (function 0x1a0b50); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2df0, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchMixedScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASGadTazerLauncher::eventDamagePawn, the C++ side of a script event. Retail call sites: 0x1a0f2e (function 0x1a0b50). The script packages declare it as void eventDamagePawn(APawn *Touched, APawn *PawnDef, FVector HitLocation, FVector StartTrace, INT PillTag); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2df0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5730,14 +5625,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchMixedScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1VFName@@2M@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1328,
-      "rebuilt_address": 268439856,
+      "rebuilt_offset": 1664,
+      "rebuilt_address": 268440192,
       "fields": [
         [
           88,
@@ -5746,7 +5641,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440832
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5759,7 +5654,7 @@
     },
     "match": {
       "bytes_sha256": "b433fb152991e88f128f8bb659cef4adae8deea67e7ca8f90586f63d1477a2b3",
-      "inputs_sha256": "9b2dd5db04ba475025e6ad33ca0d0f359be5b7d64aa60e9d68f888258fe8ec65"
+      "inputs_sha256": "b01c89f9af3e2d171e946a852b24673977b12b2ab3cbef3554f007db36be3b11"
     }
   },
   {
@@ -5767,25 +5662,23 @@
     "offset": 1715808,
     "size": 102,
     "inputs": [
-      "src/versus/script/event_block_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventThrowGren@UnkType_10aa2e60@@QAEXHMMMMMMM@Z",
+    "rebuilt_symbol": "?eventThrowGren@UnkType_10aa2e60@@QAEXHUFVector@@UFRotator@@K@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_block_thunks.obj src/versus/script/event_block_thunks.cpp",
-    "identification": "Script event thunk for ThrowGren. It fills a parameter block of INT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, passes hardcoded name 190443 (ThrowGren in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a063a (function 0x1a03e0), 0x1a08db (function 0x1a0660), 0x1a09bb (function 0x1a0660); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2e60, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchBlockScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASGadGrenLauncher::eventThrowGren, the C++ side of a script event. Retail call sites: 0x1a063a (function 0x1a03e0), 0x1a08db (function 0x1a0660), 0x1a09bb (function 0x1a0660). The script packages declare it as void eventThrowGren(INT Force, FVector GrOrigin, FRotator GrRotation, UBOOL QuickLaunch); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2e60. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5794,14 +5687,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchBlockScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEM@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1152,
-      "rebuilt_address": 268439680,
+      "rebuilt_offset": 1776,
+      "rebuilt_address": 268440304,
       "fields": [
         [
           84,
@@ -5810,7 +5703,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440304
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -5823,7 +5716,7 @@
     },
     "match": {
       "bytes_sha256": "ba45b85314625c3919de2f67a1826cae17170b2e48f5d8f140b8ca0d01324867",
-      "inputs_sha256": "25c753dd5e2fdbe034be92d344e91b63e9dba5a9ee407caa2aa1e8ffaf658c9d"
+      "inputs_sha256": "e20c45a4e4f1b51ccb9c6f7c818929d2deeee795258b96a1a3a81ff1b808f71d"
     }
   },
   {
@@ -5832,24 +5725,22 @@
     "size": 40,
     "inputs": [
       "src/versus/script/script_event_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventAddMessageOnHud@UnkType_10aa2ed0@@QAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks.obj src/versus/script/script_event_thunks.cpp",
-    "identification": "Script event thunk for AddMessageOnHud. It passes hardcoded name 690145 (AddMessageOnHud in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1bd639 (function 0x1bd2d0), 0x1bd657 (function 0x1bd2d0); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2ed0, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASPlayerController::eventAddMessageOnHud, the C++ side of a script event. It passes hardcoded name 690145 (AddMessageOnHud in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x1bd639 (function 0x1bd2d0), 0x1bd657 (function 0x1bd2d0). The script packages declare it as void eventAddMessageOnHud(INT Message); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2ed0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -5858,13 +5749,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+        "?CallPlayerEvents@@YAHPAVUObject@@HHHHKKKMMMMMMMPAVASPlayerController@@UFVector@@2EEUUnkType_10ab2ad0_Parameter@@PAVAActor@@4UFRotator@@PAVASBasePawn@@UFCompressedPosition@@@Z"
       ],
       "stubs": [
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
       ],
-      "rebuilt_offset": 1424,
-      "rebuilt_address": 268439952,
+      "rebuilt_offset": 1152,
+      "rebuilt_address": 268439680,
       "fields": [
         [
           26,
@@ -5873,7 +5765,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268443296
       }
     },
     "recipe_evidence": {
@@ -5886,7 +5778,7 @@
     },
     "match": {
       "bytes_sha256": "5e2da4c5a707ee3b18d0988669ab5ec06b287fbe8d2f322ac9f8d85afce5c429",
-      "inputs_sha256": "63b7d2abd39c5727e59eb77836391b1daee6f2a5eec771f63cb3adc1f7cbffde"
+      "inputs_sha256": "cbaa14f5cfb64251b436889e46964b95ce76c054841bc0dc7fc51a89c2d6c80a"
     }
   },
   {
@@ -6014,25 +5906,23 @@
     "offset": 1716112,
     "size": 98,
     "inputs": [
-      "src/versus/script/event_block_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventSpawnMine@UnkType_10aa2f90@@QAEXHHMMMMMM@Z",
+    "rebuilt_symbol": "?eventSpawnMine@UnkType_10aa2f90@@QAEXPAVUClass@@PAVAPawn@@UFVector@@UFRotator@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_block_thunks.obj src/versus/script/event_block_thunks.cpp",
-    "identification": "Script event thunk for SpawnMine. It fills a parameter block of INT, INT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, FLOAT, passes hardcoded name 182920 (SpawnMine in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a02f4 (function 0x1a00c0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa2f90, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchBlockScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASGadMultiMinesLauncher::eventSpawnMine, the C++ side of a script event. Retail call sites: 0x1a02f4 (function 0x1a00c0). The script packages declare it as void eventSpawnMine(UClass *MineClass, APawn *P, FVector Loc, FRotator Rot); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa2f90. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -6041,14 +5931,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchBlockScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEM@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1264,
-      "rebuilt_address": 268439792,
+      "rebuilt_offset": 1888,
+      "rebuilt_address": 268440416,
       "fields": [
         [
           80,
@@ -6057,7 +5947,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440304
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -6070,7 +5960,7 @@
     },
     "match": {
       "bytes_sha256": "af0a8141070498149f8e6cd4778fc78aad7f803efc4963333bae1106b70a7c4c",
-      "inputs_sha256": "bebdf0037cd8ce222871f0279c9f035fb9e40b2fad1d8359e02c1efdd0fce572"
+      "inputs_sha256": "189363bc387644939b4294d9f8587f946c580fdda9a8be144719345b8acd43be"
     }
   },
   {
@@ -6078,25 +5968,23 @@
     "offset": 1716224,
     "size": 40,
     "inputs": [
-      "src/versus/script/event_parameter_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventDecCharge@UnkType_10aa3000@@QAEXE@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_parameter_thunks.obj src/versus/script/event_parameter_thunks.cpp",
-    "identification": "Script event thunk for DecCharge. It fills a parameter block of BYTE, passes hardcoded name 182869 (DecCharge in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a0641 (function 0x1a03e0), 0x1a08e4 (function 0x1a0660), 0x1a09c2 (function 0x1a0660), 0x1a149f (function 0x1a1240); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa3000, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchScriptEventParameters is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASGadget::eventDecCharge, the C++ side of a script event. Retail call sites: 0x1a0641 (function 0x1a03e0), 0x1a08e4 (function 0x1a0660), 0x1a09c2 (function 0x1a0660), 0x1a149f (function 0x1a1240). The script packages declare it as void eventDecCharge(BYTE NbCharge); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa3000. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -6105,14 +5993,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEventParameters@ReconstructedCallers@@YAHPAVUObject@@HHHHEUFVector@@1@Z"
+        "?CallGameEvents@@YAHPAVUObject@@HPAVASPlayerController@@PAVUClass@@PAVAPawn@@3UFVector@@4UFRotator@@HPAVAActor@@PAVASPAWNDEFENSE@@EPAVAPlayerReplicationInfo@@80KMPAVASBasePawn@@PAVUSound@@PAVAController@@PAVASObjectiveTrigger@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1216,
-      "rebuilt_address": 268439744,
+      "rebuilt_offset": 2000,
+      "rebuilt_address": 268440528,
       "fields": [
         [
           26,
@@ -6121,7 +6009,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440896
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268442176
       }
     },
     "recipe_evidence": {
@@ -6134,7 +6022,7 @@
     },
     "match": {
       "bytes_sha256": "6f4428b821249d6348f72651c016cdef509a7e0506bb91b53ecccfd7207b349d",
-      "inputs_sha256": "41b5414b79a7e5fb19a93eb1e560ee6a41dd636d152e598c5ced0b3dc4dbc1e6"
+      "inputs_sha256": "193e040b3f93cb5b67971dcb43f3875b2338b72e87fc4e2143928bdec373819f"
     }
   },
   {
@@ -7396,25 +7284,23 @@
     "offset": 1717264,
     "size": 74,
     "inputs": [
-      "src/versus/script/event_wide_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
+      "src/versus/script/script_event_thunks.cpp",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventGoInSmoke@UnkType_10aa3410@@QAEXMMMM@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/event_wide_thunks.obj src/versus/script/event_wide_thunks.cpp",
-    "identification": "Script event thunk for GoInSmoke. It fills a parameter block of FLOAT, FLOAT, FLOAT, FLOAT, passes hardcoded name 215867 (GoInSmoke in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4. Retail call sites: 0x1a3343 (function 0x1a31f0); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10aa3410, named after the retail address, which is not an original name. guess: the parameter and result types; the bytes fix only their sizes and positions, and the names param_N are placeholders. DispatchWideScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ASPlayerController::eventGoInSmoke, the C++ side of a script event. Retail call sites: 0x1a3343 (function 0x1a31f0). The script packages declare it as void eventGoInSmoke(FLOAT _fTimeCough, FLOAT _fTimeStandUp, FLOAT _fTimeMoveHud, FLOAT _brouillagevue); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10aa3410. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -7423,14 +7309,14 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchWideScriptEvents@ReconstructedCallers@@YAHPAVUObject@@HHHHEM@Z"
+        "?CallPlayerEvents@@YAHPAVUObject@@HHHHKKKMMMMMMMPAVASPlayerController@@UFVector@@2EEUUnkType_10ab2ad0_Parameter@@PAVAActor@@4UFRotator@@PAVASBasePawn@@UFCompressedPosition@@@Z"
       ],
       "stubs": [
         "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
         "__fltused"
       ],
-      "rebuilt_offset": 1536,
-      "rebuilt_address": 268440064,
+      "rebuilt_offset": 1200,
+      "rebuilt_address": 268439728,
       "fields": [
         [
           56,
@@ -7439,7 +7325,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268440480
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268443296
       }
     },
     "recipe_evidence": {
@@ -7452,7 +7338,7 @@
     },
     "match": {
       "bytes_sha256": "3a9f7c2864d50655e05c40a9074b0772fb0311aeff0baa857da9ca6940acdd9d",
-      "inputs_sha256": "d2e23428eaf5cf47073cb977761ac7dbe599a0e9fc28618bb11f89b68e7da018"
+      "inputs_sha256": "d1240b238d50001768503f501718242105dc01a7f8798af9cc5ef6c8c0daa0a2"
     }
   },
   {
@@ -17298,7 +17184,12 @@
       "src/versus/actor/actor_types.h",
       "src/versus/geometric/level_index.h",
       "src/versus/geometric/geometric_base.h",
-      "src/versus/geometric/ledge.h"
+      "src/versus/geometric/ledge.h",
+      "src/versus/engine/interactions.h",
+      "src/versus/core/string_no_init.h",
+      "src/versus/script/script_delegate.h",
+      "src/versus/input/input_keys.h",
+      "src/versus/magma/interface/interface_interaction.h"
     ],
     "rebuilt_symbol": "?execRumblePadStart@ASPlayerController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17314,7 +17205,7 @@
         "va": 281790768,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GGUIController@@3PAVUInteraction@@A": {
+      "?GMagmaInteraction@@3PAVUInteraction@@A": {
         "va": 281617352,
         "basis": "Retail operand at the same position of the complete function."
       }
@@ -17328,7 +17219,7 @@
     },
     "match": {
       "bytes_sha256": "82b862f1bde6980e0f84ac83f7e42afe40983edbf25a837d035beb3ba5e4d1aa",
-      "inputs_sha256": "299bea0f141a965482c63ae25265390d7cd3612bc754d7c09a46581307827b2a"
+      "inputs_sha256": "bd582811c1aadf54d845fac610ff2a27408d5ce0b07572d7f58f0c47c14af0bd"
     }
   },
   {
@@ -17478,7 +17369,12 @@
       "src/versus/actor/actor_types.h",
       "src/versus/geometric/level_index.h",
       "src/versus/geometric/geometric_base.h",
-      "src/versus/geometric/ledge.h"
+      "src/versus/geometric/ledge.h",
+      "src/versus/engine/interactions.h",
+      "src/versus/core/string_no_init.h",
+      "src/versus/script/script_delegate.h",
+      "src/versus/input/input_keys.h",
+      "src/versus/magma/interface/interface_interaction.h"
     ],
     "rebuilt_symbol": "?execRumbleEnable@ASPlayerController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -17504,7 +17400,7 @@
     },
     "match": {
       "bytes_sha256": "885ccd90f5f471a6e72af6192f303238ca951e259750543431316cd36af55997",
-      "inputs_sha256": "4e5232719e052f6e99654c560ec1040453c4b5d6120c0e10082f7f021287b313"
+      "inputs_sha256": "062dd5bf75d4ac484aecef566eaa3263361f796858e15d82b305af8cc79a1aca"
     }
   },
   {
@@ -18933,8 +18829,7 @@
       "src/versus/actor/actor_iterators.h",
       "src/versus/core/mem_mark.h",
       "src/versus/core/mem_stack.h",
-      "src/versus/script/core_expr_token.h",
-      "src/versus/game/player/find_target_link.cpp"
+      "src/versus/script/core_expr_token.h"
     ],
     "rebuilt_symbol": "?execNativeFindTargetToSnap@ASPlayerController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -19234,16 +19129,16 @@
         "__real@41200000": 268443696,
         "?GMath@@3UFGlobalMath@@A": 268443197,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268439552,
-        "?Normalize@FVector@@QAEKXZ": 268441136,
+        "?Normalize@FVector@@QAEKXZ": 268441568,
         "__real@3fef5c28f5c28f5c": 268443688,
         "??0FCheckResult@@QAE@MPAU0@@Z": 268439744,
         "__imp_?GMath_Zero@@3UFVector@@B": 268443201,
-        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268442304,
+        "?SingleLineCheck@ULevel@@QAEKAAUFCheckResult@@PAVAActor@@ABUFVector@@2K2@Z": 268442736,
         "__real@43c80000": 268443680,
         "__real@44fa0000": 268443676,
         "__real@3a23d70a": 268443672,
         "__real@3f800000": 268443648,
-        "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268441344,
+        "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268441776,
         "__real@c2c80000": 268443668,
         "__real@42c80000": 268443664,
         "__ftol2": 268443207,
@@ -19349,36 +19244,6 @@
           "src/versus/actor/actor_types.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/actor_trace_link_ctx.obj src/versus/collision/actor_trace_link.cpp"
-      },
-      {
-        "id": "ctx-game-player-find-target-link",
-        "inputs": [
-          "src/versus/game/player/find_target_link.cpp",
-          "src/versus/game/player/splayer_geometry.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/math/core_math.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/core/array_empty_all.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/geometric/level_index.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/find_target_link_ctx.obj src/versus/game/player/find_target_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -19391,7 +19256,7 @@
     },
     "match": {
       "bytes_sha256": "1ac37b3128ba22a92b97df58f7873297b7b17c476cc593e39818c86775f9df64",
-      "inputs_sha256": "c36ef9df439097250169e5172007826fdd8070f9866b13454c180f57b82b0727"
+      "inputs_sha256": "abf31e44ac640dab81ba29971ecffbd7bf073f9a8b616aae44ea020fdba4bfcb"
     }
   },
   {
@@ -20063,8 +19928,7 @@
       "src/versus/game/pawn/pawn_physics_layout.h",
       "src/versus/math/coords_rotate_users.cpp",
       "src/versus/game/objects/actor_layout.h",
-      "src/versus/collision/level_trace_users.cpp",
-      "src/versus/game/player/splayer_moves_link.cpp"
+      "src/versus/collision/level_trace_users.cpp"
     ],
     "rebuilt_symbol": "?execTestTopLedge@ASPlayerController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -20114,7 +19978,7 @@
       ],
       "symbols": {
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268445365,
-        "?CheckLedgeGrab@ASBasePawn@@QAEHE@Z": 268441712
+        "?CheckLedgeGrab@ASBasePawn@@QAEHE@Z": 268441936
       }
     },
     "ltcg_context": [
@@ -20283,39 +20147,6 @@
           "src/versus/geometric/ledge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/level_trace_users_ctx.obj src/versus/collision/level_trace_users.cpp"
-      },
-      {
-        "id": "ctx-game-player-splayer-moves-link",
-        "inputs": [
-          "src/versus/game/player/splayer_moves_link.cpp",
-          "src/versus/game/player/splayer_moves.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/exec.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_empty_all.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/materials/material.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h",
-          "src/versus/sound/audio_subsystem.h",
-          "src/versus/object/subsystem.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/splayer_moves_link_ctx.obj src/versus/game/player/splayer_moves_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -20328,7 +20159,7 @@
     },
     "match": {
       "bytes_sha256": "9b61a6bf96ff1a186fbd2257e47d4e4f8557b69e7de36512af9c90138f07792b",
-      "inputs_sha256": "bbd8b8ef0e4f9cc211dcadfbb729564a059a22382fbbcbdcc7484f611a8d2228"
+      "inputs_sha256": "5ab4e6f11cac3f437061b7a614cfec92e00d322eab10bb19b9a4a72fdd0b35b1"
     }
   },
   {
@@ -20372,8 +20203,7 @@
       "src/versus/game/pawn/pawn_physics_layout.h",
       "src/versus/math/coords_rotate_users.cpp",
       "src/versus/game/objects/actor_layout.h",
-      "src/versus/collision/level_trace_users.cpp",
-      "src/versus/game/player/splayer_moves_link.cpp"
+      "src/versus/collision/level_trace_users.cpp"
     ],
     "rebuilt_symbol": "?execbTestGrabLedgeGeo@ASPlayerController@@QAEXAAUFFrame@@QAX@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
@@ -20533,15 +20363,15 @@
         ]
       ],
       "symbols": {
-        "?FindClimbables@ASBasePawn@@QAEXAAPAVFGeometricElement@@0@Z": 268444192,
+        "?FindClimbables@ASBasePawn@@QAEXAAPAVFGeometricElement@@0@Z": 268444416,
         "__real@42b40000": 268447764,
         "__real@42cc0000": 268447760,
-        "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268445136,
+        "?PointDistToLine@@YAMAAUFVector@@ABU1@11@Z": 268441120,
         "__real@42c80000": 268447756,
         "?GMath@@3UFGlobalMath@@A": 268445364,
-        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268441120,
+        "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268441344,
         "__real@41a00000": 268447752,
-        "?PointSegmentDist@@YAMABUFVector@@00AAM@Z": 268441312,
+        "?PointSegmentDist@@YAMABUFVector@@00AAM@Z": 268441536,
         "__real@00000000": 268447744,
         "__real@3f800000": 268447748
       },
@@ -20720,39 +20550,6 @@
           "src/versus/geometric/ledge.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /c /Folocal/level_trace_users_ctx.obj src/versus/collision/level_trace_users.cpp"
-      },
-      {
-        "id": "ctx-game-player-splayer-moves-link",
-        "inputs": [
-          "src/versus/game/player/splayer_moves_link.cpp",
-          "src/versus/game/player/splayer_moves.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/exec.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_empty_all.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/materials/material.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h",
-          "src/versus/sound/audio_subsystem.h",
-          "src/versus/object/subsystem.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/splayer_moves_link_ctx.obj src/versus/game/player/splayer_moves_link.cpp"
       }
     ],
     "recipe_evidence": {
@@ -20765,7 +20562,7 @@
     },
     "match": {
       "bytes_sha256": "aa9987fe502b724c0adfcc105332bbbf0e739b942a7181ab35d47624e689d8cf",
-      "inputs_sha256": "9c2115512d23d684a161cf9f5174fca05677621dabee2091f939fa6d802bdab4"
+      "inputs_sha256": "a1fca3ae4e9efaa8ba49e7f62955c106f83a81ea9c9b09e3279714fb94a6eb22"
     }
   },
   {
@@ -20809,7 +20606,6 @@
       "src/versus/level/level_move_users.cpp",
       "src/versus/collision/check_result_call_users.cpp",
       "src/versus/math/vector_is_zero_link.cpp",
-      "src/versus/math/vector_size_link.cpp",
       "src/versus/math/vector_users.cpp",
       "src/versus/core/min_max.cpp",
       "src/versus/collision/check_result_call_link.cpp"
@@ -21054,16 +20850,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_is_zero_link_ctx.obj src/versus/math/vector_is_zero_link.cpp"
       },
       {
-        "id": "ctx-math-vector-size-link",
-        "inputs": [
-          "src/versus/math/vector_size_link.cpp",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/math/core_math.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_size_link_ctx.obj src/versus/math/vector_size_link.cpp"
-      },
-      {
         "id": "ctx-math-vector-users",
         "inputs": [
           "src/versus/math/vector_users.cpp",
@@ -21091,7 +20877,7 @@
     },
     "match": {
       "bytes_sha256": "19889552f87f5981697994882f1dc11c060b2a42fd12344b0d4edc7fef72d0a8",
-      "inputs_sha256": "a319971e284002db330a69c0867cf858c7e1b5e0c27d741bd13d361cb53bc7ac"
+      "inputs_sha256": "e3033738dd57f27a947fa21268b994b972262e5e01c564af9ba430e001b1b814"
     }
   },
   {
@@ -21135,7 +20921,6 @@
       "src/versus/level/level_move_users.cpp",
       "src/versus/collision/check_result_call_users.cpp",
       "src/versus/math/vector_is_zero_link.cpp",
-      "src/versus/math/vector_size_link.cpp",
       "src/versus/math/vector_users.cpp",
       "src/versus/core/min_max.cpp",
       "src/versus/core/program_size_link.cpp",
@@ -21764,16 +21549,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_is_zero_link_ctx.obj src/versus/math/vector_is_zero_link.cpp"
       },
       {
-        "id": "ctx-math-vector-size-link",
-        "inputs": [
-          "src/versus/math/vector_size_link.cpp",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/math/core_math.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_size_link_ctx.obj src/versus/math/vector_size_link.cpp"
-      },
-      {
         "id": "ctx-math-vector-users",
         "inputs": [
           "src/versus/math/vector_users.cpp",
@@ -21808,7 +21583,7 @@
     },
     "match": {
       "bytes_sha256": "370c40e73cf70127ddaa10a463d6c66e215f41c5cb292e22d71a9a5aa3f9519d",
-      "inputs_sha256": "b60e81f9a4ddd0959be4e01e94fc64ada1152430f5754c85efb87939059e8fb2"
+      "inputs_sha256": "e12e5d012ca398c4a25d8cfa2178ae3f230c5f9509d7853392663b556e9caaaa"
     }
   },
   {
@@ -21852,7 +21627,6 @@
       "src/versus/level/level_move_users.cpp",
       "src/versus/collision/check_result_call_users.cpp",
       "src/versus/math/vector_is_zero_link.cpp",
-      "src/versus/math/vector_size_link.cpp",
       "src/versus/math/vector_users.cpp",
       "src/versus/core/min_max.cpp",
       "src/versus/collision/check_result_call_link.cpp"
@@ -22094,16 +21868,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_is_zero_link_ctx.obj src/versus/math/vector_is_zero_link.cpp"
       },
       {
-        "id": "ctx-math-vector-size-link",
-        "inputs": [
-          "src/versus/math/vector_size_link.cpp",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/math/core_math.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_size_link_ctx.obj src/versus/math/vector_size_link.cpp"
-      },
-      {
         "id": "ctx-math-vector-users",
         "inputs": [
           "src/versus/math/vector_users.cpp",
@@ -22131,7 +21895,7 @@
     },
     "match": {
       "bytes_sha256": "acacf2facbe740956e1de712cababf016f0684caaaccba9ddb0b39922c56817e",
-      "inputs_sha256": "2b6c1d229ec233c5d0ebe40bf494d30469a8b3da6fdeb9f50f85ed7eb13341e1"
+      "inputs_sha256": "f4fa08fe993001ea559b626b9f32ef081e8a7bda4694cc14fab5169af45c63b5"
     }
   },
   {
@@ -22628,7 +22392,7 @@
     },
     "match": {
       "bytes_sha256": "4339e78f1665cf5933a479492743a26a1dd59a00f803b50c8cc428d3fb971109",
-      "inputs_sha256": "180cee7e3e35c0872c1cc4fd3aba82241fba3b13f011c7f2f2e1e4ed6e6eba94"
+      "inputs_sha256": "19087d5d9245a028f379f183920bb10cc5279a98269b47ceeb2a3da10c494956"
     }
   },
   {
@@ -22890,7 +22654,7 @@
     },
     "match": {
       "bytes_sha256": "15fbee9ea0a0fa27bc001798754723efe1c602e6c85759b8b149d77ed8fb5293",
-      "inputs_sha256": "f24e194f45de4378f5f9c31e8e03583fe89374343bb123e6ff8b02014e4717e0"
+      "inputs_sha256": "31fb049d34a69b75d1130616cbefb4424f1a5c7930c862961f188d361c3a7dee"
     }
   },
   {
@@ -22909,7 +22673,6 @@
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/game/player/client_move_link.cpp",
       "src/versus/game/player/move_replication.cpp",
       "src/versus/game/player/splayer_moves.h",
       "src/versus/core/memory_allocator.h",
@@ -23158,23 +22921,6 @@
     },
     "ltcg_context": [
       {
-        "id": "ctx-game-player-client-move-link",
-        "inputs": [
-          "src/versus/game/player/client_move_link.cpp",
-          "src/versus/math/core_math.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/game/player/client_move_layout.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /Ob1 /c /Folocal/client_move_link_ctx.obj src/versus/game/player/client_move_link.cpp"
-      },
-      {
         "id": "ctx-game-player-move-replication",
         "inputs": [
           "src/versus/game/player/move_replication.cpp",
@@ -23389,7 +23135,7 @@
     },
     "match": {
       "bytes_sha256": "4251ae60ecfd124d58797b7a3499c11a923874d8b9ad8df329a4a13813675f55",
-      "inputs_sha256": "7395f3581ede25203f8ce3ed9497bb94a99138e0b2437ce7d5f12bd92c9ff53f"
+      "inputs_sha256": "ee89d8bfa94092b4527bc8704f38f5561604c64b4daa6fa12c9c46d76b6b55e9"
     }
   },
   {
@@ -24818,7 +24564,7 @@
     },
     "match": {
       "bytes_sha256": "9f90edd736833b2098478ea252d7b0b01e77bfe634ecfeeb8fb9aae11837c7c1",
-      "inputs_sha256": "08ef8cd57d092ade312d430992da02362cc1018e925171182e3c8de938de0ad6"
+      "inputs_sha256": "c044b24fcb264ae2f56edbc39346562bbf83ed0b62f4115b9224ac46a1872e5d"
     }
   },
   {
@@ -24862,7 +24608,6 @@
       "src/versus/level/level_move_users.cpp",
       "src/versus/collision/check_result_call_users.cpp",
       "src/versus/math/vector_is_zero_link.cpp",
-      "src/versus/math/vector_size_link.cpp",
       "src/versus/math/vector_users.cpp",
       "src/versus/core/min_max.cpp",
       "src/versus/collision/check_result_call_link.cpp"
@@ -25250,16 +24995,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_is_zero_link_ctx.obj src/versus/math/vector_is_zero_link.cpp"
       },
       {
-        "id": "ctx-math-vector-size-link",
-        "inputs": [
-          "src/versus/math/vector_size_link.cpp",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/math/core_math.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/vector_size_link_ctx.obj src/versus/math/vector_size_link.cpp"
-      },
-      {
         "id": "ctx-math-vector-users",
         "inputs": [
           "src/versus/math/vector_users.cpp",
@@ -25287,7 +25022,7 @@
     },
     "match": {
       "bytes_sha256": "83f2d2366d493f9542e9539310d08326674cec20efe1f5efaab692b38e88246e",
-      "inputs_sha256": "bfd2170efafca1f3fd1fdf96567bba96cc836b6042c157ca1bec10c0b3eb1732"
+      "inputs_sha256": "3d649fdd06c991609ebee532ff02667da0512f4ed495f6c90d8847295888744d"
     }
   },
   {
@@ -25509,7 +25244,6 @@
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
       "src/versus/core/output_device.h",
-      "src/versus/game/player/pc_rotation_link.cpp",
       "src/versus/level/level_move_delta_link.cpp",
       "src/versus/game/pawn/pawn_physics_layout.h",
       "src/versus/object/field_hash.h",
@@ -25847,10 +25581,10 @@
         "__real@40800000": 268443704,
         "__real@c0000000": 268443700,
         "__real@40000000": 268443696,
-        "?MoveOnServer@ASPlayerController@@QAEXEMUFVector@@@Z": 268441504,
+        "?MoveOnServer@ASPlayerController@@QAEXEMUFVector@@@Z": 268441472,
         "__real@00000000": 268443648,
         "__real@3f8147ae": 268443692,
-        "?Max@@YAMMM@Z": 268441472,
+        "?Max@@YAMMM@Z": 268442016,
         "__real@3f000000": 268443688,
         "??0FCheckResult@@QAE@MPAU0@@Z": 268442192,
         "?MoveActor@ULevel@@QAEKPAVAActor@@ABUFVector@@ABUFRotator@@AAUFCheckResult@@KKKKK@Z": 268442048,
@@ -25859,11 +25593,11 @@
         "__real@3dcccccd": 268443652,
         "__real@40400000": 268443668,
         "?IsZero@FVector@@QBEKXZ": 268439552,
-        "?eventScriptMyShortClientAdjustPosition@ASPlayerController@@QAEXMMMMPAVAActor@@@Z": 268441808,
-        "?eventScriptMyClientAdjustPosition@ASPlayerController@@QAEXMMMMMMMPAVAActor@@@Z": 268441904,
+        "?eventScriptMyShortClientAdjustPosition@ASPlayerController@@QAEXMMMMPAVAActor@@@Z": 268441776,
+        "?eventScriptMyClientAdjustPosition@ASPlayerController@@QAEXMMMMMMMPAVAActor@@@Z": 268441872,
         "__real@481c4000": 268443664,
         "__real@0000000000000000": 268443656,
-        "?eventReinitPawnBecauseOfDivergences@ASPlayerController@@QAEXXZ": 268442016
+        "?eventReinitPawnBecauseOfDivergences@ASPlayerController@@QAEXXZ": 268441984
       },
       "constants": {
         "__real@3a03126f": 4,
@@ -25884,23 +25618,6 @@
       }
     },
     "ltcg_context": [
-      {
-        "id": "ctx-game-player-pc-rotation-link",
-        "inputs": [
-          "src/versus/game/player/pc_rotation_link.cpp",
-          "src/versus/game/player/server_move_layout.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/math/core_math.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /c /Folocal/pc_rotation_link_ctx.obj src/versus/game/player/pc_rotation_link.cpp"
-      },
       {
         "id": "ctx-level-level-move-delta-link",
         "inputs": [
@@ -26031,7 +25748,7 @@
     },
     "match": {
       "bytes_sha256": "cadad1526d529df84c4660fd8ace6edb2f29d96cc10fc3dc8d476657090bf533",
-      "inputs_sha256": "d747a348396bb0e03bf60d2bfe3011219ef5b66561671caa2e23147e20a03b3a"
+      "inputs_sha256": "55f5875c5c4626b609433e9dbd678bcccc982388c72f6814747040182b9786b6"
     }
   },
   {
@@ -26362,7 +26079,7 @@
     },
     "match": {
       "bytes_sha256": "33d0418eb6a1de68c17a440fc801610afdb803c7aafdbc92a50191f0d33a1d1d",
-      "inputs_sha256": "c56668986116ccb55b63ab2dd223eb813decd47da383445ca702f0e1caa39c88"
+      "inputs_sha256": "c6735005669beb6c6e88a4efff76c771ca9d3a3016b0a319ff85e6a8c5579299"
     }
   },
   {
@@ -26404,7 +26121,6 @@
       "src/versus/geometric/geometric_base.h",
       "src/versus/geometric/ledge.h",
       "src/versus/game/player/world_to_screen.cpp",
-      "src/versus/game/player/control_math_link.cpp",
       "src/versus/game/player/control_coords_link.cpp",
       "src/versus/script/core_natives.h",
       "src/versus/core/core_globals.h",
@@ -26803,16 +26519,16 @@
       ],
       "symbols": {
         "?GNatives@@3PAP8UObject@@AEXAAUFFrame@@QAX@ZA": 268447110,
-        "?ReadAxes@ASPlayerController@@QAEXM@Z": 268445600,
+        "?ReadAxes@ASPlayerController@@QAEXM@Z": 268445696,
         "?GMath@@3UFGlobalMath@@A": 268447105,
         "??KFCoords@@QBE?AU0@ABUFRotator@@@Z": 268446896,
         "__real@00000000": 268447864,
         "__ftol2": 268447141,
         "??YFVector@@QAE?AU0@ABU0@@Z": 268439552,
-        "?WorldToScreen@ASPlayerController@@QAE?AUFVector@@U2@0UFRotator@@@Z": 268446048,
-        "?Cast@?$@VUViewport@@@@YAPAVUViewport@@PAVUObject@@@Z": 268441744,
+        "?WorldToScreen@ASPlayerController@@QAE?AUFVector@@U2@0UFRotator@@@Z": 268446144,
+        "?Cast@?$@VUViewport@@@@YAPAVUViewport@@PAVUObject@@@Z": 268441840,
         "__real@3f000000": 268447904,
-        "?Normalize@FVector@@QAEKXZ": 268446368,
+        "?Normalize@FVector@@QAEKXZ": 268441392,
         "__real@3ff0000000000000": 268447888,
         "__real@bf800000": 268447976,
         "__real@3fdccccccccccccd": 268447968,
@@ -26948,39 +26664,6 @@
         "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/world_to_screen_ctx.obj src/versus/game/player/world_to_screen.cpp"
       },
       {
-        "id": "ctx-game-player-control-math-link",
-        "inputs": [
-          "src/versus/game/player/control_math_link.cpp",
-          "src/versus/math/core_math.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/game/player/player_control_layout.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_empty_all.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/materials/material.h",
-          "src/versus/canvas/canvas.h",
-          "src/versus/engine/interactions.h",
-          "src/versus/core/string_no_init.h",
-          "src/versus/script/script_delegate.h",
-          "src/versus/input/input_keys.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /GX /c /Folocal/control_math_link_ctx.obj src/versus/game/player/control_math_link.cpp"
-      },
-      {
         "id": "ctx-game-player-control-coords-link",
         "inputs": [
           "src/versus/game/player/control_coords_link.cpp",
@@ -27053,7 +26736,7 @@
     },
     "match": {
       "bytes_sha256": "b0c6086563af4ef56c6dcbe2c876b891968f68448c0dba5c27673cd9146757c0",
-      "inputs_sha256": "217ad50bc10626c6d936d7fb2c5f38cca5ace9c1ac12c4e28d2d7de1fcdfbb20"
+      "inputs_sha256": "9f07a5411b0938adacde6266cb98c1024e3b74b2c5e13ec968b04004619ab39c"
     }
   },
   {
@@ -27542,7 +27225,7 @@
     },
     "match": {
       "bytes_sha256": "e3c0f07ecbf7064aaf57ee3f000d6945be3219af181a9b0a395e9dd84d4f4e26",
-      "inputs_sha256": "33c3fccb8b8070e59a674753eb6071faddc2def528aa5da34689246f10d61919"
+      "inputs_sha256": "b30d2d6656dec1e8924bf65a7c4540abbe9240ae1fca441032e139d8240fecc6"
     },
     "inputs": [
       "src/versus/game/player/player_view.cpp",
@@ -27573,7 +27256,6 @@
       "src/versus/sound/audio_subsystem.h",
       "src/versus/object/subsystem.h",
       "src/versus/game/player/views.cpp",
-      "src/versus/game/player/approach_view_link.cpp",
       "src/versus/game/player/splayer_events_link.cpp",
       "src/versus/game/player/splayer_view_link.cpp",
       "src/versus/math/coords_divided_link.cpp",
@@ -27767,14 +27449,14 @@
         ]
       ],
       "symbols": {
-        "?GetMiradorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268441008,
-        "?GetApproachCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268441680,
+        "?GetMiradorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268441808,
+        "?GetApproachCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268440240,
         "?SetViewTarget@APlayerController@@QAEXPAVAActor@@@Z": 268442544,
         "??GFVector@@QBE?AU0@ABU0@@Z": 268439552,
         "?Rotation@FVector@@QAE?AUFRotator@@XZ": 268443424,
-        "?GetBaseView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268440240,
-        "?GetSpectatorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268441488,
-        "?GetUsedCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268440496,
+        "?GetBaseView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268441040,
+        "?GetSpectatorView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268442288,
+        "?GetUsedCamView@ASPlayerController@@QAEXAAPAVAActor@@AAUFVector@@AAUFRotator@@K@Z": 268441296,
         "__real@40400000+0xfc0": 268451840,
         "?PrivateStaticClass@ASBasePawn@@2VUClass@@A": 268447120,
         "?PrivateStaticClass@ASWeaponAttaque@@2VUClass@@A": 268447121,
@@ -27814,39 +27496,6 @@
           "src/versus/object/subsystem.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/views_ctx.obj src/versus/game/player/views.cpp"
-      },
-      {
-        "id": "ctx-game-player-approach-view-link",
-        "inputs": [
-          "src/versus/game/player/approach_view_link.cpp",
-          "src/versus/game/player/splayer_moves.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/object/field_hash.h",
-          "src/versus/core/exec.h",
-          "src/versus/core/name.h",
-          "src/versus/object/hardcoded_names.inl",
-          "src/versus/object/class_flags.h",
-          "src/versus/core/output_device.h",
-          "src/versus/object/property_globals.h",
-          "src/versus/math/core_math.h",
-          "src/versus/object/field.h",
-          "src/versus/object/object.h",
-          "src/versus/core/unknown.h",
-          "src/versus/object/object_flags.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_empty_all.h",
-          "src/versus/core/array_insert.h",
-          "src/versus/core/array_remove.h",
-          "src/versus/actor/actor_types.h",
-          "src/versus/materials/material.h",
-          "src/versus/geometric/geometric_base.h",
-          "src/versus/geometric/ledge.h",
-          "src/versus/sound/audio_subsystem.h",
-          "src/versus/object/subsystem.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/approach_view_link_ctx.obj src/versus/game/player/approach_view_link.cpp"
       },
       {
         "id": "ctx-game-player-splayer-events-link",

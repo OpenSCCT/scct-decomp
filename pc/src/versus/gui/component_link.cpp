@@ -2,7 +2,7 @@
 #include "control_layout.h"
 
 // UGUIComponent, slot 41: whether the mouse has just come over the control
-__declspec(noinline) UBOOL UGUIComponent::VirtualSlot41()
+__declspec(noinline) UBOOL UGUIComponent::SpecialHit()
 {
     if (bVisible && Controller && this != Controller->ActivePage) {
         FLOAT X = (FLOAT)Controller->MouseX;

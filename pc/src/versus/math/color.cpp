@@ -1,5 +1,33 @@
 // color.cpp -- between a light's hue, saturation and brightness and its colour
+
+#include "../build.h"
 #include "light_color.h"
+#include "../../unreal_types.h"
+#include "core_math.h"
+
+// RVA 0x7ac20: saturating per-channel add of two FColors (LTCG: this in EDI,
+// hidden return pointer in ESI, argument by value on the stack).
+
+FColor FColor::operator+(FColor C) const
+{
+    return FColor(
+        (BYTE)Clamp((INT)R + (INT)C.R, 0, 255),
+        (BYTE)Clamp((INT)G + (INT)C.G, 0, 255),
+        (BYTE)Clamp((INT)B + (INT)C.B, 0, 255),
+        (BYTE)Clamp((INT)A + (INT)C.A, 0, 255));
+}
+
+// RVA 0x99310: scale an FColor by a float brightness (LTCG: this in EDI).
+
+FColor FColor::Brighten(FLOAT Scale) const
+{
+    INT S = (INT)(Scale * 255.f);
+    return FColor(
+        (BYTE)Clamp<INT>(R * S / 255, 0, 255),
+        (BYTE)Clamp<INT>(G * S / 255, 0, 255),
+        (BYTE)Clamp<INT>(B * S / 255, 0, 255),
+        (BYTE)Clamp<INT>(A * S / 255, 0, 255));
+}
 
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
@@ -16,7 +44,6 @@ template <class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha
 {
     return A + (B - A) * Alpha;
 }
-
 
 // FTreeItem::RGBToHSV (the name is ours): the hue, saturation and lightness of a colour, each
 // from 0 to 255.
@@ -66,7 +93,16 @@ __declspec(noinline) FVector FTreeItem::HSVToRGB(BYTE Hue, BYTE Saturation, BYTE
     return Lerp(Tint, *GMath_One.Vector, Saturation / 255.f) * Scale * 255.f;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
+void Sink(FColor *);
+void Driver_7ac20(const FColor *A, FColor B)
+{
+    FColor Result = *A + B;
+    Sink(&Result);
+}
+
+void Driver_99310(FColor *Out, const FColor *C, FLOAT F) { *Out = C->Brighten(F); }
+
 void Escape(void *);
 void Driver_Color(FTreeItem *Item, FVector *Results, BYTE *Bytes)
 {

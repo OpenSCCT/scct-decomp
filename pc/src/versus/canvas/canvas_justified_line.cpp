@@ -1,5 +1,7 @@
 // canvas_justified_line.cpp -- UCanvas: drawing one line of text spread over a width
+
 #include "canvas_button_texture.h"
+#include "canvas_natives.h"
 
 // UCanvas::DrawJustifiedLine: draws the glyphs side by side with extra room after each, so that the
 // line fills Width. When Coded is set, a backslash and a character count as the picture of a
@@ -120,4 +122,45 @@ void Driver_JustifiedLine(UCanvas *Canvas, UFont *Font, const TCHAR *Text, INT X
     Escape(&GNatives);
     Canvas->DrawJustifiedLine(Font, 1.f, X, X, 2, X, 1, Text + 1, X);
     Canvas[1].DrawJustifiedLine(Font, X, 2.f, 1, X, 3, X, Text, 1);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// FAKEMATCH: the original is UCanvas::GetButtonPicture, 0x1037b0, a unit of
+// canvas/canvas_button_picture.cpp. This copy has the same bytes, but it stores through pointers
+// that are themselves read through references. The linker then assumes that the call can write any
+// memory. DrawJustifiedLine 0xff7b0 shows that retail's linker assumed the same.
+UBOOL UCanvas::GetButtonPicture(TCHAR Code, INT &U, INT &V)
+{
+    INT *PlaceU = &U, *PlaceV = &V;
+    INT *&OutU = PlaceU, *&OutV = PlaceV;
+    switch (Code) {
+    case '2': *OutU = 0; *OutV = 0; return 1;
+    case '4': *OutU = 0; *OutV = 32; return 1;
+    case '8': *OutU = 32; *OutV = 32; return 1;
+    case '6': *OutU = 32; *OutV = 0; return 1;
+    case '1': *OutU = 64; *OutV = 32; return 1;
+    case '3': *OutU = 96; *OutV = 32; return 1;
+    case 'P': *OutU = 64; *OutV = 64; return 1;
+    case 'M': *OutU = 96; *OutV = 64; return 1;
+    case 'K': *OutU = 64; *OutV = 96; return 1;
+    case 'L': *OutU = 96; *OutV = 96; return 1;
+    case '7': *OutU = 96; *OutV = 0; return 1;
+    case '9': *OutU = 64; *OutV = 0; return 1;
+    case '5': *OutU = 128; *OutV = 64; return 1;
+    case '0': *OutU = 192; *OutV = 64; return 1;
+    case 'Q': *OutU = 192; *OutV = 32; return 1;
+    case 'S': *OutU = 192; *OutV = 0; return 1;
+    case 'U': *OutU = 128; *OutV = 32; return 1;
+    case 'D': *OutU = 128; *OutV = 0; return 1;
+    case 'R': *OutU = 0; *OutV = 64; return 1;
+    }
+    return 0;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_ButtonPicture(UCanvas *Canvas, const TCHAR *Text, INT *Places)
+{
+    Canvas->GetButtonPicture(Text[0], Places[0], Places[1]);
+    Canvas[1].GetButtonPicture(Text[1], Places[2], Places[3]);
 }

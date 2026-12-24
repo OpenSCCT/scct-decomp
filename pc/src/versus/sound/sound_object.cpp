@@ -1,15 +1,16 @@
-// sound_object.cpp -- FSoundData::Load (0xe47e0) and FSoundData::GetPeriod (0xe4a40)
+// sound_object.cpp -- Engine.Sound: its wave file, its length and its start
 //
-// Both functions were compiled without optimisation. The inline members they call were not.
+// The file was compiled without optimisation, except for the constructor and GetDuration. The
+// inline members that its functions call were optimised.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
 #include "../core/name.h"
 #include "wave_mod_info.h"
-#include "../core/containers.h"
-#include "../core/lazy_array.h"
-#include "audio_subsystem.h"
 #include "sound.h"
+#include "audio_subsystem.h"
+#include "../core/array_construct.h"
+#include "../core/lazy_array_load.h"
 
 // This file is not optimised, and retail has the access in line.
 template<> __forceinline BYTE &TArray<BYTE>::operator()(INT Index)
@@ -21,21 +22,32 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 
 template <class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
 
-// TLazyArray<T>::Load, 0xa8e50 for bytes. Its local keeps a slot in the frame of each caller here.
-template <class T> inline void TLazyArray<T>::Load()
+enum EInternal { EC_Internal };
+inline void *operator new(unsigned int, EInternal *Mem) { return (void *)Mem; }
+inline void operator delete(void *, EInternal *) {}
+
+// USound::InternalConstructor
+void USound::InternalConstructor(void *Mem)
 {
-    if (SavedPos > 0) {
-        INT PushedPos = SavedAr->Tell();
-        SavedAr->Seek(SavedPos);
-        *SavedAr << (TArray<T> &)*this;
-        SavedPos *= -1;
-        SavedAr->Seek(PushedPos);
-    }
+    new ((EInternal *)Mem) USound;
 }
 
-#define SLOT(n) virtual void VirtualSlot##n();
+// USound::USound
+__declspec(noinline) USound::USound()
+    : RawData(this)
+{
+    Handle = 0;
+    Duration = -1.f;
+    Volume = 1.f;
+}
 
-#undef SLOT
+// USound::GetDuration
+FLOAT USound::GetDuration()
+{
+    if (Duration < 0.f)
+        Duration = RawData.GetPeriod();
+    return Duration;
+}
 
 #pragma optimize("", off)
 
@@ -98,6 +110,12 @@ FLOAT FSoundData::GetPeriod()
         return Period;
     }
 }
+
+// USound::PostLoad
+void USound::PostLoad()
+{
+    UObject::PostLoad();
+}
 #pragma optimize("", on)
 
 // Scaffolding for the link, not part of the unit.
@@ -109,4 +127,9 @@ void Driver_SoundData(FSoundData *Data)
     Escape(&Bytes);
     Data->FSoundData::Load();
     Data->GetPeriod();
+}
+void Driver_InternalConstructor(void *Mem)
+{
+    Escape((void *)&USound::InternalConstructor);
+    USound::InternalConstructor(Mem);
 }

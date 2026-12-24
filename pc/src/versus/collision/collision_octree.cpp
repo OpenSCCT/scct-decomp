@@ -1,4 +1,5 @@
 // collision_octree.cpp -- making the collision octree, and finding the actors whose boxes meet a box
+
 #include "level_collision_layout.h"
 #include "../core/memory_allocator.h"
 
@@ -72,4 +73,18 @@ void Driver_119860(void **Where)
     Escape(&GMalloc);
     Escape(new(Where[0]) FCollisionOctree);
     Escape(new(Where[1]) FCollisionOctree);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// as in collision/octree_node.cpp
+__declspec(noinline) UBOOL BoxesOverlap(const FBox &A, const FBox &B)
+{
+    if (A.Min.X > B.Max.X || B.Min.X > A.Max.X)
+        return 0;
+    if (A.Min.Y > B.Max.Y || B.Min.Y > A.Max.Y)
+        return 0;
+    if (A.Min.Z > B.Max.Z || B.Min.Z > A.Max.Z)
+        return 0;
+    return 1;
 }

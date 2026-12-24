@@ -1,32 +1,8 @@
 // progress_bar.cpp -- UGUIProgressBar::Draw
 #include "script_layout.h"
+#include "gui_controls.h"
 
 enum { STY_Normal = 1 };
-
-// GUI.GUIProgressBar
-class UGUIProgressBar : public UGUIComponent {
-public:
-    virtual void Draw(UCanvas *Canvas);
-
-    UMaterial *BarBack;             // 0x190
-    UMaterial *BarTop;              // 0x194
-    FColor     BarColor;            // 0x198
-    FLOAT      Low;                 // 0x19c
-    FLOAT      High;                // 0x1a0
-    FLOAT      Value;               // 0x1a4
-    FLOAT      CaptionWidth;        // 0x1a8: a share of the width below 1, else units
-    BYTE       CaptionAlign;        // 0x1ac
-    BYTE       ValueRightAlign;     // 0x1ad
-    FString    Caption;             // 0x1b0
-    FString    FontName;            // 0x1bc
-    FString    ValueFontName;       // 0x1c8
-    FLOAT      GraphicMargin;       // 0x1d4
-    FLOAT      ValueRightWidth;     // 0x1d8: as CaptionWidth
-    BITFIELD   bShowLow : 1;        // 0x1dc
-    BITFIELD   bShowHigh : 1;
-    BITFIELD   bShowValue : 1;
-    INT        NumDecimals;         // 0x1e0
-};
 
 // UGUIProgressBar::Draw: the caption, the value beside it, then the bar between them
 void UGUIProgressBar::Draw(UCanvas *Canvas)

@@ -4,6 +4,7 @@
 #include "flash_grenade.h"
 #include "../../math/core_math.h"
 #include "../../actor/event_parms.h"
+#include "../objects/devices_layout.h"
 
 enum { PHYS_None = 0 };
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
@@ -104,4 +105,30 @@ void Driver_FlashGrenade(ASProjFlashBang *Grenade, FVector *V)
     Grenade->ASProjFlashBang::Explode(V[0], V[1]);
     Grenade->ASProjFlashBang::HitWall(V[0], Grenade);
     Grenade->ASProjFlashBang::ProcessTouch(Grenade, V[0], V[1]);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// FVector::SafeNormalInPlace (retail 0x140e00)
+__declspec(noinline) FVector FVector::SafeNormalInPlace()
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum >= 1.e-8f) {
+        FLOAT Scale = 1.0f / appSqrt(SquareSum);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        return *this;
+    }
+    return GMath_Zero;
+}
+
+// FVector::SafeNormal (retail 0x50d30)
+__declspec(noinline) FVector FVector::SafeNormal() const
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum < 1.e-8f)
+        return GMath_Zero;
+    FLOAT Scale = 1.0f / appSqrt(SquareSum);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
 }

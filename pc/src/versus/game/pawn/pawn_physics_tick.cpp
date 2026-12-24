@@ -1,4 +1,5 @@
 // pawn_physics_tick.cpp -- the per-tick physics entry of the SBase pawns
+
 #include "pawn_physics_layout.h"
 
 struct AActor_eventPostTouch_Parms {
@@ -38,4 +39,15 @@ void ASBasePawn::performPhysics(FLOAT DeltaTime)
             OldTouch->PendingTouch = 0;
         }
     }
+}
+
+// Follows the recorded unit at 0xafdf0 (actor/pawn.cpp), which declares its own classes.
+
+// The link reads the functions below as context. Other sources record them.
+
+__declspec(noinline) UBOOL APawn::IsHumanControlled()
+{
+    if (Controller && Controller->bIsAPlayerController)
+        return 1;
+    return 0;
 }

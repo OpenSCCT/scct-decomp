@@ -1,4 +1,5 @@
 // pawn_tick_tick.cpp -- what a pawn does each frame
+
 #include "pawn_tick.h"
 #include "../../core/core_globals.h"
 
@@ -216,4 +217,18 @@ UBOOL ASBasePawn::Tick(FLOAT DeltaTime, ELevelTick TickType)
     if (!bDeleteMe)
         TickSpecial(DeltaTime);
     return 1;
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+UBOOL TestPoint(const FVector &Point);
+UBOOL TestBounds(UERainPrimitive *Primitive);
+
+// PointInside (retail 0x104ba0), cut down to what decides its registers.
+__declspec(noinline) bool UERainPrimitive::PointInside(const FVector &Point)
+{
+    TestPoint(Point);
+    TestPoint(Point);
+    TestBounds(this);
+    return TestBounds(this) ? true : false;
 }

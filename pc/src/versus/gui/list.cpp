@@ -9,6 +9,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "gui_controls.h"
+#include "list_elem_destroy.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 extern "C" __declspec(dllimport) void __cdecl qsort(

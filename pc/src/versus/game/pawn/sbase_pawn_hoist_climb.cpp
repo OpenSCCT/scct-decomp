@@ -1,7 +1,9 @@
 // sbase_pawn_hoist_climb.cpp -- how an SBasePawn could climb a ledge from a place below it
+
 #define VERSUS_SCALE_VECTOR_CALLED   // retail calls the copy out of line
 #include "../objects/ledge_types.h"
 #include "../gadgets/items_layout.h"
+#include "../../math/core_math.h"
 
 // ASBasePawn::FindHoistClimbType: 0 when a pawn at Start that faces Direction cannot climb the
 // ledge. 1 and 2 when it has to stay low on it or can stand on it, 3 and 4 the same when the space
@@ -99,3 +101,14 @@ BYTE ASBasePawn::FindHoistClimbType(FGeometricElement *Ledge, FVector Start, FVe
     }
     return 0;
 }
+
+// The link reads the functions below as context. Other sources record them.
+
+// operator*
+__declspec(noinline) inline FVector operator*(FLOAT Scale, const FVector &V)
+{
+    return FVector(V.X * Scale, V.Y * Scale, V.Z * Scale);
+}
+
+// Keeps the function in the object.
+FVector (*GVectorScale)(FLOAT, const FVector &) = operator*;

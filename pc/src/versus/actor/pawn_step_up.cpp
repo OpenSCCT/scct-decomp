@@ -1,6 +1,7 @@
 // pawn_step_up.cpp -- APawn::stepUp (Versus)
 //
 // The step height is Engine.Actor.MAXSTEPHEIGHT of the script package.
+
 #include "../game/pawn/pawn_step_up.h"
 
 #define MAXSTEPHEIGHT 34.f
@@ -78,4 +79,26 @@ void Driver_StepUp(APawn *A, const FVector *G, const FVector *D, FVector Delta, 
     A->APawn::stepUp(*D, *G, Delta, *H);
     A->TwoWallAdjust(*D, Delta, *G, *D, 0.5f);
     A->TwoWallAdjust(*D, Delta, *D, *G, 0.5f);
+}
+
+// AActor::TwoWallAdjust has the body of the recorded unit at 0xb0630.
+
+// The link reads the functions below as context. Other sources record them.
+
+// AActor::TwoWallAdjust (0xb0630)
+__declspec(noinline) void AActor::TwoWallAdjust(const FVector &DesiredDir, FVector &Delta,
+                                                const FVector &HitNormal,
+                                                const FVector &OldHitNormal, FLOAT HitTime)
+{
+    if ((OldHitNormal | HitNormal) <= 0.f) {
+        FVector Dir = HitNormal ^ OldHitNormal;
+        Dir = Dir.SafeNormal();
+        Delta = Dir * ((Dir | Delta) * (1.f - HitTime));
+        if ((Delta | DesiredDir) < 0.f)
+            Delta = Delta * -1.f;
+    } else {
+        Delta = (Delta - HitNormal * (HitNormal | Delta)) * (1.f - HitTime);
+        if ((Delta | DesiredDir) <= 0.f)
+            Delta = GMath_Zero;
+    }
 }

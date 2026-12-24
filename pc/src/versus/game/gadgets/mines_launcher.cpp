@@ -1,5 +1,7 @@
 // mines_launcher.cpp -- ASGadMultiMinesLauncher::execUseMine
+
 #include "../camera/level.h"
+#include "../objects/actor_layout.h"
 
 extern "C" double __cdecl fabs(double Value);
 
@@ -87,4 +89,19 @@ void ASGadMultiMinesLauncher::execUseMine(FFrame &Stack, RESULT_DECL)
             }
         }
     }
+}
+
+// Never a unit of its own.
+
+// The link reads the functions below as context. Other sources record them.
+
+// UObject::IsA: whether the object is of a class or of one made from it. The real body, which
+// ends in '% SomeBase->Prime == 0', leaves the register of 'this' alone and the link then keeps
+// values in it across the call. Retail does not. The shift makes this body use that register.
+// FAKEMATCH: the original is UObject::IsA, 0x92b40, recorded from versus_leaf_092b40.cpp
+__declspec(noinline) UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    if (!SomeBase || Class == SomeBase)
+        return 1;
+    return Class->PrimeProduct % SomeBase->Prime == Class->PrimeProduct >> (SomeBase->Prime & 31);
 }

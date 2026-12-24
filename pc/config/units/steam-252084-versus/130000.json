@@ -1523,24 +1523,22 @@
     "size": 31,
     "inputs": [
       "src/versus/script/script_event_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
     "rebuilt_symbol": "?eventMonitoredPawnAlert@UnkType_10a312e0@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks.obj src/versus/script/script_event_thunks.cpp",
-    "identification": "Script event thunk for MonitoredPawnAlert. It passes hardcoded name 3705 (MonitoredPawnAlert in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1301c8 (function 0x12fd00); the object arrives in ESI. The owning class is not identified: the source declares the event on the placeholder type UnkType_10a312e0, named after the retail address, which is not an original name. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "AController::eventMonitoredPawnAlert, the C++ side of a script event. It passes hardcoded name 3705 (MonitoredPawnAlert in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with no parameter block. Retail call sites: 0x1301c8 (function 0x12fd00). The script packages declare it as void eventMonitoredPawnAlert(); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10a312e0. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -1549,10 +1547,11 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+        "?CallEngineEvents@@YAHPAVUObject@@HPAVUScriptedTexture@@PAVAPlayerController@@PAVUGUIComponent@@HHHHMMUFIpAddr@@PAVAPawn@@UFVector@@6EVFName@@7PAVAActor@@KPAVUClass@@UFRotator@@@Z"
       ],
       "stubs": [
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
       ],
       "rebuilt_offset": 1072,
       "rebuilt_address": 268439600,
@@ -1564,7 +1563,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441104
       }
     },
     "recipe_evidence": {
@@ -1577,7 +1576,7 @@
     },
     "match": {
       "bytes_sha256": "24d17c1d819b1aff53e5319536713790c23b6b8b3b492772060ce280a8bed244",
-      "inputs_sha256": "38ec529f85fe310473220f68754267ad903781a0d0968b1ed21533b42d7eeace"
+      "inputs_sha256": "5454f86e601cbf714863357846b097b4435ff35204cb29555a761a0c219f43c5"
     }
   },
   {
@@ -1651,24 +1650,22 @@
     "size": 40,
     "inputs": [
       "src/versus/script/script_event_thunks.cpp",
-      "src/versus/game/pawn/pawn_action_events.h",
       "src/versus/build.h",
-      "src/unreal_types.h",
       "src/versus/core/name.h",
+      "src/unreal_types.h",
       "src/versus/object/hardcoded_names.inl",
-      "src/versus/core/output_device.h",
-      "src/versus/object/field.h",
       "src/versus/object/object.h",
       "src/versus/core/unknown.h",
       "src/versus/object/object_flags.h",
-      "src/unreal_math.h",
-      "src/versus/core/containers.h",
-      "src/versus/core/memory_allocator.h"
+      "src/versus/core/output_device.h",
+      "src/versus/actor/actor_types.h",
+      "src/versus/math/core_math.h",
+      "src/versus/ipdrv/ip_addr.h"
     ],
-    "rebuilt_symbol": "?eventPlayerSeesMe@UnkType_10a31350@@QAEXH@Z",
+    "rebuilt_symbol": "?eventPlayerSeesMe@UnkType_10a31350@@QAEXPAVAPlayerController@@@Z",
     "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks.obj src/versus/script/script_event_thunks.cpp",
-    "identification": "Script event thunk for PlayerSeesMe. It passes hardcoded name 4597 (PlayerSeesMe in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x12fb3c (function 0x12f870); the object arrives in ESI and the parameter in EAX. The owning class is not identified: the source declares the event on the placeholder type UnkType_10a31350, named after the retail address, which is not an original name. guess: the single four-byte parameter is an INT; its name param_1 is a placeholder. DispatchScriptEvents is an invented link scaffolding root that stands in for the retail callers. 13.00.9466 /O2 /Gy /GL linked with LINK 7.00.9466 /LTCG reproduces every byte.",
+    "build_command": "cl /nologo /O2 /Gy /GL /c /Folocal/script_event_thunks_70l.obj src/versus/script/script_event_thunks.cpp",
+    "identification": "ALineOfSightTrigger::eventPlayerSeesMe, the C++ side of a script event. It passes hardcoded name 4597 (PlayerSeesMe in the FName::StaticInit registration list) to UObject::FindFunctionChecked and dispatches the result through UObject::ProcessEvent at vtable slot 4 with a one-member parameter block. Retail call sites: 0x12fb3c (function 0x12f870). The script packages declare it as void eventPlayerSeesMe(APlayerController *P); guess: the owning class is the first script class that declares an event of this name; the source keeps the placeholder UnkType_10a31350. The caller in the source is scaffolding for the link.",
     "link_bindings": {
       "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": {
         "va": 277964848,
@@ -1677,10 +1674,11 @@
     },
     "ltcg_link": {
       "roots": [
-        "?DispatchScriptEvents@ReconstructedCallers@@YAXPAVUObject@@HH@Z"
+        "?CallEngineEvents@@YAHPAVUObject@@HPAVUScriptedTexture@@PAVAPlayerController@@PAVUGUIComponent@@HHHHMMUFIpAddr@@PAVAPawn@@UFVector@@6EVFName@@7PAVAActor@@KPAVUClass@@UFRotator@@@Z"
       ],
       "stubs": [
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z"
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z",
+        "__fltused"
       ],
       "rebuilt_offset": 1104,
       "rebuilt_address": 268439632,
@@ -1692,7 +1690,7 @@
         ]
       ],
       "symbols": {
-        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441200
+        "?FindFunctionChecked@UObject@@QAEPAVUFunction@@VFName@@H@Z": 268441104
       }
     },
     "recipe_evidence": {
@@ -1705,7 +1703,7 @@
     },
     "match": {
       "bytes_sha256": "ada82640457c31dc7fce6e18dfcecbaa1bbcc170114abaa133c1d8ebf78da58f",
-      "inputs_sha256": "78861e399b1982b5050340efdc8c16ca809e26653c4896668c1c37760f9b8bc7"
+      "inputs_sha256": "1239ead6a200457cb286bbed1b0c58ac34c8342ac04d9d24bb6e4bebd9136fa7"
     }
   },
   {
@@ -3616,7 +3614,7 @@
     },
     "match": {
       "bytes_sha256": "ac29c3dd07ca44059cc97f4ec3b45129074db51ed77dec627386cc27adba629b",
-      "inputs_sha256": "ae931018d78e5769de0f4481f0c41cfd0ed053e1400cb8a12e671a29cddd15f1"
+      "inputs_sha256": "503ef54831feae66c16ddcbdea2a77b96213db00b13b9deaf78e4e36b1254a15"
     }
   },
   {
@@ -4832,12 +4830,10 @@
       "src/versus/core/array_free.h",
       "src/versus/engine/url.h",
       "src/versus/engine/travel_type.h",
-      "src/versus/core/core_link.cpp",
-      "src/versus/engine/url_parse_link.cpp",
+      "src/versus/core/array_construct.h",
       "src/versus/engine/url_copy.h",
       "src/versus/engine/url_destroy.h",
-      "src/versus/core/string_context_link.cpp",
-      "src/versus/core/array_construct.h",
+      "src/versus/core/core_link.cpp",
       "src/versus/core/string_users.cpp",
       "src/versus/core/link_data_base.cpp",
       "src/versus/core/link_bss_base.cpp",
@@ -5077,8 +5073,8 @@
         "__imp__wcslen",
         "__imp__wcsncpy"
       ],
-      "rebuilt_offset": 4176,
-      "rebuilt_address": 268439632,
+      "rebuilt_offset": 4304,
+      "rebuilt_address": 268439760,
       "fields": [
         [
           3,
@@ -5732,55 +5728,55 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$??0FURL@@QAE@PAV0@PBGW4ETravelType@@@Z": 268445402,
-        "?DefaultProtocol@FURL@@2VFString@@A": 268445063,
-        "??0FString@@QAE@ABV0@@Z": 268444320,
-        "?DefaultHost@FURL@@2VFString@@A": 268445058,
-        "?DefaultPort@FURL@@2HA": 268445061,
-        "?DefaultMap@FURL@@2VFString@@A": 268445059,
-        "?DefaultPortal@FURL@@2VFString@@A": 268445062,
-        "__imp__wcsncpy": 268445081,
-        "??4FString@@QAEAAV0@ABV0@@Z": 268444704,
-        "__imp___wcsicmp": 268445073,
+        "__ehhandler$??0FURL@@QAE@PAV0@PBGW4ETravelType@@@Z": 268445530,
+        "?DefaultProtocol@FURL@@2VFString@@A": 268445190,
+        "??0FString@@QAE@ABV0@@Z": 268442912,
+        "?DefaultHost@FURL@@2VFString@@A": 268445185,
+        "?DefaultPort@FURL@@2HA": 268445188,
+        "?DefaultMap@FURL@@2VFString@@A": 268445186,
+        "?DefaultPortal@FURL@@2VFString@@A": 268445189,
+        "__imp__wcsncpy": 268445208,
+        "??4FString@@QAEAAV0@ABV0@@Z": 268443296,
+        "__imp___wcsicmp": 268445200,
         "??_C@_11LOCGONAA@?$AA?$AA@": 268452324,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x4": 268452080,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x10": 268452092,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x18": 268452100,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x24": 268452112,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x30": 268452124,
-        "?Add@FArray@@QAEHHH@Z": 268443136,
-        "__imp__wcschr": 268445077,
-        "?AddOption@FURL@@QAEXPBG@Z": 268444112,
-        "??4FString@@QAEAAV0@PBG@Z": 268444880,
-        "??0FURL@@QAE@PBG@Z": 268443680,
-        "??4?$TArray@VFString@@@@QAEAAV0@ABV0@@Z": 268442896,
-        "??1FURL@@QAE@XZ": 268443552,
-        "__imp__wcslen": 268445080,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x4": 268452000,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x10": 268452012,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x18": 268452020,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x24": 268452032,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x30": 268452044,
+        "?Add@FArray@@QAEHHH@Z": 268444768,
+        "__imp__wcschr": 268445204,
+        "?AddOption@FURL@@QAEXPBG@Z": 268444080,
+        "??4FString@@QAEAAV0@PBG@Z": 268443472,
+        "??0FURL@@QAE@PBG@Z": 268443648,
+        "??4?$TArray@VFString@@@@QAEAAV0@ABV0@@Z": 268444512,
+        "??1FURL@@QAE@XZ": 268439632,
+        "__imp__wcslen": 268445207,
         "?LinkBssBase@@3HA+0x4": 268452304,
-        "??4FURL@@QAEAAV0@ABV0@@Z": 268442432,
+        "??4FURL@@QAEAAV0@ABV0@@Z": 268442560,
         "?LinkBssBase@@3HA+0x8": 268452308,
-        "?DefaultMapExt@FURL@@2VFString@@A+0x4": 268445064,
-        "?DefaultMapExt@FURL@@2VFString@@A": 268445060,
-        "__imp___wcsnicmp": 268445074,
-        "?DefaultSaveExt@FURL@@2VFString@@A+0x4": 268445068,
-        "?DefaultSaveExt@FURL@@2VFString@@A": 268445064,
+        "?DefaultMapExt@FURL@@2VFString@@A+0x4": 268445191,
+        "?DefaultMapExt@FURL@@2VFString@@A": 268445187,
+        "__imp___wcsnicmp": 268445201,
+        "?DefaultSaveExt@FURL@@2VFString@@A+0x4": 268445195,
+        "?DefaultSaveExt@FURL@@2VFString@@A": 268445191,
         "?appIsAlnum@@YAHG@Z": 268439584,
-        "__imp___wtoi": 268445075,
-        "?DefaultProtocol@FURL@@2VFString@@A+0x4": 268445067,
+        "__imp___wtoi": 268445202,
+        "?DefaultProtocol@FURL@@2VFString@@A+0x4": 268445194,
         "?LinkBssBase@@3HA+0xc": 268452312,
-        "?IsInternal@FURL@@QBEKXZ": 268443888,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x3c": 268452136,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x48": 268452148,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x54": 268452160,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x64": 268452176,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x70": 268452188,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x7c": 268452200,
-        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x8c": 268452216,
-        "__imp__wcscpy": 268445079,
+        "?IsInternal@FURL@@QBEKXZ": 268443856,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x3c": 268452056,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x48": 268452068,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x54": 268452080,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x64": 268452096,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x70": 268452108,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x7c": 268452120,
+        "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x8c": 268452136,
+        "__imp__wcscpy": 268445206,
         "?LinkBssBase@@3HA+0x14": 268452320,
-        "?GetOption@FURL@@QBEPBGPBG0@Z": 268443968,
+        "?GetOption@FURL@@QBEPBGPBG0@Z": 268443936,
         "?LinkBssBase@@3HA+0x10": 268452316,
-        "__imp__wcscmp": 268445078
+        "__imp__wcscmp": 268445205
       },
       "writable_strings": {
         "?GCoreLinkEmpty@@3P8FArray@@AEXHH@ZQ1@+0x4": 10,
@@ -5808,38 +5804,6 @@
           "src/versus/core/containers.h"
         ],
         "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/core_link_ctx.obj src/versus/core/core_link.cpp"
-      },
-      {
-        "id": "ctx-engine-url-parse-link",
-        "inputs": [
-          "src/versus/engine/url_parse_link.cpp",
-          "src/versus/engine/url_parse.h",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_free.h",
-          "src/versus/engine/url.h",
-          "src/versus/engine/travel_type.h",
-          "src/versus/engine/url_copy.h",
-          "src/versus/engine/url_destroy.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/url_parse_link_ctx.obj src/versus/engine/url_parse_link.cpp"
-      },
-      {
-        "id": "ctx-core-string-context-link",
-        "inputs": [
-          "src/versus/core/string_context_link.cpp",
-          "src/versus/build.h",
-          "src/unreal_types.h",
-          "src/versus/core/memory_allocator.h",
-          "src/versus/core/containers.h",
-          "src/versus/core/array_construct.h"
-        ],
-        "build_command": "cl /nologo /O2 /Gy /GX /GL /Ob1 /GF- /c /Folocal/string_context_link_ctx.obj src/versus/core/string_context_link.cpp",
-        "system_headers": {
-          "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd"
-        }
       },
       {
         "id": "ctx-core-string-users",
@@ -5887,7 +5851,10 @@
     },
     "match": {
       "bytes_sha256": "225ef879a1e9dd0fc7bfa72bad4f59521d7926b5d5e676a3f6d4bc5e26ce6ecf",
-      "inputs_sha256": "655ecfff3a0fd2cfd49e719dee6657cca001ad4b3d7e5ac5ba2dc162e093fabf"
+      "inputs_sha256": "633c7fd8869fe09218150de85cd33c3f63d3e40a8cf95700282de317066f997b"
+    },
+    "system_headers": {
+      "stdarg.h": "d78d66edcb09cf1517db0386859e0880858a9aa9b4c682a3a0c539d2e65196fd"
     }
   },
   {
@@ -9079,7 +9046,7 @@
         ]
       ],
       "symbols": {
-        "__ehhandler$?Render@FStatGraph@@QAEXPAVUViewport@@PAVFRenderInterface@@@Z": 268447131,
+        "__ehhandler$?Render@FStatGraph@@QAEXPAVUViewport@@PAVFRenderInterface@@@Z": 268447147,
         "?GStats@@3VFStats@@A+0x30": 268446871,
         "__real@4f800000": 268447964,
         "__real@447a0000": 268447960,
@@ -9117,7 +9084,7 @@
         "__real@4e6e6b28": 268447940,
         "__real@ba83126f": 268447936,
         "__real@3a83126f": 268447932,
-        "__real@3f800000": 268447904,
+        "__real@3f800000": 268447888,
         "?Flush@FCanvasUtil@@QAEXXZ": 268444400,
         "?Remove@FArray@@QAEXHHH@Z": 268446841,
         "?GMalloc@@3PAVFMalloc@@A": 268446818
@@ -9299,7 +9266,7 @@
     },
     "match": {
       "bytes_sha256": "89e23b3415053944ef0b7b9d1abe37c81856ecebccfccbec8e39f63415a15e98",
-      "inputs_sha256": "4221e4132c0e61d8e75385b22c86620c069b9a68b0797f3ce4b9d72b8a5f2a5e"
+      "inputs_sha256": "c6bc04e7ccb20c12d6a699f9ca70be502ffe7dc97b8bfe0ff2595fe4713f4afb"
     }
   },
   {

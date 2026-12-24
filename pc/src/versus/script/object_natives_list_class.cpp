@@ -98,18 +98,18 @@ void UObject::execListClass(FFrame &Stack, RESULT_DECL)
 void UObject::execPackLW(FFrame &Stack, RESULT_DECL)
 {
     P_GET_INT(Packed);
-    P_GET_INT(LW);
+    P_GET_INT(LowWord);
     P_FINISH;
-    *(INT *)Result = (Packed & 0xffff0000) | (LW & 0xffff);
+    *(INT *)Result = (Packed & 0xffff0000) | (LowWord & 0xffff);
 }
 
 // RVA 0x4a680
 void UObject::execPackHW(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_INT(LW);
-    P_GET_INT(HW);
+    P_GET_INT(Packed);
+    P_GET_INT(HighWord);
     P_FINISH;
-    *(INT *)Result = (HW << 16) | (LW & 0xffff);
+    *(INT *)Result = (HighWord << 16) | (Packed & 0xffff);
 }
 
 // RVA 0x4a6f0

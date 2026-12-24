@@ -1,4 +1,5 @@
 // pawn_ledge_physics_phys_ledge.cpp -- moves a pawn along the ledge it hangs from or stands on
+
 #define VERSUS_SQRT_CALLED   // defined below
 #include "pawn_ledge_layout.h"
 
@@ -378,4 +379,62 @@ void Driver_PhysLedge(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
     Escape(GMath_Zero.Vector);
     Pawn->physLedge(DeltaTime, 0);
+}
+
+// The events follow their recorded units (script/event_mixed_thunks.cpp and
+// script/script_event_thunks.cpp). Never a unit.
+
+// The link reads the functions below as context. Other sources record them.
+
+struct AController_eventChangeLedge_Parms {
+    INT     Corner;
+    FVector First;
+    FVector Second;
+};
+
+__declspec(noinline) void AController::eventChangeLedge(INT Corner, FVector First, FVector Second)
+{
+    AController_eventChangeLedge_Parms Parms;
+    Parms.Corner = Corner;
+    Parms.First = First;
+    Parms.Second = Second;
+    ProcessEvent(FindFunctionChecked(NAME_ChangeLedge, 0), &Parms, 0);
+}
+
+struct AController_eventTopPipe_Parms {
+    UBOOL bLeft;
+};
+
+__declspec(noinline) void AController::eventTopPipe(UBOOL bLeft)
+{
+    AController_eventTopPipe_Parms Parms;
+    Parms.bLeft = bLeft;
+    ProcessEvent(FindFunctionChecked(NAME_TopPipe, 0), &Parms, 0);
+}
+
+// The vector members follow their recorded units (math/box.cpp,
+// math/vector_unsafe_normal.cpp and actor/actor_events_bullet_went_tru.cpp). Never a unit.
+
+__declspec(noinline) UBOOL FVector::Normalize()
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum >= 1.e-8f) {
+        FLOAT Scale = 1.f / appSqrt(SquareSum);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        return 1;
+    }
+    return 0;
+}
+
+__declspec(noinline) UBOOL FVector::IsNearlyZero() const
+{
+    return appFabs(X) < 1.e-4f && appFabs(Y) < 1.e-4f && appFabs(Z) < 1.e-4f;
+}
+
+__declspec(noinline) FVector FVector::UnsafeNormal() const
+{
+    FLOAT Scale = 1.f / appSqrt(X * X + Y * Y + Z * Z);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
 }
