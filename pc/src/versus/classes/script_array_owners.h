@@ -8,12 +8,10 @@
 #include "../core/member_array_types.h"
 #include "../core/containers.h"
 #include "../core/string_no_init.h"
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-    BYTE unk_28[0x2f8 - 0x28];
-};
+#include "../particles/emitter.h"
+#include "../actor/mover.h"
+#include "../softbody/soft_body_actors.h"
+#include "../actor/placed_actors.h"
 
 class UMaterial;
 class AAntiPortalActor;
@@ -23,12 +21,6 @@ class UParticleEmitter : public UObject {
 public:
     virtual ~UParticleEmitter();
     BYTE unk_28[0x3e8 - 0x28];
-};
-
-class AEmitter : public AActor {
-public:
-    virtual ~AEmitter();
-    TArrayNoInit<UParticleEmitter *> Emitters;
 };
 
 #include "../particles/particle_data.h"
@@ -88,63 +80,6 @@ public:
     TArrayNoInit<FParticleBeamData> HFPoints;
     TArrayNoInit<FVector> LFPoints;
     TArrayNoInit<AActor *> HitActors;
-};
-
-// Engine.Mover
-struct FSpecialBehavior {
-    AActor *EventFromActor;
-    FName   InitialState;
-    FLOAT   DelayTime;
-    FLOAT   DelayTimeLastKey;
-    FLOAT   MoveTime;
-    FLOAT   StayOpenTime;
-    BYTE    MoverEncroachType;
-};
-
-class AMover : public AActor {
-public:
-    virtual ~AMover();
-    BYTE unk_2f8[0x438 - 0x2f8];
-    TArrayNoInit<FSpecialBehavior> SpecialBehaviors;
-    BYTE unk_444[0x4a8 - 0x444];
-    TArrayNoInit<AAntiPortalActor *> AntiPortals;
-};
-
-// Engine.ESoftBodyActor
-struct FSBAttachment {
-    AActor *AttachedActor;
-    INT     Hook;
-    INT     TargetX;
-    INT     TargetZ;
-};
-
-class AESoftBodyActor : public AActor {
-public:
-    virtual ~AESoftBodyActor();
-    BYTE unk_2f8[0x2fc - 0x2f8];
-    TArrayNoInit<FSBAttachment> Attach;
-    TArrayNoInit<FPlane> collPlanes;
-    TArrayNoInit<FRangeVector> collBoxes;
-    TArrayNoInit<FPlane> collSpheres;
-};
-
-// Engine.MotionTrackingVision
-struct FLockedObject {
-    AActor *Actor;
-    FVector ScreenPosition1;
-    FVector ScreenPosition2;
-    FLOAT   StartTime;
-    FLOAT   EndTime;
-    BITFIELD bRemove : 1;
-    BITFIELD ItsMyFriend : 1;
-};
-
-class AMotionTrackingVision : public AActor {
-public:
-    virtual ~AMotionTrackingVision();
-    TArrayNoInit<FLockedObject> LockedObjects;
-    AActor *PlayerOwner;
-    FStringNoInit TextHold;
 };
 
 // Engine.MaterialSequence and Engine.MaterialSwitch

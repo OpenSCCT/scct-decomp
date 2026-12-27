@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
 
 enum { LE_ESpotShadow = 22 };       // ELightEffect
 
@@ -68,22 +69,6 @@ __declspec(noinline) FBox::FBox(const FVector &A, const FVector &B) : Min(A), Ma
     *this += A;
     *this += B;
 }
-
-class AActor
-{
-public:
-    BYTE unk_0[0x148];
-    FLOAT NearPlaneRatio;           // 0x148
-    FLOAT EchelonRange;             // 0x14c
-    FLOAT SpotHeight;               // 0x150
-    FLOAT SpotWidth;                // 0x154
-    BYTE unk_158[0x168 - 0x158];
-    FLOAT LightBeamFalloffScale;    // 0x168
-    BYTE unk_16c[0x2d2 - 0x16c];
-    BYTE LightEffect;               // 0x2d2
-
-    FBox GetLightBeamBox();
-};
 
 // AActor::GetLightBeamBox
 FBox AActor::GetLightBeamBox()

@@ -15,7 +15,7 @@ template<> __declspec(noinline) APawn *Cast<APawn>(UObject *Object)
 // APawn::IsLocallyControlled (0xafe10, name invented)
 __declspec(noinline) UBOOL APawn::IsLocallyControlled()
 {
-    if (Controller && Controller->LocalPlayerController())
+    if (Controller && Controller->IsLocalPlayerController())
         return 1;
     return 0;
 }

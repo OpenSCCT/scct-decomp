@@ -20,8 +20,7 @@
 #include "../core/array_free.h"
 #include "../core/array_count.h"
 #include "../core/array_clear.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
 
 #pragma pack(push, 4)
 
@@ -69,6 +68,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 // serializer 0x107560 (archive in EAX, element in EBX).
 
 #include "model_elements.h"
+#include "../object/system_object.h"
 
 // RVA 0x109b70, 0x109c30, 0x109d00: the TArray<T> serializer above,
 // instantiated by the owner serializer for the three element types.
@@ -146,15 +146,9 @@ FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &R)
     return Ar;
 }
 // 0x107560 (archive in EAX, element in EBX), from item w3 0308.
-struct FPlatformInfo_46cc
-{
-    BYTE unk_0[0x80];
-    INT  Platform;      // 0x80
-};
-extern FPlatformInfo_46cc *GPlatformInfo;
 inline UBOOL IsConsolePlatform()
 {
-    return GPlatformInfo->Platform == 1 || GPlatformInfo->Platform == 2 || GPlatformInfo->Platform == 3;
+    return GSys->PackagePlatform == 1 || GSys->PackagePlatform == 2 || GSys->PackagePlatform == 3;
 }
 FArchive &operator<<(FArchive &Ar, UnnamedElement_2c &R)
 {
@@ -273,7 +267,7 @@ struct FUnnamedOwner_107c00
 void Driver_107c00(FArchive &Ar, FUnnamedOwner_107c00 *O)
 {
     Escape(&GMalloc);
-    Escape(&GPlatformInfo);
+    Escape(&GSys);
     Ar << O->A;
     if (Ar.IsError()) return;
     Ar << O->B;

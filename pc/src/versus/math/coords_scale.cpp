@@ -1,15 +1,49 @@
-// coords_scale.cpp -- applying a scale to a coordinate system
+// coords_scale.cpp -- coordinate systems times a scale or a vector
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "core_math.h"
 
-FLOAT UnnamedDeadZone_86560(FLOAT Sheer);
+template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
+template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-// FCoords::operator*=: shears the axes, then scales them and divides the origin.
+FLOAT FVector::GetAbsMax() const
+{
+    return Max(Max(Abs(X), Abs(Y)), Abs(Z));
+}
+
+FCoords FCoords::operator*(const FVector &Point) const
+{
+    return FCoords(*this) *= Point;
+}
+
+FCoords FCoords::operator*(const FScale &Scale) const
+{
+    return FCoords(*this) *= Scale;
+}
+
+// Holds a sheer rate at zero and at one half while it is near them.
+FLOAT FSheerSnap(FLOAT Value)
+{
+    if (Value < -0.65f)
+        return Value + 0.15f;
+    if (Value > 0.65f)
+        return Value - 0.15f;
+    if (Value < -0.55f)
+        return -0.5f;
+    if (Value > 0.55f)
+        return 0.5f;
+    if (Value < -0.05f)
+        return Value + 0.05f;
+    if (Value > 0.05f)
+        return Value - 0.05f;
+    return 0.0f;
+}
+
+// Shears the axes, then scales them and divides the origin.
 FCoords &FCoords::operator*=(const FScale &Scale)
 {
     // Apply sheering.
-    FLOAT Sheer = (UnnamedDeadZone_86560(Scale.SheerRate));
+    FLOAT Sheer = FSheerSnap(Scale.SheerRate);
     FCoords TempCoords = GMath.UnitCoords;
     switch (Scale.SheerAxis) {
     case SHEER_XY: TempCoords.XAxis.Y = Sheer; break;
@@ -35,4 +69,10 @@ FCoords &FCoords::operator*=(const FScale &Scale)
 
 // Scaffolding for the link, not part of the units.
 void Escape(void *);
-void Driver_Scale(FCoords *C, const FScale *S) { Escape(&GMath); *C *= *S; }
+void Driver_Scale(FCoords *Coords, const FScale *Scale, const FVector *Point)
+{
+    Escape(&GMath);
+    *Coords *= *Scale;
+    Coords[1] = Coords[2] * *Scale;
+    Coords[3] = Coords[4] * *Point;
+}

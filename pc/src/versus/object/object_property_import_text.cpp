@@ -9,6 +9,8 @@
 #include "../core/core_globals.h"
 #include "../core/feedback_context.h"
 #include "field.h"
+#include "uclass.h"
+#include "property_types.h"
 
 
 enum { PPF_CheckReferences = 4 };
@@ -16,42 +18,7 @@ enum { LOAD_NoWarn = 2 };
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 
-class UClass;
-class UStruct;
-
 #define ANY_PACKAGE ((UObject*)-1)
-
-class UStruct : public UField
-{
-public:
-	UBOOL IsChildOf( const UStruct* SomeBase ) const;     // RVA 0x158b0
-};
-
-class UClass : public UStruct
-{
-public:
-	static UClass PrivateStaticClass;                     // VA 0x10cc9b18
-};
-
-class UProperty : public UField
-{
-public:
-	short ArrayDim;
-	_WORD ElementSize;
-	DWORD PropertyFlags;
-	INT Category;
-	INT Offset;
-	INT unk_40[6];
-};
-
-class UObjectProperty : public UProperty
-{
-public:
-	UClass* PropertyClass;   // +0x58
-	// Virtual (vtable slot 33) in retail; declared non-virtual here so the
-	// driver can take its address and keep the standard thiscall convention.
-	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;
-};
 
 const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL DottedNames ); // RVA 0x53ec0
 INT ExtractNumberMarker_11960( TCHAR* Str );               // RVA 0x11960
@@ -175,7 +142,8 @@ __declspec(noinline) UBOOL UStruct::IsChildOf( const UStruct* SomeBase ) const
 }
 void Escape( void* );
 extern UClass DriverClassB;
-typedef const TCHAR* (UObjectProperty::*ImportTextFn)( const TCHAR*, BYTE*, INT ) const;
+// Scaffolding for the link: an object, so that its functions are reached through the vtable.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_55300( UObjectProperty* P, const TCHAR* Buffer, BYTE* Data, INT PortFlags, UObject* O, const TCHAR* M, UBOOL E )
 {
 	Escape( &GWarn );
@@ -183,7 +151,5 @@ void Driver_55300( UObjectProperty* P, const TCHAR* Buffer, BYTE* Data, INT Port
 	UBOOL (*ResolveByString)( UObject*&, const TCHAR*, TCHAR*, UBOOL, UBOOL ) = &UObject::ResolveName;
 	Escape( (void*)ResolveByString );
 	Escape( UObject::StaticFindObject( &DriverClassB, O, M, E ) );
-	ImportTextFn F = &UObjectProperty::ImportText;
-	Escape( &F );
-	(P->*F)( Buffer, Data, PortFlags );
+	Escape( ::new(P) UObjectProperty );
 }

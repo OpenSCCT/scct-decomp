@@ -6,10 +6,9 @@
 
 #include "core_math.h"
 #include "core_view_frustum.h"
+#include "identity_matrix.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
-
-extern FMatrix GIdentityMatrix;
 
 #endif

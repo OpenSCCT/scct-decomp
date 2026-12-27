@@ -26,35 +26,8 @@ enum { CPF_Localized = 0x8000 };
 
 #include "../core/name_table.h"
 #include "field.h"
-
-class UClass;
-class UStruct;
-
-class UStruct : public UField
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-UField *Children;       // +0x30
-};
-
-class UClass : public UStruct
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;       // +0x88
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
+#include "uclass.h"
+#include "property_types.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -63,32 +36,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
             return 1;
     return 0;
 }
-
-class UProperty : public UField
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-virtual void ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags);   // +0x84
-    short ArrayDim;         // +0x30
-    short ElementSize;      // +0x32
-    DWORD PropertyFlags;    // +0x34
-    FName Category;         // +0x38
-    INT Offset;             // +0x3c
-};
-
-class UStructProperty : public UProperty
-{
-public:
-    BYTE unk_40[0x58 - 0x40];
-    UStruct *Struct;        // +0x58
-    static UClass PrivateStaticClass;   // 0x10cc9448
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 template <class T> inline T *Cast(UObject *Src)
 {

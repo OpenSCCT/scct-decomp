@@ -16,6 +16,7 @@
 #include "../object/rep_record.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "bit_reader_read_bit.h"
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "../core/array_clear.h"
@@ -23,22 +24,17 @@
 #include "../core/array_add_item.h"
 #include "../actor/net_role.h"
 #include "../actor/actor_types.h"
+#include "net_driver.h"
+#include "channels.h"
+#include "../object/property_base.h"
+#include "../object/ufunction.h"
+#include "../object/uclass.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
 enum ENetMode { NM_Standalone, NM_DedicatedServer, NM_ListenServer, NM_Client };
-enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
 
-class UClass;
-class UFunction;
-class UProperty;
-class UActorChannel;
-class UNetConnection;
 class ULevel;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];       // indexed by bytecode token
 
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
@@ -46,221 +42,22 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-class FArchive {
-public:
-    virtual ~FArchive();
-    virtual void Serialize(void *V, INT Length);
-    virtual void SerializeBits(void *V, INT LengthBits);
-    virtual void SerializeInt(DWORD &Value, DWORD Max);
-    virtual void Preload(UObject *Object);
-    virtual void CountBytes(DWORD InNum, DWORD InMax);
-    virtual FArchive &operator<<(FName &N);         // +0x1c: overloads go in backwards
-    virtual FArchive &operator<<(UObject *&Object); // +0x18
-
-    INT   ArVer;
-    INT   ArNetVer;
-    INT   ArLicenseeVer;
-    UBOOL ArIsLoading;
-    BYTE  unk_14[0x18];
-    UBOOL ArIsError;            // 0x2c
-    BYTE  unk_30[0x10];
-
-    UBOOL IsLoading() const { return ArIsLoading; }
-    UBOOL IsError() const { return ArIsError; }
-};
-
-class FBitWriter : public FArchive {
-public:
-    FBitWriter(INT InMaxBits);
-    void WriteInt(DWORD Value, DWORD MaxValue);
-
-    TArray<BYTE> Buffer;        // 0x40
-    _WORD        Num;           // 0x4c
-    _WORD        Max;
-
-    _WORD GetNumBits() const { return Num; }
-};
-
-// A position in a bit writer to return to.
-class FBitWriterMark {
-public:
-    FBitWriterMark(FBitWriter &Writer) : Overflowed(Writer.ArIsError), Num(Writer.Num) {}
-    void Pop(FBitWriter &Writer);
-
-    UBOOL Overflowed;
-    _WORD Num;
-};
-
-extern BYTE GShift[8];
-
-class FBitReader : public FArchive {
-public:
-    TArray<BYTE> Buffer;        // 0x40
-    _WORD        Num;           // 0x4c
-    _WORD        Pos;
-
-    BYTE ReadBit()
-    {
-        BYTE Bit = 0;
-        if (Pos < Num) {
-            if (Buffer(Pos >> 3) & GShift[Pos & 7])
-                Bit = 1;
-            ++Pos;
-        } else {
-            ArIsError = 1;
-        }
-        return Bit;
-    }
-    DWORD ReadInt(DWORD Max)
-    {
-        DWORD Value = 0;
-        SerializeInt(Value, Max);
-        return Value;
-    }
-};
-
-// One incoming bunch of a channel.
-class FInBunch : public FBitReader {
-public:
-    BYTE unk_50[0x14];
-    INT  PacketId;              // 0x64
-    BYTE bOpen;
-    BYTE bClose;
-    BYTE bReliable;
-};
-
-// One outgoing bunch of a channel.
-class FOutBunch : public FBitWriter {
-public:
-    FOutBunch() : FBitWriter(0) {}
-    ~FOutBunch();
-    void Init(class UChannel *InChannel, BYTE bInClose, BYTE bInReliable);
-
-    BYTE unk_50[0x20];
-    BYTE bOpen;                 // 0x70
-    BYTE bClose;
-    BYTE bReliable;
-    BYTE ReceivedAck;
-};
-
-inline FArchive &operator<<(FArchive &Ar, BYTE &B)
-{
-    Ar.Serialize(&B, 1);
-    return Ar;
-}
-
 enum { CPF_Param = 0x80, CPF_ReturnParm = 0x400, CPF_NeedCtorLink = 0x400000 };
 enum { CASTCLASS_UProperty = 0x8000, CASTCLASS_UBoolProperty = 0x20000,
        CASTCLASS_UFunction = 0x80000 };                          // names invented
 
-class UProperty : public UField {
-public:
-    SLOT(27) SLOT(28) SLOT(29) SLOT(30)
-    virtual UBOOL NetSerializeItem(FArchive &Ar, class UPackageMap *Map, void *Data);
-    SLOT(32) SLOT(33) SLOT(34)
-    virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject = 0);
-    SLOT(36)
-    virtual void DestroyValue(void *Dest);
-
-    SWORD      ArrayDim;            // 0x30
-    SWORD      ElementSize;
-    DWORD      PropertyFlags;       // 0x34
-    BYTE       unk_38[0x4];
-    INT        Offset;              // 0x3c
-    BYTE       unk_40[0x4];
-    UProperty *PropertyLinkNext;    // 0x44
-    UProperty *ConstructorLinkNext; // 0x48
-    BYTE       unk_4c[0xa];
-    _WORD      RepIndex;            // 0x56
-    DWORD      BitMask;             // 0x58, of a boolean property
-
-    INT GetSize() const { return ArrayDim * ElementSize; }
-};
-
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-    UBOOL IsChildOf(const UStruct *SomeBase) const;
-
-    UField         *Children;           // 0x30
-    BYTE            unk_34[0x8];
-    TArray<BYTE>    Script;             // 0x3c
-    BYTE            unk_48[0x18];
-    UProperty      *PropertyLink;       // 0x60
-    UProperty      *ConstructorLink;    // 0x64
-    BYTE            unk_68[0x8];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UFunction : public UStruct {
-public:
-    _WORD unk_70;
-    _WORD RepOffset;            // 0x72, of the replication condition in the class script
-    _WORD ParmsSize;            // 0x74
-
-    UFunction *GetSuperFunction() const { return (UFunction *)SuperField; }
-};
-
-// The state of one executing script function.
-struct FFrame {
-    FFrame(UObject *InObject, UStruct *InNode, INT CodeOffset, void *InLocals)
-        : Node(InNode), Object(InObject), Code(&InNode->Script(CodeOffset)),
-          Locals((BYTE *)InLocals) {}
-    virtual void Serialize(const TCHAR *Text, EName Event);
-
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-
-class UState : public UStruct {
-public:
-    BYTE       unk_70[0x10];
-    FFieldHash FieldHash;       // 0x80
-};
-
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;          // 0x18
-};
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-
-    DWORD              ClassCastFlags;  // 0x88
-    BYTE               unk_8c[0x8];
-    TArray<FRepRecord> ClassReps;       // 0x94
-    BYTE               unk_a0[0xc];
-    TArray<BYTE>       Defaults;        // 0xac
-};
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 // The object as a T if its class has the flags of T.
 inline UProperty *CastToProperty(UObject *Object)
 {
-    return Object && (Object->GetClass()->ClassCastFlags & CASTCLASS_UProperty)
+    return Object && (Object->GetClass()->ClassFlags & CASTCLASS_UProperty)
                ? (UProperty *)Object : 0;
 }
 
 inline UFunction *CastToFunction(UObject *Object)
 {
-    return Object && (Object->GetClass()->ClassCastFlags & CASTCLASS_UFunction)
+    return Object && (Object->GetClass()->ClassFlags & CASTCLASS_UFunction)
                ? (UFunction *)Object : 0;
 }
 
@@ -380,7 +177,6 @@ public:
     BYTE NetMode;               // 0x4a8
 };
 
-class UPlayer;
 class APlayerController;
 
 class AActor : public UObject {
@@ -479,22 +275,7 @@ public:
 };
 
 #pragma pack(push, 4)
-class UNetDriver : public UObject {
-public:
-    BYTE            unk_28[0x10];
-    UNetConnection *ServerConnection;   // 0x38
-    BYTE            unk_3c[0x8];
-    DOUBLE          Time;               // 0x44
-    BYTE            unk_4c[0x78 - 0x4c];
-    UProperty      *RoleProperty;       // 0x78
-    UProperty      *RemoteRoleProperty;
-};
 #pragma pack(pop)
-
-class UPlayer : public UObject {
-public:
-    SLOT(22) SLOT(23) SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29)
-};
 
 class UViewport : public UPlayer {
 public:
@@ -502,66 +283,8 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-class UNetConnection : public UPlayer {
-public:
-    virtual void HandleClientPlayer(APlayerController *Controller);
-
-    BYTE             unk_28[0x68 - 0x28];
-    UNetDriver      *Driver;            // 0x68
-    EConnectionState State;
-    BYTE             unk_70[0xb4 - 0x70];
-    UPackageMap     *PackageMap;        // 0xb4
-    BYTE             unk_b8[0x2708 - 0xb8];
-    TArray<AActor *> SentTemporaries;   // 0x2708
-};
-
-// The packets that last carried a property.
-struct FPropertyRetirement {
-    INT  InPacketId;
-    INT  OutPacketId;
-    BYTE Reliable;
-
-    FPropertyRetirement() : InPacketId(-1), OutPacketId(-1) {}
-};
-
 #pragma pack(push, 4)
-class UChannel : public UObject {
-public:
-    INT SendBunch(FOutBunch *Bunch, UBOOL Merge);
 
-    UNetConnection *Connection; // 0x28
-    INT             ChIndex;
-    INT             OpenPacketId;   // 0x30
-    BYTE            unk_34[0x54 - 0x34];
-    _WORD           ChType;         // 0x54
-    _WORD           OpenTemporary : 1;  // 0x56
-    _WORD           OpenedLocally : 1;
-    _WORD           Broken : 1;
-    _WORD           bTornOff : 1;
-    _WORD           OpenAcked : 1;
-    _WORD           Closing : 1;
-};
-
-class UActorChannel : public UChannel {
-public:
-    void SetChannelActor(AActor *InActor);
-    void ReceivedBunch(FInBunch &Bunch);
-    void ReplicateActor();
-
-    ULevel                     *Level;              // 0x58
-    AActor                     *Actor;
-    FClassNetCache             *ActorClassCache;    // 0x60
-    BYTE                        unk_64[0x8];
-    DOUBLE                      LastUpdateTime;     // 0x6c
-    BYTE                        unk_74[0x8];
-    BYTE                        bSpawnAcked;        // 0x7c
-    BYTE                        bActorMustStayDirty;
-    BYTE                        bActorStillInitial; // guess: set while initial values are left
-    BYTE                        bResendInitial;     // guess
-    TArray<INT>                 Dirty;              // 0x80
-    TArray<BYTE>                Recent;             // 0x8c, the values last sent or received
-    TArray<FPropertyRetirement> Retirement;         // 0x98
-};
 #pragma pack(pop)
 
 void SerializeCompressedVector(FArchive &Ar, FVector &V);

@@ -1,286 +1,327 @@
-// skeletal_mesh_instance.cpp -- where a bone and the root of a skeletal mesh instance are
-// The names of the members and of most methods are invented.
-#include "../build.h"
-#include "../../unreal_types.h"
+// skeletal_mesh_instance.cpp -- the bones and the vertices of a skeletal mesh instance
+#include "skeletal_mesh.h"
+#include "../core/array_clear_plain.h"
+#include "../core/array_empty_all.h"
+#include "../core/array_remove.h"
+#include "../core/array_shrink.h"
+#include "../core/array_shrink_items.h"
 #include "../core/timing.h"
-#include "../math/core_math.h"
-#include "../core/containers.h"
+#include "../math/min_max.h"
 
-struct mesh_instance;
-struct sequence_notify;
-struct animation_sequence {
-    int name;
-    const int *groups;
-    int group_count, group_capacity;
-    int start_frame, frame_count;
-    float rate;
-    const struct sequence_notify *notifies;
-    int notify_count;
-};
+enum { INDEX_NONE = -1 };
 
-extern "C" int __fastcall sequence_has_group(const mesh_instance *self, void *unused, const animation_sequence *clip, int group)
+#define MAX_CONTROLLERS 256
+
+template <class T> TArray<T>::~TArray() { Remove(0, ArrayNum); }
+
+void SkinMeshVertices(USkeletalMesh *Mesh, USkeletalMeshInstance *Instance, FStreamVertex *Vertices,
+                      INT Stride, INT &VertexCount);
+
+// A tag of the mesh can stand for the name of its bone.
+__forceinline FName ResolveTag(USkeletalMesh *Mesh, FName Name)
 {
-    if (!clip)
+    for (INT i = 0; i < Mesh->TagAliases.Num(); i++)
+        if (Name == Mesh->TagAliases(i))
+            return Mesh->TagNames(i);
+    return Name;
+}
+
+// The number of the bone with a name or a tag, or -1.
+INT USkeletalMeshInstance::MatchRefBone(FName Bone)
+{
+    USkeletalMesh *SkeletalMesh = (USkeletalMesh *)GetMesh();
+    INT Result = INDEX_NONE;
+    if (Bone != NAME_None) {
+        Bone = ResolveTag(SkeletalMesh, Bone);
+        for (INT i = 0; i < ((USkeletalMesh *)GetMesh())->RefSkeleton.Num(); i++) {
+            if (((USkeletalMesh *)GetMesh())->RefSkeleton(i).Name == Bone) {
+                Result = i;
+                break;
+            }
+        }
+    }
+    return Result;
+}
+
+void USkeletalMeshInstance::SetScale(FVector NewScale)
+{
+    USkeletalMesh *SkeletalMesh = (USkeletalMesh *)GetMesh();
+    SkeletalMesh->Scale = NewScale;
+    FLOAT MaxScale = Max(Abs(SkeletalMesh->Scale.X),
+                         Max(Abs(SkeletalMesh->Scale.Y), Abs(SkeletalMesh->Scale.Z)));
+    SkeletalMesh->LODStrength = MaxScale * SkeletalMesh->BoundingSphere.W * 0.0390625f;
+}
+
+// A slot scales one bone; the name None or the scale 1 frees it.
+UBOOL USkeletalMeshInstance::SetBoneScale(INT Slot, FLOAT Scale, FName BoneName)
+{
+    if (Slot < 0 || Slot > MAX_CONTROLLERS)
         return 0;
-    for (int i = 0; i < clip->group_count; i++) {
-        if (clip->groups[i] == group)
-            return 1;
+    if (Scalers.Num() <= Slot) {
+        do {
+            Scalers.AddZeroed();
+            Scalers(Scalers.Num() - 1).Bone = -1;
+        } while (Scalers.Num() <= Slot);
+        Scalers.Shrink();
+    }
+    if (Scale != 1.0f && BoneName != NAME_None) {
+        INT BoneIndex = MatchRefBone(BoneName);
+        if (BoneIndex >= 0) {
+            Scalers(Slot).Bone = BoneIndex;
+            Scalers(Slot).BoneName = BoneName;
+            Scalers(Slot).ScaleUniform = Scale;
+        }
+    } else {
+        Scalers(Slot).Bone = -1;
+        Scalers(Slot).BoneName = NAME_None;
+    }
+    return 1;
+}
+
+UBOOL USkeletalMeshInstance::SetBoneLocation(FName BoneName, const FVector &Trans, FLOAT Alpha,
+                                             FLOAT FadeIn, FLOAT FadeOut)
+{
+    if (BoneAdjustments.Num() >= MAX_CONTROLLERS)
+        return 0;
+    INT BoneIndex = MatchRefBone(BoneName);
+    if (BoneIndex >= 0) {
+        INT Index = INDEX_NONE;
+        for (INT j = 0; j < BoneAdjustments.Num(); j++) {
+            if (BoneAdjustments(j).BoneName == BoneName) {
+                Index = j;
+                break;
+            }
+        }
+        if (Index < 0) {
+            Index = BoneAdjustments.Num();
+            BoneAdjustments.Add();
+            BoneAdjustments(Index).BoneName = BoneName;
+            BoneAdjustments(Index).RotationAlpha = 0.f;
+            BoneAdjustments(Index).BoneIndex = BoneIndex;
+            BoneAdjustments(Index).bRotationFading = 0;
+        }
+        BoneAdjustments(Index).TranslationAlpha = Alpha;
+        BoneAdjustments(Index).TranslationFadeOut = FadeOut;
+        BoneAdjustments(Index).TranslationFadeIn = FadeIn;
+        BoneAdjustments(Index).bTranslationFading = BoneAdjustments(Index).TranslationFadeIn > 0.0f;
+        BoneAdjustments(Index).Trans = Trans;
+        return 1;
     }
     return 0;
 }
 
-typedef __int64 SQWORD;
-
-void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
-
-inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
+UBOOL USkeletalMeshInstance::SetBoneRotation(FName BoneName, const FRotator &Turn, INT Space,
+                                             FLOAT Alpha, FLOAT FadeIn, FLOAT FadeOut)
 {
-    FVector Temp;
-    ASMTransformVector(Coords, *this, Temp);
-    return Temp;
+    if (BoneAdjustments.Num() >= MAX_CONTROLLERS)
+        return 0;
+    INT BoneIndex = MatchRefBone(BoneName);
+    if (BoneIndex >= 0) {
+        INT Index = INDEX_NONE;
+        for (INT j = 0; j < BoneAdjustments.Num(); j++) {
+            if (BoneAdjustments(j).BoneName == BoneName) {
+                Index = j;
+                break;
+            }
+        }
+        if (Index < 0) {
+            Index = BoneAdjustments.Num();
+            BoneAdjustments.Add();
+            BoneAdjustments(Index).BoneName = BoneName;
+            BoneAdjustments(Index).TranslationAlpha = 0.f;
+            BoneAdjustments(Index).BoneIndex = BoneIndex;
+            BoneAdjustments(Index).bTranslationFading = 0;
+        }
+        BoneAdjustments(Index).Space = Space;
+        BoneAdjustments(Index).RotationAlpha = Alpha;
+        BoneAdjustments(Index).RotationFadeOut = FadeOut;
+        BoneAdjustments(Index).RotationFadeIn = FadeIn;
+        BoneAdjustments(Index).bRotationFading = BoneAdjustments(Index).RotationFadeIn > 0.0f;
+        BoneAdjustments(Index).Turn = Turn;
+        return 1;
+    }
+    return 0;
 }
 
-class AActor;
-
-// The mesh of the instance.
-class UnnamedMesh
+UBOOL USkeletalMeshInstance::SetBoneDirection(FName BoneName, const FRotator &Turn,
+                                              const FVector &Trans, FLOAT Alpha, INT Space)
 {
-public:
-    BYTE unk_0[0x28];
-    FBox BoundingBox;                               // 0x28
-};
+    if (BoneDirections.Num() >= MAX_CONTROLLERS)
+        return 0;
+    INT BoneIndex = MatchRefBone(BoneName);
+    if (BoneIndex >= 0) {
+        INT Index = INDEX_NONE;
+        for (INT j = 0; j < BoneDirections.Num(); j++) {
+            if (BoneDirections(j).BoneName == BoneName) {
+                Index = j;
+                break;
+            }
+        }
+        if (Index < 0) {
+            Index = BoneDirections.Num();
+            BoneDirections.Add();
+            BoneDirections(Index).BoneName = BoneName;
+            BoneDirections(Index).TranslationAlpha = 0.f;
+            BoneDirections(Index).BoneIndex = BoneIndex;
+        }
+        BoneDirections(Index).Space = Space;
+        BoneDirections(Index).RotationAlpha = Alpha;
+        BoneDirections(Index).TranslationAlpha = Alpha;
+        BoneDirections(Index).Turn = Turn;
+        BoneDirections(Index).Trans = Trans;
+        return 1;
+    }
+    return 0;
+}
 
-// The object at 0x100 of the instance.
-struct UnnamedOwner_100
+// Brings the bones up to date before somebody asks for one.
+void USkeletalMeshInstance::ForceBoneRefresh()
 {
-    BYTE unk_0[0x44];
-    INT Field44;
-};
+    AActor *Owner = GetActor();
+    if (Owner) {
+        INT VertexCount;
+        GetFrame(Owner, 0, 0, 0, VertexCount, GetFrame_Bones);
+    }
+}
 
-#pragma pack(push, 4)
-class USkeletalMeshInstance
-{
-public:
-    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0c();
-    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1c();
-    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2c();
-    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3c();
-    virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4c();
-    virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5c();
-    virtual FBox GetRenderBoundingBox(const AActor *Owner);                     // slot 24
-    virtual void V64(); virtual void V68(); virtual void V6c();
-    virtual void V70(); virtual void V74();
-    virtual AActor *GetActor();                                                 // slot 30
-    virtual void V7c();
-    virtual UnnamedMesh *GetMesh();                                             // slot 32
-    virtual void V84(); virtual void V88(); virtual void V8c();
-    virtual void V90(); virtual void V94(); virtual void V98(); virtual void V9c();
-    virtual void Va0(); virtual void Va4(); virtual void Va8(); virtual void Vac();
-    virtual void Vb0(); virtual void Vb4(); virtual void Vb8(); virtual void Vbc();
-    virtual void Vc0(); virtual void Vc4(); virtual void Vc8(); virtual void Vcc();
-    virtual void Vd0(); virtual void Vd4(); virtual void Vd8(); virtual void Vdc();
-    virtual void Ve0(); virtual void Ve4(); virtual void Ve8(); virtual void Vec();
-    virtual void Vf0(); virtual void Vf4(); virtual void Vf8(); virtual void Vfc();
-    virtual void V100(); virtual void V104();
-    virtual INT UpdateAnimation(AActor *Owner, INT A, INT B, INT C, INT *D, INT Mode);  // slot 66
-
-    BYTE unk_4[0x5c - 0x04];
-    SQWORD LastFrame;                               // 0x5c
-    BYTE unk_64[0xb4 - 0x64];
-    TArray<FCoords> CachedCoords;                   // 0xb4
-    FCoords MeshCoords;                             // 0xc0
-    BYTE unk_f0[0x100 - 0xf0];
-    UnnamedOwner_100 *Owner100;                     // 0x100
-    BYTE unk_104[0x178 - 0x104];
-    TArray<FCoords> SpaceBases;                     // 0x178
-    BYTE unk_184[0x188 - 0x184];
-    FVector Location188;                            // 0x188
-    FRotator Rotation194;                           // 0x194
-    FVector OldLocation1a0;                         // 0x1a0
-    BYTE unk_1ac[0x1e8 - 0x1ac];
-    INT Field1e8;                                   // 0x1e8
-    BYTE unk_1ec[0x1f0 - 0x1ec];
-    FCoords Coords1f0;                              // 0x1f0
-    BYTE unk_220[0x2b0 - 0x220];
-    FCoords Coords2b0;                              // 0x2b0
-
-    FCoords GetBoneCoords(DWORD BoneIdx, UBOOL bForce);
-    FRotator GetBoneRotation(DWORD BoneIdx, INT Unused);
-    FVector GetLocation188();
-    FRotator GetRotation194();
-    FVector ConsumeDelta();
-};
-#pragma pack(pop)
-
-FBox USkeletalMeshInstance::GetRenderBoundingBox(const AActor *Owner)
+FBox USkeletalMeshInstance::GetRenderBoundingBox(const AActor *InOwner)
 {
     return GetMesh()->BoundingBox;
 }
 
-// NEAR: 26 bytes differ, only the copy of the transformed
-// origin into Result (retail loads all three words before storing them).
-FCoords USkeletalMeshInstance::GetBoneCoords(DWORD BoneIdx, UBOOL bForce)
+// No caller's Space has an effect.
+FRotator USkeletalMeshInstance::GetBoneRotation(DWORD Bone, INT Space)
 {
-    AActor *Actor = GetActor();
-    if (!Actor)
-        return GMath.UnitCoords;
-    if (!SpaceBases.Num() || (LastFrame < GFrameCounter && bForce))
-        UpdateAnimation(Actor, 0, 0, 0, (INT *)&bForce, 2);
-    if (SpaceBases.Num() && BoneIdx < (DWORD)SpaceBases.Num())
-    {
-        FCoords Result = SpaceBases(BoneIdx).Transpose() * MeshCoords;
-        Result.Origin = SpaceBases(BoneIdx).Origin.TransformPointBy(MeshCoords);
-        return Result;
-    }
-    return GMath.UnitCoords;
-}
-
-// The callers pass a second argument, which the function does not read.
-FRotator USkeletalMeshInstance::GetBoneRotation(DWORD BoneIdx, INT Unused)
-{
-    if (!CachedCoords.Num() || LastFrame < GFrameCounter)
-    {
-        AActor *Actor = GetActor();
-        if (Actor)
-        {
-            INT Dummy;
-            UpdateAnimation(Actor, 0, 0, 0, &Dummy, 2);
+    if (!CachedCoords.Num() || LastFrame < GFrameCounter) {
+        AActor *Owner = GetActor();
+        if (Owner) {
+            INT VertexCount;
+            GetFrame(Owner, 0, 0, 0, VertexCount, GetFrame_Bones);
         }
     }
-    if (CachedCoords.Num() && BoneIdx < (DWORD)CachedCoords.Num())
-    {
-        FCoords T = CachedCoords(BoneIdx).Transpose();
-        FCoords M = T * MeshCoords;
-        FRotator R = M.OrthoRotation();
-        return R;
+    if (CachedCoords.Num() && Bone < (DWORD)CachedCoords.Num()) {
+        FCoords BoneCoords = CachedCoords(Bone).Transpose();
+        FCoords Coords = BoneCoords * MeshCoords;
+        FRotator Rotation = Coords.OrthoRotation();
+        return Rotation;
     }
     return FRotator(0, 0, 0);
 }
 
-FVector USkeletalMeshInstance::GetLocation188()
+// The places of the vertices of the finest level.
+void USkeletalMeshInstance::GetMeshVerts(AActor *InOwner, FVector *Out, INT Stride, INT &Count)
 {
-    if (Field1e8)
-    {
-        AActor *Actor = GetActor();
-        if (Actor)
-        {
-            INT Dummy;
-            UpdateAnimation(Actor, 0, 0, 0, &Dummy, 3);
+    USkeletalMesh *SkeletalMesh = (USkeletalMesh *)GetMesh();
+    if (SkeletalMesh->LODModels.Num()) {
+        TArray<FStreamVertex> Vertices;
+        Vertices.AddZeroed(SkeletalMesh->LODModels(0).NumVertices);
+        INT VertexCount = 0;
+        GetFrame(InOwner, 0, 0, 0, VertexCount, GetFrame_Positions);
+        Count = Min(Count, Vertices.Num());
+        CurrentLOD = 0;
+        SkinMeshVertices(SkeletalMesh, this, &Vertices(0), sizeof(FStreamVertex), VertexCount);
+        FVector *Dest = Out;
+        for (INT i = 0; i < Count; i++) {
+            *Dest = Vertices(i).Position;
+            Dest = (FVector *)((BYTE *)Dest + Stride);
         }
+    } else {
+        Count = 0;
     }
-    return Location188;
 }
 
-FRotator USkeletalMeshInstance::GetRotation194()
+// The place of each bone and the direction to its parent. The root is left out unless it is the
+// only bone. Returns the number of bones.
+INT USkeletalMeshInstance::GetBoneLines(AActor *InOwner, INT Space, TArray<FVector> &Lines)
 {
-    if (Field1e8)
-    {
-        AActor *Actor = GetActor();
-        if (Actor)
-        {
-            INT Dummy;
-            UpdateAnimation(Actor, 0, 0, 0, &Dummy, 3);
+    USkeletalMesh *SkeletalMesh = (USkeletalMesh *)GetMesh();
+    if (SkeletalMesh->LODModels.Num()) {
+        INT VertexCount = 0;
+        GetFrame(InOwner, 0, 0, 0, VertexCount, GetFrame_Positions);
+        INT NumBones = Min(SkeletalMesh->RefSkeleton.Num(), CachedCoords.Num());
+        INT First = 0;
+        if (NumBones > 1) {
+            NumBones--;
+            First = 1;
         }
+        Lines.Empty(NumBones * 2);
+        Lines.Add(NumBones * 2);
+        for (INT i = 0; i < NumBones; i++) {
+            Lines(i * 2) = CachedCoords(First + i).Origin;
+            INT Parent = SkeletalMesh->RefSkeleton(First + i).ParentIndex;
+            if (Parent != First + i) {
+                Lines(i * 2 + 1) = CachedCoords(Parent).Origin - CachedCoords(First + i).Origin;
+                Lines(i * 2 + 1).Normalize();
+            } else {
+                Lines(i * 2 + 1) = GMath_UnitX;
+            }
+        }
+        return NumBones;
     }
-    return Rotation194;
+    Lines.Empty();
+    return 0;
 }
 
-FVector USkeletalMeshInstance::ConsumeDelta()
+INT USkeletalMeshInstance::GetVertexCount()
 {
-    FVector Delta = Location188 - OldLocation1a0;
-    if (Owner100->Field44)
-    {
-        INT Yaw = Coords1f0.OrthoRotation().Yaw;
-        FRotator R;
-        R.Pitch = 0;
-        R.Yaw = Yaw - Coords2b0.OrthoRotation().Yaw;
-        R.Roll = 0;
-        FCoords C = GMath.UnitCoords * R;
-        C = GMath.UnitCoords * C;
-        C.Origin = GMath_Zero;
-        Delta = Delta.TransformVectorBy(C);
+    INT Level = CurrentLOD;
+    return ((USkeletalMesh *)GetMesh())->LODModels(Level).NumVertices;
+}
+
+void USkeletalMeshInstance::SkinVertices(FStreamVertex *Dest)
+{
+    SkinMeshVertices((USkeletalMesh *)GetMesh(), this, Dest, 0, (INT &)Dest);
+}
+
+// How far the root has turned since the last call. Without a root track the mirrored sequence
+// turns the other way, else the one that is not mirrored.
+FRotator USkeletalMeshInstance::ConsumeYawDelta()
+{
+    INT Delta = OldRootRotation.Yaw - RootRotation.Yaw;
+    OldRootRotation = RootRotation;
+    UMeshAnimation *Anim = AnimLinkups(Channels(0).MeshAnimIndex).Anim;
+    MotionChunk *Movement;
+    if (Anim && (Movement = Anim->GetMovement(Channels(0).AnimSequence)) != 0
+        && Movement->RootTrack.KeyPos.Num() == 0) {
+        if (Channels(0).bMirror)
+            Delta = -Delta;
+    } else if (!Channels(0).bMirror) {
+        Delta = -Delta;
     }
-    OldLocation1a0 = Location188;
-    return Delta;
+    FRotator Turn;
+    Turn.Roll = 0;
+    Turn.Pitch = 0;
+    Turn.Yaw = Delta;
+    return Turn;
 }
 
 // Scaffolding for the link, not part of the units.
 void Escape(void *);
 
-INT appRound(FLOAT F);
-FLOAT appAtan2(FLOAT Y, FLOAT X);
-FLOAT appSqrt(FLOAT F);
-void MulCoords(FCoords &A, const FCoords &B);
-
-// The functions below are defined for the link only.
-__declspec(noinline) FCoords FCoords::Transpose() const
+void Driver_SkeletalMeshInstance(USkeletalMeshInstance *Instance, AActor *Owner, FName Name,
+                                 FVector *Vectors, FRotator *Turns, INT First, INT Second,
+                                 TArray<FVector> &Lines, FLOAT Value)
 {
-    return FCoords
-    (
-        -Origin.TransformVectorBy(*this),
-        FVector(XAxis.X, YAxis.X, ZAxis.X),
-        FVector(XAxis.Y, YAxis.Y, ZAxis.Y),
-        FVector(XAxis.Z, YAxis.Z, ZAxis.Z)
-    );
-}
-
-__declspec(noinline) FCoords FCoords::operator*(const FCoords &C) const
-{
-    FCoords R(*this);
-    MulCoords(R, C);
-    return R;
-}
-
-__declspec(noinline) FRotator FCoords::OrthoRotation() const
-{
-    FRotator R;
-    R.Pitch = appRound(appAtan2(XAxis.Z, appSqrt(XAxis.X * XAxis.X + XAxis.Y * XAxis.Y)) * 10430.378f);
-    R.Yaw = appRound(appAtan2(XAxis.Y, XAxis.X) * 10430.378f);
-    R.Roll = appRound(appAtan2(YAxis.Z, ZAxis.Z) * 10430.378f);
-    return R;
-}
-
-#pragma inline_depth(0)
-
-typedef FBox (USkeletalMeshInstance::*BoxMethod)(const AActor *);
-typedef FCoords (USkeletalMeshInstance::*CoordsMethod)(DWORD, UBOOL);
-
-void Driver_b7b10(USkeletalMeshInstance *M, FBox *Out)
-{
-    BoxMethod F = &USkeletalMeshInstance::GetRenderBoundingBox;
-    Escape(&F);
-    *Out = (M->*F)(0);
-}
-
-void Driver_b7b50(USkeletalMeshInstance *M, FCoords *Out, DWORD I, UBOOL B)
-{
+    Escape(&GMalloc);
     Escape(&GMath);
+    Escape((void *)&GMath_UnitX);
     Escape(&GFrameCounter);
-    CoordsMethod F = &USkeletalMeshInstance::GetBoneCoords;
-    Escape(&F);
-    Escape(&(M->*F)(I, B));
-}
-
-void Driver_b7c50(USkeletalMeshInstance *M, FRotator *Out, DWORD I)
-{
-    Escape(&GFrameCounter);
-    *Out = M->GetBoneRotation(I, 0);
-}
-
-void Driver_b7d30(USkeletalMeshInstance *M, FVector *Out)
-{
-    *Out = M->GetLocation188();
-}
-
-USkeletalMeshInstance *UnnamedFindInstance();
-void Driver_b7d80(FRotator *Out)
-{
-    *Out = UnnamedFindInstance()->GetRotation194();
-}
-
-void Driver_b7dd0(USkeletalMeshInstance *M, FVector *Out)
-{
-    Escape(&GMath);
-    Escape((void *)&GMath_Zero);
-    *Out = M->ConsumeDelta();
+    INT (USkeletalMeshInstance::*Match)(FName) = &USkeletalMeshInstance::MatchRefBone;
+    Escape(&Match);
+    Turns[0] = Instance->GetBoneRotation(First, 0);
+    Turns[1] = Instance->GetBoneRotation(Second, 0);
+    Turns[2] = Instance->ConsumeYawDelta();
+    Turns[3] = Instance->ConsumeYawDelta();
+    Instance->SetBoneScale(First, Value, Name);
+    Instance->SetBoneScale(Second, Value, Name);
+    Instance->SetBoneLocation(Name, Vectors[0], Value, Value, Value);
+    Instance->SetBoneLocation(Name, Vectors[1], Value, Value, Value);
+    Instance->SetBoneRotation(Name, Turns[0], First, Value, Value, Value);
+    Instance->SetBoneRotation(Name, Turns[1], First, Value, Value, Value);
+    Instance->SetBoneDirection(Name, Turns[0], Vectors[0], Value, First);
+    Instance->SetBoneDirection(Name, Turns[1], Vectors[1], Value, First);
+    Instance->USkeletalMeshInstance::GetMeshVerts(Owner, Vectors, First, Second);
+    Instance->USkeletalMeshInstance::GetMeshVerts(Owner, Vectors, Second, First);
+    Instance->GetBoneLines(Owner, 0, Lines);
+    Instance->GetBoneLines(Owner, 1, Lines);
 }

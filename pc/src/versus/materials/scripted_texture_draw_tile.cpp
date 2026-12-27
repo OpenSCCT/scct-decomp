@@ -10,25 +10,10 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "material.h"
+#include "../canvas/canvas_util.h"
+#include "../core/array_new.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *Result
-
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &TheStack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_FLOAT(v) FLOAT v = 0.f; Stack.Step(Stack.Object, &v);
 #define P_GET_OBJECT(cls, v) cls *v = 0; Stack.Step(Stack.Object, &v);
@@ -45,13 +30,6 @@ struct UnnamedClient_e69d0
     FRenderInterface *RI;
 };
 
-struct FCanvasVertex
-{
-    FLOAT X, Y, Z;
-    FColor Color;
-    FLOAT U, V;
-};
-
 struct FCanvasVertexArray
 {
     FCanvasVertex *Data;
@@ -60,27 +38,6 @@ struct FCanvasVertexArray
     INT Add(INT Count, INT ElementSize);
     FCanvasVertexArray();
     ~FCanvasVertexArray();
-};
-
-class FCanvasUtil
-{
-public:
-    void *VfTable;
-    INT CurrentType;              // 0x04
-    UMaterial *CurrentMaterial;   // 0x08
-    BYTE Head[0x88];
-    void Flush();
-    void PutVertex(FLOAT X, FLOAT Y, FLOAT Z, FColor C, FLOAT U, FLOAT V)
-    {
-        FCanvasVertex *P = &Vertices.Data[Vertices.Add(1, sizeof(FCanvasVertex))];
-        if (P) { P->X = X; P->Y = Y; P->Z = Z; P->Color = C; P->U = U; P->V = V; }
-    }
-    FCanvasVertexArray Vertices;  // 0x94
-    BYTE Tail[0x8];
-    FCanvasUtil(FRenderTarget *InRenderTarget, FRenderInterface *InRI);
-    ~FCanvasUtil();
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1,
-                  FLOAT U2, FLOAT V2, FLOAT Z, UMaterial *Material, FColor Color);
 };
 
 class UScriptedTexture : public UObject
@@ -112,30 +69,25 @@ void UScriptedTexture::execDrawTile(FFrame &Stack, RESULT_DECL)
 // Scaffolding for the link, not part of the unit: stand-in bodies for the
 // LTCG callees (retail 0x131ad0 ctor, 0x131f50 DrawTile, 0x131c00 dtor) so the
 // linker picks retail's custom conventions at the call sites.
-void ExtInit(void *, FRenderTarget *, FRenderInterface *);
-void ExtFlush(void *);
-__declspec(noinline) FCanvasUtil::FCanvasUtil(FRenderTarget *InRenderTarget, FRenderInterface *InRI) { ExtInit(this, InRenderTarget, InRI); }
-__declspec(noinline) FCanvasUtil::~FCanvasUtil() { ExtFlush(this); }
-
 __declspec(noinline) void FCanvasUtil::DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1,
-                  FLOAT U2, FLOAT V2, FLOAT Z, UMaterial *Material, FColor Color)
+                  FLOAT U2, FLOAT V2, FLOAT Z, UMaterial *InMaterial, FColor Color)
 {
-    if (CurrentType != 0 || CurrentMaterial != Material || Vertices.ArrayNum + 6 > 0x552)
+    if (PrimitiveType != 0 || Material != InMaterial || Vertices.ArrayNum + 6 > 0x552)
     {
         Flush();
-        CurrentType = 0;
-        CurrentMaterial = Material;
+        PrimitiveType = 0;
+        Material = InMaterial;
     }
     INT USize, VSize;
-    if (Material) { USize = Material->MaterialUSize(); VSize = Material->MaterialVSize(); }
+    if (InMaterial) { USize = InMaterial->MaterialUSize(); VSize = InMaterial->MaterialVSize(); }
     else { USize = 1; VSize = 1; }
     FLOAT UScale = 1.f / USize, VScale = 1.f / VSize;
-    PutVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
-    PutVertex(X2, Y1, Z, Color, U2 * UScale, V1 * VScale);
-    PutVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
-    PutVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
-    PutVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
-    PutVertex(X1, Y2, Z, Color, U1 * UScale, V2 * VScale);
+    new (Vertices) FCanvasVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
+    new (Vertices) FCanvasVertex(X2, Y1, Z, Color, U2 * UScale, V1 * VScale);
+    new (Vertices) FCanvasVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
+    new (Vertices) FCanvasVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
+    new (Vertices) FCanvasVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
+    new (Vertices) FCanvasVertex(X1, Y2, Z, Color, U1 * UScale, V2 * VScale);
 }
 void Escape(void *);
 void Driver_e69d0(UScriptedTexture *T, FFrame *S, void *R)

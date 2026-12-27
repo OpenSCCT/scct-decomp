@@ -3,21 +3,12 @@
 #include "struct_linking.h"
 #include "../classes/object_globals.h"
 #include "object_flags.h"
+#include "package.h"
 
 enum {
     CLASS_Abstract = 0x1,
     CLASS_Transient = 0x8,
     CLASS_PerObjectConfig = 0x400
-};
-
-// The packages' class.
-class UPackage : public UObject {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
 FName MakeUniqueObjectName(UObject *Outer, UClass *Class);
@@ -126,4 +117,24 @@ UObject *UObject::StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FN
 void *operator new(unsigned int, UObject *Outer, UClass *Class)
 {
     return UObject::StaticAllocateObject(Class, Outer, NAME_None, 0, 0, GNull, 0, 0);
+}
+
+// The body follows the unit object-add-object. Never a unit of its own; its one retail caller is
+// StaticAllocateObject.
+
+// UObject::AddObject
+__declspec(noinline) void UObject::AddObject(INT InIndex)
+{
+    if (InIndex == -1) {
+        if (GObjAvailable.Num()) {
+            InIndex = GObjAvailable(GObjAvailable.Num() - 1);
+            GObjAvailable.FArray::Remove(GObjAvailable.Num() - 1, 1, sizeof(INT));
+        } else
+            InIndex = GObjObjects.Add();
+    }
+    GObjObjects(InIndex) = this;
+    Index = InIndex;
+    INT Bin = GetObjectHash(Name);
+    HashNext = GObjHash[Bin];
+    GObjHash[Bin] = this;
 }

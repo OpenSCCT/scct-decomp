@@ -6,6 +6,7 @@
 #include "../core/memory_allocator.h"
 #include "field.h"
 #include "../core/containers.h"
+#include "uclass.h"
 
 template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
 {
@@ -13,9 +14,6 @@ template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
     (*this)(Index) = Item;
     return Index;
 }
-
-class UClass;
-class UClass : public UField {};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

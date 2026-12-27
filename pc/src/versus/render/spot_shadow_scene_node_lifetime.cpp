@@ -17,7 +17,10 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 #include "../actor/actor_types.h"
+#include "../actor/actor.h"
+#include "../actor/info.h"
 
 #define NULL 0
 
@@ -68,17 +71,6 @@ struct UnnamedViewSource_116f00
     BYTE unk_0[0x120];
     FMatrix WorldToCamera;                                         // +0x120
     FMatrix CameraToScreen;                                        // +0x160
-};
-
-class AActor
-{
-public:
-    BYTE unk_0[0x80];
-    FVector Location;                                              // +0x80
-    BYTE unk_8c[0x130 - 0x8c];
-    UnnamedViewSource_116f00 *ViewSource;                          // +0x130
-    BYTE unk_134[0x1a0 - 0x134];
-    AZoneInfo *Region;                                             // +0x1a0 (Region.Zone)
 };
 
 class UViewport
@@ -147,12 +139,12 @@ UnnamedSceneNode_116f00::UnnamedSceneNode_116f00(UViewport *InViewport, FRenderT
                                                  AActor *InActor, void *InContext, UBOOL bFlip)
     : FSceneNode(InViewport, InRenderTarget), Context(InContext), SourceActor(InActor)
 {
-    Model->PointRegion(InActor->Region, InActor->Location);
+    Model->PointRegion(InActor->Level, InActor->Location);
     ViewOrigin = InActor->Location;
     ViewActor = InActor;
-    ViewZone = Viewport->Precaching ? 0 : Model->PointRegion(InActor->Region, ViewOrigin).ZoneNumber;
+    ViewZone = Viewport->Precaching ? 0 : Model->PointRegion(InActor->Level, ViewOrigin).ZoneNumber;
 
-    UnnamedViewSource_116f00 *Source = InActor->ViewSource;
+    UnnamedViewSource_116f00 *Source = (UnnamedViewSource_116f00 *)InActor->LightRenderData;
     WorldToCamera = Source->WorldToCamera;
     CameraToWorld = WorldToCamera.Inverse();
     CameraToScreen = Source->CameraToScreen;
@@ -239,11 +231,11 @@ __declspec(noinline) FMatrix FMatrix::Inverse() const throw()
     FLOAT Det = Determinant();
 
     if (Det == 0.0f)
-        return FMatrix::Identity;
+        return GIdentityMatrix;
     // Scaffolding only: the integer remainder occupies EAX/EDX across the
     // Determinant call, as retail's register use does.
     if (*(const INT *)&Det % 7 == 3)
-        return FMatrix::Identity;
+        return GIdentityMatrix;
 
     FLOAT RDet = 1.0f / Det;
 
@@ -363,6 +355,6 @@ __declspec(noinline) FLOAT FMatrix::Determinant() const throw()
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_116f00(void *Mem, UViewport *V, FRenderTarget *RT, AActor *A, void *C, UBOOL F)
 {
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     new (Mem) UnnamedSceneNode_116f00(V, RT, A, C, F);
 }

@@ -6,6 +6,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "gui_core.h"
+#include "../script/frame.h"
 
 // Work item 0120 (vwork4): Versus RVA 0x155e30-0x155f17, 1 function, 231 bytes.
 //   0x155e30 UGUIController::execLaunchURL
@@ -20,7 +21,6 @@
 #define FILE_SHARE_READ       1
 #define CREATE_NEW            1
 #define FILE_ATTRIBUTE_NORMAL 0x80
-#define RESULT_DECL           void *const Result
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall CloseHandle(HANDLE hObject);
@@ -38,25 +38,6 @@ inline void operator delete[](void *Ptr)
 {
     GMalloc->Free(Ptr);
 }
-
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH       Stack.Code++

@@ -46,10 +46,17 @@ void UGUIListBase::delegateOnDrawItem(UCanvas *Canvas, INT Item, FLOAT X, FLOAT 
     ProcessDelegate(GUI_OnDrawItem, &__OnDrawItem__Delegate, &Parms, 0);
 }
 
+// UGUIController::HasMouseMoved in line. The sources that this one is linked with define the member
+// on its own.
+static inline UBOOL HasMouseMoved(const UGUIController *Controller)
+{
+    return Controller->MouseX != Controller->LastMouseX || Controller->MouseY != Controller->LastMouseY;
+}
+
 void UGUIMultiColumnList::Draw(UCanvas *Canvas)
 {
-    if (bHotTrack && Controller->HasMouseMoved()
-        && PerformInBounds(Controller->MouseX, Controller->MouseY)) {
+    if (bHotTrack && HasMouseMoved(Controller)
+        && PerformHitTest(Controller->MouseX, Controller->MouseY)) {
         Index = Top + (INT)floor((Controller->MouseY - ClientBounds[1]) / ItemHeight);
         if (Index >= ItemCount)
             Index = ItemCount - 1;

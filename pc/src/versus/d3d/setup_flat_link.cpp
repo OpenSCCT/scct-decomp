@@ -26,7 +26,7 @@ void __stdcall SetFlatStage(FD3DSetup50 *Setup, FD3DRenderInterface *RI, UMateri
         RI->CurrentState->Passes[0]->Stages[Stage].AlphaOp = D3DTOP_SELECTARG2;
     } else {
         RI->CurrentState->Passes[0]->Stages[Stage].Texture = RI->CacheTexture(
-            RI->LockedViewport->Actor->Level->DefaultTexture->Get(RI->LockedViewport->CurrentTime,
+            RI->LockedViewport->Actor->Level->pWhiteDotTexture->Get(RI->LockedViewport->CurrentTime,
             RI->LockedViewport)->GetRenderInterface());
     }
     RI->CurrentState->Passes[0]->StagesUsed = Stage + 1;

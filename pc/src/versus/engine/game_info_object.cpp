@@ -7,77 +7,15 @@
 #include "../object/object_destroy.h"
 #include "../core/string_no_init.h"
 #include "../actor/actor_types.h"
-
-// Engine.Actor. The names of the members the constructor sets are open.
-class AActor : public UObject {
-public:
-    AActor();
-    virtual ~AActor();
-
-    BYTE unk_28[0xc8 - 0x28];
-    FLOAT unk_c8;
-    BYTE unk_cc[0xd4 - 0xcc];
-    INT unk_d4;
-    BYTE unk_d8[0x10c - 0xd8];
-    FActorNetChannel unk_10c[4];
-    BYTE unk_12c[0x2e8 - 0x12c];
-    BITFIELD unk_2e8 : 1;
-    BYTE unk_2ec[0x2f8 - 0x2ec];
-};
+#include "../actor/game_info.h"
 
 // AActor::AActor
-AActor::AActor() : unk_c8(1.f), unk_d4(0)
+AActor::AActor()
 {
-    unk_2e8 = 0;
+    OctreeBox.Min.X = 1.f;
+    OctreeBox.Max.X = 0;
+    bMustInitNetChannels = 0;
 }
-
-// Engine.Info
-class AInfo : public AActor {
-public:
-    AInfo() {}
-    virtual ~AInfo();
-};
-
-// Engine.GameInfo.VoiceChatterInfo. The script structure ends after Id; the executable destroys
-// an array of 12-byte elements.
-struct FVoiceChatterInfo {
-    UObject *Controller;
-    BYTE     Id;
-    BYTE     unk_8[0x4];
-};
-
-// Engine.GameInfo
-class AGameInfo : public AInfo {
-public:
-    AGameInfo() {}
-    virtual ~AGameInfo();
-    static void InternalConstructor(void *Storage);
-
-    BYTE                            unk_2f8[0x314 - 0x2f8];
-    FStringNoInit                   BotMenuType;
-    FStringNoInit                   RulesMenuType;
-    FStringNoInit                   SettingsMenuType;
-    FStringNoInit                   GameUMenuType;
-    FStringNoInit                   MultiplayerUMenuType;
-    FStringNoInit                   GameOptionsMenuType;
-    FStringNoInit                   MapPrefix;
-    FStringNoInit                   BeaconName;
-    INT                             MaxSpectators;
-    INT                             NumSpectators;
-    INT                             MaxPlayers;
-    INT                             NumPlayers;
-    INT                             CurrentID;
-    FStringNoInit                   DefaultPlayerName;
-    FStringNoInit                   GameName;
-    BYTE                            unk_3a0[0x3d4 - 0x3a0];
-    TArrayNoInit<FVoiceChatterInfo> VoiceChatters;
-    UObject                        *SecurityClass;
-    FStringNoInit                   ScreenShotName;
-    FStringNoInit                   DecoTextName;
-    FStringNoInit                   Acronym;
-    FStringNoInit                   GIPropsDisplayText[11];
-    FStringNoInit                   GIPropsExtras[2];
-};
 
 // AGameInfo::~AGameInfo
 AGameInfo::~AGameInfo()

@@ -1,6 +1,7 @@
 // image.cpp -- finds the engine texture of an image of a Magma page
 //
 // Class and member names of the Magma library are invented; they follow their roles.
+
 #include "../../build.h"
 #include "interface_text.h"
 #include "image_load.h"
@@ -300,3 +301,33 @@ FLOAT Driver_152560(INT Width, INT Height)
 }
 
 #pragma inline_depth()
+
+// The link reads the functions below as context. Other sources record them.
+
+template <class T> inline T Min(const T A, const T B) { return (A < B) ? A : B; }
+
+// a packed color with its three components scaled
+__declspec(noinline) FColor ScalePackedColor(DWORD Color, FLOAT Scale)
+{
+    INT R = (INT)Min((FLOAT)(Color & 0xFF) * Scale, 255.0f);
+    INT G = (INT)Min((FLOAT)((Color >> 8) & 0xFF) * Scale, 255.0f);
+    INT B = (INT)Min((FLOAT)((Color >> 16) & 0xFF) * Scale, 255.0f);
+    BYTE A = (BYTE)(Color >> 24);
+    return FColor((BYTE)R, (BYTE)G, (BYTE)B, A);
+}
+
+// the product of two colors
+__declspec(noinline) FMagmaColor FMagmaColor::operator*(const FMagmaColor &Other) const
+{
+    return FMagmaColor(B * Other.B, G * Other.G, R * Other.R, A * Other.A);
+}
+
+// FMagmaImage::SetMaterial
+__declspec(noinline) void FMagmaImage::SetMaterial(UMaterial *InMaterial)
+{
+    Material = InMaterial;
+    if (InMaterial)
+        Region = MgmImageRegion(0, Material->MaterialUSize(), 0, Material->MaterialVSize());
+    else
+        Region = MgmImageRegion(0, 0, 0, 0);
+}

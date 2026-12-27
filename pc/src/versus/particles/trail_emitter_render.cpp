@@ -3,13 +3,13 @@
 #include "trail_emitter_render_types.h"
 #include "../object/cache_ids.h"
 
-inline unsigned __int64 MakeCacheId(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
+inline unsigned __int64 MakeCacheID(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
 
 // The index buffer of one emitter's trails
 FTrailIndexBuffer::FTrailIndexBuffer(UTrailEmitter *InEmitter, INT InNumIndices)
     : Emitter(InEmitter), NumIndices(InNumIndices)
 {
-    CacheId = MakeCacheId(0xe2);
+    CacheId = MakeCacheID(CID_RenderIndices);
 }
 
 // UTrailEmitter::RenderParticles

@@ -8,24 +8,17 @@
 #include "../core/name.h"
 #include "../math/fast_math_tables.h"
 #include "object.h"
+#include "uclass.h"
+#include "package.h"
+#include "property_types.h"
+#include "ufunction.h"
 
-
-typedef void (UObject::*StaticConstructorType)();
-
-class UClass
-{
-public:
-    UClass(ENativeConstructor, DWORD InSize, DWORD InClassFlags, UClass *InBaseClass, UClass *InWithinClass,
-           FGuid InGuid, FName InNameString, FName InPackageName, FName InClassConfigName, DWORD InFlags,
-           void (*InClassConstructor)(void *), StaticConstructorType InClassStaticConstructor);
-    BYTE unk_0[0x118];
-};
 
 #define RF_Native_Flags 0x4084004
 
 // Each native class: its static UClass, its InternalConstructor (placement
 // new helper) and, where it has its own, a StaticConstructor.
-#define DECLARE_NATIVE(TClass, TSuper) \
+#define DECLARE_REGISTERED(TClass, TSuper) \
     class TClass : public TSuper \
     { \
     public: \
@@ -35,41 +28,21 @@ public:
     };
 
 // Classes whose names are not supported by the evidence keep neutral names.
-DECLARE_NATIVE(UExporter, UObject)
-DECLARE_NATIVE(UField, UObject)
-DECLARE_NATIVE(UStruct, UField)
-DECLARE_NATIVE(UConst, UField)
-DECLARE_NATIVE(UnnamedClass_10cc83e0, UObject)
-DECLARE_NATIVE(UTextBuffer, UObject)
-DECLARE_NATIVE(UEnum, UField)
-DECLARE_NATIVE(ULinker, UObject)
-DECLARE_NATIVE(ULinkerLoad, ULinker)
-DECLARE_NATIVE(ULinkerSave, ULinker)
-DECLARE_NATIVE(USubsystem, UObject)
-DECLARE_NATIVE(UnnamedClass_10cca680, UObject)
-DECLARE_NATIVE(UPackage, UObject)
-DECLARE_NATIVE(UFactory, UObject)
-DECLARE_NATIVE(UTextBufferFactory, UFactory)
-DECLARE_NATIVE(UnnamedClass_10cca9c8, UObject)
-DECLARE_NATIVE(UProperty, UField)
-DECLARE_NATIVE(UByteProperty, UProperty)
-DECLARE_NATIVE(UIntProperty, UProperty)
-DECLARE_NATIVE(UnnamedProperty_10cc8958, UProperty)
-DECLARE_NATIVE(UBoolProperty, UProperty)
-DECLARE_NATIVE(UFloatProperty, UProperty)
-DECLARE_NATIVE(UObjectProperty, UProperty)
-DECLARE_NATIVE(UClassProperty, UObjectProperty)
-DECLARE_NATIVE(UNameProperty, UProperty)
-DECLARE_NATIVE(UStrProperty, UProperty)
-DECLARE_NATIVE(UFixedArrayProperty, UProperty)
-DECLARE_NATIVE(UArrayProperty, UProperty)
-DECLARE_NATIVE(UMapProperty, UProperty)
-DECLARE_NATIVE(UStructProperty, UProperty)
-DECLARE_NATIVE(USystem, USubsystem)
-DECLARE_NATIVE(UState, UStruct)
-DECLARE_NATIVE(UClassClass, UState)          // the UClass class itself
-DECLARE_NATIVE(UFunction, UStruct)
-DECLARE_NATIVE(UObjectExporterT3D, UExporter)
+DECLARE_REGISTERED(UExporter, UObject)
+DECLARE_REGISTERED(UConst, UField)
+DECLARE_REGISTERED(UnnamedClass_10cc83e0, UObject)
+DECLARE_REGISTERED(UTextBuffer, UObject)
+DECLARE_REGISTERED(UEnum, UField)
+DECLARE_REGISTERED(ULinker, UObject)
+DECLARE_REGISTERED(ULinkerLoad, ULinker)
+DECLARE_REGISTERED(ULinkerSave, ULinker)
+DECLARE_REGISTERED(USubsystem, UObject)
+DECLARE_REGISTERED(UnnamedClass_10cca680, UObject)
+DECLARE_REGISTERED(UFactory, UObject)
+DECLARE_REGISTERED(UTextBufferFactory, UFactory)
+DECLARE_REGISTERED(UnnamedClass_10cca9c8, UObject)
+DECLARE_REGISTERED(USystem, USubsystem)
+DECLARE_REGISTERED(UObjectExporterT3D, UExporter)
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -78,7 +51,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 // (called at 0xad8b next to the other packages' registrants). Sizes are the
 // retail sizeof values.
 #define IMPLEMENT_NATIVE(TClass, Size, Flags, TBase, TWithin, Name, TStatic) \
-    new(&TClass::PrivateStaticClass) UClass(EC_NativeConstructor, Size, Flags, \
+    ::new(&TClass::PrivateStaticClass) UClass(EC_NativeConstructor, Size, Flags, \
         &TBase::PrivateStaticClass, &TWithin::PrivateStaticClass, FGuid(0, 0, 0, 0), \
         Name, NAME_Core, TClass::StaticConfigName(), RF_Native_Flags, TClass::InternalConstructor, \
         (StaticConstructorType)&TStatic::StaticConstructor);
@@ -106,7 +79,7 @@ void RegisterCoreClasses_3f530()
     IMPLEMENT_NATIVE(UProperty,               0x58,  0x8001,  UField,           UField,    NAME_Property,          UObject)
     IMPLEMENT_NATIVE(UByteProperty,           0x5c,  0x8000,  UProperty,        UField,    NAME_ByteProperty,      UObject)
     IMPLEMENT_NATIVE(UIntProperty,            0x58,  0x8000,  UProperty,        UField,    NAME_IntProperty,       UObject)
-    IMPLEMENT_NATIVE(UnnamedProperty_10cc8958,0x5c,  0x8000,  UProperty,        UField,    NAME_DelegateProperty,         UObject)
+    IMPLEMENT_NATIVE(UDelegateProperty,0x5c,  0x8000,  UProperty,        UField,    NAME_DelegateProperty,         UObject)
     IMPLEMENT_NATIVE(UBoolProperty,           0x5c,  0x28000, UProperty,        UField,    NAME_BoolProperty,      UObject)
     IMPLEMENT_NATIVE(UFloatProperty,          0x58,  0x8000,  UProperty,        UField,    NAME_FloatProperty,     UObject)
     IMPLEMENT_NATIVE(UObjectProperty,         0x5c,  0x18000, UProperty,        UField,    NAME_ObjectProperty,    UObject)
@@ -121,7 +94,7 @@ void RegisterCoreClasses_3f530()
     IMPLEMENT_NATIVE(UStruct,                 0x68,  0x0,     UField,           UObject,   NAME_Struct,            UObject)
     IMPLEMENT_NATIVE(UField,                  0x30,  0x1,     UObject,          UObject,   NAME_Field,             UObject)
     IMPLEMENT_NATIVE(UState,                  0x88,  0x40000, UStruct,          UObject,   NAME_State,             UObject)
-    IMPLEMENT_NATIVE(UClassClass,             0x114, 0x0,     UState,           UPackage,  NAME_Class,             UObject)
+    IMPLEMENT_NATIVE(UClass,             0x114, 0x0,     UState,           UPackage,  NAME_Class,             UObject)
     IMPLEMENT_NATIVE(UFunction,               0x7c,  0x80000, UStruct,          UState,    NAME_Function,          UObject)
     IMPLEMENT_NATIVE(UObjectExporterT3D,      0x40,  0x0,     UExporter,        UObject,   NAME_ObjectExporterT3D, UObjectExporterT3D)
     IMPLEMENT_NATIVE(UFactory,                0x68,  0x1,     UObject,          UObject,   NAME_Factory,           UFactory)

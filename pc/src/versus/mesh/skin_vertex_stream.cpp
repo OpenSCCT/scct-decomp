@@ -1,53 +1,49 @@
-// skin_vertex_stream.cpp -- the constructor of a skinned mesh's vertex buffer
-// The class is not identified. Its vtable is at 0x10c0a020; the skeletal mesh instance and the
-// skeletal mesh's model at each level of detail hold one.
-#include "../level/primitive_construction.h"
+// skin_vertex_stream.cpp -- FSkinVertexStream, the vertices of a skinned mesh for the renderer
+#include "skeletal_mesh.h"
+#include "../core/array_free.h"
 #include "../object/cache_ids.h"
 
-// The next cache identifier; each cached resource takes one.
+void appMemcpy(void *Dest, const void *Src, INT Count);
 
-inline unsigned __int64 MakeCacheId(DWORD Kind)
-{
-    return GCacheIdCounter++ * 0x100 + Kind;
-}
-
-// The engine packs its structures to four bytes.
-#pragma pack(push, 4)
-
-class FVertexStream_c0a020 {
-public:
-    FVertexStream_c0a020();
-    virtual void VirtualSlot0();
-
-    INT unk_4;
-    INT unk_8;
-    unsigned __int64 CacheId;
-    INT Revision;
-    INT unk_18;
-    INT unk_1c;
-    TArray<FElement_20> Vertices;
-};
-
-#pragma pack(pop)
-
-// FVertexStream_c0a020::FVertexStream_c0a020
-FVertexStream_c0a020::FVertexStream_c0a020()
+FSkinVertexStream::FSkinVertexStream()
 {
     unk_4 = 0;
-    unk_8 = 0;
-    CacheId = MakeCacheId(0xe1);
+    Instance = 0;
+    CacheId = MakeCacheID(CID_RenderVertices);
     Revision = 1;
     unk_18 = 0;
-    unk_1c = 0;
+    bSkinOnDemand = 0;
 }
 
-// Scaffolding for the link, not part of the unit.
-void Driver_VertexStream(void *Storage)
+void FSkinVertexStream::GetStreamData(void *Dest)
 {
-    new ((EInternal *)Storage) FVertexStream_c0a020;
+    if (bSkinOnDemand && Instance)
+        Instance->SkinVertices((FStreamVertex *)Dest);
+    else
+        appMemcpy(Dest, Vertices.Data, Vertices.Num() * sizeof(FStreamVertex));
 }
-void Driver_VertexStreamAgain(void **Storage)
+
+void FSkinVertexStream::GetRawStreamData(void **Dest, INT FirstVertex)
 {
-    new ((EInternal *)Storage[0]) FVertexStream_c0a020;
-    new ((EInternal *)Storage[1]) FVertexStream_c0a020;
+    if (bSkinOnDemand)
+        *Dest = 0;
+    else
+        *Dest = &Vertices(FirstVertex);
+}
+
+INT FSkinVertexStream::GetSize()
+{
+    if (bSkinOnDemand)
+        return Instance->GetVertexCount() * sizeof(FStreamVertex);
+    return Vertices.Num() * sizeof(FStreamVertex);
+}
+
+// Scaffolding for the link, not part of the units.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
+
+void Driver_SkinVertexStream(void **Storage)
+{
+    new (Storage[0]) FSkinVertexStream;
+    new (Storage[1]) FSkinVertexStream;
+    new (Storage[2]) FSkinVertexStream;
 }

@@ -6,22 +6,23 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../mesh/mesh_animation_data.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
-class FRenderResource {
+// A stream of skinned vertices. Its GetCacheId also stands in the tables of FSolidColorTexture and
+// of the index buffer of the trail emitter, whose ids are at the same offset.
+class FSkinVertexStream {
 public:
-    QWORD UnkFunc_109a51b0();
+    QWORD GetCacheId();
 
     BYTE unk_0[0xc];
     QWORD CacheId;
 };
 
-// The methods fill slots 1 and 2 of several streams' vtables, among them 0x10c03560.
-class FRenderResource_c03560 {
+// The methods fill slots 1 and 2 of several streams' vtables, among them 0x10c0b340.
+class FRainVertexStream {
 public:
     INT GetRevision();
     INT GetStride();
@@ -38,7 +39,7 @@ public:
     INT ArrayMax;
 };
 
-class UVertexStream_c09840 {
+class UVertexBuffer {
 public:
     INT GetSize();
 
@@ -62,7 +63,7 @@ public:
     FVertexArray Vertices;
 };
 
-class UVertexStream_c096c8 {
+class UVertexStreamVECTOR {
 public:
     INT GetSize();
 
@@ -92,26 +93,26 @@ void *UNullRenderDevice::UnkFunc_1099eb70()
     return &unk_f0;
 }
 
-// FRenderResource_c03560::GetRevision (slot 1)
-INT FRenderResource_c03560::GetRevision()
+// FRainVertexStream::GetRevision (slot 1)
+INT FRainVertexStream::GetRevision()
 {
     return Revision;
 }
 
-// FRenderResource_c03560::GetStride (slot 2)
-INT FRenderResource_c03560::GetStride()
+// FRainVertexStream::GetStride (slot 2)
+INT FRainVertexStream::GetStride()
 {
     return 0x18;
 }
 
-// FRenderResource::UnkFunc_109a51b0 (slot 0) returns the identifier the caches know it by.
-QWORD FRenderResource::UnkFunc_109a51b0()
+// FSkinVertexStream::GetCacheId (slot 0) returns the identifier the caches know it by.
+QWORD FSkinVertexStream::GetCacheId()
 {
     return CacheId;
 }
 
-// UVertexStream_c09840::GetSize (slot 23)
-INT UVertexStream_c09840::GetSize()
+// UVertexBuffer::GetSize (slot 23)
+INT UVertexBuffer::GetSize()
 {
     return Vertices.ArrayNum * 0x2c;
 }
@@ -128,8 +129,8 @@ INT UVertexStream_c09780::GetSize()
     return Vertices.ArrayNum * 8;
 }
 
-// UVertexStream_c096c8::GetSize
-INT UVertexStream_c096c8::GetSize()
+// UVertexStreamVECTOR::GetSize
+INT UVertexStreamVECTOR::GetSize()
 {
     return Vertices.ArrayNum * 0xc;
 }

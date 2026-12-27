@@ -12,5 +12,7 @@ UNetConnection::~UNetConnection()
 void Escape(void *);
 void Driver_net_connection_destructor(void *Mem, UNetDriver *Driver, FURL &URL)
 {
-    Escape(new (Mem) UNetConnection(Driver, URL));
+    UNetConnection *Connection = (UNetConnection *)Mem;
+    Connection->UNetConnection::~UNetConnection();
+    Escape(Connection);
 }

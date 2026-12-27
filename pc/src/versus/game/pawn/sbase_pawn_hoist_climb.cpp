@@ -4,6 +4,7 @@
 #include "../objects/ledge_types.h"
 #include "../gadgets/items_layout.h"
 #include "../../math/core_math.h"
+#define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 
 // ASBasePawn::FindHoistClimbType: 0 when a pawn at Start that faces Direction cannot climb the
 // ledge. 1 and 2 when it has to stay low on it or can stand on it, 3 and 4 the same when the space
@@ -112,3 +113,15 @@ __declspec(noinline) inline FVector operator*(FLOAT Scale, const FVector &V)
 
 // Keeps the function in the object.
 FVector (*GVectorScale)(FLOAT, const FVector &) = operator*;
+
+extern "C" double atan2(double, double);
+
+// FVector::Rotation: the pitch and yaw a vector points at.
+__declspec(noinline) FRotator FVector::Rotation()
+{
+    FRotator Result;
+    Result.Yaw = (INT)((FLOAT)atan2(Y, X) * 10430.378f);
+    Result.Pitch = (INT)((FLOAT)atan2(Z, (FLOAT)sqrt(X * X + Y * Y)) * 10430.378f);
+    Result.Roll = 0;
+    return Result;
+}

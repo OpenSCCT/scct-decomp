@@ -4,37 +4,12 @@
 
 #include "../../build.h"
 #include "../../../unreal_types.h"
+#include "../gadgets/gadgets.h"
+#include "../objects/emitters.h"
 
 struct FPropertyRetirement;
 class UPackageMap;
 class UActorChannel;
-
-class AActor {
-public:
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
-                                     UPackageMap *Map, UActorChannel *Channel);
-};
-
-// SBase.SGadget
-class ASGadget : public AActor {
-public:
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
-                                     UPackageMap *Map, UActorChannel *Channel);
-};
-
-// SBase.SGadMultiMinesLauncher
-class ASGadMultiMinesLauncher : public ASGadget {
-public:
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
-                                     UPackageMap *Map, UActorChannel *Channel);
-};
-
-// SBase.SStickyCamEmitter
-class ASStickyCamEmitter : public AActor {
-public:
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
-                                     UPackageMap *Map, UActorChannel *Channel);
-};
 
 // 0x1a2bb0: ASGadMultiMinesLauncher::GetOptimizedRepList: those of every gadget.
 INT *ASGadMultiMinesLauncher::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire,

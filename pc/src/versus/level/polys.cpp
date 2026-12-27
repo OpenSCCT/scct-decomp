@@ -38,7 +38,7 @@ void UPolys::Serialize(FArchive &Ar)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_PolysSerialize(UPolys *Polys, FArchive &Ar)
 {

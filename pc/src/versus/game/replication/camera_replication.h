@@ -4,27 +4,13 @@
 #define VERSUS_GAME_REPLICATION_CAMERA_REPLICATION_H
 
 #include "../hud/hud_layout.h"
+#include "../../net/channels.h"
 
 // Core.PackageMap; only the slot the comparisons use is named.
 class UPackageMap : public UObject {
 public:
     virtual ~UPackageMap();
     virtual UBOOL CanSerializeObject(UObject *Object);
-};
-
-// Engine.NetConnection; only the controller it plays for is named.
-class UNetConnection : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-};
-
-// Engine.ActorChannel; only the connection and the byte the comparisons write are named.
-class UActorChannel : public UObject {
-public:
-    UNetConnection *Connection;
-    BYTE            unk_2c[0x7e - 0x2c];
-    BYTE            bActorMustStayDirty;
 };
 
 template<class T> inline T *FindObjectFast(UObject *Outer, FName Package, FName Group, FName Name,

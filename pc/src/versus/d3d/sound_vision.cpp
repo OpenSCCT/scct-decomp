@@ -130,12 +130,12 @@ void FD3DRenderInterface::DrawSoundVision(INT SizeX, INT SizeY, UTexture *Textur
     CurrentState->CommittedPass = 0;
     SetMaterialState(CurrentState->Passes[0], CurrentState->CullMode);
 
-    UBitmapMaterial *Noise = Viewport->Actor->Level->pNoise0Gauss;
+    UBitmapMaterial *Noise = (UBitmapMaterial *)Viewport->Actor->Level->pNoise0Gauss;
     FD3DTexture *NoiseTexture =
         CacheTexture(Noise->Get(Viewport->CurrentTime, Viewport)->GetRenderInterface());
     RenDev->DeferredState.SetTexture(1, NoiseTexture->Texture);
     FD3DTexture *BackgroundTexture =
-        CacheTexture(Viewport->Actor->Level->pSoundVisionBackground->Get(Viewport->CurrentTime,
+        CacheTexture(((UBitmapMaterial *)Viewport->Actor->Level->pSoundVisionBackground)->Get(Viewport->CurrentTime,
             Viewport)->GetRenderInterface());
     RenDev->DeferredState.SetTexture(2, BackgroundTexture->Texture);
     RenDev->DeferredState.SetAlphaBlendEnable(0);

@@ -7,19 +7,9 @@
 #include "../core/mem_stack_includes.h"
 #include "../math/core_math.h"
 #include "../core/containers.h"
+#include "light_maps.h"
 
 class AActor;
-
-// The samples of a light map one light reaches: a bit for each.
-struct FLightBitmap {
-    AActor      *LightActor;
-    TArray<BYTE> Bits;
-    INT          unk_10;
-    INT          NumRows;
-    INT          MinX, MinY, MaxX, MaxY;
-    INT          SizeX, SizeY;
-    INT          Stride;                    // bytes in one row
-};
 
 // The light a light actor gives this frame.
 class FDynamicLight {

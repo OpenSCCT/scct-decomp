@@ -11,23 +11,11 @@ struct FGuid;
 
 #include "../core/name_table.h"
 #include "../object/object.h"
+#include "actor.h"
+#include "../script/frame.h"
 
-struct FFrame
-{
-    BYTE unk_0[0xc];
-    BYTE *Code;
-};
-
-struct FStateFrame
-{
-    BYTE unk_0[0x24];
-    INT LatentAction;
-};
-
-#define RESULT_DECL void *const Result
 #define P_FINISH Stack.Code++
 
-class AActor;
 class UMeshInstance;
 
 class UMesh : public UObject
@@ -58,88 +46,13 @@ public:
                           UBOOL bLoop, UBOOL bBackwards, UBOOL bContinueAtFrame, INT Extra);
 };
 
-class AActor : public UObject
-{
-public:
-    virtual void ActorSlot22();
-    virtual void ActorSlot23();
-    virtual void ActorSlot24();
-    virtual void ActorSlot25();
-    virtual void ActorSlot26();
-    virtual void ActorSlot27();
-    virtual void ActorSlot28();
-    virtual void ActorSlot29();
-    virtual void ActorSlot30();
-    virtual void ActorSlot31();
-    virtual void ActorSlot32();
-    virtual void ActorSlot33();
-    virtual void ActorSlot34();
-    virtual void ActorSlot35();
-    virtual void ActorSlot36();
-    virtual void ActorSlot37();
-    virtual void ActorSlot38();
-    virtual void ActorSlot39();
-    virtual void ActorSlot40();
-    virtual void ActorSlot41();
-    virtual void ActorSlot42();
-    virtual void ActorSlot43();
-    virtual void ActorSlot44();
-    virtual void ActorSlot45();
-    virtual void ActorSlot46();
-    virtual void ActorSlot47();
-    virtual void ActorSlot48();
-    virtual void ActorSlot49();
-    virtual void ActorSlot50();
-    virtual UBOOL CheckAnimFinished(INT Channel);
-    virtual void ActorSlot52();
-    virtual void ActorSlot53();
-    virtual void ActorSlot54();
-    virtual void ActorSlot55();
-    virtual void ActorSlot56();
-    virtual void ActorSlot57();
-    virtual void ActorSlot58();
-    virtual void ActorSlot59();
-    virtual void ActorSlot60();
-    virtual void ActorSlot61();
-    virtual void ActorSlot62();
-    virtual void ActorSlot63();
-    virtual void ActorSlot64();
-    virtual void ActorSlot65();
-    virtual void ActorSlot66();
-    virtual void ActorSlot67();
-    virtual void ActorSlot68();
-    virtual void ActorSlot69();
-    virtual void ActorSlot70();
-    virtual void ActorSlot71();
-    virtual void ActorSlot72();
-    virtual void PlayAnim(INT Channel, FName SequenceName, FLOAT Rate, FLOAT TweenTime,
-                          UBOOL bLoop, UBOOL bBackwards, UBOOL bContinueAtFrame, INT Extra);
-
-    BYTE unk_28[0x194];
-    UMesh *Mesh;
-    BYTE unk_1c0[0x14];
-    UMeshInstance *MeshInstance;
-    BYTE unk_1d8[0x20];
-    FLOAT LatentFloat;
-    BYTE unk_1fc[0xb0];
-    BYTE RepAnimFlags;
-    BYTE unk_2ad[0x3f];
-    BITFIELD unk_2ec_0 : 2;
-    BITFIELD bNetDirty : 1;
-    BITFIELD unk_2ec_3 : 7;
-    BITFIELD bReplicateAnimations : 1;
-
-    void execPollFinishAnim(FFrame &Stack, RESULT_DECL);
-    void execGetMeshName(FFrame &Stack, RESULT_DECL);
-};
-
 // Empty wide string literal placed in writable .data/.bss by VC7.0 in retail.
 
 // AActor::execPollFinishAnim (RVA 0x1234a0)
 // Polls CheckAnimFinished for the latent animation channel stored in LatentFloat.
 void AActor::execPollFinishAnim(FFrame &Stack, RESULT_DECL)
 {
-    if (CheckAnimFinished((INT)LatentFloat))
+    if (AnimationFinished((INT)LatentFloat))
     {
         GetStateFrame()->LatentAction = 0;
     }
@@ -171,13 +84,13 @@ void AActor::PlayAnim(INT Channel, FName SequenceName, FLOAT Rate, FLOAT TweenTi
         Mesh->MeshGetInstance(this);
         if (bReplicateAnimations)
         {
-            if (RepAnimFlags & 0x80)
+            if (SimAnim.AnimLoop & 0x80)
             {
-                RepAnimFlags = (BYTE)bLoop;
+                SimAnim.AnimLoop = (BYTE)bLoop;
             }
             else
             {
-                RepAnimFlags = (BYTE)bLoop | 0x80;
+                SimAnim.AnimLoop = (BYTE)bLoop | 0x80;
             }
             bNetDirty = 1;
         }

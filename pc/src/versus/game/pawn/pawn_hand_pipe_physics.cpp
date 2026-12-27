@@ -2,6 +2,7 @@
 //
 // A stretch of pipe is known by its two ends (ZipP1, ZipP2). Near an end the pawn slows down, holds
 // on, or goes over to the pipe, fence or zip line that starts there.
+
 #define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_CROSS_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_DIVIDE_CALLED   // retail calls the copy out of line
@@ -245,4 +246,192 @@ void Driver_PhysOnPipeH(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
     Escape((void *)&GMath_Zero);
     Pawn->physOnPipeH(DeltaTime);
+}
+
+// They tell the link what a caller of the retail functions can rely on: the check result is filled
+// in, and neither its address nor those of the move, the rotation and the line's end are kept.
+// game/pawn/pawn_hand_pipe_level_users.cpp holds both to the ordinary member convention. Never a
+// unit.
+
+// The link reads the functions below as context. Other sources record them.
+
+void ActorTouched(const void *Object, const FVector *Start, const FVector *Extent);
+
+// FAKEMATCH: the original is ULevel::MoveActor, 0x11b780
+__declspec(noinline) UBOOL ULevel::MoveActor(AActor *Actor, const FVector &Delta,
+                                             const FRotator &NewRotation, FCheckResult &Hit,
+                                             UBOOL Test, UBOOL IgnorePawns, UBOOL IgnoreBases,
+                                             UBOOL NoFail, UBOOL Unused)
+{
+    Hit.Actor = Actor;
+    Hit.Location = Delta;
+    Hit.Normal = Delta;
+    Hit.Time = Delta.X;
+    Hit.Item = NewRotation.Yaw + Test + IgnorePawns + IgnoreBases + NoFail + Unused;
+    ActorTouched(Actor, 0, 0);
+    return Hit.Time > 0.f;
+}
+
+// FAKEMATCH: the original is ULevel::SingleLineCheck, 0x11d200
+__declspec(noinline) UBOOL ULevel::SingleLineCheck(FCheckResult &Hit, AActor *SourceActor,
+                                                   const FVector &End, const FVector &Start,
+                                                   DWORD TraceFlags, const FVector &Extent)
+{
+    FCheckResult Test;
+    Test.Time = End.X + TraceFlags;
+    ActorTouched(SourceActor, &Start, &Extent);
+    ActorTouched(&Test, 0, 0);
+    Hit = Test;
+    return Test.Time > 1.f;
+}
+
+// Each body follows the recorded unit of that event (actor/actor_events_check_owner_updated.cpp,
+// script/event_parameter_thunks.cpp and game/pawn/pawn_events.cpp), which declare their
+// own classes. Never a unit.
+
+struct AController_eventNotifyHitWall_Parms {
+    FVector HitNormal;
+    AActor *Wall;
+    UBOOL   ReturnValue;
+};
+
+__declspec(noinline) UBOOL AController::eventNotifyHitWall(FVector HitNormal, AActor *Wall)
+{
+    AController_eventNotifyHitWall_Parms Parms;
+    Parms.ReturnValue = 0;
+    if (IsProbing(NAME_NotifyHitWall)) {
+        Parms.HitNormal = HitNormal;
+        Parms.Wall = Wall;
+        ProcessEvent(FindFunctionChecked(NAME_NotifyHitWall, 0), &Parms, 0);
+    }
+    return Parms.ReturnValue;
+}
+
+struct ASPlayerController_eventZipLine_Parms {
+    FVector  Position;
+    FRotator Facing;
+};
+
+__declspec(noinline) void ASPlayerController::eventZipLine(FVector Position, FRotator Facing)
+{
+    ASPlayerController_eventZipLine_Parms Parms;
+    Parms.Position = Position;
+    Parms.Facing = Facing;
+    ProcessEvent(FindFunctionChecked(NAME_ZipLine, 0), &Parms, 0);
+}
+
+struct ASPlayerController_eventPipe_Parms {
+    FVector  Position;
+    FRotator Facing;
+};
+
+__declspec(noinline) void ASPlayerController::eventPipe(FVector Position, FRotator Facing)
+{
+    ASPlayerController_eventPipe_Parms Parms;
+    Parms.Position = Position;
+    Parms.Facing = Facing;
+    ProcessEvent(FindFunctionChecked(NAME_Pipe, 0), &Parms, 0);
+}
+
+struct ASPlayerController_eventOrthoPipeH_Parms {
+    UBOOL bReverse;
+};
+
+__declspec(noinline) void ASPlayerController::eventOrthoPipeH(UBOOL bReverse)
+{
+    ASPlayerController_eventOrthoPipeH_Parms Parms;
+    Parms.bReverse = bReverse;
+    ProcessEvent(FindFunctionChecked(NAME_OrthoPipeH, 0), &Parms, 0);
+}
+
+extern "C" void *__cdecl _alloca(unsigned int Size);
+#define appAlloca(Size) ((Size) == 0 ? 0 : _alloca(((Size) + 7) & ~7))
+
+// The element the pawn holds and the nearest one it can go on to. The body is that of the recorded
+// unit in game/pawn/pawn_climbables.cpp. Name invented.
+__declspec(noinline) void ASBasePawn::FindClimbables(FGeometricElement *&Current,
+                                                     FGeometricElement *&Next)
+{
+    if (m_CurrentArmsRadius == 0.f)
+        return;
+
+    FVector Zone = m_CurrentArmsZone;
+    FCoords Coords = ToWorld();
+    FVector Center = Zone.TransformPointBy(Coords);
+    FLOAT Radius = m_CurrentArmsRadius;
+    FLOAT Best = Radius;
+    FLOAT BestNext = Radius;
+    FVector Max(Center.X + Radius, Center.Y + Radius, Center.Z + Radius);
+    FVector Min(Center.X - Radius, Center.Y - Radius, Center.Z - Radius);
+    TArray<FGeometricElement *> &Elements = GetLevel()->GetElements(Min, Max, 500.f);
+    if (Elements.Num() <= 0)
+        return;
+
+    FLOAT *Distances = (FLOAT *)appAlloca(Elements.Num() * sizeof(FLOAT));
+    INT i;
+    switch (Physics) {
+    default:
+        for (i = 0; i < Elements.Num(); i++)
+            Distances[i] = Elements(i)->Distance(Center);
+        break;
+    case PHYS_OnPipeH:
+        for (i = 0; i < Elements.Num(); i++) {
+            FGeometricElement *Element = Elements(i);
+            Distances[i] = Element->Distance(Center);
+            if (Element->GetKind() == GEO_PipeH && Distances[i] < Best) {
+                Best = Distances[i];
+                Current = Element;
+            }
+        }
+        break;
+    case PHYS_OnPipe:
+        for (i = 0; i < Elements.Num(); i++) {
+            FGeometricElement *Element = Elements(i);
+            Distances[i] = Element->Distance(Center);
+            if (Element->GetKind() == GEO_Pipe && Distances[i] < Best) {
+                Best = Distances[i];
+                Current = Element;
+            }
+        }
+        break;
+    }
+
+    if (!Current) {
+        for (i = 0; i < Elements.Num(); i++) {
+            if (Distances[i] < Best) {
+                Best = Distances[i];
+                Current = Elements(i);
+            }
+        }
+        if (!Current)
+            return;
+    }
+
+    for (i = 0; i < Elements.Num(); i++) {
+        FGeometricElement *Element = Elements(i);
+        INT Kind = Element->GetKind();
+        if (Element == Current)
+            continue;
+        if (Current->GetKind() == GEO_Pipe
+            && (Kind == GEO_PipeH || Kind == GEO_Fence || Kind == GEO_Ledge)
+            && Distances[i] < BestNext) {
+            BestNext = Distances[i];
+            Next = Element;
+        } else if (Current->GetKind() == GEO_PipeH && (Kind == GEO_Fence || Kind == GEO_Pipe)
+                   && Distances[i] < Radius) {
+            Next = Element;
+            return;
+        } else if (Current->GetKind() == GEO_Ledge && Kind == GEO_Pipe && Distances[i] < Radius) {
+            Next = Element;
+            return;
+        } else if (Current->GetKind() == Kind && Distances[i] < BestNext) {
+            if (Current->Touches(Element)) {
+                BestNext = Distances[i];
+                Next = Element;
+            } else if (Current->GetKind() == GEO_Pipe && Kind == GEO_Pipe) {
+                BestNext = Distances[i];
+                Next = Element;
+            }
+        }
+    }
 }

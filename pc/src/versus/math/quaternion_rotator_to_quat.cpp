@@ -1,9 +1,7 @@
-// Work item w3 0017: Versus RVA 0x52df0.
-// Core math: builds a unit quaternion from an FRotator (Pitch/Yaw/Roll in
-// 65536-unit angles). The name RotatorToQuat is neutral; the retail symbol is
-// not known. The sine of each half angle is recovered from its cosine with the
-// sign taken from the angle wrapped into (-2PI, 2PI). LTCG link: rotator in
-// ESI, hidden return pointer in EDI.
+// quaternion_rotator_to_quat.cpp -- RotatorToQuat
+// Core math: builds a unit quaternion from an FRotator (Pitch/Yaw/Roll in 65536-unit angles). The
+// sine of each half angle is recovered from its cosine with the sign taken from the angle wrapped
+// into (-2PI, 2PI).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -17,7 +15,7 @@ extern "C" double __cdecl fabs(double);
 #define PI 3.1415926535897932f
 
 inline FLOAT appCos(FLOAT F) { return (FLOAT)cos(F); }
-inline INT appTrunc(FLOAT F) { return (INT)F; } // _ftol at 0x10b83aa0
+inline INT appTrunc(FLOAT F) { return (INT)F; } // _ftol
 inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
 
 // Sine and cosine of an angle in radians; the sine comes from the cosine.
@@ -50,5 +48,5 @@ FQuat RotatorToQuat(const FRotator &R)
     return Q;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_52df0(FQuat *Out, const FRotator *R) { *Out = RotatorToQuat(*R); }

@@ -3,17 +3,11 @@
 #include "../../unreal_types.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
+#include "../object/uclass.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;

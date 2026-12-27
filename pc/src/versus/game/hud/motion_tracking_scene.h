@@ -6,14 +6,10 @@
 #include "../mission/mission_types.h"
 #include "motion_rectangle.h"
 
+#include "../../render/render_targets.h"
+
 class FRenderInterface;
 class UModel;
-
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-    BYTE unk_4[0x5c - 0x4];
-};
 
 // The rectangles of a viewport. The names are invented.
 class FMotionRectangles : public TArray<FMotionRectangle> {
@@ -22,13 +18,8 @@ public:
 };
 
 #include "../../canvas/canvas.h"
-
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-    BYTE               unk_34[0x68 - 0x34];
-};
+#include "../../canvas/canvas_util.h"
+#include "../../engine/player.h"
 
 class UViewport : public UPlayer {
 public:
@@ -36,7 +27,8 @@ public:
     BYTE              unk_6c[0x80 - 0x6c];
     FMotionRectangles MotionRectangles;     // name invented
     BYTE              unk_8c[0xe4 - 0x8c];
-    FRenderTarget     RenderTarget;
+    FViewportRenderTarget RenderTarget;
+    BYTE              unk_f4[0x140 - 0xf4];
     FRenderInterface *RenderInterface;
     BYTE              unk_144[0x14c - 0x144];
     UBOOL             Precaching;
@@ -78,18 +70,6 @@ class FActorSceneNode : public FSceneNode {
 public:
     FActorSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget, AActor *InViewActor,
                     AActor *InCameraActor, FLOAT InFovAngle);
-};
-
-class FCanvasUtil {
-public:
-    virtual void VirtualSlot0();
-
-    BYTE    unk_4[0x14 - 0x4];
-    FMatrix CanvasToScreen;
-    BYTE    unk_54[0xa8 - 0x54];
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRenderInterface);
-    ~FCanvasUtil();
 };
 
 template<> UViewport *Cast<UViewport>(UObject *Object);

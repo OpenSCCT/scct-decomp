@@ -2,18 +2,13 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
+#include "actor.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
-
-class AActor : public UObject {
-public:
-    FVector SuggestFallVelocity(const FVector &Dest, const FVector &Start, FLOAT XYSpeed,
-        FLOAT BaseZ, FLOAT JumpZ, FLOAT MaxXYSpeed);
-};
 
 // AActor::SuggestFallVelocity
 // The velocity that takes an actor from Start to Dest under the default gravity of 1500, moving

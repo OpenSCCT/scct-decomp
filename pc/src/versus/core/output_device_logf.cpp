@@ -4,6 +4,7 @@
 #include <stdarg.h>
 #include "core_globals.h"
 #include "name_table.h"
+#include "../script/frame.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
     const TCHAR *Format, va_list Args);
@@ -27,14 +28,6 @@ void FOutputDevice::Logf(EName Event, const TCHAR *Format, ...)
     if (!ParseParam(GCmdLine, NoFlushParameter))
         Flush();
 }
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-};
-
 
 void UObject::execUndefined(FFrame &Stack, void *const Result)
 {

@@ -3,8 +3,8 @@
 
 #include "d3d_render_device.h"
 #include "../lib/directx/d3d8_device.h"
+#include "../core/qword.h"
 
-typedef unsigned __int64 QWORD;
 class FVertexStream;
 class FD3DVertexStream;
 class FD3DTexture;

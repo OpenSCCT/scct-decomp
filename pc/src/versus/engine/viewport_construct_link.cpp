@@ -3,6 +3,7 @@
 // Scaffolding, not a unit: a stand-in for the UViewport constructor. The one at 0x10ab40 takes
 // `this` on the stack, and so does this one.
 #include "../windrv/viewport.h"
+#include "../actor/controller.h"
 
 void Touch(void *Member);
 UObject *MakeObject(INT Kind);
@@ -21,7 +22,7 @@ UViewport::UViewport()
     unk_9c = 0;
     for (INT i = 0; i < 20; i++)
         Touch(&unk_e0[i]);
-    Actor = (AActor *)((UClient *)Outer)->CurrentViewport;
+    Actor = (APlayerController *)((UClient *)Outer)->CurrentViewport;
     if (Actor)
-        Console = Actor->Outer;
+        Console = (UInteraction *)Actor->Outer;
 }

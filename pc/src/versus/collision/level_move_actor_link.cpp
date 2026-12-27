@@ -114,6 +114,20 @@ __declspec(noinline) FRotationMatrix::FRotationMatrix(const FRotator &Rot)
     M[3][3] = 1.f;
 }
 
+// FAKEMATCH: the original is FMatrix::FMatrix(planes) of math/core_math.h. This link expands it, retail calls it.
+__declspec(noinline) void SetMatrixRows(FMatrix *Matrix, const FPlane &X, const FPlane &Y,
+                                        const FPlane &Z, const FPlane &W)    // name invented
+{
+    *Matrix = FMatrix(X, Y, Z, W);
+}
+
+// FAKEMATCH: the original is the constructor in math/matrix.cpp, which calls FMatrix::FMatrix(planes)
+__declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta)
+{
+    SetMatrixRows(this, FPlane(1, 0, 0, 0), FPlane(0, 1, 0, 0), FPlane(0, 0, 1, 0),
+                  FPlane(Delta.X, Delta.Y, Delta.Z, 1));
+}
+
 // as in actor/actor_events_bullet_went_tru.cpp
 
 // AActor::eventEncroachingOn

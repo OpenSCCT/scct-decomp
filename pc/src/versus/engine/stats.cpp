@@ -78,5 +78,6 @@ FEngineStats::FEngineStats()
 FStats GStats;
 FEngineStats GEngineStats;
 TArray<FNameEntry *> FName::Names;
+TArray<INT> FName::Available;
 DOUBLE GSecondsPerCycle = 1.0;
 FLOAT GActorStatMinimum = 0.5f;

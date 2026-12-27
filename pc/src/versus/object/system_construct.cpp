@@ -4,28 +4,21 @@
 #include "../core/exec.h"
 #include "../core/output_device.h"
 #include "subsystem_construct.h"
+#include "system_object.h"
 
 class FOutputDevice;
-
-// Core.System: 0x84 bytes. The object system clears the memory, so there is nothing to construct
-// but the vtables.
-class USystem : public USubsystem, public FExec {
-public:
-    __declspec(noinline) USystem() {}
-    virtual ~USystem();
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-    __declspec(noinline) void *operator new(unsigned int Size, UObject *Outer, FName Name, DWORD Flags);
-
-    static UClass PrivateStaticClass;
-    BYTE unk_2c[0x84 - 0x2c];
-};
 
 UObject *StaticAllocateObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags,
                               UObject *Template, FOutputDevice *Error, UObject *Ptr,
                               UObject *SubobjectRoot);
 
+// USystem::USystem
+__declspec(noinline) USystem::USystem()
+{
+}
+
 // USystem::operator new
-void *USystem::operator new(unsigned int Size, UObject *Outer, FName Name, DWORD Flags)
+__declspec(noinline) void *USystem::operator new(unsigned int Size, UObject *Outer, FName Name, DWORD Flags)
 {
     return StaticAllocateObject(&PrivateStaticClass, Outer, Name, Flags, 0, GError, 0, 0);
 }

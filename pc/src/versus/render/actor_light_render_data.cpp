@@ -1,4 +1,5 @@
 // actor_light_render_data.cpp -- the light an actor gives the renderer
+
 #include "actor_light_render_data.h"
 
 // AActor::GetLightRenderData: makes the light at the first call and updates it when it is stale.
@@ -22,4 +23,12 @@ void Driver_LightRenderData(AActor *Actor)
     Escape(&GMalloc);
     Escape(Actor->GetLightRenderData());
     Escape(Actor->GetLightRenderData());
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// FProjectedLight::FProjectedLight, RVA 0x92980
+FProjectedLight::FProjectedLight(AActor *InActor)
+    : FDynamicLight(InActor), unk_298(((InActor->LightFlags >> 17) & 1) * 4)
+{
 }

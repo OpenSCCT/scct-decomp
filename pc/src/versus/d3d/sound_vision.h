@@ -15,6 +15,8 @@
 #include "../core/array_add_item.h"
 #include "../core/array_remove.h"
 #include "screen_rect.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -186,20 +188,6 @@ public:
     virtual void VirtualSlot34();
     virtual FBaseTexture *GetRenderInterface();                                         // 0x8c
     virtual UBitmapMaterial *Get(DOUBLE Time, UViewport *Viewport);                     // 0x90
-};
-
-class ALevelInfo {
-public:
-    BYTE unk_000[0x340];
-    UBitmapMaterial *pNoise0Gauss;      // 0x340
-    BYTE unk_344[0x350 - 0x344];
-    UBitmapMaterial *pSoundVisionBackground;    // 0x350
-};
-
-class APlayerController {
-public:
-    BYTE unk_000[0x1a0];
-    ALevelInfo *Level;                  // 0x1a0
 };
 
 class UViewport {

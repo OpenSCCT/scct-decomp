@@ -5,6 +5,9 @@
 #include "../materials/texture_layout.h"
 #include "../engine/engine_globals.h"
 #include "../render/render_globals.h"
+#include "controller.h"
+#include "actor.h"
+#include "pawn.h"
 
 struct FDynamicActor;
 class FLevelSceneNode;
@@ -33,17 +36,6 @@ public:
 
     BYTE unk_28[0x30 - 0x28];
     UClient *Client;                    // +0x30
-};
-
-class AActor : public UObject {
-};
-
-class AController : public AActor {
-public:
-    virtual AActor *GetViewTarget();    // slot 79, name invented
-
-    BYTE unk_28[0x2fc - 0x28];
-    AActor *Pawn;                       // +0x2fc
 };
 
 class UParticleEmitter : public UObject {
@@ -96,7 +88,7 @@ void UClient::Destroy()
 AActor *AController::GetViewTarget()
 {
     if (Pawn)
-        return Pawn;
+        return (AActor *)Pawn;
     return this;
 }
 

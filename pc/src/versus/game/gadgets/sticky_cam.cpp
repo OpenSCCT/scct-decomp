@@ -18,7 +18,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    return Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction) ? (UFunction *)Found
+    return Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction) ? (UFunction *)Found
                                                                              : 0;
 }
 

@@ -6,6 +6,8 @@
 #include "object.h"
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
+#include "property_base.h"
+#include "uclass.h"
 
 extern "C" unsigned int wcslen(const TCHAR *);
 void appMemcpy(void *Dest, const void *Src, INT Count);
@@ -30,59 +32,9 @@ FString &FString::operator=(const TCHAR *Other)
     return *this;
 }
 
-class UProperty
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-    virtual void V36();
-    virtual void DestroyValue(void *Dest) const;
-    BYTE unk_4[0x3c - 4];
-    INT Offset;
-    BYTE unk_40[0x48 - 0x40];
-    UProperty *ConstructorLinkNext;
-};
-
 // Called with no arguments when the class has flag 0x100 (unidentified).
 void UnnamedFunction_16f70();
 
-class UState : public UObject
-{
-public:
-    virtual void V22();
-    virtual void V23();
-    virtual void Bind();
-UObject *SuperField;              // 0x28
-    BYTE unk_2c[0x64 - 0x2c];
-    UProperty *ConstructorLink;       // 0x64
-    BYTE unk_68[0xa0 - 0x68];
-    void Destroy();
-};
-
-class UClass : public UState
-{
-public:
-    virtual void V22();
-    virtual void V23();
-    virtual void Bind();
-FArray NetFields;                 // 0xa0
-    FArray Defaults;                  // 0xac
-    BYTE unk_b8[0xc8 - 0xb8];
-    FString DefaultPropText;          // 0xc8
-    FArray Dependencies;              // 0xd4
-    FArray PackageImports;            // 0xe0
-
-    UClass();
-    void Destroy();
-    void PostLoad();
-};
 inline void *operator new(unsigned int, void *P) { return P; }
 
 void UClass::Destroy()
@@ -117,6 +69,5 @@ void UClass::PostLoad()
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-UClass::UClass() {}
-void Driver_3d010(UClass *C) { Escape(&GMalloc); new (C) UClass; C->UClass::Destroy(); }
+void Driver_3d010(UClass *C) { Escape(&GMalloc); ::new (C) UClass; C->UClass::Destroy(); }
 void Driver_3d100(UClass *C) { C->UClass::PostLoad(); }

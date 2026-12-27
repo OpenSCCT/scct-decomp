@@ -1,8 +1,9 @@
-// channel_members.cpp -- virtual members of a network channel and of an actor's channel
+// channel_members.cpp -- the start and the end of an actor's channel
 //
 // The class layouts come from net/net_connection_types.h. Member names of the actor channel
 // follow net/actor_channel.h or their role.
 #include "net_connection_types.h"
+#include "channels.h"
 
 #pragma pack(push, 4)
 class ULevel;
@@ -22,53 +23,7 @@ public:
     virtual ULevel *NotifyGetLevel() = 0;           // name invented
 };
 
-class UActorChannel : public UChannel {
-public:
-    virtual void Init(UNetConnection *InConnection, INT InChIndex, UBOOL InOpenedLocally);
-    virtual void SetClosingFlag();
-
-    ULevel             *Level;                      // 0x58
-    AActorChannelTable *Actor;
-    void               *ActorClassCache;            // 0x60
-    DOUBLE              RelevantTime;               // 0x64
-    DOUBLE              LastUpdateTime;             // 0x6c
-    DOUBLE              LastFullUpdateTime;         // 0x74, name invented
-    BYTE                bSpawnAcked;                // 0x7c
-    BYTE                bActorMustStayDirty;
-    BYTE                bActorStillInitial;
-    BYTE                bResendInitial;
-};
-
-// UNetDriver from 0x58 on.
-class UNetDriverTimes : public UNetDriver {
-public:
-    DOUBLE GetSpawnPriority() const { return *(FLOAT *)&unk_58[4]; }
-};
 #pragma pack(pop)
-
-// UChannel::Init
-void UChannel::Init(UNetConnection *InConnection, INT InChIndex, UBOOL InOpenedLocally)
-{
-    Connection = InConnection;
-    ChIndex = InChIndex;
-    OpenedLocally = InOpenedLocally;
-    OpenPacketId = INDEX_NONE;
-    unk_3c = Connection->NegotiatedVer;
-}
-
-// UChannel::Tick sends the opening bunches again that have waited more than a second for an answer
-void UChannel::Tick()
-{
-    if (ChIndex == 0 && !OpenAcked) {
-        for (FOutBunch *Out = OutRec; Out; Out = Out->Next) {
-            if (!Out->ReceivedAck) {
-                FLOAT Wait = Connection->Driver->Time - Out->Time;
-                if (Wait > 1.f)
-                    Connection->SendRawBunch(*Out, 0);
-            }
-        }
-    }
-}
 
 // UActorChannel::Init
 void UActorChannel::Init(UNetConnection *InConnection, INT InChIndex, UBOOL InOpenedLocally)
@@ -79,10 +34,10 @@ void UActorChannel::Init(UNetConnection *InConnection, INT InChIndex, UBOOL InOp
     ActorClassCache = 0;
     RelevantTime = Connection->Driver->Time;
     LastUpdateTime = Connection->Driver->Time
-                     - ((UNetDriverTimes *)Connection->Driver)->GetSpawnPriority();
+                     - Connection->Driver->SpawnPrioritySeconds;
     LastFullUpdateTime = -1.f;
+    bActorDirty = 0;
     bActorMustStayDirty = 0;
-    bActorStillInitial = 0;
     bResendInitial = 0;
 }
 
@@ -90,7 +45,7 @@ void UActorChannel::Init(UNetConnection *InConnection, INT InChIndex, UBOOL InOp
 void UActorChannel::SetClosingFlag()
 {
     if (Actor)
-        Actor->ClearPair(Connection);
+        ((AActorChannelTable *)Actor)->ClearPair(Connection);
     Closing = 1;
 }
 
@@ -101,7 +56,7 @@ void Driver_ChannelMembers(void *Mem, void *OtherMem, UActorChannel *Channel, UC
                            UNetConnection *Connection)
 {
     Escape(::new (Mem) UActorChannel);
-    Escape(::new (OtherMem) UChannel);
-    Channel->Actor->ClearPair(Other->Connection);
+    Escape(::new (OtherMem) UControlChannel);
+    ((AActorChannelTable *)Channel->Actor)->ClearPair(Other->Connection);
     Other->Connection->SendRawBunch(*Other->OutRec, 1);
 }

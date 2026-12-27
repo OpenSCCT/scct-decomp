@@ -10,38 +10,15 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 class UProperty;
 class UFont;
 class UMaterial;
 class UCanvas;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
 
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    // Steps an out parameter: GPropAddr is cleared once the opcode is fetched.
-    __forceinline void StepRef(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        GPropAddr = 0;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #include "canvas.h"
 

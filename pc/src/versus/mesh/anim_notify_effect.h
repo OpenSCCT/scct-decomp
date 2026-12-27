@@ -11,6 +11,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "anim_notify.h"
+#include "../object/uclass.h"
 
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
@@ -21,16 +22,9 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;                                     // 0x28
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *Super = Class; Super; Super = Super->SuperField)
+    for (UClass *Super = Class; Super; Super = Super->GetSuperClass())
         if (Super == SomeBase)
             return 1;
     return 0;
@@ -40,7 +34,7 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 template <class T> T *Cast(UObject *Object)
 {
     if (Object)
-        for (UClass *Super = Object->Class; Super; Super = Super->SuperField)
+        for (UClass *Super = Object->Class; Super; Super = Super->GetSuperClass())
             if (Super == &T::PrivateStaticClass)
                 return (T *)Object;
     return 0;

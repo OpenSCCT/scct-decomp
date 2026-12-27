@@ -1,4 +1,5 @@
 // Scalar property serialization, text conversion and object reference cleanup.
+
 #include "../build.h"
 #include "native_properties.h"
 #include "../core/archive_bytes.h"
@@ -14,7 +15,6 @@ extern const TCHAR ObjectFormat[] = L"%s\xa7(%i)'%s\xa7(%i)'";
 extern const TCHAR NoneObjectFormat[] = L"None\xa7(%i)";
 
 static const DWORD CPF_Parm = 0x00000080;
-
 
 static const TCHAR *NameText(FName Name)
 {
@@ -176,4 +176,18 @@ void UObjectProperty::ExportTextItem(TCHAR *Text, BYTE *Value, BYTE *Default, IN
     } else {
         appSprintf(Text, NoneObjectFormat, NAME_None);
     }
+}
+
+UProperty::UProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags)
+    : UField(0), ArrayDim(1), PropertyFlags(InFlags), Category(InCategory),
+      Offset(InOffset), NextRef(0)
+{
+    static_cast<UField *>(Outer)->AddCppProperty(this);
+}
+
+INT UByteProperty::Link(FArchive &Ar, UProperty *Prev)
+{
+    ElementSize = sizeof(BYTE);
+    Offset = static_cast<UField *>(Outer)->GetPropertiesSize();
+    return Offset - static_cast<UField *>(Outer)->GetPropertiesSize();
 }

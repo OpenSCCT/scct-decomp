@@ -13,7 +13,7 @@ static inline UBOOL MightBeA(UObject *Object, UClass *Base)
 {
     if (!Base || Object->GetClass() == Base)
         return 1;
-    return Object->GetClass()->unk_110 % Base->unk_10c == 0;
+    return Object->GetClass()->PrimeProduct % Base->Prime == 0;
 }
 
 enum { CID_ActorLightCache = 0x30 };

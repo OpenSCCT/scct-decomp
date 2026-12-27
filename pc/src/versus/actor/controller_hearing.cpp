@@ -5,8 +5,7 @@ extern "C" double __cdecl pow(double Base, double Power);
 #pragma intrinsic(pow)
 
 #include "controller_hearing.h"
-
-extern FLOAT GSoundRadiusScale;
+#include "../sound/sound_radius.h"
 
 // AController::CanHearSound: whether a sound made by SoundMaker reaches HearSource. Without a clear
 // line the radius shrinks with the number of zones between the two.

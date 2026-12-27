@@ -99,6 +99,24 @@ void UObject::execPackW(FFrame &Stack, RESULT_DECL)
     *(INT *)Result = (High << 16) | (Low & 0xffff);
 }
 
+// UObject::execAddEqual_IntInt
+void UObject::execAddEqual_IntInt(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_INT_REF(A);
+    P_GET_INT(B);
+    P_FINISH;
+    *(INT *)Result = (*A += B);
+}
+
+// UObject::execAddEqual_FloatFloat
+void UObject::execAddEqual_FloatFloat(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_FLOAT_REF(A);
+    P_GET_FLOAT(B);
+    P_FINISH;
+    *(FLOAT *)Result = (*A += B);
+}
+
 // Scaffolding for the link, not part of the unit.
 void Driver_operators(Native *Out)
 {
@@ -116,4 +134,6 @@ void Driver_operators(Native *Out)
     *Out++ = &UObject::execAbs;
     *Out++ = &UObject::execFMin;
     *Out++ = &UObject::execPackW;
+    *Out++ = &UObject::execAddEqual_IntInt;
+    *Out++ = &UObject::execAddEqual_FloatFloat;
 }

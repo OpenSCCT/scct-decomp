@@ -125,7 +125,7 @@ void FD3DRenderInterface::DrawTextureOverlay(INT SizeX, INT SizeY, UBitmapMateri
     CurrentState->CommittedPass = 0;
     SetMaterialState(CurrentState->Passes[0], CurrentState->CullMode);
 
-    UBitmapMaterial *Noise = Viewport->Actor->Level->pNoise0Gauss;
+    UBitmapMaterial *Noise = (UBitmapMaterial *)Viewport->Actor->Level->pNoise0Gauss;
     RenDev->DeferredState.Textures[1] = CacheTexture(
         Noise->Get(Viewport->CurrentTime, Viewport)->GetRenderInterface())->Texture;
     RenDev->DeferredState.AlphaBlendEnable = 0;

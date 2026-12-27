@@ -10,6 +10,12 @@
 #include "../math/core_math.h"
 #include "../object/stock_class_objects.h"
 #include "../level/primitive.h"
+#include "actor.h"
+#include "info.h"
+#include "actor_moving_mesh.h"
+#include "actor_volume_brush.h"
+#include "actor_is_brush.h"
+#include "../object/uclass.h"
 
 
 // The check result; only the three dwords at +0x2c are set by its
@@ -23,92 +29,28 @@ struct FCheckResult
     FCheckResult() : Unk2c(0), Unk30(0), Unk34(0) {}
 };
 
-class AActor;
-
 // UClass; this build tests class inheritance with per-class numbers: a class
 // derives from another when its +0x110 value is a multiple of the other's
 // +0x10c value.
-struct UClass
-{
-    char unk_0[0x88];
-    DWORD ClassFlags;               // +0x88
-    char unk_8c[0x80];
-    DWORD ParentDivisor;            // +0x10c
-    DWORD ClassProduct;             // +0x110
-};
 
 // Static class objects passed to IsA (0x10cc1568 and 0x10cc03e8).
 extern UClass Unnamed_10cc1568;
 
-class AActor
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-    virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43();
-    virtual UPrimitive* GetPrimitive();                         // slot 44
-    virtual UBOOL IsOverlapping(AActor* Other, FCheckResult* Hit);  // slot 45
-
-    char unk_4[0x20];
-    UClass* Class;          // +0x24
-    char unk_28[0x58];
-    FVector Location;               // +0x80
-    char unk_8c[0x74];
-    void* Unk100;                   // +0x100
-    char unk_104[4];
-    AActor* Owner;                  // +0x108
-    char unk_10c[0x94];
-    AActor* Level;                  // +0x1a0
-    char unk_1a4[0x5c];
-    void* Unk200;                   // +0x200
-    char unk_204[0x34];
-    void* Brush;                    // +0x238
-    char unk_23c[0x2c];
-    FLOAT CollisionRadius;          // +0x268
-    FLOAT CollisionHeight;          // +0x26c
-    char unk_270[0x78];
-    DWORD Flags2e8;                 // +0x2e8
-    char unk_2ec[4];
-    DWORD Flags2f0;                 // +0x2f0
-    DWORD Flags2f4;                 // +0x2f4
-
-    UBOOL IsA(UClass* SomeBase);    // FUN_10992b40
-
-    UBOOL IsBrush() const { return Brush && (Flags2f4 & 0x2000); }
-    UBOOL IsMovingBrush() const     // FUN_10992b20
-    {
-        return Brush && (Flags2f4 & 0x8000);
-    }
-    UBOOL IsEncroacher() const      // FUN_10992b80
-    {
-        return (Flags2f0 & 0x1000) && Unk100 && (Flags2f4 & 0x4000);
-    }
-    UBOOL IsOwnedBy(const AActor* TestOwner) const;  // FUN_10991680
-};
-
-__declspec(noinline) UBOOL AActor::IsA(UClass* SomeBase)
+__declspec(noinline) UBOOL UObject::IsA(UClass*SomeBase) const
 {
     if (!SomeBase || Class == SomeBase)
         return 1;
-    return Class->ClassProduct % SomeBase->ParentDivisor == 0;
+    return Class->PrimeProduct % SomeBase->Prime == 0;
 }
 
 static inline UBOOL SharesUnk200(const AActor* A, const AActor* B)
 {
-    return A && B && A->Unk200 == B->Unk200 && A->Unk200;
+    return A && B && A->JoinedTag == B->JoinedTag && A->JoinedTag;
 }
 
-UBOOL AActor::IsOwnedBy(const AActor* TestOwner) const
+UBOOL AActor::IsJoinedTo(const AActor* TestOwner) const
 {
-    for (const AActor* Arg = this; Arg; Arg = Arg->Owner)
+    for (const AActor* Arg = this; Arg; Arg = Arg->Base)
     {
         if (Arg == TestOwner || SharesUnk200(Arg, TestOwner))
             return 1;
@@ -118,24 +60,24 @@ UBOOL AActor::IsOwnedBy(const AActor* TestOwner) const
 
 UBOOL AActor::IsOverlapping(AActor* Other, FCheckResult* Hit)
 {
-    if ((IsBrush() && Other->IsBrush()) || Other == Level)
+    if ((IsBrush() && Other->IsBrush()) || Other == (AActor *)Level)
         return false;
     if (this == Other)
         return 0;
 
-    if (IsEncroacher() && Other->IsEncroacher())
+    if (IsMovingMesh() && Other->IsMovingMesh())
         return 0;
-    if (IsOwnedBy(Other) || Other->IsOwnedBy(this))
-        return 0;
-
-    if ((Flags2e8 & 0x8000000) && !Other->IsA(&Unnamed_10cc1568))
-        return 0;
-    if ((Other->Flags2e8 & 0x8000000) && !IsA(&Unnamed_10cc1568))
+    if (IsJoinedTo(Other) || Other->IsJoinedTo(this))
         return 0;
 
-    if (!(Flags2f0 & 0x80000) && !(Class->ClassFlags & 0x400000))
+    if (bOnlyAffectPawns && !Other->IsA(&Unnamed_10cc1568))
         return 0;
-    if (!(Other->Flags2f0 & 0x80000) && !(Other->Class->ClassFlags & 0x400000))
+    if (Other->bOnlyAffectPawns && !IsA(&Unnamed_10cc1568))
+        return 0;
+
+    if (!bBlockNonZeroExtentTraces && !(Class->ClassFlags & 0x400000))
+        return 0;
+    if (!Other->bBlockNonZeroExtentTraces && !(Other->Class->ClassFlags & 0x400000))
         return 0;
 
     AActor* PrimitiveActor;
@@ -150,22 +92,22 @@ UBOOL AActor::IsOverlapping(AActor* Other, FCheckResult* Hit)
         PrimitiveActor = Other;
         BoxActor = this;
     }
-    else if (IsMovingBrush())
+    else if (IsVolumeBrush())
     {
         PrimitiveActor = this;
         BoxActor = Other;
     }
-    else if (Other->IsMovingBrush())
+    else if (Other->IsVolumeBrush())
     {
         PrimitiveActor = Other;
         BoxActor = this;
     }
-    else if (IsEncroacher())
+    else if (IsMovingMesh())
     {
         PrimitiveActor = this;
         BoxActor = Other;
     }
-    else if (Other->IsEncroacher())
+    else if (Other->IsMovingMesh())
     {
         PrimitiveActor = Other;
         BoxActor = this;
@@ -199,11 +141,19 @@ UBOOL AActor::IsOverlapping(AActor* Other, FCheckResult* Hit)
 // through the vtable; constructing an actor here makes the unit emit it.
 inline void* operator new(unsigned int, void* Where) { return Where; }
 void Escape(void*);
+#pragma inline_depth(0)
+void Keep_IsOverlapping(AActor *Object, AActor *Other, FCheckResult *Hit)
+{
+    Object->AActor::IsOverlapping(Other, Hit);
+}
+#pragma inline_depth()
+
 void Driver_905c0(void* Mem, AActor* B, FCheckResult* Hit)
 {
     // IsA is called from code the linker cannot see, which keeps it thiscall.
-    UBOOL (AActor::*IsAPtr)(UClass*) = &AActor::IsA;
+    UBOOL (UObject::*IsAPtr)(UClass *) const = &UObject::IsA;
     Escape(&IsAPtr);
-    AActor* A = new (Mem) AActor;
+    Escape((void *)&Keep_IsOverlapping);
+    AActor* A = (AActor *)Mem;
     A->IsOverlapping(B, Hit);
 }

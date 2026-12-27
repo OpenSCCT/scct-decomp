@@ -12,19 +12,13 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../core/qword.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
 
-typedef unsigned __int64 QWORD;
-
 struct FGuid;
 class UFunction;
-
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const

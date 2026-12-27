@@ -11,6 +11,7 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "static_mesh_records.h"
+#include "../actor/actor.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -61,15 +62,6 @@ public:
     TArray<FStaticMeshSection> Sections; // 0x50 (Num at 0x54)
 };
 
-class AActor
-{
-public:
-    BYTE unk_00[0x100];
-    UStaticMesh *StaticMesh;                           // 0x100
-    BYTE unk_104[0x138 - 0x104];
-    TArray<FStaticMeshBatchIndex> StaticSectionBatches; // 0x138 (Num at 0x13c)
-};
-
 struct FDynamicActor
 {
     AActor *Actor; // 0x00
@@ -118,7 +110,7 @@ void AddStaticMeshToBatchList(
     {
         for (INT SectionIndex = 0; SectionIndex < Mesh->Sections.Num(); SectionIndex++)
         {
-            FStaticMeshBatchIndex &Entry = Owner->StaticSectionBatches(SectionIndex);
+            FBatchReference &Entry = Owner->StaticSectionBatches(SectionIndex);
             if (Entry.ElementIndex != INDEX_NONE)
             {
                 if (!BatchList->Elements[Entry.BatchIndex])

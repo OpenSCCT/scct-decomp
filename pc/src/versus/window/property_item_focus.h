@@ -17,149 +17,17 @@
 #include "geometry.h"
 #include "delegate.h"
 #include "../object/field.h"
+#include "../core/qword.h"
+#include "../object/property_types.h"
+#include "../object/uclass.h"
 
-class UClass;
-class UStruct;
 class UEnum;
 class UFunction;
 class ULinkerLoad;
 
-class UProperty : public UField {
-public:
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual UBOOL Identical(const void *A, const void *B);
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void ExportTextItem(TCHAR *Text, BYTE *Data, BYTE *Default, INT PortFlags);
-    virtual const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags);
-    virtual UBOOL ExportText(INT Index, TCHAR *Text, BYTE *Data, BYTE *Delta, INT PortFlags);
-    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
-    virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject);
-    virtual void DestroyValue(void *Dest);
-
-    short ArrayDim;
-    short ElementSize;
-    DWORD PropertyFlags;
-    FName Category;
-    INT Offset;
-    INT unk_40[2];
-    UProperty *ConstructorLinkNext;
-    INT unk_4c[3];
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UBoolProperty : public UProperty {
-public:
-    DWORD BitMask;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UByteProperty : public UProperty {
-public:
-    UEnum *Enum;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UIntProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UFloatProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UNameProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UObjectProperty : public UProperty {
-public:
-    UClass *PropertyClass;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UClassProperty : public UObjectProperty {
-public:
-    UClass *MetaClass;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UArrayProperty : public UProperty {
-public:
-    UProperty *Inner;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStructProperty : public UProperty {
-public:
-    UStruct *Struct;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStrProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
 class UEnum : public UField {
 public:
     TArray<FName> Names;
-};
-
-class UStruct : public UField {
-public:
-    UBOOL IsChildOf(const UStruct *SomeBase) const
-    {
-        for (const UStruct *Struct = this; Struct;
-             Struct = static_cast<const UStruct *>(Struct->SuperField))
-            if (Struct == SomeBase)
-                return 1;
-        return 0;
-    }
-    virtual UStruct *GetInheritanceSuper();
-
-    UField *Children;
-    INT unk_34[12];
-    UProperty *ConstructorLink;
-};
-
-class UClass : public UStruct {
-public:
-    UClass *GetSuperClass() const { return static_cast<UClass *>(SuperField); }
-
-    INT unk_68[8];
-    DWORD ClassFlags;
-    INT unk_8c;
-    FName ClassConfigName;
-    INT unk_94[6];
-    TArray<BYTE> Defaults;
-    INT unk_b8[13];
-    TArray<FName> HideCategories;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
 inline UBOOL UObject::IsA(UClass *Base) const
@@ -172,7 +40,6 @@ template <class T> inline T *Cast(UObject *Object)
     return Object && Object->IsA(T::StaticClass()) ? static_cast<T *>(Object) : 0;
 }
 
-typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
 typedef long LONG;
 typedef void *HANDLE;
@@ -266,6 +133,7 @@ inline void WComboBox::OpenWindow(UBOOL bVisible, UBOOL bSort)
 }
 
 #include "../object/registry_object_info.h"
+#include "../object/struct_is_child_of.h"
 
 // Lists the registered classes of one kind.
 void GetRegistryObjects(TArray<FRegistryObjectInfo> &Results, UClass *Class, UClass *MetaClass,

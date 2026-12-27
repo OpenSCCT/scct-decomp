@@ -17,6 +17,7 @@
 
 #include "../core/name_table.h"
 #include "../object/subsystem.h"
+#include "../actor/actor.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -143,12 +144,6 @@ struct FUnnamedNode_fd0c0
     FUnnamedNode_fd0c0 *Next;           // +0x2c
     DWORD Flags;                        // +0x34
 };
-class AActor
-{
-public:
-    char unk_0[0x24];
-    FUnnamedNode_fd0c0 *FirstNode;      // +0x24 (neutral name)
-};
 class UViewport
 {
 public:
@@ -255,7 +250,7 @@ __declspec(noinline) void UInput::GetButtonAndAxisOffsets()
         GUnnamedMap_c92400 = (TMap<FName, INT> *)GMalloc->Malloc(sizeof(TMap<FName, INT>), L"FArray");
     if (!GUnnamedMap_c92404)
         GUnnamedMap_c92404 = (TMap<FName, INT> *)GMalloc->Malloc(sizeof(TMap<FName, INT>), L"FArray");
-    for (FUnnamedNode_fd0c0 *Node = Viewport->Actor->FirstNode; Node; Node = Node->Next)
+    for (FUnnamedNode_fd0c0 *Node = (FUnnamedNode_fd0c0 *)Viewport->Actor->Class; Node; Node = Node->Next)
         if (Node->Flags & 4)
             AddKeyMapEntry(Node);
 }

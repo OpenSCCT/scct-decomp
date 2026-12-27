@@ -10,7 +10,7 @@ template <class T> __declspec(noinline) T *Cast(UObject *Src)
 {
     if (Src == 0)
         return 0;
-    for (UClass *Class = Src->Class; Class != 0; Class = Class->SuperField)
+    for (UClass *Class = Src->Class; Class != 0; Class = Class->GetSuperClass())
         if (Class == &T::PrivateStaticClass)
             return (T *)Src;
     return 0;

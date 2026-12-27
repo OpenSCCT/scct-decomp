@@ -9,23 +9,10 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "particle_records.h"
+#include "../actor/actor.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-
-// The actor fields used below. Offsets from retail; names are guesses.
-class AActor
-{
-public:
-    BYTE unk_0[0x80];
-    FVector Location;           // 0x80
-    FVector Velocity;           // 0x8c
-    BYTE unk_98[0x29c - 0x98];
-    FLOAT CollisionRadius;      // 0x29c
-    FLOAT Field_2a0;            // 0x2a0, scales the push
-    BYTE unk_2a4[0x2e6 - 0x2a4];
-    BYTE Physics;               // 0x2e6
-};
 
 // UParticleEmitter (vtable slot 26 is shared by USpriteEmitter, UMeshEmitter
 // and UFlicFlocEmitter).
@@ -42,13 +29,13 @@ public:
 // 0xfbc70: push live particles inside Other's collision radius away from it.
 void UParticleEmitter::UnnamedVirtual_fbc70(AActor *Other, FLOAT Strength)
 {
-    switch (Other->Physics)
+    switch (Other->ForceType)
     {
     case 1:
-        if (Other->CollisionRadius == 0.f)
+        if (Other->ForceRadius == 0.f)
             break;
     {
-        FLOAT Radius = Other->CollisionRadius;
+        FLOAT Radius = Other->ForceRadius;
         FLOAT RadiusSquared = Radius * Radius;
         FLOAT InvRadiusSquared = 1.f / RadiusSquared;
         FParticle *P = &Particles(0);
@@ -69,7 +56,7 @@ void UParticleEmitter::UnnamedVirtual_fbc70(AActor *Other, FLOAT Strength)
                     FLOAT Push = (FLOAT)sqrt(Other->Velocity.SizeSquared()) - (Dir | P->Velocity);
                     if (Push > 0.f)
                     {
-                        Push = Push * Other->Field_2a0 * Strength;
+                        Push = Push * Other->ForceScale * Strength;
                         if (Push > 0.f)
                         {
                             P->Velocity += Dir * (Push * DistSquared * InvRadiusSquared);
@@ -82,29 +69,6 @@ void UParticleEmitter::UnnamedVirtual_fbc70(AActor *Other, FLOAT Strength)
         }
     }
     }
-}
-
-// 0xfbec0: FSArray::Add for 200-byte elements (strings "FSArray::Add" and
-// "FSArray"). LTCG: this in esi, Count in eax.
-struct FSArray
-{
-    void *Data;
-    INT ArrayNum;
-    INT Add(INT Count);
-};
-
-INT FSArray::Add(INT Count)
-{
-    INT Index = ArrayNum;
-    ArrayNum += Count;
-    INT Bytes = ArrayNum * 200;
-    if (Data == 0)
-    {
-        Data = Bytes > 0 ? GMalloc->Malloc(Bytes, L"FSArray::Add") : 0;
-    }
-    else
-        Data = GMalloc->Realloc(Data, Bytes, L"FSArray");
-    return Index;
 }
 
 // 0xfbf20: blend two bytes. LTCG: A in eax, B in ecx; tail-calls _ftol.
@@ -184,7 +148,6 @@ __declspec(noinline) FVector FVector::operator+=(const FVector &V)
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 // Constructing the objects emits their vtables, which keeps the virtuals.
 void Driver_fbc70(void *Mem, UParticleEmitter *E, AActor *A, FLOAT S) { Escape(new(Mem) UParticleEmitter); E->UnnamedVirtual_fbc70(A, S); }
-INT Driver_fbec0(FSArray *A, INT N) { Escape(&GMalloc); return A->Add(N) + A->Add(1); }
 INT Driver_fbf20(const BYTE *A, const BYTE *B, FLOAT F) { return LerpByte(A[0], B[0], F) + LerpByte(A[1], B[1], F); }
 void Driver_fbf60(void *Mem, UnnamedClass_fbf60 *P) { Escape(&GMalloc); { UnnamedClass_fbf60 L; Escape(&L); } delete P; }
 void Driver_fbf90(UnnamedClass_fbf90 *C, UnnamedContext_fbf90 *X) { C->Apply(X); }

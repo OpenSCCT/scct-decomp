@@ -6,14 +6,10 @@
 #include "mgm_device_pages.h"
 #include "../magma/magma_allocator.h"
 #include "../game/hud/hud_actor_types.h"
+#include "../game/objects/interact_objects.h"
 
-class ASInteractionManager : public AActor {
-public:
-    bool HasUsableInteractions();
-};
-
-// ASPlayerController::eventIsSpectating
-inline UBOOL ASPlayerController::eventIsSpectating()
+// APlayerController::eventIsSpectating
+inline UBOOL APlayerController::eventIsSpectating()
 {
     struct { UBOOL ReturnValue; } Parms;
     Parms.ReturnValue = 0;

@@ -14,6 +14,7 @@
 #include "../core/array_destroy.h"
 #include "../core/array_free.h"
 #include "../core/array_construct.h"
+#include "frame.h"
 
 typedef unsigned int size_t;
 
@@ -82,22 +83,6 @@ FString FString::Caps() const
 #pragma auto_inline(on)
 
 class __single_inheritance UObject;
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *Vtbl;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, void *Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_STR(V) FString V; Stack.Step(Stack.Object, &V);
 #define P_GET_INT(V) INT V = 0; Stack.Step(Stack.Object, &V);

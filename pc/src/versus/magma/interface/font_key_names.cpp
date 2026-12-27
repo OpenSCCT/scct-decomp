@@ -7,6 +7,8 @@
 #include "../../menus/mgm_menu_system.h"
 #include <wchar.h>
 #include "../../core/containers.h"
+#include "../../actor/controller.h"
+#include "../../engine/player.h"
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
@@ -14,18 +16,6 @@ INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 struct FKeyNameTable {
     BYTE unk_00[0x34];
     FString Names[255];                         // 0x34
-};
-
-class UPlayer {
-public:
-    BYTE unk_00[0x64];
-    FKeyNameTable *KeyTable;                    // 0x64
-};
-
-class APlayerController {
-public:
-    BYTE unk_000[0x4a4];
-    UPlayer *Player;                            // 0x4a4
 };
 
 class UViewport {
@@ -164,7 +154,7 @@ void FMagmaFont::Prepare(TCHAR *Text)
                 Key = FindKeyForBinding(L"ShowMenu", Player);
             }
             if (Key != -1) {
-                appSprintf(Buffer, L"%s", *Player->Player->KeyTable->Names[Key]);
+                appSprintf(Buffer, L"%s", *((FKeyNameTable *)Player->Player->GUIController)->Names[Key]);
                 INT Added = wcslen(Buffer);
                 wcscat(Buffer, Text + i + Count + 1);
                 Text[i] = 0;

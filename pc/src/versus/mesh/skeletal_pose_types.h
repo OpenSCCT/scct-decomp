@@ -20,6 +20,7 @@
 #include "../level/primitive.h"
 #include "mesh_animation_data.h"
 #include "animation_channel.h"
+#include "../object/uclass.h"
 
 typedef __int64 SQWORD;
 
@@ -75,16 +76,11 @@ template <class T> INT TSimpleArray<T>::Add(INT Count)
     return Index;
 }
 
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
-
 // Object, if it is of class T or of a class made from it.
 template <class T> inline T *Cast(UObject *Object)
 {
     if (Object)
-        for (UClass *Super = Object->Class; Super; Super = Super->SuperField)
+        for (UClass *Super = Object->Class; Super; Super = Super->GetSuperClass())
             if (Super == &T::PrivateStaticClass)
                 return (T *)Object;
     return 0;

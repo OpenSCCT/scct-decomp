@@ -29,7 +29,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    if (Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction))
+    if (Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction))
         return (UFunction *)Found;
     return 0;
 }
@@ -78,7 +78,7 @@ UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InNam
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UState *Super = Struct->SuperField;
+        UState *Super = Struct->GetSuperState();
         if (!Super)
             return 0;
         Struct = Super;

@@ -5,6 +5,8 @@
 #include "../../unreal_types.h"
 #include "../core/archive.h"
 #include "../object/object.h"
+#include "../net/channels.h"
+#include "../net/net_driver.h"
 
 
 template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
@@ -22,28 +24,6 @@ public:
     virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4C();
     virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5C();
     virtual void Close();                          // 0x60
-};
-
-class UNetConnection
-{
-public:
-    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
-    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
-    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
-    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
-    virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4C();
-    virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5C();
-    virtual void V60(); virtual void V64(); virtual void V68(); virtual void V6C();
-    virtual void FlushNet();                       // 0x70
-    char unk_4[0xef0 - 4];
-    UChannelBase* Channels[1];                     // 0xef0
-};
-
-class UNetDriver
-{
-public:
-    char unk_0[0x38];
-    UNetConnection* ServerConnection;              // 0x38
 };
 
 class ULevel;

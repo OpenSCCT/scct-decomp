@@ -17,8 +17,12 @@
 #include "../core/array_add_item.h"
 #include "../core/array_empty_all.h"
 #include "../materials/material.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
+#include "../materials/solid_color_texture.h"
+#include "canvas_util.h"
+#include "../render/line_batcher.h"
+#include "../math/identity_matrix.h"
+#include "../object/uclass.h"
 
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -26,17 +30,8 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
     return &Array(Index);
 }
 
-extern FMatrix GIdentityMatrix;
-
 class FOutputDevice;
 
-extern UObject *GObjTransientPkg;
-
-class UClass {
-public:
-    BYTE unk_0[0x104];
-    void (*ClassConstructor)(void *);
-};
 
 // UObject::StaticConstructObject
 inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, FName Name,
@@ -51,21 +46,8 @@ inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, 
     return Result;
 }
 
-class FTexture {
-public:
-    virtual QWORD GetCacheId();
-};
-
 // A one-texel texture (constructor 0x1129b0).
 #pragma pack(push, 4)
-class FSolidColorTexture : public FTexture {
-public:
-    FColor Color;
-    INT Revision;
-    QWORD CacheId;
-
-    FSolidColorTexture(FColor InColor);
-};
 #pragma pack(pop)
 
 class UProxyBitmapMaterial : public UMaterial {
@@ -97,11 +79,10 @@ public:
 
 template <class T> __forceinline T *ConstructObject()
 {
-    return (T *)UObject::StaticConstructObject(&T::PrivateStaticClass, GObjTransientPkg, NAME_None);
+    return (T *)UObject::StaticConstructObject(&T::PrivateStaticClass, UObject::GObjTransientPkg, NAME_None);
 }
 
 class FRenderInterface;
-class FVertexStream;
 
 class FRenderState {
 public:
@@ -166,75 +147,9 @@ public:
     void SetMaterial(UMaterial *Material, INT Flags) { State->SetMaterial(this, Material, Flags); }
 };
 
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-};
-
-struct FCanvasVertex {
-    FVector Point;
-    FColor Color;
-    FLOAT U, V;
-
-    FCanvasVertex(FLOAT InX, FLOAT InY, FLOAT InZ, FColor InColor, FLOAT InU, FLOAT InV)
-        : Point(InX, InY, InZ), Color(InColor), U(InU), V(InV)
-    {
-    }
-    FCanvasVertex(const FVector &InPoint, FColor InColor, FLOAT InU, FLOAT InV)
-        : Point(InPoint), Color(InColor), U(InU), V(InV)
-    {
-    }
-};
-
-enum { CANVAS_MaxVertices = 1362 };
-
-// A batch of tiles, text and lines in canvas coordinates.
-class FCanvasUtil : public FVertexStream {
-public:
-    INT PrimitiveType;                          // 0x04
-    UMaterial *Material;                        // 0x08
-    INT NumPrimitives;                          // 0x0c
-    FRenderInterface *RI;                       // 0x10
-    FMatrix ScreenToCanvas;                     // 0x14
-    FMatrix CanvasToScreen;                     // 0x54
-    TArray<FCanvasVertex> Vertices;             // 0x94
-
-    void Flush();
-    void BeginPrimitive(INT InType, UMaterial *InMaterial, INT NumVertices)
-    {
-        if (PrimitiveType != InType || Material != InMaterial
-            || Vertices.Num() + NumVertices > CANVAS_MaxVertices) {
-            Flush();
-            PrimitiveType = InType;
-            Material = InMaterial;
-        }
-    }
-    void BeginBatch();
-    void FlushBatch();
-    void DrawLine(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor Color);
-    void DrawBlendedQuad(const FVector *Points, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                         UMaterial *InMaterial, FColor Color1, FColor Color2, FColor Color3,
-                         FColor Color4, BYTE Blending, UBOOL ZWrite, UBOOL AlphaTest);
-    void AddQuad(const FVector *Points, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2, FColor Color1,
-                 FColor Color2, FColor Color3, FColor Color4);
-};
-
-struct FLineVertex {
-    FVector Point;
-    FColor Color;
-};
 
 // Lines collected for one draw call.
 #pragma pack(push, 4)
-class FLineBatcher : public FVertexStream {
-public:
-    TArray<FLineVertex> Vertices;               // 0x04
-    QWORD CacheId;                              // 0x10
-    UBOOL ZTest;                                // 0x18
-    FRenderInterface *RI;                       // 0x1c
-
-    void Flush(DWORD Flags);
-};
 #pragma pack(pop)
 
 #endif

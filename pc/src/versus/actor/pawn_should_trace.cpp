@@ -6,31 +6,20 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "controller.h"
+#include "info.h"
+#include "pawn.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 // UE2 FStateFrame: probe mask lives at +0x1c.
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;
-};
 #pragma pack(pop)
-
-struct FFrame
-{
-    void *VTable;
-    void *Node;
-    void *Object;
-    BYTE *Code;
-};
 
 inline FLOAT Square(FLOAT A) { return A * A; }
 
 class UFunction;
-
-class UClass : public UField {};
 
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -41,8 +30,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return SomeBase == 0;
 }
 
-class AActor;
-
 class ULevel
 {
 public:
@@ -50,144 +37,9 @@ public:
     DOUBLE TimeSeconds;
 };
 
-class ALevelInfo;
-class AController;
-
-class AActor : public UObject
-{
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual UBOOL VSlot26_Test(AActor *Other);
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
-    virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
-    virtual void VirtualSlot78();
-    virtual AActor *GetViewTarget();
-    BYTE unk_28[0x80 - 0x28];
-    FVector Location;
-    BYTE unk_8c[0x100 - 0x8c];
-    void *Ptr100;                   // unnamed
-    BYTE unk_104[0x1a0 - 0x104];
-    ALevelInfo *Level;
-    ULevel *XLevel;
-    BYTE unk_1a8[0x1c0 - 0x1a8];
-    FLOAT LastRenderTime;
-    BYTE unk_1c4[0x268 - 0x1c4];
-    FLOAT CollisionRadius;
-    BYTE unk_26c[0x2d9 - 0x26c];
-    BYTE Physics;
-    BYTE unk_2da[0x2e8 - 0x2da];
-    DWORD Bits2e8_Pad0 : 25;
-    DWORD bFlag2e8_25 : 1;          // unnamed actor bool
-    DWORD Bits2e8_Pad26 : 1;
-    DWORD bFlag2e8_27 : 1;          // unnamed actor bool
-    DWORD Bits2e8_Pad28 : 4;
-
-    void execPlayerCanSeeMe(FFrame &Stack, void *Result);
-    void eventProbe144(INT A);
-};
-
-class AController : public AActor
-{
-public:
-    BYTE unk_2ec[0x2f4 - 0x2ec];
-    DWORD Bits2f4_Pad0 : 16;
-    DWORD bIsPlayer : 1;
-    DWORD Bits2f4_Pad17 : 15;
-    BYTE unk_2f8[0x324 - 0x2f8];
-    AController *NextController;
-    BYTE unk_328[0x504 - 0x328];
-    AActor *ViewTarget;
-    BYTE unk_508[0x5f0 - 0x508];
-    DWORD bBehindView : 1;
-
-    UBOOL LineOfSightTo(AActor *Other, INT bUseLOSFlag = 0);    // RVA 0xf14a0
-};
-
-// The rotation used by TestCanSeeMe lives at +0xe0 of the controller; it sits
-// inside AActor's padding above, so it is reached through this accessor.
-inline FRotator &ControllerRotation(AController *C) { return *(FRotator *)((BYTE *)C + 0xe0); }
-
-UBOOL TestCanSeeMe(AController *Player, AActor *Actor);
-
-class APlayerController : public AController
-{
-public:
-    static UClass PrivateStaticClass;   // 0x10cc6ce8
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    BYTE unk_2ec[0x4a8 - 0x2ec];
-    BYTE NetMode;
-    BYTE unk_4a9[0x510 - 0x4a9];
-    AController *ControllerList;
-};
+UBOOL TestCanSeeMe(APlayerController *Player, AActor *Actor);
 
 enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1, NM_ListenServer = 2, NM_Client = 3 };
-
-class APawn : public AActor
-{
-public:
-    BYTE unk_2ec[0x38c - 0x2ec];
-    AController *Controller;
-
-    UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);
-    void ForwardProbe144(INT A);
-};
 
 // Class pushed to the IsA test in ShouldTrace (0x10cc1568); unnamed.
 extern UClass Unnamed_10cc1568;
@@ -198,13 +50,13 @@ UBOOL APawn::ShouldTrace(AActor *SourceActor, DWORD TraceFlags)
 {
     if (TraceFlags & 0x100)
         return 0;
-    if (bFlag2e8_27 && SourceActor && !SourceActor->IsKindOfClass(&Unnamed_10cc1568))
+    if (bOnlyAffectPawns && SourceActor && !SourceActor->IsKindOfClass(&Unnamed_10cc1568))
         return 0;
-    if ((TraceFlags & 0x40) && SourceActor && !SourceActor->VSlot26_Test(this))
+    if ((TraceFlags & 0x40) && SourceActor && !SourceActor->IsBlockedBy(this))
         return 0;
     if (TraceFlags & 0x8000)
-        return bFlag2e8_25;
-    if ((TraceFlags & 0x2000) && Ptr100 && Physics == 8)
+        return bAcceptsProjectors;
+    if ((TraceFlags & 0x2000) && StaticMesh && DrawType == 8)
         return 1;
     return TraceFlags & 1;
 }
@@ -215,7 +67,7 @@ struct Probe144_Parms
 };
 
 // RVA 0x92e70 (LTCG: this in ESI), published in actor/actor_events.cpp.
-__declspec(noinline) void AActor::eventProbe144(INT A)
+__declspec(noinline) void AActor::eventAnimEnd(INT A)
 {
     if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 24)))
     {
@@ -227,11 +79,11 @@ __declspec(noinline) void AActor::eventProbe144(INT A)
 
 // RVA 0xafed0. Hands probe event 0x144 to the controller when it is probing
 // for it, otherwise raises it on the pawn itself. Unnamed in the evidence.
-void APawn::ForwardProbe144(INT A)
+void APawn::NotifyAnimEnd(INT A)
 {
     if (Controller && Controller->IsProbing(NAME_AnimEnd))
     {
-        Controller->eventProbe144(A);
+        Controller->eventAnimEnd(A);
         return;
     }
     if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 24)))
@@ -245,7 +97,7 @@ void APawn::ForwardProbe144(INT A)
 // RVA 0xb0010 (LTCG: Player in EAX, Actor in ESI). UE2 TestCanSeeMe helper of
 // execPlayerCanSeeMe. Near: 10 bytes differ, Player kept in EBX instead of EDI
 // because the LineOfSightTo stand-in takes this in EBX where retail uses EDI.
-__declspec(noinline) UBOOL TestCanSeeMe(AController *Player, AActor *Actor)
+__declspec(noinline) UBOOL TestCanSeeMe(APlayerController *Player, AActor *Actor)
 {
     if (!Player)
         return 0;
@@ -254,7 +106,7 @@ __declspec(noinline) UBOOL TestCanSeeMe(AController *Player, AActor *Actor)
     FLOAT DistSq = (Actor->Location - Player->ViewTarget->Location).SizeSquared();
     return (DistSq < 100000.0 * (Actor->CollisionRadius + 3.6))
         && (Player->bBehindView
-            || Square(ControllerRotation(Player).Vector() | (Actor->Location - Player->ViewTarget->Location)) >= 0.25f * DistSq)
+            || Square(Player->Rotation.Vector() | (Actor->Location - Player->ViewTarget->Location)) >= 0.25f * DistSq)
         && Player->LineOfSightTo(Actor);
 }
 
@@ -275,9 +127,9 @@ void AActor::execPlayerCanSeeMe(FFrame &Stack, void *Result)
     }
     else
     {
-        for (AController *Next = Level->ControllerList; Next; Next = Next->NextController)
+        for (AController *Next = Level->ControllerList; Next; Next = Next->nextController)
         {
-            if (Next->bIsPlayer && TestCanSeeMe(Cast<APlayerController>(Next), this))
+            if (Next->bIsAPlayerController && TestCanSeeMe(Cast<APlayerController>(Next), this))
             {
                 Seen = 1;
                 break;
@@ -292,7 +144,15 @@ void AActor::execPlayerCanSeeMe(FFrame &Stack, void *Result)
 typedef void (AActor::*ActorNative)(FFrame &, void *);
 typedef void (APawn::*PawnIntFunc)(INT);
 ActorNative Driver_aff50() { return &AActor::execPlayerCanSeeMe; }
-PawnIntFunc Driver_afed0() { return &APawn::ForwardProbe144; }
+void Escape(void *);
+#pragma inline_depth(0)
+void Keep_NotifyAnimEnd(APawn *Object, INT Channel)
+{
+    Object->APawn::NotifyAnimEnd(Channel);
+}
+#pragma inline_depth()
+
+PawnIntFunc Driver_afed0() { Escape((void *)&Keep_NotifyAnimEnd); return &APawn::NotifyAnimEnd; }
 // Stand-in for AController::LineOfSightTo (RVA 0xf14a0), which retail links
 // into the same LTCG image with a custom convention (this in EDI, arguments
 // on the stack). Only its convention matters to the callers above; the body

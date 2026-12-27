@@ -8,19 +8,11 @@
 #include "../game/hud/hud_actor_types.h"
 #include "mgm_localize.h"
 #include "../core/empty_text.h"
+#include "../game/mission/spersistent_data.h"
 
 APlayerController *GetMgmPlayerController();
 AGameInfo *GetMgmGameInfo();
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-// SBase.SPersistentData
-class USPersistentData : public UObject {
-public:
-    BYTE unk_28[0x34 - 0x28];
-    FString LevelName;
-    BYTE unk_40[0x58 - 0x40];
-    BITFIELD bDedicatedServer : 1;
-};
 
 USPersistentData *GetMgmPersistentData();
 

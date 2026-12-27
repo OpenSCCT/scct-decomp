@@ -21,35 +21,24 @@
 #include "../core/array_add_item.h"
 #include "../static_mesh/static_mesh_records.h"
 #include "../materials/material.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/raw_streams.h"
+#include "emitter.h"
+#include "../math/identity_matrix.h"
+#include "../object/uclass.h"
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
-
-extern FMatrix GIdentityMatrix;
 
 struct FScaleMatrix : public FMatrix {
     FScaleMatrix(const FVector &Scale);
 };
 
-// The objects and materials, as far as the render functions look into them.
-class UClass;
-
 class FOutputDevice;
 
-extern UObject *GObjTransientPkg;
-
-class UClass : public UObject {
-public:
-    UClass *SuperClass;
-    BYTE unk_2c[0x104 - 0x2c];
-    void (*ClassConstructor)(void *);
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperClass) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == SomeBase)
             return 1;
     }
@@ -98,8 +87,6 @@ struct FDynamicActor {
 };
 
 class FRenderInterface;
-class FVertexStream;
-class FIndexBuffer;
 
 class FRenderTransformTarget {
 public:
@@ -133,12 +120,12 @@ public:
     virtual void VirtualSlot11();
     virtual void VirtualSlot12(FColor Color);
     virtual void VirtualSlot13();
-    virtual void VirtualSlot14(INT Mode, INT Flag, INT Value);
-    virtual void VirtualSlot15(INT Value);
+    virtual void VirtualSlot14(INT Mode, INT Flag, FLOAT Value);
+    virtual void VirtualSlot15(FLOAT Value);
     virtual void VirtualSlot16();
     virtual void VirtualSlot17();
-    virtual void VirtualSlot18(BYTE Flag, INT Value, INT Extra);
-    virtual void VirtualSlot19(BYTE Flag, INT Value, INT Extra);
+    virtual void VirtualSlot18(BYTE Flag, FLOAT Value, INT Extra);
+    virtual void VirtualSlot19(BYTE Flag, FLOAT Value, INT Extra);
     virtual void VirtualSlot20();
     virtual void VirtualSlot21();
     virtual void VirtualSlot22();
@@ -221,72 +208,6 @@ public:
     DWORD AcceptsProjectors : 1;
 };
 
-class AEmitter {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual UMaterial *GetSkin(INT Index);
-
-    BYTE unk_4[0x80 - 0x4];
-    FVector Location;
-    BYTE unk_8c[0xbc - 0x8c];
-    FVector PrePivot;
-    BYTE unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;
-    BYTE unk_ec[0x170 - 0xec];
-    INT unk_170;
-    INT unk_174;
-    INT unk_178;
-    INT unk_17c;
-    INT unk_180;
-    BYTE unk_184[0x2e8 - 0x184];
-    DWORD unk_2e8_0 : 10;
-    DWORD unk_2e8_10 : 1;
-    DWORD unk_2e8_11 : 21;
-    DWORD unk_2ec_0 : 16;
-    DWORD unk_2ec_16 : 1;
-    DWORD unk_2ec_17 : 7;
-    DWORD unk_2ec_24 : 1;
-    BYTE unk_2f0[0x35c - 0x2f0];
-    UParticleMaterial *ParticleMaterial;
-};
-
 struct FParticle {
     FVector Location;
     BYTE unk_c[0x30 - 0xc];
@@ -346,29 +267,32 @@ public:
                         TList<FDynamicLight *> *Lights, FRenderInterface *RI);
 };
 
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
-class FIndexBuffer {
-public:
-    virtual void VirtualSlot0();
-};
-
 class FStaticMeshVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     BYTE unk_4[0xb0 - 0x60];
 };
 
 class FStaticMeshUVStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     BYTE unk_4[0x20 - 0x4];
-};
-
-class FRawIndexBuffer : public FIndexBuffer {
-public:
-    BYTE unk_4[0xdc - 0xc4];
 };
 
 class UStaticMesh {

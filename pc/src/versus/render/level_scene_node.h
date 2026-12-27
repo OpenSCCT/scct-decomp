@@ -17,22 +17,16 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../materials/material.h"
-
-typedef unsigned __int64 QWORD;
+#include "render_streams.h"
+#include "../materials/solid_color_texture.h"
+#include "../canvas/canvas_util.h"
+#include "../object/uclass.h"
 
 // Blends two bytes, 0xfbf20.
 INT LerpByte(const BYTE &A, const BYTE &B, FLOAT Alpha);
 
-class UClass;
 class FOutputDevice;
 
-extern UObject *GObjTransientPkg;
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x104 - 0x28];
-    void (*ClassConstructor)(void *);
-};
 
 inline UObject *ConstructObject(UClass *Type, UObject *Outer, FName Name = NAME_None,
                                 DWORD Flags = 0, UObject *Template = 0,
@@ -54,21 +48,8 @@ public:
     void AddReference(UObject **Ref) { GlobalObjectPtrs.AddItem(Ref); }
 };
 
-class FTexture {
-public:
-    virtual QWORD GetCacheId();
-};
-
 // A one-texel texture of a solid colour, constructor at 0x1129b0.
 #pragma pack(push, 4)
-class FSolidColorTexture : public FTexture {
-public:
-    FColor Color;
-    INT Revision;
-    QWORD CacheId;
-
-    FSolidColorTexture(FColor InColor);
-};
 #pragma pack(pop)
 
 class UProxyBitmapMaterial : public UMaterial {
@@ -116,41 +97,6 @@ public:
     virtual void VirtualSlot19();
     virtual void SetStencilOp(INT Test, DWORD Reference, DWORD Mask, INT FailOp, INT ZFailOp,
                               INT PassOp, DWORD WriteMask);        // 0x50
-};
-
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-};
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-};
-
-struct FCanvasVertex {
-    FLOAT X, Y, Z;
-    DWORD Color;
-    FLOAT U, V;
-};
-
-// A batch of tiles in canvas coordinates.
-class FCanvasUtil : public FVertexStream {
-public:
-    INT PrimitiveType;
-    UMaterial *Material;
-    INT NumPrimitives;
-    FRenderInterface *RI;
-    FMatrix CanvasToScreen;
-    FMatrix ScreenToClip;
-    TArray<FCanvasVertex> Vertices;
-    QWORD CacheId;
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI);
-    ~FCanvasUtil();
-    void Flush();
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                  FLOAT Z, UMaterial *InMaterial, FColor Color);
 };
 
 class AActor {
@@ -214,6 +160,8 @@ public:
     UBOOL unk_5c;
 };
 
+#include "render_targets.h"
+
 class UViewport {
 public:
     BYTE unk_00[0x30];
@@ -223,7 +171,7 @@ public:
     BYTE unk_74[0xa0 - 0x74];
     INT SizeX, SizeY;              // 0xa0
     BYTE unk_a8[0xe4 - 0xa8];
-    FRenderTarget RenderTarget;    // 0xe4
+    FViewportRenderTarget RenderTarget;    // 0xe4
 };
 
 // The statistics graph over the viewport, drawn by 0x135050.

@@ -33,11 +33,8 @@ extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR 
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
 #include "../core/string_output_device.h"
-
-class FArchive {
-public:
-    virtual ~FArchive();
-};
+#include "../net/net_driver.h"
+#include "../object/uclass.h"
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 UBOOL ParseUBOOL(const TCHAR *Stream, const TCHAR *Match, UBOOL &OnOff);
@@ -45,20 +42,7 @@ INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 UBOOL appSaveStringToFile(const FString &String, const TCHAR *Filename,
                           FFileManager *FileManager);
 
-class UClass;
-
 #define ANY_PACKAGE ((UObject *)-1)
-
-class UClass : public UField {
-public:
-    BYTE               unk_30[0xa0 - 0x30];
-    TArray<UField *>   NetFields;
-
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // UObject::IsA: whether the object's class is SomeBase or derives from it. No base fits all.
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -202,9 +186,6 @@ public:
     virtual void VirtualSlot1();
     virtual void DrawQuad(FGeometricElement *Element, const FVector &A, const FVector &B,
         const FVector &C, const FVector &D, const FGeometricColor &Color);
-};
-
-class UNetDriver : public UObject, public FExec {
 };
 
 class ULevel : public UObject {

@@ -1,81 +1,14 @@
-// Archive the animation channels and bone controllers of a skeletal mesh instance.
-#include "../build.h"
-#include "../core/name.h"
-#include "../../unreal_math.h"
-#include "../static_mesh/static_mesh_arrays.h"
+// skeletal_instance_archive.cpp -- how the channels and bone controls of a skinned mesh instance are saved
+#include "skeletal_mesh.h"
+#include "../core/app_memzero.h"
+#include "../core/archive_bytes.h"
 #include "../core/lazy_archive.h"
-#include "../core/compact_index.inl"
+#include "../core/element_array_archive.inl"
 
-#include "mesh_animation_channels.h"
-#include "../core/unknown.h"
-#include "../object/object.h"
-
-struct FBox
-{
-    FVector Min, Max;
-};
-
-struct FSphere
-{
-    FVector Center;
-    FLOAT Radius;
-};
-
-class UPrimitive : public UObject
-{
-public:
-    virtual void Serialize(FArchive &Ar);
-    FBox BoundingBox;
-    FSphere BoundingSphere;
-};
-
-class UMeshInstance : public UPrimitive {};
-
-#pragma pack(push, 4)
-class ULodMeshInstance : public UMeshInstance
-{
-public:
-    BYTE unk_50[0x5c - 0x50];
-    unsigned __int64 LastFrame;
-    FLOAT LastAnimFrame;
-    BYTE unk_68[0x74 - 0x68];
-    INT unk_74;
-};
-
-struct MeshAnimLinkup;
-class USkeletalMeshInstance : public ULodMeshInstance
-{
-public:
-    virtual void Serialize(FArchive &Ar);
-
-    BYTE unk_78[0xa8 - 0x78];
-    TArray<MeshAnimLinkup> AnimLinkups;
-    TArray<FCoords> CachedCoords;
-    FCoords MeshCoords;
-    INT unk_f0, unk_f4;
-    BYTE unk_f8[8];
-    TArray<MeshAnimChannel> Blends;
-    TArray<FBoneScaler> Scalers;
-    TArray<FBoneControl> BoneAdjustments, BoneDirections;
-    BYTE unk_130[8];
-    TArray<FQuat> CachedOrientations;
-    TArray<FVector> CachedPositions;
-    TArray<DWORD> unk_150;
-};
-#pragma pack(pop)
-
-typedef char UObjectSize[sizeof(UObject) == 0x28 ? 1 : -1];
-typedef char UPrimitiveSize[sizeof(UPrimitive) == 0x50 ? 1 : -1];
-typedef char UMeshInstanceSize[sizeof(UMeshInstance) == 0x50 ? 1 : -1];
-typedef char ULodMeshInstanceSize[sizeof(ULodMeshInstance) == 0x78 ? 1 : -1];
-typedef char MeshAnimChannelSize[sizeof(MeshAnimChannel) == 0x90 ? 1 : -1];
-typedef char FBoneControlSize[sizeof(FBoneControl) == 0x44 ? 1 : -1];
-
-FArchive &operator<<(FArchive &, TArray<FBoneScaler> &);
-FArchive &operator<<(FArchive &, TArray<FQuat> &);
-FArchive &operator<<(FArchive &, TArray<FVector> &);
-FArchive &operator<<(FArchive &, TArray<DWORD> &);
-FArchive &operator<<(FArchive &, TArray<FCoords> &);
+FArchive &operator<<(FArchive &Ar, FCoords &Coords);
+template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array);
+template <> FArchive &operator<<(FArchive &Ar, TArray<DWORD> &Array);
+template <> FArchive &operator<<(FArchive &Ar, TArray<FCoords> &Array);
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
@@ -87,70 +20,80 @@ inline FArchive &operator<<(FArchive &Ar, FRotator &R)
     return Ar << R.Pitch << R.Yaw << R.Roll;
 }
 
-FArchive &operator<<(FArchive &Ar, FBoneControl &Bone)
+inline FArchive &operator<<(FArchive &Ar, FQuat &Quat)
 {
-    return Ar << Bone.BoneIndex << Bone.BoneName << Bone.Turn << Bone.Trans
-              << Bone.RotationAlpha << Bone.TranslationAlpha << Bone.RotationFadeIn << Bone.TranslationFadeIn
-              << Bone.RotationFadeOut << Bone.TranslationFadeOut << Bone.bTranslationFading << Bone.bRotationFading;
+    return Ar << Quat.X << Quat.Y << Quat.Z << Quat.W;
+}
+
+inline FArchive &operator<<(FArchive &Ar, FBoneScaler &Scaler)
+{
+    return Ar << Scaler.Bone << Scaler.BoneName << Scaler.ScaleUniform << Scaler.Coords;
+}
+
+FArchive &operator<<(FArchive &Ar, FBoneControl &Control)
+{
+    return Ar << Control.BoneIndex << Control.BoneName << Control.Turn << Control.Trans
+              << Control.RotationAlpha << Control.TranslationAlpha << Control.RotationFadeIn
+              << Control.TranslationFadeIn << Control.RotationFadeOut << Control.TranslationFadeOut
+              << Control.bTranslationFading << Control.bRotationFading;
 }
 
 FArchive &operator<<(FArchive &Ar, MeshAnimChannel &Channel)
 {
     if (!Ar.IsPersistent()) {
-        Ar << Channel.unk_00;
+        Ar << (FName &)Channel.unk_0;
         Ar << Channel.MeshAnimIndex;
         Ar << Channel.AnimSequence;
         Ar << Channel.AnimRate;
         Ar << Channel.AnimFrame;
-        Ar << Channel.LastFrame;
+        Ar << Channel.AnimLast;
         Ar << Channel.TweenRate;
-        Ar << Channel.unk_1c;
+        Ar << Channel.RateAfterTween;
         Ar << Channel.OrigRate;
-        Ar << Channel.unk_24[0];
-        Ar << Channel.unk_24[1];
+        Ar << Channel.unk_24;
+        Ar << Channel.unk_28;
         Ar << Channel.bAnimFinished;
         Ar << Channel.bAnimLoop;
         Ar << Channel.bNotifies;
-        Ar << Channel.unk_38;
+        Ar << Channel.bBlending;
         Ar << Channel.unk_3c;
         Ar << Channel.unk_40;
         Ar << Channel.bAnimBackwards;
-        Ar << Channel.unk_48;
-        Ar << Channel.bGlobalPoseCurrent;
+        Ar << Channel.bNotifyDisabled;
+        Ar << Channel.bGlobalPose;
         Ar << Channel.CurrentAlpha;
         Ar << Channel.CurrentInTime;
         Ar << Channel.CurrentOutTime;
-        Ar << Channel.unk_60;
-        Ar << Channel.unk_5c;
+        Ar << Channel.BlendTarget;
+        Ar << Channel.BlendTimeLeft;
         Ar << Channel.TweenProgress;
         Ar << Channel.StartBoneIndex;
         Ar << Channel.CachedAnimFrame;
         Ar << Channel.CachedSequence;
-
-        // SetBlendParams writes a float at +0x78 and an FName at +0x84.
-        // The archive visits +0x78 through its virtual name operator and +0x84 as raw bytes.
-        Ar << reinterpret_cast<FName &>(Channel.BlendAlpha);
-        Ar << Channel.BlendInTime;
-        Ar << Channel.BlendOutTime;
-        Ar.Serialize(&Channel.StartBone, sizeof(Channel.StartBone));
-        Ar << Channel.bGlobalPose;
-        Ar << Channel.bBlendSet;
+        Ar << Channel.QueuedSequence;
+        Ar << Channel.QueuedRate;
+        Ar << Channel.QueuedTween;
+        Ar << Channel.bQueuedLoop;
+        Ar << Channel.bQueuedBackwards;
+        Ar << Channel.bQueued;
     }
     return Ar;
 }
 
-#include "../core/element_array_archive.inl"
+template FArchive &operator<<(FArchive &Ar, TArray<FBoneScaler> &Array);
+template FArchive &operator<<(FArchive &Ar, TArray<MeshAnimChannel> &Array);
+template FArchive &operator<<(FArchive &Ar, TArray<FBoneControl> &Array);
 
-// UObject and its primitive bounds are serialized before transient animation data.
+// The pose is built anew after a load, and only an archive that does not persist holds it.
 void USkeletalMeshInstance::Serialize(FArchive &Ar)
 {
     UPrimitive::Serialize(Ar);
     if (!Ar.IsPersistent()) {
-        Ar << Blends;
+        Ar << Channels;
         Ar << Scalers;
         Ar << BoneAdjustments;
-        Ar << unk_f0;
-        Ar << unk_f4;
+        Ar << CurrentLOD;
+        Ar << (INT &)CurrentLODQuality;
         Ar << CachedOrientations;
         Ar << CachedPositions;
         Ar << unk_150;
@@ -160,4 +103,14 @@ void USkeletalMeshInstance::Serialize(FArchive &Ar)
         Ar << OldIndices;
         Ar << CachedCoords;
     }
+}
+
+// Scaffolding for the link, not part of the units.
+void Escape(void *);
+
+void Driver_SkeletalInstanceArchive(FArchive &Ar, USkeletalMeshInstance *Instance)
+{
+    Escape(&GMalloc);
+    Instance[0].USkeletalMeshInstance::Serialize(Ar);
+    Instance[1].USkeletalMeshInstance::Serialize(Ar);
 }

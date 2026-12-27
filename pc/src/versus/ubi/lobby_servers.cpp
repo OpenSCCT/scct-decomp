@@ -247,6 +247,17 @@ void CLobbySrvConnectionList::AddMessage( int Where, int RoomId, int ServerId,
     }
 }
 
+// SendToAllServers: wraps a message in one of the lobby servers' type and sends it to every one of
+// them.
+bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataList Data )
+{
+    clDataList Message;
+
+    Message.Add( Type );
+    Message.Add( Data );
+    return SendToAll( MESSAGE_LOBBY, Priority, &Message );
+}
+
 // AddServer: adds a server's address, unless the server is known.
 bool CLobbySrvConnectionList::AddServer( int ServerId, const char* InAddress,
     unsigned short InPort )

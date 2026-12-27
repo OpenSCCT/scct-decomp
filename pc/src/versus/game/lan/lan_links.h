@@ -21,6 +21,9 @@
 #include "lan_server.h"
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
+#include "slan_links.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
 
 // Retail clears the count twice when the client empties its list of servers.
 template<class T> inline void TArray<T>::Empty()
@@ -34,16 +37,9 @@ template<class T> inline void TArray<T>::Empty()
     ArrayNum = 0;
 }
 
-class UClass;
 class UFunction;
 class UProperty;
-struct FFrame;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -51,63 +47,17 @@ typedef unsigned int   SOCKET;
 typedef unsigned short USHORT;
 typedef unsigned long  ULONG;
 
-// A script delegate: a function name and the object it is called on.
-struct FScriptDelegate {
-    UObject *Object;
-    FName    FunctionName;
-};
-
-class UStruct;
-struct FStateFrame;
-
-class UStruct;
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-
-class UStruct : public UObject {
-public:
-    BYTE       unk_28[0x80 - 0x28];
-    FFieldHash FieldHash;           // +0x80
-
-    // Finds a field of this structure or of one it extends; name invented.
-    UObject *FindField(FName InName) { return FindFieldInHash(this, &FieldHash, InName); }
-};
-
-class UClass : public UStruct {
-public:
-    DWORD ClassFlags;               // +0x88
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;                  // the function or state being executed
-    UObject *Object;                // the object it executes on
-    BYTE    *Code;                  // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE     unk_14[0x4];
-    UStruct *StateNode;             // +0x18
-};
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 // Finds a field in the object's state, then in its class.
 inline UObject *UObject::FindObjectField(FName InName, UBOOL bGlobal)
 {
     if (StateFrame && StateFrame->StateNode && !bGlobal) {
-        UObject *Found = StateFrame->StateNode->FindField(InName);
+        UObject *Found = FindFieldInHash(StateFrame->StateNode, &StateFrame->StateNode->FieldHash, InName);
         if (Found)
             return Found;
     }
-    return Class->FindField(InName);
+    return FindFieldInHash(Class, &Class->FieldHash, InName);
 }
 
 inline UFunction *CastFunction(UObject *Found)
@@ -135,26 +85,6 @@ inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
     Type *Var = GPropAddr ? (Type *)GPropAddr : Var##T
 #define P_FINISH Stack.Code++
 
-// Engine.LevelInfo, as far as the links use it.
-class ALevelInfo {
-public:
-    BYTE   unk_0[0x190];
-    DOUBLE TimeSeconds;             // +0x190
-};
-
-// Engine.Actor, as far as the links use it.
-class AActor : public UObject {
-public:
-    BYTE        unk_28[0x1a4 - 0x28];
-    ALevelInfo *Level;              // +0x1a4
-    BYTE        unk_1a8[0x2f8 - 0x1a8];
-};
-
-struct FIpAddr {
-    INT Addr;
-    INT Port;
-};
-
 struct sockaddr;
 enum { INVALID_SOCKET = -1, SOCKET_ERROR = -1, AF_INET = 2 };
 
@@ -167,38 +97,12 @@ __declspec(dllimport) int __stdcall WSAGetLastError();
 }
 const TCHAR *SocketErrorText(INT Code = -1);    // name invented
 
-class AInternetLink : public AActor {
-public:
-    BYTE   LinkMode;                // +0x2f8
-    SOCKET Socket;                  // +0x2fc
-    INT    Port;                    // +0x300
-    SOCKET RemoteSocket;            // +0x304
-    void  *PrivateResolveInfo;      // +0x308
-    INT    DataPending;             // +0x30c
-    BYTE   ReceiveMode;             // +0x310
-
-    SOCKET &GetSocket() { return Socket; }
-};
-
-class AUdpLink : public AInternetLink {
-public:
-    INT   BroadcastAddr;            // +0x314
-    UBOOL debugUseAnonymousPlateform : 1;   // +0x318
-    FLOAT lastFrameTime;            // +0x31c
-    FLOAT cumFrameTime;             // +0x320
-    INT   nbFrameTimes;             // +0x324
-    FLOAT currentFrameTime;         // +0x328
-
-    void sendData(void *data, int dataSize, DWORD addr, DWORD port);
-
-    // The platform the packets name; name invented.
-    INT GetPlatform() const
-    {
-        if (debugUseAnonymousPlateform)
-            return -1;
-        return 1;
-    }
-};
+inline INT AUdpLink::GetPlateFormCPP()
+{
+    if (debugUseAnonymousPlateform)
+        return -1;
+    return 1;
+}
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Src);
@@ -254,111 +158,72 @@ struct FLanServerInfo {
 };
 #pragma pack(pop)
 
-struct SLANClientLink_eventEventSLANClientLink_Parms {
-    BYTE EventType;
+// Engine.Level, as far as the links use it.
+class ULevel {
+public:
+    BYTE   unk_0[0x190];
+    DOUBLE TimeSeconds;             // +0x190
 };
 
-class ASLANClientLink : public AUdpLink {
-public:
-    enum SLANClientLinkEvent {
-        EVTSLANClientLink_SERVER_ADDED,
-        EVTSLANClientLink_SERVER_DELETED,
-        EVTSLANClientLink_SERVER_UPDATED
-    };
-
-    INT             NbServers;              // +0x32c
-    BYTE            sentNonce[24];          // +0x330
-    BYTE            nonceId;                // +0x348
-    BYTE            nbNonceToRemember;      // +0x349
-    INT             nbSentNonce;            // +0x34c
-    FScriptDelegate __OnEvent__Delegate;    // +0x350
-
-    INT FindServer(INT Addr, INT Port, UBOOL *bFound, bool bAdd);
-    bool IsKnownNonce(BYTE *Nonce);
-    void eventEventSLANClientLink(BYTE EventType);
-
-    DECLARE_NATIVE(execGetPingTime)
-    DECLARE_NATIVE(execGetbMatchHasBegun)
-    DECLARE_NATIVE(execgetMaxPlayers)
-    DECLARE_NATIVE(execGetNbPlayerInGame)
-    DECLARE_NATIVE(execGetPBEnabled)
-    DECLARE_NATIVE(execGetIpAsString)
-    DECLARE_NATIVE(execGetGamePort)
-    DECLARE_NATIVE(execgetLevelName)
-    DECLARE_NATIVE(execgetLevelPublicName)
-    DECLARE_NATIVE(execgetPlayerName)
-    DECLARE_NATIVE(execGetServerEngineVersion)
-    DECLARE_NATIVE(execClearServerList)
-    DECLARE_NATIVE(execPingServers)
-    DECLARE_NATIVE(execReceivedBinary)
+struct SLANClientLink_eventEventSLANClientLink_Parms {
+    BYTE EventType;
 };
 
 struct SLANServerLink_IntReturn_Parms {         // of the events that return a number
     INT ReturnValue;
 };
 
-class ASLANServerLink : public AUdpLink {
-public:
-    INT      MaxPlayers;                // +0x32c
-    INT      nbPlayers;                 // +0x330
-    INT      TimeLimit;                 // +0x334
-    BITFIELD matchHasBegun : 1;         // +0x338
-    BITFIELD bGamesInARowPlaying : 1;
-    FString  PlayerName;                // +0x33c
-    FString  LevelName;                 // +0x348
-    FString  levelPublicName;           // +0x354
-    INT      ServerPort;                // +0x360: the script calls it Port
-    UObject *Controller;                // +0x364
+inline void ASLANServerLink::eventrefreshInfos()
+{
+    ProcessEvent(FindFunctionChecked(NAME_refreshInfos), 0, 0);
+}
 
-    void eventrefreshInfos() { ProcessEvent(FindFunctionChecked(NAME_refreshInfos), 0, 0); }
-    FString eventgetPlayerName();
-    FString eventgetLevelName();
-    FString eventgetLevelPublicName();
-    UBOOL eventgetMatchHasBegun()
-    {
-        SLANServerLink_IntReturn_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_getMatchHasBegun), &Parms, 0);
-        return Parms.ReturnValue != 0;
-    }
-    INT eventgetMaxPlayers()
-    {
-        SLANServerLink_IntReturn_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_getMaxPlayers), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-    INT eventgetNbPlayers()
-    {
-        SLANServerLink_IntReturn_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_getNbPlayers), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-    INT eventgetTimeLimit()
-    {
-        SLANServerLink_IntReturn_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_getTimeLimit), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-    INT eventgetPBServerSetting()
-    {
-        SLANServerLink_IntReturn_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_getPBServerSetting), &Parms, 0);
-        return Parms.ReturnValue;
-    }
-    INT eventGetServerPort()
-    {
-        SLANServerLink_IntReturn_Parms Parms;
-        Parms.ReturnValue = 0;
-        ProcessEvent(FindFunctionChecked(NAME_GetServerPort), &Parms, 0);
-        return Parms.ReturnValue;
-    }
+inline UBOOL ASLANServerLink::eventgetMatchHasBegun()
+{
+    SLANServerLink_IntReturn_Parms Parms;
+    Parms.ReturnValue = 0;
+    ProcessEvent(FindFunctionChecked(NAME_getMatchHasBegun), &Parms, 0);
+    return Parms.ReturnValue != 0;
+}
 
-    DECLARE_NATIVE(execReceivedBinary)
-    DECLARE_NATIVE(execStopServer)
-};
+inline INT ASLANServerLink::eventgetMaxPlayers()
+{
+    SLANServerLink_IntReturn_Parms Parms;
+    Parms.ReturnValue = 0;
+    ProcessEvent(FindFunctionChecked(NAME_getMaxPlayers), &Parms, 0);
+    return Parms.ReturnValue;
+}
+
+inline INT ASLANServerLink::eventgetNbPlayers()
+{
+    SLANServerLink_IntReturn_Parms Parms;
+    Parms.ReturnValue = 0;
+    ProcessEvent(FindFunctionChecked(NAME_getNbPlayers), &Parms, 0);
+    return Parms.ReturnValue;
+}
+
+inline INT ASLANServerLink::eventgetTimeLimit()
+{
+    SLANServerLink_IntReturn_Parms Parms;
+    Parms.ReturnValue = 0;
+    ProcessEvent(FindFunctionChecked(NAME_getTimeLimit), &Parms, 0);
+    return Parms.ReturnValue;
+}
+
+inline INT ASLANServerLink::eventgetPBServerSetting()
+{
+    SLANServerLink_IntReturn_Parms Parms;
+    Parms.ReturnValue = 0;
+    ProcessEvent(FindFunctionChecked(NAME_getPBServerSetting), &Parms, 0);
+    return Parms.ReturnValue;
+}
+
+inline INT ASLANServerLink::eventGetServerPort()
+{
+    SLANServerLink_IntReturn_Parms Parms;
+    Parms.ReturnValue = 0;
+    ProcessEvent(FindFunctionChecked(NAME_GetServerPort), &Parms, 0);
+    return Parms.ReturnValue;
+}
 
 #endif // VERSUS_LAN_LINKS_H

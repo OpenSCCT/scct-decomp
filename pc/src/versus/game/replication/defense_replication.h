@@ -4,19 +4,13 @@
 #define VERSUS_GAME_REPLICATION_DEFENSE_REPLICATION_H
 
 #include "../gadgets/defense_layout.h"
+#include "../../net/channels.h"
 
 // Core.PackageMap; only the slot the comparisons use is named.
 class UPackageMap : public UObject {
 public:
     virtual ~UPackageMap();
     virtual UBOOL CanSerializeObject(UObject *Object);
-};
-
-// Engine.ActorChannel; only the byte the comparisons write is named.
-class UActorChannel : public UObject {
-public:
-    BYTE unk_28[0x7e - 0x28];
-    BYTE bActorMustStayDirty;
 };
 
 template<class T> inline T *FindObjectFast(UObject *Outer, FName Package, FName Group, FName Name,

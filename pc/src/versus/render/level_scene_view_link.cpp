@@ -11,7 +11,7 @@ __declspec(noinline) USkeletalMesh *CastToSkeletalMesh(UObject *Object)
 {
     if (Object == 0)
         return 0;
-    for (UClass *Class = Object->Class; Class != 0; Class = Class->SuperField)
+    for (UClass *Class = Object->Class; Class != 0; Class = Class->GetSuperClass())
         if (Class == &USkeletalMesh::PrivateStaticClass)
             return (USkeletalMesh *)Object;
     return 0;

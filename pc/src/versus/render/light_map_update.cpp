@@ -1,5 +1,6 @@
 // light_map_update.cpp -- brings one surface's light map up to date and copies it out
 #include "light_map_update.h"
+#include "../actor/info.h"
 
 
 enum { CID_LightMap = 0x18 };               // the kind in the low byte of a cache id; name invented
@@ -23,8 +24,8 @@ struct FCachedLightMap {
     INT     unk_14;
 };
 
-// FLightMapTexture::GetTextureData (class name invented)
-void FLightMapTexture::GetTextureData(INT MipIndex, void *Dest, INT Stride, ETextureFormat Format,
+// FLightMap::GetTextureData (class name invented)
+void FLightMap::GetTextureData(INT MipIndex, void *Dest, INT Stride, ETextureFormat Format,
                                       UBOOL bColoredMips)
 {
     UModel *Model = Level->Model;
@@ -58,7 +59,7 @@ void FLightMapTexture::GetTextureData(INT MipIndex, void *Dest, INT Stride, ETex
     }
 
     if (bChanged) {
-        AActor *Zone = Level->GetZoneActor(iZone);
+        AZoneInfo *Zone = (AZoneInfo *)Level->GetZoneActor(iZone);
         FColor Ambient(
             FGetHSV(Zone->AmbientHue, Zone->AmbientSaturation, Zone->AmbientBrightness) * 0.5f);
         for (INT Y = 0; Y < SizeY; Y++) {
@@ -69,7 +70,7 @@ void FLightMapTexture::GetTextureData(INT MipIndex, void *Dest, INT Stride, ETex
         for (i = 0; i < Bitmaps.Num(); i++) {
             FMemMark Mark(GSceneMem);
             FLightBitmap *Bitmap = &Bitmaps(i);
-            if (Bitmap->LightActor && !Bitmap->LightActor->bDynamicLight
+            if (Bitmap->LightActor && !Bitmap->LightActor->bDeleteMe
                 && Bitmap->LightActor->LightEffect != LE_ESpotShadow) {
                 FDynamicLight *Light = Bitmap->LightActor->GetLightRenderData();
                 BYTE *Samples = SpreadLightBits(Bitmap, Bitmap->MinX, Bitmap->MinY, Bitmap->MaxX,
@@ -105,9 +106,9 @@ void FLightMapTexture::GetTextureData(INT MipIndex, void *Dest, INT Stride, ETex
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_1211c0(FLightMapTexture *LightMap)
+void Driver_1211c0(FLightMap *LightMap)
 {
     Escape(&GSceneMem);
     Escape(&FMemStack::UnusedChunks);
-    LightMap->FLightMapTexture::GetTextureData(0, 0, 0, (ETextureFormat)0, 0);
+    LightMap->FLightMap::GetTextureData(0, 0, 0, (ETextureFormat)0, 0);
 }

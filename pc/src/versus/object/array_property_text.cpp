@@ -5,13 +5,13 @@
 // FSArray::Add: the unit's own copy is versus-vd-3b5e0; the property code expands it.
 inline INT FSArray::Add(INT Count, INT ElementSize)
 {
-    INT Index = Num;
-    Num += Count;
+    INT Index = ArrayNum;
+    ArrayNum += Count;
     if (!Data)
-        Data = Num * ElementSize > 0
-            ? (BYTE *)GMalloc->Malloc(Num * ElementSize, FSArrayAddTag) : 0;
+        Data = ArrayNum * ElementSize > 0
+            ? GMalloc->Malloc(ArrayNum * ElementSize, FSArrayAddTag) : 0;
     else
-        Data = (BYTE *)GMalloc->Realloc(Data, Num * ElementSize, FSArrayTag);
+        Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, FSArrayTag);
     return Index;
 }
 
@@ -23,11 +23,11 @@ UBOOL UArrayProperty::Identical(const void *A, const void *B) const
     BYTE *DataA;
     BYTE *DataB;
     if (PropertyFlags & CPF_CompactArray) {
-        Num = ((FSArray *)A)->Num;
-        if (Num != (B ? ((FSArray *)B)->Num : 0))
+        Num = ((FSArray *)A)->ArrayNum;
+        if (Num != (B ? ((FSArray *)B)->ArrayNum : 0))
             return 0;
-        DataA = ((FSArray *)A)->Data;
-        BYTE *Other = B ? ((FSArray *)B)->Data : 0;
+        DataA = (BYTE *)((FSArray *)A)->Data;
+        BYTE *Other = B ? (BYTE *)((FSArray *)B)->Data : 0;
         DataB = Other;
     } else {
         Num = ((FArray *)A)->ArrayNum;
@@ -60,11 +60,11 @@ void UArrayProperty::ExportTextItem(TCHAR *Text, BYTE *Value, BYTE *Default, INT
     BYTE *DefaultData;
     INT DefaultNum;
     if (PropertyFlags & CPF_CompactArray) {
-        Num = ((FSArray *)Value)->Num;
-        Data = ((FSArray *)Value)->Data;
-        INT OtherNum = Default ? ((FSArray *)Default)->Num : -1;
+        Num = ((FSArray *)Value)->ArrayNum;
+        Data = (BYTE *)((FSArray *)Value)->Data;
+        INT OtherNum = Default ? ((FSArray *)Default)->ArrayNum : -1;
         DefaultNum = OtherNum;
-        BYTE *Other = Default ? ((FSArray *)Default)->Data : 0;
+        BYTE *Other = Default ? (BYTE *)((FSArray *)Default)->Data : 0;
         DefaultData = Other;
     } else {
         Num = ((FArray *)Value)->ArrayNum;

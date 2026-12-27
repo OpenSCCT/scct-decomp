@@ -81,7 +81,7 @@ void FD3DSetup50::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT 
                 SetFlatStage(this, RI, Diffuse, ModifierInfo);
             } else {
                 RI->CurrentState->Passes[0]->Stages[Stage].Texture = RI->CacheTexture(
-                    RI->LockedViewport->Actor->Level->DefaultTexture->Get(
+                    RI->LockedViewport->Actor->Level->pWhiteDotTexture->Get(
                     RI->LockedViewport->CurrentTime, RI->LockedViewport)->GetRenderInterface());
                 RI->CurrentState->Passes[0]->StagesUsed = Stage + 1;
             }

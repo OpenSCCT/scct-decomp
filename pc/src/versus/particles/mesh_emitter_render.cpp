@@ -17,7 +17,7 @@ INT UMeshEmitter::RenderParticles(FDynamicActor *DynamicActor, FSceneNode *Scene
     RI->EnableLighting(Lit, 0, 0, 0, FSphere(&BoundingBox.Min, 2));
     INT LightIndex = 0;
     if (Lit) {
-        Owner->unk_2ec_24 = 0;
+        Owner->bUnlit = 0;
         RI->SetAmbientLight(DynamicActor->AmbientColor);
         for (TList<FDynamicLight *> *Light = Lights; Light; Light = Light->Next)
             RI->SetLight(LightIndex++, Light->Element);
@@ -31,11 +31,11 @@ INT UMeshEmitter::RenderParticles(FDynamicActor *DynamicActor, FSceneNode *Scene
     RI->SetIndexBuffer(&StaticMesh->IndexBuffer, 0);
 
     if (RI->CurrentPass == 1) {
-        RI->VirtualSlot14(0, Owner->unk_2e8_10, Owner->unk_178);
+        RI->VirtualSlot14(0, Owner->bSideFadeEffect, Owner->HeatIntensity);
     } else if (RI->CurrentPass == 13) {
-        RI->VirtualSlot18(Owner->unk_2ec_16, Owner->unk_17c, 0);
+        RI->VirtualSlot18(Owner->bEMFIsOn, Owner->EMFIntensity, 0);
     } else if (RI->CurrentPass == 14) {
-        RI->VirtualSlot19(Owner->unk_2ec_16, Owner->unk_180, 0);
+        RI->VirtualSlot19(Owner->bEMFIsOn, Owner->EMFOpacity, 0);
     }
 
     INT NumRendered = 0;
@@ -63,7 +63,7 @@ INT UMeshEmitter::RenderParticles(FDynamicActor *DynamicActor, FSceneNode *Scene
             static UColorModifier *ColorModifier;
             if (!ColorModifier) {
                 ColorModifier = ConstructObject<UColorModifier>(UColorModifier::StaticClass(),
-                                                                GObjTransientPkg);
+                                                                UObject::GObjTransientPkg);
                 GGlobalTempObjects->GlobalObjectPtrs.AddItem((UObject **)&ColorModifier);
             }
             if (UseParticleColor) {

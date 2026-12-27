@@ -8,25 +8,20 @@
 
 #include "../game/hud/hud_drawing_layout.h"
 #include "interactions.h"
+#include "../render/render_streams.h"
+#include "../materials/base_texture.h"
+#include "../canvas/canvas_util.h"
+#include "player.h"
 
 class FRenderInterface;
 
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-};
-
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-};
+#include "../render/render_targets.h"
 
 class UViewport : public UPlayer {
 public:
-    BYTE              unk_34[0xe4 - 0x34];
-    FRenderTarget     RenderTarget;
-    BYTE              unk_e8[0x140 - 0xe8];
+    BYTE              unk_68[0xe4 - 0x68];
+    FViewportRenderTarget RenderTarget;
+    BYTE              unk_f4[0x140 - 0xf4];
     FRenderInterface *RenderInterface;      // name invented
     BYTE              unk_144[0x14c - 0x144];
     INT               Precaching;           // name invented
@@ -68,21 +63,6 @@ class FActorSceneNode : public FSceneNode {
 public:
     FActorSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget, AActor *InViewActor,
                     AActor *InCameraActor, FLOAT InFovAngle);
-};
-
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
-class FCanvasUtil : public FVertexStream {
-public:
-    BYTE    unk_4[0x14 - 0x4];
-    FMatrix CanvasToScreen;
-    BYTE    unk_54[0xa8 - 0x54];
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRenderInterface);  // 0x111ad0
-    ~FCanvasUtil();                                                                 // 0x111c00
 };
 
 class UClient : public UObject {

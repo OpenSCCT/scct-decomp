@@ -3,6 +3,7 @@
 #define VERSUS_VECTOR_CROSS_CALL __declspec(noinline)
 #define VERSUS_VECTOR_CROSS_CALLED   // retail calls the copy out of line
 #include "../gadgets/launchers_layout.h"
+#include "../../object/uclass_defaults.h"
 
 // Retail calls this copy here; the link would expand it.
 __declspec(noinline) inline FVector operator^(const FVector &A, const FVector &B)
@@ -36,7 +37,7 @@ UBOOL ASPlayerController::CheckBarrier(FGeometricElement *Element, const FVector
     FVector Moving = Pawn->Velocity.TransformVectorBy(ToLocal);
     FVector Gap = Point - Pawn->Location;
     FVector Base = Pawn->Location;
-    Base += Pawn->PrePivot - Pawn->Class->DefaultActor->PrePivot;
+    Base += Pawn->PrePivot - Pawn->Class->GetDefaultActor()->PrePivot;
     if ((Facing | Direction) < -0.7 && Base.Z > Point.Z - 40.0 && Base.Z < Point.Z + 5.0
         && Moving.X > -1.0 && Gap.SizeSquared2D() < 900.0f) {
         FCheckResult Hit(1.0f, 0);
@@ -73,7 +74,7 @@ void ASPlayerController::execCheckBarrier(FFrame &Stack, RESULT_DECL)
         if (Current && Current->GetKind() == GE_Ledge) {
             FLOAT Radius = SBPawn->m_LedgeGrabArmsRadius;
             FVector Zone = SBPawn->m_LedgeGrabArmsZone;
-            Zone += Pawn->PrePivot - Pawn->Class->DefaultActor->PrePivot;
+            Zone += Pawn->PrePivot - Pawn->Class->GetDefaultActor()->PrePivot;
             FCoords ToWorld = Pawn->LocalToWorld();
             FVector Center = Zone.TransformPointBy(ToWorld);
             *(UBOOL *)Result = CheckBarrier(Current, Center, Next, Radius);

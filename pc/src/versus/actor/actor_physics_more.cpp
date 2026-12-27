@@ -6,32 +6,22 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "actor.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 // Zero vector (retail 0x10ccacc0, read through a pointer).
 
-class AActor
-{
-public:
-    virtual void VirtualSlot65();
-
-    BYTE unk_04[0x7c];
-    FVector Location;   // 0x80
-    FVector Velocity;   // 0x8c
-    FVector unk_98;     // 0x98
-};
-
 // RVA 0x12f260 (AActor vtable slot 65)
-void AActor::VirtualSlot65()
+void AActor::BoundProjectileVelocity()
 {
-    if (!unk_98.IsZero())
+    if (!Acceleration.IsZero())
     {
-        if (Velocity.SizeSquared() > unk_98.SizeSquared())
+        if (Velocity.SizeSquared() > Acceleration.SizeSquared())
         {
             Velocity = Velocity.SafeNormal();
-            Velocity *= unk_98.Size();
+            Velocity *= Acceleration.Size();
         }
     }
 }
@@ -50,7 +40,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 void Escape(void *);
 void Driver_12f260(AActor *A)
 {
-    void (AActor::*P)() = &AActor::VirtualSlot65;
+    void (AActor::*P)() = &AActor::BoundProjectileVelocity;
     Escape(&P);
-    A->AActor::VirtualSlot65();
+    A->AActor::BoundProjectileVelocity();
 }

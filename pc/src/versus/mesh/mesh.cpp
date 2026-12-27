@@ -4,10 +4,11 @@
 #include "../level/primitive_construction.h"
 #include "../object/cache_ids.h"
 #include "../core/lazy_array.h"
+#include "../render/raw_streams.h"
 
 // The next cache identifier; each cached resource takes one.
 
-inline unsigned __int64 MakeCacheId(DWORD Kind)
+inline unsigned __int64 MakeCacheID(DWORD Kind)
 {
     return GCacheIdCounter++ * 0x100 + Kind;
 }
@@ -39,17 +40,6 @@ public:
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
-
-// A list of 16-bit indices with a cache identifier.
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer();
-    virtual void VirtualSlot0();
-
-    TArray<_WORD> Indices;
-    unsigned __int64 CacheId;
-    INT Revision;
-};
 
 // A list of 32-byte vertices with a cache identifier.
 class FMeshVertexStream {
@@ -153,7 +143,7 @@ public:
 // FRawIndexBuffer::FRawIndexBuffer
 FRawIndexBuffer::FRawIndexBuffer()
 {
-    CacheId = MakeCacheId(0xe2);
+    CacheId = MakeCacheID(CID_RenderIndices);
     Revision = 0;
 }
 
@@ -161,7 +151,7 @@ FRawIndexBuffer::FRawIndexBuffer()
 FMeshVertexStream::FMeshVertexStream()
 {
     Revision = 0;
-    CacheId = MakeCacheId(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
     unk_1c = 0;
     unk_20 = 0;
     unk_24 = 0;

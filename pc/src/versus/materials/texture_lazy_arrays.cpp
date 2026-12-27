@@ -10,6 +10,7 @@
 #include "../core/containers.h"
 #include "../core/array_count.h"
 #include "../core/lazy_array.h"
+#include "static_textures.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -120,15 +121,6 @@ template void TLazyArray<BYTE>::Unload();
 
 // Recorded from another file. This copy is here for the link.
 #pragma pack(push, 4)
-struct FStaticCubemap
-{
-    __declspec(noinline) FStaticCubemap(void *InOwner)
-        : Owner(InOwner), Id(GCacheIdCounter++ * 0x100 + 0xe0), Active(1) {}
-    virtual void Slot0();
-    void *Owner;
-    unsigned __int64 Id;
-    INT Active;
-};
 #pragma pack(pop)
 
 // Recorded from another file. This copy is here for the link.
@@ -149,10 +141,18 @@ public:
     FStaticCubemap *RenderCubemap;            // +0xd8
 };
 
+// Recorded from materials/shadow_bitmap_material.cpp. This copy is here for the link.
+__declspec(noinline) FStaticCubemap::FStaticCubemap(UCubemap *InOwner)
+    : Owner(InOwner)
+{
+    CacheId = MakeCacheID(CID_RenderTexture);
+    Revision = 1;
+}
+
 // UCubemap::UCubemap
 UCubemap::UCubemap()
 {
-    RenderCubemap = new(L"new") FStaticCubemap(this);
+    RenderCubemap = new(L"new") FStaticCubemap((UCubemap *)this);
 }
 
 // UCubemap::Destroy
@@ -181,7 +181,7 @@ void Driver_4860(TLazyArray<BYTE> *A, TLazyArray<BYTE> *B, TLazyArray<BYTE> *C, 
 }
 UTexture::UTexture()
 {
-    RenderInterface = new(L"new") FStaticCubemap(this);
+    RenderInterface = new(L"new") FStaticCubemap((UCubemap *)this);
 }
 void Driver_47a0(void *Mem, void *Mem2)
 {

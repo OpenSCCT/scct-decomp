@@ -16,6 +16,7 @@
 #include "../core/containers.h"
 #include "../core/string_compare.h"
 #include "../core/app_stricmp.h"
+#include "../object/uclass.h"
 
 DWORD appStrihash(const TCHAR *Data);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -77,14 +78,6 @@ FString &TMapBaseStringString::Set(const TCHAR *InKey, const TCHAR *InValue)
 
 // ---- Objects ----
 class FOutputDevice;
-class UClass;
-
-class UClass : public UObject
-{
-public:
-    DWORD unk_28[(0x104 - 0x28) / 4];
-    void (*ClassConstructor)(void *);       // +0x104
-};
 
 inline UObject *UObject::StaticConstructObject(UClass *InClass, UObject *InOuter, FName InName, DWORD SetFlags,
                                                UObject *InTemplate, FOutputDevice *Error, UObject *SubobjectRoot)

@@ -1,10 +1,9 @@
 // sensors_replication.cpp -- replication lists of the sound trigger, the ammunition
 // stock and the script objects a player can use
 #include "../objects/sensors_layout.h"
+#include "../../actor/draw_type.h"
 
 // Actor.uc's EDrawType: only the value the list tests.
-enum { DT_StaticMesh = 8 };
-
 // ASAmbientSoundTrigger::GetOptimizedRepList
 INT *ASAmbientSoundTrigger::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire,
                                                 INT *Ptr, UPackageMap *Map, UActorChannel *Channel)

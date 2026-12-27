@@ -17,6 +17,19 @@ inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
 // FAKEMATCH: the original is FPlane::FPlane (0xc9d30), whose W is InBase | InNormal. Written out in
 // this order the inlined sum comes out as in retail.
 
+// FAKEMATCH: the original calls UStaticMesh::GetSkin; retail's inliner expanded it here, where this link
+// would call it.
+__forceinline UMaterial *ExpandedSkin(UStaticMesh *StaticMesh, AActor *Owner, INT Index)
+{
+    UMaterial *Skin = Owner->GetSkin(Index);
+    if (Skin)
+        return Skin;
+    else if (StaticMesh->Materials(Index).Material)
+        return StaticMesh->Materials(Index).Material;
+    else
+        return GEngine->DefaultMaterial;
+}
+
 // FStaticMeshPointCheck::CheckNode -- walks the tree from NodeIndex, recursing into the near side.
 UBOOL FStaticMeshPointCheck::CheckNode(INT NodeIndex, const FBox *Box)
 {
@@ -77,7 +90,7 @@ UBOOL FStaticMeshPointCheck::CheckNode(INT NodeIndex, const FBox *Box)
                     if (Triangle.MaterialIndex == INDEX_NONE)
                         Result->Material = NULL;
                     else
-                        Result->Material = StaticMesh->GetSkin(Owner, Triangle.MaterialIndex);
+                        Result->Material = ExpandedSkin(StaticMesh, Owner, Triangle.MaterialIndex);
                     Result->Actor = Owner;
                     Result->Primitive = StaticMesh;
                     Result->MaterialIndex = Triangle.MaterialIndex;

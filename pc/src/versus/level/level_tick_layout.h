@@ -21,31 +21,23 @@
 #include "../core/array_remove.h"
 #include "../math/down_vector.h"
 #include "../actor/actor_types.h"
+#include "../core/qword.h"
+#include "../net/channels.h"
+#include "../net/net_driver.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, atan2)
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
-class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
 class UEngine;
-class UNetDriver;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-typedef unsigned __int64 QWORD;
-
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -58,79 +50,7 @@ template<class T> inline T Clamp(const T X, const T Low, const T High)
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-    virtual void Link();
-    virtual void SerializeBin();
-    virtual void SerializeTaggedProperties();
-    virtual void CleanupDestroyed(BYTE *Data);
-
-    UField *Children;
-    BYTE    unk_34[0x68 - 0x34];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0xac - 0x8c];
-    TArray<BYTE> Defaults;
-    BYTE  unk_b8[0x104 - 0xb8];
-    void (*ClassConstructor)(void *);
-    BYTE  unk_108[0x10c - 0x108];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-    QWORD   ProbeMask;
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -217,7 +137,6 @@ class AShadowProjector;
 class ASkyZoneInfo;
 class ATeamInfo;
 class AZoneInfo;
-class UActorChannel;
 class UCheatManager;
 class UConvexVolume;
 class UEchelonLightingMaterial;
@@ -228,10 +147,8 @@ class UMaterial;
 class UMesh;
 class UMeshInstance;
 class UModel;
-class UNetConnection;
 class UObjectPool;
 class UParticleEmitter;
-class UPlayer;
 class UPlayerInput;
 class UPrimitive;
 class USXBoxLiveRef;
@@ -1150,18 +1067,6 @@ struct FCheckResult {
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
 };
 
-// The member variable of a class that carries no other type of its own: what a field iterator
-// looks for when it zeroes the input axes.
-class UFloatProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-
-    BYTE  unk_30[0x34 - 0x30];
-    DWORD PropertyFlags;
-    BYTE  unk_38[0x3c - 0x38];
-    INT   Offset;
-};
-
 enum { CPF_Input = 4 };
 
 template <class T, DWORD ClassFlag>
@@ -1225,82 +1130,7 @@ public:
     virtual INT ObjectToIndex(UObject *Object);
 };
 
-// What a connection has collected for its next packet: a bit archive.
-class FBitWriter {
-public:
-    UBOOL IsError() const { return ArIsError; }
-    _WORD GetNumBytes() const { return (Num + 7) >> 3; }
-
-    BYTE         unk_0[0x2c];
-    INT          ArIsError;
-    BYTE         unk_30[0x40 - 0x30];
-    TArray<BYTE> Buffer;
-    _WORD        Num;
-    _WORD        Max;
-};
-
-enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
-enum { MAX_CHANNELS = 0x1ff };
-enum EChannelType { CHTYPE_None, CHTYPE_Control, CHTYPE_Actor };
-
 #pragma pack(push, 4)
-class UChannel : public UObject {
-public:
-    virtual void Init(UNetConnection *InConnection, INT InChannelIndex, UBOOL InOpenedLocally);
-    virtual void SetClosingFlag();
-    virtual void Close();
-    UBOOL IsNetReady(UBOOL Saturate);
-
-    UNetConnection *Connection;
-    BYTE            unk_2c[0x38 - 0x2c];
-    INT             NumOutRec;              // reliable bunches the other end has not received
-    BYTE            unk_3c[0x5c - 0x3c];
-};
-
-class UActorChannel : public UChannel {
-public:
-    void SetChannelActor(AActor *InActor);
-    void ReplicateActor();
-
-    AActor  *Actor;                         // zero once the channel is closing
-    INT      unk_60;
-    DOUBLE   RelevantTime;
-    BYTE     unk_6c[0x7d - 0x6c];
-    BYTE     bActorDirty;                   // name invented
-    BYTE     unk_7e[0x84 - 0x7e];
-    INT      unk_84;
-    BYTE     unk_88[0x90 - 0x88];
-    INT      unk_90;
-};
-
-class UNetDriver : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void LowLevelDestroy();
-    virtual void LowLevelGetNetworkNumber();
-    virtual void InitConnect();
-    virtual void InitListen();
-    virtual void TickFlush();
-    virtual void TickDispatch(FLOAT DeltaTime);
-
-    BYTE                     unk_28[0x2c - 0x28];
-    TArray<UNetConnection *> ClientConnections;
-    UNetConnection          *ServerConnection;
-    BYTE                     unk_3c[0x44 - 0x3c];
-    DOUBLE                   Time;
-    BYTE                     unk_4c[0x58 - 0x4c];
-    FLOAT                    RelevantTimeout;
-    BYTE                     unk_5c[0x8c - 0x5c];
-    INT                      QueuedBytes;
-};
-
-class UPlayer : public UObject {
-public:
-    virtual void ReadInput(FLOAT DeltaTime);
-
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-};
 
 // A UPlayer that shows on this machine.
 class UViewport {
@@ -1308,34 +1138,6 @@ public:
     static UClass PrivateStaticClass;
 };
 
-class UNetConnection : public UPlayer {
-public:
-    // Whether the driver can take another packet; Saturate makes it full.
-    UBOOL IsNetReady(UBOOL Saturate)
-    {
-        if (Saturate)
-            Driver->QueuedBytes = -Out.GetNumBytes();
-        return Driver->QueuedBytes + Out.GetNumBytes() <= 0;
-    }
-    UChannel *CreateChannel(EChannelType Type, UBOOL bOpenedLocally, INT ChannelIndex);
-
-    BYTE             unk_34[0x68 - 0x34];
-    UNetDriver      *Driver;
-    EConnectionState State;
-    BYTE             unk_70[0xb4 - 0x70];
-    UPackageMap     *PackageMap;
-    BYTE             unk_b8[0xe4 - 0xb8];
-    DOUBLE           LastReceiveTime;
-    BYTE             unk_ec[0xfc - 0xec];
-    DOUBLE           LastRepTime;
-    BYTE             unk_104[0x23c - 0x104];
-    FBitWriter       Out;
-    BYTE             unk_28c[0xef0 - 0x28c];
-    UChannel        *Channels[MAX_CHANNELS];
-    BYTE             unk_16ec[0x26fc - 0x16ec];
-    TArray<UChannel *> OpenChannels;
-    TArray<AActor *> SentTemporaries;
-};
 #pragma pack(pop)
 
 class UEngine : public UObject {

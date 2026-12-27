@@ -32,7 +32,6 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-class UClass;
 class UPackageMap;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
@@ -135,6 +134,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 #include "../core/name_table.h"
 #include "../core/lazy_array.h"
 #include "../sound/sound.h"
+#include "uclass.h"
 
 template<> __forceinline INT TArray<USound *>::Add(INT Count)
 {
@@ -297,11 +297,6 @@ template<class T> inline FArchive &operator<<(FArchive &Ar, TLazyArray<T> &This)
     }
     return Ar;
 }
-
-class UClass;
-
-class UStruct : public UField {};
-class UClass : public UStruct {};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

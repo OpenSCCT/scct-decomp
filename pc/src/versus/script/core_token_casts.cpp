@@ -76,7 +76,7 @@ void UObject::execNew(FFrame &Stack, RESULT_DECL)
     if (Flags & ~NEW_ALLOWED_FLAGS)
         Stack.Logf(L"new: Flags %08X not allowed", Flags & ~NEW_ALLOWED_FLAGS);
     if (!Outer)
-        Outer = GObjTransientPkg;
+        Outer = UObject::GObjTransientPkg;
     *(UObject **)Result = UObject::StaticConstructObject(Type, Outer, Name, Flags & NEW_ALLOWED_FLAGS, 0,
                                                 &Stack);
 }

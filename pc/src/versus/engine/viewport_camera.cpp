@@ -113,33 +113,11 @@ void FCameraSceneNode::Render(FRenderInterface *RI, UBOOL Clear)
 }
 
 #include "../core/memory_allocator.h"
+#include "../render/raw_streams.h"
 
-typedef unsigned __int64 QWORD;
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 
 #pragma pack(push, 4)
-class FVertexPool : public FVertexStream
-{
-public:
-    QWORD CacheId;          // +0x04
-    INT Size;               // +0x0c
-    INT Revision;           // +0x10
-    INT unk_14;             // +0x14
-    FVertexStream *Stream;  // +0x18
-    FVertexPool *NextPool;  // +0x1c
-    INT UnusedFrames;       // +0x20
-
-    ~FVertexPool()
-    {
-        if (NextPool)
-            delete NextPool;
-    }
-
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-};
 
 #pragma pack(pop)
 

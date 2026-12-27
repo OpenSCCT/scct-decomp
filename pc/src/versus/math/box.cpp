@@ -1,5 +1,7 @@
-// Work item 0201: Versus RVA 0x4f670-0x4f937.
+// box.cpp -- FBox: growing, transforming and storing a bounding box
+//
 // FVector / box helpers (Unreal Engine 2 UnMath.h style).
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -7,51 +9,7 @@
 #include "core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-
-#define INDEX_NONE -1
-
-inline DWORD GetTypeHash(const UObject *A) { return A ? A->GetIndex() : 0; }
-
-// TMap keyed by an object pointer with a 4-byte value (UnTemplate.h TMapBase).
-template<class TK, class TI> class TMapBase
-{
-protected:
-    class TPair
-    {
-    public:
-        INT HashNext;
-        TK Key;
-        TI Value;
-    };
-    TArray<TPair> Pairs;
-    INT *Hash;
-    INT HashCount;
-    void Rehash()
-    {
-        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
-        {for (INT i = 0; i < HashCount; i++)
-            NewHash[i] = INDEX_NONE;}
-        {for (INT i = 0; i < Pairs.Num(); i++)
-        {
-            TPair &Pair = Pairs(i);
-            INT iHash = (GetTypeHash(Pair.Key) & (HashCount - 1));
-            Pair.HashNext = NewHash[iHash];
-            NewHash[iHash] = i;
-        }}
-        if (Hash)
-            GMalloc->Free(Hash);
-        Hash = NewHash;
-    }
-public:
-    TMapBase() : Hash(0), HashCount(8) { Rehash(); }
-};
-
-template<class TK, class TI> class TMap : public TMapBase<TK, TI>
-{
-};
+#include "../core/array_add_item.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -61,7 +19,7 @@ template<class T> inline T Square(const T A) { return A*A; }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-// 0x4f7a0
+// FVector::Normalize
 UBOOL FVector::Normalize()
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
@@ -75,13 +33,13 @@ UBOOL FVector::Normalize()
 }
 
 #pragma auto_inline(off)
-// 0x4f800 (LTCG: this in EAX)
+// FBox::CheckValid
 UBOOL FBox::CheckValid() const
 {
     return IsValid();
 }
 
-// 0x4f820 (LTCG: this in ECX, Other in EDX)
+// FBox::operator+=
 FBox &FBox::operator+=(const FVector &Other)
 {
     if (IsValid())
@@ -101,23 +59,18 @@ FBox &FBox::operator+=(const FVector &Other)
     return *this;
 }
 
-// 0x4f910 (LTCG: V2 in EAX, V1 in ECX)
+// FDistSquared
 FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
     return Square(V2.X-V1.X) + Square(V2.Y-V1.Y) + Square(V2.Z-V1.Z);
 }
 #pragma auto_inline(on)
 
-// 0x4f670: TMap<UObject*,INT>::TMap() with TMapBase's ctor inlined (LTCG:
-// this on the stack, ret 4). Rehash (0x5aca0, this in ESI) is defined so the
-// linker gives it the retail calling convention.
-
-// ---- 0x4f6c0: operator<<(FArchive&, TArray<FUnnamedArray_4f6c0>&) ----
+// TMap<UObject*,INT>::TMap() with TMapBase's ctor inlined.
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-// 0x1ea40 (body approximated, not a match; defined so the linker picks its
-// register convention).
+// operator<<
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving)
@@ -142,8 +95,8 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// Element: a 12-byte array type whose constructor (FArray::FArray, 0x4630)
-// this unit calls rather than inlines. Neutral name.
+// Element: a 12-byte array type whose constructor (FArray::FArray) this unit calls rather than
+// inlines.
 class FUnnamedArray_4f6c0 : public FArray
 {
 public:
@@ -158,8 +111,6 @@ public:
     friend FArchive &operator<<(FArchive &Ar, FUnnamedArray_4f6c0 &A);
 };
 
-// 0x11b80 (body assumed: a byte array; defined so the linker picks its
-// register convention).
 #pragma auto_inline(off)
 FArchive &operator<<(FArchive &Ar, FUnnamedArray_4f6c0 &InA)
 {
@@ -182,7 +133,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedArray_4f6c0 &InA)
 }
 #pragma auto_inline(on)
 
-class TArrayUnnamed : public FArray
+class TWordArray : public FArray
 {
 public:
     FUnnamedArray_4f6c0 &operator()(INT i) { return ((FUnnamedArray_4f6c0 *)Data)[i]; }
@@ -196,25 +147,25 @@ public:
         for (INT i = Index; i < Index + Count; i++)
             (&(*this)(i))->~FUnnamedArray_4f6c0();
     }
-    friend FArchive &operator<<(FArchive &Ar, TArrayUnnamed &A);
+    friend FArchive &operator<<(FArchive &Ar, TWordArray &A);
 };
 #pragma auto_inline(off)
-// 0xc660 (defined so the linker picks its register convention).
-void TArrayUnnamed::Empty(INT Slack)
+// TWordArray::Empty
+void TWordArray::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
         (&(*this)(i))->~FUnnamedArray_4f6c0();
     ((FArrayEx *)this)->Empty(sizeof(FUnnamedArray_4f6c0), Slack);
 }
 #pragma auto_inline(on)
-inline void *operator new(unsigned int, TArrayUnnamed &Array)
+inline void *operator new(unsigned int, TWordArray &Array)
 {
     INT Index = Array.AddSlots(1);
     return &Array(Index);
 }
 
 #pragma auto_inline(off)
-FArchive &operator<<(FArchive &Ar, TArrayUnnamed &A)
+FArchive &operator<<(FArchive &Ar, TWordArray &A)
 {
     A.CountBytes(Ar);
     if (Ar.IsLoading())
@@ -235,11 +186,121 @@ FArchive &operator<<(FArchive &Ar, TArrayUnnamed &A)
 }
 #pragma auto_inline(on)
 
-// Scaffolding for the LTCG link, not part of the unit.
+// FBox::TransformBy
+__declspec(noinline) FBox FBox::TransformBy(const FMatrix &M) const
+{
+    FBox NewBox(0);
+    for (INT i = 0; i < 2; i++)
+        for (INT j = 0; j < 2; j++)
+            for (INT k = 0; k < 2; k++)
+                NewBox += M.TransformFVector(
+                    FVector(GetExtrema(i).X, GetExtrema(j).Y, GetExtrema(k).Z));
+    return NewBox;
+}
+
+// FRotationMatrix::FRotationMatrix
+__declspec(noinline) FRotationMatrix::FRotationMatrix(const FRotator &Rot)
+{
+    FLOAT SR, SP, SY, CR, CP, CY;
+    GMath.SinCos(Rot.Yaw, &SY, &CY);
+    GMath.SinCos(Rot.Pitch, &SP, &CP);
+    GMath.SinCos(Rot.Roll, &SR, &CR);
+
+    M[0][0] = CP * CY;
+    M[0][1] = CP * SY;
+    M[0][2] = SP;
+    M[0][3] = 0.f;
+
+    M[1][0] = SR * SP * CY - CR * SY;
+    M[1][1] = SR * SP * SY + CR * CY;
+    M[1][2] = -SR * CP;
+    M[1][3] = 0.f;
+
+    M[2][0] = -(CR * SP * CY + SR * SY);
+    M[2][1] = CY * SR - CR * SP * SY;
+    M[2][2] = CR * CP;
+    M[2][3] = 0.f;
+
+    M[3][0] = 0.f;
+    M[3][1] = 0.f;
+    M[3][2] = 0.f;
+    M[3][3] = 1.f;
+}
+
+struct FScaleMatrix : public FMatrix
+{
+    FScaleMatrix(const FVector &Scale);
+};
+
+// FScaleMatrix::FScaleMatrix
+__declspec(noinline) FScaleMatrix::FScaleMatrix(const FVector &Scale)
+    : FMatrix(
+        FPlane(Scale.X, 0.f, 0.f, 0.f),
+        FPlane(0.f, Scale.Y, 0.f, 0.f),
+        FPlane(0.f, 0.f, Scale.Z, 0.f),
+        FPlane(0.f, 0.f, 0.f, 1.f))
+{
+}
+
+// FTranslationMatrix::FTranslationMatrix
+__declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta)
+    : FMatrix(
+        FPlane(1.f, 0.f, 0.f, 0.f),
+        FPlane(0.f, 1.f, 0.f, 0.f),
+        FPlane(0.f, 0.f, 1.f, 0.f),
+        FPlane(Delta.X, Delta.Y, Delta.Z, 1.f))
+{
+}
+
+// FBox::FBox
+__declspec(noinline) FBox::FBox(const FVector &InMin, const FVector &InMax)
+    : Min(InMin), Max(InMax)
+{
+    Min = GMath_UnitX;
+    Max = GMath_Zero;
+    *this += InMin;
+    *this += InMax;
+}
+
+// FBox::ExpandBy
+__declspec(noinline) FBox FBox::ExpandBy(FLOAT W) const
+{
+    return FBox(Min - FVector(W, W, W), Max + FVector(W, W, W));
+}
+
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
-TMap<UObject *, INT> *Driver_4f670(void *Mem) { Escape(&GMalloc); return new(Mem) TMap<UObject *, INT>; }
-typedef FArchive &(*SerializeArrayFn)(FArchive &, TArrayUnnamed &);
-FArchive *Driver_4f6c0(FArchive *Ar, TArrayUnnamed *A) { Escape((void *)(SerializeArrayFn)operator<<); return &(*Ar << *A); }
+typedef FArchive &(*SerializeArrayFn)(FArchive &, TWordArray &);
+FArchive *Driver_4f6c0(FArchive *Ar, TWordArray *A) { Escape((void *)(SerializeArrayFn)operator<<); return &(*Ar << *A); }
 UBOOL Driver_4f800(const FBox *B) { return B->CheckValid(); }
 void Driver_4f820(FBox *B, const FVector *V) { *B += *V; }
 FLOAT Driver_4f910(const FVector *A, const FVector *B) { return FDistSquared(*A, *B); }
+
+void Driver_TransformBy(const FBox *Box, const FMatrix *M)
+{
+    FBox Moved = Box->TransformBy(*M);
+    Escape(&Moved);
+    FBox Other = Moved.TransformBy(M[1]);
+    Escape(&Other);
+}
+
+void Driver_81810(FMatrix *Out, const FRotator *R) { Escape(&GMath); new (Out) FRotationMatrix(*R); }
+void Driver_81a70(FBox *Out, const FBox *B, FLOAT W) { Escape((void *)&GMath_Zero); Escape((void *)&GMath_UnitX); new (Out) FBox(B->ExpandBy(W)); }
+void Driver_81ad0(FBox *Out, const FVector *A, const FVector *B) { Escape((void *)&GMath_Zero); Escape((void *)&GMath_UnitX); new (Out) FBox(*A, *B); }
+// Driver_4fbc0
+void Driver_4fbc0(FMatrix *Out, const FPlane *P)
+{
+    for (INT i = 0; i < 8; i++)
+    {
+        new (&Out[i * 4 + 0]) FMatrix(P[0], P[1], P[2], P[3]);
+        new (&Out[i * 4 + 1]) FMatrix(P[4], P[5], P[6], P[7]);
+        new (&Out[i * 4 + 2]) FMatrix(P[8], P[9], P[10], P[11]);
+        new (&Out[i * 4 + 3]) FMatrix(P[12], P[13], P[14], P[15]);
+    }
+}
+// Retail callers compose the matrices in one expression.
+void Driver_Compose(FMatrix *Out, const FVector *A, const FRotator *R, const FVector *S, const FVector *B)
+{
+    Escape(&GMath);
+    *Out = FTranslationMatrix(*A) * FRotationMatrix(*R) * FScaleMatrix(*S) * FScaleMatrix(*B) * FTranslationMatrix(*B);
+}

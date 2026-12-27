@@ -57,4 +57,17 @@ INT GetLocalHostAddress(FOutputDevice &Out, in_addr &HostAddr);
 in_addr GetLocalBindAddress(FOutputDevice &Out);
 FString AddressText(in_addr Addr, INT Port = 0);
 
+// A host name being resolved by a thread of its own; 0x308 bytes.
+class FResolveInfo {
+public:
+    in_addr Addr;
+    INT bWorking;
+    char HostName[256];
+    TCHAR Error[256];
+
+    FResolveInfo(const TCHAR *InHostName);
+    UBOOL Resolved() const { return bWorking == 0; }
+    const TCHAR *GetError() const { return *Error ? Error : 0; }
+};
+
 #endif // VERSUS_IPDRV_SOCKETS_H

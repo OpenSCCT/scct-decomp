@@ -2,6 +2,7 @@
 #include "viewport.h"
 #include "../core/name_table.h"
 #include "../core/windows_gdi_types.h"
+#include "../actor/controller.h"
 
 struct HIMC__;
 typedef HIMC__ *HIMC;
@@ -84,7 +85,7 @@ void UWindowsViewport::OpenWindow(DWORD InParentWindow, UBOOL bTemporary, INT Ne
         FRect Area(100, 100, 100 + (NewX == -1 ? Client->WindowedViewportX : NewX),
             100 + (NewY == -1 ? Client->WindowedViewportY : NewY));
         DWORD Style;
-        if (InParentWindow && (Actor->ShowFlags & SHOW_ChildWindow)) {
+        if (InParentWindow && (((APlayerController *)Actor)->ShowFlags & SHOW_ChildWindow)) {
             Style = WS_VISIBLE | WS_CHILD | WS_CLIPSIBLINGS;
             AdjustWindowRect(Area, Style, 0);
         } else {
@@ -99,7 +100,7 @@ void UWindowsViewport::OpenWindow(DWORD InParentWindow, UBOOL bTemporary, INT Ne
             ParentWindow = (HWND)InParentWindow;
             Window->PerformCreateWindowEx(WS_EX_APPWINDOW, L"", Style, X, Y, Width, Height,
                 (HWND)InParentWindow, 0, hInstanceWindow);
-            if (ParentWindow && (Actor->ShowFlags & SHOW_ChildWindow))
+            if (ParentWindow && (((APlayerController *)Actor)->ShowFlags & SHOW_ChildWindow))
                 SetWindowLongW(Window->hWnd, GWL_STYLE, WS_POPUP | WS_VISIBLE);
         } else {
             SetWindowPos(Window->hWnd, 0, X, Y, Width, Height, SWP_NOACTIVATE);

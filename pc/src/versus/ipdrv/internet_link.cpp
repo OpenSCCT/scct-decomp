@@ -1,10 +1,49 @@
-// internet_link.cpp -- the script natives of IpDrv.InternetLink
+// internet_link.cpp -- IpDrv.InternetLink: host names, addresses and URLs for script
 
 #include "ipdrv_links.h"
 #include "../engine/url.h"
+#include "../core/critical_lock.h"
+#include "../core/core_globals.h"
+
+inline void AInternetLink::eventResolved(FIpAddr Addr)
+{
+    struct {
+        FIpAddr Addr;
+    } Parms;
+    Parms.Addr = Addr;
+    ProcessEvent(FindFunctionChecked((EName)NAME_Resolved), &Parms, 0);
+}
+
+inline void AInternetLink::eventResolveFailed()
+{
+    ProcessEvent(FindFunctionChecked((EName)NAME_ResolveFailed), 0, 0);
+}
+
+// AInternetLink::AInternetLink
+AInternetLink::AInternetLink()
+{
+    FString Error;
+    InitSockets(Error);
+    LinkMode = MODE_Text;
+    ReceiveMode = RMODE_Event;
+    DataPending = 0;
+    Port = 0;
+    Socket = INVALID_SOCKET;
+    RemoteSocket = INVALID_SOCKET;
+}
+
+// AInternetLink::Destroy
+void AInternetLink::Destroy()
+{
+    if (Socket != INVALID_SOCKET) {
+        closesocket(Socket);
+        Socket = INVALID_SOCKET;
+    }
+    AActor::Destroy();
+}
 
 // AInternetLink::Tick: reports the host name lookup once its thread is done.
-INT AInternetLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
+UBOOL AInternetLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
 {
     INT Result = AActor::Tick(DeltaTime, TickType);
     if (PrivateResolveInfo && PrivateResolveInfo->Resolved()) {
@@ -97,8 +136,6 @@ void AInternetLink::execIsDataPending(FFrame &Stack, RESULT_DECL)
     *(UBOOL *)Result = DataPending != 0;
 }
 
-#define P_GET_STR_REF(Var) FString Var##T; P_GET_REF(FString, Var)
-
 // AInternetLink::execParseURL
 void AInternetLink::execParseURL(FFrame &Stack, RESULT_DECL)
 {
@@ -129,4 +166,39 @@ void Driver_internet_link(Native *Out)
     *Out++ = (Native)&AInternetLink::execGetLastError;
     *Out++ = (Native)&AInternetLink::execGetLocalIP;
     *Out++ = (Native)&AInternetLink::execParseURL;
+}
+
+// Never a unit of its own. The body follows retail 0x180480: it fills the record and starts the
+// thread that looks the host name up.
+
+// The link reads the functions below as context. Other sources record them.
+
+extern "C" {
+__declspec(dllimport) void *__stdcall CreateThread(void *Attributes, DWORD StackSize,
+                                                   DWORD (__stdcall *Start)(void *), void *Arg,
+                                                   DWORD Flags, DWORD *ThreadId);
+__declspec(dllimport) int __stdcall CloseHandle(void *Handle);
+__declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
+}
+
+void appMemcpy(void *Dest, const void *Src, INT Count);
+DWORD __stdcall ResolveThreadEntry(void *Arg);
+
+__declspec(noinline) FResolveInfo::FResolveInfo(const TCHAR *InHostName)
+{
+    if (!GResolveLock)
+        GResolveLock = new FCriticalLock;
+    appMemcpy(HostName, appToAnsi(InHostName), wcslen(InHostName) + 1);
+    *Error = 0;
+    bWorking = 1;
+    // The thread's own id lands in the flag that says it is still at work.
+    void *Thread = CreateThread(0, 0, ResolveThreadEntry, this, 0, (DWORD *)&bWorking);
+    CloseHandle(Thread);
+}
+
+void Driver_internet_link_constructor()
+{
+    static AInternetLink First, Second;
+    Escape(&First);
+    Escape(&Second);
 }

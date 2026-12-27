@@ -23,8 +23,6 @@
 #include "../core/array_free.h"
 #include "../core/array_count.h"
 
-typedef unsigned __int64 QWORD;
-
 #pragma pack(push, 4)
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }

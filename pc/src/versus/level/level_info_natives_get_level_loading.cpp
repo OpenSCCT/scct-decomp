@@ -13,6 +13,8 @@
 #include "../core/array_destroy.h"
 #include "../core/array_free.h"
 #include "../core/array_remove.h"
+#include "../actor/info.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
 
@@ -30,50 +32,12 @@ class UClass;
 class ULevel;
 class UPackageMap;
 class APlayerController;
-struct FFrame;
-
-struct FFrame : public FOutputDevice
-{
-    void* Node;
-    UObject* Object;
-    BYTE* Code;
-    inline void Step(UObject* Context, void* const Result);
-};
-
-typedef void (UObject::*Native)(FFrame& TheStack, void* Result);
-extern Native GNatives[]; // 0x10c819d8
-
-inline void FFrame::Step(UObject* Context, void* const Result)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
 
 #define P_GET_STR(var)  FString var; Stack.Step(Stack.Object, &var);
 #define P_GET_BYTE(var) BYTE var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH        Stack.Code++;
 
 extern UClass GMapSettingsClass;          // 0x10cc9ed8
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ULevel* XLevel; // 0x1a4
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    BYTE unk_1a8[0x514 - 0x1a8];
-    APlayerController* LocalPlayerController; // 0x514
-
-    void FindLocalPlayerController(); // 0x122e60
-    UObject* GetLevelLoading(FString MapName, BYTE bFlag, BYTE Index);
-    void execGetLevelLoading(FFrame& Stack, void* const Result);
-    void execGetLevelSettings(FFrame& Stack, void* const Result);
-    void execGetLocalPlayerController(FFrame& Stack, void* const Result);
-};
 
 // ALevelInfo::execGetLevelLoading (RVA 0x122ab0)
 void ALevelInfo::execGetLevelLoading(FFrame& Stack, void* const Result)

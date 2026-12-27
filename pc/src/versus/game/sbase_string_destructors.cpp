@@ -7,86 +7,12 @@
 #include "../core/memory_operators.h"
 #include "../core/containers.h"
 #include "../core/string_no_init.h"
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-    BYTE unk_28[0x2f8 - 0x28];
-};
-
-class APlayerController : public AActor {
-public:
-    virtual ~APlayerController();
-    BYTE unk_2f8[0x7a8 - 0x2f8];
-};
-
-class ASGadget : public AActor {
-public:
-    virtual ~ASGadget();
-    BYTE unk_2f8[0x350 - 0x2f8];
-};
+#include "gadgets/gadgets.h"
+#include "player/splayer_controller.h"
 
 #include "mission/persistent_data_types.h"
 #include "../object/object_destroy.h"
-
-class ASPlayerController : public APlayerController {
-public:
-    virtual ~ASPlayerController();
-
-    FStringNoInit TextGadgetRefillDoneOnMate;
-    FStringNoInit TextNoSurface;
-    FStringNoInit TextTooFar;
-    FStringNoInit TextNoModemLeft;
-    FStringNoInit TextJammered;
-    FStringNoInit TextModemCantSee;
-    FStringNoInit TextNeutralizationInProgress;
-    FStringNoInit TextAlreadyNeutralized;
-    FStringNoInit TextWrongPosition;
-    FStringNoInit ERAllObjectives;
-    FStringNoInit ER1Objective;
-    FStringNoInit ERAlarmsAndObjectives;
-    FStringNoInit ERAlarmsOnly;
-    FStringNoInit EROff;
-    FStringNoInit MineOff;
-    FStringNoInit SpyTrapOff;
-    FStringNoInit PresDetectOff;
-    FStringNoInit MissionFailed;
-    FStringNoInit MissionSuccessful;
-    FStringNoInit ServerQuit;
-    FStringNoInit ClientQuitByServer;
-    FStringNoInit TextNoStickyCamAvailable;
-    FStringNoInit TextCantSpawnStickyCam;
-};
-
-class ASGadMultiMinesLauncher : public ASGadget {
-public:
-    virtual ~ASGadMultiMinesLauncher();
-
-    BYTE          unk_350[0x37c - 0x350];
-    FStringNoInit MineName[5];
-    FStringNoInit SpawnText[4];
-    INT           CanUse[5];
-    FLOAT         fMaxOppositeWallDistance[3];
-    INT           iCurrentMineType;
-    INT           iNbMineMax;
-    FStringNoInit TextTooManyMineInMap;
-    FStringNoInit TextCanSpawnMine;
-};
-
-class USPersistentData : public UPersistentData {
-public:
-    virtual ~USPersistentData();
-
-    BYTE                unk_7c[0xc4 - 0x7c];
-    TArrayNoInit<INT>   RandomMaps;
-    INT                 LastTutoTeam;
-    FStringNoInit       TutoMapsA[5];
-    FStringNoInit       TutoMapsD[4];
-    BYTE                unk_140[0x148 - 0x140];
-    FStringNoInit       sStatPlayerName[4];
-    BYTE                unk_178[0x1ac - 0x178];
-    FStringNoInit       sPlayerNameInMenus;
-};
+#include "mission/spersistent_data.h"
 
 // ASPlayerController::~ASPlayerController
 ASPlayerController::~ASPlayerController()

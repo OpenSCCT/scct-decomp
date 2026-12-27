@@ -9,20 +9,35 @@
 #include "static_mesh_arrays.h"
 #include "../math/core_math.h"
 #include "static_mesh_records.h"
-
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
+#include "../render/render_streams.h"
+#include "../actor/actor.h"
 
 class FStaticMeshVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FStaticMeshVertex> Vertices;                         // 0x04
     BYTE unk_10[0x1c - 0x10];
 };
 
 class FStaticMeshColorStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FColor> Colors;                                      // 0x04
     BYTE unk_10[0x18 - 0x10];
     INT Revision;                                               // 0x18
@@ -57,15 +72,6 @@ public:
     FLOAT SampleIntensity(FVector Position, FVector Normal);    // 0x11e4f0
 };
 
-class AActor {
-public:
-    BYTE unk_0[0x258];
-    FLOAT LightScale;                                           // 0x258
-    TArray<AActor *> ExcludedLights;                            // 0x25c
-
-    FDynamicLight *GetLightRenderData();                        // 0x90cf0
-};
-
 // An actor as the renderer keeps it.
 struct FDynamicActor {
     AActor *Actor;
@@ -74,8 +80,8 @@ struct FDynamicActor {
 
     UBOOL IsLightExcluded(AActor *Light)
     {
-        for (INT i = 0; i < Actor->ExcludedLights.Num(); i++)
-            if (Light == Actor->ExcludedLights(i))
+        for (INT i = 0; i < Actor->IgnoredEchelonLights.Num(); i++)
+            if (Light == Actor->IgnoredEchelonLights(i))
                 return 1;
         return 0;
     }

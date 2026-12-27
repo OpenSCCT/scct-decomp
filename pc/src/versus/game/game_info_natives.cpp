@@ -9,6 +9,8 @@
 #include "../core/array_destroy_plain.h"
 #include "../core/array_free.h"
 #include "../core/string_in_str.h"
+#include "../net/net_driver.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
 
@@ -30,35 +32,9 @@ template<class T> inline T Clamp(T X, T Min, T Max)
 extern const TCHAR GEmptyString[];        // 0x10c92310: L""
 
 class UStruct;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class UNetDriver : public UObject
-{
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual FString LowLevelGetNetworkNumber();
-};
 
 class ULevel : public UObject
 {

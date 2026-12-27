@@ -12,34 +12,15 @@
 #include "../../core/name.h"
 #include "../../math/core_math.h"
 #include "../../object/object.h"
+#include "../../engine/player.h"
+#include "../../script/frame.h"
 
 class UFunction;
 class UStruct;
-struct FFrame;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-// Executes the bytecode of one script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
@@ -146,12 +127,6 @@ public:
     FLOAT  TimeSeconds;
     BYTE   unk_3b4[0x410 - 0x3b4];
     AActor *Pauser;
-};
-
-class UPlayer : public UObject {
-public:
-    BYTE unk_28[0x44 - 0x28];
-    INT  CurrentNetSpeed;
 };
 
 class ASPlayerController : public AActor {

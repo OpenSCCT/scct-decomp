@@ -12,8 +12,9 @@
 #include "../core/array_free.h"
 #include "../core/array_construct.h"
 #include "../core/array_remove.h"
+#include "../materials/base_texture.h"
+#include "../materials/solid_color_texture.h"
 
-typedef unsigned __int64 QWORD;
 #pragma pack(push, 4)
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
@@ -105,25 +106,25 @@ public:
 };
 extern UEngine *GEngine; // 0x10c9245c
 
-// Render resource owned by the shadow bitmap material (vtable 0x10c0380c).
-class FRenderResource
+// A texture that a scene can be drawn into (vtable 0x10c0380c).
+class FAuxRenderTarget : public FRenderTarget
 {
 public:
+    virtual INT GetRevision();
+    virtual INT GetWidth();
+    virtual INT GetHeight();
+    virtual INT GetFirstMip();
+    virtual INT GetNumMips();
+    virtual ETextureFormat GetFormat();
+    virtual ETexClampMode GetUClamp();
+    virtual ETexClampMode GetVClamp();
     QWORD CacheId; // +0x04
     virtual QWORD GetCacheId();
-    ~FRenderResource()
+    ~FAuxRenderTarget()
     {
         if (GEngine && GEngine->Client && GEngine->Client->RenDev && CacheId)
             GEngine->Client->RenDev->FlushResource(CacheId);
     }
-};
-
-// Solid colour texture (constructed at 0x10a129b0, this in ESI).
-class FSolidColorTexture : public FRenderResource
-{
-public:
-    DWORD unk_c[2];
-    __declspec(noinline) FSolidColorTexture(FColor InColor);
 };
 
 extern DWORD GetRenderInterface_Guard;              // was the local static's guard (0x10d506ac)
@@ -139,12 +140,12 @@ class UShadowBitmapMaterial : public UBitmapMaterial
 {
 public:
     BYTE unk_4[0x60];
-    FRenderResource *ShadowTexture;  // +0x64
-    FRenderResource *ShadowTexture2; // +0x68
+    FAuxRenderTarget *ShadowTexture;  // +0x64
+    FAuxRenderTarget *ShadowTexture2; // +0x68
     BYTE unk_6c[0x18];
     DWORD Flags;                     // +0x84
     void Destroy();
-    virtual FRenderResource *GetRenderInterface();
+    virtual FBaseTexture *GetRenderInterface();
 };
 
 // RVA 0xe3840.
@@ -162,7 +163,7 @@ void UShadowBitmapMaterial::Destroy()
 }
 
 // RVA 0xe38f0.
-FRenderResource *UShadowBitmapMaterial::GetRenderInterface()
+FBaseTexture *UShadowBitmapMaterial::GetRenderInterface()
 {
     if (!(GetRenderInterface_Guard & 1))
     {
@@ -257,7 +258,7 @@ __declspec(noinline) FString::FString(INT InCount, const TCHAR *InSrc)
         appStrncpy((TCHAR *)Data, InSrc, InCount + 1);
 }
 __declspec(noinline) FString FString::Left(INT Count) const { return FString(Clamp(Count, 0, Len()), **this); }
-FSolidColorTexture::FSolidColorTexture(FColor InColor) { Escape(&InColor); Escape(this); }
+__declspec(noinline) FSolidColorTexture::FSolidColorTexture(FColor InColor) { Escape(&InColor); Escape(this); }
 
 void Driver_e3610(UnnamedClass_e3610 *O, INT S, INT N) { Escape((void *)O->MoveMatchToFront(S, N)); }
 void Driver_e3840(void *Mem) { Escape(&GEngine); Escape(&GMalloc); Escape(new(Mem) UShadowBitmapMaterial); }

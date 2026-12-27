@@ -7,6 +7,10 @@
 #include "../core/memory_allocator.h"
 #include "../math/core_math.h"
 #include "../core/containers.h"
+#include "pawn.h"
+#include "controller.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
 typedef unsigned int UINT;
 
@@ -23,44 +27,10 @@ template<class T> inline T Min(const T A, const T B)
     return A < B ? A : B;
 }
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    BYTE         unk_28[0x84];
-    TArray<BYTE> Defaults;
-    BYTE         unk_b8[0x54];
-    DWORD        ClassPrime;
-    DWORD        ClassPrimeProduct;
-
-    class AActor *GetDefaultActor() const { return (class AActor *)Defaults.Data; }
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    return (!SomeBase || Class == SomeBase) ? 1 : ((Class->ClassPrimeProduct % SomeBase->ClassPrime) == 0);
+    return (!SomeBase || Class == SomeBase) ? 1 : ((Class->PrimeProduct % SomeBase->Prime) == 0);
 }
-
-class AActor : public UObject {
-public:
-    BYTE    unk_28[0xb8];
-    FVector Location;
-    BYTE    unk_ec[0xbc];
-    FLOAT   LifeSpan;
-    BYTE    unk_1ac[0x14c];
-
-    FVector GetLocation_121830();
-    FLOAT LifeFraction();
-};
-
-class APawn : public AActor {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE    unk_2f8[0x94];
-    AActor *unk_38c;
-};
 
 #include "../core/mem_stack.h"
 
@@ -83,11 +53,11 @@ __declspec(noinline) BYTE *NewZeroed(FMemStack &Mem, INT Count, INT Align)
 }
 
 // 0x121830: AActor::GetLocation_121830 (neutral name; lighting/view location helper)
-__declspec(noinline) FVector AActor::GetLocation_121830()
+__declspec(noinline) FRotator AActor::GetViewRotation()
 {
-    return (IsA(APawn::StaticClass()) && ((APawn *)this)->unk_38c)
-        ? ((APawn *)this)->unk_38c->Location
-        : Location;
+    return (IsA(APawn::StaticClass()) && ((APawn *)this)->Controller)
+        ? ((APawn *)this)->Controller->Rotation
+        : Rotation;
 }
 
 // 0x121880: FColor::operator+= (ORIGINAL-ASM in retail: 4-channel saturating add via
@@ -167,7 +137,7 @@ void Driver_1217d0(INT Count, INT Align)
 void Driver_121830(AActor *A, FVector *Other)
 {
     Escape(&APawn::PrivateStaticClass);
-    FVector V = A->GetLocation_121830();
+    FRotator V = A->GetViewRotation();
     ((FVecUser *)&V)->Consume(Other);
 }
 

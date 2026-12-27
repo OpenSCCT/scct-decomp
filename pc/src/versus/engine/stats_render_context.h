@@ -10,24 +10,7 @@
 #include "viewport_types.h"
 #include "../render/scene_level_types.h"
 #include "../object/native_subsystem.h"
-
-class UNetConnection : public UPlayer
-{
-  public:
-    BYTE unk_68[0x1a0 - 0x68];
-    FLOAT InBytes, OutBytes, InPackets, OutPackets, InBunches, OutBunches, InLoss, OutLoss, InUnordered,
-        OutUnordered, InVoiceBytes, OutVoiceBytes, Lag;
-    BYTE unk_1d4[0x26fc - 0x1d4];
-    TArray<class UChannel *> OpenChannels;
-};
-
-class UNetDriver : public USubsystem
-{
-  public:
-    BYTE unk_28[4];
-    TArray<UNetConnection *> ClientConnections;
-    UNetConnection *ServerConnection;
-};
+#include "../net/net_driver.h"
 
 class UEngine : public USubsystem
 {

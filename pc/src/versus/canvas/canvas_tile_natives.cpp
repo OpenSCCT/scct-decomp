@@ -10,23 +10,9 @@
 #include "../math/core_math.h"
 #include "../object/object_unmerged.h"
 #include "../core/output_device.h"
+#include "../script/frame.h"
 
 class UObject;
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &TheStack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_FLOAT(v) FLOAT v = 0.f; Stack.Step(Stack.Object, &v);
 #define P_GET_OBJECT(cls, v) cls *v = 0; Stack.Step(Stack.Object, &v);

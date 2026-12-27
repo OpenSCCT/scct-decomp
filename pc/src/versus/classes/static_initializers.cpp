@@ -14,6 +14,7 @@ class ULinkerLoad;
 
 TArray<UObject *>           UObject::GObjLoaded;
 TArray<UObject *>           UObject::GObjObjects;
+TArray<INT>                 UObject::GObjAvailable;
 TArray<ULinkerLoad *>       UObject::GObjLoaders;
 TArray<UObject *>           UObject::GObjRoot;
 TArray<FPreferencesInfo>    GObjPreferences;

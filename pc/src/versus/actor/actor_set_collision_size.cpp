@@ -8,6 +8,7 @@
 #include "../core/sized_elements.h"
 #include "../core/containers.h"
 #include "../core/array_free.h"
+#include "../object/uclass.h"
 
 // FString destructor (RVA 0xc4e0, ordinary thiscall, not part of this unit).
 
@@ -28,13 +29,6 @@ struct UnnamedRecord_8ffe0
     TArray<FElement8> Items8;       // 0x14
     FString Text;                   // 0x20
     ~UnnamedRecord_8ffe0() {}
-};
-
-class UClass
-{
-public:
-    BYTE unk_0[0x88];
-    DWORD ClassFlags;               // 0x88
 };
 
 // Collision hash of a level (FCollisionHash-style; LTCG convention: hash on

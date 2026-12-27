@@ -49,17 +49,17 @@ __declspec(noinline) FVector FVector::RotateAngleAxis(const INT Angle, const FVe
         (ZX - YS) * X + (YZ + XS) * Y + ((Axis.Z * Axis.Z) * OMC + C) * Z);
 }
 
-inline unsigned __int64 MakeCacheId(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
+inline unsigned __int64 MakeCacheID(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
 
 // RVA 0xb29a0
 __declspec(noinline) UnnamedClass_b29a0::UnnamedClass_b29a0()
 {
-    CacheId = MakeCacheId(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
 }
 
 // RVA 0x1126e0
 __declspec(noinline) FRawIndexBuffer::FRawIndexBuffer()
 {
-    CacheId = MakeCacheId(0xe2);
+    CacheId = MakeCacheID(CID_RenderIndices);
     Revision = 0;
 }

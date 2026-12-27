@@ -3,6 +3,7 @@
 // pass. The member names are invented.
 
 #include "material_stages.h"
+#include "../math/identity_matrix.h"
 
 extern "C" FMatrix *__stdcall D3DXMatrixInverse(FMatrix *Out, FLOAT *Determinant, const FMatrix *M);
 extern "C" FMatrix *__stdcall D3DXMatrixMultiply(FMatrix *Out, const FMatrix *A, const FMatrix *B);
@@ -162,7 +163,7 @@ void FD3DRenderInterface::SetStageTransform(FD3DStageState *Stage, FModifierInfo
     case TCS_Stream6:
     case TCS_Stream7:
         Stage->TexCoordIndex = ModifierInfo->TexCoordSource;
-        if (ModifierInfo->TexCoordProjected || !(ModifierInfo->Matrix == FMatrix::Identity)) {
+        if (ModifierInfo->TexCoordProjected || !(ModifierInfo->Matrix == GIdentityMatrix)) {
             Stage->Matrix = ModifierInfo->Matrix;
             Stage->UseMatrix = 1;
         } else {
@@ -172,7 +173,7 @@ void FD3DRenderInterface::SetStageTransform(FD3DStageState *Stage, FModifierInfo
     case TCS_WorldCoords: {
         FMatrix CameraToWorld;
         D3DXMatrixInverse(&CameraToWorld, 0, &CurrentState->WorldToCamera);
-        if (!(ModifierInfo->Matrix == FMatrix::Identity)) {
+        if (!(ModifierInfo->Matrix == GIdentityMatrix)) {
             FMatrix CameraToTexture;
             D3DXMatrixMultiply(&CameraToTexture, &CameraToWorld, &ModifierInfo->Matrix);
             Stage->Matrix = CameraToTexture;
@@ -184,7 +185,7 @@ void FD3DRenderInterface::SetStageTransform(FD3DStageState *Stage, FModifierInfo
         break;
     }
     case TCS_CameraCoords:
-        if (!(ModifierInfo->Matrix == FMatrix::Identity)) {
+        if (!(ModifierInfo->Matrix == GIdentityMatrix)) {
             Stage->Matrix = ModifierInfo->Matrix;
             Stage->UseMatrix = 1;
         } else {
@@ -194,7 +195,7 @@ void FD3DRenderInterface::SetStageTransform(FD3DStageState *Stage, FModifierInfo
         break;
     case TCS_WorldEnvMapCoords: {
         FMatrix Rotation;
-        if (!(ModifierInfo->Matrix == FMatrix::Identity)) {
+        if (!(ModifierInfo->Matrix == GIdentityMatrix)) {
             D3DXMatrixMultiply(&Rotation, &CurrentState->WorldToCamera, &ModifierInfo->Matrix);
             D3DXMatrixTranspose(&Rotation, &Rotation);
         } else {
@@ -206,7 +207,7 @@ void FD3DRenderInterface::SetStageTransform(FD3DStageState *Stage, FModifierInfo
         break;
     }
     case TCS_CameraEnvMapCoords:
-        if (!(ModifierInfo->Matrix == FMatrix::Identity)) {
+        if (!(ModifierInfo->Matrix == GIdentityMatrix)) {
             Stage->Matrix = ModifierInfo->Matrix;
             Stage->UseMatrix = 1;
         } else {

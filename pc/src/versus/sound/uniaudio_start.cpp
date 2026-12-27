@@ -136,9 +136,9 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
         return 0;
 
     StopSource(Index);
-    Device.Sources(Index).unk_30 = Radius;
-    Device.Sources(Index).unk_34 = Max(Radius, 1.f);
-    Device.Sources(Index).unk_38 = Radius;
+    Device.Sources(Index).AudibleRadius = Radius;
+    Device.Sources(Index).OldRadius = Max(Radius, 1.f);
+    Device.Sources(Index).NewRadius = Radius;
     Device.Sources(Index).Sequence = Sequence;
     Surface = 0;
     if (!(Flags & SOURCE_Unpositioned)) {
@@ -147,11 +147,11 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
         if (GetOcclusion(Surface, Occlusion, Target, Origin, ListenerLocation)) {
             FPointRegion Region = Target->XLevel->Model->PointRegion((AZoneInfo *)Target->Level,
                                                                      Origin);
-            Device.Sources(Index).unk_30 = Target->XLevel->GetZoneAttenuation(
+            Device.Sources(Index).AudibleRadius = Target->XLevel->GetZoneAttenuation(
                 Region.ZoneNumber, ListenerRegion.ZoneNumber, 0.8f) * Radius;
             FLOAT OccludedRadius = Occlusion * Radius;
-            Device.Sources(Index).unk_34 = OccludedRadius;
-            Device.Sources(Index).unk_38 = OccludedRadius;
+            Device.Sources(Index).OldRadius = OccludedRadius;
+            Device.Sources(Index).NewRadius = OccludedRadius;
         }
     }
     Device.Sources(Index).BaseRadius = Radius != 0.f ? Radius : 10.f;
@@ -165,9 +165,9 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
                                    Viewport->Actor->FovAngle);
         FLOAT Factor = GetZoomFactor(&SceneNode, Origin);
         Radius *= Factor;
-        Device.Sources(Index).unk_30 *= Factor;
-        Device.Sources(Index).unk_34 *= Factor;
-        Device.Sources(Index).unk_38 *= Factor;
+        Device.Sources(Index).AudibleRadius *= Factor;
+        Device.Sources(Index).OldRadius *= Factor;
+        Device.Sources(Index).NewRadius *= Factor;
     }
 
     Device.Sources(Index).Sound = Sound;
@@ -178,13 +178,13 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
     Device.Sources(Index).Location = (Flags & SOURCE_Unpositioned)
         ? (const FVector &)GMath_Zero : Origin;
     Device.Sources(Index).Radius = Radius != 0.f ? Radius : 10.f;
-    Device.Sources(Index).StartTime = Viewport->CurrentTime;
+    Device.Sources(Index).RadiusTime = Viewport->CurrentTime;
     Device.Sources(Index).FadeTime = FadeInTime;
     Device.Sources(Index).FadeElapsed = 0.f;
     Device.Sources(Index).State = FadeInTime > 0.f ? SOURCEFADE_In : SOURCEFADE_None;
     Device.Sources(Index).Volume = Volume;
     Device.Sources(Index).unk_5c = 1;
-    Device.Sources(Index).unk_60 = 0;
+    Device.Sources(Index).bPaused = 0;
     Device.Sources(Index).Flags = ((Flags & SOURCE_Stream)
         ? Device.Streams(Sound->Handle - 1).Flags : Device.Samples(Sound->Handle - 1).Flags)
         | Flags;
@@ -196,7 +196,7 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
         Device.Sources(Index).Priority = 0.f;
         Device.Sources(Index).SlotId = 0;
         Device.Sources(Index).unk_5c = 0;
-        Device.Sources(Index).unk_60 = 0;
+        Device.Sources(Index).bPaused = 0;
         return 0;
     }
 
@@ -214,7 +214,7 @@ UBOOL UUNIAudioSubsystem::StartSound(AActor *Actor, INT Id, USound *Sound,
         Device.SetDistances(&Device.Sources(Index), Max(0.001f, Radius), MAX_DISTANCE,
                             DS3D_IMMEDIATE);
         Device.SetOcclusion(&Device.Sources(Index), (FSoundOcclusion *)&Surfaces[Surface],
-                            Device.Sources(Index).unk_34 / Radius);
+                            Device.Sources(Index).OldRadius / Radius);
     }
     Device.PlaySource(&Device.Sources(Index));
     Device.CloseUnusedStreams();

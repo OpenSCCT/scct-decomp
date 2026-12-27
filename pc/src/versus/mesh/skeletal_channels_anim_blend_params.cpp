@@ -9,6 +9,7 @@
 #include "../core/array_add.h"
 #include "../level/primitive.h"
 #include "animation_channel.h"
+#include "../object/uclass.h"
 
 #define MAX_CHANNELS 256
 
@@ -85,18 +86,6 @@ UBOOL USkeletalMeshInstance::ApplyBlendParams(INT Stage, FLOAT Alpha, FLOAT InTi
     return 1;
 }
 
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-};
-class UState : public UStruct {
-public:
-    BYTE unk_68[0x88 - 0x68];
-};
-class UClass : public UState {
-public:
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 class UMesh : public UPrimitive {
 public:
     virtual class UMeshInstance *MeshGetInstance(const AActor *Owner);

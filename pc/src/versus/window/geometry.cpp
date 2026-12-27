@@ -50,14 +50,6 @@ FRect WWindow::ScreenToClient(const FRect &InR)
     return FRect(ScreenToClient(InR.Min), ScreenToClient(InR.Max));
 }
 
-// WWindow::GetCursorPos: the mouse position within the window.
-FPoint WWindow::GetCursorPos()
-{
-    FPoint Mouse;
-    ::GetCursorPos(Mouse);
-    return ScreenToClient(Mouse);
-}
-
 // WWindow::VerifyPosition: brings a window that lies outside the desktop back to its edge.
 void WWindow::VerifyPosition()
 {
@@ -80,8 +72,6 @@ void Driver_WindowGeometry(WWindow **Windows, FRect *Rects, FPoint *Points)
     Rects[2] = Windows[2]->GetWindowRect(0);
     Rects[3] = Windows[3]->ClientToScreen(Rects[4]);
     Rects[5] = Windows[4]->ClientToScreen(Rects[6]);
-    Points[0] = Windows[5]->GetCursorPos();
-    Points[1] = Windows[6]->GetCursorPos();
     Windows[7]->VerifyPosition();
     Windows[8]->VerifyPosition();
     Windows[9]->MoveWindow(Rects[7], 0);

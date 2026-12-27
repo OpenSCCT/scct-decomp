@@ -7,7 +7,7 @@ INT *ASLaserTrigger::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Reti
                                          UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = ASBasicGamePlayObject::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (Role == ROLE_Authority) {
             DOREP(AActor, bHidden);
             if (bNetInitial) {
@@ -37,7 +37,7 @@ INT *ASTriggerLight::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Reti
                                          UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AActor::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (Role == ROLE_Authority) {
             DOREP(AActor, bEMFIsOn);
             DOREP(AActor, EMFOpacity);
@@ -60,7 +60,7 @@ INT *ASFlagDropZoneInteraction::GetOptimizedRepList(BYTE *Recent, FPropertyRetir
                                                     UActorChannel *Channel)
 {
     Ptr = ASInteractObject::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (Role == ROLE_Authority) {
             DOREP_OBJECT(ASFlagDropZoneInteraction, MyOwner);
         }

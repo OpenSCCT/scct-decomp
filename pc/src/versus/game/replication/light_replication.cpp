@@ -9,6 +9,12 @@
 #include "../../core/name.h"
 #include "../../object/object.h"
 #include "../../actor/actor_types.h"
+#include "../../actor/light.h"
+#include "../../actor/projectors.h"
+#include "../../actor/placed_actors.h"
+#include "../../actor/info.h"
+#include "../../net/channels.h"
+#include "../../object/property_base.h"
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -32,20 +38,6 @@ public:
     virtual UBOOL CanSerializeObject(UObject *Obj);
 };
 
-class UActorChannel : public UObject
-{
-public:
-    BYTE unk_28[0x7e - 0x28];
-    BYTE bActorMustStayDirty;
-};
-
-class UProperty : public UObject
-{
-public:
-    BYTE unk_28[0x56 - 0x28];
-    _WORD RepIndex;
-};
-
 // 0x10917720: finds a property by name in an outer class, failing if missing.
 UProperty *FindPropertyChecked(UClass *Class, UClass *Outer, FName A, FName B, FName Name, INT Flags);
 extern UClass UProperty_PrivateStaticClass;   // 0x10cc8610
@@ -66,27 +58,6 @@ inline UBOOL NEQ(UObject *A, UObject *B, UPackageMap *Map, UActorChannel *Channe
     Channel->bActorMustStayDirty = 1;
     return B != 0;
 }
-
-class AActor : public UObject
-{
-public:
-    BYTE     unk_28[0x2a8 - 0x28];
-    FAnimRep SimAnim;                         // 0x2a8
-    BYTE     unk_2b0[0x2de - 0x2b0];
-    BYTE     Role;                            // 0x2de
-    BYTE     unk_2df[0x2e8 - 0x2df];
-    DWORD    Bits2e8_0 : 12;
-    DWORD    bReplicatedFlag : 1;             // 0x2e8 bit 12, property 0x7f6 (neutral name)
-    DWORD    Bits2e8_13 : 19;
-    DWORD    Bits2ec_0 : 2;                   // 0x2ec
-    DWORD    bNetDirty : 1;
-    DWORD    Bits2ec_3 : 7;
-    DWORD    bReplicateAnimations : 1;
-    DWORD    unk_2f0;
-
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel);
-    void ReplicateAnim(INT Channel, FName SequenceName, FLOAT Rate, FLOAT Frame, FLOAT TweenRate, FLOAT Last, UBOOL bLooping);
-};
 
 // RVA 0x8e8e0. Class not identified (neutral name). LTCG object.
 class UnnamedActor_8e8e0 : public AActor
@@ -114,35 +85,21 @@ INT *UnnamedActor_8e8e0::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *
 }
 
 // RVA 0x8e9c0: ALight vtable slot 77. Clamps two values into [Min, Max].
-class ALight : public AActor
-{
-public:
-    DWORD unk_2f4;
-    FLOAT RangeMin;                           // 0x2f8
-    FLOAT RangeMax;                           // 0x2fc
-
-    void ClampToRange(FLOAT &A, FLOAT &B);
-};
 
 void ALight::ClampToRange(FLOAT &A, FLOAT &B)
 {
-    A = Clamp(A, RangeMin, RangeMax);
-    B = Clamp(B, RangeMin, RangeMax);
+    A = Clamp(A, MinCoronaSize, MaxCoronaSize);
+    B = Clamp(B, MinCoronaSize, MaxCoronaSize);
 }
 
 // RVA 0x8ea50.
-class ASBulletImpact : public AActor
-{
-public:
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel);
-};
 
 INT *ASBulletImpact::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AActor::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
     if (Role == 4)
     {
-        if (bReplicatedFlag != ((AActor *)Recent)->bReplicatedFlag)
+        if (bHidden != ((AActor *)Recent)->bHidden)
         {
             static UProperty *spReplicatedFlag = FindPropertyChecked(&UProperty_PrivateStaticClass, &Class_10cc52a8, FName(NAME_None), FName(NAME_None), FName(NAME_bHidden), 0);
             *Ptr++ = spReplicatedFlag->RepIndex;
@@ -152,18 +109,13 @@ INT *ASBulletImpact::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Reti
 }
 
 // RVA 0x8eb10.
-class ASImpactEffectBase : public AActor
-{
-public:
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel);
-};
 
 INT *ASImpactEffectBase::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AActor::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
     if (Role == 4)
     {
-        if (bReplicatedFlag != ((AActor *)Recent)->bReplicatedFlag)
+        if (bHidden != ((AActor *)Recent)->bHidden)
         {
             static UProperty *spReplicatedFlag = FindPropertyChecked(&UProperty_PrivateStaticClass, &Class_10cc52a8, FName(NAME_None), FName(NAME_None), FName(NAME_bHidden), 0);
             *Ptr++ = spReplicatedFlag->RepIndex;
@@ -173,21 +125,13 @@ INT *ASImpactEffectBase::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *
 }
 
 // RVA 0x8ebd0.
-class AZoneInfo : public AActor
-{
-public:
-    DWORD    unk_2f4;
-    UObject *ZoneObject;                      // 0x2f8, property 0xbc2 (neutral name)
-
-    virtual INT *GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel);
-};
 
 INT *AZoneInfo::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr, UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AActor::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
     if (bNetDirty && Role == 4)
     {
-        if (NEQ(ZoneObject, ((AZoneInfo *)Recent)->ZoneObject, Map, Channel))
+        if (NEQ((UObject *)SkyZone, (UObject *)((AZoneInfo *)Recent)->SkyZone, Map, Channel))
         {
             static UProperty *spZoneObject = FindPropertyChecked(&UProperty_PrivateStaticClass, &AZoneInfo_PrivateStaticClass, FName(NAME_None), FName(NAME_None), FName(NAME_SkyZone), 0);
             *Ptr++ = spZoneObject->RepIndex;

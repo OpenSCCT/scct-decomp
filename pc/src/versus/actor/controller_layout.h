@@ -35,28 +35,22 @@
 #include "../core/array_insert.h"
 #include "../core/array_remove.h"
 #include "actor_types.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
+#include "../object/property_base.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
 
 class AActor;
 class ALevelInfo;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -64,36 +58,7 @@ template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0x10c - 0x8c];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
 
 // Every class has a prime number, and the product of its own and its parents' numbers.
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -102,46 +67,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
         return 1;
     return Class->PrimeProduct % SomeBase->Prime == 0;
 }
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    // The same for a variable that the native writes back through GPropAddr.
-    void StepRef(UObject *Context, RESULT_DECL)
-    {
-        GPropAddr = 0;
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-    DWORD   ProbeMask[2];
-    INT     LatentAction;       // the latent function the state waits for; name inferred
-};
 
 // The result of a line check, or one of a list of them.
 struct FCheckResult {
@@ -182,7 +107,7 @@ public:
 #define P_GET_ROTATOR(Var) FRotator Var; Stack.Step(Stack.Object, &Var)
 #define P_GET_FLOAT_REF(Var) \
     FLOAT Var##T = 0.0f; \
-    Stack.StepRef(Stack.Object, &Var##T); \
+    GPropAddr = 0; Stack.Step(Stack.Object, &Var##T); \
     if (GPropObject) \
         GPropObject->NetDirty(GProperty); \
     FLOAT *Var = GPropAddr ? (FLOAT *)GPropAddr : &Var##T

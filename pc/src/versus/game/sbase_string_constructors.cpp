@@ -5,105 +5,25 @@
 // of the string arrays, which leave the strings alone.
 #include "../object/object_construction.h"
 #include "../actor/actor_types.h"
-
-// Engine.Actor. The names of the members the constructor sets are open.
-class AActor : public UObject {
-public:
-    AActor();
-    virtual ~AActor();
-
-    BYTE unk_28[0xc8 - 0x28];
-    FLOAT unk_c8;
-    BYTE unk_cc[0xd4 - 0xcc];
-    INT unk_d4;
-    BYTE unk_d8[0x10c - 0xd8];
-    FActorNetChannel unk_10c[4];
-    BYTE unk_12c[0x2e8 - 0x12c];
-    BITFIELD bMustInitNetChannels : 1;
-    BYTE unk_2ec[0x2f8 - 0x2ec];
-};
+#include "objects/splaced_actors.h"
+#include "gadgets/gadgets.h"
 
 // AActor::AActor
-AActor::AActor() : unk_c8(1.f), unk_d4(0)
+AActor::AActor()
 {
+    OctreeBox.Min.X = 1.f;
+    OctreeBox.Max.X = 0;
     bMustInitNetChannels = 0;
 }
 
 #include "mission/persistent_data_types.h"
 #include "../core/string_no_init.h"
+#include "mission/spersistent_data.h"
 
 // UPersistentData::UPersistentData: the class object gives the members their values.
 inline UPersistentData::UPersistentData() : Maps(E_NoInit), LevelName(E_NoInit), BannedIPs(E_NoInit)
 {
 }
-
-class USPersistentData : public UPersistentData {
-public:
-    USPersistentData() {}
-    virtual ~USPersistentData();
-    static void InternalConstructor(void *Storage);
-
-    BYTE               unk_7c[0xc4 - 0x7c];
-    TArrayNoInit<INT>  RandomMaps;
-    INT                LastTutoTeam;
-    FStringNoInit      TutoMapsA[5];
-    FStringNoInit      TutoMapsD[4];
-    BYTE               unk_140[0x148 - 0x140];
-    FStringNoInit      sStatPlayerName[4];
-};
-
-// SBase.SZoneTips
-class ASZoneTips : public AActor {
-public:
-    ASZoneTips() {}
-    virtual ~ASZoneTips();
-    static void InternalConstructor(void *Storage);
-
-    BYTE          TargetController[0x4];
-    FStringNoInit sMessage_ATT[2];
-    FStringNoInit sMessage_DEF[2];
-};
-
-// Engine.Inventory
-class AInventory : public AActor {
-public:
-    AInventory() {}
-    virtual ~AInventory();
-
-    BYTE unk_2f8[0x338 - 0x2f8];
-};
-
-// SBase.SGadget
-class ASGadget : public AInventory {
-public:
-    ASGadget() {}
-    virtual ~ASGadget();
-
-    BYTE unk_338[0x350 - 0x338];
-};
-
-// SBase.SGadStickyCam
-class ASGadStickyCam : public ASGadget {
-public:
-    ASGadStickyCam() {}
-    virtual ~ASGadStickyCam();
-    static void InternalConstructor(void *Storage);
-
-    BYTE          unk_350[0x358 - 0x350];
-    FStringNoInit TextMenu[3];
-};
-
-// SBase.SGadMultiMinesLauncher
-class ASGadMultiMinesLauncher : public ASGadget {
-public:
-    ASGadMultiMinesLauncher() {}
-    virtual ~ASGadMultiMinesLauncher();
-    static void InternalConstructor(void *Storage);
-
-    BYTE          unk_350[0x37c - 0x350];
-    FStringNoInit MineName[5];
-    FStringNoInit SpawnText[4];
-};
 
 // InternalConstructor
 void USPersistentData::InternalConstructor(void *Storage)

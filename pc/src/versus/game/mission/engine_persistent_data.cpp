@@ -31,7 +31,7 @@ void CreatePersistentData(UGameEngine *Engine)
     UClass *Class = UObject::StaticLoadClass(&UPersistentData::PrivateStaticClass, 0,
                                              NAME_SBase, NAME_None,
                                              NAME_SPersistentData, 0, 0x40, 0);
-    Engine->PersistentData = ConstructObject<UPersistentData>(Class, GObjTransientPkg);
+    Engine->PersistentData = ConstructObject<UPersistentData>(Class, UObject::GObjTransientPkg);
     Engine->PersistentData->eventInit();
 }
 

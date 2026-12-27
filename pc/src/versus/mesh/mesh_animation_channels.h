@@ -3,7 +3,7 @@
 #define VERSUS_MESH_MESH_ANIMATION_CHANNELS_H
 
 #include "../build.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 #if !defined(VERSUS_GAME_PAWN_PAWN_ACTION_EVENTS_H)
 #include "../core/name.h"
 #endif

@@ -2,27 +2,13 @@
 #include "../build.h"
 #include "../core/memory_allocator.h"
 #include "particle_records.h"
-
-// An array without a separate capacity: every change of the count reallocates it.
-template<class T> class TSArray {
-public:
-    T *Data;
-    INT Num;
-
-    INT Add(INT Count);
-};
+#include "../core/simple_array_add.h"
+#include "../core/simple_array.h"
 
 // TSArray::Add. Too many callers in retail to be inlined; noinline stands for them.
-template<class T> __declspec(noinline) INT TSArray<T>::Add(INT Count)
+template <> __declspec(noinline) INT TSArray<FParticle>::Add(INT Count)
 {
-    INT Index = Num;
-    Num += Count;
-    INT Bytes = Num * sizeof(T);
-    if (!Data)
-        Data = Bytes > 0 ? (T *)GMalloc->Malloc(Bytes, L"FSArray::Add") : 0;
-    else
-        Data = (T *)GMalloc->Realloc(Data, Bytes, L"FSArray");
-    return Index;
+    return FSArray::Add(Count, sizeof(FParticle));
 }
 
 // Scaffolding for the link, not part of the unit.

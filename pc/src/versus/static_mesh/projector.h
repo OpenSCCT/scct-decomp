@@ -18,6 +18,7 @@
 #include "../render/projector_uv.h"
 #include "static_mesh_records.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
 
 #define NULL 0
 #define PI 3.1415926535897932f
@@ -48,16 +49,9 @@ template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &It
     return AddItem(Item);
 }
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == Base)
             return 1;
     }

@@ -6,20 +6,6 @@
 #include "../object/object_construction.h"
 #include "primitive.h"
 
-// One corner of a primitive's bounds.
-// FAKEMATCH: the original is FVector with a copy constructor that copies each component; the shared
-// FVector has none.
-struct FBoundsCorner {
-    FLOAT X, Y, Z;
-    FBoundsCorner(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-// A primitive's bounding sphere: center and radius.
-struct FBoundsSphere {
-    FLOAT X, Y, Z, W;
-    FBoundsSphere() : X(0.f), Y(0.f), Z(0.f), W(0.f) {}
-};
-
 struct FElement_2 { BYTE unk_0[0x2]; };
 struct FElement_4 { BYTE unk_0[0x4]; };
 struct FElement_10 { BYTE unk_0[0x10]; };

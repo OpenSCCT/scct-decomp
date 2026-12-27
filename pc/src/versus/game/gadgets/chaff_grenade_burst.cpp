@@ -12,7 +12,7 @@ extern "C" double __cdecl atan2(double, double);
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 // FArray::~FArray (0x3bd0)
 inline FArray::~FArray()
@@ -42,7 +42,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    if (Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction))
+    if (Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction))
         return (UFunction *)Found;
     return 0;
 }

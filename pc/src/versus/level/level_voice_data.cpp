@@ -1,26 +1,8 @@
 // level_voice_data.cpp -- the level's access to the voice data of its network driver
 //
 // The voice chat code of DS\DSAudioVoice.cpp reads and writes its messages through these two.
-#include "../build.h"
-#include "../../unreal_types.h"
-
-class UnkConnection;
-
-// The connection to the server. The name is the one its recorded functions use.
-class UnnamedClass_10ea50 {
-public:
-    INT AppendString(const void *Src, INT Len);
-};
-
-// The network driver. The name is the one its recorded functions use.
-class UnnamedNetOwner {
-public:
-    INT __stdcall UnkFunc_109ef430(const void *Src, INT Len, UnkConnection *Sender);
-    DWORD Read(BYTE *Dest, INT Len);
-
-    BYTE                 unk_0[0x38];
-    UnnamedClass_10ea50 *ServerConnection;
-};
+#include "../net/net_driver.h"
+#include "../net/net_connection.h"
 
 // guess: the level. The method names are invented.
 class ULevel {
@@ -29,21 +11,27 @@ public:
     DWORD ReceiveVoiceData(BYTE *Data, INT Count);
 
     BYTE             unk_0[0xec];
-    UnnamedNetOwner *NetDriver;
+    UNetDriver      *NetDriver;
 };
 
-// Passes a message on to the players. guess: the last parameter is the connection it came from.
-inline INT ForwardVoice(UnnamedNetOwner *Driver, const BYTE *Data, INT Count,
-                        UnnamedClass_10ea50 *Sender)
+// UNetDriver::RelayVoice as retail calls it from here: the linker gave it a convention with every
+// argument on the stack, which __stdcall stands for.
+class UnnamedNetOwner {
+public:
+    INT __stdcall RelayVoice(const void *Data, INT Count, UNetConnection *Sender);
+};
+
+// Passes a message on to the players, from the player at this machine or from a connection.
+inline INT ForwardVoice(UNetDriver *Driver, const BYTE *Data, INT Count, UNetConnection *Sender)
 {
-    return Driver->UnkFunc_109ef430(Data, Count, (UnkConnection *)Sender);
+    return ((UnnamedNetOwner *)Driver)->RelayVoice(Data, Count, Sender);
 }
 
 // Hands a message to the server, when there is a connection to one.
-inline INT AppendVoice(UnnamedClass_10ea50 *Connection, const BYTE *Data, INT Count)
+inline INT AppendVoice(UNetConnection *Connection, const BYTE *Data, INT Count)
 {
     if (Connection)
-        return Connection->AppendString(Data, Count);
+        return Connection->SendVoice(Data, Count);
     return 0;
 }
 
@@ -51,7 +39,7 @@ inline INT AppendVoice(UnnamedClass_10ea50 *Connection, const BYTE *Data, INT Co
 // A client hands the data to its server connection; the server passes it on to the players.
 INT ULevel::SendVoiceData(const BYTE *Data, INT Count)
 {
-    UnnamedNetOwner *Driver = NetDriver;
+    UNetDriver *Driver = NetDriver;
     if (!Driver)
         return 0;
     if (!Driver->ServerConnection)
@@ -63,7 +51,7 @@ INT ULevel::SendVoiceData(const BYTE *Data, INT Count)
 DWORD ULevel::ReceiveVoiceData(BYTE *Data, INT Count)
 {
     if (NetDriver)
-        return NetDriver->Read(Data, Count);
+        return NetDriver->ReadVoice(Data, Count);
     return 0;
 }
 

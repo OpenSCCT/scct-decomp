@@ -16,14 +16,11 @@
 #include "../core/containers.h"
 #include "../core/array_remove.h"
 #include "../core/array_pop.h"
+#include "uclass.h"
+#include "property_types.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
-
-class UClass;
-class UStruct;
-class UProperty;
-class UObjectProperty;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 inline TCHAR appToUpper( TCHAR c ) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
@@ -62,53 +59,6 @@ inline void appMemzero( void* Dest, INT Count )
 }
 
 #define ANY_PACKAGE ((UObject*)-1)
-
-class UStruct : public UField
-{
-public:
-	UField* Children;
-	INT unk_34[12];
-	UProperty* ConstructorLink;
-	virtual UStruct* GetInheritanceSuper();
-
-};
-class UClass : public UStruct
-{
-public:
-	INT unk_68[8];
-	DWORD ClassFlags;
-	INT unk_8c[8];
-	TArray<BYTE> Defaults;
-};
-class UProperty : public UField
-{
-public:
-	SWORD ArrayDim;
-	SWORD ElementSize;
-	DWORD PropertyFlags;
-	INT unk_38;
-	INT Offset;
-	INT unk_40[2];
-	UProperty* ConstructorLinkNext;
-	INT GetSize() const { return ArrayDim * ElementSize; }
-	virtual void UPropertyVirtual27();
-	virtual void UPropertyVirtual28();
-	virtual void UPropertyVirtual29();
-	virtual void UPropertyVirtual30();
-	virtual void UPropertyVirtual31();
-	virtual void UPropertyVirtual32();
-	virtual void ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags );
-	virtual void UPropertyVirtual34();
-	virtual void CopySingleValue( void* Dest, void* Src, UObject* SuperObject );
-	virtual void CopyCompleteValue( void* Dest, void* Src, UObject* SuperObject );
-	virtual void DestroyValue( void* Dest );
-};
-class UObjectProperty : public UProperty
-{
-public:
-	static UClass PrivateStaticClass;
-	static UClass* StaticClass() { return &PrivateStaticClass; }
-};
 
 // UObject::IsA
 __declspec(noinline) UBOOL UObject::IsA(UClass *SomeBase) const

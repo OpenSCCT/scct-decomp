@@ -5,7 +5,7 @@
 #if !defined(VERSUS_OBJECT_NATIVE_CLASS_TYPES_H) && !defined(VERSUS_GAME_PAWN_PAWN_ACTION_EVENTS_H)
 #include "../object/object_unmerged.h"
 #endif
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 
 class UMaterial;
 class UFont;

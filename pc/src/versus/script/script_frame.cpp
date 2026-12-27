@@ -49,8 +49,8 @@ void UObject::CallFunction(FFrame &Stack, RESULT_DECL, UFunction *Function)
     appMemzero(Frame, Function->PropertiesSize);
     FFrame NewStack(this, Function, 0, Frame);
     FOutParmRec Outs[MAX_FUNC_PARMS], *Out = Outs;
-    for (UProperty *Property = Function->Children; *Stack.Code != EX_EndFunctionParms;
-         Property = Property->Next) {
+    for (UProperty *Property = (UProperty *)Function->Children; *Stack.Code != EX_EndFunctionParms;
+         Property = (UProperty *)Property->Next) {
         GPropAddr = 0;
         GPropObject = 0;
         BYTE *Param = NewStack.Locals + Property->Offset;
@@ -81,8 +81,8 @@ void UObject::CallFunction(FFrame &Stack, RESULT_DECL, UFunction *Function)
 // evaluates the return expression into Result. A singular function does not re-enter.
 void UObject::ProcessInternal(FFrame &Stack, RESULT_DECL)
 {
-    DWORD SingularFlag = Stack.Node->FunctionFlags & FUNC_Singular;
-    if (!ProcessRemoteFunction(Stack.Node, Stack.Locals, 0)
+    DWORD SingularFlag = ((UFunction *)Stack.Node)->FunctionFlags & FUNC_Singular;
+    if (!ProcessRemoteFunction((UFunction *)Stack.Node, Stack.Locals, 0)
         && IsProbing(Stack.Node->GetFName())
         && !(ObjectFlags & SingularFlag)) {
         ObjectFlags |= SingularFlag;

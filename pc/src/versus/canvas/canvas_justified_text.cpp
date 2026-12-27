@@ -2,6 +2,9 @@
 
 #include "canvas_natives.h"
 #include "canvas_button_texture.h"
+#include "../build.h"
+#include "canvas_constants.h"
+#include "canvas_font.h"
 
 typedef char *va_list;
 #define va_start(ap, v) (ap = (va_list)&(v) + sizeof(v))
@@ -197,4 +200,40 @@ void Driver_CanvasJustifiedLine(UCanvas *Canvas, UFont *Font, const TCHAR *Text,
     Escape(&GNatives);
     Canvas->DrawJustifiedLine(Font, 1.f, X, X, 2, X, 1, Text + 1, X);
     Canvas[1].DrawJustifiedLine(Font, X, 2.f, 1, X, 3, X, Text, 1);
+}
+
+// UCanvas::StrLen (a unit of canvas/canvas_text_size.cpp)
+void UCanvas::StrLen(UFont *InFont, FLOAT ScaleX, FLOAT ScaleY, INT &XL, INT &YL, const TCHAR *Text)
+{
+    XL = 0;
+    YL = 0;
+    if (!InFont) {
+        // StrLen reads the member through a reference, so a caller reads its font again after the
+        // call.
+        UFont *&CanvasFont = Font;
+        InFont = CanvasFont;
+        if (!InFont)
+            return;
+    }
+
+    for (INT i = 0; Text[i]; ++i) {
+        INT Width, Height;
+        InFont->GetCharSize(Text[i], Width, Height);
+        INT ScaledWidth;
+        if (Text[i + 1])
+            ScaledWidth = (INT)((Width + InFont->Kerning) * ScaleX);
+        else
+            ScaledWidth = (INT)(Width * ScaleX);
+        INT ScaledHeight = (INT)(Height * ScaleY);
+        XL += ScaledWidth;
+        if (YL < ScaledHeight)
+            YL = ScaledHeight;
+    }
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_CanvasStringExtent(UCanvas *Canvas, UFont *Font, INT *Size, const TCHAR *Text)
+{
+    Canvas->StrLen(Font, 1.f, 2.f, Size[0], Size[1], Text);
+    Canvas->StrLen(Canvas->Font, 2.f, 1.f, Size[2], Size[3], Text + 1);
 }

@@ -11,6 +11,7 @@
 #include "../object/object.h"
 #include "mesh_animation_data.h"
 #include "lod_mesh_records.h"
+#include "../render/raw_streams.h"
 
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060
@@ -36,19 +37,11 @@ public:
     INT Revision;
     INT unk_20, unk_24, unk_28;
 };
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer();
-    virtual void VirtualSlot0();
-    friend FArchive &operator<<(FArchive &Ar, FRawIndexBuffer &Buffer)
-    {
-        return Ar << Buffer.Indices << Buffer.Revision;
-    }
 
-    TArray<_WORD> Indices;
-    unsigned __int64 CacheId;
-    INT Revision;
-};
+inline FArchive &operator<<(FArchive &Ar, FRawIndexBuffer &Buffer)
+{
+    return Ar << Buffer.Indices << Buffer.Revision;
+}
 struct FSmoothSection {
     FSmoothSection();
     _WORD Fields[9];

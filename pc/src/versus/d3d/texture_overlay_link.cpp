@@ -14,7 +14,7 @@
 #define D3DFVF_DIFFUSE 0x40
 #define D3DFVF_TEX2 0x200
 
-extern FMatrix FMatrix_Identity;
+extern FMatrix GIdentityMatrix;
 
 /*
 ================
@@ -27,7 +27,7 @@ __declspec(noinline) FD3DMaterialState::FD3DMaterialState()
 {
     FD3DStageState *Stage = Stages;
     for (INT i = 8; i; i--, Stage++) {
-        appMemcpy(&Stage->Matrix, &FMatrix_Identity, sizeof(FMatrix));
+        appMemcpy(&Stage->Matrix, &GIdentityMatrix, sizeof(FMatrix));
         Stage->AddressU = 3;
         Stage->AddressV = 3;
         Stage->AddressW = 3;
@@ -188,6 +188,6 @@ void Escape(const void *Pointer);
 void Driver_texture_overlay_link(FD3DRenderInterface *RI, IDirect3DTexture8 *A,
     IDirect3DTexture8 *B, IDirect3DTexture8 *C, const FScreenRect *Rects)
 {
-    Escape(&FMatrix_Identity);
+    Escape(&GIdentityMatrix);
     RI->BlendTextures(Rects, Rects + 1, A, B, C, 1, 2, Rects + 2);
 }

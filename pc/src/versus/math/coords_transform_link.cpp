@@ -1,8 +1,7 @@
 // coords_transform_link.cpp -- coordinate system helpers, linked in as context
 //
-// Never a unit of its own. Callers pass these functions their arguments in the registers that
-// link-time code generation chose. The bodies follow the recorded unit at 0x503c0 and the retail
-// code at 0x50770; noinline stands for the callers this link does not have.
+// Never a unit of its own. The bodies follow the recorded unit and the retail code; noinline stands
+// for the callers this link does not have.
 #include "core_math.h"
 
 #include "coords_transform.h"
@@ -16,7 +15,7 @@ extern "C" double __cdecl atan2(double, double);
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 
-// The copy of ASMTransformVector at 0x40ab0.
+// The copy of ASMTransformVector.
 void TransformVectorOutOfLine(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
 inline FVector Transformed(const FVector &V, const FCoords &Coords)

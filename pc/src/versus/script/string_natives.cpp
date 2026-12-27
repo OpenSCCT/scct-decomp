@@ -3,6 +3,11 @@
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
 
+INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
+const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Package,
+                      const TCHAR *LangExt = 0, UBOOL Optional = 0);
+extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
+
 // UObject::execEatString: evaluates a string expression and drops the value
 void UObject::execEatString(FFrame &Stack, RESULT_DECL)
 {
@@ -56,12 +61,67 @@ void UObject::execMid(FFrame &Stack, RESULT_DECL)
     *(FString *)Result = A.Mid(I, C);
 }
 
-// UObject::execPSX2NetCnfGetCombinationList: a console service this build does not have
-void UObject::execPSX2NetCnfGetCombinationList(FFrame &Stack, RESULT_DECL)
+// UObject::execLess_StrStr
+void UObject::execLess_StrStr(FFrame &Stack, RESULT_DECL)
 {
-    P_GET_STR(Netdb);
+    P_GET_STR(A);
+    P_GET_STR(B);
     P_FINISH;
-    *(INT *)Result = 0;
+    *(UBOOL *)Result = wcscmp(*A, *B) < 0;
+}
+
+// UObject::execGreater_StrStr
+void UObject::execGreater_StrStr(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(A);
+    P_GET_STR(B);
+    P_FINISH;
+    *(UBOOL *)Result = wcscmp(*A, *B) > 0;
+}
+
+// UObject::execLessEqual_StrStr
+void UObject::execLessEqual_StrStr(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(A);
+    P_GET_STR(B);
+    P_FINISH;
+    *(UBOOL *)Result = wcscmp(*A, *B) <= 0;
+}
+
+// UObject::execGreaterEqual_StrStr
+void UObject::execGreaterEqual_StrStr(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(A);
+    P_GET_STR(B);
+    P_FINISH;
+    *(UBOOL *)Result = wcscmp(*A, *B) >= 0;
+}
+
+// UObject::execEqualEqual_StrStr: tells upper from lower case
+void UObject::execEqualEqual_StrStr(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(A);
+    P_GET_STR(B);
+    P_FINISH;
+    *(UBOOL *)Result = wcscmp(*A, *B) == 0;
+}
+
+// UObject::execComplementEqual_StrStr: equality that ignores case
+void UObject::execComplementEqual_StrStr(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(A);
+    P_GET_STR(B);
+    P_FINISH;
+    *(UBOOL *)Result = _wcsicmp(*A, *B) == 0;
+}
+
+// UObject::execNotEqual_StrStr
+void UObject::execNotEqual_StrStr(FFrame &Stack, RESULT_DECL)
+{
+    P_GET_STR(A);
+    P_GET_STR(B);
+    P_FINISH;
+    *(UBOOL *)Result = wcscmp(*A, *B) != 0;
 }
 
 // Scaffolding for the link, not part of the unit.
@@ -74,5 +134,11 @@ void Driver_strings(Native *Out)
     *Out++ = &UObject::execLen;
     *Out++ = &UObject::execInStr;
     *Out++ = &UObject::execMid;
-    *Out++ = &UObject::execPSX2NetCnfGetCombinationList;
+    *Out++ = &UObject::execLess_StrStr;
+    *Out++ = &UObject::execGreater_StrStr;
+    *Out++ = &UObject::execLessEqual_StrStr;
+    *Out++ = &UObject::execGreaterEqual_StrStr;
+    *Out++ = &UObject::execEqualEqual_StrStr;
+    *Out++ = &UObject::execComplementEqual_StrStr;
+    *Out++ = &UObject::execNotEqual_StrStr;
 }

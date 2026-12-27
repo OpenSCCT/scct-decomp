@@ -1,8 +1,7 @@
-// Work item 0157: polygon clipping against the view frustum (RVA 0xc7e00-0xc82b1).
-// Names are neutral guesses from the code: a clipper owns a list of source
-// vertices (0x20 bytes, indexed with negative indices) and a TArray of clip
-// vertices (0x34 bytes); each clip vertex records the two vertices it was
-// interpolated from and the plane (outcode bit) it was clipped against.
+// clipping.cpp -- clipping a polygon against the view frustum
+//
+// Polygon clipping against the view frustum.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "core_math.h"
@@ -26,14 +25,14 @@ struct FClipVert : FClipVertBase
     BYTE  Plane;        // 0x30
 };
 
-struct UnnamedUVHolder_b0 { INT unk_0; FVector2D *UVs; };
-struct UnnamedMesh_100 { BYTE unk_0[0xb0]; UnnamedUVHolder_b0 *UVData; };
-struct UnnamedOwner_4 { BYTE unk_0[0x100]; UnnamedMesh_100 *Mesh; };
+struct FUVArray { INT unk_0; FVector2D *UVs; };
+struct FClipMesh { BYTE unk_0[0xb0]; FUVArray *UVData; };
+struct FClipOwner { BYTE unk_0[0x100]; FClipMesh *Mesh; };
 
 struct FClipper
 {
     UBOOL           HasUVs;     // 0x00
-    UnnamedOwner_4 *Owner;      // 0x04
+    FClipOwner *Owner;      // 0x04
     FClipVertBase  *SourceVerts;// 0x08
     INT             unk_c[2];   // 0x0c
     FArray          Verts;      // 0x14 (FClipVert)
@@ -42,12 +41,11 @@ struct FClipper
     FLOAT           FarZ;       // 0x34
 };
 
-extern FVector *GNearNormal;   // 0x10ccabf4
-extern FVector *GFarNormal;    // 0x10ccacbc
-extern FVector *GZeroNormal;   // 0x10ccacc0
+extern FVector *GNearNormal;
+extern FVector *GFarNormal;
 FVector __fastcall SafeNormal(const FVector &V); // 0x10950d30 (guess)
 
-// 0xc7e00
+// ComputeOutcode
 void __fastcall ComputeOutcode(FClipVertBase *V, FClipper *C)
 {
     V->Outcode = 0;
@@ -73,8 +71,7 @@ static inline FClipVertBase *GetVert(FClipper *C, INT Index)
     return (FClipVert *)C->Verts.Data + Index;
 }
 
-// 0xc7e80 (not matching yet: retail materialises an FPlane temporary per switch case and has a
-// smaller frame, 0x68 vs 0x90; body logic and instruction selection otherwise agree)
+// AddClipVert
 INT __stdcall AddClipVert(FClipper *C, INT A, INT B, BYTE Plane)
 {
     INT Result = C->Verts.ArrayNum;
@@ -100,7 +97,7 @@ INT __stdcall AddClipVert(FClipper *C, INT A, INT B, BYTE Plane)
     case 8:    P = FPlane(SafeNormal(FVector(0.f,  1.f, -1.f)), 0.f); break;
     case 0x10: P = FPlane(*GNearNormal, -C->NearZ); break;
     case 0x20: P = FPlane(*GFarNormal, C->FarZ); break;
-    default:   P = FPlane(*GZeroNormal, 0.f); break;
+    default:   P = FPlane(GMath_Zero, 0.f); break;
     }
 
     FLOAT DistA = P.PlaneDot(VA->Screen);

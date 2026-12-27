@@ -1,12 +1,8 @@
 // versus_string_property_text.cpp -- reading a string property from text
 #include "property_text.h"
+#include "property_types.h"
 
 const TCHAR *ReadToken(const TCHAR *Buffer, TCHAR *String, INT MaxLen, UBOOL DottedNames);
-
-class UStrProperty : public UProperty {
-public:
-    virtual const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;
-};
 
 // UStrProperty::ImportText
 const TCHAR *UStrProperty::ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const

@@ -10,6 +10,7 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../engine/url.h"
+#include "../ipdrv/tcp_net_classes.h"
 
 class UPackageMap;
 
@@ -25,33 +26,9 @@ UObject *StaticAllocateObject(UClass *ObjectClass, UObject *InOuter, FName InNam
                               UObject *Template, FOutputDevice *Error, UObject *Ptr,
                               UObject *SubobjectRoot);
 
-enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
-enum EChannelType { CHTYPE_None, CHTYPE_Control };
-
 class UChannel;
 
 // IpDrv.TcpipConnection: 0x4a04 bytes.
-class UTcpipConnection : public UNetConnection {
-public:
-    BYTE               unk_ef4[0x26fc - 0xef4];
-    TArray<UChannel *> OpenChannels;        // +0x26fc
-    BYTE               unk_2708[0x4a04 - 0x2708];
-
-    UTcpipConnection(SOCKET InSocket, UNetDriver *InDriver, sockaddr_in InRemoteAddr,
-                     EConnectionState InState, UBOOL InOpenedLocally, const FURL &InURL);
-    void *operator new(unsigned int Size, UObject *Outer, FName Name = NAME_None,
-                       DWORD SetFlags = 0);
-    void operator delete(void *) {}
-    UChannel *CreateChannel(EChannelType Type, UBOOL bOpenedLocally, INT ChannelIndex);
-};
-
-// IpDrv.TcpNetDriver.
-class UTcpNetDriver : public UNetDriver {
-public:
-    BYTE   unk_40[0x524 - 0x40];
-    SOCKET Socket;                  // +0x524
-    INT    SpareSocket;             // +0x528: an index into GSpareSockets, or -1
-};
 
 // The ubi.com client keeps a driver of its own for address queries.
 class FUbiClient {

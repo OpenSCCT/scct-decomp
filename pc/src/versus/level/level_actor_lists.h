@@ -9,6 +9,7 @@
 #include "../../unreal_types.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../object/uclass.h"
 
 // An array that belongs to an object.
 template <class T> class TTransArray : public TArray<T> {
@@ -16,21 +17,11 @@ public:
     class UObject *Owner;
 };
 
-class UClass;
-
-// A class is derived from another when its product divides by the other's prime.
-class UClass : public UObject {
-public:
-    BYTE  unk_28[0x10c - 0x28];
-    DWORD ClassPrime;               // +0x10c, name invented
-    DWORD ClassProduct;             // +0x110, name invented
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
     if (Base) {
         if (Class != Base)
-            return Class->ClassProduct % Base->ClassPrime == 0;
+            return Class->PrimeProduct % Base->Prime == 0;
         return 1;
     }
     return 0;

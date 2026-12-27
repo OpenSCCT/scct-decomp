@@ -4,6 +4,7 @@
 
 #include "light_beam_setup.h"
 #include "shader_source.h"
+#include "../math/identity_matrix.h"
 
 enum EFillMode {
     FM_Solid = 2
@@ -20,7 +21,7 @@ FD3DMaterialState::FD3DMaterialState() throw()
 {
     FD3DStageState *Stage = Stages;
     for (INT i = 8; i; i--, Stage++) {
-        appMemcpy(&Stage->Matrix, &FMatrix::Identity, sizeof(FMatrix));
+        appMemcpy(&Stage->Matrix, &GIdentityMatrix, sizeof(FMatrix));
         Stage->AddressU = D3DTADDRESS_CLAMP;
         Stage->AddressV = D3DTADDRESS_CLAMP;
         Stage->AddressW = D3DTADDRESS_CLAMP;

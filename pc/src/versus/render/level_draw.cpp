@@ -59,7 +59,7 @@ class UEngine : public USubsystem
     BITFIELD UseStaticMeshBatching : 1;
 };
 #include "render_transform_target.h"
-enum { DT_StaticMesh = 8 };
+#include "../actor/draw_type.h"
 extern INT GRenderFlag;
 extern INT GRenderMode;
 
@@ -227,7 +227,7 @@ FConvexVolume *BuildPortalVolume(
 {
     FConvexVolume *Volume = new(GSceneMem) FConvexVolume;
     const FVector &Normal = Poly->Normal;
-    const FPlane PortalPlane(Poly->Vertex[0], Normal);
+    const FPlane PortalPlane(Normal, Poly->Vertex[0] | Normal);
     Volume->BoundingPlanes[Volume->NumPlanes++] = PortalPlane;
     for (INT i = 0; i < (INT)Poly->NumVertices && Volume->NumPlanes < FConvexVolume::MaxPlanes - 1; i++)
     {

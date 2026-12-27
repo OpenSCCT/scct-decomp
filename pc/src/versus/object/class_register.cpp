@@ -39,5 +39,5 @@ void *operator new(unsigned int);
 void Escape(void *);
 void Driver_ClassRegister()
 {
-    Escape(new UClass);
+    Escape(::new UClass);
 }

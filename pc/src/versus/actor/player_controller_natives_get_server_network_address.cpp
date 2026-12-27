@@ -11,12 +11,15 @@
 #include "../core/containers.h"
 #include "detail_mode.h"
 #include "../engine/url.h"
+#include "controller.h"
+#include "game_info.h"
+#include "../net/net_driver.h"
+#include "../script/frame.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
 typedef void *HGLOBAL;
 
-#define RESULT_DECL void *const Result
 
 extern "C" __declspec(dllimport) HWND __stdcall GetActiveWindow();
 extern "C" __declspec(dllimport) int __stdcall OpenClipboard(HWND);
@@ -33,100 +36,9 @@ inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
 inline INT appStricmp(const TCHAR *S1, const TCHAR *S2) { return _wcsicmp(S1, S2); }
 
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    class UStruct *Node;
-    UObject       *Object;
-    BYTE          *Code;
-    BYTE          *Locals;
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_STR(Var)  FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH        Stack.Code++
-
-class UNetConnection {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void ProcessEvent();
-    virtual void ProcessDelegate();
-    virtual void ProcessState();
-    virtual void ProcessRemoteFunction();
-    virtual void PostLoad();
-    virtual void Destroy();
-    virtual void Serialize();
-    virtual void VirtualSlot11();
-    virtual void GotoState();
-    virtual void GotoLabel();
-    virtual void InitExecution();
-    virtual void ShutdownAfterError();
-    virtual void PostEditChange();
-    virtual void VirtualSlot17();
-    virtual void ScriptConsoleExec();
-    virtual void Register();
-    virtual void LanguageChange();
-    virtual void VirtualSlot21();
-    virtual void ReadInput();
-    virtual void VirtualSlot23();
-    virtual FString LowLevelGetRemoteAddress(); // slot 24, vtable +0x60
-};
-
-class UNetDriver {
-public:
-    BYTE            unk_00[0x38];
-    UNetConnection *ServerConnection;
-};
-
-class AActor : public UObject {
-public:
-    BYTE          unk_28[0x17c];
-    class ULevel *XLevel;         // +0x1a4
-    BYTE          unk_1a8[0x137];
-    BYTE          bLightChanged;  // +0x2df
-    BYTE          unk_2e0[0x18];
-
-    class ULevel *GetLevel() const { return XLevel; }
-};
-
-class AController : public AActor {
-};
-
-class APlayerController : public AController {
-public:
-    void execGetPBConnectStatus(FFrame &Stack, RESULT_DECL);
-    void execGetServerNetworkAddress(FFrame &Stack, RESULT_DECL);
-    void execCopyToClipboard(FFrame &Stack, RESULT_DECL);
-    void execPasteFromClipboard(FFrame &Stack, RESULT_DECL);
-};
-
-class AGameInfo : public AActor {
-public:
-    void ProcessEvent(class UFunction *Function, void *Parms, void *UnusedResult = 0);
-};
-
-class ALevelInfo : public AActor {
-public:
-    BYTE       unk_2f8[0x140];
-    BYTE       DetailMode;        // +0x438
-    BYTE       unk_439[0xa3];
-    AGameInfo *Game;              // +0x4dc
-
-    void execDetailChange(FFrame &Stack, RESULT_DECL);
-    void execGetLocalURL(FFrame &Stack, RESULT_DECL);
-};
 
 class ULevel {
 public:
@@ -255,7 +167,7 @@ __declspec(noinline) void ULevel::DetailChange(EDetailMode NewDetailMode)
         Info->Game->ProcessEvent(Info->Game->FindFunctionChecked(0xc84, 0), 0, 0);
     for (INT i = 0; i < ActorsNum; i++) {
         if (ActorsData[i])
-            ActorsData[i]->bLightChanged = 0;
+            ActorsData[i]->StaticFilterState = 0;
     }
 }
 

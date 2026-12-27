@@ -23,35 +23,8 @@ inline INT appStrcmp(const TCHAR *A, const TCHAR *B) { return wcscmp(A, B); }
 
 #include "../core/name_table.h"
 #include "field.h"
-
-class UClass;
-class UStruct;
-class UProperty : public UField
-{
-public:
-    SWORD ArrayDim;         // +0x30
-    SWORD ElementSize;      // +0x32
-    DWORD PropertyFlags;    // +0x34
-    BYTE unk_38[4];
-    INT Offset;             // +0x3c
-      virtual void V27(); virtual void V28();
-    virtual void V29();
-    virtual void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes);
-};
-class UStruct : public UField
-{
-public:
-    UField *Children;       // +0x30
-    UStruct *GetInheritanceSuper();
-    void SerializeBin(FArchive &Ar, BYTE *Data, INT MaxReadBytes);
-};
-
-class UClass : public UStruct
-{
-public:
-    BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;       // +0x88
-};
+#include "property_base.h"
+#include "uclass.h"
 
 // RVA 0x1f850, bound separately (published with item 0098); defined so the link
 // gives it its retail register convention (this in ESI).
@@ -99,10 +72,10 @@ void UStruct::SerializeBin(FArchive &Ar, BYTE *Data, INT MaxReadBytes)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
+// Scaffolding for the link: an object, so that its functions are reached through the vtable.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_3c4d0(UStruct *S, FArchive &Ar, BYTE *Data, INT Max)
 {
-    void (UStruct::*Fn)(FArchive &, BYTE *, INT) = &UStruct::SerializeBin;
-    Escape(&Fn);
     Escape(&FName::Names);
-    S->SerializeBin(Ar, Data, Max);
+    Escape(::new(S) UStruct);
 }

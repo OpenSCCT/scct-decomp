@@ -2,6 +2,7 @@
 
 #include "../build.h"
 #include "viewport_command_types.h"
+#include "player_class.h"
 
 // UViewport::Exec: every command answers 1 except REND, which answers 0.
 //
@@ -115,7 +116,7 @@ UBOOL UViewport::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(const void *);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_ViewportExec(void *Mem)
@@ -123,8 +124,7 @@ void Driver_ViewportExec(void *Mem)
     Escape(new (Mem) UViewport);
 }
 
-// The bodies follow the retail functions at the addresses given. They give UViewport::Exec
-// retail's register conventions. Never a unit of its own.
+// The bodies follow the retail functions at the addresses given. Never a unit of its own.
 
 // The link reads the functions below as context. Other sources record them.
 
@@ -138,7 +138,6 @@ __declspec(noinline) UBOOL FURL::HasOption(const TCHAR *Test) const
     return 0;
 }
 
-// The memory stack's operator new, 0x9e4d0
 __declspec(noinline) void *operator new(unsigned int Size, FMemStack &Mem, INT Count, INT Align)
 {
     INT AllocSize = Size * Count;
@@ -206,7 +205,6 @@ __declspec(noinline) FString &FString::operator+=(const TCHAR *Text)
     return *this;
 }
 
-// FString::operator!=, 0x92bf0
 __declspec(noinline) UBOOL FString::operator!=(const FString &Other) const
 {
     return appStricmp(**this, *Other) != 0;

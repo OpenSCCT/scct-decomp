@@ -7,18 +7,10 @@
 #include "cubemap.h"
 #include "../core/memory_allocator.h"
 #include "../../unreal_types.h"
+#include "../core/qword.h"
 
-unsigned __int64 GCacheIdCounter;
+QWORD GCacheIdCounter;
 
-enum ECacheIDBase {
-    CID_RenderTexture = 0xe0
-};
-
-// MakeCacheID reserves the low eight bits for the resource kind.
-static inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
-{
-    return GCacheIdCounter++ * 256 + Base;
-}
 
 static inline FColor MakeGrey(BYTE Value)
 {

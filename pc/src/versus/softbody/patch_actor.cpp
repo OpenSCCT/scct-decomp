@@ -6,25 +6,9 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../script/frame.h"
 
 
-
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 // Neutral name: class of the object at AESBPatchActor+0x2f8.
 class USoftBodyObject_e1ee0 {

@@ -1,6 +1,9 @@
 // scripted_texture_get.cpp -- when a scripted texture is drawn, and what without a script
 #include "scripted_texture.h"
 
+// The engine tags what a plain new allocates with L"new".
+inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
+
 // Finds a loaded object by the names of its package, its group and itself.
 template <class T>
 __forceinline T *FindObject(UObject *Outer, FName Package, FName Group, FName Name,
@@ -22,7 +25,7 @@ void UScriptedTexture::PostEditChange()
 UBitmapMaterial *UScriptedTexture::Get(DOUBLE Time, UViewport *Viewport)
 {
     if (!RenderTarget)
-        RenderTarget = new (L"new") FScriptedTextureTarget(this);
+        RenderTarget = new FScriptedTextureTarget(this);
     if (!Viewport->RenDev->ResourceCached(RenderTarget->CacheId))
         Revision++;
     if (Revision != OldRevision && USize > 0 && VSize > 0) {

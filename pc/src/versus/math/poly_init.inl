@@ -1,6 +1,6 @@
 // poly_init.inl -- FPoly::Init, for the sources that compile it inline (Versus)
 
-extern const FVector &GMath_Zero;
+#include "core_math.h"
 
 inline void FPoly::Init()
 {

@@ -20,9 +20,13 @@
 #include "../core/array_remove.h"
 #include "../core/array_add_item.h"
 #include "../object/object.h"
+#include "render_streams.h"
+#include "line_batcher.h"
+#include "../materials/solid_color_texture.h"
+#include "../materials/solid_color_texture_construct.h"
+#include "../object/uclass.h"
 
 typedef unsigned int size_t;
-typedef unsigned __int64 QWORD;
 
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
@@ -34,14 +38,6 @@ template <class T> inline void *operator new(size_t, TArray<T> &Array)
     return &Array(Index);
 }
 
-struct FLineVertex
-{
-    FVector Position;
-    FColor Color;
-    FLineVertex(FVector InPosition, FColor InColor) { Position = InPosition; Color = InColor; }
-};
-
-class FVertexStream;
 class FRenderInterface;
 
 // Interface reached through FRenderInterface+0x14; its calls take the outer
@@ -74,33 +70,11 @@ public:
     FRenderState *State;    // 0x14
 };
 
-class FVertexStream
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-};
-
-inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
-
-class FLineBatcher : public FVertexStream
-{
-public:
-    TArray<FLineVertex> Vertices;
-    QWORD CacheId;
-    UBOOL ZTest;
-    FRenderInterface *RI;
-
-    FLineBatcher(FRenderInterface *InRI, UBOOL InZTest);
-    ~FLineBatcher();
-    void DrawLine(FVector P1, FVector P2, FColor Color);
-    void Flush(DWORD PolyFlags = 0);
-};
-
 FLineBatcher::FLineBatcher(FRenderInterface *InRI, UBOOL InZTest)
 {
     RI = InRI;
     ZTest = InZTest;
-    CacheId = MakeCacheID(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
 }
 
 FLineBatcher::~FLineBatcher()
@@ -111,34 +85,6 @@ FLineBatcher::~FLineBatcher()
 // Engine objects used by Flush.
 // FSolidColorTexture (0x1129b0, same unit): vtable 0x10c03738, +4 Color,
 // +8 Revision, +0xc CacheId.
-class FBaseTexture
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06();
-    virtual INT GetWidth();      // 0x1c
-    virtual INT GetHeight();     // 0x20
-    virtual void V09(); virtual void V10();
-    virtual BYTE GetFormat();    // 0x2c
-    virtual BYTE GetUClamp();    // 0x30
-    virtual BYTE GetVClamp();    // 0x34
-};
-class FSolidColorTexture : public FBaseTexture
-{
-public:
-    FColor Color;
-    INT Revision;
-    QWORD CacheId;
-    FSolidColorTexture(FColor InColor) : Color(InColor), Revision(1)
-    {
-        CacheId = MakeCacheID(0xe0);
-    }
-};
-struct UClass
-{
-    BYTE unk_0[0x104];
-    void (*ClassConstructor)(void *);
-};
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;   // 0x10cc2a30
 extern UClass UFinalBlend_PrivateStaticClass;            // 0x10cc4470
 UObject *StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD SetFlags,

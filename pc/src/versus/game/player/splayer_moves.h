@@ -26,28 +26,22 @@
 #include "../../core/array_remove.h"
 #include "../../actor/actor_types.h"
 #include "../../materials/material.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
+#include "../../object/property_base.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
 #pragma intrinsic(sqrt, fabs, atan2)
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -70,69 +64,7 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 #ifndef VERSUS_ROTATOR_VECTOR_CALLED   // set where retail calls the out-of-line copy
 #endif
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0xac - 0x8c];
-    BYTE *Defaults;             // the default object of the class
-    BYTE  unk_b0[0x10c - 0xb0];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -252,11 +184,9 @@ class ULevelSummary;
 class UMesh;
 class UMeshInstance;
 class UModel;
-class UNetConnection;
 class UObjectPool;
 class UParticleEmitter;
 class UParticleMaterial;
-class UPlayer;
 class UPlayerInput;
 class USXBoxLiveRef;
 class USound;
@@ -362,6 +292,7 @@ enum { GEO_PipeH = 4, GEO_Ledge = 8, GEO_Pipe = 0x20, GEO_Fence = 0x40 };
 #include "../../geometric/geometric_base.h"
 #include "../../geometric/ledge.h"
 #include "../../sound/audio_subsystem.h"
+#include "../../net/net_driver.h"
 
 // The distance of a point to a segment; T is where along the segment the nearest point lies.
 FLOAT PointSegmentDist(const FVector &Start, const FVector &End, const FVector &Point, FLOAT &T);
@@ -2243,13 +2174,6 @@ public:
     UMaterial *mOff;
 };
 
-// Engine.Player, up to its network speed
-class UPlayer : public UObject {
-public:
-    BYTE unk_28[0x44 - 0x28];
-    INT  CurrentNetSpeed;
-};
-
 // Engine.Mover, up to the time it last moved
 class AMover : public AActor {
 public:
@@ -2258,29 +2182,6 @@ public:
 
     BYTE  unk_2f8[0x430 - 0x2f8];
     FLOAT fLastTimeMoverMoves;
-};
-
-// A connection of a player over the network. As in net/net_connection_types.h.
-class UNetConnection : public UObject {
-public:
-    BYTE              unk_28[0x30 - 0x28];
-    ASPlayerController *Actor;
-    BYTE              unk_34[0x68 - 0x34];
-    class UNetDriver *Driver;
-    BYTE              unk_6c[0x7c - 0x6c];
-    FString           Host;                 // Host and Port as in engine/travel.h
-    INT               Port;
-    BYTE              unk_8c[0xb8 - 0x8c];
-    INT               QueuedBits;           // name invented
-};
-
-class UNetDriver : public UObject {
-public:
-    BYTE            unk_28[0x2c - 0x28];
-    TArray<UNetConnection *> ClientConnections;
-    UNetConnection *ServerConnection;
-    BYTE            unk_3c[0xf8 - 0x3c];
-    INT             MaxQueuedBits;          // name invented
 };
 
 // SBase.SSavedMove: 0x310 bytes

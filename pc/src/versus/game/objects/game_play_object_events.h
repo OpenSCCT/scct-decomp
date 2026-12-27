@@ -6,7 +6,7 @@
 #include "../hud/hud_layout.h"
 #include "../../core/core_globals.h"
 
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -29,7 +29,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    return Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction) ? (UFunction *)Found : 0;
+    return Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction) ? (UFunction *)Found : 0;
 }
 
 // UObject::FindFunctionChecked in line: retail calls the function for the other events and has its

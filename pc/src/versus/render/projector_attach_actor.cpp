@@ -1,24 +1,7 @@
 // projector_attach_actor.cpp -- projecting on one actor
 #include "projector_attach_types.h"
 #include "../object/object.h"
-
-struct FFrame {
-    void Step(class UObject *Context, void *const Result);
-
-    void *unk_0;                                            // the vtable
-    void *Node;
-    class UObject *Object;
-    BYTE *Code;
-};
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-inline void FFrame::Step(UObject *Context, void *const Result)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
+#include "../script/frame.h"
 
 // AProjector::AttachActor
 void AProjector::AttachActor(AActor *Actor)

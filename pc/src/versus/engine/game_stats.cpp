@@ -10,6 +10,10 @@
 #include "../math/core_math.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../actor/controller.h"
+#include "../actor/game_info.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -20,7 +24,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 }
 
 class __single_inheritance UObject;
-class UClass;
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
@@ -50,28 +53,6 @@ FString &FString::operator=(const TCHAR *Other)
     }
     return *this;
 }
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    inline void Step(UObject *Context, void *Result);
-};
-
-typedef void (UObject::*Native)(FFrame &Stack, void *Result);
-extern Native GNatives[];   // 0x10c819d8
-
-inline void FFrame::Step(UObject *Context, void *Result)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
-
-class UClass : public UField
-{
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -103,36 +84,18 @@ public:
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
-class APlayerController : public UObject
-{
-public:
-    BYTE unk_28[0x4a4 - 0x28];
-    UObject *Player;   // 0x4a4
-    static UClass PrivateStaticClass;   // 0x10cc6ce8
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class ALevelInfo : public UObject
+class ULevel : public UObject
 {
 public:
     BYTE unk_28[0x110 - 0x28];
     FString MapFileName;   // 0x110 (neutral name)
 };
 
-class AGameStats : public UObject
-{
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ALevelInfo *Level;   // 0x1a4
-    void execGetMapFileName(FFrame &Stack, void *Result);
-    void execGetStatsIdentifier(FFrame &Stack, void *Result);
-};
-
 // RVA 0xf21d0
 void AGameStats::execGetMapFileName(FFrame &Stack, void *Result)
 {
     P_FINISH;
-    *(FString *)Result = Level->MapFileName;
+    *(FString *)Result = XLevel->MapFileName;
 }
 
 // RVA 0xf21f0. The online branches were compiled out of the PC build.
@@ -141,7 +104,7 @@ void AGameStats::execGetStatsIdentifier(FFrame &Stack, void *Result)
     P_GET_OBJECT(UObject, Obj);
     P_FINISH;
     APlayerController *PC = Cast<APlayerController>(Obj);
-    if (PC && (Cast<UnnamedClass_cbc5e8>(PC->Player) || Cast<UnnamedClass_cbc930>(PC->Player)))
+    if (PC && (Cast<UnnamedClass_cbc5e8>((UObject *)PC->Player) || Cast<UnnamedClass_cbc930>((UObject *)PC->Player)))
         return;
     *(FString *)Result = L"\t\t";
 }

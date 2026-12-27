@@ -2,7 +2,7 @@
 #ifndef VERSUS_D3D_STATE_RECORD_60660_H
 #define VERSUS_D3D_STATE_RECORD_60660_H
 
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 #include "../math/matrix_types.h"
 
 // The class is not identified: no registration, string or export names it. Its constructor

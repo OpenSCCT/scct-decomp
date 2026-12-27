@@ -26,8 +26,8 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
 #include "../lib/directx/d3d8_device.h"
+#include "../render/render_streams.h"
 
-typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
 
 #pragma pack(push, 4)
@@ -64,19 +64,6 @@ public:
         DWORD Id = (DWORD)CacheId;
         return (((Id >> 4) & 0xff0) + ((Id >> 16) & 0xf)) ^ (Id & 0xfff);
     }
-};
-
-class FRenderResource
-{
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-};
-class FIndexBuffer : public FRenderResource
-{
-public:
-    virtual INT GetSize() = 0;
-    virtual void GetContents(void *Data) = 0;
 };
 
 class FD3DResource

@@ -15,28 +15,18 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../engine/url.h"
+#include "../core/qword.h"
+#include "controller.h"
+#include "pawn.h"
+#include "placed_actors.h"
+#include "../script/frame.h"
 #pragma pack(push, 4)
 
-typedef unsigned __int64 QWORD;
-
-#define RESULT_DECL void *const Result
 #define P_FINISH Stack.Code++
 
 struct FGuid;
 class UStruct;
 class UFunction;
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;           // +0x04
-    UObject *Object;         // +0x08
-    BYTE *Code;              // +0x0c
-    BYTE *Locals;            // +0x10
-};
-
-struct FStateFrame : public FFrame {
-    BYTE unk_14[0x08];       // +0x14
-    QWORD ProbeMask;         // +0x1c
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -63,44 +53,15 @@ public:
     UEngine *Engine;         // +0xf0
 };
 
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ULevel *XLevel;          // +0x1a4
-
-    void execGetURLMap(FFrame &Stack, RESULT_DECL);
-    __declspec(noinline) void eventTimer();
-};
-
-class AController : public AActor {
-public:
-    __declspec(noinline) void eventMonitoredPawnAlert();
-};
-
-class APlayerController : public AController {
-public:
-    __declspec(noinline) void eventPlayerTick(FLOAT DeltaTime);
-};
-
-class APawn : public AActor {
-public:
-    __declspec(noinline) void eventUpdateEyeHeight(FLOAT DeltaTime);
-};
-
-class ALineOfSightTrigger : public AActor {
-public:
-    __declspec(noinline) void eventPlayerSeesMe(DWORD Arg);
-};
-
 // AActor::eventTimer (RVA 0x131260; probe event 0x134)
-void AActor::eventTimer()
+__declspec(noinline) void AActor::eventTimer()
 {
     if (IsProbing(NAME_Timer))
         ProcessEvent(FindFunctionChecked(NAME_Timer), 0);
 }
 
 // APlayerController::eventPlayerTick (RVA 0x1312a0; probe event 0x151)
-void APlayerController::eventPlayerTick(FLOAT Arg)
+__declspec(noinline) void APlayerController::eventPlayerTick(FLOAT Arg)
 {
     if (IsProbing(NAME_PlayerTick)) {
         struct { FLOAT Arg; } Parms;
@@ -110,13 +71,13 @@ void APlayerController::eventPlayerTick(FLOAT Arg)
 }
 
 // AController::eventMonitoredPawnAlert (RVA 0x1312e0; event 0xe79)
-void AController::eventMonitoredPawnAlert()
+__declspec(noinline) void AController::eventMonitoredPawnAlert()
 {
     ProcessEvent(FindFunctionChecked(NAME_MonitoredPawnAlert), 0);
 }
 
 // APawn::eventUpdateEyeHeight (RVA 0x131300; probe event 0x157)
-void APawn::eventUpdateEyeHeight(FLOAT Arg)
+__declspec(noinline) void APawn::eventUpdateEyeHeight(FLOAT Arg)
 {
     if (IsProbing(NAME_UpdateEyeHeight)) {
         struct { FLOAT Arg; } Parms;
@@ -126,9 +87,9 @@ void APawn::eventUpdateEyeHeight(FLOAT Arg)
 }
 
 // ALineOfSightTrigger::eventPlayerSeesMe (RVA 0x131350; event 0x11f5)
-void ALineOfSightTrigger::eventPlayerSeesMe(DWORD Arg)
+__declspec(noinline) void ALineOfSightTrigger::eventPlayerSeesMe(APlayerController *Arg)
 {
-    struct { DWORD Arg; } Parms;
+    struct { APlayerController *Arg; } Parms;
     Parms.Arg = Arg;
     ProcessEvent(FindFunctionChecked(NAME_PlayerSeesMe), &Parms);
 }
@@ -148,4 +109,4 @@ void Driver_131260(AActor *O) { O->eventTimer(); }
 void Driver_1312a0(APlayerController *O, FLOAT X) { O->eventPlayerTick(X); }
 void Driver_1312e0(AController *O) { O->eventMonitoredPawnAlert(); }
 void Driver_131300(APawn *O, FLOAT X) { O->eventUpdateEyeHeight(X); }
-void Driver_131350(ALineOfSightTrigger *O, DWORD X) { O->eventPlayerSeesMe(X); }
+void Driver_131350(ALineOfSightTrigger *O, APlayerController *X) { O->eventPlayerSeesMe(X); }

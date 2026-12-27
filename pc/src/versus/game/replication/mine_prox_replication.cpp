@@ -1,18 +1,12 @@
 // mine_prox_replication.cpp -- replication list of the proximity mine
 #include "../gadgets/mine_types.h"
+#include "../../net/channels.h"
 
 // Core.PackageMap; only the slot the comparison uses is named.
 class UPackageMap : public UObject {
 public:
     virtual ~UPackageMap();
     virtual UBOOL CanSerializeObject(UObject *Object);
-};
-
-// Engine.ActorChannel; only the byte the comparison writes is named.
-class UActorChannel : public UObject {
-public:
-    BYTE unk_28[0x7e - 0x28];
-    BYTE bActorMustStayDirty;
 };
 
 template<class T> inline T *FindObjectFast(UObject *Outer, FName Package, FName Group, FName Name,

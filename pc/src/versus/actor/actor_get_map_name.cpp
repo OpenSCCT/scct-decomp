@@ -9,6 +9,9 @@
 #include "../core/string_empty.h"
 #include "../core/string_in_str.h"
 #include "../engine/url.h"
+#include "actor.h"
+#include "../script/frame.h"
+#include "../object/system_object.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Source);
@@ -45,39 +48,6 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
     return &Array(Index);
 }
 
-// The part of the platform's settings that says where packages live.
-struct FPlatformInfo_46cc {
-    BYTE            unk_0[0x5c];
-    TArray<FString> Paths;
-};
-extern FPlatformInfo_46cc *GPlatformInfo;
-
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];       // indexed by bytecode token
-
-// The state of one executing script function.
-struct FFrame {
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-
-    void    *VTable;
-    void    *Node;
-    UObject *Object;
-    BYTE    *Code;
-};
-
-// Engine.Actor. Only the native defined here is declared.
-class AActor : public UObject {
-public:
-    void execGetMapName(FFrame &Stack, void *const Result);
-};
-
 // AActor::execGetMapName
 // Returns the map Dir places away from MapName among the map files on the search paths. The
 // parameter names are the script function's; NameEnding is in fact the start of the file names.
@@ -97,15 +67,15 @@ void AActor::execGetMapName(FFrame &Stack, void *const Result)
     TCHAR Wildcard[256];
     appSprintf(Wildcard, L"*.%s", *FURL::DefaultMapExt);
     for (INT bUser = 0; bUser < (UserPath[0] != 0) + 1; bUser++) {
-        for (INT i = 0; i < GPlatformInfo->Paths.Num(); i++) {
+        for (INT i = 0; i < GSys->Paths.Num(); i++) {
             // Only the search paths that hold maps.
-            if (appStrstr(*GPlatformInfo->Paths(i), Wildcard)) {
+            if (appStrstr(*GSys->Paths(i), Wildcard)) {
                 TCHAR Path[256] = L"";
                 if (bUser) {
                     appStrcat(Path, UserPath);
                     appStrcat(Path, L"System\\");
                 }
-                appStrcat(Path, *GPlatformInfo->Paths(i));
+                appStrcat(Path, *GSys->Paths(i));
                 *appStrstr(Path, Wildcard) = 0;
                 appStrcat(Path, *NameEnding);
                 appStrcat(Path, Wildcard);

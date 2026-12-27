@@ -16,27 +16,10 @@
 #include "../engine/interactions.h"
 #include "../sound/sound.h"
 #include "../materials/material.h"
-
-// An array without a capacity field; its allocation tag is "FSArray".
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    ~FSArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x11aa0
-};
-
-template<class T> class TSArray : public FSArray {
-public:
-    ~TSArray() { Remove(0, ArrayNum, sizeof(T)); }
-};
+#include "../render/raw_streams.h"
+#include "../actor/actor_script_pointers.h"
+#include "../actor/actor.h"
+#include "../core/simple_array.h"
 
 template<class T> class TSArrayNoInit : public TSArray<T> {
 public:
@@ -86,24 +69,23 @@ public:
     TArray<FElement_1c>    unk_11c;
 };
 
-// The render data of a rain volume: a vertex stream and an index buffer. Only the arrays need
-// destruction.
-class FRenderResource {
+#pragma pack(push, 4)
+class FRainVertexStream : public FVertexStream {
 public:
-    virtual void VirtualSlot0();
-};
-
-class FRainVertexStream : public FRenderResource {
-public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FElement_18> Vertices;
-    BYTE                unk_10[0xc];
+    QWORD               CacheId;
+    INT                 Revision;
 };
-
-class FRawIndexBuffer : public FRenderResource {
-public:
-    TArray<_WORD> Indices;
-    BYTE          unk_10[0xc];
-};
+#pragma pack(pop)
 
 class UERainPrimitive : public UPrimitive {
 public:
@@ -134,32 +116,6 @@ public:
     TArrayNoInit<FParticleVelocityScale>   VelocityScale;
     BYTE                                   unk_390[0x3a4 - 0x390];
     TSArrayNoInit<FParticle>               Particles;
-};
-
-// Engine.Actor
-struct FProjectorRenderInfoPtr { void *Ptr; };
-struct FStaticMeshProjectorRenderInfoPtr { void *Ptr; };
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-
-    BYTE                                                unk_28[0x138 - 0x28];
-    TArrayNoInit<FBatchReference>                       StaticSectionBatches;
-    BYTE                                                unk_144[0x1c4 - 0x144];
-    TArrayNoInit<INT>                                   Leaves;
-    BYTE                                                unk_1d0[0x1dc - 0x1d0];
-    TArrayNoInit<AActor *>                              Touching;
-    TArrayNoInit<INT>                                   OctreeNodes;
-    BYTE                                                unk_1f4[0x204 - 0x1f4];
-    TArrayNoInit<AActor *>                              Attached;
-    TArrayNoInit<FProjectorRenderInfoPtr>               Projectors;
-    TArrayNoInit<FStaticMeshProjectorRenderInfoPtr>     StaticMeshProjectors;
-    BYTE                                                unk_228[0x240 - 0x228];
-    TArrayNoInit<UMaterial *>                           Skins;
-    BYTE                                                unk_24c[0x25c - 0x24c];
-    TArrayNoInit<AActor *>                              IgnoredEchelonLights;
-    BYTE                                                unk_268[0x2f8 - 0x268];
 };
 
 // USound::~USound

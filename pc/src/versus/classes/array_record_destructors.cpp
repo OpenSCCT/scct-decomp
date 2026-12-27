@@ -6,12 +6,7 @@
 // known from the script packages. The other names are the address of the destructor or a size.
 #include "../core/member_array_types.h"
 #include "../object/object_destroy.h"
-
-// The doors and switches one key opens, an element of ASLift.DoorsAndSwitches.
-struct FDoorsAndSwitchesForOneKey {
-    TArrayNoInit<class AMover *> Doors;
-    TArrayNoInit<class ASInterrupteur *> Switches;
-};
+#include "../game/objects/splaced_actors.h"
 
 // Vertex colours of a static mesh instance. The name is invented.
 struct FInstanceColors {

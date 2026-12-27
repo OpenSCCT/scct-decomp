@@ -10,31 +10,12 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../materials/material.h"
+#include "../script/frame.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame
-{
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    class UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_FLOAT(var) FLOAT var = 0.f; Stack.Step(Stack.Object, &var);
 #define P_GET_OBJECT(cls, var) cls *var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;

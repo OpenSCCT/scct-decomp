@@ -1,33 +1,12 @@
 // texture_constructor.cpp -- the texture constructor
 #include "texture_layout.h"
 #include "../object/cache_ids.h"
+#include "static_textures.h"
 
 __declspec(nothrow) DOUBLE appSeconds();    // 0x4030
 
 // The render interface of a texture; its constructor is recorded on its own.
 #pragma pack(push, 4)
-class FStaticTexture : public FTexture {
-public:
-    FStaticTexture(UTexture *InOwner);      // 0xf3c10
-    virtual unsigned __int64 GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-    virtual INT GetFirstMip();
-    virtual INT GetNumMips();
-    virtual ETextureFormat GetFormat();
-    virtual ETexClampMode GetUClamp();
-    virtual ETexClampMode GetVClamp();
-    virtual void *GetRawTextureData(INT MipIndex);
-    virtual void GetTextureData(INT MipIndex, void *Dest, INT Pitch, ETextureFormat Format,
-        UBOOL ColoredMips);
-    virtual void UnloadRawTextureData(INT MipIndex);
-    virtual UTexture *GetUTexture();
-
-    unsigned __int64 CacheId;
-    UTexture *Owner;
-    INT Revision;
-};
 #pragma pack(pop)
 
 // FAKEMATCH: the original is the constructor at 0xf3c10, which lives in another source file;

@@ -4,6 +4,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 #include "../level/primitive.h"
 
 typedef unsigned int UINT;
@@ -146,7 +147,7 @@ __declspec(noinline) FStaticMeshCollisionCheck::FStaticMeshCollisionCheck(
     }
     else
     {
-        WorldToLocal = FMatrix::Identity;
+        WorldToLocal = GIdentityMatrix;
         LocalToWorld = WorldToLocal;
     }
 }
@@ -166,7 +167,7 @@ FStaticMeshPointCheck *Driver_141400(
 {
     Escape(&GBoxInitMin);
     Escape(&GBoxInitMax);
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     return new (Mem) FStaticMeshPointCheck(
         InResult, InStaticMesh, InOwner, *InLocation, *InExtent, InExtraNodeFlags);
 }

@@ -1,4 +1,5 @@
 // uobject_reload_config.cpp -- putting a class's default configuration back
+
 #include "object_iterator.h"
 
 // The configuration files, with the calls that read and write whole sections.
@@ -73,4 +74,26 @@ void Driver_ResetConfig(UClass *Class)
 {
     ResetConfig(Class);
     ResetConfig(Class + 1);
+}
+
+// The constructor follows the unit object-iterator-constructor; noinline stands for the callers
+// this link does not have.
+
+// The link reads the functions below as context. Other sources record them.
+
+// FObjectIterator::FObjectIterator
+__declspec(noinline) FObjectIterator::FObjectIterator()
+    : Objects(&UObject::GObjObjects), Index(-1)
+{
+    ++*this;
+}
+
+// FObjectIterator::~FObjectIterator
+// FAKEMATCH: the original destructor is empty (0x4a550). This stand-in keeps the call, `this` on
+// the stack, and the caller's store of Index.
+void IteratorDestroyed(INT);
+__declspec(noinline) __stdcall FObjectIterator::~FObjectIterator()
+{
+    IteratorDestroyed(0);
+    IteratorDestroyed(Index);
 }

@@ -1,6 +1,11 @@
 // level_exec.cpp -- ULevel::Exec, the level's console commands
+
 #include "level_exec_layout.h"
 #include "../service/travel_globals.h"
+#define appStrfind   appStrfind_ParseUBOOL
+#define Parse        Parse_ParseUBOOL
+#define Driver_12480 Driver_ParseUBOOL
+#include "../core/parse_ubool.cpp"
 
 // The two attackers and the two defenders that FKM SP places. Names invented.
 
@@ -286,3 +291,8 @@ void Driver_LevelExecIterators()
 
 typedef UBOOL (ULevel::*LevelExecFunction)(const TCHAR *, FOutputDevice &);
 LevelExecFunction Driver_LevelExec() { return &ULevel::Exec; }
+
+// The recorded source as it is. The helpers it shares with other context files get names of
+// their own here so that both can take part in one link.
+
+// The link reads the functions below as context. Other sources record them.

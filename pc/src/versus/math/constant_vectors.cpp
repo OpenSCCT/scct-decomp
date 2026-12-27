@@ -2,9 +2,7 @@
 // the identity matrix and one product
 #include "core_math.h"
 #include "down_vector.h"
-
-extern FMatrix GClipToTextureMatrix;
-extern const FMatrix *GMath_Identity;
+#include "../render/clip_to_texture_matrix.h"
 
 // A half, 0.12 and their product. What the product is for is not known.
 extern const FLOAT GHalf;
@@ -57,11 +55,11 @@ void InitOneVector()
     GMath_One.Vector = &GMath.UnitScale.Scale;
 }
 
-// Fills in GMath_Identity.
-// FAKEMATCH: the initializer the compiler writes for the definition of GMath_Identity
+// Fills in GClipToTexture.
+// FAKEMATCH: the initializer the compiler writes for the definition of GClipToTexture
 void InitIdentity()
 {
-    GMath_Identity = &GClipToTextureMatrix;
+    GClipToTexture = &GClipToTextureMatrix;
 }
 
 // Computes a product of two constants

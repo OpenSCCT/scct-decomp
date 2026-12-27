@@ -4,6 +4,7 @@
 // are. The functions they use keep the ordinary calling conventions.
 #include "../core/containers.h"
 #include "skeletal_pose_types.h"
+#include "../render/raw_streams.h"
 
 void UseSkeletalPose(USkeletalMeshInstance *Instance, FCoords *Coords, DWORD Bone, UBOOL bForce)
 {
@@ -12,11 +13,6 @@ void UseSkeletalPose(USkeletalMeshInstance *Instance, FCoords *Coords, DWORD Bon
     FCoords Copy(Coords[4]);
     Coords[5] = Copy;
 }
-
-class FRawIndexBuffer {
-public:
-    ~FRawIndexBuffer();
-};
 
 void DestroyLodArrays(FArray *Array, TArray<int> *Integers, TArray<FVector> *Vectors)
 {

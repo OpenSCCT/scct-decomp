@@ -4,9 +4,7 @@
 // body in retail.
 #include "../object/cache_ids.h"
 #include "../core/containers.h"
-
-typedef int INT;
-typedef unsigned __int64 QWORD;
+#include "../render/raw_streams.h"
 
 #pragma pack(push, 4)
 
@@ -16,16 +14,6 @@ public:
     virtual void VirtualSlot0();
 
     FArray Vertices;
-    QWORD CacheId;
-    INT Revision;
-};
-
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer();
-    virtual void VirtualSlot0();
-
-    FArray Indices;
     QWORD CacheId;
     INT Revision;
 };

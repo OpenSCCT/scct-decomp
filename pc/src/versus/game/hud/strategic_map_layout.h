@@ -7,6 +7,8 @@
 
 #include "../../gui/script_layout.h"
 #include "../../math/core_math.h"
+#include "../../math/identity_matrix.h"
+#include "../../script/frame.h"
 
 inline FVector &operator+=(FVector &A, const FVector &B)
 {
@@ -15,8 +17,6 @@ inline FVector &operator+=(FVector &A, const FVector &B)
     A.Z += B.Z;
     return A;
 }
-
-extern FMatrix GIdentityMatrix;
 
 __declspec(noinline) inline FTranslationMatrix::FTranslationMatrix(const FVector &Delta)
     : FMatrix(FPlane(1.f, 0.f, 0.f, 0.f), FPlane(0.f, 1.f, 0.f, 0.f),
@@ -82,11 +82,6 @@ public:
 
 };
 
-
-struct FStateFrame {
-    BYTE     unk_00[0x18];
-    UStruct *StateNode;
-};
 
 // AActor::IsInState: the state running or one it extends is called State
 inline UBOOL AActor::IsInState(FName State)

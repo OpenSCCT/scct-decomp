@@ -26,12 +26,12 @@ void FStatGraph::Render(UViewport *Viewport, FRenderInterface *RI)
     static UFinalBlend *Background = 0;
     if (!BackgroundColor) {
         BackgroundColor = static_cast<UConstantColor *>(
-            ConstructObject(&UConstantColor::PrivateStaticClass, GObjTransientPkg));
+            ConstructObject(&UConstantColor::PrivateStaticClass, UObject::GObjTransientPkg));
         GGlobalTempObjects->AddReference((UObject **)&BackgroundColor);
     }
     if (!Background) {
         Background = static_cast<UFinalBlend *>(
-            ConstructObject(&UFinalBlend::PrivateStaticClass, GObjTransientPkg));
+            ConstructObject(&UFinalBlend::PrivateStaticClass, UObject::GObjTransientPkg));
         GGlobalTempObjects->AddReference((UObject **)&Background);
     }
     BackgroundColor->Color = FColor(BackgroundAlpha, BackgroundAlpha, BackgroundAlpha);
@@ -115,14 +115,14 @@ void FStatGraph::Render(UViewport *Viewport, FRenderInterface *RI)
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_135050(FStatGraph *Graph, UViewport *Viewport, FRenderInterface *RI)
 {
     Escape(&GMalloc);
     Escape(&GStats);
     Escape(&GSecondsPerCycle);
-    Escape(&GObjTransientPkg);
+    Escape(&UObject::GObjTransientPkg);
     Escape(&GGlobalTempObjects);
     Escape(&GError);
     Graph->Render(Viewport, RI);

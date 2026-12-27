@@ -1,5 +1,6 @@
 #include "../build.h"
 #include "canvas_constants.h"
+#include "canvas_matrix.h"
 #include "canvas_util.h"
 #include "canvas_viewport.h"
 #include "../object/subsystem.h"
@@ -83,18 +84,12 @@ void UGameEngine::PaintProgress()
 void FCanvasUtil::SetTransforms(FRenderInterface* InRI, FLOAT SizeX, FLOAT SizeY)
 {
     RI = InRI;
-    CanvasToScreen = FTranslationMatrix(FVector(-SizeX / 2.0f - 0.5f, -SizeY / 2.0f - 0.5f, 0.0f))
+    ScreenToClip = FTranslationMatrix(FVector(-SizeX / 2.0f - 0.5f, -SizeY / 2.0f - 0.5f, 0.0f))
                    * FScaleMatrix(FVector(2.0f / SizeX, -2.0f / SizeY, 1.0f));
-    ScreenToCanvas = CanvasToScreen.Inverse();
+    CanvasToScreen = ScreenToClip.Inverse();
 }
 
 
 #include "../math/matrix_determinant.inl"
 #include "../math/matrix_inverse.inl"
 #include "../math/matrix_product.inl"
-
-// FPlane::FPlane
-FPlane::FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
-    : FVector(InX, InY, InZ), W(InW)
-{
-}

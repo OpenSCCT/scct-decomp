@@ -11,41 +11,13 @@
 #include "field_iterator.h"
 #include "../core/containers.h"
 
-class UClass;
 struct FFrame;
 
 #include "../core/name_table.h"
 #include "field.h"
-
-typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
-extern Native GNatives[];
-
-class UStruct : public UField
-{
-public:
-    virtual class UStruct *GetInheritanceSuper();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7c();
-    virtual void v80();
-    virtual const TCHAR *GetNameCPP();
-UField *Children;
-    BYTE unk_34[0x34];
-    void Serialize(FArchive &Ar);
-};
-
-class UClass : public UStruct
-{
-public:
-    virtual class UStruct *GetInheritanceSuper();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7c();
-    virtual void v80();
-    virtual const TCHAR *GetNameCPP();
-};
+#include "uclass.h"
+#include "property_base.h"
+#include "ufunction.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -55,26 +27,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 0;
 }
 
-class UProperty : public UField
-{
-public:
-    virtual class UStruct *GetInheritanceSuper();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7c();
-    virtual void v80();
-    virtual const TCHAR *GetNameCPP();
-_WORD ArrayDim;
-    _WORD ElementSize;
-    DWORD PropertyFlags;
-    INT unk_38;
-    _WORD Offset;
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    INT GetSize() { return ArrayDim * ElementSize; }
-};
-
 template <class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
@@ -83,29 +35,6 @@ template <class T> inline T *Cast(UObject *Src)
 enum { FUNC_Net = 0x40, FUNC_Native = 0x400 };
 enum { CPF_Parm = 0x80, CPF_ReturnParm = 0x400 };
 #define MAXWORD 0xffff
-
-class UFunction : public UStruct
-{
-public:
-    virtual class UStruct *GetInheritanceSuper();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7c();
-    virtual void v80();
-    virtual const TCHAR *GetNameCPP();
-DWORD FunctionFlags;
-    Native Func;
-    _WORD iNative;
-    _WORD RepOffset;
-    _WORD ParmsSize;
-    _WORD ReturnValueOffset;
-    BYTE OperPrecedence;
-    BYTE NumParms;
-
-    void Serialize(FArchive &Ar);
-    void Bind();
-};
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 
@@ -406,27 +335,6 @@ void UConst::Serialize(FArchive &Ar)
     Ar << Value;
 }
 
-// Byte array that reallocates to its exact size on every Add.
-class FSArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT Add(INT Count);
-};
-
-// RVA 0x3e040
-INT FSArray::Add(INT Count)
-{
-    INT Index = ArrayNum;
-    ArrayNum += Count;
-    if (!Data)
-        Data = ArrayNum > 0 ? GMalloc->Malloc(ArrayNum, L"FSArray::Add") : 0;
-    else
-        Data = GMalloc->Realloc(Data, ArrayNum, L"FSArray");
-    return Index;
-}
-
 template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(T));
@@ -531,25 +439,6 @@ void Driver_3e000(FArchive *Ar, FString *S)
     *Ar << S[1];
     *Ar << S[2];
     *Ar << S[3];
-}
-void Driver_3e040(FSArray *A, FArchive *Ar, INT N)
-{
-    // Mirrors the only retail caller, UStruct::Serialize (script loading).
-    Escape(&GMalloc);
-    Ar->Serialize(&N, 4);
-    if (Ar->IsLoading())
-    {
-        A->ArrayNum = 0;
-        if (A->Data)
-        {
-            GMalloc->Free(A->Data);
-            A->Data = 0;
-        }
-        if (N)
-            A->Add(N);
-    }
-    for (INT i = 0; i < N; i++)
-        Ar->Serialize(&i, 4);
 }
 void Driver_3e090(TMapBase<UObject *, INT> *M, UObject *K, INT V)
 {

@@ -1,5 +1,6 @@
 // scripted_texture_portal.cpp -- the script native that draws a view of the level into a
 // scripted texture
+#include "../object/property_base.h"
 #include "scripted_texture_math.h"
 #include "../game/pawn/pawn_action_events.h"
 #include "../canvas/canvas_constants.h"
@@ -11,17 +12,9 @@
 #include "../core/global_temp_objects.h"
 #include "../core/output_device.h"
 
-#include "../object/object_factory.h"
+#include "../object/construct_class_object.h"
 #include "../engine/engine_globals.h"
 #include "../render/render_proxy_materials.h"
-
-extern void (UObject::*GNatives[])(FFrame &Stack, void *const Result);       // indexed by bytecode token
-
-inline void FFrame::Step(UObject *Context, void *const Result)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
 
 #define P_GET_INT(Name) INT Name = 0; Stack.Step(Stack.Object, &Name)
 #define P_GET_INT_OPTX(Name, Default) INT Name = Default; Stack.Step(Stack.Object, &Name)
@@ -74,15 +67,13 @@ void UScriptedTexture::execDrawPortal(FFrame &Stack, void *const Result)
     RenderViewport->Actor->FovAngle = FOV;
 
     if (!PortalProxy) {
-        PortalProxy = static_cast<UProxyBitmapMaterial *>(
-            ConstructObject(&UProxyBitmapMaterial::PrivateStaticClass, UObject::GObjTransientPkg));
+        PortalProxy = ConstructObject<UProxyBitmapMaterial>(&UProxyBitmapMaterial::PrivateStaticClass, UObject::GObjTransientPkg);
         GGlobalTempObjects->AddReference((UObject **)&PortalProxy);
         static FSolidColorTexture Texture(FColor(0, 0, 0));
         PortalProxy->SetTextureInterface(&Texture);
     }
     if (!DepthBlend) {
-        DepthBlend = static_cast<UFinalBlend *>(
-            ConstructObject(&UFinalBlend::PrivateStaticClass, UObject::GObjTransientPkg));
+        DepthBlend = ConstructObject<UFinalBlend>(&UFinalBlend::PrivateStaticClass, UObject::GObjTransientPkg);
         GGlobalTempObjects->AddReference((UObject **)&DepthBlend);
         DepthBlend->Material = PortalProxy;
         DepthBlend->FrameBufferBlending = FB_Invisible;

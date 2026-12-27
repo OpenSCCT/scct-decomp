@@ -10,43 +10,17 @@
 #include "../core/name.h"
 #include "../core/core_globals.h"
 #include "../object/object.h"
+#include "actor.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 typedef void *HMeshAnim;
 
-#define RESULT_DECL void *const Result
-
-class UClass;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &TheStack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_NAME(Var) FName Var; Var.Index = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_OBJECT_OPTX(Cls, Var, Def) Cls *Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class UClass : public UObject
-{
-public:
-    UClass *SuperField;
-
-    UClass *GetSuperClass() const { return SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -56,7 +30,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return SomeBase == 0;
 }
 
-class AActor;
 class UMeshInstance;
 class UMeshAnimation;
 
@@ -98,18 +71,6 @@ public:
     virtual void LinkupsChanged(); // slot 72, +0x120
 
     UBOOL AddAnimLinkup(UMeshAnimation *Anim, UMesh *NewMesh);
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x1bc - 0x28];
-    UMesh *Mesh; // 0x1bc
-    BYTE unk_1c0[0x1d4 - 0x1c0];
-    UMeshInstance *MeshInstance; // 0x1d4
-
-    void execHasAnim(FFrame &Stack, RESULT_DECL);
-    void execLinkSkelAnim(FFrame &Stack, RESULT_DECL);
 };
 
 // RVA 0x123d00: AActor::execHasAnim

@@ -10,69 +10,7 @@
 #include "../core/containers.h"
 #include "../core/string_no_init.h"
 #include "../gui/gui_controls.h"
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-    BYTE unk_28[0x2f8 - 0x28];
-};
-
-class AInfo : public AActor {
-public:
-    virtual ~AInfo();
-};
-
-class AKeypoint : public AActor {
-public:
-    virtual ~AKeypoint();
-};
-
-class AZoneInfo : public AInfo {
-public:
-    virtual ~AZoneInfo();
-
-    BYTE                      unk_2f8[0x304 - 0x2f8];
-    FStringNoInit             LocationName;
-    BYTE                      unk_310[0x334 - 0x310];
-    TArrayNoInit<AZoneInfo *> ManualExcludes;
-};
-
-// Engine.DecorationList.DecorationType
-struct FDecorationType { BYTE unk_0[0x24]; };
-
-class ADecorationList : public AKeypoint {
-public:
-    virtual ~ADecorationList();
-
-    TArrayNoInit<FDecorationType> Decorations;
-};
-
-// Engine.SLogManager.LogVar
-struct FLogVar {
-    BYTE    Type;
-    FString sTag;
-    BYTE    bIndex;
-};
-
-// Engine.SLogManager.LogTimer
-struct FLogTimer {
-    INT StartTime;
-    INT TotalTime;
-};
-
-class ASLogManager : public AActor {
-public:
-    virtual ~ASLogManager();
-
-    FStringNoInit           LogFileName;
-    FStringNoInit           EventFileName;
-    INT                     iEventPnt;
-    DWORD                   bLogEnabled : 1;
-    TArrayNoInit<FLogVar>   LogValues;
-    TArrayNoInit<INT>       intValues;
-    TArrayNoInit<FLOAT>     floatValues;
-    TArrayNoInit<FString>   StringValues;
-    TArrayNoInit<FLogTimer> TimerValues;
-};
+#include "../actor/info.h"
+#include "../actor/placed_actors.h"
 
 #endif

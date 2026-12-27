@@ -1,4 +1,4 @@
-// level_move_link.cpp -- a body for ULevel::MoveActor (retail 0x11b780), linked as context
+// level_move_link.cpp -- a body for ULevel::MoveActor, linked as context
 //
 // Not a reconstruction. It only tells the link that MoveActor does floating-point work and may
 // write any memory; its callers are what the units match. level/level_move_users.cpp holds it to

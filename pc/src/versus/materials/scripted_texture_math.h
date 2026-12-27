@@ -8,26 +8,6 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-
-    FRotator() {}
-};
-
-struct FColor {
-    BYTE B, G, R, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : B(InB), G(InG), R(InR), A(InA) {}
-};
+#include "../math/core_math.h"
 
 #endif

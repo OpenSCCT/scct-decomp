@@ -15,38 +15,20 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../mesh/animation_channel.h"
+#include "actor.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 #define INDEX_NONE -1
-#define RESULT_DECL void *const Result
 
 class __single_inheritance UObject;
-class UClass;
 class UStruct;
 class UMesh;
 class UMeshInstance;
 class USkeletalMesh;
 class USkeletalMeshInstance;
-class AActor;
-struct FFrame;
 
 extern const FVector &GDefaultVector; // VA 0x10ccacc0
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_INT(Var) INT Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_INT_OPTX(Var, Def) INT Var = Def; Stack.Step(Stack.Object, &Var)
@@ -57,14 +39,6 @@ struct FFrame : public FOutputDevice
 #define P_GET_ROTATOR(Var) FRotator Var; Stack.Step(Stack.Object, &Var)
 #define P_GET_ROTATOR_OPTX(Var, Def) FRotator Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class UClass : public UObject
-{
-public:
-    UClass *SuperField; // +0x28
-
-    UClass *GetSuperClass() const { return SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -125,19 +99,6 @@ public:
     UBOOL SetBoneLocation(FName BoneName, const FVector &BoneTrans, FLOAT Alpha, FLOAT BlendTime, INT Space);
     UBOOL SetBoneRotation(FName BoneName, const FRotator &BoneTurn, INT Space, FLOAT Alpha, FLOAT BlendTime, INT bAdditive);
     UBOOL SetBoneDirection(FName BoneName, const FRotator &BoneTurn, const FVector &BoneTrans, FLOAT Alpha, INT Space);
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x194];
-    UMesh *Mesh; // +0x1bc
-
-    void execEnableChannelNotify(FFrame &Stack, RESULT_DECL);
-    void execSetBoneScale(FFrame &Stack, RESULT_DECL);
-    void execSetBoneLocation(FFrame &Stack, RESULT_DECL);
-    void execSetBoneRotation(FFrame &Stack, RESULT_DECL);
-    void execSetBoneDirection(FFrame &Stack, RESULT_DECL);
 };
 
 // AActor::execEnableChannelNotify

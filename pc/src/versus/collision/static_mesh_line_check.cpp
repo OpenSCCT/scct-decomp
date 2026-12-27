@@ -6,6 +6,12 @@
 #include "../../unreal_types.h"
 #include "../render/render_globals.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
+
+// FAKEMATCH: AActor::LocalToWorld, which returns the matrix; the constructor below has it written straight into its member
+struct FActorLocalToWorld : public AActor {
+    FMatrix &Write(FMatrix &Result) const;
+};
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
@@ -22,23 +28,6 @@ struct FCheckResult
 {
     char unk_00[0x24];
     FLOAT Time;                                          // 0x24
-};
-
-class AActor
-{
-public:
-    char unk_00[0x80];
-    FVector Location;                                    // 0x80
-    char unk_8c[0x24];
-    FVector DrawScale3D;                                 // 0xb0
-    FVector PrePivot;                                    // 0xbc
-    char unk_c8[0x18];
-    FRotator Rotation;                                   // 0xe0
-    char unk_ec[0x150];
-    FLOAT DrawScale;                                     // 0x23c
-
-    FMatrix WorldToLocal() const;                        // RVA 0x9e3b0
-    FMatrix &LocalToWorld(FMatrix &Out) const;           // RVA 0x9e5b0
 };
 
 class UStaticMesh
@@ -180,7 +169,7 @@ __declspec(noinline) FStaticMeshExtentLineCheck::FStaticMeshExtentLineCheck(
     InResult->Time = 1.f;
 
     FMatrix WorldToLocal = InOwner->WorldToLocal();
-    InOwner->LocalToWorld(LocalToWorld);
+    ((const FActorLocalToWorld *)InOwner)->Write(LocalToWorld);
 
     LocalExtent = FBox(-InExtent, InExtent).TransformBy(WorldToLocal).GetExtent();
 
@@ -323,7 +312,7 @@ __declspec(noinline) FMatrix AActor::WorldToLocal() const
 }
 
 // Stand-in for RVA 0x9e5b0 (AActor::LocalToWorld): this in EDI, Out in ESI (ret).
-__declspec(noinline) FMatrix &AActor::LocalToWorld(FMatrix &Result) const
+__declspec(noinline) FMatrix &FActorLocalToWorld::Write(FMatrix &Result) const
 {
     FLOAT SY, CY, SP, CP, SR, CR;
     GMath.SinCos(Rotation.Yaw, &SY, &CY);

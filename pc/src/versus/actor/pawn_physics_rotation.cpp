@@ -15,7 +15,7 @@ void APawn::physicsRotation(FLOAT DeltaTime, const FVector &OldVelocity)
     if (Controller && Controller->bIsAPlayerController) {
         bRotateToDesired = Controller->bRotateToDesired;
         if (bRotateToDesired) {
-            DeltaYaw = appFloor(2 * Cast<APlayerController>(Controller)->unk_5a8 * DeltaTime
+            DeltaYaw = appFloor(2 * Cast<APlayerController>(Controller)->EnemyTurnSpeed * DeltaTime
                                 + 0.5f);
             DesiredRotation.Pitch = Controller->DesiredRotation.Pitch;
             DesiredRotation.Yaw = Controller->DesiredRotation.Yaw;

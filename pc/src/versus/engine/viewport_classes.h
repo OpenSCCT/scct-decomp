@@ -18,6 +18,7 @@
 #include "../core/array_free.h"
 #include "../core/array_add_item.h"
 #include "interactions.h"
+#include "../object/uclass.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -30,15 +31,6 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
     return &Array(Index);
 }
 
-class UClass;
-
-extern UObject *GObjTransientPkg;
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x104 - 0x28];
-    void (*ClassConstructor)(void *);
-};
 
 inline UObject *UObject::StaticConstructObject(UClass *InClass, UObject *InOuter, FName InName,
                                                DWORD SetFlags, UObject *Template,
@@ -51,11 +43,12 @@ inline UObject *UObject::StaticConstructObject(UClass *InClass, UObject *InOuter
     return Result;
 }
 
-class UPlayer;
 class UViewport;
 
 #include "../canvas/canvas.h"
 #include "../input/input.h"
+#include "../render/render_targets.h"
+#include "player.h"
 
 // The driver's client, which owns the viewports.
 class UClient : public UObject {
@@ -66,42 +59,7 @@ public:
     UInteractionMaster *InteractionMaster;  // +0xa4
 };
 
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    UPlayer() {}
-    virtual ~UPlayer();
-    virtual void ReadInput(FLOAT DeltaSeconds) = 0;
-    virtual void Serialize(const TCHAR *Text, EName Event) = 0;
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-
-    class AActor *Actor;                    // +0x30
-    UInteraction *Console;
-    DWORD unk_38;
-    FLOAT WindowsMouseX, WindowsMouseY;
-    INT CurrentNetSpeed;
-    INT ConfiguredInternetSpeed;
-    INT ConfiguredLanSpeed;
-    BYTE SelectedCursor;                    // +0x50
-    UInteractionMaster *InteractionMaster;
-    TArrayNoInit<UInteraction *> LocalInteractions;
-    UObject *GUIController;                 // +0x64
-};
-
 #pragma pack(push, 4)
-class FRenderTarget {
-public:
-    virtual unsigned __int64 GetCacheId() = 0;
-};
-
-// The viewport as something to draw into. Name invented.
-class FViewportRenderTarget : public FRenderTarget {
-public:
-    FViewportRenderTarget(UViewport *InViewport);
-    virtual unsigned __int64 GetCacheId();
-
-    UViewport *Viewport;
-    unsigned __int64 CacheId;
-};
 
 // A 16-byte record of the viewport's array at +0x80; its use is not established.
 struct FViewportRecord {

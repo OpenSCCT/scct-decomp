@@ -6,8 +6,10 @@
 #include "../../unreal_types.h"
 #include "../render/render_globals.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
+#include "../actor/actor.h"
 
 #define INDEX_NONE (-1)
 
@@ -22,12 +24,6 @@ DOUBLE appSqrt(DOUBLE Value)
 {
     return sqrt(Value);
 }
-
-class AActor
-{
-public:
-    FMatrix LocalToWorld() const;
-};
 
 class UMaterial;
 
@@ -159,7 +155,7 @@ __declspec(noinline) FCollisionCheck::FCollisionCheck(
     }
     else
     {
-        LocalToWorld = LocalToWorldTA = FMatrix::Identity;
+        LocalToWorld = LocalToWorldTA = GIdentityMatrix;
     }
 }
 
@@ -175,7 +171,7 @@ static UBOOL FastLineCheck(
     UBOOL Outside,
     DWORD ExtraNodeFlags)
 {
-    FMatrix TA = LocalToWorld ? LocalToWorld->TransposeAdjoint() : FMatrix::Identity;
+    FMatrix TA = LocalToWorld ? LocalToWorld->TransposeAdjoint() : GIdentityMatrix;
     while (iNode != INDEX_NONE)
     {
         const FBspNode *Node = &Model->Nodes(iNode);
@@ -280,13 +276,13 @@ void ConsumeCollisionCheck(FCollisionCheck *Check);
 UBOOL Driver_141f40(FCheckResult &Hit, UModel *Model, FMatrix *LocalToWorld, FVector *End, FVector Start, UBOOL Outside, DWORD ExtraNodeFlags)
 {
     Escape(&GModelLineCheckHit);
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     return FastLineCheck(Hit, Model, LocalToWorld, 0, 0, End, Start, Outside, ExtraNodeFlags);
 }
 
 UBOOL Driver_1423d0(UModel *Model, FCheckResult &Hit, AActor *Owner, const FVector &End, const FVector &Start, const FVector &Extent, DWORD ExtraNodeFlags)
 {
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     Escape((void *)&GMath_UnitX);
     Escape((void *)&GMath_Zero);
     if (Model->Nodes.ArrayNum)

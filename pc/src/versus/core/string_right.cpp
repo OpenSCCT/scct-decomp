@@ -5,9 +5,10 @@
 #include "name.h"
 #include "../object/object.h"
 #include "containers.h"
+#include "qword.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
-typedef unsigned __int64 QWORD;
 
 template<class T> inline T Clamp(T X, T Min, T Max)
 {
@@ -19,12 +20,6 @@ FString FString::Right(INT Count) const
 {
 	return FString(**this + Len() - Clamp(Count, 0, Len()));
 }
-
-struct FStateFrame
-{
-	char unk_0[0x1c];
-	QWORD ProbeMask;
-};
 
 // RVA 0x40450
 UBOOL UObject::IsProbing(FName ProbeName) const

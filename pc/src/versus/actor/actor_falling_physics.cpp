@@ -1,21 +1,7 @@
 // actor_falling_physics.cpp -- AActor::physFalling (0x12df70): drops an actor under gravity,
 // bouncing it, sliding it along walls or landing it on a floor.
 #include "actor_physics_inlines.h"
-
-// Engine.Decoration; members as the script package records them.
-class ADecoration : public AActor {
-public:
-    static UClass PrivateStaticClass;
-
-    UClass  *EffectWhenDestroyed;
-    BITFIELD bPushable : 1;
-    BITFIELD bDamageable : 1;
-    BITFIELD bPushSoundPlaying : 1;
-    BITFIELD bSplash : 1;
-    USound  *PushSound;
-    USound  *EndPushSound;
-    INT      numLandings;
-};
+#include "placed_actors.h"
 
 #define MINFLOORZ 0.7f                  // names invented
 #define TERMINALSPEED 2500.f

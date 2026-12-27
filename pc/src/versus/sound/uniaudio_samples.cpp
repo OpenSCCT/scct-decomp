@@ -2,14 +2,7 @@
 #include "uniaudio_subsystem.h"
 #include "../core/app_memzero.h"
 #include "wave_mod_info.h"
-
-// FSArray::AddZeroed, which the link inlined into LoadSound.
-inline INT FSArray::AddZeroed(INT ElementSize, INT Count)
-{
-    INT Index = Add(Count, ElementSize);
-    appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
-    return Index;
-}
+#include "../core/simple_array_add_zeroed.h"
 
 // FSoundDevice::LoadSound
 UBOOL FSoundDevice::LoadSound(USound *Sound)
@@ -76,14 +69,14 @@ INT FSoundDevice::AllocateStream()
 // Scaffolding for the link, not part of the unit.
 void Escape(FMalloc **Allocator);
 
-// CloseUnusedStreams is the function at RVA 0x20cfa0. Only the clearing of the stream records is
+// CloseUnusedStreams is in sound_device.cpp. Only the clearing of the stream records is
 // here, which decides that the link passes the device on the stack.
 void FSoundDevice::CloseUnusedStreams()
 {
     for (INT i = 0; i < Streams.Num(); i++) {
-        if (Streams(i).Buffer && !Streams(i).bPlaying) {
+        if (Streams(i).Buffer && Streams(i).Stage == STREAM_Stopped) {
             Streams(i).Buffer->Release();
-            GMalloc->Free(Streams(i).unk_20);
+            GMalloc->Free(Streams(i).Data);
             appMemzero(&Streams(i), sizeof(FSoundStream));
         }
     }

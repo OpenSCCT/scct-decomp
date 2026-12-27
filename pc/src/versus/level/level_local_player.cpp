@@ -31,7 +31,7 @@ void ALevelInfo::FindLocalPlayerController()
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_FindLocalPlayerController(ALevelInfo *Info) { Info->FindLocalPlayerController(); }
 void Driver_FindLocalPlayerController2(ALevelInfo **Info)
 {

@@ -13,6 +13,10 @@ public:
     UField(UField *InSuperField) : SuperField(InSuperField) {}
     void InitNative(ENativeConstructor, UClass *InClass, FName InName, FName InPackageName, DWORD InFlags,
         UField *InSuperField);
+    static void InternalConstructor(void *Mem);
+
+    static UClass PrivateStaticClass;
+    static UClass *StaticClass() { return &PrivateStaticClass; }
 
     virtual ~UField();
     virtual void PostLoad();

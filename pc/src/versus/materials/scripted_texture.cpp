@@ -15,15 +15,12 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../canvas/font.h"
+#include "../canvas/canvas_util.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 class UProperty;
-class URenderDevice;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
+class FRenderInterface;
 
 inline void appFree(void *Ptr) { GMalloc->Free(Ptr); }
 
@@ -31,40 +28,7 @@ BYTE appCeilLogTwo(DWORD Arg);                        // RVA 0x12050
 
 struct FScriptedClient {
     BYTE unk_0[0x140];
-    URenderDevice *RenDev;            // +0x140
-};
-
-struct FFrame {
-    void *VfTable;
-    void *Node;                 // +0x04
-    UObject *Object;            // +0x08
-    BYTE *Code;                 // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    // Steps an out parameter: GPropAddr is cleared once the opcode is fetched.
-    __forceinline void StepRef(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        GPropAddr = 0;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-class FCanvasUtil {
-public:
-    virtual void Flush();
-    void *Target;
-    URenderDevice *RenDev;
-    BYTE unk_c[0x94 - 0xc];
-    FString Lines;              // +0x94
-    BYTE unk_a0[0xa8 - 0xa0];
-    FCanvasUtil(void *InRenderTarget, URenderDevice *InRenDev);   // RVA 0xa11ad0
-    ~FCanvasUtil();                                                 // RVA 0xa11c00
-    INT DrawString(INT X, INT Y, const TCHAR *Text, UFont *Font, FColor Color); // RVA 0xa12420
+    FRenderInterface *RI;             // +0x140
 };
 
 class UScriptedTexture : public UObject {
@@ -78,7 +42,7 @@ public:
     BYTE UBits;                 // +0x5f
     BYTE VBits;                 // +0x60
     BYTE unk_61[3];
-    void *RenderTarget;         // +0x64
+    FRenderTarget *RenderTarget; // +0x64
     FScriptedClient *Client;    // +0x68
     INT unk_6c;
     INT Revision;               // +0x70
@@ -127,7 +91,7 @@ void UScriptedTexture::execDrawText(FFrame &Stack, RESULT_DECL)
     P_FINISH;
     if (!Font)
         return;
-    FCanvasUtil(RenderTarget, Client->RenDev).DrawString(X, Y, *Text, Font, Color);
+    FCanvasUtil(RenderTarget, Client->RI).DrawString(X, Y, *Text, Font, Color);
 }
 
 void UScriptedTexture::execTextSize(FFrame &Stack, RESULT_DECL)
@@ -139,7 +103,7 @@ void UScriptedTexture::execTextSize(FFrame &Stack, RESULT_DECL)
     P_FINISH;
     if (!Font)
         return;
-    *XL = FCanvasUtil(RenderTarget, Client->RenDev).DrawString(0, 0, *Text, Font, FColor(0, 0, 0, 0));
+    *XL = FCanvasUtil(RenderTarget, Client->RI).DrawString(0, 0, *Text, Font, FColor(0, 0, 0, 0));
     *YL = Font->Characters(0).VSize;
 }
 
@@ -158,12 +122,12 @@ void Escape(void *);
 // an array member at +0x94, so both carry exception frames; the linker then
 // passes `this` on the stack. DrawString walks Text first, so Text arrives in EAX.
 void CanvasFlush(FCanvasUtil *Canvas);
-__declspec(noinline) FCanvasUtil::FCanvasUtil(void *InRenderTarget, URenderDevice *InRenDev)
+__declspec(noinline) FCanvasUtil::FCanvasUtil(FRenderTarget *InRenderTarget, FRenderInterface *InRI)
 {
     CanvasFlush(this);
-    Target = InRenderTarget;
+    PrimitiveType = (INT)InRenderTarget;
     CanvasFlush(this);
-    RenDev = InRenDev;
+    RI = InRI;
     CanvasFlush(this);
 }
 __declspec(noinline) FCanvasUtil::~FCanvasUtil()

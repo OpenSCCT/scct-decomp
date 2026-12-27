@@ -1,6 +1,7 @@
 // bit_archives.cpp -- bit archives: construction, marks and single values
 #include "bit_archive_types.h"
 #include "app_memzero.h"
+#include "../net/bunch_destroy.h"
 
 // FBitWriter::FBitWriter
 FBitWriter::FBitWriter(INT InMaxBits)

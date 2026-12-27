@@ -27,8 +27,9 @@ struct FLevelRenderState
 
 #include "../math/core_view_frustum.h"
 
-struct FSpotShadowLight
+class FSpotShadowLight
 {
+public:
     BYTE unk_00[0x34];
     BITFIELD unk_34_0 : 7;
     BITFIELD bFrustumTested : 1;    // 0x80

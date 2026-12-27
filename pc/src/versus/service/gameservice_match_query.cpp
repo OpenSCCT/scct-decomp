@@ -2,6 +2,7 @@
 //
 // The parameters named after the script ones are those of SBase.SXBoxLiveRef.MatchQuery at the
 // same place; the names of the others are ours, after what the retail code tests with them.
+
 #include "gameservice.h"
 
 #define ANY (-1)
@@ -147,3 +148,31 @@ INT Driver_MatchQuery(UGameServiceSubsystem *Service, const FString &Text, const
                                                       Values[10], Values[11], Values[12],
                                                       Values[13], Values[14]);
 }
+
+// This file is never a unit of its own. It gives the link the register convention of the call.
+
+// The link reads the functions below as context. Other sources record them.
+
+// FArray::Insert
+void FArray::Insert(INT Index, INT Count, INT ElementSize)
+{
+    INT OldNum = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Insert");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+    }
+    memmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
+            (OldNum - Index) * ElementSize);
+}
+
+// FString::operator!=
+UBOOL FString::operator!=(const FString &Other) const
+{
+    return appStricmp(**this, *Other) != 0;
+}
+
+// Retail calls the operator with the ordinary calling convention.
+UBOOL (FString::*GStringLinkNotEqual)(const FString &) const = &FString::operator!=;

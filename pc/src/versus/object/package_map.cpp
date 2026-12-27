@@ -1,4 +1,5 @@
 // package_map.cpp -- numbering packages, names and replicated fields for the network
+
 #include "package_map.h"
 #include "../core/name_table.h"
 #include "class_flags.h"
@@ -161,7 +162,7 @@ void UPackageMap::Destroy()
         delete It.Value();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_PackageMap(void *Memory)
 {
     new(Memory) UPackageMap;
@@ -172,4 +173,28 @@ void Driver_PackageMapAssign(UPackageMap *A, UPackageMap *B)
     A->LinkerMap.Pairs = B->LinkerMap.Pairs;
     A->LinkerMap.HashCount = B->LinkerMap.HashCount;
     A->LinkerMap.Rehash();
+}
+
+// The link reads the functions below as context. Other sources record them.
+// FPackageInfo::FPackageInfo
+FPackageInfo::FPackageInfo(ULinkerLoad *InLinker)
+    : Linker(InLinker), Parent(InLinker ? InLinker->LinkerRoot : 0),
+      Guid(InLinker ? InLinker->Summary.Guid : FGuid(0, 0, 0, 0)),
+      FileSize(InLinker ? InLinker->Loader->TotalSize() : 0), ObjectBase(INDEX_NONE),
+      ObjectCount(INDEX_NONE), NameBase(INDEX_NONE), NameCount(INDEX_NONE), LocalGeneration(0),
+      RemoteGeneration(0), PackageFlags(InLinker ? InLinker->Summary.PackageFlags : 0)
+{
+    if (InLinker && *InLinker->Filename && (InLinker->Summary.PackageFlags & 1))
+        URL = *InLinker->Filename;
+}
+
+// FClassNetCache::FClassNetCache
+FClassNetCache::FClassNetCache(UClass *InClass) : Class(InClass)
+{
+}
+
+// UObject::BeginLoad
+void UObject::BeginLoad()
+{
+    GObjBeginLoadCount++;
 }

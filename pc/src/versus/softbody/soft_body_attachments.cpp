@@ -7,26 +7,10 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_remove.h"
-
-struct FFrame;
+#include "soft_body_actors.h"
+#include "../script/frame.h"
 
 class AActor;
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame {
-    void    *VTable;
-    void    *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -44,29 +28,8 @@ public:
 };
 #undef SLOT
 
-// An actor attached to the soft body: 16 bytes.
-struct FSoftBodyAttachment {
-    AActor *Actor;
-    INT     unk_4[3];
-};
-
-class AESBPatchActor : public UObject {
-public:
-    void ActorSlot70(INT A, INT B);
-
-    BYTE unk_28[0x2f8 - 0x28];
-    UESoftBody *SoftBody;
-};
-
-class AESoftBodyActor : public AESBPatchActor {
-public:
-    void execRemoveAttach(FFrame &Stack, void *const Result);
-
-    TArray<FSoftBodyAttachment> Attached;
-};
-
-// AESBPatchActor, vtable slot 70
-void AESBPatchActor::ActorSlot70(INT A, INT B)
+// AESoftBodyActor, vtable slot 79
+void AESoftBodyActor::VirtualSlot79(INT A, INT B)
 {
     if (SoftBody)
         SoftBody->ActorSlot70(A, B);
@@ -78,9 +41,9 @@ void AESoftBodyActor::execRemoveAttach(FFrame &Stack, void *const Result)
     AActor *Other = 0;
     Stack.Step(Stack.Object, &Other);
     Stack.Code++;
-    for (INT i = 0; i < Attached.Num(); i++) {
-        if (Attached(i).Actor == Other) {
-            Attached.Remove(i);
+    for (INT i = 0; i < Attach.Num(); i++) {
+        if (Attach(i).AttachedActor == Other) {
+            Attach.Remove(i);
             break;
         }
     }

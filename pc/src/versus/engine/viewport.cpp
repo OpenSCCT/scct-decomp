@@ -28,12 +28,12 @@ UViewport::UViewport() : unk_74(0), RenderTarget(this), unk_120(E_NoInit), unk_1
 
     UClass *CanvasClass = StaticLoadClass(UCanvas::StaticClass(), 0, NAME_Engine, NAME_None,
                                           NAME_Canvas, 0, 1, 0);
-    Canvas = (UCanvas *)StaticConstructObject(CanvasClass, GObjTransientPkg, NAME_None, 0, 0,
+    Canvas = (UCanvas *)StaticConstructObject(CanvasClass, UObject::GObjTransientPkg, NAME_None, 0, 0,
                                               GError, 0);
     Canvas->Init(this);
     UClass *InputClass = StaticLoadClass(UInput::StaticClass(), 0, NAME_Engine, NAME_None,
                                          NAME_Input, 0, 1, 0);
-    Input = (UInput *)StaticConstructObject(InputClass, GObjTransientPkg, NAME_None, 0, 0,
+    Input = (UInput *)StaticConstructObject(InputClass, UObject::GObjTransientPkg, NAME_None, 0, 0,
                                             GError, 0);
 
     unk_94 = unk_130 = appSeconds();

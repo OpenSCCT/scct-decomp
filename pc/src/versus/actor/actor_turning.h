@@ -9,39 +9,15 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "actor.h"
+#include "../script/frame.h"
 
 inline INT appTrunc(FLOAT Value) { return (INT)Value; }
-
-struct FStateFrame {
-    BYTE unk_0[0x18];
-    unsigned __int64 ProbeMask;             // +0x18
-};
 
 class UFunction;
 class UPrimitive;
 class UMaterial;
 class ULevel;
-
-class AActor : public UObject {
-public:
-    BYTE     unk_28[0xe0 - 0x28];
-    FRotator Rotation;                      // +0xe0
-    BYTE     unk_ec[0x1a4 - 0xec];
-    ULevel  *XLevel;                        // +0x1a4
-    BYTE     unk_1a8[0x280 - 0x1a8];
-    FRotator RotationRate;                  // +0x280
-    FRotator DesiredRotation;               // +0x28c
-    BYTE     unk_298[0x2f0 - 0x298];
-    DWORD    unk_2f0_0 : 27;                // +0x2f0
-    DWORD    bFixedRotationDir : 1;
-    DWORD    bRotateToDesired : 1;
-
-    ULevel *GetLevel() const { return XLevel; }
-
-    INT fixedTurn(INT Current, INT Desired, INT DeltaRate);
-    void physicsRotation(FLOAT DeltaTime);
-    void eventEndedRotation();
-};
 
 struct FCheckResult {
     FCheckResult *Next;

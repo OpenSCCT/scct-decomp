@@ -12,8 +12,9 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
 #include "../math/core_math.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
+#include "../actor/volume.h"
+#include "../math/identity_matrix.h"
 
 extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 #pragma intrinsic(fabs)
@@ -28,8 +29,6 @@ template <class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-extern FMatrix GIdentityMatrix;
-
 class UMaterial;
 class UViewport;
 class FRenderTarget;
@@ -42,13 +41,17 @@ struct FRainVertex {
     FLOAT U, V;
 };
 
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
 class FRainVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FRainVertex> Vertices;
     QWORD CacheId;
     INT Revision;
@@ -62,41 +65,6 @@ public:
     INT unk_78;
     BYTE unk_7c[0x8c - 0x7c];
     INT unk_8c;
-};
-
-class AActor {
-public:
-    BYTE unk_0[0x80];
-    FVector Location;               // 0x80
-    BYTE unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;            // 0xb0
-    BYTE unk_bc[0xe0 - 0xbc];
-    FRotator Rotation;              // 0xe0
-    BYTE unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;                // 0x23c
-    BYTE unk_240[0x2f8 - 0x240];
-};
-
-struct FRainWeatherProp {
-    FLOAT m_RainThickness;
-    UMaterial *m_RainMaterial;
-    FLOAT m_RainMatScale;
-};
-
-class AERainVolume : public AActor {
-public:
-    FVector m_RainSize;             // 0x2f8
-    FLOAT m_RainFalloff;
-    FLOAT m_RainFadeScale;
-    FLOAT m_DistanceToCamera;       // 0x30c
-    FLOAT m_maxDistFromCamera;
-    FRainWeatherProp m_weatherProperties; // 0x314
-    BITFIELD m_clampOutsidePlanes : 1;    // 0x320
-    BITFIELD m_dbgDrawRainX : 1;
-    BITFIELD m_dbgDrawRainY : 1;
-    BITFIELD m_dbgDisplayPlanes : 1;
-    UERainPrimitive *m_pPrimitive;  // 0x324
-    FBox m_RainVolume;              // 0x328
 };
 
 // The random texture offsets of the rain planes, filled in by the constructor of AERainVolume.

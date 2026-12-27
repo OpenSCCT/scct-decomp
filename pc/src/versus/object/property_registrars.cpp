@@ -2,6 +2,7 @@
 #include "native_properties.h"
 #include "object_flags.h"
 #include "subsystem.h"
+#include "system_object.h"
 
 class UFactory : public UObject {
 public:
@@ -11,24 +12,6 @@ public:
     FString OutOfContextCommand;
     TArray<FString> Formats;
     BYTE unk_60[8];
-
-    void StaticConstructor();
-};
-
-class USystem : public USubsystem {
-public:
-    BYTE unk_28[8];
-    INT PurgeCacheDays;
-    FString SavePath;
-    FString CachePath;
-    FString CacheExt;
-    UBOOL useAlternateTimer;
-    TArray<FString> Paths;
-    INT Platform;
-    TArray<FString> SpecificPackage;
-    INT unk_78;
-    INT unk_7c;
-    INT unk_80;
 
     void StaticConstructor();
 };
@@ -61,6 +44,6 @@ void USystem::StaticConstructor()
     UArrayProperty *PackageProperty = new (GetClass(), NAME_SpecificPackage, RF_Public) UArrayProperty(EC_CppProperty, STRUCT_OFFSET(USystem, SpecificPackage), NAME_Options, CPF_Config);
     PackageProperty->Inner = new (PackageProperty, NAME_StrProperty0, RF_Public) UStrProperty;
     unk_7c = 0;
-    unk_78 = -1;
-    unk_80 = -1;
+    CurrentPlatform = -1;
+    PackagePlatform = -1;
 }

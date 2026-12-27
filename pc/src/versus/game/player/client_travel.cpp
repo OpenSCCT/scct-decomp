@@ -43,13 +43,13 @@ void ASPlayerController::execunregisterClientTravel(FFrame &Stack, RESULT_DECL)
     INT Count = Connections.Num();
     for (INT i = 0; i < Count; i++) {
         UNetConnection *Connection = Connections(i);
-        if (Port == Connection->Port && wcsncmp(Host, *Connection->Host, 16) == 0) {
+        if (Port == Connection->URL.Port && wcsncmp(Host, *Connection->URL.Host, 16) == 0) {
             for (INT j = 0; j < Count; j++) {
                 if (i == j)
                     continue;
                 UNetConnection *Other = Connections(j);
-                if (_wcsicmp(*Connection->Host, *Other->Host) == 0
-                    && Connection->Port == Other->Port) {
+                if (_wcsicmp(*Connection->URL.Host, *Other->URL.Host) == 0
+                    && Connection->URL.Port == Other->URL.Port) {
                     if (!Connection->Actor)
                         delete Connection;
                     else if (!Other->Actor)

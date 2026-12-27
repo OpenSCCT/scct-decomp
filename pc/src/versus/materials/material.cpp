@@ -9,16 +9,11 @@
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
 #include "material.h"
-
-class UClass : public UObject
-{
-public:
-    UClass *SuperField;                  // +0x28
-};
+#include "../object/uclass.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;

@@ -10,6 +10,7 @@
 #include "../core/array_free.h"
 #include "../core/array_remove.h"
 #include "primitive.h"
+#include "../render/light_maps.h"
 
 typedef unsigned short WORD;
 
@@ -63,18 +64,6 @@ struct FBspSection                         // 0x38
     INT unk_c[11];
     __declspec(noinline) ~FBspSection() {}
 };
-struct FLightMapTexture                         // 0x70
-{
-    TArray<INT> Items;
-    INT unk_c[25];
-    __declspec(noinline) ~FLightMapTexture() {}
-};
-struct FLightMap                         // 0xa4
-{
-    TArray<INT> Items;
-    INT UnknownC[38];
-    __declspec(noinline) ~FLightMap() {}
-};
 
 class UModel : public UPrimitive
 {
@@ -95,7 +84,7 @@ public:
     TArray<INT> IntsBC;                    // 0xbc
     TArray<INT> IntsC8;                    // 0xc8
     TArray<FBspSection> Sections;    // 0xd4
-    TArray<FLightMapTexture> LightMapTextures;    // 0xe0
+    TArray<FLightMapPage> LightMapTextures;    // 0xe0
     TArray<FLightMap> LightMaps;    // 0xec
     TArray<UObject *> ObjectsF8;           // 0xf8
     INT unk_104[4];

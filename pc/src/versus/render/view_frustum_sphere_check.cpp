@@ -5,8 +5,6 @@
 #include "../object/cache_ids.h"
 #include "../lib/crt/kept_text.h"
 
-typedef unsigned __int64 QWORD;
-
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline void *operator new(unsigned int, void *P) { return P; }
 extern "C" double __cdecl tan(double);
@@ -75,7 +73,6 @@ UBOOL HActor::IsA(const TCHAR *Str)
 }
 
 // 0x117f30: render resource constructor taking a fresh cache id (class name unknown).
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 #pragma pack(push, 4)
 // Render resource base: takes its cache id from the derived constructor.
 struct UnnamedResourceBase_117f30 {
@@ -91,7 +88,7 @@ public:
     virtual ~UnnamedResource_117f30();
 };
 __declspec(noinline) UnnamedResource_117f30::UnnamedResource_117f30()
-    : UnnamedResourceBase_117f30(MakeCacheID(0xE1))
+    : UnnamedResourceBase_117f30(MakeCacheID(CID_RenderVertices))
 {
 }
 

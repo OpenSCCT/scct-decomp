@@ -20,12 +20,6 @@ static void ExportToOutputDevice(UObject *Object, UExporter *InExporter, FOutput
         const TCHAR *FileType, INT Indent);
 };
 
-// FAKEMATCH: UProperty::Port, the virtual function after those that object/class_core.h declares.
-class UPortedProperty : public UProperty {
-public:
-    virtual UBOOL Port();
-};
-
 // A property iterator that tells which structure it has reached.
 class FStructPropertyIterator : public TFieldIterator<UProperty, CLASS_IsAUProperty> {
 public:
@@ -68,7 +62,7 @@ void ExportProperties(FOutputDevice &Out, UStruct *ObjectClass, BYTE *Object, IN
     UStruct *DiffClass, BYTE *DiffData)
 {
     for (FStructPropertyIterator It(ObjectClass); It; ++It) {
-        if (!static_cast<UPortedProperty *>(*It)->Port())
+        if (!It->Port())
             continue;
         for (INT i = 0; i < It->ArrayDim; i++) {
             TCHAR Value[4096];

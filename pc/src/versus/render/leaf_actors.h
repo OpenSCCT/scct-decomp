@@ -15,6 +15,8 @@
 #include "../math/core_convex_volume.h"
 #include "../core/containers.h"
 #include "../actor/actor_types.h"
+#include "../actor/draw_type.h"
+#include "../actor/controller.h"
 
 typedef unsigned int size_t;
 
@@ -30,7 +32,6 @@ inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
     return Square(V2.X - V1.X) + Square(V2.Y - V1.Y) + Square(V2.Z - V1.Z);
 }
 
-class AActor;
 class ULevel;
 class UModel;
 class UViewport;
@@ -68,104 +69,15 @@ public:
     UBOOL UseVertexColor;
 };
 
-enum { DT_StaticMesh = 8, DT_AntiPortal = 11 };
 enum { FS_Maybe, FS_Yes, FS_No };
 
-class AActor {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual void VirtualSlot7();
-    virtual void VirtualSlot8();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual FLOAT WorldLightRadius();     // slot 28
-
-    BYTE unk_04[0x80 - 0x04];
-    FVector Location;                     // 0x80
-    BYTE unk_8c[0xfc - 0x8c];
-    FLOAT LightRadius;                    // 0xfc
-    UStaticMesh *StaticMesh;              // 0x100
-    BYTE unk_104[0x12c - 0x104];
-    FDynamicActor *ActorRenderData;       // 0x12c
-    BYTE unk_130[4];
-    INT RenderRevision;                   // 0x134
-    TArray<FBatchReference> StaticSectionBatches; // 0x138
-    BYTE unk_144[0x170 - 0x144];
-    FLOAT HeatOpacity;                    // 0x170
-    BYTE unk_174[0x180 - 0x174];
-    FLOAT EMFOpacity;                     // 0x180
-    BYTE unk_184[0x210 - 0x184];
-    TArray<FProjectorRenderInfo *> Projectors; // 0x210
-    BYTE unk_21c[0x254 - 0x21c];
-    FLOAT CullDistance;                   // 0x254
-    BYTE unk_258[4];
-    TArray<AActor *> ManualExcludes;      // 0x25c
-    BYTE unk_268[0x2d9 - 0x268];
-    BYTE DrawType;                        // 0x2d9
-    BYTE unk_2da[0x2df - 0x2da];
-    BYTE StaticFilterState;               // 0x2df
-    BYTE unk_2e0[0x2e7 - 0x2e0];
-    BYTE GlassEffect;                     // 0x2e7
-    BITFIELD unk_2e8_b0 : 4;              // 0x2e8
-    BITFIELD bCorona : 1;
-    BITFIELD unk_2e8_b5 : 2;
-    BITFIELD bUseDynamicLights : 1;
-    BITFIELD unk_2e8_b8 : 3;
-    BITFIELD bStatic : 1;
-    BITFIELD unk_2e8_b12 : 1;
-    BITFIELD bHideInNormalVision : 1;
-    BITFIELD unk_2e8_b14 : 3;
-    BITFIELD bDynamicLight : 1;
-    BITFIELD unk_2e8_b18 : 14;
-    BITFIELD unk_2ec_b0 : 17;             // 0x2ec
-    BITFIELD UsesLightBeam : 1;
-    BITFIELD unk_2ec_b18 : 11;
-    BITFIELD bIgnoreEchelonLighting : 1;
-    BITFIELD bIgnoreDynamicEchelonLighting : 1;
-    BITFIELD unk_2ec_b31 : 1;
-    BYTE unk_2f0[0x2f8 - 0x2f0];
-
-    FDynamicActor *GetActorRenderData();
-    void RebuildRenderData();
-    bool IsBatchedStaticMesh() const  // 0xf8840
-    {
-        return DrawType == DT_StaticMesh && bStatic && Projectors.Num() == 0;
-    }
-};
+inline bool AActor::IsBatchedStaticMesh() const
+{
+    return DrawType == DT_StaticMesh && bStatic && Projectors.Num() == 0;
+}
 
 // The vision modes: heat and electromagnetic fields.
 enum { REN_DynLight = 5, REN_Heat = 0x24, REN_EMF = 0x26 };
-
-class APlayerController : public AActor {
-public:
-    BYTE unk_2f8[0x308 - 0x2f8];
-    FLOAT FovAngle;                       // 0x308
-    BYTE unk_30c[0x4fc - 0x30c];
-    INT RendMap;                          // 0x4fc
-};
 
 struct FBspNode {
     FPlane Plane;

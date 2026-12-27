@@ -5,6 +5,7 @@
 #include "../../math/core_math.h"
 
 #include "../gadgets/defense_layout.h"
+#include "../../object/uclass_defaults.h"
 
 inline FLOAT Dot(const FVector &A, const FVector &B)
 {
@@ -28,7 +29,7 @@ UBOOL ASHealMateInteraction::CanUse(ASPlayerController *TheController)
         OtherDirection.Normalize();
         FCheckResult Hit(1.0f, 0);
         if (Other != TheController->Pawn
-            && Other->Health != ((ASBasePawn *)Other->Class->Defaults)->Health
+            && Other->Health != ((ASBasePawn *)Other->Class->GetDefaultObject())->Health
             && Other->SPawnType == ((ASBasePawn *)TheController->Pawn)->SPawnType
             && (Other->Location - TheController->Pawn->Location).Size() < 200.0f
             && Dot(Direction, TheController->Pawn->Rotation.Vector()) > 0.75

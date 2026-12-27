@@ -1,4 +1,5 @@
 // game_engine_browse.cpp -- UGameEngine::Browse
+
 #include "game_engine_layout.h"
 
 #define MAX_PATH_TEXT 256
@@ -37,7 +38,7 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
     } else if (URL.HasOption(L"pop")) {
         if (GLevel && GLevel->GetLevelInfo()->HubStackLevel > 0) {
             TCHAR Filename[MAX_PATH_TEXT], SavedPortal[MAX_PATH_TEXT];
-            appSprintf(Filename, L"%s\\Game%i.usa", *GPlatformInfo->SavePath,
+            appSprintf(Filename, L"%s\\Game%i.usa", *GSys->SavePath,
                        GLevel->GetLevelInfo()->HubStackLevel - 1);
             wcscpy(SavedPortal, *URL.Portal);
             URL = FURL(&URL, Filename, TRAVEL_Partial);
@@ -48,19 +49,19 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
         URL = LastURL;
     } else if ((Position = URL.GetOption(L"load=", 0)) != 0) {
         FString LoadError;
-        FString Text = FString::Printf(L"%s\\Save%i.usa?load", *GPlatformInfo->SavePath,
+        FString Text = FString::Printf(L"%s\\Save%i.usa?load", *GSys->SavePath,
                                        appAtoi(Position));
         if (LoadMap(FURL(&LastURL, *Text, TRAVEL_Partial), 0, 0, LoadError, 0)) {
             INT i;
             for (i = 0; i < GLevel->GetLevelInfo()->HubStackLevel; i++) {
                 TCHAR Src[MAX_PATH_TEXT], Dest[MAX_PATH_TEXT];
-                appSprintf(Src, L"%s\\Save%i%i.usa", *GPlatformInfo->SavePath,
+                appSprintf(Src, L"%s\\Save%i%i.usa", *GSys->SavePath,
                            appAtoi(Position), i);
-                appSprintf(Dest, L"%s\\Game%i.usa", *GPlatformInfo->SavePath, i);
+                appSprintf(Dest, L"%s\\Game%i.usa", *GSys->SavePath, i);
                 GFileManager->Copy(Src, Dest);
             }
             while (1) {
-                Text = FString::Printf(L"%s\\Game%i.usa", *GPlatformInfo->SavePath, i++);
+                Text = FString::Printf(L"%s\\Game%i.usa", *GSys->SavePath, i++);
                 if (GFileManager->FileSize(*Text) <= 0)
                     break;
                 GFileManager->Delete(*Text);
@@ -96,4 +97,41 @@ UBOOL UGameEngine::Browse(FURL URL, const FTravelInfo *TravelInfo, FString &Erro
 void Driver_Browse(UGameEngine *Engine, FURL *URL, FString &Error)
 {
     Engine->UGameEngine::Browse(*URL, 0, Error);
+}
+
+// The allocator is the function of the unit at 0xedec0. The constructor is a FAKEMATCH: it stands
+// for retail's, which also starts the connection. Both give the game engine
+// retail's register conventions. Never a unit of its own.
+
+// The link reads the functions below as context. Other sources record them.
+
+void *UNetPendingLevel::operator new(unsigned int Size, UObject *Outer, FName Name, DWORD Flags)
+{
+    return StaticAllocateObject(StaticClass(), Outer, Name, Flags, 0, GError, 0, 0);
+}
+
+// The constructor of the unit at 0xf4e30, without the level's other lists.
+__declspec(noinline) ULevelBase::ULevelBase(UEngine *InEngine, const FURL &InURL)
+    : Engine(InEngine), URL(InURL)
+{
+}
+
+inline UPendingLevel::UPendingLevel(UEngine *InEngine, const FURL &InURL)
+    : ULevelBase(InEngine, InURL)
+{
+}
+
+UNetPendingLevel::UNetPendingLevel(UEngine *InEngine, const FURL &InURL)
+    : UPendingLevel(InEngine, InURL)
+{
+    Error = L"";
+    NetDriver = 0;
+    UClass *NetDriverClass = StaticLoadClass(StaticClass(), 0, NAME_None, NAME_None, NAME_None, 0,
+                                             1, 0);
+    NetDriver = (UNetDriver *)StaticAllocateObject(NetDriverClass, GetTransientPackage(),
+                                                   NAME_None, 0, 0, GError, 0, 0);
+    if (NetDriver && !NetDriver->ServerConnection) {
+        delete NetDriver;
+        NetDriver = 0;
+    }
 }

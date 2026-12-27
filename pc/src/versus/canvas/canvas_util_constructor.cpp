@@ -17,16 +17,17 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "../materials/material.h"
+#include "../render/render_streams.h"
+#include "../materials/solid_color_texture.h"
+#include "canvas_util.h"
+#include "../object/uclass.h"
 
-typedef unsigned __int64 QWORD;
 #define NULL 0
 
 struct FScaleMatrix : public FMatrix { FScaleMatrix(const FVector &Scale); };          // 0x81910
 extern FMatrix GIdentityMatrix;
-extern FVector *GAmbientLight;
 
 class FRenderInterface;
-class FVertexStream;
 
 class FRenderState
 {
@@ -66,23 +67,6 @@ public:
     void SetMaterial(UMaterial *Material, INT Flags) { State->SetMaterial(this, Material, Flags); }
 };
 
-class FRenderTarget
-{
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual INT GetWidth();                                        // +0x1c
-    virtual INT GetHeight();                                       // +0x20
-};
-
-// Objects and classes (UE2): UClass::ClassConstructor is at +0x104.
-class UClass
-{
-public:
-    BYTE unk_0[0x104];
-    void (*ClassConstructor)(void *);                              // +0x104
-};
-
 class FOutputDevice;
 UObject *StaticAllocateObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
                               UObject *Template, FOutputDevice *Error, UObject *Ptr, UObject *SubobjectRoot); // 0x1d380
@@ -114,37 +98,8 @@ public:
 };
 extern UnnamedRefHolder_1a50 *GUnnamedRefHolder_1a50;
 
-enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
-inline QWORD MakeCacheID(ECacheIDBase Base)
-{
-    return GCacheIdCounter++ * 256 + Base;
-}
-
-// FTexture interface (UE2 UnRenDev.h); only the slots used here are named.
-class FTexture
-{
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual void Slot08(); virtual void Slot0c(); virtual void Slot10(); virtual void Slot14();
-    virtual void Slot18();
-    virtual INT GetWidth();                                        // +0x1c
-    virtual INT GetHeight();                                       // +0x20
-    virtual void Slot24(); virtual void Slot28();
-    virtual BYTE GetFormat();                                      // +0x2c
-    virtual BYTE GetUClamp();                                      // +0x30
-    virtual BYTE GetVClamp();                                      // +0x34
-};
 
 // A one-texel texture of a solid colour (retail constructor 0x1129b0).
-class FSolidColorTexture : public FTexture
-{
-public:
-    FColor Color;                                                  // +0x04
-    INT Revision;                                                  // +0x08
-    QWORD CacheId;                                                 // +0x0c
-    FSolidColorTexture(FColor InColor);
-};
 
 BYTE FLogTwo(DWORD Value);                                         // 0x12050
 
@@ -168,43 +123,6 @@ public:
     static UClass PrivateStaticClass;                              // 0x10cc4470
 };
 
-struct FCanvasVertex { FLOAT X, Y, Z; DWORD Color; FLOAT U, V; };
-
-class FVertexStream
-{
-public:
-    virtual QWORD GetCacheId();
-};
-
-class FCanvasUtil : public FVertexStream
-{
-public:
-    INT PrimitiveType;                                             // +0x04
-    UMaterial *Material;                                           // +0x08
-    INT NumPrimitives;                                             // +0x0c
-    FRenderInterface *RI;                                          // +0x10
-    FMatrix CanvasToScreen;                                        // +0x14
-    FMatrix ScreenToClip;                                          // +0x54
-    TArray<FCanvasVertex> Vertices;                                // +0x94
-    QWORD CacheId;                                                 // +0xa0
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI);
-    ~FCanvasUtil();
-    void Flush();
-    void BeginPrimitive(INT InType, UMaterial *InMaterial, INT NumVertices)
-    {
-        if (PrimitiveType != InType || Material != InMaterial || Vertices.ArrayNum + NumVertices > 1362) {
-            Flush();
-            PrimitiveType = InType;
-            Material = InMaterial;
-        }
-    }
-    void DrawLine(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor Color);
-    // 0x103f00. Retail treats it as unable to throw (it has no EH frame), so the
-    // constructor reuses its `this` argument slot as a temporary before the call.
-    void Init(FRenderInterface *InRI, FLOAT Width, FLOAT Height) throw();
-};
-
 // Function-local statics of DrawLine that need no guard (0x10ccad4c, 0x10ccad48).
 extern UProxyBitmapMaterial *DrawLine_LineTexture;
 extern UFinalBlend *DrawLine_LineMaterial;
@@ -223,7 +141,7 @@ FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
     Material = NULL;
     NumPrimitives = 0;
     Vertices.FArray::Empty(sizeof(FCanvasVertex), 1362);
-    Init(InRI, (FLOAT)RenderTarget->GetWidth(), (FLOAT)RenderTarget->GetHeight());
+    SetTransforms(InRI, (FLOAT)RenderTarget->GetWidth(), (FLOAT)RenderTarget->GetHeight());
 }
 
 // RVA 0x111c60.
@@ -236,7 +154,7 @@ void FCanvasUtil::Flush()
         RI->SetTransform(1, &GIdentityMatrix);
         RI->SetTransform(2, &ScreenToClip);
         INT FirstVertex = RI->SetDynamicStream(0, this);
-        RI->SetLight(0, 1, 0, 0, FPlane(*GAmbientLight, 0));
+        RI->SetLight(0, 1, 0, 0, FPlane(GMath_Zero, 0));
         RI->SetMaterial(Material, 0);
         RI->EnableLighting(0, 0);
         RI->SetCullMode(2);
@@ -248,7 +166,7 @@ void FCanvasUtil::Flush()
 }
 
 // RVA 0x111c00.
-__declspec(noinline) FCanvasUtil::~FCanvasUtil()
+__declspec(noinline) inline FCanvasUtil::~FCanvasUtil()
 {
     Flush();
 }
@@ -341,7 +259,7 @@ __declspec(noinline) FMatrix FMatrix::Inverse() const
             R.M[i][j] = M[j][i];
     return R;
 }
-__declspec(noinline) void FCanvasUtil::Init(FRenderInterface *InRI, FLOAT Width, FLOAT Height) throw()
+__declspec(noinline) void FCanvasUtil::SetTransforms(FRenderInterface *InRI, FLOAT Width, FLOAT Height) throw()
 {
     RI = InRI;
     ScreenToClip = FTranslationMatrix(FVector(-Width / 2.0f - 0.5f, -Height / 2.0f - 0.5f, 0.0f))
@@ -352,7 +270,7 @@ __declspec(noinline) void FCanvasUtil::Init(FRenderInterface *InRI, FLOAT Width,
 void Driver_111ad0(FRenderTarget *RT, FRenderInterface *RI, FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor C)
 {
     Escape(&GMalloc); Escape(&DrawLine_LineTexture); Escape(&DrawLine_LineMaterial);
-    Escape(&GUnnamedRefHolder_1a50); Escape(&UObject::GObjTransientPkg); Escape(&GError); Escape(&GAmbientLight);
+    Escape(&GUnnamedRefHolder_1a50); Escape(&UObject::GObjTransientPkg); Escape(&GError); Escape(&GMath_Zero);
     FCanvasUtil U(RT, RI);
     U.DrawLine(X1, Y1, X2, Y2, C);
     U.DrawLine(Y1, X1, Y2, X2, C);

@@ -12,8 +12,7 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "screen_rect.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -309,14 +308,6 @@ class FD3DVertexStream {
 public:
     BYTE unk_00[0x24];
     IDirect3DVertexBuffer8 *Direct3DVertexBuffer8;  // 0x24
-};
-
-class FIndexBuffer {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetSize();
-    virtual void GetContents(void *Data);
 };
 
 class FD3DIndexBuffer : public FD3DResource {

@@ -1,6 +1,8 @@
 // light_map_shape.cpp -- shapes the samples of one light on a light map by its effect
+
 #include "light_map_shape.h"
 #include "render_globals.h"
+#include "../math/core_math.h"
 
 enum { NUM_FALLOFF = 4096 };                    // entries of the falloff table
 
@@ -308,3 +310,12 @@ void Driver_11f1d0(BYTE *Samples, FBspSurf *Surf, FLightMap *LightMap, FLightBit
     Escape(ShapeLightSamples(Samples, Surf, LightMap, Bitmap, Bitmap->MinX, Bitmap->MinY,
                              Bitmap->MaxX, Bitmap->MaxY, Light));
 }
+
+// The link reads the functions below as context. Other sources record them.
+
+// 0x4440 and its rounding form (core/platform_windows_s_rand.cpp)
+INT appFloor(FLOAT F) { return appTrunc(floor(F)); }
+INT appRound(FLOAT F) { return appFloor(F + 0.5f); }
+
+template FLOAT Max(const FLOAT, const FLOAT);
+template FLOAT Abs(const FLOAT);

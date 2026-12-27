@@ -1,5 +1,4 @@
 // player_profile_keyboard.cpp -- reads a player's keyboard configuration file
-
 #include "player_profile_keyboard.h"
 #include "../../core/memory_allocator.h"
 #include "../../core/name_table.h"
@@ -36,12 +35,21 @@ void USPlayerProfile::LoadKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
                            ANSI_TO_TCHAR("TeamTalk"), Filename);
         It->LoadConfig(0, It->Class, Filename);
         FName ConfigName(Filename, FNAME_Add);
-        ((UInputClass *)It->Class)->ConfigName = ConfigName;
+        It->Class->ClassConfigName = ConfigName;
         It->RefreshBindings();
     }
 }
 
-// Scaffolding for the link, not part of the unit.
+// USPlayerProfile::SaveKeyboard
+void USPlayerProfile::SaveKeyboard(const TCHAR *ProfileName, BYTE ConfigNumber)
+{
+    TCHAR Filename[400];
+    appSprintf(Filename, L"%s\\%s_kbd_%u", GProfileDirectory, ProfileName, ConfigNumber);
+    for (TObjectIterator<UInput> It; It; ++It)
+        It->SaveConfig(0x4000, Filename, 1);
+}
+
+// Scaffolding for the link, not part of the units.
 void Driver_player_profile_keyboard(USPlayerProfile **Profiles, const TCHAR *Name)
 {
     Profiles[0]->LoadKeyboard(Name, Profiles[0]->SelectedKeyboard);
@@ -52,7 +60,6 @@ void Driver_player_profile_keyboard(USPlayerProfile **Profiles, const TCHAR *Nam
 // convention it has in retail.
 
 // The link reads the functions below as context. Other sources record them.
-
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 
 DWORD appStrihash(const TCHAR *Text);
@@ -102,4 +109,10 @@ FName::FName(const TCHAR *Name, EFindName FindType)
     Names(Index) = NameHash[iHash];
     if (FindType == FNAME_Intrinsic)
         Names(Index)->Flags |= NAMEFLAG_4000000;
+}
+
+void Driver_player_profile_keyboard_save(USPlayerProfile **Profiles, const TCHAR *Name)
+{
+    Profiles[0]->SaveKeyboard(Name, Profiles[0]->SelectedKeyboard);
+    Profiles[1]->SaveKeyboard(Name + 1, Profiles[2]->SelectedKeyboard);
 }

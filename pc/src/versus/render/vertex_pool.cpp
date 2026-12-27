@@ -6,9 +6,9 @@
 #include "../core/memory_allocator.h"
 #include "../object/cache_ids.h"
 #include "render_globals.h"
+#include "raw_streams.h"
 
 typedef unsigned int UINT;
-typedef unsigned __int64 QWORD;
 
 #define NULL 0
 #define MAXINT 0x7fffffff
@@ -23,54 +23,17 @@ inline void operator delete(void *Ptr)
     GMalloc->Free(Ptr);
 }
 
-inline QWORD MakeCacheID(INT Base)
-{
-    return GCacheIdCounter++ * 256 + Base;
-}
 
 #pragma pack(push, 4)
-
-class FVertexStream
-{
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-    virtual INT GetStride() = 0;
-    virtual INT GetSize() = 0;
-};
-
-class FVertexPool : public FVertexStream
-{
-public:
-    QWORD CacheId;          // +0x04
-    INT Size;               // +0x0c
-    INT Revision;           // +0x10
-    INT unk_14;             // +0x14
-    FVertexStream *Stream;  // +0x18
-    FVertexPool *NextPool;  // +0x1c
-    INT UnusedFrames;       // +0x20
-
-    __declspec(noinline) FVertexPool(INT InSize, FVertexPool *InNextPool);
-    ~FVertexPool()
-    {
-        if (NextPool)
-            delete NextPool;
-    }
-
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-};
 
 #pragma pack(pop)
 
 // FVertexPool::FVertexPool -- starts an unused pool of InSize bytes in front of InNextPool.
-FVertexPool::FVertexPool(INT InSize, FVertexPool *InNextPool)
+__declspec(noinline) FVertexPool::FVertexPool(INT InSize, FVertexPool *InNextPool)
 {
-    CacheId = MakeCacheID(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
     Size = InSize;
-    unk_14 = 0;
+    LastRevision = 0;
     Stream = NULL;
     NextPool = InNextPool;
     UnusedFrames = 0;
@@ -79,8 +42,8 @@ FVertexPool::FVertexPool(INT InSize, FVertexPool *InNextPool)
 // FVertexPool::GetRevision -- the stream's revision on top of the pool's own; remembers the sum.
 INT FVertexPool::GetRevision()
 {
-    unk_14 = Stream->GetRevision() + Revision;
-    return unk_14;
+    LastRevision = Stream->GetRevision() + Revision;
+    return LastRevision;
 }
 
 // Scaffolding for the link, not part of the units.

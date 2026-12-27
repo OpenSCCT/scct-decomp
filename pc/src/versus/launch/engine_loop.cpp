@@ -81,12 +81,6 @@ inline void *operator new(unsigned int Size)
     return GMalloc->Malloc(Size, L"new");
 }
 
-class UEngineClass : public UClass {
-public:
-    BYTE unk_8c[0x104 - 0x8c];
-    void (*ClassConstructor)(void *);
-};
-
 class UGameEngine : public UObject {
 public:
     virtual void VirtualSlot22();
@@ -103,7 +97,7 @@ inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, 
     UObject *Result = StaticAllocateObject(Class, InOuter, InName, SetFlags, Template,
                                                     Error, 0, SubobjectRoot);
     if (Result)
-        ((UEngineClass *)Class)->ClassConstructor(Result);
+        Class->ClassConstructor(Result);
     return Result;
 }
 

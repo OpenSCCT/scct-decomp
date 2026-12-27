@@ -1,7 +1,9 @@
 // static_exec.cpp -- the object system's console commands
+
 #include "static_exec.h"
 #include "../core/array_insert_zeroed.h"
 #include "../core/array_add_zeroed.h"
+#include "field_iterator.h"
 
 // FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
 // the source and the element here.
@@ -380,3 +382,126 @@ UBOOL UObject::StaticExec(const TCHAR *Cmd, FOutputDevice &Ar)
     else
         return 0;
 }
+
+// Link-time code generation chose register conventions for them that show only when it sees their
+// bodies. noinline stands for the callers this link does not have. A body that does not rebuild
+// retail's own bytes in this link is marked.
+
+// The link reads the functions below as context. Other sources record them.
+// UObject::IsA, 0x4bc0
+__declspec(noinline) UBOOL UObject::IsA(UClass *Base) const
+{
+    if (!Base)
+        return 1;
+    for (UClass *Type = Class; Type; Type = static_cast<UClass *>(Type->SuperField))
+        if (Type == Base)
+            return 1;
+    return 0;
+}
+
+// FAKEMATCH: the original is UObject::CreatePackage, 0x1a940, with the construction inlined
+// UObject::CreatePackage
+__declspec(noinline) UObject *UObject::CreatePackage(UObject *InOuter, const TCHAR *PackageName)
+{
+    TCHAR Name[256];
+    ResolveName(InOuter, PackageName, Name, 1, 0);
+    UObject *Result = FindObject<UPackage>(InOuter, Name);
+    if (!Result) {
+        FName NewName(Name, FNAME_Add);
+        Result = StaticConstructObject(UPackage::StaticClass(), InOuter, NewName, 1);
+    }
+    return Result;
+}
+
+// FAKEMATCH: the original is UObject::GlobalSetProperty, 0x179d0
+// UObject::GlobalSetProperty
+__declspec(noinline) void UObject::GlobalSetProperty(const TCHAR *Value, UClass *Type,
+    UProperty *Property, INT Offset, UBOOL bImmediate)
+{
+    if (bImmediate) {
+        for (FObjectIterator It; It; ++It) {
+            if (!Type || It->GetClass()->IsChildOf(Type)) {
+                Property->ImportText(Value, (BYTE *)*It + Offset, 1);
+                It->PostEditChange();
+            }
+        }
+    }
+    Property->ImportText(Value, &Type->Defaults(Offset), 1);
+    ((UObject *)&Type->Defaults(0))->SaveConfig();
+}
+
+// FObjectIterator::operator++
+__declspec(noinline) FObjectIterator &FObjectIterator::operator++()
+{
+    while (++Index < Objects->Num() && !(*Objects)(Index))
+        ;
+    return *this;
+}
+
+// appStricmp
+inline INT appStricmp(const TCHAR *A, const TCHAR *B)
+{
+    return _wcsicmp(A, B);
+}
+
+template <class T, DWORD ClassFlag>
+__declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
+{
+    while (Struct) {
+        while (Field) {
+            if (Field->IsA(T::StaticClass()))
+                return;
+            Field = Field->Next;
+        }
+        Struct = Struct->GetInheritanceSuper();
+        if (Struct)
+            Field = Struct->Children;
+    }
+}
+
+// FindObjectProperty, 0x1fc60
+__declspec(noinline) UProperty *FindObjectProperty(UStruct *Struct, const TCHAR *Name)
+{
+    for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(Struct); It; ++It)
+        if (appStricmp(It->GetName(), Name) == 0)
+            return *It;
+    return 0;
+}
+
+// FObjectSizeArchive::FObjectSizeArchive
+__declspec(noinline) FObjectSizeArchive::FObjectSizeArchive(UObject *Object) : Num(0), Max(0)
+{
+    Object->Serialize(*this);
+}
+
+// FReferenceCountArchive::FReferenceCountArchive
+__declspec(noinline) FReferenceCountArchive::FReferenceCountArchive(UObject *InTarget,
+    UObject *Source)
+    : Target(InTarget), Count(0)
+{
+    Source->Serialize(*this);
+}
+
+// FDependencyArchive::FDependencyArchive
+__declspec(noinline) FDependencyArchive::FDependencyArchive(FOutputDevice &InOutput,
+    UObject *InPackage, UObject *InSource, TArray<UObject *> &InExcluded)
+    : unk_40(0), Output(InOutput), Package(InPackage), Source(InSource), Excluded(InExcluded)
+{
+    Source->Serialize(*this);
+}
+
+template <class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
+{
+    INT Index = FArray::Add(1, sizeof(T));
+    (*this)(Index) = Item;
+    return Index;
+}
+
+template <class T> __declspec(noinline) TArray<T>::~TArray()
+{
+    FArray::Remove(0, ArrayNum, sizeof(T));
+}
+
+template class TArray<UObject *>;
+template class TArray<FObjectUsage>;
+template class TArray<FClassUsage>;

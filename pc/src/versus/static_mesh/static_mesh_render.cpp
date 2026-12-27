@@ -8,8 +8,7 @@
 #include "static_mesh_arrays.h"
 #include "../math/core_math.h"
 #include "static_mesh_records.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
 
 extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
@@ -101,15 +100,6 @@ public:
 
 class UMaterial;
 class FRenderInterface;
-
-class FIndexBuffer
-{
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-    virtual INT GetSize() = 0;
-    virtual void GetContents(void *Data) = 0;
-};
 
 class FSortedIndexBuffer : public FIndexBuffer
 {

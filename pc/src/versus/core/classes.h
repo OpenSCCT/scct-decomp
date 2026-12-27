@@ -16,14 +16,7 @@ public:
 };
 
 #include "../net/net_channel.h"
-
-// Core.Package: 0x34 bytes, 22 virtual functions
-class UPackage : public UObject {
-public:
-    virtual ~UPackage();
-
-    BYTE unk_28[0xc];
-};
+#include "../object/package.h"
 
 // Core.Factory: 0x68 bytes, 25 virtual functions
 class UFactory : public UObject {

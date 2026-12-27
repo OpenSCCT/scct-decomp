@@ -8,8 +8,7 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-
-typedef unsigned __int64 QWORD;
+#include "../script/frame.h"
 
 #pragma pack(push, 4) // Unreal packs structures to 4 bytes
 
@@ -63,16 +62,6 @@ FLOAT FRangePair::GetMin()
 #pragma auto_inline(on)
 // ---------------------------------------------------------------- 0xb2a60
 class UFunction;
-struct FStateFrame {
-    void *VfTable;      // FFrame
-    void *Node;
-    void *Object;
-    void *Code;
-    void *Locals;
-    void *CurrentFrame; // 0x14
-    void *StateNode;    // 0x18
-    QWORD ProbeMask;    // 0x1c
-};
 class UnnamedClass_b2a60 : public UObject {
 public:
     void eventUnnamed_b2a60(INT A, INT B);

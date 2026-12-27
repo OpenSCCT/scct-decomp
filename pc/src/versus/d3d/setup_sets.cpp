@@ -245,12 +245,12 @@ void FD3DSetup68::Set(FD3DRenderInterface *RI)
     Pass->Stages[0].AlphaOp = D3DTOP_SELECTARG1;
     Pass->Stages[0].AlphaArg1 = D3DTA_TEXTURE;
 
-    if (!RI->LockedViewport->Actor->Level->unk_354) {
-        RI->LockedViewport->Actor->Level->unk_354 = LoadObject<UTexture>(0,
+    if (!RI->LockedViewport->Actor->Level->pEMFTexture) {
+        RI->LockedViewport->Actor->Level->pEMFTexture = LoadObject<UTexture>(0,
             NAME_Echelon, NAME_None, NAME_EMFInvDarkBlue, 0, 0x2002, 0);
     }
     Pass->Stages[1].Texture = RI->CacheTexture(
-        RI->LockedViewport->Actor->Level->unk_354->Get(
+        RI->LockedViewport->Actor->Level->pEMFTexture->Get(
             RI->LockedViewport->CurrentTime, RI->LockedViewport)->GetRenderInterface());
     Pass->Stages[1].TexCoordIndex = D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR | 1;
     Pass->Stages[1].TextureTransformFlags = 2;
@@ -309,12 +309,12 @@ void FD3DSetup70::Set(FD3DRenderInterface *RI)
     Pass->Stages[0].AlphaOp = D3DTOP_SELECTARG1;
     Pass->Stages[0].AlphaArg1 = D3DTA_TEXTURE;
 
-    if (!RI->LockedViewport->Actor->Level->unk_354) {
-        RI->LockedViewport->Actor->Level->unk_354 = LoadObject<UTexture>(0,
+    if (!RI->LockedViewport->Actor->Level->pEMFTexture) {
+        RI->LockedViewport->Actor->Level->pEMFTexture = LoadObject<UTexture>(0,
             NAME_Echelon, NAME_None, NAME_EMFInvDarkBlue, 0, 0x2002, 0);
     }
     Pass->Stages[1].Texture = RI->CacheTexture(
-        RI->LockedViewport->Actor->Level->unk_354->Get(
+        RI->LockedViewport->Actor->Level->pEMFTexture->Get(
             RI->LockedViewport->CurrentTime, RI->LockedViewport)->GetRenderInterface());
     Pass->Stages[1].TexCoordIndex = D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR | 1;
     Pass->Stages[1].TextureTransformFlags = 2;

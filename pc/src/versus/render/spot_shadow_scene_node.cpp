@@ -4,6 +4,7 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../math/core_convex_volume.h"
+#include "../actor/controller.h"
 
 class FRenderInterface {
 public:
@@ -21,18 +22,6 @@ public:
     BYTE unk_00[0x50];
     FVector Vertices[8]; // 0x50
     FPlane Planes[6];    // 0xb0
-};
-
-class AActor {
-public:
-    BYTE unk_00[0x130];
-    FSpotShadowLight *LightRenderData; // 0x130
-};
-
-class APlayerController : public AActor {
-public:
-    BYTE unk_134[0x4fc - 0x134];
-    INT RendMap; // 0x4fc
 };
 
 class UViewport {
@@ -82,7 +71,7 @@ public:
 FConvexVolume FSpotShadowSceneNode::GetViewFrustum()
 {
     FConvexVolume Result;
-    FSpotShadowLight *Light = LightActor->LightRenderData;
+    FSpotShadowLight *Light = (FSpotShadowLight *)LightActor->LightRenderData;
     Result.NumPlanes = 5;
     for (INT i = 0; i < Result.NumPlanes; i++) {
         Result.BoundingPlanes[i] = Light->Planes[i];

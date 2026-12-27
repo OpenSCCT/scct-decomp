@@ -3,7 +3,9 @@
 // Included after the device's declaration by the files with the functions that expand them, and by
 // the file that gives the copies for the other callers.
 
-// FSoundDevice::SetVolume (0x20bbe0)
+extern "C" double log(double Value);
+
+// FSoundDevice::SetVolume
 inline void FSoundDevice::SetVolume(FSoundSource *Source, FLOAT Volume)
 {
     IDirectSoundBuffer *Buffer = Source->Buffer;
@@ -15,7 +17,7 @@ inline void FSoundDevice::SetVolume(FSoundSource *Source, FLOAT Volume)
     Buffer->SetVolume(Level);
 }
 
-// FSoundDevice::SetPitch (0x20bc20)
+// FSoundDevice::SetPitch
 inline void FSoundDevice::SetPitch(FSoundSource *Source, FLOAT Pitch)
 {
     IDirectSoundBuffer *Buffer = Source->Buffer;

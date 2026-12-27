@@ -22,20 +22,14 @@
 #include "../core/array_clear.h"
 #include "../core/array_free.h"
 #include "../core/lazy_array.h"
+#include "../core/qword.h"
+#include "../core/simple_array.h"
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 // A simple array with only Data and Num (neutral name, as in 0x11a70).
-class FSArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    void Realloc(INT ElementSize);                          // RVA 0x11a70
-};
-template <class T> class TSArray : public FSArray {};
 
 inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 {
@@ -50,7 +44,6 @@ struct FUnnamedElem_cd440 { DWORD Value; };
 
 // 0x1c-byte record with a vtable (0x10c037ac), an out-of-line constructor
 // (RVA 0x1128d0, see w3_item_0353) and destructor (RVA 0xa4780).
-typedef unsigned __int64 QWORD;
 extern QWORD UnnamedClass_1128d0_Serial; // global at 0x10c96930
 #include "elements.h"
 

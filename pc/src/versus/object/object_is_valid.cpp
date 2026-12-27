@@ -3,12 +3,11 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "object.h"
+#include "property_base.h"
+#include "uclass.h"
 
 
 #define INDEX_NONE -1
-
-class UClass;
-class UProperty;
 
 struct FObjectExport
 {
@@ -32,24 +31,6 @@ int appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 extern "C" __declspec(dllimport) TCHAR *wcscat(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *);
-
-class UProperty
-{
-public:
-    virtual void VirtualSlot0();
-    BYTE unk_4[0x3c - 4];
-    INT Offset;
-    BYTE unk_40[0x48 - 0x40];
-    UProperty *ConstructorLinkNext;
-    void DestroyValueSlot();
-};
-
-class UClass
-{
-public:
-    BYTE unk_0[0x64];
-    UProperty *ConstructorLink;
-};
 
 // Virtual call through vtable slot 0x94 (UProperty::DestroyValue).
 class UPropertyV

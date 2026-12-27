@@ -11,23 +11,19 @@
 #include "../object/field.h"
 #include "../core/containers.h"
 #include "../sound/audio_subsystem.h"
+#include "../actor/replication_info.h"
+#include "../actor/controller.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
 #define NULL 0
 #define INDEX_NONE -1
-#define RESULT_DECL void *const Result
 
 struct FGuid;
-struct FFrame;
-class UClass;
 class UFunction;
 class UStruct;
 class UPrimitive;
 class UMaterial;
-class AActor;
-
-class UClass : public UField {
-public:
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -41,22 +37,6 @@ template<class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : NULL;
 }
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_VECTOR(Var) FVector Var; Stack.Step(Stack.Object, &Var)
@@ -120,45 +100,6 @@ public:
                        UBOOL bNoCheck = 0, UBOOL bAttachedMove = 0);
 };
 
-class AActor : public UObject {
-public:
-    BYTE     unk_28[0x58];
-    FVector  Location;
-    BYTE     unk_8c[0x18];
-    FVector  RelativeLocation;
-    BYTE     unk_b0[0x30];
-    FRotator Rotation;
-    BYTE     unk_ec[0x1c];
-    AActor  *Base;
-    BYTE     unk_10c[0x98];
-    ULevel  *XLevel;
-    BYTE     unk_1a8[0x110];
-    FName    AttachmentBone;
-    BYTE     unk_2bc[0x3c];
-
-    ULevel *GetLevel() const { return XLevel; }
-
-    void execMove(FFrame &Stack, RESULT_DECL);
-    void execSetLocation(FFrame &Stack, RESULT_DECL);
-    void execSetRelativeLocation(FFrame &Stack, RESULT_DECL);
-    void execSetRotation(FFrame &Stack, RESULT_DECL);
-};
-
-class APlayerReplicationInfo : public AActor {
-public:
-    BYTE     unk_2f8[0x150];
-    BITFIELD unk_448_0 : 14;
-    BITFIELD bAdmin : 1;
-    BITFIELD unk_448_15 : 17;
-    BYTE     VoiceChatQuality;
-};
-
-class AGameReplicationInfo : public AActor {
-public:
-    BYTE unk_2f8[0x74];
-    BYTE MaxVoiceChatQuality;
-};
-
 struct APlayerController_eventClientSetVoiceChatQuality_Parms {
     BYTE Quality;
 };
@@ -167,32 +108,19 @@ struct APlayerController_eventServerSetVoiceChatQuality_Parms {
     BYTE Quality;
 };
 
-class APlayerController : public AActor {
-public:
-    BYTE                    unk_2f8[0x90];
-    APlayerReplicationInfo *PlayerReplicationInfo;
-    BYTE                    unk_38c[0x20c];
-    AGameReplicationInfo   *GameReplicationInfo;
+inline void APlayerController::eventClientSetGameVoiceChatQuality(BYTE Quality)
+{
+    APlayerController_eventClientSetVoiceChatQuality_Parms Parms;
+    Parms.Quality = Quality;
+    ProcessEvent(FindFunctionChecked(NAME_ClientSetGameVoiceChatQuality), &Parms);
+}
 
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    void eventClientSetVoiceChatQuality(BYTE Quality)
-    {
-        APlayerController_eventClientSetVoiceChatQuality_Parms Parms;
-        Parms.Quality = Quality;
-        ProcessEvent(FindFunctionChecked(NAME_ClientSetGameVoiceChatQuality), &Parms);
-    }
-
-    void eventServerSetVoiceChatQuality(BYTE Quality)
-    {
-        APlayerController_eventServerSetVoiceChatQuality_Parms Parms;
-        Parms.Quality = Quality;
-        ProcessEvent(FindFunctionChecked(NAME_ServerSetVoiceChatQuality), &Parms);
-    }
-
-    void execSetVoiceChatQuality(FFrame &Stack, RESULT_DECL);
-};
+inline void APlayerController::eventServerSetVoiceChatQuality(BYTE Quality)
+{
+    APlayerController_eventServerSetVoiceChatQuality_Parms Parms;
+    Parms.Quality = Quality;
+    ProcessEvent(FindFunctionChecked(NAME_ServerSetVoiceChatQuality), &Parms);
+}
 
 // APlayerController::execSetVoiceChatQuality (RVA 0x126bf0)
 void APlayerController::execSetVoiceChatQuality(FFrame &Stack, RESULT_DECL)
@@ -200,27 +128,27 @@ void APlayerController::execSetVoiceChatQuality(FFrame &Stack, RESULT_DECL)
     P_GET_BYTE(Quality);
     P_FINISH;
 
-    if (PlayerReplicationInfo && PlayerReplicationInfo->bAdmin)
+    if (PlayerReplicationInfo && PlayerReplicationInfo->bIAmServer)
     {
-        if (PlayerReplicationInfo->VoiceChatQuality != Quality)
+        if (PlayerReplicationInfo->voiceChatQuality != Quality)
         {
-            GameReplicationInfo->MaxVoiceChatQuality = Quality;
-            PlayerReplicationInfo->VoiceChatQuality = Quality;
+            GameReplicationInfo->voiceChatQuality = Quality;
+            PlayerReplicationInfo->voiceChatQuality = Quality;
 
             for (INT i = 0; i < XLevel->Actors.Num(); i++)
             {
                 APlayerController *PC = Cast<APlayerController>(XLevel->Actors(i));
                 if (PC != this)
-                    PC->eventClientSetVoiceChatQuality(Quality);
+                    PC->eventClientSetGameVoiceChatQuality(Quality);
             }
         }
     }
     else
     {
-        if (GameReplicationInfo && GameReplicationInfo->MaxVoiceChatQuality < Quality)
-            Quality = GameReplicationInfo->MaxVoiceChatQuality;
+        if (GameReplicationInfo && GameReplicationInfo->voiceChatQuality < Quality)
+            Quality = GameReplicationInfo->voiceChatQuality;
 
-        if (PlayerReplicationInfo && PlayerReplicationInfo->VoiceChatQuality != Quality)
+        if (PlayerReplicationInfo && PlayerReplicationInfo->voiceChatQuality != Quality)
             eventServerSetVoiceChatQuality(Quality);
     }
 

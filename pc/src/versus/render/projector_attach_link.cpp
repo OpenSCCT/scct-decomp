@@ -5,9 +5,9 @@
 #include "../math/core_math.h"
 
 #include "projector_attach_types.h"
+#include "../math/identity_matrix.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-extern FMatrix GIdentityMatrix;
 
 // FMatrix::Inverse (0x53af0)
 // FAKEMATCH: the original is the full inverse at 0x53af0; this one has its register use

@@ -592,21 +592,21 @@ void FStats::Render(UViewport *viewport, UEngine *options)
         if ((connection = driver->ServerConnection) != 0)
         {
             INT channels = connection->OpenChannels.Num();
-            Integers.Current(GEngineStats.NetPing) = (INT)(connection->Lag * 1000.f);
+            Integers.Current(GEngineStats.NetPing) = (INT)(connection->BestLag * 1000.f);
             Integers.Current(GEngineStats.NetChannels) = channels;
-            Integers.Current(GEngineStats.NetUnorderd) = (INT)connection->InUnordered;
-            Integers.Current(GEngineStats.NetUnordered) = (INT)connection->OutUnordered;
+            Integers.Current(GEngineStats.NetUnorderd) = (INT)connection->InOrder;
+            Integers.Current(GEngineStats.NetUnordered) = (INT)connection->OutOrder;
             Integers.Current(GEngineStats.NetPacketLoss) = (INT)connection->InLoss;
             Integers.Current(GEngineStats.NetPacketLossSecondary) = (INT)connection->OutLoss;
             Integers.Current(GEngineStats.NetPackets) = (INT)connection->InPackets;
             Integers.Current(GEngineStats.NetPacketsSecondary) = (INT)connection->OutPackets;
             Integers.Current(GEngineStats.NetBunches) = (INT)connection->InBunches;
             Integers.Current(GEngineStats.NetBunchesSecondary) = (INT)connection->OutBunches;
-            Integers.Current(GEngineStats.NetBytes) = (INT)connection->InBytes;
-            Integers.Current(GEngineStats.NetBytesSecondary) = (INT)connection->OutBytes;
+            Integers.Current(GEngineStats.NetBytes) = (INT)connection->InRate;
+            Integers.Current(GEngineStats.NetBytesSecondary) = (INT)connection->OutRate;
             Integers.Current(GEngineStats.NetSpeed) = connection->CurrentNetSpeed;
-            Integers.Current(GEngineStats.NetVoiceBytes) = (INT)connection->InVoiceBytes;
-            Integers.Current(GEngineStats.NetVoiceBytesSecondary) = (INT)connection->OutVoiceBytes;
+            Integers.Current(GEngineStats.NetVoiceBytes) = (INT)connection->InVoiceRate;
+            Integers.Current(GEngineStats.NetVoiceBytesSecondary) = (INT)connection->OutVoiceRate;
         }
         else
         {
@@ -631,22 +631,22 @@ void FStats::Render(UViewport *viewport, UEngine *options)
                 {
                     connection = driver->ClientConnections(i);
                     totalChannelCount += connection->OpenChannels.Num();
-                    totalInUnordered += connection->InUnordered;
-                    totalOutUnordered += connection->OutUnordered;
+                    totalInUnordered += connection->InOrder;
+                    totalOutUnordered += connection->OutOrder;
                     totalInLoss += connection->InLoss;
                     totalOutLoss += connection->OutLoss;
                     totalInPackets += connection->InPackets;
                     totalOutPackets += connection->OutPackets;
                     totalInBunches += connection->InBunches;
                     totalOutBunches += connection->OutBunches;
-                    totalInBytes += connection->InBytes;
-                    totalOutBytes += connection->OutBytes;
-                    totalInVoiceBytes += connection->InVoiceBytes;
-                    totalOutVoiceBytes += connection->OutVoiceBytes;
+                    totalInBytes += connection->InRate;
+                    totalOutBytes += connection->OutRate;
+                    totalInVoiceBytes += connection->InVoiceRate;
+                    totalOutVoiceBytes += connection->OutVoiceRate;
                     totalCurrentNetSpeed += connection->CurrentNetSpeed;
                 }
                 totalCurrentNetSpeed /= count;
-                Integers.Current(GEngineStats.NetPing) = (INT)(connection->Lag * 1000.f);
+                Integers.Current(GEngineStats.NetPing) = (INT)(connection->BestLag * 1000.f);
                 Integers.Current(GEngineStats.NetChannels) = totalChannelCount;
                 Integers.Current(GEngineStats.NetUnorderd) = totalInUnordered;
                 Integers.Current(GEngineStats.NetUnordered) = totalOutUnordered;

@@ -38,4 +38,3 @@ const TCHAR *UFixedArrayProperty::ImportText(const TCHAR *Buffer, BYTE *Data, IN
         return 0;
     return Buffer;
 }
-

@@ -1,9 +1,8 @@
 // motion_sensor_replication.cpp -- replication list of the motion sensor
 #include "../objects/sensors_layout.h"
+#include "../../actor/draw_type.h"
 
 // Actor.uc's EDrawType: only the values the list tests.
-enum { DT_Mesh = 2, DT_StaticMesh = 8 };
-
 // ASVolumetricSensor::GetOptimizedRepList
 INT *ASVolumetricSensor::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT *Ptr,
                                              UPackageMap *Map, UActorChannel *Channel)

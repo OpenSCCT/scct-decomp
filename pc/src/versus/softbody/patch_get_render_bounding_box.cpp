@@ -12,6 +12,7 @@
 #include "../math/core_math.h"
 #include "../build.h"
 #include "../core/containers.h"
+#include "../actor/actor.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __declspec(dllimport) double __cdecl floor(double);
@@ -28,21 +29,6 @@ template<class T> inline T Clamp(T X, T Min, T Max)
 }
 
 inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
-
-class AActor
-{
-public:
-    BYTE unk_0[0x80];
-    FVector Location;          // 0x80
-    BYTE unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;       // 0xb0
-    FVector PrePivot;          // 0xbc
-    BYTE unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;         // 0xe0
-    BYTE unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;           // 0x23c
-    FMatrix LocalToWorld() const;
-};
 
 // Globals read through pointers by the base constructor.
 extern DWORD GGlobal_c4da0c;

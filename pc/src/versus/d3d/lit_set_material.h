@@ -14,20 +14,10 @@
 #include "../core/array_add.h"
 #include "../lib/directx/d3d8_device.h"
 #include "../materials/material.h"
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    virtual void VirtualSlot22();
-UClass *SuperClass;                 // 0x28
-
-    BYTE unk_2c[0xac - 0x2c];
-    BYTE *Defaults;                     // 0xac
-
-    UClass *GetSuperClass() const { return SuperClass; }
-    UObject *GetDefaultObject() { return (UObject *)Defaults; }
-};
+#include "../actor/info.h"
+#include "../actor/controller.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -122,20 +112,6 @@ struct FModifierInfo {
 
     FModifierInfo();
     void Scale(FLOAT Amount);
-};
-
-class ALevelInfo {
-public:
-    BYTE unk_0[0x348];
-    UBitmapMaterial *DefaultTexture;    // 0x348
-    BYTE unk_34c[0x3b0 - 0x34c];
-    FLOAT TimeSeconds;                  // 0x3b0
-};
-
-class APlayerController {
-public:
-    BYTE unk_0[0x1a0];
-    ALevelInfo *Level;                  // 0x1a0
 };
 
 class UViewport {

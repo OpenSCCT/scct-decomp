@@ -36,6 +36,9 @@ enum { INDEX_NONE = -1 };
 #include "../object/object.h"
 #include "../engine/url.h"
 #include "../service/travel_classes.h"
+#include "net_driver.h"
+#include "../object/uclass.h"
+#include "../object/package.h"
 
 template <class T> void TArray<T>::Remove(INT Index, INT Count)
 {
@@ -50,27 +53,15 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     return &Array(Index);
 }
 
-class UClass;
 class UFunction;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;             // +0x28
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;
 }
-
-class UPackage : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // The object as a T, or 0 when it is not one.
 template <class T> T *Cast(UObject *Src)
@@ -125,34 +116,6 @@ public:
     TArray<FPackageInfo> List;      // +0x28
 };
 
-enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
-
-// Engine.NetConnection.
-class UNetConnection : public UObject, public FOutputDevice {
-public:
-    virtual void ReadInput(); virtual void VirtualSlot23(); virtual void LowLevelGetRemoteAddress();
-    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
-    virtual void FlushNet();        // +0x70
-
-    BYTE             unk_2c[0x44 - 0x2c];
-    INT              CurrentNetSpeed;       // +0x44
-    BYTE             unk_48[0x6c - 0x48];
-    EConnectionState State;                 // +0x6c
-    BYTE             unk_70[0xb4 - 0x70];
-    UPackageMap     *PackageMap;            // +0xb4
-    BYTE             unk_b8[0xcc - 0xb8];
-    INT              Challenge;             // +0xcc
-    INT              NegotiatedVer;         // +0xd0
-    INT              UserFlags;             // +0xd4
-};
-
-// Engine.NetDriver.
-class UNetDriver : public UObject {
-public:
-    BYTE            unk_28[0x38 - 0x28];
-    UNetConnection *ServerConnection;       // +0x38
-};
-
 // Engine.Engine. The slot names follow what the callers do with them.
 class UEngine : public UObject {
 public:
@@ -190,7 +153,7 @@ public:
 };
 
 // What the two sides of a journey tell the script about.
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventTravelError(BYTE Reason)
     {

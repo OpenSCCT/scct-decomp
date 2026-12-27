@@ -135,5 +135,5 @@ void *operator new(unsigned int);
 void Escape(void *);
 void Driver_StructSerializeTagged()
 {
-    Escape(new UStruct);
+    Escape(::new UStruct);
 }

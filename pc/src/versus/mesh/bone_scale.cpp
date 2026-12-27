@@ -9,16 +9,11 @@
 #include "../core/array_add.h"
 #include "../level/primitive.h"
 #include "animation_channel.h"
+#include "../object/uclass.h"
 
 // The initial allocator dispatches to the C runtime. Engine initialization can replace it.
 FMalloc *GMalloc = &GDefaultAllocator;
 
-class UStruct : public UField {};
-class UState : public UStruct {};
-class UClass : public UState {
-public:
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     for (UClass *Cls = Class; Cls; Cls = Cls->GetSuperClass())

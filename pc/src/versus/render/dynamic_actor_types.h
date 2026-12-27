@@ -6,63 +6,24 @@
 #define VERSUS_RENDER_DYNAMIC_ACTOR_TYPES_H
 
 #include "../build.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
+#include "../materials/material.h"
 
 #include "../math/matrix_types.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-#include "../materials/material.h"
-
-extern const FVector &GMath_UnitX;
-extern const FVector &GMath_Zero;
+#include "../object/uclass.h"
 
 inline FLOAT appMin(FLOAT A, FLOAT B) { return (A <= B) ? A : B; }
 inline FLOAT appMax(FLOAT A, FLOAT B) { return (A >= B) ? A : B; }
 
-// A box between two corners. An empty box has the unit vector X for its lower corner and zero for
-// its upper one, which no real box can have.
-struct FBox {
-    FVector Min, Max;
-
-    FBox() : Min(GMath_UnitX), Max(GMath_Zero) {}
-    FBox(const FVector &A, const FVector &B);
-    FBox(const FVector *Points, INT Count);
-
-    void Init();                                        // 0x81b40, out of line
-    void Reset()
-    {
-        Min = GMath_UnitX;
-        Max = GMath_Zero;
-    }
-    UBOOL IsValid() const { return Min.X - Max.X != 1.f; }
-    UBOOL CheckValid() const;
-    const FVector &GetExtrema(INT i) const { return (&Min)[i]; }
-    FVector GetCenter() const { return FVector((Min + Max) * 0.5f); }
-    FBox &operator+=(const FVector &Other);
-    FBox &operator+=(const FBox &Other);
-    FBox TransformBy(const FMatrix &M) const;
-};
-
-struct FSphere : public FPlane {
-    FSphere() {}
-    FSphere(const FVector &V, FLOAT InW) : FPlane(V, InW) {}
-    FSphere(const FVector *Points, INT Count);
-    FSphere TransformBy(const FMatrix &M) const;
-};
-
 class AActor;
-class UClass;
 class FRenderInterface;
 class FLevelSceneNode;
 class FProjectorRenderInfo;
 struct FDynamicActor;
 struct FDynamicLightList;
 template <class T> struct TList;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;                                 // 0x28
-};
 
 class UPrimitive : public UObject {
 public:

@@ -5,10 +5,10 @@
 #include "trail_emitter_render_types.h"
 #include "../object/cache_ids.h"
 
-inline unsigned __int64 MakeCacheId(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
+inline unsigned __int64 MakeCacheID(INT Kind) { return GCacheIdCounter++ * 0x100 + Kind; }
 
 // RVA 0xc5270
 __declspec(noinline) FTrailVertexStreamBase::FTrailVertexStreamBase()
 {
-    CacheId = MakeCacheId(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
 }

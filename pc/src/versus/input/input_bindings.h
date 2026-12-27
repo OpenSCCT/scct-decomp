@@ -12,17 +12,10 @@
 #include "input_keys.h"
 #include "../object/subsystem.h"
 #include "input.h"
+#include "../actor/actor.h"
+#include "../object/property_types.h"
 
 enum { CPF_Input = 0x4 };
-
-class AActor : public UObject {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-INT unk_28[(0x2fc - 0x28) / 4];
-    UObject *Pawn;              // 0x2fc; name invented, passed as a function's first argument
-};
 
 class UViewport : public UObject {
 public:
@@ -36,18 +29,6 @@ INT unk_28[2];
 class UEnum : public UField {
 public:
     TArray<FName> Names;        // 0x30
-};
-
-class UByteProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UFloatProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
 #include "input_alias.h"

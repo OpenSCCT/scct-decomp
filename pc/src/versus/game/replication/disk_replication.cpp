@@ -6,7 +6,7 @@ INT *ASDisk::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT 
                                  UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = ASObjectiveTrigger::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (Role == ROLE_Authority) {
             DOREP_OBJECT(AActor, Base);
             DOREP(AActor, bHidden);

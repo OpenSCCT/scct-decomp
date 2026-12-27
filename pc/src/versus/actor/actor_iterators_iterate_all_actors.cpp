@@ -16,65 +16,23 @@
 #include "../script/core_expr_token.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 typedef unsigned short WORD;
 
 #define NULL 0
-#define RESULT_DECL void *const Result
 #define MAX_SIMPLE_RETURN_VALUE_SIZE 32
 
 class __single_inheritance UObject;
-class UClass;
-class UStruct;
 class UProperty;
 class AActor;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-
-extern Native GNatives[];       // 0x10c819d8
-
-struct FFrame
-{
-    void *VfTable;
-    UStruct *Node;              // +0x04
-    UObject *Object;            // +0x08
-    BYTE *Code;                 // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-
-    __forceinline INT ReadWord()
-    {
-        INT Result = *(WORD *)Code;
-        Code += sizeof(WORD);
-        return Result;
-    }
-};
-
-class UStruct : public UObject
-{
-public:
-    BYTE unk_28[0x3c - 0x28];
-    TArray<BYTE> Script;                            // +0x3c
-};
-
-class UClass : public UStruct
-{
-public:
-    BYTE unk_48[0x10c - 0x48];
-    DWORD ParentDivisor;                            // +0x10c
-    DWORD ClassProduct;                             // +0x110
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     if (!SomeBase || Class == SomeBase)
         return 1;
-    return Class->ClassProduct % SomeBase->ParentDivisor == 0;
+    return Class->PrimeProduct % SomeBase->Prime == 0;
 }
 
 class AActor : public UObject

@@ -12,8 +12,6 @@
 #include "../core/containers.h"
 #include "../level/primitive.h"
 
-typedef unsigned __int64 QWORD;
-
 #pragma pack(push, 4)
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
 
@@ -37,7 +35,6 @@ struct FEmptyBox : public FBox
 };
 
 // Global cache-id counter (0x10c96930).
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 
 struct FRainVertex { BYTE Raw[0x18]; friend FArchive& operator<<(FArchive& Ar, FRainVertex& V); };
 struct FRainVertexArray : public FArray { friend FArchive& operator<<(FArchive& Ar, FRainVertexArray& A); };
@@ -48,7 +45,7 @@ struct FWordArray : public FArray { friend FArchive& operator<<(FArchive& Ar, FW
 class FRainVertexStream
 {
 public:
-    FRainVertexStream() { CacheId = MakeCacheID(0xE1); }
+    FRainVertexStream() { CacheId = MakeCacheID(CID_RenderVertices); }
     virtual void VirtualSlot0();
     FRainVertexArray Vertices;
     QWORD CacheId;

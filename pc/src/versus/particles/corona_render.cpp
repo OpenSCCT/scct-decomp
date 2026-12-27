@@ -124,7 +124,7 @@ void FCoronaRenderer::Render(FSceneNode *SceneNode, FRenderInterface *RI)
             static UFinalBlend *FinalBlend;
             if (!FinalBlend) {
                 FinalBlend = (UFinalBlend *)ConstructObject(&UFinalBlend::PrivateStaticClass,
-                                                            GObjTransientPkg);
+                                                            UObject::GObjTransientPkg);
                 GGlobalTempObjects->AddReference((UObject **)&FinalBlend);
             }
             FinalBlend->Material = Actor->GetSkin(0);

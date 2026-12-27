@@ -1,7 +1,9 @@
 // input_function_command.cpp -- a key binding that calls a script function
 #include "input_bindings.h"
+#include "../actor/controller.h"
 #include "../core/app_memzero.h"
 #include "input_command_types.h"
+#include "../actor/actor.h"
 
 extern "C" void *__cdecl _alloca(unsigned int Size);
 
@@ -25,12 +27,12 @@ void FFunctionCommand::Execute(UInput *Input)
 {
     if (Input->InputAction != IST_Press)
         return;
-    AActor *Actor = Input->Viewport->Actor;
-    UFunction *Function = CastFunction(FindFieldByName(Actor, FunctionName));
+    APlayerController *Actor = (APlayerController *)Input->Viewport->Actor;
+    UFunction *Function = CastFunction(FindFieldByName((UObject *)Actor, FunctionName));
     if (!(Function->FunctionFlags & FUNC_Exec))
         return;
 
-    UObject *Executor = Actor->Pawn;
+    UObject *Executor = (UObject *)Actor->Pawn;
     BYTE *Parms = static_cast<BYTE *>(appAlloca(Function->ParmsSize));
     appMemzero(Parms, Function->ParmsSize);
 

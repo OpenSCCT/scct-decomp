@@ -122,7 +122,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    return Found && (Found->Class->ClassCastFlags & 0x80000) ? (UFunction *)Found : 0;
+    return Found && (Found->Class->ClassFlags & 0x80000) ? (UFunction *)Found : 0;
 }
 UFunction *UObject::FindFunctionChecked(FName InName, INT Global)
 {

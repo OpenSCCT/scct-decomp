@@ -16,17 +16,11 @@
 #include "../core/array_free.h"
 #include "../engine/url.h"
 #include "network_notify.h"
+#include "net_driver.h"
+#include "../object/uclass.h"
 
-class UClass;
 class UPackageMap;
 
-extern UObject *GObjTransientPkg;
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x104 - 0x28];
-    void (*ClassConstructor)(void *);                       // +0x104
-};
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer, FName Name = NAME_None,
                                              DWORD SetFlags = 0)
@@ -39,35 +33,6 @@ template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer, FNam
 
 class UChannel;
 class ULevel;
-class UNetDriver;
-
-// Engine.NetConnection.
-class UNetConnection : public UObject, public FOutputDevice {
-public:
-    virtual void ReadInput(); virtual void VirtualSlot23(); virtual void LowLevelGetRemoteAddress();
-    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
-    virtual void FlushNet();        // +0x70
-
-    BYTE        unk_2c[0x68 - 0x2c];
-    UNetDriver *Driver;             // +0x68
-};
-
-// Engine.NetDriver.
-class UNetDriver : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    virtual void VirtualSlot22(); virtual void LowLevelDestroy(); virtual void LowLevelGetNetworkNumber();
-    virtual UBOOL InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &Error);     // +0x64
-
-    BYTE            unk_28[0x38 - 0x28];
-    UNetConnection *ServerConnection;       // +0x38
-    FNetworkNotify *Notify;                 // +0x3c
-    BYTE            unk_40[0x4c - 0x40];
-    FLOAT           ConnectionTimeout;      // +0x4c
-    FLOAT           InitialConnectTimeout;  // +0x50
-};
 
 // The ubi.com client keeps a driver of its own for address queries.
 class FUbiClient {

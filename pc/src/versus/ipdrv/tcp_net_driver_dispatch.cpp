@@ -4,17 +4,17 @@
 enum { MAX_PACKET = 0x440, MAX_RECENT_CONNECTIONS = 17, KEY_LENGTH = 0x48 };
 
 // The slot of a key. A key that neither slot holds replaces the older of the two.
-inline UnnamedSlot_1048 *UTcpipConnection::FindSlot(BYTE Key)
+inline FBlowfish *UNetConnection::GetCipher(BYTE Key)
 {
-    if (Key == Keys[0])
-        return &KeySlots[0];
-    if (Key == Keys[1])
-        return &KeySlots[1];
-    INT Index = 1 - CurrentKey;
-    CurrentKey = Index;
-    Keys[Index] = Key;
-    UnnamedSlot_1048 *Slot = &KeySlots[Index];
-    LoadSlot(Slot, GEncryptionKeySources(Key), KEY_LENGTH);
+    if (Key == CipherKeys[0])
+        return &Ciphers[0];
+    if (Key == CipherKeys[1])
+        return &Ciphers[1];
+    INT Index = 1 - CurrentCipher;
+    CurrentCipher = Index;
+    CipherKeys[Index] = Key;
+    FBlowfish *Slot = &Ciphers[Index];
+    BlowfishSetKey(Slot, GEncryptionKeySources(Key), KEY_LENGTH);
     return Slot;
 }
 
@@ -22,7 +22,7 @@ inline UnnamedSlot_1048 *UTcpipConnection::FindSlot(BYTE Key)
 // their key, and voice data.
 void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
 {
-    ((UnnamedClass_eeff0 *)this)->Tick(DeltaTime);
+    UNetDriver::TickDispatch(DeltaTime);
 
     for (;;) {
         BYTE Buffer[MAX_PACKET];
@@ -59,18 +59,18 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
         }
 
         if (ServerConnection) {
-            if (ServerConnection->RemoteAddr == From)
-                Connection = ServerConnection;
+            if (((UTcpipConnection *)ServerConnection)->RemoteAddr == From)
+                Connection = (UTcpipConnection *)ServerConnection;
             else
                 continue;
         } else {
             INT i;
             for (i = 0; i < ClientConnections.Num() && !Connection; i++)
-                if (ClientConnections(i)->RemoteAddr == From)
-                    Connection = ClientConnections(i);
+                if (((UTcpipConnection *)ClientConnections(i))->RemoteAddr == From)
+                    Connection = (UTcpipConnection *)ClientConnections(i);
             INT Count = 0;
             for (i = 0; i < ClientConnections.Num(); i++)
-                if (ClientConnections(i)->RemoteAddr == From)
+                if (((UTcpipConnection *)ClientConnections(i))->RemoteAddr == From)
                     Count++;
             // More than one is an error: retail walks the list again and does nothing with it.
             if (Count > 1)
@@ -80,7 +80,7 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
 
         if (Size == SOCKET_ERROR) {
             if (Connection && Connection != ServerConnection
-                && (Connection->State != USOCK_Open || !unk_51c))
+                && (Connection->State != USOCK_Open || !AllowPlayerPortUnreach))
                 delete Connection;
             continue;
         }
@@ -88,7 +88,7 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
         // One address cannot open more than a few connections at once.
         INT Recent = 0;
         for (INT i = 0; i < ClientConnections.Num() && !Connection; i++) {
-            UTcpipConnection *Other = ClientConnections(i);
+            UTcpipConnection *Other = (UTcpipConnection *)ClientConnections(i);
             if (Other->RemoteAddr.sin_addr.s_addr == From.sin_addr.s_addr
                 && Other->RemoteAddr.sin_family == From.sin_family
                 && appSeconds() - 60.0 < Other->OpenTime)
@@ -100,7 +100,7 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
         if (!Connection) {
             if (Notify->NotifyAcceptingConnection() != ACCEPTC_Accept)
                 continue;
-            Connection = new (GObjTransientPkg) UTcpipConnection(Socket, this, From, USOCK_Open, 0,
+            Connection = new (UObject::GObjTransientPkg) UTcpipConnection(Socket, this, From, USOCK_Open, 0,
                 FURL());
             Connection->URL.Host = AddressText(From.sin_addr);
             Connection->URL.Port = ntohs(From.sin_port);
@@ -115,25 +115,25 @@ void UTcpNetDriver::TickDispatch(FLOAT DeltaTime)
         if (Length > 0) {
             Length--;
             BYTE Key = Buffer[2 + Length];
-            UnnamedSlot_1048 *Slot = Connection->FindSlot(Key);
-            DecryptPacket(Buffer + 2, Length, Slot);
+            FBlowfish *Slot = Connection->GetCipher(Key);
+            BlowfishDecrypt(Slot, Buffer + 2, Length);
             Connection->ReceivedRawPacket(Buffer + 2, Length);
         }
-        Connection->NumBytes += Size - Length;
+        Connection->InVoiceAcc += Size - Length;
 
         if (VoiceSize > 0) {
             if (!ServerConnection) {
-                NotifySlots(Voice, VoiceSize, Connection);
+                RelayVoice(Voice, VoiceSize, Connection);
                 for (INT i = 0; i < 8; i++) {
-                    if (Connection->Listeners[i] && Connection->Listeners[i]->VirtualSlot80()) {
-                        UObject *Actor = Connection->Actor;
+                    if (Connection->VoiceRecipients[i] && ((UVoiceListener *)Connection->VoiceRecipients[i])->VirtualSlot80()) {
+                        UObject *Actor = (UObject *)Connection->Actor;
                         Actor->ProcessEvent(Actor->FindFunction(NAME_PlayerIsChatting), 0);
-                        ((UnnamedNetOwner *)this)->Write(Voice, VoiceSize);
+                        WriteVoice(Voice, VoiceSize);
                         break;
                     }
                 }
             } else {
-                ((UnnamedNetOwner *)this)->Write(Voice, VoiceSize);
+                WriteVoice(Voice, VoiceSize);
             }
         }
     }
@@ -146,9 +146,9 @@ void Driver_TickDispatch(UTcpNetDriver *Drivers, FLOAT *Times)
 {
     void (UTcpNetDriver::*Tick)(FLOAT) = &UTcpNetDriver::TickDispatch;
     Escape(&Tick);
-    Drivers[0].TickDispatch(Times[0]);
-    Drivers[1].TickDispatch(Times[1]);
+    Drivers[0].UTcpNetDriver::TickDispatch(Times[0]);
+    Drivers[1].UTcpNetDriver::TickDispatch(Times[1]);
     Escape(&GMalloc);
-    Escape(&GObjTransientPkg);
+    Escape(&UObject::GObjTransientPkg);
     Escape(&GEncryptionKeySources);
 }

@@ -2,6 +2,7 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "light_maps.h"
 #include "scene_list.h"
 #include "../object/cache_ids.h"
 #include "../math/core_math.h"
@@ -9,9 +10,11 @@
 #include "../core/array_add_item.h"
 #include "../core/array_pop.h"
 #include "../core/array_remove.h"
+#include "render_streams.h"
+#include "../materials/base_texture.h"
+#include "bsp_vertex_stream.h"
 
 typedef unsigned short WORD;
-typedef unsigned __int64 QWORD;
 
 #define NULL 0
 #define INDEX_NONE -1
@@ -62,9 +65,6 @@ struct HBspSurf : public HHitProxy {
     virtual UBOOL IsA(const TCHAR *Str) const;
 };
 
-class FBaseTexture {};
-class FVertexStream {};
-class FIndexBuffer;
 class FRenderInterface;
 
 // Sub-interface at FRenderInterface + 0x14 handling lighting, material and vertex streams.
@@ -178,26 +178,13 @@ struct FBspNode {
     BYTE unk_5b;
 };
 
-class FBspVertexStream : public FVertexStream {
-public:
-    BYTE unk_00[0x20];
-};
-
 struct FBspSection {
     FBspVertexStream Vertices;
+    BYTE             unk_1c[4];
     UMaterial       *Material;
     DWORD            PolyFlags;
     INT              iLightMapTexture;
     BYTE             unk_2c[0xc];
-};
-
-struct FStaticLightMapTexture : public FBaseTexture {
-    BYTE unk_00[0x5c];
-};
-
-struct FLightMapTexture {
-    BYTE                   unk_00[0x14];
-    FStaticLightMapTexture StaticTexture;
 };
 
 class UModel {
@@ -206,7 +193,7 @@ public:
     TArray<FBspNode>         Nodes;
     BYTE                     unk_60[0x74];
     TArray<FBspSection>      Sections;
-    TArray<FLightMapTexture> LightMapTextures;
+    TArray<FLightMapPage> LightMapTextures;
 };
 
 class AProjector {
@@ -236,20 +223,12 @@ inline QWORD MakeCacheID(BYTE Base)
     return Base + 0x100 * GCacheIdCounter++;
 }
 
-class FIndexBuffer {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT   GetRevision();
-    virtual INT   GetSize();
-    virtual void  GetContents(void *Data);
-    virtual INT   GetIndexSize();
-    virtual void  VirtualSlot5();
-    virtual void  VirtualSlot6();
-    virtual void  VirtualSlot7();
-};
-
 class FBspNodeIndexBuffer : public FIndexBuffer {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetSize();
+    virtual void GetContents(void *Dest);
     FBspDrawList *DrawList;
     QWORD         CacheId;
     WORD          MinIndex;
@@ -274,7 +253,7 @@ public:
 // FBspNodeIndexBuffer::FBspNodeIndexBuffer (RVA 0x14f4a0)
 FBspNodeIndexBuffer::FBspNodeIndexBuffer(FBspDrawList *InDrawList)
     : DrawList(InDrawList)
-    , CacheId(MakeCacheID(0xe2))
+    , CacheId(MakeCacheID(CID_RenderIndices))
     , MinIndex(0x7fff)
     , MaxIndex(0)
 {

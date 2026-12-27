@@ -40,6 +40,9 @@ void *appMemcpy(void *Dest, const void *Src, INT Count);
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"
 #include "field.h"
+#include "uclass.h"
+#include "struct_is_child_of.h"
+#include "package.h"
 
 template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -65,7 +68,6 @@ template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
 
 enum { NAME_SIZE = 64 };
 
-class UClass;
 class ULinkerLoad;
 class UPackageMap;
 
@@ -83,59 +85,6 @@ enum ELoadFlags {
     LOAD_NoFile = 0x40,
     LOAD_NoVerify = 0x80,
     LOAD_Forgiving = 0x1000
-};
-
-class UStruct;
-
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-UField *Children;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UClass : public UStruct {
-public:
-    virtual UStruct *GetInheritanceSuper();
-BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;
-    BYTE unk_8c[0xa0 - 0x8c];
-    TArray<UField *> NetFields;
-    BYTE unk_ac[0x104 - 0xac];
-    void (*ClassConstructor)(void *);
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-
-    // Whether this class is SomeBase or derives from it.
-    UBOOL IsChildOf(const UClass *SomeBase) const
-    {
-        for (const UClass *TempClass = this; TempClass; TempClass = TempClass->GetSuperClass())
-            if (TempClass == SomeBase)
-                return 1;
-        return 0;
-    }
-};
-
-// Core.Package: 0x34 bytes.
-class UPackage : public UObject {
-public:
-    BYTE unk_28[0x4];
-    DWORD PackageFlags;
-    void *DllHandle;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    UPackage();
-    void *operator new(unsigned int, UObject *InOuter, FName InName, DWORD Flags)
-    {
-        return StaticAllocateObject(StaticClass(), InOuter, InName, Flags, 0, GError, 0, 0);
-    }
 };
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);

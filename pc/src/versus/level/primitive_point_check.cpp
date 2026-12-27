@@ -4,19 +4,10 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "primitive.h"
+#include "../actor/actor.h"
 
 
 template <class T> inline T Square(const T A) { return A * A; }
-
-class AActor
-{
-public:
-    char unk_0[0x80];
-    FVector Location;               // 0x80
-    char unk_8c[0x268 - 0x8C];
-    FLOAT CollisionRadius;          // 0x268
-    FLOAT CollisionHeight;          // 0x26c
-};
 
 struct FCheckResult
 {

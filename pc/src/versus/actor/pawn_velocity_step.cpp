@@ -1,5 +1,6 @@
 // pawn_velocity_step.cpp -- APawn::calcVelocity (Versus)
 #include "../game/pawn/pawn_velocity.h"
+#include "controller.h"
 
 // FAKEMATCH: the original uses the members of FVector here. These stand-ins do the same work and make
 // their temporaries in the order that retail's x87 code shows. The names are invented.

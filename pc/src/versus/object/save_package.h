@@ -174,6 +174,9 @@ template <> struct TElementTraits<struct FGenerationInfo> {
 #include "../core/feedback_context.h"
 #include "../core/file_manager.h"
 #include "field.h"
+#include "uclass.h"
+#include "package.h"
+#include "system_object.h"
 
 // UObject::IsIn
 inline UBOOL UObject::IsIn(UObject *SomeOuter) const
@@ -228,13 +231,6 @@ protected:
 template <class TK, class TI> class TMap : public TMapBase<TK, TI> {
 };
 
-struct FPlatformInfo {
-    BYTE unk_0[0x68];
-    INT Platform;
-    TArray<FString> PlatformFiles;
-};
-extern FPlatformInfo *GPlatformInfo;
-
 extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(FGuid *Guid);
 
 // A new identifier.
@@ -245,31 +241,7 @@ inline FGuid appCreateGuid()
     return Result;
 }
 
-class UClass;
-
 extern UObject *GObjTransientPkg;
-
-class UStruct : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UClass : public UStruct {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
-
-class UPackage : public UObject {
-public:
-    INT unk_28;
-    DWORD PackageFlags;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

@@ -16,6 +16,7 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "static_mesh_records.h"
+#include "../net/net_connection.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -214,29 +215,6 @@ public:
     virtual void Slot20(); virtual void Slot21(); virtual void Slot22();
     virtual UBOOL SerializeObject(FArchive &Ar, UClass *Class, UObject *&Obj); // +0x5c
     virtual UBOOL SerializeName(FArchive &Ar, FName &Name);                    // +0x60
-};
-
-class UNetConnection
-{
-public:
-    BYTE unk_0[0xb4];
-    UPackageMap *PackageMap; // +0xb4
-};
-
-class FBitReader : public FArchive
-{
-public:
-    BYTE unk_40[0x50 - 0x40];
-};
-
-class FInBunch : public FBitReader
-{
-public:
-    FInBunch *Next;              // +0x50
-    UNetConnection *Connection;  // +0x54
-
-    virtual FArchive &operator<<(UObject *&Object);
-    virtual FArchive &operator<<(FName &Name);
 };
 
 // RVA 0x14a530

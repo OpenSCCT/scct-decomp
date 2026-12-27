@@ -600,7 +600,7 @@ void USkeletalMeshInstance::GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, 
                     if (bLockRoot & 2) {
                         INT Yaw = unk_1f0.OrthoRotation().Yaw;
                         FRotator Delta(0, unk_250.OrthoRotation().Yaw - Yaw, 0);
-                        if (Motion->NumRootKeys == 0) {
+                        if (Motion->RootTrack.KeyPos.ArrayNum == 0) {
                             if (Chan.bMirror)
                                 Delta.Yaw = -Delta.Yaw;
                         } else if (!Chan.bMirror) {

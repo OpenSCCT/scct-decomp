@@ -8,29 +8,16 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
-
-class AVolume
-{
-public:
-    BYTE     unk_0[0x80];
-    FVector  Location;                  // 0x80
-    BYTE     unk_8c[0xbc - 0x8c];
-    FVector  PrePivot;                  // 0xbc
-    BYTE     unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;                  // 0xe0
-
-    FCoords Coords_ac630() const;       // vtable slot 40
-    FCoords Coords_ac6a0() const;       // vtable slot 41
-};
+#include "volume.h"
 
 // RVA 0xac630
-FCoords AVolume::Coords_ac630() const
+FCoords ABrush::ToLocal() const
 {
     return GMath.UnitCoords / -PrePivot * Rotation / Location;
 }
 
 // RVA 0xac6a0
-FCoords AVolume::Coords_ac6a0() const
+FCoords ABrush::ToWorld() const
 {
     return GMath.UnitCoords * Location / Rotation * -PrePivot;
 }
@@ -61,10 +48,26 @@ inline FCoords FCoords::operator/(const FVector &Point) const { return FCoords(*
 
 void Escape(void *);
 template <class T> void EscapeMember(T M) { Escape(*(void **)&M); }
+#pragma inline_depth(0)
+void Keep_ToWorld(const ABrush *Object)
+{
+    Object->ABrush::ToWorld();
+}
+#pragma inline_depth()
+
+#pragma inline_depth(0)
+void Keep_ToLocal(const ABrush *Object)
+{
+    Object->ABrush::ToLocal();
+}
+#pragma inline_depth()
+
 void Driver_ac630()
 {
     Escape(&GMath);
     EscapeMember((FCoords (FCoords::*)(const FRotator &) const)&FCoords::operator*);
-    EscapeMember(&AVolume::Coords_ac630);
-    EscapeMember(&AVolume::Coords_ac6a0);
+    Escape((void *)&Keep_ToLocal);
+    EscapeMember(&ABrush::ToLocal);
+    Escape((void *)&Keep_ToWorld);
+    EscapeMember(&ABrush::ToWorld);
 }

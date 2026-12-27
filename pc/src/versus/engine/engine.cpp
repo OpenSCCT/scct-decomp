@@ -10,17 +10,9 @@
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
 #include "../sound/audio_subsystem.h"
+#include "../object/uclass.h"
 
 class FOutputDevice;
-class UClass;
-
-class UClass : public UObject
-{
-public:
-    BYTE unk_28[0x104 - 0x28];
-    void (*ClassConstructor)(void *); // 0x104
-};
-
 
 extern UClass UClass_PrivateStaticClass; // UClass::StaticClass()
 // Retail 0x1afe0: SCCT's object loader (neutral parameter names).

@@ -5,22 +5,12 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../actor/actor.h"
+#include "../object/uclass.h"
 
-struct UClass
+class ULevel
 {
-    char unk_0[0x10c];
-    DWORD Period;     // 0x10c
-    DWORD Counter;    // 0x110
-};
-
-struct AActor
-{
-    char unk_0[0x24];
-    UClass *Record; // 0x24
-};
-
-struct ULevel
-{
+public:
     __declspec(noinline) UBOOL IsControllerActor(AActor *Obj);
     __declspec(noinline) UBOOL IsPawnActor(AActor *Obj);
 };
@@ -32,8 +22,8 @@ UBOOL ULevel::IsControllerActor(AActor *Obj)
 {
     if (GPlayerControllerClass)
     {
-        if (Obj->Record != GPlayerControllerClass)
-            return Obj->Record->Counter % GPlayerControllerClass->Period == 0;
+        if (Obj->Class != GPlayerControllerClass)
+            return Obj->Class->PrimeProduct % GPlayerControllerClass->Prime == 0;
         return 1;
     }
     return 0;
@@ -43,8 +33,8 @@ UBOOL ULevel::IsPawnActor(AActor *Obj)
 {
     if (GPawnClass)
     {
-        if (Obj->Record != GPawnClass)
-            return Obj->Record->Counter % GPawnClass->Period == 0;
+        if (Obj->Class != GPawnClass)
+            return Obj->Class->PrimeProduct % GPawnClass->Prime == 0;
         return 1;
     }
     return 0;

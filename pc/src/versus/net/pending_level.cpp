@@ -22,6 +22,7 @@
 #include "../core/array_free.h"
 #include "../core/array_copy.h"
 #include "../core/array_destroy.h"
+#include "net_driver.h"
 
 typedef char *va_list;
 typedef unsigned int size_t;
@@ -126,39 +127,16 @@ void FOutputDevice::Logf(const TCHAR *Fmt, ...)
 class UNetObjectBase
 {
 public:
-    virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual void Vf0c();
-    virtual void Vf10(); virtual void Vf14(); virtual void Vf18(); virtual void Vf1c();
-    virtual void Vf20(); virtual void Vf24(); virtual void Vf28(); virtual void Vf2c();
-    virtual void Vf30(); virtual void Vf34(); virtual void Vf38(); virtual void Vf3c();
-    virtual void Vf40(); virtual void Vf44(); virtual void Vf48(); virtual void Vf4c();
-    virtual void Vf50(); virtual void Vf54(); virtual void Vf58(); virtual void Vf5c();
-    virtual void Vf60(); virtual void Vf64(); virtual void Vf68();
-    virtual void Vf6c();
+    virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void Vf0c();
+    virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();
+    virtual void PostLoad(); virtual void Destroy(); virtual void Serialize(); virtual void IsPendingKill();
+    virtual void GotoState(); virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
+    virtual void PostEditChange(); virtual void CallFunction(); virtual void ScriptConsoleExec(); virtual void Register();
+    virtual void LanguageChange(); virtual void NetDirty(); virtual void ReadInput(); virtual void VirtualSlot23();
+    virtual void LowLevelGetRemoteAddress(); virtual void LowLevelSend(); virtual void InitOut();
+    virtual void SendAck();
     virtual void FlushNet(); // 0x70
     BYTE PadObj[0x24];
-};
-
-class UNetConnection : public UNetObjectBase, public FOutputDevice
-{
-public:
-    BYTE unk_2c[0x6c - 0x2c];
-    INT State;              // 0x6c
-};
-
-class UNetDriver
-{
-public:
-    virtual void Vf00(); virtual void Vf04(); virtual void Vf08(); virtual void Vf0c();
-    virtual void Vf10(); virtual void Vf14(); virtual void Vf18(); virtual void Vf1c();
-    virtual void Vf20(); virtual void Vf24(); virtual void Vf28(); virtual void Vf2c();
-    virtual void Vf30(); virtual void Vf34(); virtual void Vf38(); virtual void Vf3c();
-    virtual void Vf40(); virtual void Vf44(); virtual void Vf48(); virtual void Vf4c();
-    virtual void Vf50(); virtual void Vf54(); virtual void Vf58(); virtual void Vf5c();
-    virtual void Vf60(); virtual void Vf64(); virtual void Vf68();
-    virtual void Vf6c();
-    virtual void Vf70(void *Arg);
-    BYTE unk_4[0x38 - 4];
-    UNetConnection *ServerConnection; // 0x38
 };
 
 // Pending level; layout by offsets (neutral name for the methods).
@@ -171,20 +149,20 @@ public:
     UBOOL bSentJoin;        // 0x140
     BYTE unk_144[0x148 - 0x144];
     FString ConnectionError; // 0x148
-    virtual void Unnamed_caa40(void *Arg);
+    virtual void Unnamed_caa40(FLOAT DeltaTime);
     virtual void SendJoin();
 };
 
 // 0xcaa40
-void UNetPendingLevel::Unnamed_caa40(void *Arg)
+void UNetPendingLevel::Unnamed_caa40(FLOAT DeltaTime)
 {
     INT State = NetDriver->ServerConnection->State;
     if ((State == 1 || State == 4) && _wcsicmp(*ConnectionError, L"") == 0) {
         ConnectionError = L"Connection failed";
         return;
     }
-    NetDriver->Vf70(Arg);
-    NetDriver->Vf6c();
+    NetDriver->TickDispatch(DeltaTime);
+    NetDriver->TickFlush();
 }
 
 // 0xcaac0
@@ -215,8 +193,6 @@ void UnnamedObject_cab00::eventUnnamed_1411(BYTE B)
 // Classes not identified (neutral names, named after their vtables or
 // constructors). The handle-like members carry a 64-bit serial built from a
 // global counter (retail 0x10c96930) and a per-class tag.
-extern FVector *GUnnamedVector_ccacc4;
-extern FVector *GUnnamedVector_ccacc0;
 extern unsigned __int64 GUnnamedSerial_c96930;
 
 class UnnamedHandle_cda60      // vtable 0x10c04898, constructor 0xcda60
@@ -298,7 +274,7 @@ public:
     FVector VecB;               // 0x34
     INT Int40, Int44, Int48, Int4c;
     UnnamedBase_cab30()
-        : VecA(*GUnnamedVector_ccacc4), VecB(*GUnnamedVector_ccacc0),
+        : VecA(GMath_UnitX), VecB(GMath_Zero),
           Int40(0), Int44(0), Int48(0), Int4c(0) {}
     virtual ~UnnamedBase_cab30();
 };

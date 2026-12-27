@@ -11,9 +11,12 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "actor_types.h"
+#include "../core/qword.h"
+#include "../game/pawn/spawns.h"
+#include "controller.h"
+#include "../script/frame.h"
 
 typedef unsigned int UINT;
-typedef unsigned __int64 QWORD;
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -31,11 +34,6 @@ inline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT 
 }
 
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;            // +0x1c
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -48,7 +46,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 #pragma pack(pop)
 
 class UFunction;
-class AActor;
 
 class ULevel
 {
@@ -59,57 +56,28 @@ public:
     UBOOL Ticked;               // +0x3a58
 };
 
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x104 - 0x28];
-    AActor *Owner;              // +0x104
-    BYTE unk_108[0x1a4 - 0x108];
-    ULevel *XLevel;             // +0x1a4
-    BYTE unk_1a8[0x2e8 - 0x1a8];
-    DWORD Bits2E8_0 : 16;       // +0x2e8
-    DWORD bTicked : 1;          // 0x00010000 (+0x2ea bit 0)
-    DWORD Bits2E8_17 : 15;
-
-    virtual UBOOL CheckOwnerUpdated(); // vtable slot 52
-
-    __declspec(noinline) void eventProbe145();
-    __declspec(noinline) void eventProbe14b(INT A);
-    __declspec(noinline) UBOOL eventProbe161(FVector V, INT A);
-    __declspec(noinline) void eventProbe135(FVector V, INT A);
-};
-
-class ASPawnAttaque : public AActor
-{
-public:
-    BYTE unk_2ec[0x38c - 0x2ec];
-    AActor *Controller;         // +0x38c
-
-    virtual UBOOL CheckOwnerUpdated(); // vtable slot 52
-};
-
 // RVA 0x12f660 (LTCG: this in ESI).
-void AActor::eventProbe145()
+__declspec(noinline) void AActor::eventEndedRotation()
 {
     if (IsProbing(NAME_EndedRotation))
         ProcessEvent(FindFunctionChecked(NAME_EndedRotation), 0);
 }
 
 // RVA 0x12f6a0 (LTCG: this in ESI, arg on stack, ret 4).
-void AActor::eventProbe14b(INT A)
+__declspec(noinline) void AActor::eventPostTouch(AActor *A)
 {
     if (IsProbing(NAME_PostTouch))
     {
-        struct { INT A; } Parms;
+        struct { AActor *A; } Parms;
         Parms.A = A;
         ProcessEvent(FindFunctionChecked(NAME_PostTouch), &Parms);
     }
 }
 
 // RVA 0x12f6f0 (LTCG: this in ESI, args on stack, ret 0x10).
-UBOOL AActor::eventProbe161(FVector V, INT A)
+__declspec(noinline) UBOOL AController::eventNotifyHitWall(FVector V, AActor *A)
 {
-    struct AActor_eventProbe161_Parms { FVector V; INT A; UBOOL ReturnValue; } Parms;
+    struct AController_eventNotifyHitWall_Parms { FVector V; AActor *A; UBOOL ReturnValue; } Parms;
     Parms.ReturnValue = 0;
     if (IsProbing(NAME_NotifyHitWall))
     {
@@ -121,11 +89,11 @@ UBOOL AActor::eventProbe161(FVector V, INT A)
 }
 
 // RVA 0x12f760 (LTCG: this in ESI, args on stack, ret 0x10).
-void AActor::eventProbe135(FVector V, INT A)
+__declspec(noinline) void AActor::eventHitWall(FVector V, AActor *A)
 {
     if (IsProbing(NAME_HitWall))
     {
-        struct AActor_eventProbe135_Parms { FVector V; INT A; } Parms;
+        struct AActor_eventHitWall_Parms { FVector V; AActor *A; } Parms;
         Parms.V = V;
         Parms.A = A;
         ProcessEvent(FindFunctionChecked(NAME_HitWall), &Parms);
@@ -147,7 +115,7 @@ UBOOL AActor::CheckOwnerUpdated()
 // Near miss: retail inlines the first new(GMem) (Owner branch) and calls
 // operator new(8, GMem, 1, 8) (0x9e4d0) out-of-line for the second (Controller
 // branch); in a standalone LTCG link VC7.0 inlines both calls.
-UBOOL ASPawnAttaque::CheckOwnerUpdated()
+UBOOL APawn::CheckOwnerUpdated()
 {
     if (Owner && (UBOOL)Owner->bTicked != XLevel->Ticked)
     {
@@ -195,36 +163,44 @@ void Escape(void *);
 
 void Driver_12f660(AActor *A, AActor *B, AActor *C)
 {
-    A->eventProbe145();
-    B->eventProbe145();
-    C->eventProbe145();
+    A->eventEndedRotation();
+    B->eventEndedRotation();
+    C->eventEndedRotation();
 }
 
-void Driver_12f6a0(AActor *A, AActor *B, AActor *C, INT X)
+void Driver_12f6a0(AActor *A, AActor *B, AActor *C, AActor *X)
 {
-    A->eventProbe14b(X);
-    B->eventProbe14b(X + 1);
-    C->eventProbe14b(0);
+    A->eventPostTouch(X);
+    B->eventPostTouch(X + 1);
+    C->eventPostTouch(0);
 }
 
-UBOOL Driver_12f6f0(AActor *A, AActor *B, AActor *C, FVector V, INT X)
+UBOOL Driver_12f6f0(AController *A, AController *B, AController *C, FVector V, AActor *X)
 {
-    return A->eventProbe161(V, X) + B->eventProbe161(V, X + 1) + C->eventProbe161(V, 0);
+    return A->eventNotifyHitWall(V, X) + B->eventNotifyHitWall(V, X + 1) + C->eventNotifyHitWall(V, 0);
 }
 
-void Driver_12f760(AActor *A, AActor *B, AActor *C, FVector V, INT X)
+void Driver_12f760(AActor *A, AActor *B, AActor *C, FVector V, AActor *X)
 {
-    A->eventProbe135(V, X);
-    B->eventProbe135(V, X + 1);
-    C->eventProbe135(V, 0);
+    A->eventHitWall(V, X);
+    B->eventHitWall(V, X + 1);
+    C->eventHitWall(V, 0);
 }
+
+#pragma inline_depth(0)
+void Keep_CheckOwnerUpdated(AActor *Object)
+{
+    Object->AActor::CheckOwnerUpdated();
+}
+#pragma inline_depth()
 
 UBOOL Driver_12f7c0(AActor *A, void *Buf)
 {
     Escape(&GMem);
     Escape(&GMalloc);
     Escape(&FMemStack::UnusedChunks);
-    Escape(new (Buf) AActor());
+    Escape((void *)&Keep_CheckOwnerUpdated);
+    Escape((AActor *)Buf);
     return A->CheckOwnerUpdated();
 }
 
@@ -233,7 +209,8 @@ UBOOL Driver_12f870(AActor *A, void *Buf1, void *Buf2)
     Escape(&GMem);
     Escape(&GMalloc);
     Escape(&FMemStack::UnusedChunks);
-    Escape(new (Buf1) AActor());
+    Escape((void *)&Keep_CheckOwnerUpdated);
+    Escape((AActor *)Buf1);
     Escape(new (Buf2) ASPawnAttaque());
     return A->CheckOwnerUpdated();
 }

@@ -11,6 +11,9 @@
 #include "../object/cache_ids.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../render/raw_streams.h"
+#include "../actor/actor.h"
+#include "../object/system_object.h"
 
 template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
 {
@@ -62,7 +65,6 @@ UnnamedElement_a4780::~UnnamedElement_a4780()
 template void TArray<UnnamedElement_a4780>::Empty(INT);
 
 class FName;
-class AActor;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
@@ -225,32 +227,11 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FByteArray &A)
     return Ar;
 }
 
-// Global object read here (retail 0x10c946cc); type not recovered.
-struct FUnnamedSettings_90b00
-{
-    char unk_0[0x80];
-    INT Field80;                    // 0x80
-};
-extern FUnnamedSettings_90b00 *GUnnamedSettings_90b00;
-
 inline UBOOL UnnamedSettingsActive()
 {
-    INT Mode = GUnnamedSettings_90b00->Field80;
+    INT Mode = GSys->PackagePlatform;
     return Mode == 1 || Mode == 2 || Mode == 3;
 }
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x174 - 0x28];
-    FLOAT Field174;                 // 0x174
-    FLOAT Field178;                 // 0x178
-    char unk_17c[0x2d2 - 0x17c];
-    BYTE Field2d2;                  // 0x2d2
-    char unk_2d3[0x2e8 - 0x2d3];
-    DWORD Flags2e8;                 // 0x2e8
-    DWORD Flags2ec;                 // 0x2ec
-};
 
 struct UnnamedStruct_cd0f0
 {
@@ -265,9 +246,9 @@ FArchive &operator<<(FArchive &Ar, UnnamedStruct_cd0f0 &S)
 {
     AActor *Saved = S.Actor;
     if (Ar.IsSaving() && UnnamedSettingsActive() && Saved
-        && !(Saved->Flags2ec & 0x800000) && !(Saved->Flags2e8 & 0x20000)
-        && Saved->Field2d2 != 0x16
-        && (Saved->Field174 == 0.f || Saved->Field178 == 0.f))
+        && !Saved->bApplyToInGameLighting && !Saved->bDynamicLight
+        && Saved->LightEffect != 0x16
+        && (Saved->HeatRadius == 0.f || Saved->HeatIntensity == 0.f))
         S.Actor = 0;
     Ar << *(UObject **)&S.Actor << S.Bytes << S.Value;
     if (Ar.IsSaving() && UnnamedSettingsActive())
@@ -339,8 +320,6 @@ void UnnamedLazyRecords_cd3e0::Load()
     }
 }
 
-typedef unsigned __int64 QWORD;
-
 // Render resources carry a cache id made from a running counter and a type
 // byte (retail counter at 0x10c96930).
 inline QWORD MakeCacheID(BYTE Type)
@@ -378,13 +357,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FVertexArray_cda60 &A)
 
 // Array of 16-bit indices. The destructor (RVA 0xc4e0) lives outside the
 // LTCG set; the serializer is at RVA 0x99710 (body stands in).
-class FIndexArray : public FArray
-{
-public:
-    ~FIndexArray();
-    friend FArchive &operator<<(FArchive &Ar, FIndexArray &A);
-};
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, FIndexArray &A)
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(_WORD), A.ArrayMax * sizeof(_WORD));
     Ar << AR_INDEX(A.ArrayNum);
@@ -407,7 +380,7 @@ public:
     __declspec(noinline) FUnnamedVertexStream_cda60()
     {
         Vertices.Data = 0; Vertices.ArrayNum = 0; Vertices.ArrayMax = 0;
-        CacheId = MakeCacheID(0xe1);
+        CacheId = MakeCacheID(CID_RenderVertices);
         Revision = 0;
     }
     virtual void Unused0();
@@ -418,24 +391,17 @@ public:
 };
 
 // Index buffer resource; constructor at RVA 0x1126e0 (not part of this item).
-class FRawIndexBuffer
+
+__declspec(noinline) FRawIndexBuffer::FRawIndexBuffer()
 {
-public:
-    FIndexArray Indices;            // 0x04
-    QWORD CacheId;                  // 0x10
-    INT Revision;                   // 0x18
-    __declspec(noinline) FRawIndexBuffer()
-    {
-        Indices.Data = 0; Indices.ArrayNum = 0; Indices.ArrayMax = 0;
-        CacheId = MakeCacheID(0xe2);
-        Revision = 0;
-    }
-    virtual void Unused0();
-    friend FArchive &operator<<(FArchive &Ar, FRawIndexBuffer &I)
-    {
-        return Ar << I.Indices << I.Revision;
-    }
-};
+    CacheId = MakeCacheID(CID_RenderIndices);
+    Revision = 0;
+}
+
+inline FArchive &operator<<(FArchive &Ar, FRawIndexBuffer &I)
+{
+    return Ar << I.Indices << I.Revision;
+}
 
 #pragma pack(pop)
 
@@ -510,7 +476,7 @@ void Driver_ccf80(FArchive *Ar, UnnamedStruct_ccf80 *S)
 }
 void Driver_cd0f0(FArchive *Ar, UnnamedStruct_cd0f0 *S)
 {
-    Escape(&GUnnamedSettings_90b00);
+    Escape(&GSys);
     Escape(&(*Ar << *S));
 }
 // Retail callers outside the LTCG set keep 0xcd3e0 a plain thiscall; taking

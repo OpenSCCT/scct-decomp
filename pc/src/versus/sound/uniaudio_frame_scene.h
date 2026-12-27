@@ -21,8 +21,18 @@
 #include "sound.h"
 #include "../math/core_math.h"
 #include "audio_subsystem.h"
+#include "../object/uclass.h"
+#include "../core/simple_array_remove.h"
+#include "../core/simple_array_add.h"
 
 extern "C" double sqrt(double X);
+
+// FAKEMATCH: the original is the plain inline destructor of TSArray. The link expands it in
+// UUNIAudioSubsystem::Update (0x205260) only with this keyword.
+template <> __forceinline TSArray<FSoundRequest>::~TSArray()
+{
+    FSArray::Remove(0, ArrayNum, sizeof(FSoundRequest));
+}
 
 inline FLOAT SquareRoot(FLOAT Value) { return (FLOAT)sqrt(Value); }
 
@@ -65,93 +75,6 @@ class FArchive;
 class UI3DL2Listener;
 class FSceneNode;
 struct FListenerProperties;
-
-extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
-
-inline void MoveMemory(void *Dest, const void *Src, INT Count) { memmove(Dest, Src, Count); }
-
-// An array without a capacity field; FSArray is the name its allocation tag gives.
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    FSArray() : Data(0), ArrayNum(0) {}
-    ~FSArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize)      // RVA 0x11aa0
-    {
-        if (Count) {
-            MoveMemory((BYTE *)Data + Index * ElementSize,
-                    (BYTE *)Data + (Index + Count) * ElementSize,
-                    (ArrayNum - Index - Count) * ElementSize);
-            ArrayNum -= Count;
-            if (ArrayNum == 0) {
-                GMalloc->Free(Data);
-                Data = 0;
-            } else {
-                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-            }
-        }
-    }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (!Data)
-            Data = ArrayNum * ElementSize > 0
-                ? GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add") : 0;
-        else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-        return Index;
-    }
-    INT AddZeroed(INT ElementSize, INT Count);    // RVA 0x53e20
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-    }
-};
-
-template<class T> class TSArray : public FSArray {
-public:
-    // FAKEMATCH: the original is a plain inline destructor. The link expands it in
-    // UUNIAudioSubsystem::Update (0x205260) only with this keyword.
-    __forceinline ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1)
-    {
-        return FSArray::Add(Count, sizeof(T));
-    }
-    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index)
-    {
-        memmove(&(*this)(Index), &(*this)(Index + 1), (ArrayNum - Index - 1) * sizeof(T));
-        if (--ArrayNum == 0) {
-            GMalloc->Free(Data);
-            Data = 0;
-        } else {
-            Data = GMalloc->Realloc(Data, ArrayNum * sizeof(T), L"FSArray");
-        }
-    }
-};
-
-// A class: the test for a base class divides the product of the bases' prime numbers.
-class UClass : public UObject {
-public:
-    BYTE  unk_28[0xe4];
-    DWORD Prime;                        // +0x10c, invented name
-    DWORD PrimeProduct;                 // +0x110, invented name
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

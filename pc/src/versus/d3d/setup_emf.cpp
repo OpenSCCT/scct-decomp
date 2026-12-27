@@ -97,7 +97,7 @@ void FD3DSetup68::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT 
     if (!Pass->Stages[0].Texture) {
         Pass->Stages[0].ColorOp = D3DTOP_SELECTARG1;
         Pass->Stages[0].Texture = RI->CacheTexture(
-            RI->LockedViewport->Actor->Level->DefaultTexture->Get(RI->LockedViewport->CurrentTime,
+            RI->LockedViewport->Actor->Level->pWhiteDotTexture->Get(RI->LockedViewport->CurrentTime,
             RI->LockedViewport)->GetRenderInterface());
     }
     if (NumPasses) {
@@ -193,7 +193,7 @@ void FD3DSetup70::SetMaterial(FD3DRenderInterface *RI, UMaterial *Material, INT 
     if (!Pass->Stages[0].Texture) {
         Pass->Stages[0].ColorOp = D3DTOP_SELECTARG1;
         Pass->Stages[0].Texture = RI->CacheTexture(
-            RI->LockedViewport->Actor->Level->DefaultTexture->Get(RI->LockedViewport->CurrentTime,
+            RI->LockedViewport->Actor->Level->pWhiteDotTexture->Get(RI->LockedViewport->CurrentTime,
             RI->LockedViewport)->GetRenderInterface());
     }
     if (NumPasses) {

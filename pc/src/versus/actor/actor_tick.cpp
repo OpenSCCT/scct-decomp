@@ -13,15 +13,11 @@
 #include "../math/core_math.h"
 #include "actor_types.h"
 #include "net_role.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    BYTE  unk_00[0x1c];
-    QWORD ProbeMask; // 0x1c
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -50,7 +46,6 @@ enum ENetMode
 };
 
 class UFunction;
-class UClass;
 class UMesh;
 class ULevel;
 class ALevelInfo;
@@ -58,8 +53,6 @@ class AActor;
 class AController;
 class APlayerController;
 class APawn;
-
-class UClass : public UField {};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

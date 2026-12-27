@@ -8,6 +8,7 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "primitive.h"
+#include "../object/uclass.h"
 
 #define MAXWORD 0xffff
 
@@ -27,23 +28,14 @@ inline FRange::FRange(FLOAT A, FLOAT B) : Min(::Min(A, B)), Max(::Max(A, B)) {}
 
 inline FLOAT FRange::GetRand() const { return Max + (Min - Max) * appFrand(); }
 
-class UClass;
 class AActor;
 class APawn;
 class ULevel;
 
-class UStruct {
-public:
-    BYTE     unk_00[0x28];
-    UStruct *SuperField;                // 0x28
-};
-
-class UClass : public UStruct {};
-
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (const UStruct *C = Class; C; C = C->SuperField)
+    for (const UStruct *C = Class; C; C = C->GetSuperStruct())
         if (C == (const UStruct *)SomeBase)
             return 1;
     return 0;

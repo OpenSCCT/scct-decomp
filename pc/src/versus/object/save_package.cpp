@@ -48,9 +48,9 @@ UBOOL UObject::SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags,
     ULinkerSave *Linker = 0;
     try {
         if (appStrstr(Filename, L".sdc") || appStrstr(Filename, L"-i.utc"))
-            Linker = new(GObjTransientPkg) ULinkerSave(InOuter, TempFilename, 1);
+            Linker = new(UObject::GObjTransientPkg) ULinkerSave(InOuter, TempFilename, 1);
         else
-            Linker = new(GObjTransientPkg) ULinkerSave(InOuter, TempFilename, 0);
+            Linker = new(UObject::GObjTransientPkg) ULinkerSave(InOuter, TempFilename, 0);
 
         {
             for (FObjectWalker It; It; ++It) {
@@ -59,7 +59,7 @@ UBOOL UObject::SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags,
                     It->Serialize(ImportAr);
                     UObject *Class = It->GetClass();
                     ImportAr << Class;
-                    if (It->IsIn(GObjTransientPkg))
+                    if (It->IsIn(UObject::GObjTransientPkg))
                         EditorWarning(L"Transient object imported: %s", It->GetFullName());
                 }
             }
@@ -245,9 +245,9 @@ UBOOL UObject::SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags,
     if (Success) {
         TCHAR Path[256 - 6];
         INT Index;
-        if (GPlatformInfo->PlatformFiles.FindItem(Filename, Index)
-            && GPlatformInfo->Platform > 0) {
-            switch (GPlatformInfo->Platform) {
+        if (GSys->SpecificPackage.FindItem(Filename, Index)
+            && GSys->Platform > 0) {
+            switch (GSys->Platform) {
             case 1:
                 appStrcpy(Path, L"PSX2");
                 break;

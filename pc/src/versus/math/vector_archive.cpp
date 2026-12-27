@@ -4,9 +4,8 @@
 // The element types are not identified; each is described by what its serializer reads.
 #include "../object/object_construction.h"
 #include "../core/archive.h"
-#include "vector_pair.h"
+#include "core_math.h"
 
-       // operator<<
 inline FArchive &operator<<(FArchive &Ar, FVector &V)
 {
     return Ar << V.X << V.Y << V.Z;
@@ -77,7 +76,6 @@ struct FObjectVector {
 
 #include "../core/pos_norm_tex_vertex.h"
 
-// operator<<(FArchive &, FPosNormTexVertex &)
 FArchive &operator<<(FArchive &Ar, FPosNormTexVertex &V)
 {
     Ar << V.Position.X << V.Position.Y << V.Position.Z;
@@ -90,14 +88,12 @@ struct FElement_1c { BYTE unk_0[0x1c]; };
 
 template FArchive &operator<<(FArchive &Ar, TArchiveArray<FCoordinatePair> &Array);
 template FArchive &operator<<(FArchive &Ar, TArchiveArray<FObjectVector> &Array);
-template FArchive &operator<<(FArchive &Ar, TArchiveArray<FUnnamedPair_860d0> &Array);
 
 // Scaffolding for the link, not part of the units.
 FArchive &Driver_VectorArrays(FArchive &Ar, char *Object, const FElement_1c &Item)
 {
     FArchive &Result = Ar << *(TArchiveArray<FCoordinatePair> *)Object
-                          << *(TArchiveArray<FObjectVector> *)(Object + 0x20)
-                          << *(TArchiveArray<FUnnamedPair_860d0> *)(Object + 0x40);
+                          << *(TArchiveArray<FObjectVector> *)(Object + 0x20);
     ((TArchiveArray<FElement_1c> *)(Object + 0x60))->AddItem(Item);
     for (INT i = 0; i < 4; i++)
         Result << ((FPosNormTexVertex *)(Object + 0x80))[i];

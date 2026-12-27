@@ -21,10 +21,10 @@
 #include "../level/primitive.h"
 #include "lod_mesh_records.h"
 #include "../materials/material.h"
+#include "../render/raw_streams.h"
+#include "../math/identity_matrix.h"
 
 typedef unsigned int size_t;
-
-typedef unsigned __int64 QWORD;
 
 template <class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -39,8 +39,6 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
     return &Array(Index);
 }
 
-extern FMatrix GIdentityMatrix;
-
 struct FScaleMatrix : public FMatrix {
     FScaleMatrix(const FVector &Scale);                     // 0x81910
 };
@@ -53,21 +51,19 @@ struct FStreamVertex {
     FLOAT V;
 };
 
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
-class FIndexBuffer {
-public:
-    virtual void VirtualSlot0();
-};
-
 // A list of vertices with a cache identifier.
 class FMeshVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     FMeshVertexStream();
-    virtual void VirtualSlot0();
 
     INT unk_4;
     TArray<FStreamVertex> Vertices;
@@ -76,17 +72,6 @@ public:
     INT unk_20;
     INT unk_24;
     INT unk_28;
-};
-
-// A list of 16-bit indices with a cache identifier.
-class FRawIndexBuffer : public FIndexBuffer {
-public:
-    FRawIndexBuffer();
-    virtual void VirtualSlot0();
-
-    TArray<_WORD> Indices;
-    unsigned __int64 CacheId;
-    INT Revision;
 };
 
 // A run of triangles drawn with one material.

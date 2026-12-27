@@ -7,9 +7,9 @@
 // FAKEMATCH: stands for retail's constructor at 0x10c960, which also builds the packet buffers and
 // the channel lists. The assembly of appMemzero keeps every argument on the stack, as there.
 __declspec(noinline) UNetConnection::UNetConnection(UNetDriver *InDriver, const FURL &InURL)
-    : State(USOCK_Invalid), URL(InURL)
+    : State(USOCK_Invalid), URL(InURL), Out(0), SendBunchHeader(64)
 {
-    *(UNetDriver **)&unk_30[0x38] = InDriver;
+    Driver = InDriver;
     MaxPacket = 0;
-    appMemzero(&unk_c8[0xef0 - 0xc8], 0x7fc);
+    appMemzero(Channels, sizeof(Channels));
 }

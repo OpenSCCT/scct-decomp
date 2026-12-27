@@ -40,7 +40,7 @@ __declspec(noinline) FDynamicActor::FDynamicActor(AActor *InActor)
 }
 
 // FAKEMATCH: the original is the rebuild of a stale render record, 0x90e60
-__declspec(noinline) void AActor::RebuildRenderData()
+__declspec(noinline) void AActor::UpdateRenderData()
 {
     INT Local[20];
     if (RenderRevision & 0x8000)
@@ -61,7 +61,7 @@ __declspec(noinline) FDynamicActor *AActor::GetActorRenderData()
     if (!ActorRenderData)
         ActorRenderData = new(L"new") FDynamicActor(this);
     if (ActorRenderData->Revision != RenderRevision)
-        RebuildRenderData();
+        UpdateRenderData();
     return ActorRenderData;
 }
 
@@ -69,7 +69,7 @@ __declspec(noinline) FDynamicActor *AActor::GetActorRenderData()
 __declspec(noinline)
 FStaticMeshBatchVertexStream::FStaticMeshBatchVertexStream(UMaterial *InMaterial)
 {
-    CacheId = MakeCacheID(CID_RenderData);
+    CacheId = MakeCacheID(CID_RenderVertices);
     Size = 0;
     BYTE RequiredUVs = InMaterial->RequiredUVStreams();
     BYTE Mask = 0xff;

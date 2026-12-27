@@ -4,6 +4,9 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "actor.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
 {
@@ -14,29 +17,17 @@ inline FRotator MakeRotator(INT Pitch, INT Yaw, INT Roll)
     return R;
 }
 
-struct FFrame {
-    BYTE unk_0[0xc];
-    BYTE *Code;
-};
-
 #define P_FINISH Stack.Code++
-
-class UClass {
-public:
-    BYTE unk_0[0x28];
-    UClass *SuperField;
-};
 
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;
 }
 
-class AActor;
 class UMeshInstance;
 
 class UMesh : public UObject {
@@ -112,16 +103,6 @@ __declspec(noinline) FRotator USkeletalMeshInstance::GetRootRotationDelta()
     }
     return MakeRotator(0, Delta, 0);
 }
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x1bc - 0x28];
-    UMesh *Mesh;
-    BYTE unk_1c0[0x1d4 - 0x1c0];
-    UMeshInstance *MeshInstance;
-
-    void execGetRootRotationDelta(FFrame &Stack, void *const Result);
-};
 
 // AActor::execGetRootRotationDelta (RVA 0x124230)
 void AActor::execGetRootRotationDelta(FFrame &Stack, void *const Result)

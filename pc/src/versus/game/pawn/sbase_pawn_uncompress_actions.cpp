@@ -7,14 +7,11 @@
 #include "../../../unreal_types.h"
 #include "../../object/property_globals.h"
 #include "../../object/object.h"
+#include "../../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 class UProperty;
-struct FFrame;
 
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
 // the property the last variable expression addressed
 
 // Six 9-bit action values and a 3-bit value in two words. The structure and member names are
@@ -34,19 +31,6 @@ public:
     void UnCompressActions(INT Low, INT High, INT &ActionA, INT &ActionB, INT &ActionC,
                            INT &ActionD, INT &ActionE, INT &ActionF, BYTE &Extra);
     void execUnCompressActions(FFrame &Stack, RESULT_DECL);
-};
-
-struct FFrame {
-    void *VfTable;
-    void *Node;                 // +0x04
-    UObject *Object;            // +0x08
-    BYTE *Code;                 // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
 };
 
 #define P_GET_INT(Var) INT Var = 0; Stack.Step(Stack.Object, &Var)

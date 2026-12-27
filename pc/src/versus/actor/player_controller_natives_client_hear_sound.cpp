@@ -8,34 +8,16 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../sound/audio_subsystem.h"
+#include "controller.h"
+#include "../script/frame.h"
 
 #define NULL 0
 
 class __single_inheritance UObject;
-class AActor;
-class APlayerController;
 class USound;
 class UViewport;
 class ULevel;
 class UEngine;
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    inline void Step(UObject *Context, void *const Result);
-};
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];   // 0x10c819d8
-
-inline void FFrame::Step(UObject *Context, void *const Result)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
 
 #define P_GET_OBJECT(cls, var) cls *var = NULL; Stack.Step(Stack.Object, &var);
 #define P_GET_ACTOR(var)       P_GET_OBJECT(AActor, var)
@@ -64,86 +46,6 @@ class ULevel
 public:
     BYTE unk_0[0xf0];
     UEngine *Engine;                                                         // +0xf0
-};
-
-class AActor : public UObject
-{
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
-    virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
-    virtual void VirtualSlot78();
-    BYTE unk_28[0x104 - 0x28];
-    AActor *Owner;                                                           // +0x104
-    BYTE unk_108[0x1a4 - 0x108];
-    ULevel *XLevel;                                                          // +0x1a4
-    BYTE unk_1a8[0x2e8 - 0x1a8];
-    DWORD Bits2e8_0 : 15;                                                    // +0x2e8
-    DWORD bDeleteMe : 1;                                                     // +0x2e8 bit 15
-    DWORD Bits2e8_16 : 16;
-
-    UBOOL IsOwnedBy(const AActor *TestOwner) const;
-};
-
-class APlayerController : public AActor
-{
-public:
-    virtual AActor *GetViewTarget();                                         // +0x13c
-    virtual UBOOL IsLocalPlayerController();                                 // +0x140
-    void execClientHearSound(FFrame &Stack, void *const Result);
 };
 
 // Global default sound radius (0x10c71b00).

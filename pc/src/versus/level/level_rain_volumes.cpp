@@ -1,4 +1,5 @@
 // level_rain_volumes.cpp -- whether a point of the level is in the rain
+
 #include "../collision/level_collision_layout.h"
 
 // The shape rain falls in. Only what this file calls.
@@ -37,4 +38,17 @@ bool ULevelRain::IsRainingAt(const FVector &Point)
         if (RainVolumes(i) && ((UERainPrimitive *)RainVolumes(i)->GetPrimitive())->PointInside(Point))
             return true;
     return false;
+}
+
+UBOOL TestPoint(const FVector &Point);
+UBOOL TestBounds(UERainPrimitive *Primitive);
+
+// FAKEMATCH: the original is UERainPrimitive::PointInside, 0x104ba0; this body only touches the two
+// arguments as often as the original does
+__declspec(noinline) bool UERainPrimitive::PointInside(const FVector &Point)
+{
+    TestPoint(Point);
+    TestPoint(Point);
+    TestBounds(this);
+    return TestBounds(this) ? true : false;
 }

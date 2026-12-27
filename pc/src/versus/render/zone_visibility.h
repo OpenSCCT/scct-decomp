@@ -4,8 +4,8 @@
 #include "frustum_query.h"
 #include "scene_list.h"
 
-class FBox;
-class FSphere;
+struct FBox;
+struct FSphere;
 
 struct FZoneVisibility {
     TList<FConvexVolume *> *Portals;

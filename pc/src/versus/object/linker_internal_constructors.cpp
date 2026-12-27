@@ -2,6 +2,8 @@
 //
 // Each class registers such a function; the engine calls it through a pointer with the memory it
 // has allocated for the object.
+#include "uclass.h"
+
 enum EInternal { EC_Internal };
 inline void *operator new(unsigned int, EInternal *Memory) { return Memory; }
 
@@ -16,12 +18,6 @@ public:
 class ULinkerSave {
 public:
     ULinkerSave();
-    static void InternalConstructor(void *Memory);
-};
-
-class UClass {
-public:
-    UClass();
     static void InternalConstructor(void *Memory);
 };
 
@@ -40,7 +36,7 @@ void ULinkerSave::InternalConstructor(void *Memory)
 // UClass::InternalConstructor
 void UClass::InternalConstructor(void *Memory)
 {
-    new((EInternal *)Memory) UClass;
+    ::new((EInternal *)Memory) UClass;
 }
 
 // Scaffolding for the link, not part of the units: the registrations keep the functions' addresses.

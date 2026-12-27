@@ -8,6 +8,7 @@
 #include "property_core.h"
 #include "../core/archive_bytes.h"
 #include "../core/app_memzero.h"
+#include "property_types.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 
@@ -19,33 +20,6 @@ class UPackageMap : public UObject {
 public:
     virtual void VirtualSlot22();
     virtual UBOOL SerializeObject(FArchive &Ar, UClass *Class, UObject *&Object);
-};
-
-class UBoolProperty : public UProperty {
-public:
-    DWORD BitMask;
-    virtual UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
-};
-
-class UObjectProperty : public UProperty {
-public:
-    UClass *PropertyClass;
-    virtual UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
-};
-
-class UFixedArrayProperty : public UProperty {
-public:
-    UProperty *Inner;
-    INT Count;
-    virtual const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;
-};
-
-class UArrayProperty : public UProperty {
-public:
-    UProperty *Inner;
-    virtual UBOOL Identical(const void *A, const void *B) const;
-    virtual void ExportTextItem(TCHAR *Text, BYTE *Value, BYTE *Default, INT PortFlags) const;
-    virtual const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;
 };
 
 #endif

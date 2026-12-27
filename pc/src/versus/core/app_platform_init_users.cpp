@@ -1,7 +1,7 @@
 // app_platform_init_users.cpp -- ordinary callers of the start-up helpers, as context
 //
-// Compiled without /GL. Retail has such callers too, and one is enough to hold each helper to its
-// ordinary convention when everything else is generated at link time.
+// Retail has such callers too, and one is enough to hold each helper to its ordinary convention
+// when everything else is generated at link time.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "name.h"

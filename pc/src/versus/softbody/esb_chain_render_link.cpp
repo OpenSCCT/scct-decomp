@@ -6,6 +6,9 @@
 #include "../core/name.h"
 #include "../object/cache_ids.h"
 #include "../core/output_device.h"
+#include "../materials/solid_color_texture.h"
+#include "../materials/solid_color_texture_construct.h"
+#include "../object/uclass.h"
 
 // 0x1116c0. This body and the two below follow render/line_batcher.cpp.
 __declspec(noinline) FLineBatcher::FLineBatcher(FRenderInterface *InRI, UBOOL InZTest)
@@ -22,34 +25,6 @@ inline void *operator new(unsigned int, EWhere *Where) { return Where; }
 // Engine objects used by Flush.
 // FSolidColorTexture (0x1129b0, same unit): vtable 0x10c03738, +4 Color,
 // +8 Revision, +0xc CacheId.
-class FBaseTexture
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06();
-    virtual INT GetWidth();      // 0x1c
-    virtual INT GetHeight();     // 0x20
-    virtual void V09(); virtual void V10();
-    virtual BYTE GetFormat();    // 0x2c
-    virtual BYTE GetUClamp();    // 0x30
-    virtual BYTE GetVClamp();    // 0x34
-};
-class FSolidColorTexture : public FBaseTexture
-{
-public:
-    FColor Color;
-    INT Revision;
-    QWORD CacheId;
-    FSolidColorTexture(FColor InColor) : Color(InColor), Revision(1)
-    {
-        CacheId = GCacheIdCounter++ * 256 + 0xe0;
-    }
-};
-class UClass {
-public:
-    BYTE unk_00[0x104];
-    void (*ClassConstructor)(void *);
-};
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;   // 0x10cc2a30
 extern UClass UFinalBlend_PrivateStaticClass;            // 0x10cc4470
 UObject *StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD SetFlags,

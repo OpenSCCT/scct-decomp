@@ -4,8 +4,8 @@
 
 FLOAT SegmentSegmentDist(const FVector &P0, const FVector &P1, const FVector &Q0,
                          const FVector &Q1);                // 0x524f0
-UBOOL SegmentHitsCylinder_53930(const FVector &Start, const FVector &End, const FVector &CylEnd,
-                                const FVector &CylStart, FLOAT Radius, FLOAT &Time);
+UBOOL SegmentCapsuleCheck(const FVector &Start, const FVector &End, const FVector &CapsuleEnd,
+                          const FVector &CapsuleStart, FLOAT Radius, FLOAT &Time);
 void ClosestPointOnSegment(FVector &OutClosest, const FVector &Point, const FVector &Start,
                            const FVector &End);             // 0x52b10
 FLOAT PointSegmentDist(const FVector &Point, const FVector &Start, const FVector &End); // 0x52270
@@ -53,8 +53,8 @@ UBOOL USkeletalMesh::LineCheck(FCheckResult &Result, AActor *Owner, const FVecto
             FVector &CapsuleEnd = Instance->CollisionPoints(Capsule.EndPoint);
             FLOAT Time;
             if (SegmentSegmentDist(Start, End, CapsuleStart, CapsuleEnd) < Capsule.Radius
-                && SegmentHitsCylinder_53930(Start, End, CapsuleEnd, CapsuleStart, Capsule.Radius,
-                                             Time)
+                && SegmentCapsuleCheck(Start, End, CapsuleEnd, CapsuleStart, Capsule.Radius,
+                                       Time)
                 && (HitPriority < Capsule.Priority
                     || (HitPriority == Capsule.Priority && Time < HitTime))) {
                 HitTime = Time;

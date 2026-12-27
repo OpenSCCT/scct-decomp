@@ -5,27 +5,11 @@
 #include "../core/unknown.h"
 #include "../core/output_device.h"
 #include "../object/object.h"
+#include "actor.h"
+#include "../script/frame.h"
 
 struct FGuid;
-struct FFrame;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    class UStruct *Node;
-    UObject       *Object;
-    BYTE          *Code;
-    BYTE          *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_INT(Var) INT Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
@@ -72,11 +56,6 @@ public:
 };
 
 extern FScriptEventHost *GScriptEventHost;
-
-class AActor : public UObject {
-public:
-    void execOnScriptEvent(FFrame &Stack, RESULT_DECL);
-};
 
 // AActor::execOnScriptEvent (RVA 0x126570)
 void AActor::execOnScriptEvent(FFrame &Stack, RESULT_DECL)

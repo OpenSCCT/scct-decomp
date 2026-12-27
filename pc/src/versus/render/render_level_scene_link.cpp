@@ -10,12 +10,12 @@ INT Sink(INT A, INT B, INT C, INT D);
 // it does not build to retail's bytes in this link.
 FCanvasUtil::FCanvasUtil(FRenderTarget *Target, FRenderInterface *InRI)
 {
-    CacheId = MakeCacheID(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
     PrimitiveType = 4;
     Material = 0;
     NumPrimitives = 0;
     Vertices.FArray::Empty(sizeof(FCanvasVertex), 1362);
-    Init(InRI, (FLOAT)Target->GetWidth(), (FLOAT)Target->GetHeight());
+    SetTransforms(InRI, (FLOAT)Target->GetWidth(), (FLOAT)Target->GetHeight());
 }
 
 #pragma auto_inline(off)
@@ -71,7 +71,6 @@ __declspec(noinline) UBOOL CanActorReceiveLight(AActor *Actor, AActor *LightActo
     return Actor->GlassEffect == 0;
 }
 
-extern FVector *GAmbientLight;
 
 // FCanvasUtil::Flush, 0x111c60
 void FCanvasUtil::Flush()
@@ -83,7 +82,7 @@ void FCanvasUtil::Flush()
         RI->SetTransform(1, GIdentityMatrix);
         RI->SetTransform(2, ScreenToClip);
         INT FirstVertex = RI->SetDynamicStream(0, this);
-        RI->SetLight(0, 1, 0, 0, FPlane(*GAmbientLight, 0));
+        RI->SetLight(0, 1, 0, 0, FPlane(GMath_Zero, 0));
         RI->SetMaterial(Material, 0);
         RI->Slot5c(0, 0);
         RI->SetCullMode(2);

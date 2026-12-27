@@ -10,29 +10,10 @@ class UPackageMap;
 
 #include "../core/name_table.h"
 #include "object.h"
-
-struct FScriptDelegate
-{
-    UObject *Object;
-    FName FunctionName;
-};
+#include "../script/script_delegate.h"
+#include "property_types.h"
 
 int appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-
-class UDelegateProperty
-{
-public:
-    virtual ~UDelegateProperty();
-    BYTE unk_4[0x30 - 4];
-    SWORD ArrayDim;      // 0x30
-    SWORD ElementSize;   // 0x32
-
-    void CleanupDestroyed(BYTE *Data);
-    UBOOL Identical(const void *A, const void *B) const;
-    void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const;
-    UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
-    void ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *DefaultValue, INT PortFlags) const;
-};
 
 void UDelegateProperty::CleanupDestroyed(BYTE *Data)
 {

@@ -7,13 +7,9 @@
 #define VERSUS_D3D_MATERIAL_STATE_H
 
 #include "../lib/directx/d3d8_device.h"
+#include "../materials/texture_format.h"
 
 
-
-enum ETexClampMode {
-    TC_Wrap,
-    TC_Clamp
-};
 
 enum EFillMode {
     FM_Wireframe,

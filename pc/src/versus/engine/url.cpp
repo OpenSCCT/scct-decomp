@@ -8,6 +8,8 @@
 #include "../core/containers.h"
 #include "url.h"
 #include "../core/string_compare.h"
+#include "url_layout.h"
+#include "../core/array_new.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
@@ -149,8 +151,6 @@ void Escape(void *);
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
-inline INT appStricmp(const TCHAR *S1, const TCHAR *S2) { return _wcsicmp(S1, S2); }
-
 // FURL::IsInternal
 UBOOL FURL::IsInternal() const
 {
@@ -163,7 +163,45 @@ UBOOL FURL::IsLocalInternal() const
     return IsInternal() && Host.Len() == 0;
 }
 
+// FArray::Add and the text assignment stand here with their own bodies: link-time code
+// generation expands the first and passes the second its operands in registers.
+
+// FArray::Add, the function of the unit at 0x44e0
+INT FArray::Add(INT Count, INT ElementSize)
+{
+    INT Index = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (Data == 0)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+    }
+    return Index;
+}
+
+// FURL::AddOption, 0x134440
+void FURL::AddOption(const TCHAR *Str)
+{
+    INT Match = wcschr(Str, '=') ? wcschr(Str, '=') + 1 - Str : appStrlen(Str) + 1;
+    INT i;
+    for (i = 0; i < Op.Num(); i++) {
+        if (_wcsnicmp(*Op(i), Str, Match) == 0)
+            break;
+    }
+    if (i == Op.Num())
+        new (Op) FString(Str);
+    else
+        Op(i) = Str;
+}
+
 // Scaffolding for the link, not part of the units.
+void Driver_134440(FURL *URL, const TCHAR *Text)
+{
+    Escape(&GMalloc);
+    URL->AddOption(Text);
+}
+
 void Driver_1331f0(FString *S, const TCHAR *T)
 {
     Escape(&GConfig);

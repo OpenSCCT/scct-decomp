@@ -26,18 +26,11 @@
 
 #include "../core/name_table.h"
 #include "../object/object.h"
+#include "../object/uclass.h"
 
 class FOutputDevice;
-class UClass;
 
 FArchive &operator<<(FArchive &Ar, TArray<UObject *> &A);   // RVA 0xf85a0
-
-class UClass : public UObject
-{
-public:
-    DWORD unk_28[(0x104 - 0x28) / 4];
-    void (*ClassConstructor)(void *);       // +0x104
-};
 
 // Versus object iterator: the array pointer and the current index.
 class FObjectIterator

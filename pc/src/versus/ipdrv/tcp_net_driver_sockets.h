@@ -7,6 +7,7 @@
 #include "../core/core_globals.h"
 #include "../core/output_device.h"
 #include "../engine/url.h"
+#include "tcp_net_classes.h"
 
 enum { SPARE_SOCKET_COUNT = 3 };
 
@@ -19,19 +20,3 @@ const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
 void Escape(void *);
 
 class FNetworkNotify;
-
-class UNetDriver : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-
-    BYTE unk_28[0x4fc];
-};
-
-class UTcpNetDriver : public UNetDriver {
-public:
-    SOCKET Socket;                  // +0x524
-    INT    SpareSocket;             // +0x528: an index into GSpareSockets, or -1
-
-    UBOOL InitBase(UBOOL Connect, FNetworkNotify *InNotify, FURL &URL, FString &Error);
-};

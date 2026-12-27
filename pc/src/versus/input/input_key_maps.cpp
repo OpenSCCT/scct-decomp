@@ -12,6 +12,7 @@
 #include "../object/field_iterator.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../object/uclass.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -80,17 +81,6 @@ public:
         }
         return 0;
     }
-};
-
-class UClass;
-class UStruct : public UField
-{
-public:
-    UField *Children;
-    virtual UStruct *GetInheritanceSuper(); // slot 0x6c
-};
-class UClass : public UStruct
-{
 };
 
 // Two property classes whose PrivateStaticClass objects sit at 0x10cc8728

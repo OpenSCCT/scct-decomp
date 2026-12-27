@@ -4,6 +4,7 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../actor/actor.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *String);
@@ -21,12 +22,6 @@ class ULevel : public UObject {
 public:
     BYTE unk_28[0x2c - 0x28];
     TArray<class AActor *> Actors;
-};
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ULevel *XLevel;
 };
 
 class UESoftBody : public UObject {

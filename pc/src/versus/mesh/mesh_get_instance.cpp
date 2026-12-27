@@ -24,8 +24,10 @@
 #include "../core/array_clear.h"
 #include "anim_notify.h"
 #include "mesh_animation_data.h"
+#include "../actor/actor.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
-class UClass;
 class FOutputDevice;
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
@@ -49,15 +51,6 @@ template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-class UClass
-{
-public:
-    DWORD unk_0[0xac / 4];
-    UObject *DefaultObject;                 // +0xac (template object)
-    DWORD unk_b0[(0x104 - 0xb0) / 4];
-    void (*ClassConstructor)(void *);       // +0x104
-};
-
 inline UObject *UObject::StaticConstructObject(UClass *InClass, UObject *InOuter, FName InName, DWORD SetFlags,
                                                UObject *InTemplate, FOutputDevice *Error, UObject *SubobjectRoot)
 {
@@ -68,7 +61,6 @@ inline UObject *UObject::StaticConstructObject(UClass *InClass, UObject *InOuter
 }
 
 class UMesh;
-class AActor;
 
 class UMeshInstance : public UObject
 {
@@ -82,16 +74,6 @@ public:
     virtual void SetMesh(UMesh *InMesh);                // +0x84
     virtual void Release(INT Mode);                     // +0x88
     virtual DWORD GetInstanceFlags();                   // +0x8c
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x1d4 - 0x28];
-    UMeshInstance *MeshInstance;        // 0x1d4
-    BYTE unk_1d8[0x2e8 - 0x1d8];
-    DWORD ActorBits0 : 15;              // 0x2e8
-    DWORD bDeleteMe : 1;                // 0x2e8 bit 15 (neutral guess at the name)
 };
 
 class UMesh : public UObject
@@ -136,7 +118,7 @@ UMeshInstance *UMesh::MeshGetInstance(const AActor *InOwner)
     if (!InstanceClass)
         InstanceClass = &UMeshInstance_PrivateStaticClass;
     *InstPtr = (UMeshInstance *)StaticConstructObject(InstanceClass, GetOuter(), NAME_None, 0x84004,
-                                                      InstanceClass->DefaultObject, GError, 0);
+                                                      InstanceClass->GetDefaultObject(), GError, 0);
     (*InstPtr)->SetMesh(this);
     (*InstPtr)->SetActor((AActor *)InOwner);
     return *InstPtr;

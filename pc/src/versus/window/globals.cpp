@@ -7,3 +7,4 @@ class WProperties;
 TArray<WWindow *> GWindows;
 TArray<WWindow *> GWindowsToDelete;
 TArray<WProperties *> PropertyWindows;  // name invented
+FString GLastNewObjectClass;                    // the class last chosen in the window for a new object

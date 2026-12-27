@@ -6,7 +6,7 @@
 
 class FTravelLauncher;
 class FTravelListener;
-class UTravelNotify;
+class ULANErrorHandler;
 
 extern FTravelListener *GTravelListener;
 extern FTravelLauncher *GTravelLauncher;
@@ -14,7 +14,7 @@ extern INT GTravelKey1;
 extern INT GTravelKey2;
 extern UBOOL GTravelPending;
 extern double GTravelStartTime;
-extern UTravelNotify *GTravelNotifyObject;
+extern ULANErrorHandler *GTravelNotifyObject;
 extern TCHAR GJoinIpAddress[64];
 extern INT GJoinIpPort;
 

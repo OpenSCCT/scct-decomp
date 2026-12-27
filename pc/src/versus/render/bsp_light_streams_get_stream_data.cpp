@@ -10,9 +10,11 @@
 #include "../object/cache_ids.h"
 #include "../core/containers.h"
 #include "../math/core_math.h"
+#include "render_streams.h"
+#include "../actor/actor.h"
+#include "bsp_vertex_stream.h"
 
 typedef unsigned short WORD;
-typedef unsigned __int64 QWORD;
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -42,16 +44,6 @@ inline INT appFloor(FLOAT F)
 
 void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
-enum ECacheIDBase
-{
-    CID_RenderVertices = 0xe1
-};
-
-inline QWORD MakeCacheID(ECacheIDBase Base)
-{
-    return GCacheIdCounter++ * 0x100 + Base;
-}
-
 extern FVector *GUnitX; // 0x10ccacc4
 extern FVector *GUnitZ; // 0x10ccacbc
 
@@ -79,16 +71,6 @@ __declspec(noinline) FColor::FColor(const FPlane &P)
 ,   A((BYTE)Clamp(appFloor(P.W * 256.f), 0, 255))
 {
 }
-
-struct FBspVertex
-{
-    FVector Position; // +0x00
-    FVector Normal;   // +0x0c
-    FLOAT U;          // +0x18
-    FLOAT V;          // +0x1c
-    FLOAT U2;         // +0x20
-    FLOAT V2;         // +0x24
-};
 
 struct FBspSpotlightVertex
 {
@@ -134,13 +116,6 @@ public:
     TArray<FBspSection> Sections; // +0xd4
 };
 
-class AActor
-{
-public:
-    BYTE unk_00[0x2d2];    // +0x00
-    BYTE LightEffect;      // +0x2d2
-};
-
 class FDynamicLight
 {
 public:
@@ -164,7 +139,7 @@ struct FBspLightSection
 
 #pragma pack(push, 4)
 
-class FVertexStream
+class UnnamedBspPointLightStream_14fae0 : public FVertexStream
 {
 public:
     virtual QWORD GetCacheId();
@@ -173,13 +148,8 @@ public:
     virtual INT GetSize();
     virtual INT HintDynamic();
     virtual INT UseNPatches();
-    virtual INT GetComponents(void *OutComponents);
-    virtual void GetStreamData(void *Dest);
-};
-
-class UnnamedBspPointLightStream_14fae0 : public FVertexStream
-{
-public:
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     QWORD CacheId;             // +0x04
     FBspLightSection *Section; // +0x0c
     FDynamicLight *Light;      // +0x10
@@ -197,6 +167,14 @@ public:
 class UnnamedBspSpotlightStream_14ff00 : public FVertexStream
 {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     QWORD CacheId;             // +0x04
     FBspLightSection *Section; // +0x0c
     FDynamicLight *Light;      // +0x10

@@ -9,6 +9,8 @@
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "field.h"
+#include "../script/frame.h"
+#include "uclass.h"
 
 struct FPointRegion {
     class AZoneInfo *Zone;
@@ -18,7 +20,6 @@ struct FPointRegion {
 
 class FArchive;
 class FOutputDevice;
-class UClass;
 class UFunction;
 class UProperty;
 class UPackageMap;
@@ -28,10 +29,6 @@ struct FGuid;
 struct FPropertyRetirement;
 
 #pragma pack(push, 4)
-struct FStateFrame {
-    BYTE unk_0[0x1c];
-    unsigned __int64 ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -41,16 +38,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
             & ((unsigned __int64)1 << (ProbeName.GetIndex() - 300)));
 }
 #pragma pack(pop)
-
-// Core.Class: 0x114 bytes
-class UClass : public UField {
-public:
-    BYTE unk_30[0xac - 0x30];
-    TArray<BYTE> Defaults;
-    BYTE unk_b8[0x104 - 0xb8];
-    void (*ClassConstructor)(void *Memory);     // +0x104
-    BYTE unk_108[0x114 - 0x108];
-};
 
 #include "property_core.h"
 

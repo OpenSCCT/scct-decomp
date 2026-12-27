@@ -1,13 +1,6 @@
 // controller_goto_state.cpp -- Engine.Controller.GotoState
 #include "../script/core_natives.h"
-
-class AController : public UObject {
-public:
-    DECLARE_NATIVE(execGotoState)
-
-    BYTE  unk_28[0x2f8 - 0x28];
-    FName PreviousState;        // +0x2f8
-};
+#include "controller.h"
 
 // AController::execGotoState: as UObject's, and it remembers the state it leaves.
 void AController::execGotoState(FFrame &Stack, RESULT_DECL)

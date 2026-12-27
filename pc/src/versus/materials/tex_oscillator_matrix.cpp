@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 
 #define PI 3.1415926535897932f
 
@@ -14,8 +15,6 @@ inline INT appTrunc(FLOAT F) { return (INT)F; }
 inline INT appFloor(FLOAT F) { return appTrunc((FLOAT)floor(F)); }
 inline FLOAT appSin(FLOAT Value) { return (FLOAT)sin(Value); }
 FLOAT appFrand();
-
-extern FMatrix GIdentityMatrix;
 
 // The next two are recorded on their own. Their bodies are here so that the link gives the calls
 // below the register conventions of the executable.

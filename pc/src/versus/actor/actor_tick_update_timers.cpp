@@ -6,6 +6,7 @@
 #include "../math/core_math.h"
 #include "../sound/sound_globals.h"
 #include "../level/primitive.h"
+#include "../script/frame.h"
 
 #pragma auto_inline(off)
 #pragma auto_inline(on)
@@ -51,12 +52,6 @@ class ALevelInfo
 public:
     BYTE unk_0[0x3b0];
     FLOAT TimeSeconds;
-};
-
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    DWORD ProbeMask;
 };
 
 class AActor

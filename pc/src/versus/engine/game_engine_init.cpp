@@ -21,6 +21,9 @@
 #include "../sound/audio_subsystem.h"
 #include "../magma/interface/interface_interaction.h"
 #include "../input/input.h"
+#include "../actor/info.h"
+#include "../actor/game_info.h"
+#include "../object/uclass.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -106,17 +109,7 @@ FURL::~FURL()
 #pragma auto_inline(on)
 
 class FOutputDevice;
-class UClass;
 class UFunction;
-
-class UClass : public UObject
-{
-public:
-    UClass *SuperField;                      // 0x28
-    BYTE unk_2c[0xd8];
-    void (*ClassConstructor)(void *);        // 0x104
-    UClass *GetSuperClass() const { return SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -248,24 +241,6 @@ public:
     virtual void LoadMenu(const FString &Filename); // 0x5c
 };
 
-class ALevelInfo : public UObject
-{
-public:
-    BYTE unk_28[0x410];
-    BYTE DetailMode;                         // 0x438
-    BYTE unk_439[0x3f];
-    class USound *Field478;                          // 0x478
-    BYTE unk_47c[0x60];
-    UObject *Field4DC;                       // 0x4dc
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x2b7];
-    BYTE Field2DF;                           // 0x2df
-};
-
 class ULevel : public UObject
 {
 public:
@@ -345,11 +320,11 @@ void ULevel::SetDetailMode(BYTE Mode)
 {
     FlushDetailHelper(GDetailGlobal);
     GetLevelInfo()->DetailMode = Mode;
-    if (GetLevelInfo()->Field4DC)
-        GetLevelInfo()->Field4DC->ProcessEvent(GetLevelInfo()->Field4DC->FindFunction(NAME_DetailChange, 0), 0, 0);
+    if (GetLevelInfo()->Game)
+        GetLevelInfo()->Game->ProcessEvent(GetLevelInfo()->Game->FindFunction(NAME_DetailChange, 0), 0, 0);
     for (INT i = 0; i < ActorsNum; i++)
         if (ActorsData[i])
-            ActorsData[i]->Field2DF = 0;
+            ActorsData[i]->StaticFilterState = 0;
 }
 #pragma auto_inline(on)
 
@@ -649,7 +624,7 @@ void UGameEngine::Init()
         {
             Audio->SetViewport(Viewport);
             Audio->SetMap(*Field158);
-            Audio->PlayMusic(GLevel->GetLevelInfo()->Field478, 0);
+            Audio->PlayMusic(GLevel->GetLevelInfo()->Song, 0);
         }
 
         GLevel->SetDetailMode(Viewport->RenDev->SuperHighDetailActors ? DM_SuperHigh : Viewport->RenDev->HighDetailActors ? DM_High : DM_Low);

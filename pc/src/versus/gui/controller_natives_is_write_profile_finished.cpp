@@ -14,35 +14,10 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "gui_core.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 class UProperty;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame {
-    void *VfTable;
-    void *Node;      // +0x04
-    UObject *Object; // +0x08
-    BYTE *Code;      // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-
-    // Steps an out parameter: GPropAddr is cleared once the opcode is fetched.
-    __forceinline void StepRef(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        GPropAddr = 0;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_GET_INT_REF(Var) \

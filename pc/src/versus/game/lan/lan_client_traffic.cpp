@@ -43,12 +43,12 @@ void ASLANClientLink::execReceivedBinary(FFrame &Stack, RESULT_DECL)
     P_GET_ARRAY_REF(BYTE, B, 255);
     P_FINISH;
 
-    DOUBLE Time = Level->TimeSeconds;
+    DOUBLE Time = XLevel->TimeSeconds;
     FLanServerInfo *Info = (FLanServerInfo *)B;
     UBOOL bFound;
     if (Info->NonceSize == NONCE_BYTES) {
         if (appStrncmp(Info->Tag, L"SSRVINFO", appStrlen(L"SSRVINFO")) == 0) {
-            if (IsKnownNonce(Info->Nonce) && Info->Platform == GetPlatform()) {
+            if (IsKnownNonce(Info->Nonce) && Info->Platform == GetPlateFormCPP()) {
                 DOUBLE Ping = (Time - Info->PingSendTime
                                - (currentFrameTime * 0.5f + Info->ProcessTime)) * 1000.0;
                 if (Ping < 0.0)

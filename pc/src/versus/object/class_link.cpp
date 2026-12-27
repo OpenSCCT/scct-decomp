@@ -53,5 +53,5 @@ void Escape(void *);
 void Driver_ClassLink()
 {
     Escape(&GMalloc);
-    Escape(new UClass);
+    Escape(::new UClass);
 }

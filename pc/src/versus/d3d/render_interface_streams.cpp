@@ -8,21 +8,12 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../lib/directx/d3d8_device.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
 
 #pragma pack(push, 4)
 
 inline void *operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
-
-class FIndexBuffer {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual INT GetSize();
-    virtual void GetStreamData(void *Dest);
-};
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 struct FScratch { BYTE *Data; INT ArrayNum; INT ArrayMax; void Empty(INT Slack); };
@@ -178,7 +169,7 @@ INT FD3DDynamicIndexBuffer::AddIndices(FIndexBuffer *IndexBuffer)
         *(DWORD *)(RenDev->Scratch.Data + Size + 1) = 0x3221977;
         Data = RenDev->Scratch.Data;
     }
-    IndexBuffer->GetStreamData(Data);
+    IndexBuffer->GetContents(Data);
     if (RenDev->UseScratch)
         appMemcpy(Data, Data, Size);
     Direct3DIndexBuffer8->Unlock();

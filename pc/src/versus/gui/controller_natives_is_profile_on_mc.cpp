@@ -9,28 +9,10 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "gui_core.h"
+#include "../script/frame.h"
 
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *, const TCHAR *);
 
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    class UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
 

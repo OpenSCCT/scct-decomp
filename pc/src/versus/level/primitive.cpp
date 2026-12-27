@@ -33,6 +33,9 @@ inline FArchive &operator<<(FArchive &Ar, FColor &Color)
 #include "../static_mesh/elements.h"
 #include "../object/object.h"
 #include "primitive.h"
+#include "../core/simple_array.h"
+#include "../core/simple_array_add.h"
+#include "../object/system_object.h"
 
 class FUnnamedArray_a128d0 : public TArray<FUnnamedElem_a128d0>
 {
@@ -48,14 +51,6 @@ class FUnnamedArray_a4770 : public TArray<FUnnamedElem_a4770>
 public:
     __declspec(noinline) void Empty(INT Slack);             // RVA 0xcc570
 };
-
-// Unnamed global at 0x10c946cc (field 0x68 is the target platform, see 0x10770).
-struct UnnamedPlatformInfo_c946cc
-{
-    char unk_0[0x80];
-    INT Unknown80;
-};
-extern UnnamedPlatformInfo_c946cc *GPlatformInfo;
 
 class UStaticMeshInstance : public UObject
 {
@@ -85,9 +80,9 @@ void UStaticMeshInstance::Serialize(FArchive &Ar)
     if (Ar.Ver() >= 0x6e) {
         if (Ar.Ver() < 0xa0) {
             Ar << Arr28;
-            if (GPlatformInfo->Unknown80 == 1 || GPlatformInfo->Unknown80 == 2 || GPlatformInfo->Unknown80 == 3)
+            if (GSys->PackagePlatform == 1 || GSys->PackagePlatform == 2 || GSys->PackagePlatform == 3)
                 Arr28.Empty(0);
-        } else if (GPlatformInfo->Unknown80 != 1 && GPlatformInfo->Unknown80 != 2 && GPlatformInfo->Unknown80 != 3) {
+        } else if (GSys->PackagePlatform != 1 && GSys->PackagePlatform != 2 && GSys->PackagePlatform != 3) {
             Ar << Arr28;
         }
     }
@@ -109,28 +104,6 @@ FVector UPrimitive::GetEncroachCenter(AActor *Owner)
 }
 
 // A simple array with only Data and Num (neutral name, as in 0x11a70).
-class FSArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (Data == 0)
-            Data = ArrayNum * ElementSize > 0 ? GMalloc->Malloc(ArrayNum * ElementSize,
-                L"FSArray::Add") : 0;
-        else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-        return Index;
-    }
-};
-template <class T> class TSArray : public FSArray
-{
-public:
-    INT Add(INT Count) { return FSArray::Add(Count, sizeof(T)); }
-};
 
 // 0x1c-byte element of the array destroyed by 0xa7f6a0 (this on the stack).
 struct FUnnamedElem_a7f6a0
@@ -273,7 +246,7 @@ void Escape(void *);
 extern "C" void Driver_cc330(UStaticMeshInstance *M, FArchive *Ar)
 {
     Escape(&GMalloc);
-    Escape(&GPlatformInfo);
+    Escape(&GSys);
     M->UStaticMeshInstance::Serialize(*Ar);
     Escape(M);
 }

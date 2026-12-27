@@ -40,34 +40,9 @@ FLOAT FDist(const FVector &V1, const FVector &V2);
 #include "../object/object.h"
 
 #include "../core/string_output_device.h"
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-    BYTE unk_2c[0xac - 0x2c];
-    TArray<BYTE> Defaults;
-    static UClass PrivateStaticClass;
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
-};
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x80 - 0x28];
-    FVector Location;
-    BYTE unk_8c[0x1a4 - 0x8c];
-    void *XLevel;
-    BYTE unk_1a8[0x2e8 - 0x1a8];
-    DWORD unk_2e8 : 15;
-    DWORD bDeleteMe : 1;
-    DWORD unk_2ea : 16;
-    BYTE unk_2ec[0x2f4 - 0x2ec];
-    DWORD unk_2f4;
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    void *GetLevel() const { return XLevel; }
-};
+#include "../actor/actor.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
 class UViewportBase : public UObject {
 public:
@@ -133,7 +108,7 @@ public:
 private:
     static UBOOL IsOfClass(UObject *Object)
     {
-        for (UClass *Class = Object->Class; Class; Class = Class->SuperField)
+        for (UClass *Class = Object->Class; Class; Class = Class->GetSuperClass())
             if (Class == T::StaticClass())
                 return 1;
         return 0;
@@ -180,7 +155,7 @@ UBOOL FExecHook::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
             *(UObject **)&Class, ANY_PACKAGE)) {
             AActor *Default = (AActor *)Class->GetDefaultObject();
             if (Default) {
-                Default->unk_2f4 |= 0x40;
+                Default->bSelected = 1;
                 WObjectProperties *P = new WObjectProperties(L"EditActor", 0, L"", 0, 1);
                 P->OpenWindow(EngineIt->Client->Viewports(0)->GetWindow());
                 P->Root.SetObjects((UObject **)&Default, 1);

@@ -1,34 +1,15 @@
 // unidentified.cpp
 
+#include "../particles/emitter.h"
+
 class UMaterial;
 
-class AActor
-{
-public:
-    UMaterial *GetSkin(int Index);
-
-private:
-    unsigned char unk_00[0x240];    // not read by this function
-    UMaterial **Skins;
-    int NumSkins;
-};
-
-class AEmitter
-{
-public:
-    void MarkEmittersForDeletion();
-
-private:
-    unsigned char unk_00[0x360];    // not read by this function
-    unsigned int EmitterFlags;
-};
-
 // AActor::GetSkin
-UMaterial *AActor::GetSkin(int Index)
+UMaterial *AActor::GetSkin(INT Index)
 {
-    if ( Index < NumSkins )
+    if ( Index < Skins.Num() )
     {
-        return Skins[Index];
+        return Skins(Index);
     }
     return 0;
 }
@@ -36,5 +17,5 @@ UMaterial *AActor::GetSkin(int Index)
 // AEmitter::MarkEmittersForDeletion
 void AEmitter::MarkEmittersForDeletion()
 {
-    EmitterFlags |= 4;
+    DeleteParticleEmitters = 1;
 }

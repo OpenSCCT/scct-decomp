@@ -13,9 +13,12 @@
 #include "field_iterator.h"
 #include "field.h"
 #include "../core/containers.h"
+#include "../core/qword.h"
+#include "../script/frame.h"
+#include "property_base.h"
+#include "uclass.h"
 
 #pragma pack(push, 4)
-typedef unsigned __int64 QWORD;
 
 extern "C" __declspec(dllimport) void* __cdecl memmove(void* Dest, const void* Src, unsigned int Count);
 
@@ -75,12 +78,6 @@ __declspec(noinline) FString FString::Caps() const
     return New;
 }
 
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;        // +0x1c
-};
-
 class UFunction;
 
 // RVA 0x40430
@@ -97,43 +94,6 @@ UBOOL UObject::IsProbing(FName ProbeName) const
         || !StateFrame
         || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
-
-class UStruct;
-class UClass;
-
-class UProperty : public UField
-{
-public:
-    virtual void CleanupDestroyed(BYTE *Data);
-    virtual void Link(FArchive &Ar, UProperty *Previous);
-    virtual UBOOL Identical(const void *A, const void *B);
-
-    short ArrayDim;         // +0x30
-    short ElementSize;      // +0x32
-    DWORD PropertyFlags;    // +0x34
-    FName Category;         // +0x38
-    INT Offset;             // +0x3c
-};
-
-class UStruct : public UField
-{
-public:
-    virtual UStruct* GetInheritanceSuper();
-    virtual void Slot28();
-    virtual UBOOL Identical(const void* A, const void* B);
-    UField* Children;       // +0x30
-    __declspec(noinline) UBOOL StructCompare(const void* A, const void* B);
-};
-
-class UClass : public UStruct
-{
-public:
-    virtual UStruct* GetInheritanceSuper();
-    virtual void Slot28();
-    virtual UBOOL Identical(const void* A, const void* B);
-BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;       // +0x88
-};
 
 // RVA 0x1f850, reproduced here only so the link passes the iterator in ESI
 // (it belongs to another item).

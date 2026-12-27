@@ -1,11 +1,10 @@
 // actor_replication.cpp -- AActor::GetOptimizedRepList
 #include "../../net/replication_helpers.h"
 #include "../../actor/actor_types.h"
+#include "../../actor/draw_type.h"
 
 // Actor.uc's EPhysics and EDrawType: only the values the list tests.
 enum { PHYS_Falling = 2, PHYS_Rotating = 3 };
-enum { DT_Mesh = 2, DT_StaticMesh = 8, DT_StaticMeshInstance = 10 };
-
 inline UBOOL NEQ(BITFIELD A, BITFIELD B, UPackageMap *, UActorChannel *)
 {
     return A != B;
@@ -76,7 +75,7 @@ INT *AActor::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT 
                         DOREP(AActor, Location);
                     }
                     if ((DrawType == DT_Mesh || DrawType == DT_StaticMesh
-                         || DrawType == DT_StaticMeshInstance)
+                         || DrawType == DT_Particle)
                         && (!bNetInitial || !bNetInitialRotation)) {
                         DOREP(AActor, Rotation);
                     }
@@ -101,7 +100,7 @@ INT *AActor::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, INT 
                     }
                 }
             } else if (bNetInitial && (DrawType == DT_Mesh || DrawType == DT_StaticMesh
-                                       || DrawType == DT_StaticMeshInstance)) {
+                                       || DrawType == DT_Particle)) {
                 DOREP(AActor, Rotation);
             }
         }

@@ -16,7 +16,9 @@
 #include "object.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../script/frame.h"
+#include "uclass.h"
 
 // Core is built with 4-byte packing (FStateFrame::ProbeMask sits at 0x1c).
 #pragma pack(push, 4)
@@ -32,61 +34,11 @@ inline void operator delete(void *Ptr)
     GMalloc->Free(Ptr);
 }
 
-class UClass;
-class UStruct;
-class UState;
-
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    FFrame(UObject *InObject);
-    virtual void Serialize(const TCHAR *Text, EName Event);
-};
-
-struct FStateFrame : public FFrame
-{
-    FFrame *CurrentFrame;
-    UState *StateNode;
-    QWORD ProbeMask;
-    INT LatentAction;
-
-    FStateFrame(UObject *InObject);
-    virtual void Serialize(const TCHAR *Text, EName Event);
-};
 
 struct FGuid;
 class UFunction;
 class UProperty;
-
-class UStruct : public UObject
-{
-public:
-    virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25();
-    virtual INT GetPropertiesSize();                                          // +0x68
-    virtual void V27(); virtual void V28();
-    virtual void SerializeBin(FArchive &Ar, BYTE *Data, INT MaxReadBytes);    // +0x74
-    virtual void SerializeTaggedProperties(FArchive &Ar, BYTE *Data, UClass *DefaultsClass); // +0x78
-    BYTE unk_28[0x3c - 0x28];
-    TArray<BYTE> Script;
-};
-
-class UState : public UStruct
-{
-};
-
-class UClass : public UState
-{
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 inline FFrame::FFrame(UObject *InObject)
     : Node(InObject ? (UStruct *)InObject->Class : 0), Object(InObject), Code(0), Locals(0)

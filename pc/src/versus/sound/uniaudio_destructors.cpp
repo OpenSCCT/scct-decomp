@@ -11,28 +11,9 @@
 #include "../object/object_destroy.h"
 #include "../actor/chatter_state.h"
 #include "audio_subsystem.h"
+#include "../core/simple_array.h"
 
 class FOutputDevice;
-
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    ~FSArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize);     // RVA 0x11aa0
-};
-
-template<class T> class TSArray : public FSArray {
-public:
-    ~TSArray() { Remove(0, ArrayNum, sizeof(T)); }
-};
 
 struct FSoundSource { BYTE unk_0[0x68]; };
 struct FSoundRecord_28 { BYTE unk_0[0x28]; };
@@ -66,4 +47,11 @@ public:
 UUNIAudioSubsystem::~UUNIAudioSubsystem()
 {
     ConditionalDestroy();
+}
+
+// Scaffolding for the link, not part of the units.
+void Driver_DestroySoundDevice(FSoundDevice *First, FSoundDevice *Second)
+{
+    First->~FSoundDevice();
+    Second->~FSoundDevice();
 }

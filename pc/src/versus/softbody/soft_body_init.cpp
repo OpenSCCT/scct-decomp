@@ -10,6 +10,7 @@
 #include "../core/array_add_item.h"
 #include "../core/array_clear.h"
 #include "soft_body_records.h"
+#include "soft_body_actors.h"
 
 inline FLOAT Clamp(FLOAT Value, FLOAT Low, FLOAT High)
 {
@@ -48,45 +49,6 @@ template<class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Ite
             return Index;
     return AddItem(Item);
 }
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x2e8 - 0x28];
-    DWORD unk_2e8_0 : 11;
-    DWORD bStatic : 1;
-    BYTE unk_2ec[0x2f8 - 0x2ec];
-};
-
-class AESoftBodyActor : public AActor {
-public:
-    class UESoftBody *SoftBody;
-    TArray<FSBAttachment> Attach;
-    TArray<FPlane> collPlanes;
-    TArray<FRangeVector> collBoxes;
-    TArray<FPlane> collSpheres;
-    FVector Gravity;
-    FVector windMin;
-    FVector windMax;
-    FLOAT windUScale;
-    FLOAT windVScale;
-    FLOAT windUPan;
-    FLOAT windVPan;
-    FLOAT friction;
-    INT nbIter;
-    INT nbNormalizeIter;
-    DWORD collActor : 1;
-    FLOAT EnergyFactor;
-    FLOAT hitDamping;
-    FLOAT dragForce;
-    FLOAT fLastSoundTime;
-    INT BulletHitFactor;
-    DWORD attachPreferX : 1;
-    DWORD attachFlipZ : 1;
-    DWORD spotsLitBothSides : 1;
-    class USound *shotSound;
-    class USound *collSound;
-    DWORD pillsTest : 1;
-};
 
 class UESoftBody : public UObject {
 public:

@@ -13,6 +13,7 @@
 #include "../core/app_cycles.h"
 #include "../core/output_device.h"
 #include "../object/subsystem.h"
+#include "../engine/player.h"
 
 typedef void *HANDLE;
 
@@ -46,10 +47,6 @@ inline INT DispatchMessageX(const MSG *Msg)
 {
     return TCHAR_CALL_OS(DispatchMessageW(Msg), DispatchMessageA(Msg));
 }
-
-// The script class names the two other bases: vfOut at +0x28 and vfExec at +0x2c.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-};
 
 class UViewport : public UPlayer {
 };

@@ -31,7 +31,6 @@
 
 struct FGuid;
 class UClass;
-class AActor;
 class UViewport;
 class UWindowsViewport;
 
@@ -144,43 +143,15 @@ public:
 };
 
 #include "../window/window.h"
-
-// Engine.Player: 0x68 bytes
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    virtual void ReadInput(FLOAT DeltaSeconds);
-
-    AActor *Actor;
-    UObject *Console;
-    BITFIELD bWindowsMouseAvailable : 1;
-    BITFIELD bShowWindowsMouse : 1;
-    BITFIELD bSuspendPrecaching : 1;
-    BITFIELD bIsChattingInLobby : 1;
-    FLOAT WindowsMouseX;
-    FLOAT WindowsMouseY;
-    INT CurrentNetSpeed;
-    INT ConfiguredInternetSpeed;
-    INT ConfiguredLanSpeed;
-    BYTE SelectedCursor;
-    UObject *InteractionMaster;
-    TArray<UObject *> LocalInteractions;
-    UObject *GUIController;
-};
-
-// The script actor as far as the viewport reads it.
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    class ULevel *XLevel;
-    BYTE unk_1a8[0x4f0 - 0x1a8];
-    DWORD ShowFlags;
-};
+#include "../actor/controller.h"
+#include "../engine/player.h"
 
 // Engine.Viewport: 0x190 bytes
 class UViewport : public UPlayer {
 public:
     UViewport();
+    virtual void Serialize(const TCHAR *Text, EName Event);
+    virtual void ReadInput(FLOAT DeltaSeconds);
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();

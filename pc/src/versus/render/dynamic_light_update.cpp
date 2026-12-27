@@ -9,6 +9,7 @@
 #include "../object/field.h"
 #include "../core/containers.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
 
 #define PI (3.1415926535897932f)
 
@@ -27,17 +28,6 @@ template<class T> inline T Clamp(const T X, const T InMin, const T InMax)
 {
     return X < InMin ? InMin : X < InMax ? X : InMax;
 }
-
-class UClass;
-
-class UClass : public UField
-{
-public:
-    virtual void V6c();
-    virtual FLOAT WorldLightRadius() const;
-BYTE unk_30[0xac - 0x30];
-    TArray<BYTE> Defaults;          // 0xac
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

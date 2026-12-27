@@ -7,8 +7,7 @@
 #include "../ubi/ubi_globals.h"
 #include "../core/windows_sockets.h"
 #include "../service/gameservice_subsystem.h"
-
-typedef unsigned int SOCKET;
+#include "tcp_net_classes.h"
 
 #define AF_INET 2
 
@@ -17,13 +16,7 @@ extern "C" int __stdcall sendto(SOCKET Socket, const char *Data, int Size, int F
 
 // Sockets opened beside the driver's own.
 
-class UNetDriver {
-public:
-    INT SendTo(const void *Data, INT Size, DWORD Address, _WORD Port, INT Spare);
-
-    BYTE unk_0[0x524];
-    SOCKET Socket;
-};
+class UNetDriver;
 
 class ULevel {
 public:
@@ -35,8 +28,8 @@ public:
 
 #define SEND_NO_DRIVER (-666)
 
-// UNetDriver::SendTo: through a spare socket, or through the driver's when Spare is -1.
-INT UNetDriver::SendTo(const void *Data, INT Size, DWORD Address, _WORD Port, INT Spare)
+// UTcpNetDriver::SendTo: through a spare socket, or through the driver's when Spare is -1.
+INT UTcpNetDriver::SendTo(const void *Data, INT Size, DWORD Address, _WORD Port, INT Spare)
 {
     sockaddr_in To;
     To.sin_family = AF_INET;
@@ -50,13 +43,14 @@ INT UNetDriver::SendTo(const void *Data, INT Size, DWORD Address, _WORD Port, IN
 // SendGamePacket: through the driver of whichever level has one, else through the client's.
 INT SendGamePacket(const void *Data, INT Size, in_addr Address, _WORD Port, INT Spare)
 {
-    UNetDriver *Driver = 0;
+    UTcpNetDriver *Driver = 0;
     if (unk_3923c0->Level)
-        Driver = unk_3923c0->Level->NetDriver;
+        Driver = (UTcpNetDriver *)unk_3923c0->Level->NetDriver;
     if (!Driver && unk_3923c0->Entry)
-        Driver = unk_3923c0->Entry->NetDriver;
+        Driver = (UTcpNetDriver *)unk_3923c0->Entry->NetDriver;
     if (!Driver)
-        Driver = ((UGameServiceSubsystem *)unk_3923c0->Matchmaking)->Client->AddressDriver;
+        Driver =
+            (UTcpNetDriver *)((UGameServiceSubsystem *)unk_3923c0->Matchmaking)->Client->AddressDriver;
     if (Driver)
         return Driver->SendTo(Data, Size, Address.s_addr, Port, Spare);
     return SEND_NO_DRIVER;

@@ -12,5 +12,5 @@ void FRenderInterface::EnableLighting(UBOOL Dynamic, UBOOL Static, UBOOL Unused,
 // FCoronaVertexStream::FCoronaVertexStream, 0x117f30
 FCoronaVertexStream::FCoronaVertexStream()
 {
-    CacheId = MakeCacheID(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
 }

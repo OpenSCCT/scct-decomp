@@ -5,8 +5,7 @@
 #include "../../unreal_types.h"
 #include "core_math.h"
 
-// RVA 0x7ac20: saturating per-channel add of two FColors (LTCG: this in EDI,
-// hidden return pointer in ESI, argument by value on the stack).
+// Saturating per-channel add of two FColors.
 
 FColor FColor::operator+(FColor C) const
 {
@@ -17,7 +16,7 @@ FColor FColor::operator+(FColor C) const
         (BYTE)Clamp((INT)A + (INT)C.A, 0, 255));
 }
 
-// RVA 0x99310: scale an FColor by a float brightness (LTCG: this in EDI).
+// Scale an FColor by a float brightness.
 
 FColor FColor::Brighten(FLOAT Scale) const
 {
@@ -81,7 +80,7 @@ __declspec(noinline) FVector FTreeItem::RGBToHSV(FVector Color)
 }
 
 // FTreeItem::HSVToRGB (the name is ours): the colour of a light from its hue, saturation and
-// brightness, from 0 to 255. The function at 0xf22d0 does the same calculation.
+// brightness, from 0 to 255. The function does the same calculation.
 __declspec(noinline) FVector FTreeItem::HSVToRGB(BYTE Hue, BYTE Saturation, BYTE Brightness)
 {
     FLOAT Scale = Brightness * (1.4f / 255.f);

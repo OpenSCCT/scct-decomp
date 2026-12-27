@@ -1,42 +1,23 @@
-// Work item 0286: Versus RVA 0xff140-0xff2c0.
-// Neutral names: the class is named after its primary vtable (0x10c03dd0 is
-// image-relative 0x303dd0); member element types are named after the
-// destructor RVA retail passes to `eh_vector_destructor_iterator'.
+// mem_cache_get.cpp -- UInput::`scalar deleting destructor',
+// UInput::~UInput, FMemCache::Get
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_operators.h"
 #include "mem_cache.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
+#include "qword.h"
+#include "../input/input.h"
 
 enum { INDEX_NONE = -1 };
 
-class UnnamedClass30D7D8 : public UObject { public: virtual ~UnnamedClass30D7D8(); };
-
-// Secondary interface base at +0x28 (vtable 0x10c03e60); no destructor.
-class UnnamedInterface303E60 { public: virtual void InterfaceSlot0(); };
-
-struct UnnamedElem1A3370 { char unk_0[16]; ~UnnamedElem1A3370(); };
-struct UnnamedElem279000 { char unk_0[12]; ~UnnamedElem279000(); };
-struct UnnamedElem11EF20 { char unk_0[12]; ~UnnamedElem11EF20(); };
-
-class UnnamedClass303DD0 : public UnnamedClass30D7D8, public UnnamedInterface303E60 {
-public:
-    virtual ~UnnamedClass303DD0();
-    UnnamedElem1A3370 Slots[20];        // +0x2c
-    UnnamedElem279000 Entries[255];     // +0x16c
-    char Unknown_D60[0x114];
-    UnnamedElem11EF20 Names[255];       // +0xe74
-    UnnamedElem11EF20 ExtraNames[20];   // +0x1a68
-};
-
-UnnamedClass303DD0::~UnnamedClass303DD0()
+UInput::~UInput()
 {
     ConditionalDestroy();
 }
 
-// FMemCache::Get at 0xff220 (LTCG: Alignment in EAX, Item in EBX, ret 8).
-typedef unsigned __int64 QWORD;
+// FMemCache::Get.
 enum { COST_INFINITE = 0x1000000, HASH_COUNT = 16384 };
 
 template <class T> inline T Align(const T Ptr, INT Alignment)
@@ -64,7 +45,7 @@ BYTE *FMemCache::Get(QWORD Id, FCacheItem *&Item, INT Alignment)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 BYTE *Driver_ff220(FMemCache *Cache, QWORD Id, FMemCache::FCacheItem *&Item, INT Alignment)
 {
     return Cache->Get(Id, Item, Alignment);

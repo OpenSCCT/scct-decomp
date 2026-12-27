@@ -17,6 +17,11 @@
 #include "url_copy.h"
 #include "../core/string_compare.h"
 #include "../sound/audio_subsystem.h"
+#include "../actor/game_info.h"
+#include "../net/channels.h"
+#include "../net/net_driver.h"
+#include "../object/uclass.h"
+#include "../object/struct_is_child_of.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
@@ -37,28 +42,7 @@ inline void appRequestExit()
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 UBOOL ParseToken(const TCHAR *&Stream, TCHAR *Result, INT MaxLen, UBOOL UseEscape);
 
-class UClass;
 class UFunction;
-
-class UStruct : public UObject {
-public:
-    UStruct *SuperField;            // +0x28
-
-    // Whether this structure is SomeBase or derives from it.
-    UBOOL IsChildOf(const UStruct *SomeBase) const
-    {
-        for (const UStruct *Struct = this; Struct; Struct = Struct->SuperField)
-            if (Struct == SomeBase)
-                return 1;
-        return 0;
-    }
-};
-
-class UClass : public UStruct {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 #define ANY_PACKAGE ((UObject *)-1)
 
@@ -67,55 +51,7 @@ template<class T> inline T *FindObject(UObject *InOuter, const TCHAR *Name, UBOO
     return (T *)UObject::StaticFindObject(T::StaticClass(), InOuter, Name, ExactClass);
 }
 
-class AActor : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE unk_28[0x2f8 - 0x28];
-};
-
-class AGameInfo : public AActor {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    void eventBroadcast(AActor *Sender, const FString &Msg, FName Type = NAME_None);
-};
-
 enum ENetMode { NM_Standalone, NM_DedicatedServer, NM_ListenServer, NM_Client };
-
-class ALevelInfo : public AActor {
-public:
-    BYTE       unk_2f8[0x4a8 - 0x2f8];
-    BYTE       NetMode;             // +0x4a8
-    BYTE       unk_4a9[0x4dc - 0x4a9];
-    AGameInfo *Game;                // +0x4dc
-
-    void eventServerTravel(const FString &URL, UBOOL bItems);
-};
-
-class UChannel : public UObject {
-public:
-    virtual void Init(); virtual void SetClosingFlag();
-    virtual void Close();           // +0x60
-};
-
-class UNetConnection : public UObject {
-public:
-    virtual void ReadInput(); virtual void VirtualSlot23(); virtual void LowLevelGetRemoteAddress();
-    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
-    virtual void FlushNet();        // +0x70
-
-    BYTE      unk_28[0xef0 - 0x28];
-    UChannel *Channels[1];          // +0xef0, more follow
-};
-
-class UNetDriver : public UObject {
-public:
-    BYTE            unk_28[0x38 - 0x28];
-    UNetConnection *ServerConnection;   // +0x38
-};
 
 class ULevel : public UObject {
 public:

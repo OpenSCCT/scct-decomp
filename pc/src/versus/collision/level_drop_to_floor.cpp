@@ -3,9 +3,9 @@
 #include "level_drop_to_floor.h"
 #include "../math/core_math.h"
 #include "../math/down_vector.h"
+#include "../actor/draw_type.h"
 
 enum { WORLD_MAX = 524288 };
-enum { DT_StaticMesh = 8 };
 enum { TRACE_World = 0x86 };
 
 inline FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)

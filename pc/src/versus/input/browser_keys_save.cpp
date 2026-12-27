@@ -42,41 +42,14 @@ inline TCHAR* winToUNICODE( TCHAR* ACh, const ANSICHAR* InACh, INT Count )
 
 #include "../core/string_output_device_construct.h"
 #include "../gui/gui_controls.h"
-
-struct FFrame;
-
-typedef void (UObject::*Native)( FFrame& TheStack, void* const Result );
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void* Node;
-    UObject* Object;
-    BYTE* Code;
-
-    void Step( UObject* Context, void* const Result )
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])( *this, Result );
-    }
-};
-
-class APlayerController;
+#include "../actor/controller.h"
+#include "../engine/player.h"
+#include "../script/frame.h"
 
 // Engine.Player: takes console commands through its second base.
 class UPlayerBase : public UObject {
 public:
     INT vfOut;
-};
-class UPlayer : public UPlayerBase, public FExec {
-public:
-    APlayerController* Actor;
-};
-
-// Engine.PlayerController
-class APlayerController {
-public:
-    BYTE unk_00[0x4a4];
-    UPlayer* Player;
 };
 
 // UBrowser_Keys::execNativeSaveAllkey

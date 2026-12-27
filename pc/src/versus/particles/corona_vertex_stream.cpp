@@ -32,7 +32,7 @@ void FCoronaVertexStream::GetRawStreamData(void **Dest, INT FirstVertex)
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_117f30()
+void Driver_corona_vertex_stream()
 {
     static FCoronaVertexStream First;
     FCoronaVertexStream Second;

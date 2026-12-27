@@ -6,42 +6,12 @@
 #include "../ubi/ubi_globals.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "actor.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 struct FGuid;
-struct FFrame;
 class UProperty;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-class AActor : public UObject {
-public:
-    void execConvertToGamertag(FFrame &Stack, RESULT_DECL);
-    void execConnectionAsServerOnly(FFrame &Stack, RESULT_DECL);
-    void execGetPersistentData(FFrame &Stack, RESULT_DECL);
-    void execEnablePB(FFrame &Stack, RESULT_DECL);
-};
-
-struct FFrame {
-    void *VfTable;
-    class UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    void StepRef(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        GPropAddr = 0;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 class UGameEngine {
 public:

@@ -4,6 +4,7 @@
 // The names of the functions and of the locals are invented.
 
 #include "unlit_setup.h"
+#include "../math/identity_matrix.h"
 
 /*
 ================
@@ -195,6 +196,6 @@ void Escape(const void *Pointer);
 void Driver_unlit_setup(UnnamedMaterialSetup_10c0bec8 **Setups)
 {
     Escape(&GMalloc);
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     Setups[0] = new(L"D3DMaterialState") UnnamedMaterialSetup_10c0bec8;
 }

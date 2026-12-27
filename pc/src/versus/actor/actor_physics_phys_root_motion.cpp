@@ -6,15 +6,12 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "pawn.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    BYTE unk_00[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -27,18 +24,10 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 #pragma pack(pop)
 
 class UFunction;
-class UClass;
-class AActor;
-
-class UClass : public UObject
-{
-public:
-    UClass *SuperField;
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;
@@ -94,33 +83,10 @@ struct AActor_eventProbe137_Parms
     FVector V;
 };
 
-struct AActor_eventProbe152_Parms
+struct APawn_eventModifyVelocity_Parms
 {
-    FVector V;
-    AActor *Other;
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x80 - 0x28];
-    FVector Location;
-    FVector Velocity;
-    FVector Acceleration;
-    BYTE unk_a4[0x1bc - 0xa4];
-    UMesh *Mesh;
-    BYTE unk_1c0[0x1d4 - 0x1c0];
-    UMeshInstance *MeshInstance;
-    BYTE unk_1d8[0x2f0 - 0x1d8];
-    DWORD unk_2f0_bits0 : 13;
-    DWORD bCollideWorld : 1;
-    DWORD unk_2f0_bits14 : 16;
-    DWORD bDeleteMe : 1;
-    DWORD unk_2f0_bit31 : 1;
-
-    void physRootMotion(FLOAT DeltaTime);
-    __declspec(noinline) void eventProbe137(FVector V);
-    __declspec(noinline) void eventProbe152(FVector V, AActor *Other);
+    FLOAT DeltaTime;
+    FVector OldVelocity;
 };
 
 // RVA 0x12f3f0 (LTCG: this in EAX, DeltaTime on stack).
@@ -150,7 +116,7 @@ void AActor::physRootMotion(FLOAT DeltaTime)
     UBOOL bOldCollideWorld = bCollideWorld;
     bCollideWorld = 0;
     FCheckResult Hit(1.f);
-    if (!bDeleteMe)
+    if (!bJustTeleported)
     {
         Velocity = (Location - OldLocation) / DeltaTime;
     }
@@ -158,7 +124,7 @@ void AActor::physRootMotion(FLOAT DeltaTime)
 }
 
 // RVA 0x12f560 (LTCG: this in ESI). Probe event for name index 0x137 (probe bit 11).
-void AActor::eventProbe137(FVector V)
+__declspec(noinline) void AActor::eventLanded(FVector V)
 {
     if (IsProbing(NAME_Landed))
     {
@@ -169,13 +135,13 @@ void AActor::eventProbe137(FVector V)
 }
 
 // RVA 0x12f5c0 (LTCG: this in ESI). Probe event for name index 0x152 (probe bit 38).
-void AActor::eventProbe152(FVector V, AActor *Other)
+__declspec(noinline) void APawn::eventModifyVelocity(FLOAT DeltaTime, FVector OldVelocity)
 {
     if (IsProbing(NAME_ModifyVelocity))
     {
-        AActor_eventProbe152_Parms Parms;
-        Parms.V = V;
-        Parms.Other = Other;
+        APawn_eventModifyVelocity_Parms Parms;
+        Parms.DeltaTime = DeltaTime;
+        Parms.OldVelocity = OldVelocity;
         ProcessEvent(FindFunctionChecked(NAME_ModifyVelocity), &Parms);
     }
 }
@@ -192,14 +158,14 @@ void Driver_12f3f0(AActor *A, FLOAT DeltaTime)
 
 void Driver_12f560(AActor *A, AActor *B, AActor *C, FVector V)
 {
-    A->eventProbe137(V);
-    B->eventProbe137(V);
-    C->eventProbe137(V);
+    A->eventLanded(V);
+    B->eventLanded(V);
+    C->eventLanded(V);
 }
 
-void Driver_12f5c0(AActor *A, AActor *B, AActor *C, FVector V, AActor *Other)
+void Driver_12f5c0(APawn *A, APawn *B, APawn *C, FLOAT DeltaTime, FVector V)
 {
-    A->eventProbe152(V, Other);
-    B->eventProbe152(V, Other);
-    C->eventProbe152(V, Other);
+    A->eventModifyVelocity(DeltaTime, V);
+    B->eventModifyVelocity(DeltaTime, V);
+    C->eventModifyVelocity(DeltaTime, V);
 }

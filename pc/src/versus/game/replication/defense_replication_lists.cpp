@@ -39,7 +39,7 @@ INT *ASLaserBeam::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire,
                                       UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AEffects::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (Role == ROLE_Authority) {
             DOREP(AActor, bHidden);
         }

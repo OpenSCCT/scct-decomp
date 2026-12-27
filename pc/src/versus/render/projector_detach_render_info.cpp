@@ -1,4 +1,5 @@
 // projector_detach_render_info.cpp -- taking a projector off everything it was projected on
+
 #include "projector_detach_types.h"
 
 // FProjectorRenderInfo::Detach: ends the projection at once or lets it fade, then drops every
@@ -96,3 +97,16 @@ void Driver_DetachInfo(FProjectorRenderInfo *Info, ULevel *Level, UBOOL Force)
 {
     Info->Detach(Level, Force, 0);
 }
+
+// The link reads the functions below as context. Other sources record them.
+
+// TArray<T>::RemoveItem
+template <class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
+{
+    INT OriginalNum = ArrayNum;
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            Remove(Index--);
+    return OriginalNum - ArrayNum;
+}
+template INT TArray<FProjectorRenderInfo *>::RemoveItem(FProjectorRenderInfo *const &Item);

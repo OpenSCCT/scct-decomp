@@ -11,28 +11,14 @@
 #include "../core/array_shrink.h"
 #include "../core/array_shrink_items.h"
 #include "../core/string_empty.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 
 // ---- Types for 0xfd420 ----
 enum { NAME_SIZE = 64 };
 
-class UStruct;
-struct FStateFrame {
-    INT Reserved[6];
-    UStruct *StateNode;         // +0x18
-};
-struct FFieldHashEntry { UObject *Field; INT Next; };
-class UStruct : public UObject {
-public:
-    UStruct *SuperField;            // +0x28
-    unsigned char unk_2c[0x80 - 0x2c];
-    FFieldHash FieldHash;           // +0x80
-};
-class UClass : public UStruct {
-public:
-    DWORD ClassFlags;               // +0x88
-};
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);  // 0x158d0
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);  // 0x158d0
 UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseQuotes);     // 0x126c0
 INT ExtractNumberMarker_11960(TCHAR *Str);                                               // 0x11960
 
@@ -176,7 +162,7 @@ __declspec(noinline) UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxL
     Result[Len] = 0;
     return Len != 0;
 }
-__declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName)
+__declspec(noinline) UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName)
 {
     for (;;) {
         if (Hash->HashCount) {
@@ -189,7 +175,7 @@ __declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldH
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UStruct *Super = Struct->SuperField;
+        UState *Super = Struct->GetSuperState();
         if (!Super)
             return 0;
         Struct = Super;
@@ -197,7 +183,7 @@ __declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldH
     }
 }
 typedef UBOOL (UInput::*ParseFn)(const TCHAR *&, FName &);
-void Driver_fd420(UInput *O, const TCHAR *&S, FName &N, UStruct *T, FName M, TCHAR *B, INT L, UBOOL Q)
+void Driver_fd420(UInput *O, const TCHAR *&S, FName &N, UState *T, FName M, TCHAR *B, INT L, UBOOL Q)
 {
     ParseFn F = &UInput::ParseFunctionName;
     Escape(&F);

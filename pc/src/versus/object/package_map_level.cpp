@@ -4,26 +4,19 @@
 #include "../core/archive.h"
 #include "object.h"
 #include "../actor/actor_types.h"
+#include "../actor/actor.h"
+#include "../net/channels.h"
+#include "uclass.h"
 
 
 enum { INDEX_NONE = -1 };
-enum { MAX_CHANNELS = 511 };
 enum { MAX_ACTOR_CHANNELS = 4 };
-enum { CHTYPE_Actor = 2 };
-
-class UClass;
-class UNetConnection;
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
-class UClass : public UObject {
-public:
-    UClass *SuperClass;         // +0x28
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (const UClass *Test = Class; Test; Test = Test->SuperClass)
+    for (const UClass *Test = Class; Test; Test = Test->GetSuperClass())
         if (Test == Base)
             return 1;
     return 0;
@@ -33,50 +26,6 @@ template<class T> inline T *Cast(UObject *Object)
 {
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : 0;
 }
-
-class UChannel : public UObject {
-public:
-    UNetConnection *Connection; // +0x28
-    INT             ChIndex;
-    BYTE            unk_30[0x54 - 0x30];
-    _WORD           ChType;     // +0x54
-    BYTE            OpenTemporary : 1;
-    BYTE            OpenedLocally : 1;
-    BYTE            Broken : 1;
-    BYTE            bTornOff : 1;
-    BYTE            OpenAcked : 1;
-    BYTE            Closing : 1;
-};
-
-class AActor;
-
-class UActorChannel : public UChannel {
-public:
-    BYTE    unk_58[0x5c - 0x58];
-    AActor *Actor;              // +0x5c
-};
-
-class UNetConnection : public UObject {
-public:
-    BYTE      unk_28[0xef0 - 0x28];
-    UChannel *Channels[MAX_CHANNELS];
-};
-
-class AActor : public UObject {
-public:
-    static UClass PrivateStaticClass;
-
-    UActorChannel *FindNetChannel(UNetConnection *Connection);
-
-    BYTE             unk_28[0x10c - 0x28];
-    FActorNetChannel ActorNetChannels[MAX_ACTOR_CHANNELS];
-    BYTE             unk_12c[0x2e8 - 0x12c];
-    BITFIELD         bMustInitNetChannels : 1;  // +0x2e8
-    BITFIELD         unk_2e8_1 : 10;
-    BITFIELD         bStatic : 1;
-    BITFIELD         unk_2e8_12 : 2;
-    BITFIELD         bNoDelete : 1;
-};
 
 class UPackageMap : public UObject {
 public:
@@ -100,7 +49,7 @@ public:
 #undef SLOT
 
 // The channel the actor has on the connection. The retail function is at 0x92150.
-__declspec(noinline) UActorChannel *AActor::FindNetChannel(UNetConnection *Connection)
+__declspec(noinline) UActorChannel *AActor::FindChannel(UNetConnection *Connection)
 {
     if (bMustInitNetChannels)
         return 0;
@@ -117,7 +66,7 @@ UBOOL UPackageMapLevel::CanSerializeObject(UObject *Object)
 {
     AActor *Actor = Cast<AActor>(Object);
     if (Actor && !Actor->bStatic && !Actor->bNoDelete)
-        return Actor->FindNetChannel(Connection) != 0;
+        return Actor->FindChannel(Connection) != 0;
     return 1;
 }
 
@@ -154,7 +103,7 @@ UBOOL UPackageMapLevel::SerializeObject(FArchive &Ar, UClass *Class, UObject *&O
     if (Actor && !Actor->bStatic && !Actor->bNoDelete) {
         BYTE bChannel = 1;
         Ar.SerializeBits(&bChannel, 1);
-        UActorChannel *Channel = Actor->FindNetChannel(Connection);
+        UActorChannel *Channel = Actor->FindChannel(Connection);
         UBOOL bMapped = 0;
         if (Channel) {
             Index = Channel->ChIndex;

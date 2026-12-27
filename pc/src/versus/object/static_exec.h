@@ -28,6 +28,10 @@ __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count, unsigne
 #include "../core/name_table.h"
 #include "../core/file_manager.h"
 #include "field.h"
+#include "package.h"
+#include "property_base.h"
+#include "uclass.h"
+#include "struct_is_child_of.h"
 
 inline void *operator new(unsigned int Size, FArray &Array)
 {
@@ -35,63 +39,7 @@ inline void *operator new(unsigned int Size, FArray &Array)
     return (BYTE *)Array.Data + Index * Size;
 }
 
-class UClass;
-class UStruct;
-class UProperty;
-
 #define ANY_PACKAGE ((UObject *)-1)
-
-class UPackage : public UObject {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UProperty : public UField {
-public:
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual const TCHAR *ImportText(const TCHAR *Text, BYTE *Data, INT PortFlags);
-    virtual UBOOL ExportText(INT Index, TCHAR *Text, BYTE *Data, BYTE *Delta, INT PortFlags);
-
-    INT unk_30[3];
-    INT Offset;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-
-    UField *Children;
-    INT unk_34[13];
-};
-
-class UClass : public UStruct {
-public:
-    UBOOL IsChildOf(const UClass *Base) const
-    {
-        for (const UClass *Type = this; Type; Type = static_cast<UClass *>(Type->SuperField))
-            if (Type == Base)
-                return 1;
-        return 0;
-    }
-
-    INT unk_68[17];
-    TArray<BYTE> Defaults;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 struct FObjectImport {
     INT unk_00[6];

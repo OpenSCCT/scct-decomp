@@ -10,53 +10,9 @@
 #include "../core/containers.h"
 #include "../lib/directx/d3d8_device.h"
 #include "screen_rect.h"
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FVector V, FLOAT InW) : FVector(V), W(InW) {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-
-    void Set(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
-    {
-        X = InX;
-        Y = InY;
-        Z = InZ;
-        W = InW;
-    }
-
-    // Adds the first three parts. The fourth stays as it is.
-    FPlane operator+(FPlane P) const { return FPlane(X + P.X, Y + P.Y, Z + P.Z, W); }
-};
-
-struct FSphere : public FPlane {
-    FSphere(FVector V, FLOAT InW) : FPlane(V, InW) {}
-};
-
-__declspec(dllimport) extern const FVector GMath_Zero;
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
-
-// How the device takes a colour.
-struct FColor {
-    union {
-        struct {
-            BYTE B, G, R, A;
-        };
-        DWORD DWColor;
-    };
-};
+#include "../math/core_math.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -74,24 +30,6 @@ inline void operator delete(void *Ptr, const TCHAR *Tag)
 
 class FBaseTexture;
 class UViewport;
-
-class ALevelInfo {
-public:
-    BYTE unk_000[0x483];
-    BYTE GlowThreshold;                 // 0x483
-};
-
-class APlayerController {
-public:
-    BYTE unk_000[0x1a0];
-    ALevelInfo *Level;                  // 0x1a0
-    BYTE unk_1a4[0x514 - 0x1a4];
-    FLOAT CrossEyedFactor;              // 0x514
-    BYTE unk_518[4];
-    INT DoGlow;                         // 0x51c
-    BYTE unk_520[8];
-    FColor GlowColor;                   // 0x528
-};
 
 class UViewport {
 public:

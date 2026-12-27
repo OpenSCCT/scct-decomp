@@ -114,6 +114,7 @@ inline FArray::~FArray()
     ArrayNum = ArrayMax = 0;
 }
 #include "../core/array_add_zeroed.h"
+#include "../object/uclass.h"
 
 template<class T> inline void TArray<T>::Empty(INT Slack)
 {
@@ -199,28 +200,6 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
     return &Array(Index);
 }
 
-// An array without slack: 8 bytes. The name is the one in its allocation tags.
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT Num() const { return ArrayNum; }
-    void Realloc(INT ElementSize)
-    {
-        Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-    }
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (Data == 0) {
-            INT Size = ArrayNum * ElementSize;
-            Data = Size > 0 ? appMalloc(Size, L"FSArray::Add") : 0;
-        } else
-            Realloc(ElementSize);
-        return Index;
-    }
-};
 template <class T> class TSimpleArray : public FSArray {
 public:
     T &operator()(INT i) { return ((T *)Data)[i]; }
@@ -228,14 +207,9 @@ public:
     INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
 };
 
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return SomeBase == 0;
@@ -248,25 +222,9 @@ class UMeshAnimation;
 class FLevelSceneNode;
 class USkeletalMeshInstance;
 
-struct FReferenceBonePose {
-    FQuat Orientation;
-    FVector Position;
-    FLOAT Length, XSize, YSize, ZSize;
-};
-
-// One bone of the reference skeleton: 0x40 bytes.
-struct FMeshBone {
-    FName Name;
-    DWORD Flags;
-    FReferenceBonePose BonePos;
-    INT ParentIndex, NumChildren, Depth;
-};
-
-struct FNamedBone {
-    FName Name;
-    DWORD Flags;
-    INT ParentIndex;
-};
+#include "mesh_animation_data.h"
+#include "../core/simple_array_realloc.h"
+#include "../core/simple_array_add.h"
 
 class UPrimitive : public UObject {
 public:
@@ -325,39 +283,6 @@ public:
     TArray<struct FCollisionCapsule> CollisionCapsules;     // +0x2a0
     TArray<struct FCollisionSphere> CollisionSpheres;       // +0x2ac
     TSimpleArray<FCoords> InverseReferencePose;             // +0x2b8
-};
-
-struct MotionChunk {
-    virtual ~MotionChunk();
-    virtual void SampleTrack(INT TrackIndex, FLOAT Time, FQuat &Orientation, FVector &Position,
-                             USkeletalMeshInstance *Instance, INT SampleFlags,
-                             UBOOL bBackwards, UBOOL bLoop);
-    virtual void SampleRootTrack(FLOAT Time, FQuat &Orientation, FVector &Position,
-                                 USkeletalMeshInstance *Instance, INT SampleFlags,
-                                 UBOOL bBackwards, UBOOL bLoop);
-    virtual UBOOL IsReady();
-    virtual void GetOrientationKey(INT TrackIndex, INT Key, FQuat &Orientation);
-    virtual void GetPositionKey(INT TrackIndex, INT Key, FVector &Position);
-
-    BYTE unk_04[0x10 - 0x04];
-    FLOAT TrackTime;
-    BYTE unk_14[0x48 - 0x14];
-    INT NumRootKeys;
-};
-
-struct FMeshAnimSeq {
-    BYTE unk_00[0x14];
-    INT NumFrames;
-};
-
-class UMeshAnimation : public UObject {
-public:
-    virtual struct FMeshAnimSeq *GetAnimSeq(FName Sequence); // slot 22
-    virtual void VirtualSlot23();
-    virtual MotionChunk *GetMovement(FName Sequence);       // slot 24
-
-    INT InternalVersion;
-    TArray<FNamedBone> RefBones;
 };
 
 struct MeshAnimLinkup {
@@ -556,7 +481,6 @@ public:
 };
 #pragma pack(pop)
 
-typedef char MotionChunk_size[sizeof(MotionChunk) == 0x4c ? 1 : -1];
 typedef char FMeshBone_size[sizeof(FMeshBone) == 0x40 ? 1 : -1];
 typedef char MeshAnimChannel_size[sizeof(MeshAnimChannel) == 0x90 ? 1 : -1];
 typedef char ULodMesh_size[sizeof(ULodMesh) == 0xf4 ? 1 : -1];

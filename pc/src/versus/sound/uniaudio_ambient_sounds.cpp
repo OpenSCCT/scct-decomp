@@ -1,4 +1,5 @@
 // uniaudio_ambient_sounds.cpp -- which ambient sounds ask for a source this frame
+
 #include "uniaudio_ambient_scene.h"
 #include "sound_radius.h"
 
@@ -104,5 +105,18 @@ void UUNIAudioSubsystem::RequestAmbientSound(TSArray<FSoundRequest> &Requests, A
     } else if ((Actor->AmbientSound->Flags & 0x10) && Actor == Region.Zone) {
         if (Device.Sources(i).State == SOURCEFADE_Out)
             Device.Sources(i).State = SOURCEFADE_In;
+    }
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// Scaffolding for the link, not part of the unit: Update (0x205260) calls it once for each actor
+// with an ambient sound.
+void Driver_AmbientSounds(UUNIAudioSubsystem *Audio, TSArray<FSoundRequest> &Requests,
+                          ULevel *Level, const FVector &Location)
+{
+    for (INT i = 0; i < Level->Actors.Num(); i++) {
+        if (Level->Actors(i))
+            Audio->RequestAmbientSound(Requests, Level->Actors(i), Level, Location);
     }
 }

@@ -2,6 +2,11 @@
 
 #define VERSUS_ROTATOR_VECTOR_CALLED
 #include "defense_engine.h"
+#define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
+#include "../../math/core_math.h"
+
+#include "defense_layout.h"
+#include "../../object/uclass_defaults.h"
 
 // FVector::Normalize (retail also holds it out of line at 0x4f7a0)
 inline UBOOL FVector::Normalize()
@@ -17,7 +22,7 @@ inline UBOOL FVector::Normalize()
     return 0;
 }
 
-// The direction the rotation points in: FRotator::Vector (0x41330) where retail has it inline.
+// The direction the rotation points in: FRotator::Vector where retail has it inline.
 inline FVector RotationVector(const FRotator &Rotation)
 {
     return (GMath.UnitCoords / Rotation).XAxis;
@@ -43,7 +48,7 @@ UBOOL ASBackPackInteraction::CanUse(ASPlayerController *TheController)
             || IsKindOf(Gadget, ASGadTorcheLaser::StaticClass()))
             continue;
         if (Count < 4)
-            bFull[Count] = Gadget->Charge >= ((ASGadget *)Gadget->Class->Defaults)->Charge;
+            bFull[Count] = Gadget->Charge >= ((ASGadget *)Gadget->Class->GetDefaultObject())->Charge;
         Count++;
     }
     if (bFull[0] && bFull[1] && bFull[2] && bFull[3])
@@ -94,11 +99,41 @@ UBOOL Driver_CanUse(ASBackPackInteraction *Interaction, ASPlayerController *Play
 
 // The link reads the functions below as context. Other sources record them.
 
-// ASBackPackInteraction::eventReplicateMate (0x1b9a70, recorded as
+// ASBackPackInteraction::eventReplicateMate (recorded as
 // versus-script-event-replicate-mate-1b9a70)
 __declspec(noinline) void ASBackPackInteraction::eventReplicateMate(ASBasePawn *Mate)
 {
     ASMateInteraction_eventReplicateMate_Parms Parms;
     Parms.Mate = Mate;
     ProcessEvent(FindFunctionChecked(NAME_ReplicateMate, 0), &Parms, 0);
+}
+
+#pragma intrinsic(sqrt)
+
+// FVector::SafeNormalInPlace
+__declspec(noinline) FVector FVector::SafeNormalInPlace()
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum >= 1.e-8f) {
+        FLOAT Scale = 1.0f / (FLOAT)sqrt(SquareSum);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        return *this;
+    }
+    return GMath_Zero;
+}
+
+// FRotator::Vector
+__declspec(noinline) FVector FRotator::Vector()
+{
+    return (GMath.UnitCoords / *this).XAxis;
+}
+
+typedef FVector (FRotator::*VectorMethod)();
+void Escape(void *);
+void Driver_Vector()
+{
+    VectorMethod M = &FRotator::Vector;
+    Escape(&M);
 }

@@ -40,7 +40,7 @@ UBOOL UTcpNetDriver::InitBase(UBOOL Connect, FNetworkNotify *InNotify, FURL &URL
 {
     INT &Port = URL.Port;
     if (!Connect)
-        VirtualSlot23();
+        LowLevelDestroy();
     if (!InitSockets(Error))
         return 0;
 

@@ -1,6 +1,14 @@
 // server_link.cpp -- the script class SBase.SLANServerLink: how a server answers the
 // clients that look for one on the local network
 #include "lan_links.h"
+#include "../../build.h"
+#include "../../../unreal_types.h"
+#include "../../core/memory_allocator.h"
+#include "../../core/containers.h"
+#include "../../core/array_free.h"
+#include "../../core/array_destroy.h"
+#include "../../core/array_remove.h"
+#include "lan_server.h"
 
 struct SLANServerLink_StringReturn_Parms {      // of the events that return a string
     FString ReturnValue;
@@ -33,7 +41,7 @@ void ASLANServerLink::execReceivedBinary(FFrame &Stack, RESULT_DECL)
         Info.NbPlayers = eventgetNbPlayers();
         Info.PBEnabled = eventgetPBServerSetting();
         Info.TimeLimit = eventgetTimeLimit();
-        Info.Platform = GetPlatform();
+        Info.Platform = GetPlateFormCPP();
         appStrcpy(Info.PlayerName, *eventgetPlayerName());
         Info.EngineVersion = LAN_ENGINE_VERSION;
         Info.ProcessTime = appSeconds() - StartTime;
@@ -79,11 +87,21 @@ FString ASLANServerLink::eventgetLevelName()
     return Parms.ReturnValue;
 }
 
-// Scaffolding for the link, not part of the unit.
+// The servers the client links of this process have found.
+TArray<FLanServer> GLanServers;
+
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
+
 void Driver_LanServer(Native *Natives)
 {
     Escape(GNatives);
     Natives[0] = (Native)&ASLANServerLink::execReceivedBinary;
     Natives[1] = (Native)&ASLANServerLink::execStopServer;
+}
+
+void Driver_LanServerArray(TArray<FLanServer> *Arrays)
+{
+    Arrays[0].~TArray<FLanServer>();
+    Arrays[1].~TArray<FLanServer>();
 }

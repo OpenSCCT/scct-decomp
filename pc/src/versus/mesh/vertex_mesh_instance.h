@@ -20,6 +20,7 @@
 #include "../actor/actor_types.h"
 #include "../level/primitive.h"
 #include "mesh_animation_data.h"
+#include "../actor/actor.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -29,7 +30,6 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 
 
-class AActor;
 class FLevelSceneNode;
 struct FDynamicActor;
 class FDynamicLight;
@@ -166,64 +166,14 @@ public:
 };
 #pragma pack(pop)
 
-class AActor : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void AnimEnd(INT Channel);  // slot 48
-
-    BYTE unk_28[0x8c - 0x28];
-    FVector Velocity;                   // +0x8c
-    BYTE unk_98[0x1bc - 0x98];
-    UMesh *Mesh;                        // +0x1bc
-    BYTE unk_1c0[0x1d4 - 0x1c0];
-    UMeshInstance *MeshInstance;        // +0x1d4
-    BYTE unk_1d8[0x2a8 - 0x1d8];
-    FAnimRep SimAnim;                   // +0x2a8
-    BYTE unk_2b0[0x2d9 - 0x2b0];
-    BYTE DrawType;                      // +0x2d9
-    BYTE unk_2da[0x2ec - 0x2da];
-    DWORD unk_2ec_0 : 2;                // +0x2ec
-    DWORD bNetDirty : 1;
-    DWORD unk_2ec_3 : 7;
-    DWORD bReplicateAnimations : 1;
-    DWORD unk_2ec_11 : 21;
-
-    UBOOL IsAnimating(INT Channel)
-    {
-        if (DrawType == DT_Mesh && Mesh) {
-            Mesh->MeshGetInstance(this);
-            return MeshInstance->IsAnimating(Channel);
-        }
-        return 0;
+inline UBOOL AActor::IsAnimating(INT Channel) const
+{
+    if (DrawType == DT_Mesh && Mesh) {
+        Mesh->MeshGetInstance(this);
+        return MeshInstance->IsAnimating(Channel);
     }
-    void ReplicateAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT Frame, FLOAT TweenRate,
-                       FLOAT Last, UBOOL bLooping);         // 0x8ecc0
-};
+    return 0;
+}
 
 typedef char UVertMesh_boxes[sizeof(UVertMesh) == 0x130 ? 1 : -1];
 typedef char UVertMeshInstance_size[sizeof(UVertMeshInstance) == 0xe0 ? 1 : -1];

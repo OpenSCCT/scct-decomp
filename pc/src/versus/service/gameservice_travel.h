@@ -7,16 +7,11 @@
 #include "gameservice.h"
 #include "travel_globals.h"
 #include "travel_classes.h"
+#include "../engine/player.h"
 
 class APlayerController;
 class UEngine;
 
 inline void *__cdecl operator new(unsigned int Size) { return GMalloc->Malloc(Size, L"new"); }
-
-class UPlayer {
-public:
-    BYTE               unk_0[0x30];
-    APlayerController *Actor;
-};
 
 #endif // VERSUS_GAMESERVICE_TRAVEL_H

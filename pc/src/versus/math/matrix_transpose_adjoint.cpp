@@ -7,32 +7,17 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "core_math.h"
+#include "identity_matrix.h"
 #include "../object/object.h"
 #include "../level/primitive.h"
+#include "../actor/actor.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-__declspec(dllimport) extern const FVector GBoxStartMin;  // 0x10ccacc4
-
 inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
-
-class AActor
-{
-public:
-    BYTE unk_0[0x80];
-    FVector Location;          // 0x80
-    BYTE unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;       // 0xb0
-    FVector PrePivot;          // 0xbc
-    BYTE unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;         // 0xe0
-    BYTE unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;           // 0x23c
-    FMatrix LocalToWorld() const; // 0x9e5b0
-};
 
 class UModel : public UPrimitive
 {
@@ -118,7 +103,7 @@ UnnamedModelContext::UnnamedModelContext(DWORD In00, DWORD In04, const AActor *I
     }
     else
     {
-        LocalToWorld = TransposeAdjoint = FMatrix::Identity;
+        LocalToWorld = TransposeAdjoint = GIdentityMatrix;
     }
 }
 
@@ -196,7 +181,7 @@ FBox &FBox::operator+=(const FVector &Other)
 
 FBox FBox::TransformBy(const FMatrix &M) const
 {
-    FBox NewBox(GBoxStartMin, GMath_Zero);
+    FBox NewBox(GMath_UnitX, GMath_Zero);
     for (INT i = 0; i < 2; i++)
         for (INT j = 0; j < 2; j++)
             for (INT k = 0; k < 2; k++)
@@ -231,7 +216,7 @@ void Driver_141070(void *Mem, const AActor *A, FBox *Out)
 
 void Driver_1410d0(DWORD A, DWORD B, const AActor *Owner, FVector V, DWORD F)
 {
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     UnnamedModelContext Ctx(A, B, Owner, V, F);
     Escape(&Ctx);
 }

@@ -14,11 +14,12 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../math/down_vector.h"
+#include "../core/qword.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 typedef unsigned int UINT;
-typedef unsigned __int64 QWORD;
 
-#define RESULT_DECL void *const Result
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -46,7 +47,6 @@ enum ETraceFlags
 //   0x10ccacc0 = GZeroVector (0, 0, 0)
 
 class __single_inheritance UObject;
-class UClass;
 class UFunction;
 class UStruct;
 class UPrimitive;
@@ -58,30 +58,6 @@ class USkeletalMeshInstance;
 class ULevel;
 class AActor;
 class AController;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-struct FStateFrame
-{
-    BYTE  unk_00[0x1c];
-    QWORD ProbeMask; // +0x1c
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -133,8 +109,6 @@ struct FCheckResult : public FIteratorActorList
         , unk_34(0)
     {}
 };
-
-class UClass : public UObject {};
 
 class USkeletalMeshInstance : public UObject
 {

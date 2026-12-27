@@ -18,15 +18,15 @@ public:
 // FLightMapPage::GetChild
 FTexture *FLightMapPage::GetChild(INT ChildIndex, INT *OutX, INT *OutY)
 {
-    FLightMapTexture *LightMap = &Level->Model->LightMaps(Children(ChildIndex));
+    FLightMap *LightMap = &Level->Model->LightMaps(Children(ChildIndex));
     *OutX = LightMap->OffsetX;
     *OutY = LightMap->OffsetY;
     LightMap->Level = Level;
     return LightMap;
 }
 
-// FStoredLightMapPage::GetTextureData
-void FStoredLightMapPage::GetTextureData(INT MipIndex, void *Dest, INT Stride,
+// FStaticLightMapTexture::GetTextureData
+void FStaticLightMapTexture::GetTextureData(INT MipIndex, void *Dest, INT Stride,
                                          ETextureFormat Format, UBOOL bColoredMips)
 {
     if (!Mips[MipIndex].Num())
@@ -35,14 +35,14 @@ void FStoredLightMapPage::GetTextureData(INT MipIndex, void *Dest, INT Stride,
     Mips[MipIndex].TLazyArray<BYTE>::Unload();
 }
 
-// FStoredLightMapPage::UnloadRawTextureData
-void FStoredLightMapPage::UnloadRawTextureData(INT MipIndex)
+// FStaticLightMapTexture::UnloadRawTextureData
+void FStaticLightMapTexture::UnloadRawTextureData(INT MipIndex)
 {
     Mips[MipIndex].TLazyArray<BYTE>::Unload();
 }
 
-// FStoredLightMapPage::GetFirstMip: the client's settings can leave out the larger mip.
-INT FStoredLightMapPage::GetFirstMip()
+// FStaticLightMapTexture::GetFirstMip: the client's settings can leave out the larger mip.
+INT FStaticLightMapTexture::GetFirstMip()
 {
     if (GClient && GClient->unk_98 - GClient->unk_a0->unk_34 / 2 > 0)
         return 1;

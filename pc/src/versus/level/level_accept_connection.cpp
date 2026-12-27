@@ -3,18 +3,8 @@
 #include "../lib/crt/kept_text.h"
 #include "../core/app_stricmp.h"
 #include "../core/string_compare.h"
+#include "../net/channels.h"
 
-
-// A channel of a connection.
-class UChannel : public UObject {
-public:
-    UNetConnection *Connection;         // +0x28
-    INT             ChIndex;            // +0x2c
-    BYTE            unk_30[0x54 - 0x30];
-    _WORD           ChType;             // +0x54
-};
-
-enum EChannelType { CHTYPE_None, CHTYPE_Control, CHTYPE_Actor, CHTYPE_File };
 
 enum EAcceptConnection { ACCEPTC_Reject, ACCEPTC_Ignore, ACCEPTC_Accept };
 

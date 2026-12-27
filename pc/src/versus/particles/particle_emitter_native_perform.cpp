@@ -7,6 +7,8 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../object/object.h"
+#include "../actor/game_info.h"
+#include "../script/frame.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -18,26 +20,6 @@ inline FLOAT FVector::GetMax() const { return Max(Max(X, Y), Z); }
 inline FLOAT FRange::GetMax() const { return ::Max(Min, Max); }
 
 __forceinline FLOAT FRangeVector::GetMax() const { return ::Max(::Max(X.GetMax(), Y.GetMax()), Z.GetMax()); }
-
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-class ASecurity : public UObject {
-public:
-    void execNativePerform(FFrame &Stack, void *const Result);
-};
 
 // native function NativePerform(int SecType, string Param1, string Param2);
 // The Versus body is empty.
@@ -56,12 +38,6 @@ class UStaticMesh {
 public:
     BYTE unk_0[0x28];
     FBox BoundingBox;
-};
-
-class AActor {
-public:
-    BYTE unk_0[0xbc];
-    FVector Velocity; // 0xbc (name inferred)
 };
 
 class UParticleEmitter : public UObject {
@@ -135,10 +111,9 @@ void UMeshEmitter::Initialize(INT InMaxParticles)
 // FBox::ExpandBy (0x81a70) belongs to the next work item; it is defined here so
 // the LTCG link gives it retail's register convention (this in EAX, result in ECX).
 // Neutral names: two engine vectors the box constructor seeds itself from.
-extern FVector *GUnnamed_10ccacc4;
 FBox::FBox(const FVector &A, const FVector &B) : Min(A), Max(B)
 {
-    Min = *GUnnamed_10ccacc4;
+    Min = GMath_UnitX;
     Max = GMath_Zero;
     *this += A;
     *this += B;
@@ -157,7 +132,7 @@ INT UMeshEmitter::UpdateParticles(FLOAT DeltaTime)
         FLOAT Size = (UniformSize ? StartSizeRange.X.GetMax() : StartSizeRange.GetMax()) * Scale;
         BoundingBox = BoundingBox.ExpandBy(MeshExtent.GetMax() * Size * 2.f);
         if (Owner39c)
-            BoundingBox = BoundingBox.ExpandBy(Owner39c->Velocity.Size() * Size);
+            BoundingBox = BoundingBox.ExpandBy(Owner39c->PrePivot.Size() * Size);
     }
     return Result;
 }

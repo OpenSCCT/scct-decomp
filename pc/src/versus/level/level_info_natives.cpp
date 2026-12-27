@@ -7,9 +7,11 @@
 #include "../core/string_compare.h"
 #include "../core/array_free.h"
 #include "../engine/url.h"
+#include "../actor/info.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
 #define NULL 0
-#define RESULT_DECL void *const Result
 #define TEXT(s) L##s
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -21,19 +23,13 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B)
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
 
-class UClass;
 class UPackageMap;
-struct FFrame;
 
 enum ELoadFlags
 {
     LOAD_NoWarn = 0x0002,
     LOAD_Quiet  = 0x2000,
 };
-
-class UStruct : public UField {};
-class UState : public UStruct {};
-class UClass : public UState {};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -47,23 +43,6 @@ template<class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : NULL;
 }
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *VTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
@@ -98,24 +77,6 @@ public:
     BYTE unk_28[0xf0 - 0x28];
     UEngine *Engine;
     FURL URL;
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ULevel *XLevel;
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    void execGetAddressURL(FFrame &Stack, RESULT_DECL);
-    void execIsEntry(FFrame &Stack, RESULT_DECL);
-    void execGetLevelBrief(FFrame &Stack, RESULT_DECL);
-    UTexture *GetLevelBrief(FString MapName);
-    UTexture *GetLevelPicture(FString MapName);
-    void execGetLevelPicture(FFrame &Stack, RESULT_DECL);
 };
 
 // RVA 0x122620

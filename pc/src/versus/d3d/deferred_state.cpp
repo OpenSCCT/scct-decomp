@@ -10,7 +10,7 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 
-extern FMatrix FMatrix_Identity;    // retail 0x10cc9560
+extern FMatrix GIdentityMatrix;    // retail 0x10cc9560
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -149,7 +149,7 @@ struct UnnamedRecord_6cd70
 void UnnamedRecord_6cd70::Init()
 {
     A = 0; B = 0; C = 0; D = 0;
-    Matrix = FMatrix_Identity;
+    Matrix = GIdentityMatrix;
     E50 = 0; E51 = 0;
     E54 = 0;
     E58 = 0;
@@ -187,7 +187,7 @@ UnnamedLightState_6ce90::UnnamedLightState_6ce90()
     UnnamedLight_6ce90 *L = Lights;
     for (INT i = 8; i; i--, L++)
     {
-        appMemcpy(&L->Matrix, &FMatrix_Identity, sizeof(FMatrix));
+        appMemcpy(&L->Matrix, &GIdentityMatrix, sizeof(FMatrix));
         L->B = 3; L->C = 3; L->D = 3;
         L->F = 2; L->G = 2;
         L->O = 0; L->M = 0; L->N = 0;
@@ -246,6 +246,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_6cc60(UnnamedState_6cc60 *S) { S->ResetTexCoords(); }
 void Driver_6cd00(UnnamedState_6cc60 *S, void *B) { S->UnbindBuffer(B); }
 void Driver_6ccd0(UnnamedTransforms_6ccd0 *T, INT I, const FMatrix *M) { T->SetMatrix(I, M); }
-void Driver_6cd70(UnnamedRecord_6cd70 *R) { Escape(&FMatrix_Identity); R->Init(); }
-UnnamedLightState_6ce90 *Driver_6ce90(void *Mem) { Escape(&FMatrix_Identity); return new (Mem) UnnamedLightState_6ce90; }
+void Driver_6cd70(UnnamedRecord_6cd70 *R) { Escape(&GIdentityMatrix); R->Init(); }
+UnnamedLightState_6ce90 *Driver_6ce90(void *Mem) { Escape(&GIdentityMatrix); return new (Mem) UnnamedLightState_6ce90; }
 void Driver_6cdd0(UnnamedTransform_6cdd0 *T, FLOAT S) { T->Scale(S); }

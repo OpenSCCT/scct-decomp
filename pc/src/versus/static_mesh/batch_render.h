@@ -3,10 +3,9 @@
 #define VERSUS_STATIC_MESH_BATCH_RENDER_H
 
 #include "render_types.h"
+#include "../math/identity_matrix.h"
 
 #pragma pack(push, 4)
-
-extern FMatrix GIdentityMatrix;
 
 // The batch elements of the level that a scene has collected (0x14e3f0 fills the list).
 struct FStaticMeshBatchList {

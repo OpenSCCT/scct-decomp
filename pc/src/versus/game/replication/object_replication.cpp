@@ -45,7 +45,7 @@ INT *ASGoggleBeam::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire
                                        UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AActor::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (Role == ROLE_Authority) {
             DOREP(AActor, bHidden);
         }
@@ -58,7 +58,7 @@ INT *ASWeapon::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, IN
                                    UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AInventory::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (Role == ROLE_Authority) {
             DOREP(AActor, bEMFIsOn);
             DOREP(AActor, EMFOpacity);
@@ -77,7 +77,7 @@ INT *ASGadget::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, IN
                                    UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AInventory::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if (StaticClass()->ClassCastFlags & CLASS_NativeReplication) {
+    if (StaticClass()->ClassFlags & CLASS_NativeReplication) {
         if (bNetOwner && bNetDirty && Role == ROLE_Authority) {
             DOREP(ASGadget, IsAPadUpGadget);
             if (!bSkipActorPropertyReplication || bNetInitial) {

@@ -1,6 +1,7 @@
 // motion_chunk.cpp -- the movement of one animation: the tracks of its bones, reading and copying them
 #include "mesh_animation_data.h"
 #include "../core/memory_allocator.h"
+#include "../core/memory_operators.h"
 #include "../math/app_floor.h"
 #include "../math/core_math_functions.h"
 #include "../math/min_max.h"

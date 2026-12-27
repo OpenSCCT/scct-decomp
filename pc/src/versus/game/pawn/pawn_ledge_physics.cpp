@@ -1,4 +1,5 @@
 // pawn_ledge_physics.cpp -- whether a pawn stands in front of a fence it can climb
+
 #include "pawn_physics_layout.h"
 #include "../../materials/material.h"
 
@@ -152,4 +153,54 @@ void RegisterNative(Native Function);
 void Driver_CheckFence()
 {
     RegisterNative((Native)&ASBasePawn::execCheckFence);
+}
+
+// The body follows the recorded unit at 0x17cdd0. It stands as an inline function the compiler does
+// not expand, so its callers take its scratch registers as lost. Never a unit.
+
+// The link reads the functions below as context. Other sources record them.
+
+static inline FLOAT Distance(FLOAT Value)
+{
+    return Value >= 0.f ? Value : -Value;
+}
+
+// Whether two points lie within a tolerance on every axis.
+__declspec(noinline) inline INT PointsAreNear(const FVector &A, const FVector &B, FLOAT Tolerance)
+{
+    if (Distance(A.X - B.X) >= Tolerance)
+        return 0;
+    if (Distance(A.Y - B.Y) >= Tolerance)
+        return 0;
+    if (Distance(A.Z - B.Z) >= Tolerance)
+        return 0;
+    return 1;
+}
+
+INT ComparePoints(const FVector *Points)
+{
+    return PointsAreNear(Points[0], Points[1], 0.1f) + PointsAreNear(Points[2], Points[3], 0.1f);
+}
+
+// game/pawn/pawn_math_users.cpp holds the coordinate operator to the ordinary member convention.
+// Rotation is the recorded unit at 0x500c0: the link puts it inline where it can. Never a unit.
+
+// FAKEMATCH: the original is FCoords::operator/, 0x411a0. This body only shows the link that the
+// rotation's address is not kept.
+__declspec(noinline) FCoords FCoords::operator/(const FRotator &R) const
+{
+    FCoords Coords = *this;
+    Coords.XAxis.X *= (FLOAT)R.Pitch;
+    Coords.YAxis.Y *= (FLOAT)R.Yaw;
+    Coords.ZAxis.Z *= (FLOAT)R.Roll;
+    return Coords;
+}
+
+FRotator FVector::Rotation()
+{
+    FRotator R;
+    R.Yaw = (INT)(appAtan2(Y, X) * (65535.f / (2.f * 3.1415927f)));
+    R.Pitch = (INT)(appAtan2(Z, appSqrt(X * X + Y * Y)) * (65535.f / (2.f * 3.1415927f)));
+    R.Roll = 0;
+    return R;
 }

@@ -7,6 +7,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 
 // Retail 0x74860 (another unit). Defined here so the link gives it the same
 // register convention (this in ECX, Other in EAX).
@@ -101,7 +102,7 @@ __declspec(noinline) void UnnamedRenderInterface_6d6f0::SetTexModifier(FTexModif
     case TCS_Stream0: case TCS_Stream1: case TCS_Stream2: case TCS_Stream3:
     case TCS_Stream4: case TCS_Stream5: case TCS_Stream6: case TCS_Stream7:
         Stage->TexCoordIndex = Info->TexCoordSource;
-        if (!Info->TexCoordProjected && Info->Matrix == FMatrix::Identity)
+        if (!Info->TexCoordProjected && Info->Matrix == GIdentityMatrix)
             Stage->UseMatrix = 0;
         else
         {
@@ -113,7 +114,7 @@ __declspec(noinline) void UnnamedRenderInterface_6d6f0::SetTexModifier(FTexModif
     {
         FMatrix Inverse, Combined;
         D3DXMatrixInverse(&Inverse, 0, &Transforms->View);
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             D3DXMatrixMultiply(&Combined, &Inverse, &Info->Matrix);
             Stage->Matrix = Combined;
@@ -125,7 +126,7 @@ __declspec(noinline) void UnnamedRenderInterface_6d6f0::SetTexModifier(FTexModif
         break;
     }
     case TCS_CameraCoords:
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             Stage->Matrix = Info->Matrix;
             Stage->UseMatrix = 1;
@@ -137,7 +138,7 @@ __declspec(noinline) void UnnamedRenderInterface_6d6f0::SetTexModifier(FTexModif
     case TCS_WorldEnvMapCoords:
     {
         FMatrix Temp;
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             D3DXMatrixMultiply(&Temp, &Transforms->View, &Info->Matrix);
             D3DXMatrixTranspose(&Temp, &Temp);
@@ -150,7 +151,7 @@ __declspec(noinline) void UnnamedRenderInterface_6d6f0::SetTexModifier(FTexModif
         break;
     }
     case TCS_CameraEnvMapCoords:
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             Stage->Matrix = Info->Matrix;
             Stage->UseMatrix = 1;
@@ -270,7 +271,7 @@ __declspec(noinline) void __stdcall SetStageBlend_6d960(UnnamedD3DDevice *Device
 void Escape(void *);
 void Driver_6d6f0(UnnamedRenderInterface_6d6f0 *RI, FTexModifierInfo *Info, FD3DStageState *Stage)
 {
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     RI->SetTexModifier(Info, Stage);
 }
 void Driver_6d930(UnnamedD3DDevice *Device, UnnamedBaseTexture *Texture, FD3DStageState *Stage, UBOOL A, UBOOL B)

@@ -7,7 +7,7 @@
 #include "../build.h"
 #include "motion_tracking.h"
 
-extern FMatrix FMatrix_Identity;
+extern FMatrix GIdentityMatrix;
 
 /*
 ================
@@ -20,7 +20,7 @@ __declspec(noinline) FD3DMaterialState::FD3DMaterialState()
 {
     FD3DStageState *Stage = Stages;
     for (INT i = 8; i; i--, Stage++) {
-        appMemcpy(&Stage->Matrix, &FMatrix_Identity, sizeof(FMatrix));
+        appMemcpy(&Stage->Matrix, &GIdentityMatrix, sizeof(FMatrix));
         Stage->AddressU = 3;
         Stage->AddressV = 3;
         Stage->AddressW = 3;
@@ -125,7 +125,7 @@ void Escape(const void *Pointer);
 void Driver_motion_tracking_link(FD3DRenderInterface *RI, IDirect3DTexture8 *A,
     IDirect3DTexture8 *B, IDirect3DTexture8 *C, FScreenRect *Rects)
 {
-    Escape(&FMatrix_Identity);
+    Escape(&GIdentityMatrix);
     RI->Blur(A, B, C, Rects, Rects + 1, Rects + 2);
     RI->Blur(B, C, A, Rects + 1, Rects + 2, Rects);
 }

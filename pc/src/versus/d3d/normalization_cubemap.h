@@ -7,6 +7,7 @@
 
 #include "../materials/base_texture.h"
 #include "../math/core_math.h"
+#include "../math/core_math_functions.h"
 
 #define SMALL_NUMBER (1.e-8f)
 
@@ -15,11 +16,6 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline INT appFloor(FLOAT Value) { return (INT)floor(Value); }
-
-template<class T> inline T Clamp(const T X, const T Min, const T Max)
-{
-    return X < Min ? Min : X < Max ? X : Max;
-}
 
 inline FVector FVector::SafeNormal() const
 {

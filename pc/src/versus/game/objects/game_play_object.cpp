@@ -7,6 +7,7 @@
 #include "game_play_object_events.h"
 #include "../../core/array_destroy.h"
 #include "../../actor/event_parms.h"
+#include "../../actor/draw_type.h"
 
 extern "C" double __cdecl fabs(double);
 extern "C" int __cdecl abs(int);
@@ -31,7 +32,6 @@ inline FLOAT Distance(const FVector &A, const FVector &B)
 
 enum { TRACE_MineBlocks = 0x286 };      // name invented
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
-enum { DT_None = 0, DT_StaticMesh = 8 };
 enum { EVT_Trigger, EVT_Untrigger, EVT_TriggerUntrigger, EVT_UntriggerTrigger };
 
 inline void AActor::SetDrawType(BYTE NewDrawType)

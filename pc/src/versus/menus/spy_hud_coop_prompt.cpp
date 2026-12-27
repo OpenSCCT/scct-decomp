@@ -66,7 +66,7 @@ void SpyHud::UpdateCoopMove()
             static_cast<ASBasePawn *>(Pawn)->CheckIfCanStartSHL(Location, Direction, ZipP1, ZipP2, 0)) {
             ShowCoopMove(0);
         } else if (Pawn->Physics == PHYS_Ledge &&
-            static_cast<ASBasePawn *>(Pawn)->FindHoistClimbType(0, Pawn->Location - HoistOffsetZ * GMath_UnitZ,
+            static_cast<ASBasePawn *>(Pawn)->FindHoistClimbType(0, Pawn->Location - HoistOffsetZ * *GMath_UnitZ.Vector,
                                                                -Pawn->Rotation.Vector(), 0, 0) > 0) {
             ShowCoopMove(2);
         } else {

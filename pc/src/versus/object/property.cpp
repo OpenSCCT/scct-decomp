@@ -9,8 +9,8 @@
 #include "../core/archive.h"
 #include "../core/name.h"
 #include "field.h"
-
-enum ECppProperty { EC_CppProperty };
+#include "property_base.h"
+#include "property_types.h"
 
 enum EPropertyFlags
 {
@@ -19,46 +19,6 @@ enum EPropertyFlags
     CPF_Transient = 0x00002000,
 };
 
-
-class UProperty;
-
-class UProperty : public UField
-{
-public:
-    SWORD ArrayDim;       // 0x30
-    SWORD ElementSize;    // 0x32
-    DWORD PropertyFlags;  // 0x34
-    FName Category;       // 0x38
-    INT Offset;           // 0x3c
-    BYTE unk_40[8];
-    UProperty *ConstructorLinkNext;   // 0x48
-    UProperty *NextRef;               // 0x4c
-    BYTE unk_50[4];
-    _WORD RepOffset;                  // 0x54
-
-    UProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags);
-
-    virtual void VSlot27(); virtual void VSlot28();
-    virtual UBOOL Identical(const void *A, const void *B) const;                       // 29
-    virtual UBOOL ExportCppItem(void *Out, BYTE *Data, BYTE *Delta) const;             // 30 (neutral name)
-    virtual UBOOL ExportCppValue(void *Out, BYTE *Data, BYTE *Delta) const;            // 31
-    virtual void ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *DefaultValue, INT PortFlags) const; // 32
-    virtual void VSlot33();
-    virtual UBOOL ExportText(INT Index, TCHAR *ValueStr, BYTE *Data, BYTE *Delta, INT PortFlags) const; // 34
-    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);       // 35
-    virtual void VSlot36(); virtual void VSlot37();
-    virtual UBOOL Port() const;                                                        // 38
-
-    void Serialize(FArchive &Ar);
-
-    INT GetSize() const { return ArrayDim * ElementSize; }
-    UBOOL Matches(const void *A, const void *B, INT ArrayIndex) const
-    {
-        INT Ofs = Offset + ArrayIndex * ElementSize;
-        return Identical((BYTE *)A + Ofs, B ? (BYTE *)B + Ofs : 0);
-    }
-    UField *GetOuterUField() const { return (UField *)GetOuter(); }
-};
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -120,11 +80,10 @@ void UProperty::CopySingleValue(void *Dest, void *Src, UObject *SuperObject)
     appMemcpy(Dest, Src, ElementSize);
 }
 
-// RVA 0x542f0: slot 31 of UNameProperty/UStrProperty. Forwards to slot 30
-// with a null third argument and reports success. Neutral member names.
-UBOOL UProperty::ExportCppValue(void *Out, BYTE *Data, BYTE *Delta) const
+// RVA 0x542f0: slot 31 of UNameProperty and UStrProperty
+UBOOL UProperty::NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const
 {
-    ExportCppItem(Out, Delta, 0);
+    SerializeItem(Ar, Data, 0);
     return 1;
 }
 
@@ -136,17 +95,11 @@ UBOOL UProperty::Port() const
         && GetFName().GetIndex() != NAME_Class;
 }
 
-// Scaffolding for the link, not part of the unit: a derived property
-// constructor calls the UProperty constructor the way retail subclasses do.
-class UDriverProperty_54140 : public UProperty
-{
-public:
-    UDriverProperty_54140(INT InOffset, FName InCategory, DWORD InFlags)
-        : UProperty(EC_CppProperty, InOffset, InCategory, InFlags) {}
-};
+// Scaffolding for the link, not part of the unit: the constructor of a derived
+// property calls the UProperty constructor.
 void Escape(void *);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_54140(void *Mem, INT InOffset, FName InCategory, DWORD InFlags)
 {
-    new(Mem) UDriverProperty_54140(InOffset, InCategory, InFlags);
+    ::new(Mem) UNameProperty(EC_CppProperty, InOffset, InCategory, InFlags);
 }

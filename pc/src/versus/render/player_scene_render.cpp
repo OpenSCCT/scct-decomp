@@ -17,8 +17,6 @@
 #include "../object/object_factory.h"
 #include "../core/core_globals.h"
 #include "../engine/engine_globals.h"
-extern const FVector &GMath_One;
-extern const FVector &GMath_Zero;
 void UpdateVertexPools(UViewport *Viewport);
 
 

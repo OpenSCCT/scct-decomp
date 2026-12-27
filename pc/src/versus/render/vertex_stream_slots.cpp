@@ -9,8 +9,7 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
-
-typedef unsigned __int64 QWORD;
+#include "raw_streams.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -20,75 +19,10 @@ inline void *operator new[](unsigned int Size) { return GMalloc->Malloc(Size, L"
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
 
 #include "vertex_component.h"
-class FRenderResource {
-public:
-    virtual ~FRenderResource();
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-};
-
-class FVertexStream : public FRenderResource {
-public:
-    virtual INT GetStride() = 0;
-    virtual INT GetSize() = 0;
-    virtual void VirtualSlot5() = 0;
-    virtual INT GetComponents(FVertexComponent *Components) = 0;
-    virtual void GetStreamData(void *Dest) = 0;
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex) = 0;
-};
-
-struct FLineVertex {
-    FVector Point;
-    FColor Color;
-};
-
-// Lines collected for one draw call.
-class FLineBatcher : public FVertexStream {
-public:
-    TArray<FLineVertex> Vertices;
-
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
-
-struct FCanvasVertex {
-    FVector Point;
-    FColor Color;
-    FLOAT U, V;
-};
-
-// Tiles and text collected for one draw call.
-class FCanvasUtil : public FVertexStream {
-public:
-    BYTE unk_4[0x90];
-    TArray<FCanvasVertex> Vertices;
-
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
-
-// A stream of vertex colors.
-class FRawColorStream : public FVertexStream {
-public:
-    TArray<FColor> Colors;
-
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
+#include "line_batcher.h"
+#include "../canvas/canvas_util.h"
 
 #pragma pack(push, 4)
-class FRawIndexBuffer : public FRenderResource {
-public:
-    TArray<_WORD> Indices;
-    QWORD CacheId;
-    INT Revision;
-
-    virtual void GetContents(void *Dest);
-    virtual INT Stripify();
-    virtual void CacheOptimize();
-};
 #pragma pack(pop)
 
 // 0x111a60: slot 6 of FLineBatcher

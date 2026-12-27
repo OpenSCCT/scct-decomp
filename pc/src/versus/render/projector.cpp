@@ -13,6 +13,8 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../core/array_remove.h"
+#include "../actor/info.h"
+#include "../actor/projectors.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -23,7 +25,6 @@ inline void operator delete(void* Ptr) { GMalloc->Free(Ptr); }
 // Remove is 0x119c0.
 
 class ULevel;
-class AProjector;
 
 // Projector render info: projector back pointer at 0, reference count at 4.
 class FProjectorRenderInfo
@@ -49,12 +50,6 @@ struct FProjectorList
 {
     TArray<FProjectorRef*> Projectors;
 };
-class ALevelInfo
-{
-public:
-    char unk_0[0x3b0];
-    FLOAT TimeSeconds;                      // 0x3b0
-};
 
 class ULevel
 {
@@ -69,30 +64,12 @@ public:
     TArray<TArray<FProjectorRenderInfo*>*> ZoneProjectors; // 0x4ac8
 };
 
-class AProjector
-{
-public:
-    virtual void Slot0();
-    char unk_4[0x1a0 - 4];
-    ALevelInfo* Level;                      // 0x1a0
-    ULevel* XLevel;                         // 0x1a4
-    char unk_1a8[0x464 - 0x1a8];
-    FProjectorRenderInfo* RenderInfo;       // 0x464
-    char unk_468[0x478 - 0x468];
-    DWORD Bit0 : 1, Bit1 : 1, Bit2 : 1, Bit3 : 1, Bit4 : 1;
-    DWORD bProjectStatic : 1;               // bit 5 (name is a guess)
-    DWORD Bit6 : 1, Bit7 : 1, Bit8 : 1, Bit9 : 1, Bit10 : 1, Bit11 : 1, Bit12 : 1;
-    DWORD bStaticProjector : 1;             // bit 13 (name is a guess)
-    void Detach(UBOOL Force);
-    void Abandon();
-};
-
 void AProjector::Detach(UBOOL Force)
 {
     if (RenderInfo)
     {
-        RenderInfo->Detach(XLevel, bStaticProjector, Force);
-        if (!bStaticProjector && !bProjectStatic)
+        RenderInfo->Detach(XLevel, bDynamicAttach, Force);
+        if (!bDynamicAttach && !bLevelStatic)
         {
             for (INT i = 0; i < XLevel->DynamicProjectors.Num(); i++)
             {
@@ -255,8 +232,22 @@ typedef void (AProjector::*DetachFn)(UBOOL);
 typedef void (AProjector::*AbandonFn)();
 void Escape(DetachFn);
 void Escape(AbandonFn);
-void Driver_c9aa0(AProjector *P, UBOOL Force) { Escape(&AProjector::Detach); P->Detach(Force); }
-void Driver_c9b60(AProjector *P) { Escape(&AProjector::Abandon); P->Abandon(); }
+#pragma inline_depth(0)
+void Keep_Detach(AProjector *Object, UBOOL Force)
+{
+    Object->AProjector::Detach(Force);
+}
+#pragma inline_depth()
+
+void Driver_c9aa0(AProjector *P, UBOOL Force) { Escape((void *)&Keep_Detach); Escape(&AProjector::Detach); P->AProjector::Detach(Force); }
+#pragma inline_depth(0)
+void Keep_Abandon(AProjector *Object)
+{
+    Object->AProjector::Abandon();
+}
+#pragma inline_depth()
+
+void Driver_c9b60(AProjector *P) { Escape((void *)&Keep_Abandon); Escape(&AProjector::Abandon); P->AProjector::Abandon(); }
 INT Driver_c9bb0(TArray<FProjectorRenderInfo*> *A, FProjectorRenderInfo **I) { Escape(&GMalloc); return A->AddUniqueItem(*I); }
 void Driver_c9c30(FPlane *Out, const FVector *A, const FVector *B, const FVector *C) { new(Out) FPlane(*A, *B, *C); }
 void Driver_c9d30(FPlane *Out, const FVector *A, const FVector *B) { new(Out) FPlane(*A, *B); }

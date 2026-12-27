@@ -41,23 +41,7 @@ inline TCHAR* winToUNICODE( TCHAR* ACh, const ANSICHAR* InACh, INT Count )
     winToUNICODE((TCHAR*)appAlloca(winGetSizeUNICODE(str)*sizeof(TCHAR)),str,winGetSizeUNICODE(str))
 
 #include "../core/string_output_device_construct.h"
-
-struct FFrame;
-
-typedef void (UObject::*Native)( FFrame& TheStack, void* const Result );
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void* Node;
-    UObject* Object;
-    BYTE* Code;
-
-    void Step( UObject* Context, void* const Result )
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])( *this, Result );
-    }
-};
+#include "../script/frame.h"
 
 // The object that answers "KEYNAME <n>" through its FExec base at +0x2c.
 class UnnamedKeyNamer_4a4 : public UObject {

@@ -21,6 +21,10 @@
 #include "../core/array_remove.h"
 #include "../actor/actor_types.h"
 #include "../level/primitive.h"
+#include "../core/qword.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
+#include "../object/property_base.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -29,23 +33,12 @@ extern "C" double __cdecl fabs(double Value);
 
 class UNetDriver;
 class UEngine;
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
-struct FFrame;
-struct FStateFrame;
 
-typedef unsigned __int64 QWORD;
-
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -56,38 +49,7 @@ template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 // Core.Object: 0x28 bytes, 22 virtual functions
 // Object flags. Names invented.
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0xac - 0x8c];
-    TArray<BYTE> Defaults;
-    BYTE  unk_b8[0x10c - 0xb8];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
 
 // A class's prime divides the product of every class made from it.
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -97,38 +59,8 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 1;
 }
 
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 // The frame of an object that runs state code. The mask sits on a four-byte boundary.
 #pragma pack(push, 4)
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-    QWORD   ProbeMask;
-};
 #pragma pack(pop)
 
 // Object, if it is of class T or of a class made from it.

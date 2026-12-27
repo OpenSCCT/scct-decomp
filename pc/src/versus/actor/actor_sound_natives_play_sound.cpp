@@ -10,8 +10,12 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "pawn.h"
+#include "info.h"
+#include "controller.h"
+#include "../object/uclass.h"
+#include "../object/ufunction.h"
 
-#define RESULT_DECL void *const Result
 
 enum ENetMode {
     NM_Standalone = 0,
@@ -30,36 +34,12 @@ enum EFunctionFlags {
 };
 
 struct FGuid;
-struct FFrame;
-class UClass;
-class UStruct;
-class UFunction;
 class USound;
 class USkeletalMeshInstance;
-class APawn;
-class ALevelInfo;
-class AController;
-class APlayerController;
 class ULevel;
 class UEngine;
 class UClient;
 class UViewport;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_UBOOL(Var) DWORD Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_UBOOL_OPTX(Var, Def) DWORD Var = Def; Stack.Step(Stack.Object, &Var)
@@ -69,137 +49,14 @@ struct FFrame : public FOutputDevice {
 #define P_GET_NAME_OPTX(Var, Def) FName Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
 
-class UClass : public UObject {
-public:
-    BYTE  unk_28[0x60];
-    DWORD ClassCastFlags;
-};
-
-class UStruct : public UObject {
-public:
-};
-
-class UFunction : public UStruct {
-public:
-    enum { StaticClassCastFlag = CLASS_IsAUFunction };
-    BYTE  unk_28[0x40];
-    DWORD FunctionFlags;
-};
-
 template<class T> inline T *Cast(UObject *Src)
 {
-    return (Src && (Src->GetClass()->ClassCastFlags & T::StaticClassCastFlag)) ? (T *)Src : 0;
+    return (Src && (Src->GetClass()->ClassFlags & CLASS_IsAUFunction)) ? (T *)Src : 0;
 }
 
 class USkeletalMeshInstance : public UObject {
 public:
     INT FindAnimIndex(FName SeqName);
-};
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-    virtual void VirtualSlot22();
-    virtual void GetOptimizedRepList();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void Tick();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void PreRaytrace();
-    virtual void PostRaytrace();
-    virtual void VirtualSlot34();
-    virtual void PreNetReceive();
-    virtual void PostNetReceive();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void ShouldTickInEntry();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void PostScriptDestroyed();
-    virtual void ShouldTrace();
-    virtual void GetPrimitive();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void SetBase();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void IsNetRelevantFor();
-    virtual void VirtualSlot58();
-    virtual void SetZone();
-    virtual void SetVolumes();
-    virtual void VirtualSlot61();
-    virtual void PostBeginPlay();
-    virtual void setPhysics();
-    virtual void performPhysics();
-    virtual void BoundProjectileVelocity();
-    virtual void processHitWall();
-    virtual void processLanded();
-    virtual void physFalling();
-    virtual void FindSlopeRotation();
-    virtual void VirtualSlot70();
-    virtual void stepUp();
-    virtual void VirtualSlot72();
-    virtual void PlayAnim();
-    virtual void PlayAnimAfter();
-    virtual void VirtualSlot75();
-    virtual void EndRootMotion();
-    virtual void VirtualSlot77();
-
-    BYTE                   unk_28[0xdc];
-    AActor                *Owner;                // 0x104
-    BYTE                   unk_108[0x8c];
-    APawn                 *Instigator;           // 0x194
-    BYTE                   unk_198[0x8];
-    ALevelInfo            *Level;                // 0x1a0
-    ULevel                *XLevel;               // 0x1a4
-    BYTE                   unk_1a8[0x2c];
-    USkeletalMeshInstance *MeshInstance;         // 0x1d4
-    BYTE                   unk_1d8[0x9c];
-    FLOAT                  TransientSoundVolume; // 0x274
-    FLOAT                  TransientSoundRadius; // 0x278
-    BYTE                   unk_27c[0x7c];
-
-    void execPlaySound(FFrame &Stack, RESULT_DECL);
-};
-
-class APawn : public AActor {
-public:
-    BYTE  unk_2f8[0x148];
-    FLOAT SoundDampening; // 0x440
-};
-
-class ALevelInfo : public AActor {
-public:
-    BYTE         unk_2f8[0x1b0];
-    BYTE         NetMode;        // 0x4a8
-    BYTE         unk_4a9[0x67];
-    AController *ControllerList; // 0x510
-};
-
-class AController : public AActor {
-public:
-    virtual void CheckHearSound(AActor *SoundMaker, INT Id, USound *S, FVector &Parameters,
-                                FLOAT Radius, UBOOL Attenuate, INT AnimIndex);
-
-    BYTE         unk_2f8[0x18];
-    DWORD        bIsPlayer : 1;  // 0x310
-    BYTE         unk_314[0x10];
-    AController *nextController; // 0x324
-};
-
-class APlayerController : public AController {
-public:
 };
 
 class UViewport : public UObject {
@@ -245,7 +102,7 @@ void AActor::execPlaySound(FFrame &Stack, RESULT_DECL)
     if (Instigator && (Instigator == this || Instigator == Owner))
         Volume *= Instigator->SoundDampening;
 
-    INT AnimIndex = (AnimName != NAME_None) ? MeshInstance->FindAnimIndex(AnimName) : -1;
+    INT AnimIndex = (AnimName != NAME_None) ? ((USkeletalMeshInstance *)MeshInstance)->FindAnimIndex(AnimName) : -1;
 
     INT Id = GetIndex() * 16 + Slot * 2 + bNoOverride;
     FVector Parameters(Volume, Radius, Pitch);

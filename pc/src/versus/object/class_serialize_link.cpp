@@ -7,6 +7,7 @@
 #include "../core/archive.h"
 #include "field.h"
 #include "field_iterator.h"
+#include "property_types.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -59,30 +60,6 @@ inline FArchive &operator<<(FArchive &Ar, FDependency &Dependency)
     }
 SERIALIZE_ARRAY(FDependency)
 SERIALIZE_ARRAY(FName)
-
-class UProperty : public UField {
-public:
-    virtual void VirtualSlot3();
-    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
-    virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject);
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    INT GetSize() const { return ArrayDim * ElementSize; }
-
-    short      ArrayDim;
-    short      ElementSize;
-    DWORD      PropertyFlags;
-    INT        unk_38;
-    INT        Offset;
-    INT        unk_40[2];
-    UProperty *ConstructorLinkNext;
-};
-
-class UBoolProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-};
 
 enum { CPF_Transient = 0x2000 };
 

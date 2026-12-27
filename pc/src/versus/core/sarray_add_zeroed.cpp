@@ -2,27 +2,18 @@
 #include "../build.h"
 #include "memory_allocator.h"
 #include "app_memzero.h"
-
-// An array without a separate capacity: every change of the count reallocates it.
-class FSArray {
-public:
-    BYTE *Data;
-    INT Num;
-
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT Count);
-};
+#include "simple_array.h"
 
 // FSArray::Add: the recorded unit is versus-vd-3b5e0; its body is here for the link alone.
 __declspec(noinline) INT FSArray::Add(INT Count, INT ElementSize)
 {
-    INT Index = Num;
-    Num += Count;
+    INT Index = ArrayNum;
+    ArrayNum += Count;
     if (!Data)
-        Data = Num * ElementSize > 0
-            ? (BYTE *)GMalloc->Malloc(Num * ElementSize, L"FSArray::Add") : 0;
+        Data = ArrayNum * ElementSize > 0
+            ? (BYTE *)GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add") : 0;
     else
-        Data = (BYTE *)GMalloc->Realloc(Data, Num * ElementSize, L"FSArray");
+        Data = (BYTE *)GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
     return Index;
 }
 
@@ -30,7 +21,7 @@ __declspec(noinline) INT FSArray::Add(INT Count, INT ElementSize)
 __declspec(noinline) INT FSArray::AddZeroed(INT ElementSize, INT Count)
 {
     INT Index = Add(Count, ElementSize);
-    appMemzero(Data + Index * ElementSize, ElementSize * Count);
+    appMemzero((BYTE *)Data + Index * ElementSize, ElementSize * Count);
     return Index;
 }
 

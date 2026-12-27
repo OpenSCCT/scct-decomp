@@ -2,21 +2,16 @@
 #include "splayer_geometry.h"
 #include "../../engine/interactions.h"
 #include "../../magma/interface/interface_interaction.h"
-
-// What reads the pad and the mouse. Method names invented.
-class UPlayer : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void StartRumble(INT Pad, INT LowFrequency, INT HighFrequency, FLOAT Duration);
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void EnableRumble(UBOOL bEnable);
-};
+#include "../../engine/player.h"
 
 class UViewport : public UPlayer {
 public:
+    virtual void RumblePadStart(INT Pad, INT Left, INT Right, FLOAT Duration);
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void RumbleEnable(UBOOL bEnable);
+
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 };
@@ -42,7 +37,7 @@ void ASPlayerController::execRumblePadStart(FFrame &Stack, RESULT_DECL)
     P_GET_FLOAT(Duration);
     P_FINISH;
     if (Player && Player->IsA(UViewport::StaticClass()) && !static_cast<UMagmaInteraction *>(GMagmaInteraction)->IsInMenus()) {
-        Player->StartRumble(-1, LowFrequency, HighFrequency, Duration);
+        ((UViewport *)Player)->RumblePadStart(-1, LowFrequency, HighFrequency, Duration);
     }
 }
 
@@ -52,6 +47,6 @@ void ASPlayerController::execRumbleEnable(FFrame &Stack, RESULT_DECL)
     P_GET_UBOOL(bEnable);
     P_FINISH;
     if (Player && Player->IsA(UViewport::StaticClass())) {
-        Player->EnableRumble(bEnable);
+        ((UViewport *)Player)->RumbleEnable(bEnable);
     }
 }

@@ -11,6 +11,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
 
 // RVA 0x4fbc0 (item 0202), copied for its LTCG convention.
 __declspec(noinline) FMatrix::FMatrix(const FPlane &InX, const FPlane &InY, const FPlane &InZ, const FPlane &InW)
@@ -96,20 +97,6 @@ __declspec(noinline) FTranslationMatrix::FTranslationMatrix(const FVector &Delta
     SetPlanes(*this, FPlane(1.f, 0.f, 0.f, 0.f), FPlane(0.f, 1.f, 0.f, 0.f),
               FPlane(0.f, 0.f, 1.f, 0.f), FPlane(Delta.X, Delta.Y, Delta.Z, 1.f));
 }
-
-class AActor
-{
-public:
-    char unk_0[0x80];
-    FVector Location;           // +0x80
-    char unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;        // +0xb0
-    FVector PrePivot;           // +0xbc
-    char unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;          // +0xe0
-    char unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;            // +0x23c
-};
 
 class USkeletalMesh
 {

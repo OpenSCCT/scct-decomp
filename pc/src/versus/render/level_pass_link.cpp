@@ -9,6 +9,7 @@
 #include "scene_node_types.h"
 #include "scene_model_types.h"
 #include "level_render_state.h"
+#include "../actor/draw_type.h"
 
 struct FBspSection;
 
@@ -27,8 +28,6 @@ struct FTranslucentListNode {
     BYTE unk_08[0x18 - 0x08];
     FTranslucentListNode *Next;
 };
-
-enum { DT_StaticMesh = 8 };
 
 // FLevelSceneNode::IsBspSectionVisible, 0x1171f0
 UBOOL FLevelSceneNode::IsBspSectionVisible(INT Section) const

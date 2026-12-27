@@ -9,13 +9,8 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-
-typedef unsigned __int64 QWORD;
-
-struct FStateFrame {
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;
-};
+#include "../core/qword.h"
+#include "../script/frame.h"
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const

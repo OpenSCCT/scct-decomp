@@ -10,6 +10,9 @@
 #include "../math/core_math.h"
 #include "gui_core.h"
 #include "component_on_click.h"
+#include "../actor/controller.h"
+#include "../engine/player.h"
+#include "../object/uclass.h"
 
 enum EMenuState
 {
@@ -20,16 +23,8 @@ enum EMenuState
     MSAT_Disabled = 4,
 };
 
-class UClass;
 class UFunction;
 class USound;
-
-class UClass
-{
-public:
-    BYTE unk_00[0x28];
-    UClass *SuperField;
-};
 
 extern DOUBLE __cdecl appSeconds();
 extern DOUBLE MouseReleased_LastClickTime; // static DOUBLE inside MouseReleased (0x10c91238)
@@ -46,20 +41,6 @@ class ULevel
 public:
     BYTE unk_00[0xf0];
     UEngine *Engine; // +0xf0
-};
-
-class APlayerController
-{
-public:
-    BYTE unk_00[0x1a4];
-    ULevel *XLevel; // +0x1a4
-};
-
-class UPlayer
-{
-public:
-    BYTE unk_00[0x30];
-    APlayerController *Actor; // +0x30
 };
 
 void UGUIController::PlayInterfaceSound(USound *Sound)
@@ -94,7 +75,7 @@ T *Cast(UObject *Src)
 {
     if (Src)
     {
-        for (UClass *TempClass = Src->Class; TempClass; TempClass = TempClass->SuperField)
+        for (UClass *TempClass = Src->Class; TempClass; TempClass = TempClass->GetSuperClass())
         {
             if (TempClass == T::StaticClass())
                 return (T *)Src;

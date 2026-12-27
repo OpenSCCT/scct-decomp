@@ -1,14 +1,7 @@
-// Work item w3 0318 (RVA 0x10a350-0x10a625), built with /GL and linked with
-// /LTCG. Names are neutral: the record types and classes are unidentified.
-// - 0x10a480: operator<< for a 40-byte record (archive in ESI, record in EAX).
-//   Versions before 171 stored the vector at 0x0c after the four dwords.
-// - 0x10a3d0: operator<< for TArray of those records (archive in EAX, array in EBX).
-// - 0x10a350: operator<< for a struct holding the array, an object and four dwords
-//   (archive on the stack, struct in EAX); before version 107 the last dword
-//   is reset to INDEX_NONE on load.
-// - 0x10a550: constructor of a class (vtable 0x10c03b18) with a TArray and an
-//   embedded object whose constructor is 0x10a5c0 (vtable 0x10c03ac8, two
-//   24-byte elements and a 64-bit cache id drawn as counter * 256 + 0xE0).
+// model_archives.cpp -- storing the parts of a UModel
+//
+// Before version 171 a vertex stored its normal last.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/name.h"
@@ -17,8 +10,8 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../core/array_count.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/bsp_vertex_stream.h"
+#include "../render/light_maps.h"
 
 #define INDEX_NONE -1
 
@@ -30,41 +23,28 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
-// 40-byte record serialized at 0x10a480 (name unknown).
-struct UnnamedStruct_10a480
+// operator<<
+FArchive &operator<<(FArchive &Ar, FBspVertex &R)
 {
-    INT A;
-    INT B;
-    INT C;
-    FVector V;      // 0x0c
-    INT D;          // 0x18
-    INT E;          // 0x1c
-    INT F;          // 0x20
-    INT G;          // 0x24
-};
-
-// RVA 0x10a480.
-FArchive &operator<<(FArchive &Ar, UnnamedStruct_10a480 &R)
-{
-    Ar << R.A << R.B << R.C;
+    Ar << R.Position.X << R.Position.Y << R.Position.Z;
     if (Ar.Ver() >= 171)
-        Ar << R.V;
-    Ar << R.D << R.E << R.F << R.G;
+        Ar << R.Normal;
+    Ar << R.U << R.V << R.U2 << R.V2;
     if (Ar.Ver() < 171)
-        Ar << R.V;
+        Ar << R.Normal;
     return Ar;
 }
 
-// RVA 0x10a3d0.
-FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct_10a480> &A)
+// operator<<
+FArchive &operator<<(FArchive &Ar, TArray<FBspVertex> &A)
 {
     A.CountBytes(Ar);
     if (Ar.IsLoading()) {
         INT NewNum;
         Ar << AR_INDEX(NewNum);
-        A.FArray::Empty(sizeof(UnnamedStruct_10a480), NewNum);
+        A.FArray::Empty(sizeof(FBspVertex), NewNum);
         for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&((UnnamedStruct_10a480 *)A.Data)[A.FArray::Add(1, sizeof(UnnamedStruct_10a480))]) UnnamedStruct_10a480;
+            Ar << *new(&((FBspVertex *)A.Data)[A.FArray::Add(1, sizeof(FBspVertex))]) FBspVertex;
     } else {
         Ar << AR_INDEX(A.ArrayNum);
         for (INT i = 0; i < A.ArrayNum; i++)
@@ -73,11 +53,11 @@ FArchive &operator<<(FArchive &Ar, TArray<UnnamedStruct_10a480> &A)
     return Ar;
 }
 
-// Struct serialized at 0x10a350 (name unknown).
-struct UnnamedStruct_10a350
+// The nodes with one material and one light map texture.
+struct FBspSection
 {
     INT unk_0;
-    TArray<UnnamedStruct_10a480> Records;   // 0x04
+    TArray<FBspVertex> Records;   // 0x04
     INT unk_10;
     INT unk_14;
     INT A;          // 0x18
@@ -87,8 +67,8 @@ struct UnnamedStruct_10a350
     INT D;          // 0x28
 };
 
-// RVA 0x10a350.
-FArchive &operator<<(FArchive &Ar, UnnamedStruct_10a350 &S)
+// operator<<
+FArchive &operator<<(FArchive &Ar, FBspSection &S)
 {
     Ar << S.Records << S.A;
     Ar << S.Object << S.B << S.C << S.D;
@@ -97,59 +77,30 @@ FArchive &operator<<(FArchive &Ar, UnnamedStruct_10a350 &S)
     return Ar;
 }
 
-// 24-byte element of UnnamedClass_10a5c0 (constructor 0x10a6b0, destructor 0x109a8df0).
-struct UnnamedStruct_10a6b0
+// 24-byte element of FStaticLightMapTexture.
+struct FLightMapMip
 {
-    UnnamedStruct_10a6b0();
-    ~UnnamedStruct_10a6b0();
+    FLightMapMip();
+    ~FLightMapMip();
     BYTE unk_0[0x18];
 };
 
-// UE2 MakeCacheID shape, inlined: counter * 256 + type.
-inline QWORD MakeCacheID_10a5c0(INT Type)
-{
-    QWORD Result = GCacheIdCounter * 0x100 + Type;
-    GCacheIdCounter++;
-    return Result;
-}
-
 #pragma pack(push, 4)
-class UnnamedClass_10a5c0
-{
-public:
-    UnnamedClass_10a5c0();
-    virtual void Slot0();
-    UnnamedStruct_10a6b0 Elements[2];   // 0x04
-    BYTE unk_34[0x40 - 0x34];
-    QWORD CacheId;                      // 0x40
-    INT Revision;                       // 0x48
-};
 #pragma pack(pop)
 
-// RVA 0x10a5c0.
-UnnamedClass_10a5c0::UnnamedClass_10a5c0()
+// FStaticLightMapTexture::FStaticLightMapTexture
+FStaticLightMapTexture::FStaticLightMapTexture()
 {
-    CacheId = MakeCacheID_10a5c0(0xE0);
+    CacheId = MakeCacheID(CID_RenderTexture);
     Revision = 0;
 }
 
-class UnnamedClass_10a550
-{
-public:
-    UnnamedClass_10a550();
-    virtual void Slot0();
-    INT unk_4;
-    TArray<INT> Array;              // 0x08
-    UnnamedClass_10a5c0 Inner;      // 0x14
-};
-
-// RVA 0x10a550.
-UnnamedClass_10a550::UnnamedClass_10a550()
+// FLightMapPage::FLightMapPage
+FLightMapPage::FLightMapPage()
 {
 }
 
-// ---- Not part of this item: callee defined so LTCG gives it its retail
-// register convention (copied from item 0318, RVA 0x1ea40: archive in ESI, index in EDI).
+// Scaffolding for the link, not part of the units.
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.IsLoading() && !Ar.IsSaving()) {
@@ -191,12 +142,11 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// ---- Scaffolding for the link, not part of the unit.
 void Escape(void *);
 
-void Driver_10a350(FArchive *Ar, UnnamedStruct_10a350 *S, UnnamedStruct_10a350 *S2, void *Mem)
+void Driver_10a350(FArchive *Ar, FBspSection *S, FBspSection *S2, void *Mem)
 {
     *Ar << *S;
     *Ar << *S2;
-    Escape(new (Mem) UnnamedClass_10a550);
+    Escape(new (Mem) FLightMapPage);
 }

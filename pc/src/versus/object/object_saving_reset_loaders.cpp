@@ -10,6 +10,7 @@
 #include "object.h"
 #include "../core/containers.h"
 #include "../core/lazy_array.h"
+#include "uclass.h"
 
 // UObject::IsIn
 inline UBOOL UObject::IsIn(UObject *SomeOuter) const
@@ -24,15 +25,7 @@ inline UBOOL UObject::IsIn(UObject *SomeOuter) const
 
 enum { CLASS_RuntimeStatic = 0x80 };
 
-class UClass;
 class ULinkerLoad;
-
-class UClass : public UObject
-{
-public:
-    BYTE unk_28[0x88 - 0x28];
-    DWORD ClassFlags;            // 0x88
-};
 
 struct FObjectImport
 {

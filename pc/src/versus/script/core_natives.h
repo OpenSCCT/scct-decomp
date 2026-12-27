@@ -16,23 +16,16 @@
 #include "../object/property_globals.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../core/qword.h"
+#include "frame.h"
+#include "../object/property_types.h"
+#include "../object/uclass.h"
 
 #ifndef VERSUS_CORE_ARRAY_FREE_H
 inline FArray::~FArray() {}
 #endif
-class UClass;
 class UFunction;
-class UProperty;
-struct FFrame;
-struct FStateFrame;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef unsigned __int64 QWORD;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -72,113 +65,14 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-class UStruct;
-
 extern BYTE  GLetScratch[];     // what an assignment through None writes to; name invented
 extern DWORD GRuntimeUCFlags;   // name invented
 enum { RUC_ArrayLengthSet = 1 };    // the variable is the length of a dynamic array
 
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-UField    *Children;        // +0x30
-    INT        PropertiesSize;  // +0x34: bytes of one instance
-    BYTE       unk_38[0x30];
-    QWORD      ProbeMask;       // +0x68: probe functions the state or class implements
-    QWORD      IgnoreMask;      // +0x70: probe functions the state lets through
-    BYTE       unk_78[0x8];
-    FFieldHash FieldHash;       // +0x80
-
-    UBOOL StructCompare(const void *A, const void *B);
-};
-
 UProperty *FindObjectProperty(UStruct *Struct, const TCHAR *Name);  // name invented
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
-
-class UProperty : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-virtual void VirtualSlot28();
-    virtual UBOOL Identical(const void *A, const void *B);                      // +0x74
-    virtual void VirtualSlot30(); virtual void VirtualSlot31(); virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual UBOOL ExportText(INT Index, TCHAR *Text, BYTE *Data, BYTE *DefaultData,
-                             INT PortFlags);                                    // +0x88
-    virtual void CopySingleValue(void *Dest, void *Src, UObject *Owner = 0);    // +0x8c
-    virtual void CopyCompleteValue(void *Dest, void *Src, UObject *Owner = 0);  // +0x90
-    virtual void DestroyValue(void *Dest);                                      // +0x94
-
-    short ArrayDim;             // +0x30: elements of a fixed array
-    short ElementSize;          // +0x32: bytes of one element
-    BYTE  unk_34[0x8];
-    INT   Offset;               // +0x3c: of the value in its owner
-    BYTE  unk_40[0x18];
-};
-
-class UBoolProperty : public UProperty {
-public:
-    DWORD BitMask;              // +0x58: the property's bit in its word
-};
-
-class UArrayProperty : public UProperty {
-public:
-    UProperty *Inner;           // +0x58: the element's property
-};
-
-class UClass : public UStruct {
-public:
-    virtual UStruct *GetInheritanceSuper();
-DWORD  ClassFlags;          // +0x88
-    BYTE   unk_8c[0x20];
-    FArray Defaults;            // +0xac: the default property values
-};
-
-// The state of one executing script function.
-struct FFrame : public FOutputDevice {
-    void    *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    INT ReadInt()
-    {
-        INT Value = *(INT *)Code;
-        Code += sizeof(INT);
-        return Value;
-    }
-    INT ReadWord()
-    {
-        INT Value = *(_WORD *)Code;
-        Code += sizeof(_WORD);
-        return Value;
-    }
-    FName ReadName()
-    {
-        FName Value = *(FName *)Code;
-        Code += sizeof(FName);
-        return Value;
-    }
-    UObject *ReadObject()
-    {
-        UObject *Value = *(UObject **)Code;
-        Code += sizeof(INT);
-        return Value;
-    }
-};
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 #pragma pack(push, 4)
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    *Locals;
-    BYTE     unk_14[0x4];
-    UStruct *StateNode;         // +0x18: the state the object is in
-    QWORD    ProbeMask;         // +0x1c
-};
 #pragma pack(pop)
 
 // Finds a field in the object's state, then in its class.

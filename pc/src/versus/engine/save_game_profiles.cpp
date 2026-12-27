@@ -36,7 +36,7 @@ void UPCSaveGameDevice::Tick(FLOAT DeltaTime)
 // file here, not of a log.
 void UPCSaveGameDevice::UseProfile()
 {
-    LogFile = GPlatformInfo->unk_34;
+    LogFile = GSys->SavePath;
     LogFile += L"\\";
     LogFile += *ProfileName;
     LogFile += L".pro";

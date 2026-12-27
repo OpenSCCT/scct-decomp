@@ -18,8 +18,12 @@
 #include "../core/array_remove.h"
 #include "soft_body_records.h"
 #include "../materials/material.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
+#include "../render/line_batcher.h"
+#include "../render/line_batcher_destroy.h"
+#include "../object/uclass.h"
 
 template<class T> __declspec(noinline) TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
@@ -28,16 +32,6 @@ template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
-class FIndexBuffer {
-public:
-    virtual void VirtualSlot0();
-};
 
 class FDynamicLight;
 class FRenderInterface;
@@ -110,38 +104,6 @@ public:
     }
 };
 
-struct FLineVertex {
-    FVector Position;
-    FColor Color;
-
-    FLineVertex(FVector InPosition, FColor InColor) { Position = InPosition; Color = InColor; }
-};
-
-// Collects lines and draws them together.
-class FLineBatcher : public FVertexStream {
-public:
-    FLineBatcher(FRenderInterface *InRI, UBOOL InZTest);    // 0x1116c0
-    virtual void VirtualSlot0();
-    ~FLineBatcher() { Flush(); }
-    void DrawLine(FVector Start, FVector End, FColor Color);    // 0x1119a0
-    void Flush(DWORD PolyFlags = 0);                            // 0x111790
-
-    TArray<FLineVertex> Vertices;
-    QWORD CacheId;
-    UBOOL ZTest;
-    FRenderInterface *RI;
-};
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x100 - 0x28];
-};
-
-class AActor;
-
-class ALevelInfo;
 class FSceneNode;
 
 // A projector as the renderer sees it.
@@ -162,107 +124,8 @@ public:
     DWORD ProjectorFlags;
 };
 
-class AActor : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
-    virtual AActor *GetProjectorBase();     // the actor whose projectors count; 0x12a340
-
-    // The first skin, or the texture where there is none.
-    UMaterial *GetFirstSkin() { return Skins.Num() ? Skins(0) : Texture; }
-
-    BYTE unk_028[0x170 - 0x28];
-    FLOAT HeatOpacity;
-    FLOAT HeatRadius;
-    FLOAT HeatIntensity;
-    FLOAT EMFIntensity;
-    FLOAT EMFOpacity;
-    BYTE unk_184[0x1a0 - 0x184];
-    ALevelInfo *Level;
-    BYTE unk_1a4[0x210 - 0x1a4];
-    TArray<FProjectorRenderInfo *> Projectors;
-    BYTE unk_21c[0x228 - 0x21c];
-    UMaterial *Texture;
-    BYTE unk_22c[0x240 - 0x22c];
-    TArray<UMaterial *> Skins;
-    BYTE unk_24c[0x2e8 - 0x24c];
-    BITFIELD unk_2e8 : 10;
-    BITFIELD bSideFadeEffect : 1;
-    BITFIELD : 0;
-    BITFIELD unk_2ec : 16;
-    BITFIELD bEMFIsOn : 1;
-    BITFIELD : 0;
-    BYTE unk_2f0[4];
-    BITFIELD unk_2f4 : 6;
-    BITFIELD bSelected : 1;
-    BITFIELD : 0;
-};
-
-class ALevelInfo : public AActor {
-public:
-    BYTE unk_2f8[0x3b0 - 0x2f8];
-    FLOAT TimeSeconds;
-};
-
 enum ERendMap {
     REN_Wire = 0x23                 // guess: a view mode that draws without the actor's lights
-};
-
-class APlayerController : public AActor {
-public:
-    BYTE unk_2f8[0x4fc - 0x2f8];
-    INT RendMap;
 };
 
 class UViewport : public UObject {
@@ -289,10 +152,23 @@ struct FDynamicActor {
 // The vertices and the indices a patch is drawn from.
 class FESBVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<BYTE> Vertices;          // the element is not known here
 };
 class FESBIndexBuffer : public FIndexBuffer {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetSize();
+    virtual void GetContents(void *Dest);
     TArray<unsigned short> Indices;
 };
 

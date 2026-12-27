@@ -90,7 +90,7 @@ void NoLog()
 {
 }
 
-// Scaffolding for the driver: three functions that keep a double local.
+// Scaffolding for the link, not part of the units.
 void Escape(DOUBLE *Value);
 
 __declspec(noinline) void DoubleUser1()

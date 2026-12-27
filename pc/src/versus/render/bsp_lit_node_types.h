@@ -8,6 +8,8 @@
 #include "../core/mem_stack_includes.h"
 #include "scene_list.h"
 #include "../core/integer_types.h"
+#include "../math/core_math.h"
+#include "../materials/material.h"
 
 enum { INDEX_NONE = -1 };
 
@@ -17,37 +19,6 @@ template <class T> inline T *New(FMemStack &Mem, INT Count = 1, INT Align = 8)
 {
     return (T *)Mem.PushBytes(Count * sizeof(T), Align);
 }
-
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-() const { return FVector(-X, -Y, -Z); }
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-    FPlane operator*(FLOAT Scale) const
-    {
-        return FPlane(X * Scale, Y * Scale, Z * Scale, W * Scale);
-    }
-};
-
-struct FSphere : public FPlane {
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-};
 
 #include "projector_batch.h"
 #include "projector_render_info.h"
@@ -67,20 +38,13 @@ enum {
 #include "../core/array_remove.h"
 #include "projector_uv.h"
 #include "../level/model_vertex.h"
-#include "../materials/material.h"
+#include "../object/uclass.h"
 
 void operator delete(void *Memory);
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == Base)
             return 1;
     }

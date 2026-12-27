@@ -1,4 +1,5 @@
 // sbase_pawn_hoist_type.cpp -- how a pawn can get up on a ledge it hangs from
+
 #define VERSUS_VECTOR_ADD_TO_CALLED   // retail calls the copy out of line
 #include "../objects/ledge_types.h"
 
@@ -110,4 +111,34 @@ INT ASBasePawn::GetHoistType(FGeometricElement *Ledge, FVector Start, FRotator F
         }
     }
     return Type;
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// The distance of a point to a segment; T is where on the segment the nearest point lies.
+__declspec(noinline) FLOAT PointSegmentDist(const FVector &Start, const FVector &End,
+                                            const FVector &Point, FLOAT &T)
+{
+    FVector Delta = Point - Start;
+    FVector Dir = End - Start;
+    FLOAT Dot = Dir | Delta;
+    T = Dot;
+    if (Dot > 0.0f) {
+        if (Dot >= Dir.SizeSquared()) {
+            T = 1.0f;
+            Delta = Delta - Dir;
+        } else {
+            T = Dot / Dir.SizeSquared();
+            Delta = Delta - Dir * T;
+        }
+    } else {
+        T = 0.0f;
+    }
+    return Delta.Size();
+}
+
+// FCoords::operator/ (recorded elsewhere).
+__declspec(noinline) FCoords FCoords::operator/(const FRotator &R) const
+{
+    return FCoords(*this) /= R;
 }

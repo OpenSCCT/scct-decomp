@@ -1,6 +1,7 @@
 // level_property_casts.cpp -- the property casts ULevel::Exec uses
 #include "../build.h"
 #include "../object/native_class_init.h"
+#include "../object/property_types.h"
 
 // Returns the object when its class is T or derives from it, otherwise null.
 template<class T> T *Cast(UObject *Object)
@@ -13,37 +14,7 @@ template<class T> T *Cast(UObject *Object)
     return 0;
 }
 
-class UByteProperty : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UClassProperty : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStrProperty : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UFixedArrayProperty : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UMapProperty : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 INT Driver_f84b0(UObject **Properties)
 {
     INT Kind = 0;

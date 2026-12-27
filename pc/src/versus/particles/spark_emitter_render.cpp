@@ -32,8 +32,16 @@ public:
 // A vertex stream that owns its vertices.
 class FSparkVertexStreamBase : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     FSparkVertexStreamBase();
-    virtual void VirtualSlot0();
 
     TArray<FSparkVertex> Vertices;
     QWORD CacheId;
@@ -44,7 +52,7 @@ class FSparkVertexStream : public FSparkVertexStreamBase {
 public:
     FSparkVertexStream(USparkEmitter *InEmitter, INT InNumParticles)
         : Emitter(InEmitter), NumParticles(InNumParticles) {}
-    virtual void VirtualSlot0();
+    virtual QWORD GetCacheId();
 
     USparkEmitter *Emitter;
     INT NumParticles;

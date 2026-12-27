@@ -7,18 +7,13 @@
 #include "image.h"
 #include "../../object/object.h"
 #include "../../materials/material.h"
+#include "../../object/uclass.h"
 
-class UClass;
 class UPackageMap;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;         // 0x28
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == SomeBase)
             return 1;
     }

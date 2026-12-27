@@ -41,7 +41,7 @@ inline void eventTick(AActor *Actor, FLOAT DeltaTime)
 // The default object of an actor's class. Name invented.
 inline AActor *GetDefaultActor(AActor *Actor)
 {
-    return (AActor *)Actor->GetClass()->ClassDefaultObject;
+    return (AActor *)&Actor->GetClass()->Defaults(0);
 }
 
 // ASBasePawn::TickSimulated
@@ -73,15 +73,15 @@ void ASBasePawn::TickSimulated(FLOAT DeltaTime)
         NormErrDist.Normalize();
         switch (ZoneConfigForClient) {
         case ZC_Stand:
-            CollisionHeight = ((AActor *)GetClass()->ClassDefaultObject)->CollisionHeight;
+            CollisionHeight = GetDefaultActor(this)->CollisionHeight;
             break;
         case ZC_Crouch:
-            PrePivot.Z += ((AActor *)GetClass()->ClassDefaultObject)->CollisionHeight
+            PrePivot.Z += GetDefaultActor(this)->CollisionHeight
                 - CrouchHeight;
             CollisionHeight = CrouchHeight;
             break;
         case ZC_ZipSpeed:
-            PrePivot.Z += ZipHeight - ((AActor *)GetClass()->ClassDefaultObject)->CollisionHeight;
+            PrePivot.Z += ZipHeight - GetDefaultActor(this)->CollisionHeight;
             CollisionHeight = ZipHeight;
             break;
         case ZC_PipeH4:

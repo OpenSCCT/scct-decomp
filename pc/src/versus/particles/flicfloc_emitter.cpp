@@ -10,6 +10,7 @@
 #include "../level/poly.h"
 #include "../core/containers.h"
 #include "../core/array_count.h"
+#include "../object/system_object.h"
 
 class UObject;
 
@@ -17,17 +18,9 @@ class UObject;
 
 inline FArchive &operator<<(FArchive &Ar, FVector &V) { return Ar << V.X << V.Y << V.Z; }
 
-// Unnamed engine object at 0x10c946cc; Platform 1..3 selects the console
-// cooking targets (the same tests appear in items 0328 and w3 0011).
-struct FPlatformInfo_46cc
-{
-    BYTE unk_0[0x80];
-    INT  Platform;      // 0x80
-};
-extern FPlatformInfo_46cc *GPlatformInfo;
 inline UBOOL IsConsolePlatform()
 {
-    return GPlatformInfo->Platform == 1 || GPlatformInfo->Platform == 2 || GPlatformInfo->Platform == 3;
+    return GSys->PackagePlatform == 1 || GSys->PackagePlatform == 2 || GSys->PackagePlatform == 3;
 }
 
 FArchive &operator<<(FArchive &Ar, TArray<BYTE> &A);       // 0xa8ea0
@@ -343,12 +336,12 @@ void Escape(void *);
 void Driver_107560(FArchive *Ar, FUnnamedRecord_107560 *R)
 {
     Escape(&GMalloc);
-    Escape(&GPlatformInfo);
+    Escape(&GSys);
     *Ar << *R;
 }
 void Driver_107440(FArchive *Ar, FUnnamedRecord_107440 *R)
 {
     Escape(&GMalloc);
-    Escape(&GPlatformInfo);
+    Escape(&GSys);
     *Ar << *R;
 }

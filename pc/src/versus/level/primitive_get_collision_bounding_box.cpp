@@ -6,19 +6,11 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "primitive.h"
+#include "../actor/actor.h"
 
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-
-class AActor {
-public:
-    BYTE unk_0[0x80];
-    FVector Location;          // 0x80
-    BYTE unk_8c[0x268 - 0x8c];
-    FLOAT CollisionRadius;     // 0x268
-    FLOAT CollisionHeight;     // 0x26c
-};
 
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }

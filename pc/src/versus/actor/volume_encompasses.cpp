@@ -6,10 +6,10 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../level/primitive.h"
+#include "volume.h"
 
 struct FGuid;
 
-class AActor;
 class UMaterial;
 
 struct FCheckResult {
@@ -29,26 +29,6 @@ struct FCheckResult {
 class UModel : public UPrimitive {
 public:
     virtual ~UModel();
-};
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-
-    BYTE unk_28[0x210];
-    UModel *Brush;
-};
-
-class ABrush : public AActor {
-public:
-    virtual ~ABrush();
-};
-
-class AVolume : public ABrush {
-public:
-    virtual ~AVolume();
-
-    UBOOL Encompasses(FVector Point);
 };
 
 // RVA 0x12eec0: AVolume::Encompasses

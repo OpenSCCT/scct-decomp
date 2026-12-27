@@ -10,7 +10,7 @@ void ULevel::PostLoad()
         if (It->GetOuter() == GetOuter())
             It->XLevel = this;
 
-    if (GPlatformInfo->unk_80 != 1 && GPlatformInfo->unk_80 != 2 && GPlatformInfo->unk_80 != 3)
+    if (GSys->PackagePlatform != 1 && GSys->PackagePlatform != 2 && GSys->PackagePlatform != 3)
         Model->BuildRenderData();
     Noise.Init();
 
@@ -25,7 +25,7 @@ void ULevel::PostLoad()
 void Escape(void *);
 void Driver_f56d0(ULevel *Level)
 {
-    Escape(&GPlatformInfo);
+    Escape(&GSys);
     Level->ULevel::PostLoad();
 }
 

@@ -23,7 +23,7 @@ struct UInputTable {
     BYTE       unk_00[0x64];
     UKeyTable *Keys;            // 0x64
 };
-class UPlayer {
+class APlayerController {
 public:
     INT FindKeyForAlias(UCanvas *Canvas, const TCHAR *Alias);
 
@@ -33,7 +33,7 @@ public:
 class UViewport {
 public:
     BYTE     unk_00[0x30];
-    UPlayer *Player;            // 0x30
+    APlayerController *Actor;   // 0x30
 };
 
 #include "../canvas/canvas.h"
@@ -56,7 +56,7 @@ void UCanvas::ReplaceTextTokens(TCHAR *Text)
     INT Length = wcslen(Text);
     for (INT i = 0; i < Length; i++) {
         if (Text[i] == '\\') {
-            UPlayer *Player = Viewport->Player;
+            APlayerController *Player = Viewport->Actor;
             const TCHAR *Token = Text + i + 1;
             INT Count = 0;
             INT Key = -1;

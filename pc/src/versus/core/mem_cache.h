@@ -4,10 +4,9 @@
 
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
+#include "qword.h"
 
 class FOutputDevice;
-
-typedef unsigned __int64 QWORD;
 
 #pragma pack(push, 4)
 // FMemCache: the engine's cache of variable-size blocks in one memory pool. The blocks tile the pool

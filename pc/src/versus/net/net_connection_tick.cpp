@@ -31,8 +31,8 @@ void UNetConnection::Tick()
         FLOAT Scale = 1.f / RealTime;
         InRate = InByteAcc * Scale;
         OutRate = OutByteAcc * Scale;
-        unk_1c8 = unk_208 * Scale;
-        unk_1cc = unk_20c * Scale;
+        InVoiceRate = InVoiceAcc * Scale;
+        OutVoiceRate = OutVoiceAcc * Scale;
         InPackets = InPktAcc * Scale;
         OutPackets = OutPktAcc * Scale;
         InBunches = InBunAcc * Scale;
@@ -53,8 +53,8 @@ void UNetConnection::Tick()
         BestLagAcc = 9999.f;
         InByteAcc = 0;
         OutByteAcc = 0;
-        unk_208 = 0;
-        unk_20c = 0;
+        InVoiceAcc = 0;
+        OutVoiceAcc = 0;
         InPktAcc = 0;
         OutPktAcc = 0;
         InBunAcc = 0;
@@ -94,13 +94,14 @@ void UNetConnection::Tick()
     PurgeAcks();
     if (TimeSensitive || (FLOAT)(Driver->Time - LastSendTime) > Driver->KeepAliveTime)
         FlushNet();
-    if (unk_47bc > 20)
+    if (VoiceCount > 20)
         LowLevelSend(0, 0);
 }
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_net_connection_tick(void *Mem, UNetDriver *Driver, FURL &URL)
+void Driver_net_connection_tick(UNetConnection *Connection, UNetDriver *Driver, FURL &URL)
 {
-    Escape(new (Mem) UNetConnection(Driver, URL));
+    Connection->UNetConnection::UNetConnection(Driver, URL);
+    Escape(Connection);
 }

@@ -18,18 +18,8 @@ inline INT appStrcmp(const TCHAR *String1, const TCHAR *String2) { return wcscmp
 inline INT appStricmp(const TCHAR *String1, const TCHAR *String2) { return _wcsicmp(String1, String2); }
 
 #include "../../core/string_output_device_construct.h"
-
-class UPlayer : public UObject, public FOutputDevice, public FExec
-{
-public:
-};
-
-class APlayerController
-{
-public:
-    BYTE unk_00[0x4a4];
-    UPlayer *Player;
-};
+#include "../../actor/controller.h"
+#include "../../engine/player.h"
 
 // Retail keeps these literals in writable .data/.bss (unpooled VC7.0 literals).
 

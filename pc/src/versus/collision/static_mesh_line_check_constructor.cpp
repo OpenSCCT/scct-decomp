@@ -6,26 +6,16 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
+
+// FAKEMATCH: AActor::LocalToWorld, which returns the matrix; the constructor below has it written straight into its member
+struct FActorLocalToWorld : public AActor {
+    FMatrix &Write(FMatrix &Result) const;
+};
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 inline FLOAT appFabs(FLOAT F) { return (FLOAT)fabs(F); }
-
-class AActor
-{
-public:
-    BYTE unk_0[0x80];
-    FVector Location;          // +0x80
-    BYTE unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;       // +0xb0
-    FVector PrePivot;          // +0xbc
-    BYTE unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;         // +0xe0
-    BYTE unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;           // +0x23c
-    FMatrix &LocalToWorld(FMatrix &Out) const;
-    FMatrix WorldToLocal() const;
-};
 
 class UStaticMesh
 {
@@ -111,7 +101,7 @@ FStaticMeshLineCheck::FStaticMeshLineCheck(
 {
     InResult->Time = 1.0f;
 
-    InOwner->LocalToWorld(LocalToWorld);
+    ((const FActorLocalToWorld *)InOwner)->Write(LocalToWorld);
     FMatrix WorldToLocal = InOwner->WorldToLocal();
 
     LocalStart = WorldToLocal.TransformFVector(InStart);
@@ -150,7 +140,7 @@ FStaticMeshCollisionCheck::FStaticMeshCollisionCheck(
     GStaticMeshCollisionCounter++;
 }
 
-FMatrix &AActor::LocalToWorld(FMatrix &Out) const
+FMatrix &FActorLocalToWorld::Write(FMatrix &Out) const
 {
     FLOAT SY, CY, SP, CP, SR, CR;
     GMath.SinCos(Rotation.Yaw, &SY, &CY);

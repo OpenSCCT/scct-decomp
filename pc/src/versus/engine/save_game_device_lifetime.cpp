@@ -1,21 +1,14 @@
-// Work item 0205: Versus RVA 0xe6240 and 0xe62f0.
-// Class names are neutral (UnnamedClass<vtable RVA>) because no registered
-// name identifies these vtables.
+// save_game_device_lifetime.cpp -- USaveGameDevice::`scalar deleting destructor',
+// USaveGameDevice::~USaveGameDevice, FProfileOperation::FProfileOperation
+
 #include "../build.h"
 #include "../core/containers.h"
 #include "../core/memory_operators.h"
 #include "../object/cache_ids.h"
 #include "../object/object.h"
 #include "../object/object_destroy.h"
+#include "../object/subsystem.h"
 enum { INDEX_NONE = -1 };
-
-typedef unsigned __int64 QWORD;
-
-// Parent class; its destructor is matched in classes/more_object_destructors.cpp.
-class UnnamedClass30D7D8 : public UObject {
-public:
-    virtual ~UnnamedClass30D7D8();
-};
 
 // Secondary interface base (vtable at +0x28), trivially destructible like FExec.
 class FUnnamedInterface3043AC {
@@ -23,29 +16,28 @@ public:
     virtual void VirtualSlot0();
 };
 
-class UnnamedClass304338 : public UnnamedClass30D7D8, public FUnnamedInterface3043AC {
+class USaveGameDevice : public USubsystem, public FUnnamedInterface3043AC {
 public:
-    virtual ~UnnamedClass304338();
+    virtual ~USaveGameDevice();
     unsigned char Data2C[0x54 - 0x2c];
-    FString Field54;
-    FString Field60;
+    FString unk_54;
+    FString unk_60;
     unsigned char Data6C[0x74 - 0x6c];
-    TArray<FString> Field74;
-    FString Field80;
+    TArray<FString> unk_74;
+    FString unk_80;
 };
 
-// RVA 0xe6240
-UnnamedClass304338::~UnnamedClass304338() { ConditionalDestroy(); }
+// USaveGameDevice::~USaveGameDevice
+USaveGameDevice::~USaveGameDevice() { ConditionalDestroy(); }
 
-// RVA 0xe62f0: constructor; this arrives in ESI and the argument in EAX (LTCG).
 // The serial counter was a global shared by every instance.
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 #pragma pack(push, 4)
-class FUnnamedRecord3042CC {
+class FProfileOperation {
 public:
-    FUnnamedRecord3042CC(INT InValue);
+    FProfileOperation(INT InValue);
     virtual void VirtualSlot0();
     INT Value;
     QWORD Id;
@@ -53,7 +45,7 @@ public:
 #pragma pack(pop)
 
 #pragma auto_inline(off)
-FUnnamedRecord3042CC::FUnnamedRecord3042CC(INT InValue)
+FProfileOperation::FProfileOperation(INT InValue)
     : Value(InValue)
 {
     QWORD NewId = GCacheIdCounter++ * 0x100 + 0xe0;
@@ -61,10 +53,10 @@ FUnnamedRecord3042CC::FUnnamedRecord3042CC(INT InValue)
 }
 #pragma auto_inline(on)
 
-// Scaffolding for the link, not part of the unit.
-void Use(FUnnamedRecord3042CC *);
+// Scaffolding for the link, not part of the units.
+void Use(FProfileOperation *);
 void Driver_e62f0(void *A, void *B, INT X, INT Y)
 {
-    Use(new (A) FUnnamedRecord3042CC(X));
-    Use(new (B) FUnnamedRecord3042CC(Y));
+    Use(new (A) FProfileOperation(X));
+    Use(new (B) FProfileOperation(Y));
 }

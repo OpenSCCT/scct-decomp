@@ -8,6 +8,7 @@
 
 #include "../../actor/actor_tick_layout.h"
 #include "../../engine/url.h"
+#include "../../net/net_connection.h"
 
 // SBase.SBasePawn: 0xb60 bytes
 class ASBasePawn : public APawn {
@@ -798,15 +799,6 @@ class UEngine : public UObject {
 public:
     BYTE                   unk_28[0x40 - 0x28];
     UGameServiceSubsystem *GameService;
-};
-
-// A UPlayer on another machine.
-class UNetConnection : public UPlayer {
-public:
-    static UClass PrivateStaticClass;
-
-    BYTE unk_28[0x70 - 0x28];
-    FURL URL;
 };
 
 typedef char SizeOfASBasePawn[sizeof(ASBasePawn) == 0xb60 ? 1 : -1];

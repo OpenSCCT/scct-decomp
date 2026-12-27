@@ -5,8 +5,8 @@
 #include "../object/object_construction.h"
 #include "../core/output_device.h"
 #include "../level/primitive.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/raw_streams.h"
+#include "../actor/volume.h"
 
 #pragma pack(push, 4)
 
@@ -41,18 +41,6 @@ public:
     INT Revision;
 };
 
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer();
-    virtual void VirtualSlot0();
-
-    FArray Indices;
-    QWORD CacheId;
-    INT Revision;
-};
-
-class AERainVolume;
-
 class UERainPrimitive : public UPrimitive {
 public:
     UERainPrimitive(AERainVolume *InVolume) : Volume(InVolume) {}
@@ -71,32 +59,20 @@ public:
     INT unk_8c;
 };
 
-class AERainVolume : public UObject {
-public:
-    UERainPrimitive *GetPrimitive();
-    void UpdateRain();
-
-    BYTE unk_28[0x2f8 - 0x28];
-    FVector Extent;
-    BYTE unk_304[0x324 - 0x304];
-    UERainPrimitive *Primitive;
-    FBox Bounds;
-};
-
 // AERainVolume::GetPrimitive
-UERainPrimitive *AERainVolume::GetPrimitive()
+UPrimitive *AERainVolume::GetPrimitive()
 {
-    if (Primitive)
-        return Primitive;
-    Primitive = new(this, NAME_None) UERainPrimitive(this);
-    return Primitive;
+    if (m_pPrimitive)
+        return (UPrimitive *)m_pPrimitive;
+    m_pPrimitive = (UERainPrimitive *)new(this, NAME_None) UERainPrimitive(this);
+    return (UPrimitive *)m_pPrimitive;
 }
 
 // AERainVolume::UpdateRain
-void AERainVolume::UpdateRain()
+void AERainVolume::RebuildRainVolume()
 {
-    Bounds = FBox(FVector(-Extent.X, -Extent.Y, 0.f), Extent);
-    UERainPrimitive *Rain = Primitive;
+    m_RainVolume = FBox(FVector(-m_RainSize.X, -m_RainSize.Y, 0.f), m_RainSize);
+    UERainPrimitive *Rain = (UERainPrimitive *)m_pPrimitive;
     FArray &Vertices = Rain->VertexStream.Vertices;
     FArray &Indices = Rain->IndexBuffer.Indices;
     Vertices.ArrayNum = 0;
@@ -109,7 +85,13 @@ void AERainVolume::UpdateRain()
 // Scaffolding for the link, not part of the unit.
 void Driver_Rain(AERainVolume *First, AERainVolume *Second)
 {
-    First->UpdateRain();
-    Second->UpdateRain();
+    First->RebuildRainVolume();
+    Second->RebuildRainVolume();
 }
-UERainPrimitive *(AERainVolume::*GDriverPrimitive)() = &AERainVolume::GetPrimitive;
+#pragma inline_depth(0)
+UPrimitive *Keep_GetPrimitive(AERainVolume *Object)
+{
+    return Object->AERainVolume::GetPrimitive();
+}
+#pragma inline_depth()
+UPrimitive *(*GDriverPrimitive)(AERainVolume *) = &Keep_GetPrimitive;

@@ -36,8 +36,10 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"
 #include "field.h"
+#include "uclass.h"
+#include "struct_is_child_of.h"
+#include "package.h"
 
-class UClass;
 class ULinkerLoad;
 class UPackageMap;
 
@@ -48,50 +50,6 @@ enum ELoadFlags {
     LOAD_Verify = 0x10,
     LOAD_AllowMissing = 0x20,
     LOAD_NoFile = 0x40
-};
-
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-
-    UField *Children;
-};
-
-class UClass : public UStruct {
-public:
-    BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-
-    // Whether this class is SomeBase or derives from it.
-    UBOOL IsChildOf(const UClass *SomeBase) const
-    {
-        for (const UClass *TempClass = this; TempClass; TempClass = TempClass->GetSuperClass())
-            if (TempClass == SomeBase)
-                return 1;
-        return 0;
-    }
-};
-
-// Core.Package: 0x34 bytes.
-class UPackage : public UObject {
-public:
-    BYTE unk_28[0x4];
-    DWORD PackageFlags;
-    void *DllHandle;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    UPackage();
-    void *operator new(unsigned int, UObject *InOuter, FName InName, DWORD Flags)
-    {
-        return StaticAllocateObject(StaticClass(), InOuter, InName, Flags, 0, GError, 0, 0);
-    }
 };
 
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);

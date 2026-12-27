@@ -2,7 +2,7 @@
 #define VERSUS_MATERIALS_SHADOW_BITMAP_MATERIAL_H
 
 #include "../build.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 #include "../canvas/canvas_materials.h"
 
 class AActor;

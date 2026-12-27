@@ -21,6 +21,7 @@
 #include "../core/array_clear.h"
 #include "../math/core_math.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
 
 #define NULL 0
 
@@ -70,17 +71,10 @@ template <class T> INT TArray<T>::AddUniqueItem(const T &Item)
     return Index;
 }
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
     const UClass *Wanted = Base;    // the shipped editor's code has this copy as well
-    for (const UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (const UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == Wanted)
             return 1;
     return 0;

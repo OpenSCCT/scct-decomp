@@ -17,9 +17,10 @@
 #include "../object/object.h"
 #include "../sound/audio_subsystem.h"
 #include "gui_core.h"
+#include "../actor/controller.h"
+#include "../engine/player.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
 
 enum EClickSound {
     CS_None  = 0,
@@ -30,32 +31,12 @@ enum EClickSound {
 };
 
 struct FGuid;
-struct FFrame;
 class UClass;
 class UStruct;
 class USound;
 class ULevel;
 class UEngine;
-class UPlayer;
 class UInteractionMaster;
-class AActor;
-class APlayerController;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];              // 0x10c819d8
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    inline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH         Stack.Code++
@@ -70,22 +51,6 @@ class ULevel : public UObject {
 public:
     BYTE     unk_28[0xc8];
     UEngine *Engine; // 0xf0
-};
-
-class AActor : public UObject {
-public:
-    BYTE    unk_28[0x17c];
-    ULevel *XLevel; // 0x1a4
-};
-
-class APlayerController : public AActor {
-public:
-};
-
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x8];
-    APlayerController *Actor; // 0x30
 };
 
 // UGUIController::MousePressed (RVA 0x156dc0)

@@ -92,8 +92,8 @@ INT *ASBasePawn::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, 
     if (RemoteRole == ROLE_SimulatedProxy) {
         DOREP_OBJECT(AActor, Base);
         if (!bNetOwner) {
-            FLOAT SpareRate = Max(0.f, 1.f - (FLOAT)Channel->Connection->QueuedBytes
-                                               / Channel->Connection->Driver->MaxClientRate);
+            FLOAT SpareRate = Max(0.f, 1.f - (FLOAT)Channel->Connection->UnAckBunches
+                                               / Channel->Connection->Driver->maxAcceptableUnAckBunch);
             FLOAT UpdatePeriod = 0.3f - SpareRate * 0.21f;
             bool bSendPosition = OldPhysics != Physics || initSlowReplication;
 
@@ -156,7 +156,7 @@ INT *ASBasePawn::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, 
                     PawnPosition.Location = Location * 10.f;
                     PawnPosition.Rotation = NewRotation;
                     PawnPosition.Velocity = NewVelocity;
-                    ASPlayerController *Receiver = Channel->Connection->Actor;
+                    ASPlayerController *Receiver = (ASPlayerController *)Channel->Connection->Actor;
                     if (Level->TimeSeconds - fRepTimeOfLastActionChange < 0.4f) {
                         INT LowActions, HighActions;
                         CompressActions(LowActions, HighActions, AllActions[0], AllActions[1],
@@ -186,7 +186,7 @@ INT *ASBasePawn::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, 
                     CompressActions(LowActions, HighActions, AllActions[0], AllActions[1],
                                     AllActions[2], AllActions[3], AllActions[4], AllActions[5],
                                     iNbActionForDistantClient);
-                    ASPlayerController *Receiver = Channel->Connection->Actor;
+                    ASPlayerController *Receiver = (ASPlayerController *)Channel->Connection->Actor;
                     Receiver->eventSendPawnActions(this, LowActions, HighActions,
                                                    fRepTimeOfLastActionChange,
                                                    ZoneConfigForClient, m_AttackTarget,
@@ -201,7 +201,7 @@ INT *ASBasePawn::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Retire, 
     }
     Channel->LastFullUpdateTime = Level->TimeSeconds;
 
-    if (bTearOff && StaticClass()->ClassCastFlags & CLASS_NativeReplication
+    if (bTearOff && StaticClass()->ClassFlags & CLASS_NativeReplication
         && Role == ROLE_Authority && bNetDirty) {
         DOREP(APawn, TearOffMomentum);
     }

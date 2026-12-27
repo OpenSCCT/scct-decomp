@@ -5,6 +5,7 @@
 #include "../../math/core_math.h"
 #include "../../actor/event_parms.h"
 #include "../objects/devices_layout.h"
+#include "grenade_script_call.cpp"
 
 enum { PHYS_None = 0 };
 enum { SPAWNOFFENSE, SPAWNDEFENSE };
@@ -132,3 +133,4 @@ __declspec(noinline) FVector FVector::SafeNormal() const
     FLOAT Scale = 1.0f / appSqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
+

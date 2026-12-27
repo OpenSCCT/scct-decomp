@@ -95,9 +95,10 @@ void appInit(const TCHAR *Package, const TCHAR *CmdLine, FMalloc *Malloc,
     appPlatformInit();
 }
 
-// Scaffolding for the link, not part of the unit. A driver that calls several functions with double
-// locals keeps its own stack aligned to eight bytes. The link then pads appInit's frame, which calls
-// one such function too, exactly as it does in retail.
+// Scaffolding for the link, not part of the units.
+// A driver that calls several functions with double locals keeps its own stack aligned to eight
+// bytes. The link then pads appInit's frame, which calls one such function too, exactly as it does
+// in retail.
 void DoubleUser1();
 void DoubleUser2();
 void DoubleUser3();

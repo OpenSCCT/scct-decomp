@@ -5,6 +5,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
 
 
 extern "C" double __cdecl sqrt(double);
@@ -23,12 +24,6 @@ class UStaticMesh {
 public:
     BYTE unk_0[0x28];
     FBox BoundingBox;
-};
-
-class AActor {
-public:
-    BYTE unk_0[0xbc];
-    FVector Velocity;
 };
 
 class UParticleEmitter {
@@ -88,7 +83,7 @@ INT UMeshEmitter::UpdateParticles(FLOAT DeltaTime)
             Size *= StartSizeRange.GetMax();
         BoundingBox = BoundingBox.ExpandBy(MeshExtent.GetMax() * Size * 2.f);
         if (Owner)
-            BoundingBox = BoundingBox.ExpandBy(Owner->Velocity.Size() * Size);
+            BoundingBox = BoundingBox.ExpandBy(Owner->PrePivot.Size() * Size);
     }
     return ActiveCount;
 }

@@ -29,7 +29,7 @@ void ASPlayerController::execMyReplicateMove(FFrame &Stack, RESULT_DECL)
     BYTE DiversInfos = (bJump ? 8 : 0) | ((Pawn ? Pawn->Physics : 0) << 4) | Info
                        | ZoneConfig;
     UNetConnection *Connection = GetLevel()->NetDriver->ServerConnection;
-    FLOAT Free = Max(0.f, 1.f - (FLOAT)Connection->QueuedBits / Connection->Driver->MaxQueuedBits);
+    FLOAT Free = Max(0.f, 1.f - (FLOAT)Connection->UnAckBunches / Connection->Driver->maxAcceptableUnAckBunch);
     FLOAT SendDelta = .09f * (1.f - Free);
     if (!SBPawn->bActionsSendByServerMove
         && (fPendingDeltaTime == 0.f

@@ -4,6 +4,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sqrt(double);
@@ -32,17 +33,6 @@ enum ELightEffect
     LE_StaticSpot = 8,
     LE_Spotlight  = 12,
     LE_Sunlight   = 19,
-};
-
-class AActor
-{
-public:
-    BYTE unk_000[0xf8];
-    FLOAT LightBrightness;          // 0x0f8
-    BYTE unk_0fc[0x2d2 - 0x0fc];
-    BYTE LightEffect;               // 0x2d2
-    BYTE unk_2d3[0x2d7 - 0x2d3];
-    BYTE LightCone;                 // 0x2d7
 };
 
 struct FDynamicActor;

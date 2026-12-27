@@ -1,10 +1,4 @@
 // point_triangle_check.cpp -- does a cylinder touch a triangle of a static mesh
-// (Versus 0x146aa0)
-//
-// The same source gives this function exactly in the game, where it is built with link-time code
-// generation, and in the shipped editor's plain build of it. The brackets around whole sums and
-// around the quotient in the vector helpers count: this compiler keeps a bracketed float expression
-// as a node of its own, and the numbering of the nodes decides the order of every x87 sum.
 
 #define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below, with PlaneCheck
 #include "../build.h"
@@ -35,9 +29,9 @@ inline FVector FVector::UnsafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// operator^ (0x40540) -- the cross product.
+// operator^ -- the cross product.
 
-// FCylinderPushOut (0x14a0b0) -- half size of an upright cylinder along Normal.
+// FCylinderPushOut -- half size of an upright cylinder along Normal.
 inline FLOAT FCylinderPushOut(const FVector &Normal, FLOAT Radius, FLOAT HalfHeight)
 {
     FLOAT Z = Normal.Z;
@@ -56,7 +50,7 @@ inline FLOAT FCylinderPushOut(const FVector &Normal, FLOAT Radius, FLOAT HalfHei
     return HalfHeight;
 }
 
-// ExpandPlaneByCylinder (0x146a50) -- Plane moved out by the size of the cylinder.
+// ExpandPlaneByCylinder -- Plane moved out by the size of the cylinder.
 inline FPlane ExpandPlaneByCylinder(const FPlane &Plane, const FVector &Extent)
 {
     FPlane Result = Plane;
@@ -116,7 +110,7 @@ UBOOL PointTriangleCheck(
     return 1;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 UBOOL Driver_146aa0(const FVector *V, const FVector *Center, const FVector *Extent)
 {
     return PointTriangleCheck(V[0], V[1], V[2], *Center, *Extent)

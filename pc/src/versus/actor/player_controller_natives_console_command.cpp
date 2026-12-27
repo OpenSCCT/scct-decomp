@@ -43,38 +43,14 @@ FString &FString::operator=(const TCHAR *Other)
 }
 
 #include "../core/string_output_device_construct.h"
+#include "controller.h"
+#include "../engine/player.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
-class UClass;
 class UProperty;
-struct FFrame;
 
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-
-class UClass : public UField {
-};
-
-typedef void (UObject::*Native)(FFrame &Stack, void *Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, void *Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    void StepRef(UObject *Context, void *Result)
-    {
-        GPropAddr = 0;
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-};
 
 class UEngine : public UObject, public FExec {
 };
@@ -85,56 +61,23 @@ public:
     UEngine *Engine; // 0xf0
 };
 
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ULevel *XLevel; // 0x1a4
-    ULevel *GetLevel() const { return XLevel; }
-    UBOOL IsA(UClass *SomeBase) const
-    {
-        for (UClass *TempClass = Class; TempClass; TempClass = (UClass *)TempClass->SuperField)
-            if (TempClass == SomeBase)
-                return 1;
-        return 0;
-    }
-};
-
-class AController : public AActor {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
+// UObject::IsA
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    for (UClass *TempClass = Class; TempClass; TempClass = (UClass *)TempClass->SuperField)
+        if (TempClass == SomeBase)
+            return 1;
+    return 0;
+}
 
 template <class T> T *Cast(UObject *Src)
 {
     return Src && ((AActor *)Src)->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
 
-class APlayerController : public AController {
-public:
-    BYTE unk_1a8[0x4a4 - 0x1a8];
-    UPlayer *Player;            // 0x4a4
-    BYTE unk_4a8[0x504 - 0x4a8];
-    AActor *ViewTarget;         // 0x504
-    AController *RealViewTarget; // 0x508
-
-    V4(P1) V4(P2) V4(P3) V4(P4) V4(P5) V4(P6) V4(P7) V4(P8) V4(P9) V4(PA)
-    V4(PB) V4(PC) V4(PD) V4(PE)    // slots 22..77
-    virtual void Slot78();
-    virtual void UnnamedVirtual_13c(); // 0x13c, called after the view target changes
-    virtual void Slot80(); virtual void Slot81(); virtual void Slot82();
-    virtual void GlobalPlayerCalcView(AActor *&ViewActor, FVector &CameraLocation,
-                                      FRotator &CameraRotation, UBOOL bFlag); // 0x14c
-
-    void SetViewTarget(AActor *NewViewTarget);
-    void execSetViewTarget(FFrame &Stack, void *Result);
-    void execNativeGlobalPlayerCalcView(FFrame &Stack, void *Result);
-    void execConsoleCommand(FFrame &Stack, void *Result);
-};
-
 #define P_GET_ACTOR(V) AActor *V = 0; Stack.Step(Stack.Object, &V);
 #define P_GET_STR(V) FString V; Stack.Step(Stack.Object, &V);
-#define P_GET_REF_TAIL(Type, V) Stack.StepRef(Stack.Object, &V##T); \
+#define P_GET_REF_TAIL(Type, V) GPropAddr = 0; Stack.Step(Stack.Object, &V##T); \
     if (GPropObject) GPropObject->NetDirty(GProperty); \
     Type *V = GPropAddr ? (Type *)GPropAddr : &V##T;
 #define P_GET_ACTOR_REF(V) AActor *V##T = 0; P_GET_REF_TAIL(AActor *, V)
@@ -158,7 +101,7 @@ void APlayerController::SetViewTarget(AActor *NewViewTarget)
         RealViewTarget = 0;
     else
         RealViewTarget = Cast<AController>(ViewTarget);
-    UnnamedVirtual_13c();
+    GetViewTarget();
     if (ViewTarget == this)
         RealViewTarget = 0;
 }
@@ -170,7 +113,7 @@ void APlayerController::execNativeGlobalPlayerCalcView(FFrame &Stack, void *Resu
     P_GET_VECTOR_REF(CameraLocation);
     P_GET_ROTATOR_REF(CameraRotation);
     P_FINISH;
-    GlobalPlayerCalcView(*ViewActor, *CameraLocation, *CameraRotation, 1);
+    PlayerCalcView(*ViewActor, *CameraLocation, *CameraRotation, 1);
 }
 
 // RVA 0xefee0

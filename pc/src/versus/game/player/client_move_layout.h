@@ -12,33 +12,14 @@
 #include "../../core/name.h"
 #include "../../math/core_math.h"
 #include "../../object/object.h"
+#include "../../net/net_driver.h"
+#include "../../script/frame.h"
 
 class UFunction;
 class UStruct;
-struct FFrame;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
-
-// Executes the bytecode of one script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_FLOAT(Var) FLOAT Var = 0.0f; Stack.Step(Stack.Object, &Var)
@@ -176,24 +157,6 @@ public:
     BITFIELD    unk_c39 : 19;
     BITFIELD    unk_c3c : 22;
     BITFIELD    bPhysicsChangeWithinPhysics : 1;
-};
-
-class UNetDriver;
-
-class UNetConnection : public UObject {
-public:
-    BYTE        unk_28[0x68 - 0x28];
-    UNetDriver *Driver;
-    BYTE        unk_6c[0xb8 - 0x6c];
-    INT         QueuedBits;           // name invented
-};
-
-class UNetDriver : public UObject {
-public:
-    BYTE            unk_28[0x38 - 0x28];
-    UNetConnection *ServerConnection;
-    BYTE            unk_3c[0xf8 - 0x3c];
-    INT             MaxQueuedBits;    // name invented
 };
 
 class ULevel : public UObject {

@@ -2,7 +2,7 @@
 #include "../mesh/skeletal_archive_types.h"
 #include "core_convex_volume_face.h"
 
-template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array);     // RVA 0x86bb0
+template <> FArchive &operator<<(FArchive &Ar, TArray<FVector> &Array);
 
 inline FArchive &operator<<(FArchive &Ar, FQuat &Quat)
 {

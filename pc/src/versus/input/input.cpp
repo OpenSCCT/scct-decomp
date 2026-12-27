@@ -19,6 +19,9 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
 #include "../core/array_shrink_items.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
+#include "../object/property_types.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
@@ -31,98 +34,27 @@ class FOutputDevice;
 
 inline void *operator new(unsigned int, void *P) { return P; }
 
-class UClass;
-
-class UProperty;
-
-class UStruct : public UField {
-public:
-    UField *Children;         // 0x30
-    INT PropertiesSize;       // 0x34
-    FName FriendlyName;       // 0x38
-    void *Unknown3c;          // 0x3c
-    INT Unknown40;            // 0x40
-    BYTE unk_44[0x58 - 0x44];
-    void *Unknown58;          // 0x58
-
-    UStruct(UStruct *InSuperStruct)
-        : UField(InSuperStruct)
-        , PropertiesSize(InSuperStruct ? InSuperStruct->PropertiesSize : 0)
-        , FriendlyName(GetFName())
-        , Unknown3c(0)
-        , Unknown40(0)
-        , Unknown58(0)
-    {}
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    void *operator new(unsigned int, UObject *Outer, FName Name, DWORD Flags = 0)
-        { return StaticAllocateObject(StaticClass(), Outer, Name, Flags); }
-    static UClass PrivateStaticClass;     // 0x10cc98e8
-    void SetPropertiesSize(INT NewSize) { PropertiesSize = NewSize; }
-
-    virtual void Slot27();
-    virtual void Link(FArchive &Ar, UBOOL Props);       // 28 (0x70)
-};
-
-class UClass : public UStruct {
-public:
-    BYTE unk_5c[0xac - 0x5c];
-    TArray<BYTE> Defaults;    // 0xac
-    BYTE *GetDefaults() { return &Defaults(0); }
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
-};
-
 class UEnum : public UField {
 public:
     static UClass *StaticClass() { return &UEnum_PrivateStaticClass; }
     TArray<FName> Names;      // 0x30
 };
 
-enum ECppProperty { EC_CppProperty };
 enum { CPF_Config = 0x4000 };
 
-class UProperty : public UField {
-public:
-    short ArrayDim;           // 0x30
-    short ElementSize;        // 0x32
-    DWORD PropertyFlags;      // 0x34
-    FName Category;           // 0x38
-    INT Offset;               // 0x3c
-    BYTE unk_40[8];
-    UProperty *ConstructorLinkNext;   // 0x48
-    UProperty *NextRef;               // 0x4c
-    BYTE unk_50[8];
-
-    UProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags);
-};
-
 #define DECLARE_PROPERTY_ALLOC(Cls)     static UClass *StaticClass() { return &PrivateStaticClass; }     static UClass PrivateStaticClass;     void *operator new(unsigned int, UObject *Outer, FName Name, DWORD Flags = 0)         { return StaticAllocateObject(StaticClass(), Outer, Name, Flags); }
-
-class UNameProperty : public UProperty {
-public:
-    DECLARE_PROPERTY_ALLOC(UNameProperty)     // class 0x10cc8ed0
-    UNameProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags)
-        : UProperty(EC_CppProperty, InOffset, InCategory, InFlags) {}
-};
-
-class UStrProperty : public UProperty {
-public:
-    DECLARE_PROPERTY_ALLOC(UStrProperty)      // class 0x10cc8fe8
-    UStrProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags)
-        : UProperty(EC_CppProperty, InOffset, InCategory, InFlags) {}
-};
-
-class UStructProperty : public UProperty {
-public:
-    UStruct *Struct;          // 0x58
-    DECLARE_PROPERTY_ALLOC(UStructProperty)   // class 0x10cc9448
-    UStructProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags, UStruct *InStruct)
-        : UProperty(EC_CppProperty, InOffset, InCategory, InFlags), Struct(InStruct) {}
-};
 
 #include "input_alias.h"
 #include "input.h"
 #include "../object/subsystem_construct.h"
 #include "../core/memory_operators.h"
+
+// UStruct::UStruct
+inline UStruct::UStruct(UStruct *InSuperStruct)
+    : UField(InSuperStruct)
+    , PropertiesSize(InSuperStruct ? InSuperStruct->PropertiesSize : 0)
+    , FriendlyName(GetFName())
+    , RefLink(0) {}
 
 // The viewport, as far as these functions read it.
 class UViewport : public UObject {
@@ -184,7 +116,7 @@ void UInput::StaticInitInput()
 
     // Create the alias structure.
     UStruct *AliasStruct = new(StaticClass(), NAME_Alias) UStruct(0);
-    AliasStruct->SetPropertiesSize(sizeof(FInputAlias));
+    AliasStruct->PropertiesSize = sizeof(FInputAlias);
     new(AliasStruct, NAME_Alias, RF_Public) UNameProperty(EC_CppProperty, 0, NAME_None, CPF_Config);
     new(AliasStruct, NAME_Command, RF_Public) UStrProperty(EC_CppProperty, sizeof(FName), NAME_None, CPF_Config);
     AliasStruct->Link(ArDummy, 0);
@@ -276,7 +208,7 @@ void UInput::OptimizeInputBindings()
 // RVA 0xfcfd0
 void UInput::RefreshAliasesAndBindingsFromDefaultObject()
 {
-    UInput *Defaults = (UInput *)Class->GetDefaults();
+    UInput *Defaults = (UInput *)Class->GetDefaultObject();
     for (INT i = 0; i < 20; i++) {
         Aliases[i] = Defaults->Aliases[i];
     }

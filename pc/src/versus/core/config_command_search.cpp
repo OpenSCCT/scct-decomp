@@ -1,5 +1,6 @@
-// config_command_search.cpp -- looking through every configuration file for the keys
+// config_command_search.cpp -- looking through every configuration file for a key, or for the keys
 // whose value holds a command
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "config_cache.h"
@@ -31,8 +32,6 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Source, INT Count)
     (TCHAR *)appAlloca(winGetSizeUNICODE(Text) * sizeof(TCHAR)), Text, winGetSizeUNICODE(Text))
 
 ANSICHAR *appToAnsi(const TCHAR *Text, ANSICHAR *Buffer);
-// " ", which retail keeps in writable data.
-
 ANSICHAR *appStrfindAnsi(ANSICHAR *Text, const ANSICHAR *Find);
 
 template <class TK, class TI> class TMapBase {
@@ -78,6 +77,7 @@ public:
 
 class FConfigCacheIni : public FConfigCache, public TMapBase<FString, FConfigFile> {
 public:
+    virtual void GetInt(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *Result);
     virtual void GetFloat(ANSICHAR *Section, ANSICHAR *Command, ANSICHAR *Result);
 };
 
@@ -127,4 +127,29 @@ void FConfigCacheIni::GetFloat(ANSICHAR *Section, ANSICHAR *Command, ANSICHAR *R
         }
     }
     File = FFileIterator(this);
+}
+
+#define ANSI_TO_TCHAR(Text) winToUNICODE( \
+    (TCHAR *)appAlloca(winGetSizeUNICODE(Text) * sizeof(TCHAR)), Text, winGetSizeUNICODE(Text))
+
+enum { MAX_FileListLength = 255 };
+
+// FConfigCacheIni::FindKeyFiles: adds to the result the quoted name of every file that has the
+// key in the section. The name is invented from that role.
+void FConfigCacheIni::GetInt(ANSICHAR *Section, ANSICHAR *Key, ANSICHAR *Result)
+{
+    for (TMapBase<FString, FConfigFile>::TIterator File(this); File; ++File) {
+        FConfigFile &Config = File.Value();
+        FConfigSection *Values = Config.Find(ANSI_TO_TCHAR(Section));
+        if (Values && Values->Find(ANSI_TO_TCHAR(Key))) {
+            ANSICHAR *FileName = appToAnsi(*File.Key(), 0);
+            while (*FileName == ' ' || *FileName == '\t')
+                FileName++;
+            if (strlen(FileName) + strlen(Result) + 3 < MAX_FileListLength) {
+                strcat(Result, "\"");
+                strcat(Result, FileName);
+                strcat(Result, "\" ");
+            }
+        }
+    }
 }

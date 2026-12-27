@@ -1,35 +1,27 @@
-// Work item 0308: RVA 0x81b40. It comes from a /GL object linked with /LTCG: the output pointer
-// arrives in EAX.
+// box_get_center.cpp -- the center of a box and the empty box
+
 #include "core_math.h"
-
-
-// Neutral names: two global vector pointers (0x10ccacc4 and 0x10ccacc0) whose
-// real names are unknown.
-extern FVector *GUnnamedVectorA_81b40; // 0x10ccacc4
-extern FVector *GUnnamedVectorB_81b40; // 0x10ccacc0
 
 #pragma auto_inline(off)
 
-// RVA 0x81b40: copy the two global vectors into Out[0] and Out[1].
-// Neutral name; Out arrives in EAX.
-void GetUnnamedVectors_81b40(FVector *Out)
+// GetWorldExtremes: FBox::Init of core_math.h as a function of its own (0x81b40)
+void GetWorldExtremes(FVector *Out)
 {
-    Out[0] = *GUnnamedVectorA_81b40;
-    Out[1] = *GUnnamedVectorB_81b40;
+    Out[0] = GMath_UnitX;
+    Out[1] = GMath_Zero;
 }
-
 
 #pragma auto_inline(on)
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_81b40(FVector *Out, FVector *Out2)
 {
-    Escape(&GUnnamedVectorA_81b40);
-    Escape(&GUnnamedVectorB_81b40);
-    GetUnnamedVectors_81b40(Out);
+    Escape(&GMath_UnitX);
+    Escape(&GMath_Zero);
+    GetWorldExtremes(Out);
     Escape(Out);
-    GetUnnamedVectors_81b40(Out2);
+    GetWorldExtremes(Out2);
     Escape(Out2);
 }
 void Driver_81b80(const FBox *Box, FVector *Out, FVector *Out2)

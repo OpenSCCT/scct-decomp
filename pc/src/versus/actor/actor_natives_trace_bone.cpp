@@ -1,5 +1,5 @@
 // Work item 0012: Versus RVA 0x1251b0-0x125636, 3 functions, 1145 bytes.
-//   0x1251b0 ASPlayerController::CheckHearSound
+//   0x1251b0 APlayerController::CheckHearSound
 //   0x125270 AActor::execTraceBone
 //   0x125590 AActor::execGetRainVolume
 // Built with VC7.0 /GL and linked with /LTCG (/O2 /Gy).
@@ -12,25 +12,18 @@
 #include "../object/field.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
+#include "volume.h"
+#include "../game/player/splayer_controller.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
-#define RESULT_DECL void *const Result
 
-class UClass;
 class UProperty;
 class UMaterial;
 class USound;
 class UFunction;
-class AActor;
-class AERainVolume;
 class UERainPrimitive;
 class ULevel;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-class UClass : public UField {
-};
 
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -82,19 +75,6 @@ struct FCheckResult {
     INT unk_34;
 };
 
-struct FFrame {
-    void *VfTable;
-    void *Node;      // +0x04
-    UObject *Object; // +0x08
-    BYTE *Code;      // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 #define P_GET_UBOOL(var) \
     UBOOL var = 0; Stack.Step(Stack.Object, &var);
 #define P_GET_UBOOL_REF(var) \
@@ -125,75 +105,21 @@ public:
     TArray<AERainVolume *> RainVolumes; // 0x4a68
 };
 
-class AActor : public UObject {
-public:
-    virtual void Slot22(); virtual void GetOptimizedRepList(); virtual void Slot24(); virtual void Slot25();
-    virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Tick();
-    virtual void Slot30(); virtual void Slot31(); virtual void PreRaytrace(); virtual void PostRaytrace();
-    virtual void Slot34(); virtual void PreNetReceive(); virtual void PostNetReceive(); virtual void Slot37();
-    virtual void Slot38(); virtual void ShouldTickInEntry(); virtual void Slot40(); virtual void Slot41();
-    virtual void PostScriptDestroyed(); virtual void ShouldTrace();
-    virtual UPrimitive *GetPrimitive(); // slot 44 (+0xb0)
-    virtual void Slot45(); virtual void Slot46(); virtual void SetBase(); virtual void Slot48();
-    virtual void Slot49(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52();
-    virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56();
-    virtual void IsNetRelevantFor(); virtual void Slot58(); virtual void SetZone(); virtual void SetVolumes();
-    virtual void Slot61(); virtual void PostBeginPlay(); virtual void setPhysics(); virtual void performPhysics();
-    virtual void BoundProjectileVelocity(); virtual void processHitWall(); virtual void processLanded(); virtual void physFalling();
-    virtual void FindSlopeRotation(); virtual void Slot70(); virtual void stepUp(); virtual void Slot72();
-    virtual void PlayAnim(); virtual void PlayAnimAfter(); virtual void Slot75(); virtual void EndRootMotion();
-    virtual void Slot77();
-
-    BYTE unk_28[0x58];
-    FVector Location;  // 0x80
-    BYTE unk_8c[0x118];
-    ULevel *XLevel;    // 0x1a4
-
-    FMatrix WorldToLocal();
-    FCheckResult TraceBone(FVector TraceEnd, FVector TraceStart,
-                           bool bTraceActors, bool bGetMaterial);
-
-    void execTraceBone(FFrame &Stack, RESULT_DECL);
-    void execGetRainVolume(FFrame &Stack, RESULT_DECL);
-};
-
-class AERainVolume : public AActor {
-public:
-    BYTE unk_1a8[0x180];
-    FBox Bounds;
-};
-
 class UERainPrimitive : public UPrimitive {
 public:
     AERainVolume *Volume; // 0x50
     bool PointInside(const FVector &Point);
 };
 
-class ASPlayerController : public AActor {
-public:
-    ASPlayerController();
-    virtual void CheckHearSound(AActor *SoundMaker, INT Id, USound *Sound,
-                                const FVector &Parameters, FLOAT Radius,
-                                UBOOL Attenuate, UBOOL Occluded); // slot 78 (+0x138)
-    virtual void UpdateViewTarget(); // slot 79 (+0x13c)
-
-    BYTE unk_1a8[0x35c];
-    AActor *ViewTarget; // 0x504
-
-    UBOOL HearSoundCheck(AActor *SoundMaker, FVector &ViewLocation, FLOAT Radius);
-    void eventClientHearSound(AActor *Actor, INT Id, USound *S, FVector SoundLocation,
-                              FVector Parameters, UBOOL Attenuate, UBOOL Occluded);
-};
-
-// ASPlayerController::CheckHearSound (RVA 0x1251b0)
+// APlayerController::CheckHearSound (RVA 0x1251b0)
 // Updates the view target, tests whether the sound is audible, and forwards to ClientHearSound.
-void ASPlayerController::CheckHearSound(AActor *SoundMaker, INT Id, USound *Sound,
+void APlayerController::CheckHearSound(AActor *SoundMaker, INT Id, USound *Sound,
                                         const FVector &Parameters, FLOAT Radius,
                                         UBOOL Attenuate, UBOOL Occluded)
 {
     FVector SoundLocation = SoundMaker->Location;
-    UpdateViewTarget();
-    if (HearSoundCheck(SoundMaker, ViewTarget->Location, Radius) || !Attenuate) {
+    GetViewTarget();
+    if (CanHearSound(ViewTarget->Location, SoundMaker, Radius) || !Attenuate) {
         eventClientHearSound(
             SoundMaker,
             Id,
@@ -295,21 +221,18 @@ __declspec(noinline) FCheckResult AActor::TraceBone(FVector TraceEnd, FVector Tr
 extern UBOOL GHearHelper1(FVector *Loc, AActor *Maker, ULevel *Lvl);
 extern INT GHearHelper2(ULevel *Level, FVector *Loc);
 extern UBOOL GHearHelper3(AActor *Maker, ULevel *Lvl, FVector *ViewLoc, FLOAT Radius);
-__declspec(noinline) UBOOL ASPlayerController::HearSoundCheck(AActor *SoundMaker,
-                                                              FVector &ViewLocation,
-                                                              FLOAT Radius)
+__declspec(noinline) UBOOL AController::CanHearSound(const FVector &ViewLocation, AActor *SoundMaker,
+                                                         FLOAT Radius)
 {
     FVector *MakerLoc = &SoundMaker->Location;
     if (GHearHelper1(MakerLoc, SoundMaker, XLevel))
         return 1;
     while (GHearHelper2(XLevel, MakerLoc))
         GHearHelper2(XLevel, MakerLoc);
-    return GHearHelper3(SoundMaker, XLevel, &ViewLocation, Radius);
+    return GHearHelper3(SoundMaker, XLevel, (FVector *)&ViewLocation, Radius);
 }
 
-__declspec(noinline) void ASPlayerController::eventClientHearSound(
-    AActor *Actor, INT Id, USound *S, FVector SoundLocation,
-    FVector Parameters, UBOOL Attenuate, UBOOL Occluded)
+__declspec(noinline) void APlayerController::eventClientHearSound(AActor *Actor, INT Id, USound *S, FVector SoundLocation, FVector Parameters, UBOOL Attenuate, INT Occluded)
 {
     struct FClientHearSoundParms {
         AActor *Actor;
@@ -318,7 +241,7 @@ __declspec(noinline) void ASPlayerController::eventClientHearSound(
         FVector SoundLocation;
         FVector Parameters;
         UBOOL Attenuate;
-        UBOOL Occluded;
+        INT Occluded;
     } Parms;
     Parms.Actor = Actor;
     Parms.Id = Id;

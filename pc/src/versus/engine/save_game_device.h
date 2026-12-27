@@ -16,6 +16,7 @@
 #include "../core/array_realloc.h"
 #include "../core/array_remove.h"
 #include "../object/subsystem.h"
+#include "../object/system_object.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -40,12 +41,6 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
-struct FPlatformInfo {
-    INT unk_0[13];
-    FString unk_34;
-};
-extern FPlatformInfo *GPlatformInfo;
 
 class UClass;
 

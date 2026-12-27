@@ -3,14 +3,10 @@
 #define VERSUS_CANVAS_CANVAS_GLYPH_TILE_H
 
 #include "canvas_coded_text.h"
+#include "character_map_find.h"
+#include "canvas_util.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double Value);
-
-class FCanvasUtil {
-public:
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-        FLOAT Z, UMaterial *Material, FColor Color);
-};
 
 // Macros, not functions: retail's order of stores needs the parentheses round the casts.
 #define ROUND_PIXEL(Value) ((FLOAT)(INT)floor((Value) + 0.5f))

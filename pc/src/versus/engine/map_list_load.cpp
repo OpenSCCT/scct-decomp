@@ -1,10 +1,14 @@
 // map_list_load.cpp -- the list of maps on disk, in the order the menus show them
+
 #include "../core/array_storage.h"
 #include "../core/file_manager.h"
 #include "../classes/object_globals.h"
 #include "../core/containers.h"
 #include "../core/array_remove.h"
 #include "url.h"
+#include "../core/app_memzero.h"
+#include "../core/string_compare.h"
+#include "../object/system_object.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Source);
@@ -18,13 +22,6 @@ inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Te
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 template<class T> __forceinline TArray<T>::~TArray() { Remove(0, ArrayNum); }
-
-// The part of the platform's settings that says where packages live.
-struct FPlatformInfo {
-    BYTE            unk_0[0x5c];
-    TArray<FString> Paths;
-};
-extern FPlatformInfo *GPlatformInfo;
 
 // The maps found on disk. The member and method names are invented.
 class FMapListManager {
@@ -59,15 +56,15 @@ void FMapListManager::LoadMaps()
     appSprintf(Wildcard, L"*.%s", *FURL::DefaultMapExt);
     Names.Empty(0);
     for (INT bUser = 0; bUser < (UserPath[0] != 0) + 1; bUser++) {
-        for (INT i = 0; i < GPlatformInfo->Paths.Num(); i++) {
+        for (INT i = 0; i < GSys->Paths.Num(); i++) {
             // Only the search paths that hold maps.
-            if (appStrstr(*GPlatformInfo->Paths(i), Wildcard)) {
+            if (appStrstr(*GSys->Paths(i), Wildcard)) {
                 TCHAR Path[256] = L"";
                 if (bUser) {
                     appStrcat(Path, UserPath);
                     appStrcat(Path, L"System\\");
                 }
-                appStrcat(Path, *GPlatformInfo->Paths(i));
+                appStrcat(Path, *GSys->Paths(i));
                 *appStrstr(Path, Wildcard) = 0;
                 appStrcat(Path, Wildcard);
                 TArray<FString> Files = GFileManager->FindFiles(Path, 1, 0);
@@ -111,4 +108,92 @@ void Driver_LoadMaps(FMapListManager *List, FMapListManager *Other)
 {
     List->LoadMaps();
     Other->LoadMaps();
+}
+
+// The link derives the registers a function takes its arguments in from its body.
+
+// The link reads the functions below as context. Other sources record them.
+
+extern "C" {
+__declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
+__declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
+__declspec(dllimport) TCHAR *__cdecl wcsncpy(TCHAR *Dest, const TCHAR *Source, unsigned int Count);
+__declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Source, unsigned int Count);
+}
+
+__declspec(noinline) INT FArray::AddZeroed(INT ElementSize, INT Count)
+{
+    INT Index = Add(Count, ElementSize);
+    appMemzero(static_cast<BYTE *>(Data) + Index * ElementSize, Count * ElementSize);
+    return Index;
+}
+
+void FArray::Remove(INT Index, INT Count, INT ElementSize)
+{
+    if (Count) {
+        memmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
+                (ArrayNum - Index - Count) * ElementSize);
+        ArrayNum -= Count;
+        if ((3 * ArrayNum < 2 * ArrayMax || (ArrayMax - ArrayNum) * ElementSize >= 16384)
+            && (ArrayMax - ArrayNum > 64 || ArrayNum == 0)) {
+            ArrayMax = ArrayNum;
+            if (!ArrayNum) {
+                GMalloc->Free(Data);
+                Data = 0;
+            } else {
+                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+            }
+        }
+    }
+}
+
+// Taking its address has the same effect here.
+void (FArray::*GMapListLinkRemove)(INT, INT, INT) = &FArray::Remove;
+
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
+
+// FMapListManager::NamesMatch: compares two names of one length; a star matches any character
+__declspec(noinline) bool FMapListManager::NamesMatch(const TCHAR *Name, const TCHAR *Pattern)
+{
+    INT Len = (INT)wcslen(Name);
+    if (Len != (INT)wcslen(Pattern))
+        return false;
+    for (INT i = 0; i < Len; i++) {
+        TCHAR A = *Name++;
+        TCHAR B = *Pattern++;
+        if (A == '*' || B == '*')
+            continue;
+        if (A >= 'a' && A <= 'z')
+            A += 'A' - 'a';
+        if (B >= 'a' && B <= 'z')
+            B += 'A' - 'a';
+        if (A != B)
+            return false;
+    }
+    return true;
+}
+
+// FMapListManager::MoveMatchToFront: moves the map with a number to Start and returns the place
+// after it
+__declspec(noinline) INT FMapListManager::MoveMatchToFront(INT Start, INT Number)
+{
+    FString Suffix = FString::Printf(L"%02i", Number);
+    for (INT i = Start; i < Maps.Num(); i++) {
+        if ((Maps(i).Len() > 6 && Maps(i).Right(4) == L"?ERR"
+             && Maps(i).Left(Maps(i).Len() - 4).Right(2) == Suffix)
+            || (Maps(i).Len() > 2 && Maps(i).Right(2) == Suffix)) {
+            if (i == Start)
+                return Start + 1;
+            FString Temp(Maps(i));
+            Maps(i) = Maps(Start);
+            Maps(Start) = Temp;
+            return Start + 1;
+        }
+    }
+    return Start;
 }

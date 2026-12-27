@@ -23,8 +23,11 @@
 #include "../../actor/draw_type.h"
 #include "../../level/primitive.h"
 #include "../../sound/audio_subsystem.h"
-
-typedef unsigned __int64 QWORD;
+#include "../../core/qword.h"
+#include "../../mesh/mesh_anim_channel.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
+#include "../../object/property_base.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -33,22 +36,13 @@ extern "C" double __cdecl fabs(double);
 
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -73,38 +67,7 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0xac - 0x8c];
-    BYTE *Defaults;             // the default object of the class
-    BYTE  unk_b0[0x10c - 0xb0];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
 
 inline UBOOL UObject::IsKindOfClass(UClass *SomeBase) const
 {
@@ -113,38 +76,8 @@ inline UBOOL UObject::IsKindOfClass(UClass *SomeBase) const
     return Class->PrimeProduct % SomeBase->Prime == 0;
 }
 
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 // The frame of an object that runs state code.
 #pragma pack(push, 4)
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-    QWORD   ProbeMask;
-};
 #pragma pack(pop)
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
@@ -1999,28 +1932,6 @@ public:
     virtual void VirtualSlot68();
     virtual void VirtualSlot69();
     virtual void VirtualSlot70();
-};
-
-// The state of one animation channel. The names are guesses from the functions that use them.
-struct FMeshAnimChannel {
-    INT   unk_0[2];
-    FName AnimSequence;
-    FLOAT AnimRate;
-    FLOAT AnimFrame;
-    INT   unk_14[3];
-    FLOAT OrigRate;
-    INT   unk_24[5];
-    UBOOL bBlending;
-    INT   unk_3c[4];
-    UBOOL bGlobalPose;
-    FLOAT BlendAlpha;
-    FLOAT BlendInTime;
-    FLOAT BlendOutTime;
-    FLOAT BlendSeconds;
-    FLOAT TargetAlpha;
-    INT   unk_64;
-    INT   StartBone;
-    INT   unk_6c[9];
 };
 
 class USkeletalMeshInstance : public UMeshInstance {

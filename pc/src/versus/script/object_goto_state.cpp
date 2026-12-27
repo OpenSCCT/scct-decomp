@@ -3,23 +3,12 @@
 #include "../object/field_iterator.h"
 #include "../object/object_flags.h"
 #include "../object/goto_state.h"
+#include "../object/state.h"
 
 enum {
     STATE_Auto = 0x00000002         // StateFlags bit; name inferred
 };
 
-
-// A script state.
-class UState : public UStruct {
-public:
-    // The flags lie in a range the shared header leaves unnamed.
-    DWORD &GetStateFlags() { return *(DWORD *)unk_78; }
-};
-
-// The state frame with the member after the ones of the shared header.
-struct FStateFrameLatent : public FStateFrame {
-    INT LatentAction;           // +0x24: the latent function the state waits for; name inferred
-};
 
 template <class T, DWORD ClassFlag>
 __declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
@@ -66,7 +55,7 @@ INT UStateObject::GotoState(FName NewState)
     if (!StateFrame)
         return GOTOSTATE_NotFound;
 
-    ((FStateFrameLatent *)StateFrame)->LatentAction = 0;
+    StateFrame->LatentAction = 0;
     FName OldStateName = StateFrame->StateNode != Class ? StateFrame->StateNode->GetFName()
                                                         : FName(NAME_None);
     UState *StateNode = 0;
@@ -74,7 +63,7 @@ INT UStateObject::GotoState(FName NewState)
         StateNode = FindState(NewState);
     } else {
         for (TFieldIterator<UState, CLASS_IsAUState> It(GetClass()); It && !StateNode; ++It)
-            if (It->GetStateFlags() & STATE_Auto)
+            if (It->StateFlags & STATE_Auto)
                 StateNode = *It;
     }
     if (!StateNode) {

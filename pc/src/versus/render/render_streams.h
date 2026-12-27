@@ -1,8 +1,12 @@
+// render_streams.h -- the interfaces of the vertices and indices that a render interface can draw
+//
+// Every class that derives from them has its own copy of each slot in its virtual table.
+// None of the method names stands in a text of the game: they are invented after what they return.
 #ifndef VERSUS_RENDER_RENDER_STREAMS_H
 #define VERSUS_RENDER_RENDER_STREAMS_H
 
 #include "render_resource.h"
-#include "../d3d/shader_declaration.h"
+#include "vertex_component.h"
 
 class FVertexStream : public FRenderResource {
 public:

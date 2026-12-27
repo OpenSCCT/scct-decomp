@@ -16,9 +16,9 @@ struct FElement_48 {
     BYTE unk_0[0x48];
 };
 
-// A parsed address of a level; its constructor is at RVA 0x133490.
+// A parsed address of a level; its constructor is.
 
-// A map from string to string; its constructor is at RVA 0x14200.
+// A map from string to string; its constructor is.
 class FStringMap {
 public:
     FStringMap();
@@ -129,7 +129,7 @@ void ULevel::InternalConstructor(void *Storage)
     new ((EInternal *)Storage) ULevel;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_LevelConstructors(void *Storage, const TCHAR *Filename)
 {
     new ((EInternal *)Storage) FURL(Filename);

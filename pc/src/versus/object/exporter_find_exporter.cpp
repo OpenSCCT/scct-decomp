@@ -9,11 +9,12 @@
 #include "../core/array_add.h"
 #include "../core/array_remove.h"
 
-class UClass;
-
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"
 #include "object.h"
+#include "uclass.h"
+#include "uclass_defaults.h"
+#include "struct_is_child_of.h"
 
 typedef char *va_list;
 #define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))
@@ -60,27 +61,6 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 inline INT appStrlen(const TCHAR *Text) { return wcslen(Text); }
 inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src); }
 
-
-class UClass : public UObject {
-public:
-    UClass *GetSuperClass() const { return SuperField; }
-    UBOOL IsChildOf(const UClass *Base) const
-    {
-        for (const UClass *Test = this; Test; Test = Test->GetSuperClass())
-            if (Test == Base)
-                return 1;
-        return 0;
-    }
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
-
-    static UClass PrivateStaticClass;
-
-    UClass      *SuperField;                    // +0x28
-    BYTE         unk_2c[0xac - 0x2c];
-    TArray<BYTE> Defaults;                      // +0xac: the default object
-    BYTE         unk_b8[0x104 - 0xb8];
-    void       (*ClassConstructor)(void *);     // +0x104
-};
 
 inline UBOOL UObject::IsA(UClass *Base) const
 {

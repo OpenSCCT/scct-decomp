@@ -17,7 +17,7 @@ __declspec(noinline) void FDynamicActor::Update()
             BoundingBox = Emitter->BoundingBox;
             BoundingSphere = FSphere(&BoundingBox.Min, 2);
         } else {
-            BoundingBox.Reset();
+            BoundingBox.Init();
             BoundingBox += Actor->Location;
             BoundingSphere = FSphere(FVector(0.f, 0.f, 0.f), 0.f);
         }
@@ -30,7 +30,7 @@ __declspec(noinline) void FDynamicActor::Update()
         BoundingSphere =
             Actor->GetPrimitive()->GetRenderBoundingSphere(Actor).TransformBy(LocalToWorld);
     } else {
-        BoundingBox.Reset();
+        BoundingBox.Init();
         BoundingBox += Actor->Location;
     }
 

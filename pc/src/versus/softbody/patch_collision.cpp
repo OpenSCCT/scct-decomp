@@ -8,6 +8,8 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "soft_body_records.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
@@ -25,28 +27,9 @@ __declspec(noinline) inline FVector FVector::BoundToCube(FLOAT Radius) const
                    Clamp(Z, -Radius, Radius));
 }
 
-class UStruct;
-
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 class UFunction;
-struct FStateFrame;
-
-class UStruct : public UObject {
-public:
-    BYTE unk_28[0x80 - 0x28];
-    FFieldHash FieldHash;           // +0x80
-};
-
-class UClass : public UStruct {
-public:
-    DWORD ClassCastFlags;           // +0x88
-};
-
-struct FStateFrame {
-    BYTE unk_00[0x18];
-    UStruct *StateNode;             // +0x18
-};
 
 inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 {
@@ -61,7 +44,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    return Found && (Found->GetClass()->ClassCastFlags & 0x80000) ? (UFunction *)Found : 0;
+    return Found && (Found->GetClass()->ClassFlags & 0x80000) ? (UFunction *)Found : 0;
 }
 
 inline UFunction *UObject::FindFunctionChecked(FName InName, INT Global)

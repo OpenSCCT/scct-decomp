@@ -15,78 +15,12 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
 #include "../core/array_add_zeroed.h"
+#include "../core/simple_array.h"
+#include "property_types.h"
 
 #define CPF_CompactArray 0x80000000
 
-class UProperty;
-
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
-
-// 8-byte dynamic array (no ArrayMax); FSArray after the retail tag "FSArray::Add".
-class FSArray
-{
-public:
-	void *Data;
-	INT ArrayNum;
-	void Empty()
-	{
-		ArrayNum = 0;
-		if (Data) { GMalloc->Free(Data); Data = 0; }
-	}
-	INT __stdcall AddZeroed(INT ElementSize, INT Count); // LTCG: this on the stack
-};
-
-class UProperty : public UField
-{
-public:
-	SWORD ArrayDim;           // 0x30
-	SWORD ElementSize;        // 0x32
-	DWORD PropertyFlags;      // 0x34
-	INT Category;             // 0x38
-	INT Offset;               // 0x3c
-	DWORD Fields40[6];
-
-	virtual void CleanupDestroyed(BYTE *Data);                          // 0x6c
-	virtual INT Link(FArchive &Ar, UProperty *Prev);                     // 0x70
-	virtual UBOOL Identical(const void *A, const void *B);              // 0x74
-	virtual void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes); // 0x78
-	virtual void Virtual31();
-	virtual void Virtual32();
-	virtual void Virtual33();
-	virtual void Virtual34();
-	virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject); // +0x8c
-	virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject); // 0x90
-	virtual void DestroyValue(void *Dest);                              // 0x94
-};
-
-class UArrayProperty : public UProperty
-{
-public:
-	UProperty *Inner;         // 0x58
-
-	INT ArrayNum(const void *A)
-	{
-		return (PropertyFlags & CPF_CompactArray) ? ((FSArray *)A)->ArrayNum : ((FArray *)A)->ArrayNum;
-	}
-	BYTE *ArrayData(const void *A)
-	{
-		return (PropertyFlags & CPF_CompactArray) ? (BYTE *)((FSArray *)A)->Data : (BYTE *)((FArray *)A)->Data;
-	}
-	void CleanupDestroyed(BYTE *Data);
-	INT Link(FArchive &Ar, UProperty *Prev);
-	UBOOL Identical(const void *A, const void *B);
-	void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes);
-};
-
-class UFixedArrayProperty : public UProperty
-{
-public:
-	UProperty *Inner;         // 0x58
-	INT Count;                // 0x5c
-
-	void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
-	void DestroyValue(void *Dest);
-};
 
 // 0x55c50
 void UFixedArrayProperty::CopySingleValue(void *Dest, void *Src, UObject *SuperObject)
@@ -141,7 +75,7 @@ INT UArrayProperty::Link(FArchive &Ar, UProperty *Prev)
 
 // 0x55e30 (near: 75 bytes differ; retail keeps A in ESI across the flag test
 // and gives the FArray arm its own registers, which no tried form reproduces)
-UBOOL UArrayProperty::Identical(const void *A, const void *B)
+UBOOL UArrayProperty::Identical(const void *A, const void *B) const
 {
 	INT n;
 	BYTE *P, *Q;
@@ -177,7 +111,7 @@ UBOOL UArrayProperty::Identical(const void *A, const void *B)
 }
 
 // 0x55f20
-void UArrayProperty::SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes)
+void UArrayProperty::SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const
 {
 	INT Size = Inner->ElementSize;
 	INT n;
@@ -261,6 +195,6 @@ void Escape(void *);
 void Driver_55f20(void *Mem1, void *Mem2)
 {
 	Escape(&GMalloc);
-	Escape(new(Mem1) UArrayProperty);
-	Escape(new(Mem2) UFixedArrayProperty);
+	Escape(::new(Mem1) UArrayProperty);
+	Escape(::new(Mem2) UFixedArrayProperty);
 }

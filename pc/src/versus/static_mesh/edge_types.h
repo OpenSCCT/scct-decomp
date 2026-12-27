@@ -13,6 +13,7 @@
 #include "../core/array_add_item.h"
 #include "../render/projector_uv.h"
 #include "../math/down_vector.h"
+#include "../actor/actor.h"
 
 
 template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
@@ -34,12 +35,6 @@ class UStaticMesh {
 public:
     BYTE unk_00[0xb0];
     TArray<FStaticMeshUVStream> UVStreams;
-};
-
-class AActor {
-public:
-    BYTE unk_00[0x100];
-    UStaticMesh *StaticMesh;
 };
 
 // A vertex made where an edge crosses a plane of the frustum.

@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 
 // ---------------------------------------------------------------------------
 // RVA 0x7bde0: projector matrix update (LTCG: this in ECX, source in EAX,
@@ -13,7 +14,6 @@ extern "C" double __cdecl tan(double);
 #pragma intrinsic(acos, tan)
 
 struct D3DXMATRIX;
-extern const FCoords GMath_UnitCoords;              // GMath.UnitCoords
 
 D3DXMATRIX *__stdcall D3DXMatrixMultiply(D3DXMATRIX *Out, const D3DXMATRIX *M1, const D3DXMATRIX *M2);
 D3DXMATRIX *__stdcall D3DXMatrixInverse(D3DXMATRIX *Out, FLOAT *Determinant, const D3DXMATRIX *M);
@@ -84,7 +84,7 @@ void UnnamedRenderInterface2::UnnamedProjector::SetSource(UnnamedProjectorSource
     if (!NewSource)
         return;
 
-    FCoords Coords = GMath_UnitCoords / NewSource->Actor->Rotation / NewSource->Actor->Location;
+    FCoords Coords = GMath.ViewCoords / NewSource->Actor->Rotation / NewSource->Actor->Location;
     FMatrix ViewMatrix = Coords.Matrix();
 
     FLOAT C = 1.f - Source->Actor->Angle / 256.f;
@@ -98,7 +98,7 @@ void UnnamedRenderInterface2::UnnamedProjector::SetSource(UnnamedProjectorSource
 
     FMatrix Inverse;
     D3DXMatrixInverse((D3DXMATRIX *)&Inverse, 0, (D3DXMATRIX *)&Owner->State->View);
-    if (!(Result == FMatrix::Identity))
+    if (!(Result == GIdentityMatrix))
         D3DXMatrixMultiply((D3DXMATRIX *)&Matrix, (D3DXMATRIX *)&Inverse, (D3DXMATRIX *)&Result);
     else
         Matrix = Inverse;
@@ -108,7 +108,7 @@ void UnnamedRenderInterface2::UnnamedProjector::SetSource(UnnamedProjectorSource
 void Escape(void *);
 void Driver_7bde0(UnnamedRenderInterface2 *RI, UnnamedProjectorSource *NewSource)
 {
-    Escape((void *)&GMath_UnitCoords);
-    Escape(&FMatrix::Identity);
+    Escape((void *)&GMath);
+    Escape(&GIdentityMatrix);
     RI->Projector.SetSource(NewSource, RI);
 }

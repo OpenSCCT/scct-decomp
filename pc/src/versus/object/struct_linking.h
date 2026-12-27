@@ -15,8 +15,11 @@
 #include "../core/array_empty_all.h"
 #include "../core/array_shrink_items.h"
 #include "../core/array_assign.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "property_base.h"
+#include "ufunction.h"
+#include "uclass.h"
+#include "uclass_defaults.h"
 
 enum { CPF_Net = 0x20, CPF_Config = 0x4000 };
 enum { FUNC_Net = 0x40 };
@@ -25,50 +28,6 @@ enum {
 };
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class UClass;
-class UStruct;
-
-class UProperty : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-virtual void Link(FArchive &Ar, UProperty *Previous);
-    virtual UBOOL Identical(const void *A, const void *B) const;
-    virtual void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const;
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    virtual void Virtual38();
-    virtual BYTE GetID() const;
-
-    // Whether one element is the same in two objects; a missing object holds zeros.
-    UBOOL Matches(const BYTE *A, const BYTE *B, INT Index) const
-    {
-        INT Place = Offset + Index * ElementSize;
-        return Identical(A + Place, B ? B + Place : 0);
-    }
-    INT GetSize() const { return ArrayDim * ElementSize; }
-
-    short ArrayDim;
-    short ElementSize;
-    DWORD PropertyFlags;
-    INT unk_38;
-    INT Offset;
-    UProperty *PropertyLinkNext;
-    UProperty *ConfigLinkNext;
-    UProperty *unk_48;
-    UProperty *ConstructorLinkNext;
-    UProperty *RepOwner;
-    _WORD RepOffset;
-    _WORD RepIndex;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // A structure's code; the engine's array without a capacity.
 class TScript {
@@ -80,85 +39,11 @@ protected:
     INT ArrayNum;
 };
 
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-virtual void Link(FArchive &Ar, UBOOL bLinkProperties);
-    virtual void Virtual29();
-    virtual void SerializeTaggedProperties(FArchive &Ar, BYTE *Data, UClass *DefaultsClass);
-    virtual void DestroyStructData(BYTE *Data);
-    virtual void SerializeExpr(INT &Code, FArchive &Ar);
-
-    UStruct *GetSuperStruct() const { return static_cast<UStruct *>(SuperField); }
-
-    UField *Children;
-    INT PropertiesSize;
-    FName FriendlyName;
-    TScript Script;
-    INT unk_44[5];
-    UProperty *ConstructorLink;
-    UProperty *PropertyLink;
-    UProperty *ConfigLink;
-    UProperty *unk_64;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UFunction : public UStruct {
-public:
-    UFunction *GetSuperFunction() const { return static_cast<UFunction *>(SuperField); }
-
-    DWORD FunctionFlags;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-// One field in a state's table from names to fields.
-struct FFieldHashEntry {
-    UField *Field;
-    INT Next;           // the next entry with the same hash, or 0
-};
-
-class UState : public UStruct {
-public:
-    virtual void Link(FArchive &Ar, UBOOL bLinkProperties);
-
-    QWORD ProbeMask;
-    QWORD IgnoreMask;
-    DWORD StateFlags;
-    _WORD LabelTableOffset;
-    FFieldHash FieldHash;
-};
-
 inline void *operator new(unsigned int, TArray<FRepRecord> &Array)
 {
     INT Index = Array.FArray::Add(1, sizeof(FRepRecord));
     return &Array(Index);
 }
-
-class UClass : public UState {
-public:
-    virtual void Register();
-    virtual void Link(FArchive &Ar, UBOOL bLinkProperties);
-
-    UClass *GetSuperClass() const { return static_cast<UClass *>(SuperField); }
-    UObject *GetDefaultObject() { return reinterpret_cast<UObject *>(&Defaults(0)); }
-
-    DWORD ClassFlags;
-    UClass *ClassWithin;
-    FName ClassConfigName;
-    TArray<FRepRecord> ClassReps;
-    TArray<UField *> NetFields;
-    TArray<BYTE> Defaults;
-    INT unk_b8[19];
-    void (*ClassConstructor)(void *);
-    void (UObject::*ClassStaticConstructor)();
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 inline UBOOL UObject::IsA(UClass *Base) const
 {

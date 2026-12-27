@@ -34,5 +34,5 @@ const TCHAR *UMapProperty::ImportText(const TCHAR *Buffer, BYTE *Data, INT PortF
 void UStructProperty::CleanupDestroyed(BYTE *Data)
 {
     for (INT i = 0; i < ArrayDim; ++i)
-        Struct->DestroyStructData(Data + i * ElementSize);
+        Struct->CleanupDestroyed(Data + i * ElementSize);
 }

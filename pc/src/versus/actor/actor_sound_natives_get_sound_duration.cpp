@@ -7,35 +7,14 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../sound/sound.h"
+#include "actor.h"
+#include "../script/frame.h"
 
 struct FGuid;
-struct FFrame;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    class UStruct *Node;
-    UObject       *Object;
-    BYTE          *Code;
-    BYTE          *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
-
-class AActor : public UObject {
-public:
-    void execGetSoundDuration(FFrame &Stack, RESULT_DECL);
-};
 
 // AActor::execGetSoundDuration
 void AActor::execGetSoundDuration(FFrame &Stack, RESULT_DECL)

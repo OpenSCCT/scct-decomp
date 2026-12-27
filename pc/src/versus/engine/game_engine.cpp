@@ -1,4 +1,6 @@
-// Work item 0210: UGameEngine helpers around RVA 0xe7670-0xe7af4.
+// game_engine.cpp -- UGameEngine: travelling, saving and shutting down
+// UGameEngine helpers around
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -13,8 +15,11 @@
 #include "../core/array_construct.h"
 #include "../object/subsystem.h"
 #include "../object/subsystem_construct.h"
+#include "../net/net_driver.h"
+#include "../object/package.h"
 
-// UnMath.h: intersection of the line Point1-Point2 with Plane (an out-of-line copy, RVA 0xe7670).
+// FLinePlaneIntersection: UnMath.h: intersection of the line Point1-Point2 with Plane (an
+// out-of-line copy).
 FVector FLinePlaneIntersection(const FVector &Point1, const FVector &Point2, const FPlane &Plane)
 {
     return Point1 + (Point2 - Point1) * ((Plane.W - (Point1 | Plane)) / ((Point2 - Point1) | Plane));
@@ -42,7 +47,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 }
 template <class T> inline void operator delete(void *, TArray<T> &) {}
 
-// UnTemplate.h (TArray<FString> copy: FUN_1090c550; LTCG: this on the stack, Other in EDI).
+// UnTemplate.h.
 template <class T> TArray<T>::TArray(const TArray<T> &Other)
 :   FArray(Other.ArrayNum, sizeof(T))
 {
@@ -51,7 +56,7 @@ template <class T> TArray<T>::TArray(const TArray<T> &Other)
         new(*this) T(Other(i));
 }
 
-// UnURL.cpp (FUN_10a33490; LTCG: this on the stack, LocalFilename in EDI).
+// FURL::FURL: UnURL.cpp.
 FURL::FURL(const TCHAR *LocalFilename)
 :   Protocol(DefaultProtocol)
 ,   Host(DefaultHost)
@@ -66,8 +71,7 @@ void FURL_ParseText(FURL *URL, const TCHAR *Text, INT Index);
 void FURL_AddOp(FURL *URL, const FString &Op);
 void FURL_CheckBase(FURL **Base);
 
-// Stand-in for FUN_10a33560 (retail body is about 2.4 KB of URL parsing); it only keeps the
-// constructor out of line with the same LTCG convention (this and all arguments on the stack).
+// FURL::FURL
 FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
 :   Protocol(DefaultProtocol)
 ,   Host(DefaultHost)
@@ -98,7 +102,7 @@ FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
         Valid = 0;
 }
 
-// UnMisc.cpp (FUN_109126c0; LTCG: &Str in EAX, Result in EBX).
+// ParseToken: UnMisc.cpp.
 UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseEscape)
 {
     INT Len = 0;
@@ -128,7 +132,7 @@ UBOOL ParseToken(const TCHAR *&Str, TCHAR *Result, INT MaxLen, UBOOL UseEscape)
 }
 
 inline const TCHAR *appCmdLine() { return GCmdLine; }
-// Retail keeps two unpooled copies of L"PLATFORM=" (0x10c495bc for the compare, 0x10c495a8 for the length).
+// Retail keeps two unpooled copies of L"PLATFORM=".
 
 class UEngine : public USubsystem, public FExec {
 public:
@@ -159,9 +163,9 @@ public:
 
     static void InternalConstructor(void *Storage);
     UGameEngine();
-    DWORD HashKey_e77b0(INT Key);
-    void Tick_e77d0(void *A, void *B);
-    void BrowseInitialMap_e7880();
+    DWORD ScrambleKey(INT Key);
+    void BuildServerMasterMap(void *A, void *B);
+    void BrowseInitialMap();
 
     BYTE GamePad34[0x13C - 0x34];
     FURL LastURL;                      // +0x13C
@@ -171,8 +175,8 @@ UGameEngine::UGameEngine()
 :   LastURL(L"")
 {}
 
-// Unnamed object at +0x40 of the first argument of slot 54 (neutral names).
-class UnnamedSink_e77d0 {
+// The package map of the net driver: the linkers and objects a client has to know.
+class UPackageMap {
 public:
     virtual void vpad00(); virtual void vpad01(); virtual void vpad02(); virtual void vpad03();
     virtual void vpad04(); virtual void vpad05(); virtual void vpad06(); virtual void vpad07();
@@ -184,35 +188,31 @@ public:
     virtual void Add(INT Value);       // slot 27 (+0x6c)
     virtual void Flush();              // slot 28 (+0x70)
 };
-struct UnnamedOwner_e77d0 {
-    BYTE unk_0[0x40];
-    UnnamedSink_e77d0 *Sink;           // +0x40
-};
-struct UnnamedInner_e77d0 { BYTE unk_0[0x10]; INT Value; };
-struct UnnamedMid_e77d0 { BYTE unk_0[0x24]; UnnamedInner_e77d0 *Inner; };
-struct ALevelInfo_e77d0 { BYTE unk_0[0x4dc]; UnnamedMid_e77d0 *Mid; };
-struct ULevel_e77d0 {
+class AGameInfo { public: BYTE unk_0[0x24]; UPackage *Inner; };
+class ALevelInfo { public: BYTE unk_0[0x4dc]; AGameInfo *Mid; };
+class ULevel {
+public:
     BYTE unk_0[0x10];
     INT Value;                         // +0x10
     BYTE unk_14[0x2c - 0x14];
-    ALevelInfo_e77d0 **Actors;         // +0x2c (Actors TArray data)
+    ALevelInfo **Actors;         // +0x2c (Actors TArray data)
 };
-void AfterTick_e77d0();                // FUN_1091b510
+void LoadPendingObjects();
 
-// Reflected vtable slot 54 (neutral names).
-void UGameEngine::Tick_e77d0(void *InOwner, void *InLevel)
+// Reflected vtable slot 54.
+void UGameEngine::BuildServerMasterMap(void *InOwner, void *InLevel)
 {
-    UnnamedOwner_e77d0 *Owner = (UnnamedOwner_e77d0 *)InOwner;
-    ULevel_e77d0 *Level = (ULevel_e77d0 *)InLevel;
+    UNetDriver *Owner = (UNetDriver *)InOwner;
+    ULevel *Level = (ULevel *)InLevel;
     GObjBeginLoadCount++;
-    Owner->Sink->Add(Level->Value);
-    Owner->Sink->Add(Level->Actors[0]->Mid->Inner->Value);
-    Owner->Sink->Flush();
-    AfterTick_e77d0();
+    Owner->MasterMap->Add(Level->Value);
+    Owner->MasterMap->Add((INT)Level->Actors[0]->Mid->Inner->Linker);
+    Owner->MasterMap->Flush();
+    LoadPendingObjects();
 }
 
-// Reflected vtable slot 24: enter the map named on the command line (neutral name).
-void UGameEngine::BrowseInitialMap_e7880()
+// Reflected vtable slot 24: enter the map named on the command line.
+void UGameEngine::BrowseInitialMap()
 {
     FString Error;
     FURL DefaultURL;
@@ -233,19 +233,19 @@ void UGameEngine::BrowseInitialMap_e7880()
 }
 
 // Reflected vtable slot 39: scramble a 32-bit key.
-DWORD UGameEngine::HashKey_e77b0(INT Key)
+DWORD UGameEngine::ScrambleKey(INT Key)
 {
     return (Key >> 16) ^ (Key * 237) ^ (Key << 16) ^ 0x93FE92CE;
 }
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_e77d0(UGameEngine *E, void *A, void *B)
 {
-    void (UGameEngine::*P)(void *, void *) = &UGameEngine::Tick_e77d0;
+    void (UGameEngine::*P)(void *, void *) = &UGameEngine::BuildServerMasterMap;
     Escape(&P);
 
-    E->Tick_e77d0(A, B);
+    E->BuildServerMasterMap(A, B);
 }
 void Driver_e7670(FVector *Out, const FVector *A, const FVector *B, const FPlane *P)
 {
@@ -261,9 +261,9 @@ UGameEngine *Driver_e7820(void *Mem)
 void Driver_e7880(UGameEngine *E, const TCHAR *T)
 {
     FURL U(0); FURL V(T); Escape(&U); Escape(&V);
-    void (UGameEngine::*P)() = &UGameEngine::BrowseInitialMap_e7880;
+    void (UGameEngine::*P)() = &UGameEngine::BrowseInitialMap;
     Escape(&P);
-    E->BrowseInitialMap_e7880();
+    E->BrowseInitialMap();
 }
 
 // InternalConstructor constructs the registered class in storage supplied by the object system.

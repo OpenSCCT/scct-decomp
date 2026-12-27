@@ -15,6 +15,7 @@
 #include "../core/array_free.h"
 #include "../core/array_remove.h"
 #include "../level/primitive.h"
+#include "../render/raw_streams.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 inline void operator delete(void *, void *) {}
@@ -143,15 +144,6 @@ class FStaticMeshColorStream                    // destructor RVA 0xa4780
 public:
     virtual void VirtualSlot0();
     TArray<UnnamedElement_4> Colors;            // 0x17bf30
-    unsigned __int64 CacheId;
-    INT Revision;
-};
-
-class FRawIndexBuffer                           // destructor RVA 0x86220
-{
-public:
-    virtual void VirtualSlot0();
-    TArray<TCHAR> Indices;                      // 0xc4e0
     unsigned __int64 CacheId;
     INT Revision;
 };

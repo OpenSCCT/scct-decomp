@@ -11,6 +11,7 @@
 #include "../core/mem_mark.h"
 #include "../math/core_math.h"
 #include "static_mesh_records.h"
+#include "../actor/actor.h"
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
@@ -81,24 +82,6 @@ struct FDynamicActor {
     FColor AmbientColor;                                        // 0xb8
 };
 
-class AActor {
-public:
-    FDynamicActor *GetActorRenderData();                        // 0x90c90
-
-    BYTE unk_0[0x100];
-    UStaticMesh *StaticMesh;                                    // 0x100
-    BYTE unk_104[0x12c - 0x104];
-    FDynamicActor *ActorRenderData;                             // 0x12c
-    BYTE unk_130[0x134 - 0x130];
-    INT RenderRevision;                                         // 0x134
-    BYTE unk_138[0x22c - 0x138];
-    UStaticMeshInstance *StaticMeshInstance;                    // 0x22c
-    BYTE unk_230[0x2ec - 0x230];
-    BITFIELD unk_2ec_0 : 24;                                    // 0x2ec
-    BITFIELD bUnlit : 1;
-    BITFIELD unk_2ec_25 : 7;
-};
-
 struct FStaticMeshBatch;
 
 class FStaticMeshBatchVertexStream : public FVertexStream {
@@ -110,7 +93,7 @@ public:
     INT Stride;                                                 // 0x18
     UBOOL HasNormals;                                           // 0x1c
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetStride();
     virtual INT GetSize();
@@ -127,7 +110,7 @@ public:
     unsigned __int64 CacheId;                                   // 0x08
     INT Size;                                                   // 0x10
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetSize();
     virtual void GetContents(void *Data);
@@ -151,7 +134,7 @@ public:
     unsigned __int64 CacheId;                                   // 0x1c
     INT Size;                                                   // 0x24
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetSize();
     virtual void GetContents(void *Data);

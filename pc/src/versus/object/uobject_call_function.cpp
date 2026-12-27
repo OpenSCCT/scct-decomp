@@ -1,6 +1,8 @@
 // uobject_call_function.cpp -- calling a script function from a line of text
+
 #include "function_core.h"
 #include "../core/app_memzero.h"
+#include "class_core.h"
 
 extern "C" void *__cdecl _alloca(unsigned int Size);
 void appMemzeroCall(void *Dest, INT Count);
@@ -90,3 +92,13 @@ void Driver_CallFunctionByName(UStruct *Struct, const TCHAR *Text, UObject *Obje
     Escape(Cast<UObjectProperty>(Object));
     Escape(Cast<UObjectProperty>(Object + 1));
 }
+
+// Context for a link, never a unit of its own. The program has one copy of UObject::IsA (0x4bc0)
+// beside the expanded ones, and that copy keeps the convention of its class. Its address stands
+// for the callers that the link cannot change. The name of the pointer is invented.
+
+// The link reads the functions below as context. Other sources record them.
+
+typedef UBOOL (UObject::*FClassTest)(UClass *) const;
+
+FClassTest ClassTest = &UObject::IsA;

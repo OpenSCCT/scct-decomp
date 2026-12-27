@@ -6,33 +6,16 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../sound/audio_subsystem.h"
+#include "actor.h"
+#include "../script/frame.h"
 
 struct FGuid;
-struct FFrame;
 class UStruct;
 class UClass;
 class USound;
 class ULevel;
 class UEngine;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_FLOAT_OPTX(Var, Def) FLOAT Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
@@ -47,16 +30,6 @@ class ULevel : public UObject {
 public:
     BYTE     unk_28[0xc8];
     UEngine *Engine;
-};
-
-class AActor : public UObject {
-public:
-    BYTE    unk_28[0x17c];
-    ULevel *XLevel;
-
-    ULevel *GetLevel() const { return XLevel; }
-
-    DECLARE_NATIVE(execStopAllMusic)
 };
 
 // AActor::execStopAllMusic

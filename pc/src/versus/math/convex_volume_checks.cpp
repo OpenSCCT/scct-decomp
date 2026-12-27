@@ -1,14 +1,30 @@
-// convex_volume_checks.cpp -- FConvexVolume::BoxCheck: where a box lies against the planes
-// (Versus)
+// convex_volume_checks.cpp -- where a box lies against the planes of a convex volume
 //
-// Takes four planes at a time when the processor has SSE. Otherwise it tests one plane at a time.
+// BoxCheck takes four planes at a time when the processor has SSE. Otherwise it tests one plane at
+// a time.
+
+#include "../build.h"
 #include "convex_volume_checks.h"
 #include "../core/core_globals.h"
+#include "../../unreal_types.h"
+#include "core_math.h"
+
+class UConvexVolume {
+public:
+    virtual FBox GetRenderBoundingBox(const class AActor *Owner);
+
+    BYTE unk_4[0x68 - 0x4];
+    FBox VolumeBox;
+};
+
+// UConvexVolume::GetRenderBoundingBox
+FBox UConvexVolume::GetRenderBoundingBox(const AActor *Owner)
+{
+    return VolumeBox;
+}
 
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-
-// Clears the sign of four values at once. The data is 0x7fffffff four times.
 
 inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 

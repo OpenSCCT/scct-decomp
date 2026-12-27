@@ -1,4 +1,5 @@
 // merc_hud.cpp -- the mercenary's HUD page
+
 #include "../build.h"
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
@@ -10,6 +11,7 @@
 #include "../game/mission/persistent_data.h"
 #include "mgm_hud_context.h"
 #include "../game/mission/player_profile.h"
+#include "../core/fstring_destructor.inl"
 
 // ASHud::eventStopHudPerturbation
 inline void ASHud::eventStopHudPerturbation()
@@ -367,3 +369,6 @@ bool MercHud::UpdatePerturbation()
     }
     return false;
 }
+
+// The link reads the functions below as context. Other sources record them.
+

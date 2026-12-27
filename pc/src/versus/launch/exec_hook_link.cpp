@@ -11,6 +11,7 @@
 #include "../classes/object_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../object/uclass.h"
 
 typedef void *HANDLE;
 typedef struct HWND__ *HWND;
@@ -33,12 +34,6 @@ double __cdecl sqrt(double Value);
 
 extern FNameEntry **NameTable;
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
-
-class UClass;
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
 
 class UExporter : public UObject {
 public:

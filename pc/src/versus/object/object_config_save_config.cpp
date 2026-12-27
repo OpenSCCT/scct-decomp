@@ -24,59 +24,10 @@ INT appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
 
 #include "../core/name_table.h"
 #include "field.h"
-
-class UClass;
-class UStruct;
-
-class UStruct : public UField
-{
-public:
-	UField* Children;
-	virtual UStruct* GetInheritanceSuper();
-};
-class UClass : public UStruct
-{
-public:
-	BYTE unk_34[0x88 - 0x34];
-	DWORD ClassFlags;                     // +0x88
-	INT unk_8c;
-	FName ClassConfigName;                // +0x90
-	BYTE unk_94[0xac - 0x94];
-	TArray<BYTE> Defaults;                // +0xac
-	static UClass PrivateStaticClass;
-	static UClass* StaticClass() { return &PrivateStaticClass; }
-	UClass* GetSuperClass() const { return (UClass*)SuperField; }
-	UObject* GetDefaultObject() { return (UObject*)&Defaults( 0 ); }
-	UBOOL IsChildOf( const UClass* SomeBase ) const
-	{
-		for( const UClass* TempClass = this; TempClass; TempClass = (const UClass*)TempClass->SuperField )
-			if( TempClass == SomeBase )
-				return 1;
-		return 0;
-	}
-};
-class UProperty : public UField
-{
-public:
-	SWORD ArrayDim;                       // +0x30
-	SWORD ElementSize;                    // +0x32
-	DWORD PropertyFlags;                  // +0x34
-	INT unk_38;
-	INT Offset;                           // +0x3c
-	 virtual void P27(); virtual void P28(); virtual void P29();
-	virtual void P30(); virtual void P31();
-	virtual void ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags ); // +0x80
-	virtual void ImportText();                                                                           // +0x84
-	virtual UBOOL ExportText( INT ArrayElement, TCHAR* ValueStr, BYTE* Data, BYTE* Delta, INT PortFlags ); // +0x88
-};
-class UArrayProperty : public UProperty
-{
-public:
-	BYTE unk_40[0x58 - 0x40];
-	UProperty* Inner;                     // +0x58
-	static UClass PrivateStaticClass;
-	static UClass* StaticClass() { return &PrivateStaticClass; }
-};
+#include "uclass.h"
+#include "struct_is_child_of.h"
+#include "uclass_defaults.h"
+#include "property_types.h"
 
 inline UBOOL IsAInline( const UObject* Obj, UClass* SomeBase )
 {
@@ -89,20 +40,20 @@ inline UBOOL IsAInline( const UObject* Obj, UClass* SomeBase )
 // TMap<FString,FString> (published at 0x14900, item 0082).
 DWORD appStrihash( const TCHAR* Data );
 inline DWORD GetTypeHash( const FString& S ) { return appStrihash( *S ); }
-struct TPair
+struct TPairStringString
 {
 	INT HashNext;
 	FString Key;
 	FString Value;
-	__stdcall TPair( const TCHAR* InKey, const TCHAR* InValue ); // RVA 0x14f90 (`this` on the stack)
-	~TPair();
+	TPairStringString( const TCHAR* InKey, const TCHAR* InValue ); // RVA 0x14f90 (`this` on the stack)
+	~TPairStringString();
 };
 class TPairArray : public FArray
 {
 public:
-	TPair& operator()( INT i ) { return ((TPair*)Data)[i]; }
+	TPairStringString& operator()( INT i ) { return ((TPairStringString*)Data)[i]; }
 };
-class TMapFString
+class TStringMap
 {
 public:
 	TPairArray Pairs;
@@ -110,14 +61,10 @@ public:
 	INT HashCount;
 	void Rehash();
 	FString& Add( const TCHAR* InKey, const TCHAR* InValue );
+	INT Remove( const TCHAR* Key );       // 0x1f330
 };
-class FConfigSection : public TMapFString
+class FConfigSection : public TStringMap
 {
-public:
-	// RVA 0x1f330; the link gives it `this` on the stack, callee cleans.
-	// FAKEMATCH: the original is an ordinary member function; the link passes its
-	// object on the stack, which __stdcall imitates here.
-	INT __stdcall Remove( const TCHAR* Key );
 };
 
 // RVA 0x20080: maps a package name to its file name (published with item 0098).
@@ -182,7 +129,7 @@ void UObject::SaveConfig( DWORD Flags, const TCHAR* InFilename, UBOOL Flush )
 	UBOOL PerObject = ((GetClass()->ClassFlags & CLASS_PerObjectConfig) && GetIndex() != INDEX_NONE);
 	const TCHAR* Filename
 	=	InFilename ? InFilename
-	:	(PerObject && Outer != GObjTransientPkg) ? *GetOuter()->GetFName()
+	:	(PerObject && Outer != UObject::GObjTransientPkg) ? *GetOuter()->GetFName()
 	:	GetLocalizedPackageName( GetClass()->ClassConfigName );
 
 	TCHAR FilenameBuf[400];
@@ -266,9 +213,9 @@ __declspec(noinline) inline DWORD appStrihash( const TCHAR* Data )
 }
 inline void* operator new( unsigned int Size, void* Mem ) { return Mem; }
 // RVA 0x14900
-FString& TMapFString::Add( const TCHAR* InKey, const TCHAR* InValue )
+FString& TStringMap::Add( const TCHAR* InKey, const TCHAR* InValue )
 {
-	TPair& Pair = *new( &((TPair*)Pairs.Data)[Pairs.FArray::Add( 1, sizeof(TPair) )] ) TPair( InKey, InValue );
+	TPairStringString& Pair = *new( &((TPairStringString*)Pairs.Data)[Pairs.FArray::Add( 1, sizeof(TPairStringString) )] ) TPairStringString( InKey, InValue );
 	INT iHash = GetTypeHash( Pair.Key ) & (HashCount - 1);
 	Pair.HashNext = Hash[iHash];
 	Hash[iHash] = Pairs.ArrayNum - 1;
@@ -279,28 +226,10 @@ FString& TMapFString::Add( const TCHAR* InKey, const TCHAR* InValue )
 	}
 	return Pair.Value;
 }
-TPair::~TPair() {}
-void TMapFString::Rehash()
-{
-	INT* NewHash = (INT*)GMalloc->Malloc( HashCount * sizeof(INT), 0 );
-	INT i;
-	for( i = 0; i < HashCount; i++ )
-		NewHash[i] = -1;
-	for( i = 0; i < Pairs.ArrayNum; i++ )
-	{
-		TPair& Pair = Pairs( i );
-		INT iHash = GetTypeHash( Pair.Key ) & (HashCount - 1);
-		Pair.HashNext = NewHash[iHash];
-		NewHash[iHash] = i;
-	}
-	if( Hash )
-		GMalloc->Free( Hash );
-	Hash = NewHash;
-}
 // RVA 0x20080
 const TCHAR* GetLocalizedPackageName( FName Name );
 void Escape( void* );
-void Driver_17010( UObject* A, UObject* B, const TCHAR* F, DWORD Flags, TMapFString* M )
+void Driver_17010( UObject* A, UObject* B, const TCHAR* F, DWORD Flags, TStringMap* M )
 {
 	M->Add( F, F );
 	Escape( &GMalloc );

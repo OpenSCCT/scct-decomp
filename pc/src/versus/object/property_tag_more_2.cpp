@@ -1,65 +1,23 @@
-// Work item 0130: Versus RVA 0x3bdd0 (Core UnClass.cpp neighbourhood).
-// LTCG function: Property in ECX, Context in EDX, Dest in EAX, Extra in EDI,
-// Data on the stack (ret 4). The class compared against is a statically
-// allocated UClass at 0x10cc8a70; BitMask at +0x58 makes it UBoolProperty.
-// Names other than UObject's layout are neutral guesses.
+// property_tag_more_2.cpp -- the value of a saved property
 #include "../build.h"
 #include "../../unreal_types.h"
-#include "stock_class_objects.h"
+#include "../core/archive.h"
+#include "../core/name.h"
+#include "property_types.h"
+#include "uclass.h"
+#include "property_tag.h"
 
-class UClass;
-struct UnnamedContext_3bdd0
+// FAKEMATCH: the original is FPropertyTag::SerializeTaggedProperty itself, kept out of line.
+void FPropertyTag::SerializeTaggedPropertyCall(FArchive &Ar, UProperty *Property, BYTE *Value,
+    INT MaxReadBytes)
 {
-    BYTE unk_0[0x10];
-    INT Active;   // +0x10
-};
-
-class UProperty
-{
-public:
-    virtual void Slot00(); virtual void Slot04(); virtual void Slot08(); virtual void Slot0c();
-    virtual void Slot10(); virtual void Slot14(); virtual void Slot18(); virtual void Slot1c();
-    virtual void Slot20(); virtual void Slot24(); virtual void Slot28(); virtual void Slot2c();
-    virtual void Slot30(); virtual void Slot34(); virtual void Slot38(); virtual void Slot3c();
-    virtual void Slot40(); virtual void Slot44(); virtual void Slot48(); virtual void Slot4c();
-    virtual void Slot50(); virtual void Slot54(); virtual void Slot58(); virtual void Slot5c();
-    virtual void Slot60(); virtual void Slot64(); virtual void Slot68(); virtual void Slot6c();
-    virtual void Slot70(); virtual void Slot74();
-    virtual void SetValue(UnnamedContext_3bdd0 *Context, DWORD *Dest, void *Extra); // +0x78
-
-    INT Index;              // +0x04
-    void *HashNext;         // +0x08
-    void *StateFrame;       // +0x0c
-    void *_Linker;          // +0x10
-    INT _LinkerIndex;       // +0x14
-    void *Outer;            // +0x18
-    DWORD ObjectFlags;      // +0x1c
-    INT Name;               // +0x20
-    UClass *Class;          // +0x24
-    BYTE unk_28[0x58 - 0x28];
-    DWORD BitMask;          // +0x58 (UBoolProperty)
-
-    void UnnamedSetProperty_3bdd0(UnnamedContext_3bdd0 *Context, DWORD *Dest, BYTE *Data, void *Extra);
-};
-
-__declspec(noinline) void UProperty::UnnamedSetProperty_3bdd0(UnnamedContext_3bdd0 *Context, DWORD *Dest, BYTE *Data, void *Extra)
-{
-    if (Class == &UBoolProperty_PrivateStaticClass) {
-        if (Context->Active) {
-            if (Data[1] & 0x80)
-                *Dest |= BitMask;
-            else
-                *Dest &= ~BitMask;
-        }
-    } else {
-        SetValue(Context, Dest, Extra);
-    }
+    SerializeTaggedProperty(Ar, Property, Value, MaxReadBytes, 0);
 }
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_3bdd0(UProperty *P, UnnamedContext_3bdd0 *C, DWORD *D, BYTE *B, void *E)
+void Driver_3bdd0(FPropertyTag *Tag, FArchive &Ar, UProperty *Property, BYTE *Value, INT MaxReadBytes)
 {
-    Escape(&UBoolProperty_PrivateStaticClass);
-    P->UnnamedSetProperty_3bdd0(C, D, B, E);
+    Escape(&UBoolProperty::PrivateStaticClass);
+    Tag->SerializeTaggedPropertyCall(Ar, Property, Value, MaxReadBytes);
 }

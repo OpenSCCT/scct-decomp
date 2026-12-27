@@ -1,5 +1,6 @@
 #include "../build.h"
 #include "../object/native_class_init.h"
+#include "../net/channels.h"
 
 template<class T> T *Cast(UObject *Object)
 {
@@ -13,31 +14,10 @@ template<class T> T *Cast(UObject *Object)
 
 class AActor : public UObject {};
 class AController : public AActor {};
-class UPlayer : public UObject {};
 class APlayerController : public AController {
 public:
     BYTE unk_28[0x4a4 - sizeof(AController)];
     UPlayer *Player;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UChannel : public UObject {
-public:
-    virtual void Init();
-    virtual void SetClosingFlag();
-    virtual void Close();
-};
-
-enum EConnectionState { USOCK_Closed = 1 };
-
-class UNetConnection : public UPlayer {
-public:
-    BYTE unk_28[0x6c - sizeof(UPlayer)];
-    EConnectionState State;
-    BYTE unk_70[0xef0 - 0x70];
-    UChannel *Channels[(0x26fc - 0xef0) / sizeof(UChannel *)];
 
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }

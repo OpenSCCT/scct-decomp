@@ -10,6 +10,7 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../level/primitive.h"
+#include "../actor/actor.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -24,29 +25,6 @@ template<class T> inline T Clamp(const T X, const T MinVal, const T MaxVal)
 inline FBox::FBox(const FVector &InMin, const FVector &InMax) : Min(InMin), Max(InMax) {}
 
 extern DWORD GStaticMeshCollisionChecks;                 // 0x10c92294
-
-class AActor
-{
-public:
-    BYTE unk_0[0x80];
-    FVector Location;          // 0x80
-    BYTE unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;       // 0xb0
-    FVector PrePivot;          // 0xbc
-    BYTE unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;         // 0xe0
-    BYTE unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;           // 0x23c
-    BYTE unk_240[0x268 - 0x240];
-    FLOAT CollisionRadius;     // 0x268
-    FLOAT CollisionHeight;     // 0x26c
-    BYTE unk_270[0x2f0 - 0x270];
-    DWORD bUseCylinderCollision_Pad : 21;
-    DWORD bUseCylinderCollision : 1; // 0x2f0 bit 21 (0x200000)
-
-    FMatrix LocalToWorld() const;
-    FMatrix WorldToLocal() const;
-};
 
 struct FCheckResult
 {

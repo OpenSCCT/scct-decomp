@@ -51,7 +51,7 @@ void APlayerController::eventReadyOnClient()
 }
 
 // FindFieldInHash, 0x158d0
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName)
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName)
 {
     for (;;) {
         if (Hash->HashCount) {
@@ -91,7 +91,7 @@ __declspec(noinline) void TPropertyIterator::IterateToNext()
 {
     while (Struct) {
         while (Field) {
-            if (Field->Class->ClassCastFlags & CASTCLASS_UProperty)
+            if (Field->Class->ClassFlags & CASTCLASS_UProperty)
                 return;
             Field = Field->Next;
         }

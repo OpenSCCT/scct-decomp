@@ -1,6 +1,8 @@
 // tcp_link.cpp -- the script class IpDrv.TcpLink: a TCP connection for script
 
-#include "tcp_link.h"
+#include "ipdrv_links.h"
+#include "../core/array_empty_all.h"
+#include "../object/object_destroy.h"
 
 enum { FIONREAD = 0x4004667f };
 
@@ -41,6 +43,79 @@ inline ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Src, INT Count)
 }
 #define TCHAR_TO_ANSI(str) \
     winToANSI((ANSICHAR *)appAlloca(winGetSizeANSI(str)), str, winGetSizeANSI(str))
+
+// ATcpLink::eventReceivedText
+void ATcpLink::eventReceivedText(const FString &Text)
+{
+    struct FReceivedText {
+        FString Text;
+    } Parms;
+    Parms.Text = Text;
+    ProcessEvent(FindFunctionChecked((EName)NAME_ReceivedText), &Parms, 0);
+}
+
+// ATcpLink::eventReceivedLine
+void ATcpLink::eventReceivedLine(const FString &Line)
+{
+    struct FReceivedLine {
+        FString Line;
+    } Parms;
+    Parms.Line = Line;
+    ProcessEvent(FindFunctionChecked((EName)NAME_ReceivedLine), &Parms, 0);
+}
+
+// ATcpLink::eventReceivedBinary
+void ATcpLink::eventReceivedBinary(INT Count, BYTE *B)
+{
+    struct {
+        INT  Count;
+        BYTE B[255];
+    } Parms;
+    Parms.Count = Count;
+    appMemcpy(&Parms.B, B, sizeof(Parms.B));
+    ProcessEvent(FindFunctionChecked((EName)NAME_ReceivedBinary), &Parms, 0);
+}
+
+inline void ATcpLink::eventAccepted()
+{
+    ProcessEvent(FindFunctionChecked((EName)NAME_Accepted), 0, 0);
+}
+
+inline void ATcpLink::eventOpened()
+{
+    ProcessEvent(FindFunctionChecked((EName)NAME_Opened), 0, 0);
+}
+
+inline void ATcpLink::eventClosed()
+{
+    ProcessEvent(FindFunctionChecked((EName)NAME_Closed), 0, 0);
+}
+
+// Placement in the storage the object system allocated.
+enum EInternal { EC_Internal };
+inline void *operator new(unsigned int, EInternal *Storage) { return Storage; }
+inline void operator delete(void *, EInternal *) {}
+
+// ATcpLink::InternalConstructor: builds an object in the storage the object system hands it.
+void ATcpLink::InternalConstructor(void *Memory)
+{
+    new ((EInternal *)Memory) ATcpLink;
+}
+
+// ATcpLink::~ATcpLink
+ATcpLink::~ATcpLink()
+{
+    ConditionalDestroy();
+}
+
+// ATcpLink::PostScriptDestroyed (name inferred from its role)
+void ATcpLink::PostScriptDestroyed()
+{
+    if (Socket != INVALID_SOCKET)
+        closesocket(Socket);
+    if (RemoteSocket != INVALID_SOCKET)
+        closesocket(RemoteSocket);
+}
 
 // ATcpLink::PollConnections: notes or delivers what has arrived (name inferred).
 void ATcpLink::PollConnections()
@@ -404,7 +479,7 @@ void ATcpLink::execListen(FFrame &Stack, RESULT_DECL)
 }
 
 // ATcpLink::Tick: serves the connections, then notices when the other side has hung up.
-INT ATcpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
+UBOOL ATcpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
 {
     INT Result = AInternetLink::Tick(DeltaTime, TickType);
     if (Socket != INVALID_SOCKET) {
@@ -431,7 +506,7 @@ INT ATcpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
         }
     }
 
-    SOCKET *CheckSocket;
+    INT *CheckSocket;
     switch (LinkState) {
     case STATE_Connected:
         CheckSocket = &Socket;
@@ -479,7 +554,13 @@ INT ATcpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
+void Driver_tcp_link_constructor(void *Memory)
+{
+    ATcpLink::InternalConstructor(Memory);
+    ATcpLink::InternalConstructor((char *)Memory + 4);
+}
+
 void Driver_tcp_text(Native *Out, ATcpLink *Link)
 {
     Escape(GNatives);
@@ -502,4 +583,12 @@ void Driver_tcp_link(Native *Out, ATcpLink *Link)
     Link->CheckConnectionAttempt();
     if (!Link->FlushSendBuffer())
         Link->ShutdownConnection();
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+void Driver_tcp_accepted(ATcpLink *Link)
+{
+    Link->eventAccepted();
+    (Link + 1)->eventAccepted();
 }

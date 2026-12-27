@@ -46,5 +46,5 @@ void *operator new(unsigned int);
 void Escape(void *);
 void Driver_StateLink()
 {
-    Escape(new UState);
+    Escape(::new UState);
 }

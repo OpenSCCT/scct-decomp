@@ -14,10 +14,14 @@
 #include "../core/array_add_item.h"
 #include "../core/array_empty_all.h"
 #include "../static_mesh/static_mesh_records.h"
+#include "../render/raw_streams.h"
 
 class UClass;
 class UFunction;
 class UViewport;
+#include "../render/render_targets.h"
+#include "../canvas/canvas_util.h"
+
 class FRenderTarget;
 class FRenderInterface;
 class UMaterial;
@@ -29,13 +33,17 @@ inline void appFree(void *Memory) { GMalloc->Free(Memory); }
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
 class FStaticMeshVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     BYTE unk_4[0x8 - 0x4];
     INT  Num;                               // +0x08
     BYTE unk_c[0x1c - 0xc];
@@ -43,14 +51,16 @@ public:
 
 class FStaticMeshUVStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     BYTE unk_4[0x20 - 0x4];
-};
-
-class FIndexBuffer {
-public:
-    virtual void VirtualSlot0();
-
-    BYTE unk_4[0x1c - 0x4];
 };
 
 class UStaticMesh : public UObject {
@@ -61,7 +71,7 @@ public:
     FStaticMeshVertexStream     AlphaStream;        // +0x94, role inferred
     TArray<FStaticMeshUVStream> UVStreams;          // +0xb0
     BYTE                        unk_bc[0xc0 - 0xbc];
-    FIndexBuffer                IndexBuffer;        // +0xc0
+    FRawIndexBuffer             IndexBuffer;        // +0xc0
     TArray<FStaticMeshMaterial> Materials;          // +0xdc
     BYTE                        unk_e8[0x148 - 0xe8];
     INT                         unk_148;            // +0x148: chooses between the two streams
@@ -226,13 +236,6 @@ public:
     BITFIELD bFixedCamera : 1;
 };
 
-class FCanvasUtil {
-public:
-    void Flush();
-
-    void *unk_0;
-};
-
 #include "../canvas/canvas.h"
 #include "interactions.h"
 #include "../sound/audio_subsystem.h"
@@ -241,11 +244,6 @@ class UClient : public UObject {
 public:
     BYTE  unk_28[0x50 - 0x28];
     UBOOL bPrecache;                        // +0x50, name inferred: load everything at the next draw
-};
-
-class FRenderTarget {
-public:
-    BYTE unk_0[0x140 - 0xe4];
 };
 
 class UViewport : public UObject {
@@ -270,7 +268,8 @@ public:
     FLOAT               unk_a8;             // +0xa8
     FLOAT               AspectRatio;        // +0xac
     BYTE                unk_b0[0xe4 - 0xb0];
-    FRenderTarget       RenderTarget;       // +0xe4
+    FViewportRenderTarget RenderTarget;     // +0xe4
+    BYTE                unk_f4[0x140 - 0xf4];
     FRenderInterface   *RI;                 // +0x140
     FSceneNode         *SceneNode;          // +0x144
     BYTE                unk_148[0x14c - 0x148];

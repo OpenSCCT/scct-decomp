@@ -1,9 +1,8 @@
 // trigger_light.cpp -- the trigger light's tick and network relevance
 #include "devices_layout.h"
+#include "../../actor/draw_type.h"
 
 enum { LT_None = 0 };
-enum { DT_None = 0, DT_StaticMesh = 8 };
-
 // ASTriggerLight::Tick: follows a change of the light's type with the corona and the shadow
 // actors.
 UBOOL ASTriggerLight::Tick(FLOAT DeltaTime, ELevelTick TickType)

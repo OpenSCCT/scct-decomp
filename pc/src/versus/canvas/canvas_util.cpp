@@ -62,7 +62,7 @@ void FCanvasUtil::BeginBatch()
     RI->EnableFog(0, 0, 0, FColor(0, 0, 0));
     RI->SetTransform(0, GIdentityMatrix);
     RI->SetTransform(1, GIdentityMatrix);
-    RI->SetTransform(2, CanvasToScreen);
+    RI->SetTransform(2, ScreenToClip);
     RI->SetAmbientLight(0, 1, 0, 0, FPlane(GMath_Zero, 0.0f));
     RI->SetIndexBuffer(0, 0);
     RI->SetCullMode(2);
@@ -132,7 +132,7 @@ void Driver_canvas_batch(FCanvasUtil *Canvas, FCanvasUtil *Other, FLineBatcher *
 {
     Escape(&GMalloc);
     Escape(&GError);
-    Escape(&GObjTransientPkg);
+    Escape(&UObject::GObjTransientPkg);
     Escape(&GGlobalTempObjects);
     Lines->Flush(0);
     Lines->Flush(Flag);

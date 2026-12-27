@@ -8,17 +8,13 @@
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;             // +0x28
-};
+#include "../actor/volume.h"
+#include "../object/uclass.h"
+#include "../object/system_object.h"
 
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (UClass *Test = Class; Test; Test = Test->SuperField)
+    for (UClass *Test = Class; Test; Test = Test->GetSuperClass())
         if (Test == Base)
             return 1;
     return 0;
@@ -64,21 +60,6 @@ public:
 
 class ULevel;
 
-class AActor : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE    unk_28[0x1a4 - 0x28];
-    ULevel *XLevel;                 // +0x1a4
-};
-
-class AERainVolume : public AActor {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
 class UModel : public UObject {
 public:
     void BuildRenderData();
@@ -99,12 +80,6 @@ public:
     }
     INT AddUniqueItem(AERainVolume *const &Item);
 };
-
-struct FPlatformInfo {
-    BYTE unk_0[0x80];
-    INT  unk_80;
-};
-extern FPlatformInfo *GPlatformInfo;
 
 class ULevel : public UObject {
 public:

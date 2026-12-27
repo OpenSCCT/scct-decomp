@@ -11,8 +11,8 @@
 #include "../core/mem_mark.h"
 #include "../math/core_math.h"
 #include "../core/mem_cache.h"
-
-typedef unsigned __int64 QWORD;
+#include "../actor/actor.h"
+#include "light_maps.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -27,32 +27,6 @@ enum ELightEffect { LE_ESpotShadow = 0x16 };
 
 class FDynamicLight;
 
-class AActor {
-public:
-    FDynamicLight *GetLightRenderData();
-
-    BYTE     unk_0[0x2d2];
-    BYTE     LightEffect;
-    BYTE     unk_2d3[0x2e8 - 0x2d3];
-    BITFIELD unk_2e8_b0 : 15;
-    BITFIELD bDynamicLight : 1;
-    BITFIELD unk_2e8_b16 : 16;
-    BYTE     unk_2ec[0x318 - 0x2ec];
-    BYTE     AmbientBrightness;             // a zone's own light
-    BYTE     AmbientHue;
-    BYTE     AmbientSaturation;
-};
-
-// The samples of a light map one light reaches: a bit for each.
-struct FLightBitmap {
-    AActor      *LightActor;
-    TArray<BYTE> Bits;
-    BYTE         unk_10[0x18 - 0x10];
-    INT          MinX, MinY, MaxX, MaxY;
-    INT          SizeX, SizeY;
-    INT          Stride;                    // bytes in one row
-};
-
 struct FBspSurf {
     BYTE unk_0[0x2c];
 };
@@ -64,35 +38,6 @@ struct FZoneProperties {
 
 class ULevel;
 
-// One surface's light map.
-class FLightMapTexture : public FTexture {
-public:
-    ULevel              *Level;
-    BYTE                 unk_8[0xc - 0x8];
-    INT                  iSurf;
-    INT                  iZone;
-    INT                  OffsetX, OffsetY;  // its place in the page
-    INT                  SizeX, SizeY;
-    BYTE                 unk_24[0x8c - 0x24];
-    TArray<FLightBitmap> Bitmaps;
-    TArray<AActor *>     DynamicLights;
-
-    virtual unsigned __int64 GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-    virtual INT GetFirstMip();
-    virtual INT GetNumMips();
-    virtual ETextureFormat GetFormat();
-    virtual ETexClampMode GetUClamp();
-    virtual ETexClampMode GetVClamp();
-    virtual void *GetRawTextureData(INT MipIndex);
-    virtual void GetTextureData(INT MipIndex, void *Dest, INT Stride, ETextureFormat Format,
-                                UBOOL bColoredMips);
-    virtual void UnloadRawTextureData(INT MipIndex);
-    virtual UTexture *GetUTexture();
-};
-
 class UModel {
 public:
     BYTE                     unk_0[0x4];
@@ -100,7 +45,7 @@ public:
     BYTE                     unk_8[0x94 - 0x8];
     TArray<FBspSurf>         Surfs;
     BYTE                     unk_a0[0xec - 0xa0];
-    TArray<FLightMapTexture> LightMaps;
+    TArray<FLightMap> LightMaps;
     BYTE                     unk_f8[0x114 - 0xf8];
     TArray<FZoneProperties>  Zones;
 };
@@ -131,7 +76,7 @@ public:
 };
 
 BYTE *SpreadLightBits(FLightBitmap *Bitmap, INT MinX, INT MinY, INT MaxX, INT MaxY);
-BYTE *ShapeLightSamples(BYTE *Samples, FBspSurf *Surf, FLightMapTexture *LightMap,
+BYTE *ShapeLightSamples(BYTE *Samples, FBspSurf *Surf, FLightMap *LightMap,
                         FLightBitmap *Bitmap, INT MinX, INT MinY, INT MaxX, INT MaxY,
                         FDynamicLight *Light);
 void AddLightSamples(FDynamicLight *Light, BYTE *Samples, INT MinX, INT MinY, INT MaxX, INT MaxY,

@@ -20,6 +20,9 @@
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
 #include "../../actor/actor_types.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
+#include "../../object/property_base.h"
 
 class UMaterial;
 
@@ -28,22 +31,13 @@ extern "C" double __cdecl fabs(double Value);
 #pragma intrinsic(sqrt, fabs)
 inline FLOAT appAbs(FLOAT Value) { return (FLOAT)fabs(Value); }
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -97,69 +91,7 @@ public:
     UObject *Owner;
 };
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0x104 - 0x8c];
-    void (*ClassConstructor)(void *);
-    BYTE  unk_108[0x4];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -2149,16 +2081,16 @@ public:
     UAudioSubsystem *Audio;
 };
 
-struct UTravelNotify_eventErrorEventLAN_Parms {
+struct ULANErrorHandler_eventErrorEventLAN_Parms {
     BYTE EventType;
 };
 
 // Engine's object that shows travel errors; its class is not known beyond this event.
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventErrorEventLAN(BYTE EventType)
     {
-        UTravelNotify_eventErrorEventLAN_Parms Parms;
+        ULANErrorHandler_eventErrorEventLAN_Parms Parms;
         Parms.EventType = EventType;
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }

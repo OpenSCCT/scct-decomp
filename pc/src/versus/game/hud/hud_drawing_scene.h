@@ -5,6 +5,10 @@
 #define VERSUS_GAME_HUD_HUD_DRAWING_SCENE_H
 
 #include "hud_drawing_layout.h"
+#include "../../materials/base_texture.h"
+#include "../../canvas/canvas_util.h"
+#include "../../canvas/canvas_util_destroy.h"
+#include "../../engine/player.h"
 
 template<class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -13,22 +17,13 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 
 class FRenderInterface;
 
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-};
-
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-};
+#include "../../render/render_targets.h"
 
 class UViewport : public UPlayer {
 public:
-    BYTE              unk_34[0xe4 - 0x34];
-    FRenderTarget     RenderTarget;
-    BYTE              unk_e8[0x140 - 0xe8];
+    BYTE              unk_68[0xe4 - 0x68];
+    FViewportRenderTarget RenderTarget;
+    BYTE              unk_f4[0x140 - 0xf4];
     FRenderInterface *RenderInterface;      // name invented
     BYTE              unk_144[0x14c - 0x144];
     INT               Precaching;           // name invented
@@ -72,33 +67,15 @@ public:
                     AActor *InCameraActor, FLOAT InFovAngle);
 };
 
-// An element of 0x18 bytes, named as in the unit of its array's destructor.
-struct FElement_18 {
-    BYTE unk_0[0x18];
-};
-
 // The array of the canvas batch keeps its own destructor, as in retail.
-template<> __declspec(noinline) inline TArray<FElement_18>::~TArray()
+template<> __declspec(noinline) inline TArray<FCanvasVertex>::~TArray()
 {
-    FArray::Remove(0, ArrayNum, sizeof(FElement_18));
+    FArray::Remove(0, ArrayNum, sizeof(FCanvasVertex));
     if (Data)
         GMalloc->Free(Data);
     Data = 0;
     ArrayMax = 0;
     ArrayNum = 0;
 }
-
-class FCanvasUtil {
-public:
-    BYTE    unk_4[0x14 - 0x4];
-    FMatrix CanvasToScreen;
-    BYTE    unk_54[0x94 - 0x54];
-    TArray<FElement_18> Vertices;     // name invented
-    BYTE    unk_a0[0xa8 - 0xa0];
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRenderInterface);
-    virtual ~FCanvasUtil() { Flush(); }
-    void Flush();
-};
 
 #endif // VERSUS_SBASE_HUD_DRAWING_SCENE_H

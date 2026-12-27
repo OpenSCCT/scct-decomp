@@ -6,6 +6,7 @@
 #define VERSUS_SOFTBODY_ESB_BODIES_H
 
 #include "esb_actor_types.h"
+#include "../render/raw_streams.h"
 
 // The vertices a soft body streams. particles/rain_volume_link.cpp has the body of the constructor,
 // under this name.
@@ -13,14 +14,6 @@ class FRainVertexStream {
 public:
     FRainVertexStream();                    // RVA 0x1fd4e0
     virtual ~FRainVertexStream();
-
-    BYTE unk_4[0x18];
-};
-
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer();                      // RVA 0x1126e0
-    virtual ~FRawIndexBuffer();
 
     BYTE unk_4[0x18];
 };

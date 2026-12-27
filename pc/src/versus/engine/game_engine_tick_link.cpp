@@ -1,8 +1,6 @@
 // game_engine_tick_link.cpp -- what UGameEngine::Tick calls, linked in as context
 //
-// The functions at 0x14200, 0x14850, 0x150f0, 0x15460, 0xab0d0, 0xedba0 and 0xedbc0
-// under the names the game engine calls them by. They give callers
-// retail's register conventions. Never a unit of its own.
+// The functions under the names the game engine calls them by. Never a unit of its own.
 #include "game_engine_layout.h"
 
 DWORD appStrihash(const TCHAR *Text);
@@ -93,7 +91,7 @@ FString &FTravelInfo::Set(const TCHAR *Key, const TCHAR *Value)
     return AddPair(*this, Key, Value);
 }
 
-// Scaffolding for the link, not part of a unit.
+// Scaffolding for the link, not part of the units.
 void Driver_TravelInfo(FTravelInfo *Infos, const TCHAR *Text, FString *Error)
 {
     FTravelInfo Local;

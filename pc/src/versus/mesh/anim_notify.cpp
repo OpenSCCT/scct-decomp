@@ -14,6 +14,10 @@
 #include "../core/array_shrink.h"
 #include "anim_notify.h"
 #include "../sound/audio_subsystem.h"
+#include "../actor/actor.h"
+#include "../object/uclass.h"
+#include "../object/ufunction.h"
+#include "../object/property_types.h"
 
 // FName::Names, a TArray<FNameEntry*> (0x10cc9e5c).
 struct FNameEntryArray
@@ -24,55 +28,12 @@ struct FNameEntryArray
     FNameEntry *&operator()(INT i) { return Data[i]; }
 };
 
-class UFunction;
 class USound;
-class AActor;
 class UMeshInstance;
 
-// Name-keyed hash of a struct's fields: entries are {field, next index}.
-struct FFieldHashEntry
-{
-    UObject *Field;
-    INT Next;
-};
-
-class UStruct : public UField
-{
-public:
-    UField *Children;          // +0x30
-    char unk_34[0x80 - 0x34];
-    FFieldHash FieldHash;      // +0x80
-    UStruct *GetSuperStruct() { return (UStruct *)SuperField; }
-};
-
-class UClass : public UStruct
-{
-public:
-    DWORD ClassCastFlags;      // +0x88
-};
 enum { CASTCLASS_UFunction = 0x80000 };
 
-class UFunction : public UField
-{
-public:
-    char unk_30[0x68 - 0x30];
-    DWORD FunctionFlags;       // +0x68
-};
 enum { FUNC_Delegate = 0x100000 };
-
-class UProperty : public UField
-{
-public:
-    char unk_30[0x3c - 0x30];
-    INT Offset;                // +0x3c
-};
-class UDelegateProperty : public UProperty {};
-
-struct FStateFrame
-{
-    INT unk_0[6];
-    UStruct *StateNode;        // +0x18
-};
 
 class UEngine
 {
@@ -86,15 +47,6 @@ class ULevel
 public:
     char unk_0[0xf0];
     UEngine *Engine;
-};
-
-class AActor : public UObject
-{
-public:
-    char unk_28[0x80 - 0x28];
-    FVector Location;
-    char unk_8c[0x1a4 - 0x8c];
-    ULevel *XLevel;
 };
 
 class UMeshInstance : public UObject
@@ -165,7 +117,7 @@ __declspec(dllimport) INT appStricmp(const TCHAR *A, const TCHAR *B);
 extern const TCHAR DelegateNameFormat[];
 
 // RVA 0x158d0 (published unit object/struct.cpp).
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName)
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName)
 {
     for (;;) {
         if (Hash->HashCount) {
@@ -178,7 +130,7 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UStruct *Super = (UStruct *)Struct->SuperField;
+        UState *Super = Struct->GetSuperState();
         if (!Super)
             return 0;
         Struct = Super;
@@ -197,7 +149,7 @@ template <class T> __declspec(noinline) T *FindField(UStruct *Owner, const TCHAR
 
 template <class T> inline T *Cast(UObject *Src)
 {
-    return Src && (Src->Class->ClassCastFlags & CASTCLASS_UFunction) ? (T *)Src : 0;
+    return Src && (Src->Class->ClassFlags & CASTCLASS_UFunction) ? (T *)Src : 0;
 }
 
 inline UFunction *UObject::FindFunction(FName InName, UBOOL)

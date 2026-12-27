@@ -10,24 +10,15 @@
 #include "../core/array_free.h"
 #include "../core/array_clear.h"
 #include "../core/array_destroy.h"
+#include "../actor/actor.h"
+#include "../object/uclass.h"
+#include "../object/system_object.h"
 
-class UClass;
 class UnnamedClass_f5250;
-
-// The class carries a prime (+0x10c) and the product of its ancestors'
-// primes (+0x110), so a subclass test is one division.
-class UClass : public UObject
-{
-public:
-    UClass *SuperClass;           // 0x28
-    char unk_2c[0x10c - 0x2c];
-    DWORD ClassPrime;             // 0x10c
-    DWORD ClassProduct;           // 0x110
-};
 
 inline UBOOL IsAFast(UObject *Obj, UClass *Base)
 {
-    if (Base) { if (Obj->Class != Base) return Obj->Class->ClassProduct % Base->ClassPrime == 0; return 1; } return 0;
+    if (Base) { if (Obj->Class != Base) return Obj->Class->PrimeProduct % Base->Prime == 0; return 1; } return 0;
 }
 
 // Retail 0x10c9241c..0x10c92438: eight class pointers the lists filter on.
@@ -43,7 +34,6 @@ extern UClass *GClass_f5250_H;
 // Retail 0x10a357f0 is the shared out-of-line FindItemIndex that the lists
 // for classes C..H call (identical instantiations are folded at link time);
 // this specialisation only declares it.
-class AActor : public UObject {};
 // Defined here only so the linker can see it does not write the item; retail
 // keeps it out of line.
 #pragma auto_inline(off)
@@ -216,7 +206,7 @@ public:
     BYTE Flag2df;                       // 0x2df
     UBOOL IsA(UClass *SomeBase)
     {
-        for (UClass *C = Class; C; C = C->SuperClass)
+        for (UClass *C = Class; C; C = C->GetSuperClass())
             if (C == SomeBase)
                 return 1;
         return 0;
@@ -324,14 +314,6 @@ void FUnnamedNoise_f56d0::Init()
 }
 #pragma auto_inline(on)
 
-// Global object read during PostLoad (retail 0x10c946cc); type not recovered.
-struct FUnnamedSettings_90b00
-{
-    char unk_0[0x80];
-    INT Field80;                    // 0x80
-};
-extern FUnnamedSettings_90b00 *GUnnamedSettings_90b00;
-
 // Retail 0x10a12e60 and 0x10ca7068: a global object and the call this
 // module makes on it first (neither identified; callee pops its argument).
 struct FUnnamedGlobal_f5660 { INT unk_0; };
@@ -396,7 +378,7 @@ void ULevel::PostLoad()
         if (It->Outer == Outer)
             It->XLevel = this;
 
-    INT NetMode = GUnnamedSettings_90b00->Field80;
+    INT NetMode = GSys->PackagePlatform;
     if (NetMode != 1 && NetMode != 2 && NetMode != 3)
         Model->Rebuild();
     Noise.Init();
@@ -445,6 +427,6 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_f56d0(ULevel *Level, void *Mem)
 {
     new (Mem) ULevel;
-    Escape(&GUnnamedSettings_90b00);
+    Escape(&GSys);
     Level->PostLoad();
 }

@@ -1,13 +1,7 @@
 // find_function_by_name.cpp -- the function of a structure that has a given name
 #include "../script/core_natives.h"
 #include "field_iterator.h"
-
-class UFunction : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
+#include "ufunction.h"
 
 inline UBOOL IsA(const UObject *Object, const UStruct *Base)
 {

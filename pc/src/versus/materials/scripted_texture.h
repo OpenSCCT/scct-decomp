@@ -15,8 +15,10 @@
 #include "../canvas/font.h"
 #include "../canvas/character_map_find.h"
 #include "material.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../render/render_targets.h"
+#include "../canvas/canvas_util.h"
+#include "../object/uclass.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -24,18 +26,11 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc-
 inline void operator delete(void *Object) { GMalloc->Free(Object); }
 inline void operator delete(void *Object, const TCHAR *) { GMalloc->Free(Object); }
 
-class UClass;
 class UFunction;
 class UViewport;
-class FRenderTarget;
 class FVertexStream;
 
 enum { ANY_PACKAGE = -1 };
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x108 - 0x28];
-};
 
 class UBitmapMaterial : public UMaterial {
 public:
@@ -74,20 +69,7 @@ public:
 class UScriptedTexture;
 
 #pragma pack(push, 4)
-// The surface a scripted texture is drawn on: 0x10 bytes.
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-};
 
-class FScriptedTextureTarget : public FRenderTarget {
-public:
-    FScriptedTextureTarget(UScriptedTexture *InTexture);
-    virtual void VirtualSlot0();
-
-    UScriptedTexture *Texture;
-    QWORD             CacheId;                  // 0x08
-};
 #pragma pack(pop)
 
 // The script object that draws the texture.
@@ -106,18 +88,6 @@ public:
     AScriptedTextureClient *Client;             // 0x6c
     INT                     Revision;           // 0x70
     INT                     OldRevision;        // 0x74, the revision last drawn
-};
-
-// A batch of tiles, text and lines in canvas coordinates.
-class FCanvasUtil {
-public:
-    FCanvasUtil(FRenderTarget *Target, FRenderInterface *InRI);
-    ~FCanvasUtil();
-    INT DrawString(INT StartX, INT StartY, const TCHAR *Text, UFont *Font, FColor Color);
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                  FLOAT Z, UMaterial *Material, FColor Color);
-
-    BYTE unk_00[0xa8];
 };
 
 #endif

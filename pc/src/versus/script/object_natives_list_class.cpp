@@ -14,33 +14,9 @@
 #include "../core/name.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../object/uclass.h"
+#include "frame.h"
 
-class UClass;
-struct FFrame;
-
-#define RESULT_DECL void *const Result
-
-class UClass : public UField
-{
-public:
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *VTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_INT(var) INT var = 0; Stack.Step(Stack.Object, &var);
 #define P_GET_NAME(var) FName var; var.Index = 0; Stack.Step(Stack.Object, &var);

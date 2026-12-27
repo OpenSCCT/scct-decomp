@@ -25,25 +25,20 @@
 #include "../../level/primitive.h"
 #include "../../sound/audio_subsystem.h"
 #include "../../canvas/font.h"
+#include "../mission/spersistent_data.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
+#include "../../object/property_base.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -57,67 +52,7 @@ public:
     UObject *Owner;
 };
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0x10c - 0x8c];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -2453,11 +2388,6 @@ enum { ROLE_None, ROLE_DumbProxy, ROLE_SimulatedProxy, ROLE_AutonomousProxy, ROL
 enum { PHYS_Walking = 1 };
 enum { SA_ROLLING = 130, SA_ROLL_LAND = 132 };
 
-class USPersistentData : public UObject {
-public:
-    UBOOL eventCurLevelIsTutorial(INT &NumTut, INT &NumTeam);
-};
-
 // The object the game keeps its long-lived objects in. Name invented.
 struct FGlobalContext {
     BYTE              unk_0[0x184];
@@ -2743,7 +2673,6 @@ class ASFragLaunchEmitter;
 class ASLaserBeam_MineLaser;
 class ASObjectiveTrigger;
 class AScoreBoard;
-class UClass;
 class UMaterial;
 class USound;
 class UTexRotator;

@@ -60,8 +60,7 @@ void ASHud::UnkFunc_10afb090(UCanvas *Canvas)
 
     Canvas->Font = Canvas->TinyFont;
     Canvas->Style = 5;
-    // FAKEMATCH: the original is a plain copy of a color that the compiler reads as one word (0x1fb0cb)
-    *(DWORD *)&Canvas->DrawColor = *(DWORD *)&GMalfunctionColor;
+    Canvas->DrawColor = GMalfunctionColor;
 
     UViewport *Viewport = (UViewport *)PlayerOwner->Player;
     APlayerController *Viewer = Viewport->Actor;

@@ -1,3 +1,5 @@
+// client_properties.cpp -- UEnum::UEnum, UClient::StaticConstructor, UByteProperty::UByteProperty
+
 #include "../object/native_properties.h"
 
 UEnum::UEnum(UField *InSuper) : UField(InSuper) {}
@@ -13,7 +15,6 @@ template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
     INT Index = Array.FArray::Add(1, sizeof(T));
     return &Array(Index);
 }
-
 
 #include "client_types.h"
 #include "../object/object_flags.h"

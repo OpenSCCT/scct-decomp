@@ -1,4 +1,5 @@
 // damage_hud.cpp -- what a player sees and hears when he is hurt
+
 #include "damage_hud.h"
 
 enum { REN_Vision36 = 36, REN_Vision37 = 37, REN_Vision38 = 38 };   // names invented
@@ -48,4 +49,63 @@ void Driver_DamageHud(ASPlayerControllerDamageHud **Players, INT DamageType)
 {
     Players[0]->ClientDamageHudEffect(DamageType);
     Players[1]->ClientDamageHudEffect(8);
+}
+
+// Link context, not a unit: it gives the calls the register conventions retail uses. The two ASHud
+// methods are recorded from game/hud/hud_effects.cpp; ASHud::AddVisualSfx is left out here
+// because the link would inline it.
+
+// The link reads the functions below as context. Other sources record them.
+
+enum { SPAWNOFFENSE = 0, SPAWNDEFENSE = 1 };
+
+// ASHud::SetHudPerturbationLength (recorded elsewhere)
+void ASHud::SetHudPerturbationLength(FLOAT Length)
+{
+    P = (ASBasePawn *)PlayerOwner->ViewTarget;
+    if (P && P->SPawnType == SPAWNDEFENSE) {
+        if (!bPerturbation) {
+            HudPerturbationLength = Length;
+            TimetobeginPerturb = Level->TimeSeconds;
+            bPerturbation = 1;
+        } else {
+            HudPerturbationLength = Level->TimeSeconds - TimetobeginPerturb + Length;
+        }
+    }
+}
+
+// ASHud::SetHudProjection (recorded elsewhere)
+void ASHud::SetHudProjection(INT Splash, INT SnowToStay, INT Clean)
+{
+    if (P->SPawnType == SPAWNDEFENSE) {
+        TimeToSplash = Splash;
+        TimeSnowToStay = SnowToStay;
+        TimeToClean = Clean;
+        if (TimeBeginProj)
+            TimeBeginProj = Level->TimeSeconds;
+        if (bNeigeDisp) {
+            TimeBeginClean = 0;
+            Disparition = 0;
+            TimeStopProj = Level->TimeSeconds;
+        } else {
+            bProjection = 1;
+        }
+    }
+}
+
+// FAKEMATCH: the original is ASGoggle::eventSwitchMode, 0x1b27d0, which sends the script event
+// SwitchMode. This body only keeps its register convention.
+__declspec(noinline) void ASGoggle::eventSwitchMode(FLOAT NewMode)
+{
+    FLOAT Parms = NewMode;
+    ProcessEvent(FindFunctionChecked(Name, 0), &Parms, 0);
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_DamageHudCalls(ASHud *Hud, ASHud *Other)
+{
+    Hud->SetHudPerturbationLength(1.0f);
+    Other->SetHudPerturbationLength(2.0f);
+    Hud->SetHudProjection(1, 2, 3);
+    Other->SetHudProjection(3, 2, 1);
 }

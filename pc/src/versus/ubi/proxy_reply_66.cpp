@@ -1,7 +1,7 @@
-// proxy_reply_66.cpp -- CProxyHandler::OnLogin: an answer passed on as a message
+// proxy_login_reply.cpp -- CProxyHandler::OnLogin: an answer passed on as a message
 //
 // CProxyHandler is named by the type information of the image. The names of its members are
-// invented: this one answers request 0x66.
+// invented: this one takes the answer to MESSAGE_LOGIN.
 
 #include "clients.h"
 
@@ -13,7 +13,8 @@ AccountClient* MakeAccountClient()
     return new AccountClient;
 }
 
-// CProxyHandler::OnLogin: passes the answer to request 0x66 on.
+// CProxyHandler::OnLogin: hands the answer to MESSAGE_LOGIN to the client
+// as a service message.
 void CProxyHandler::OnLogin( unsigned short ProxyId, unsigned short Result,
     clDataList* Data )
 {
@@ -25,7 +26,7 @@ void CProxyHandler::OnLogin( unsigned short ProxyId, unsigned short Result,
         return;
     }
     Data->Add( (int)ProxyId );
-    Request.Add( 0x66 );
+    Request.Add( MESSAGE_LOGIN );
     Request.Add( *Data );
     Reply.Add( (int)Result );
     Reply.Add( Request );

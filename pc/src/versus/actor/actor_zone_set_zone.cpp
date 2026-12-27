@@ -9,8 +9,9 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "actor_types.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "info.h"
+#include "../script/frame.h"
 
 #define INDEX_NONE (-1)
 
@@ -18,16 +19,8 @@ struct FGuid;
 struct FFrame;
 class UFunction;
 class UClass;
-class AActor;
-class AZoneInfo;
-class ALevelInfo;
 class ULevel;
 class UModel;
-
-struct FStateFrame {
-    BYTE  unk_00[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -75,83 +68,6 @@ class ULevel : public UObject {
 public:
     BYTE    unk_28[0x114];
     UModel *Model;
-};
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-    virtual void VirtualSlot22();
-    virtual void GetOptimizedRepList();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void Tick();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void PreRaytrace();
-    virtual void PostRaytrace();
-    virtual void VirtualSlot34();
-    virtual void PreNetReceive();
-    virtual void PostNetReceive();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void ShouldTickInEntry();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void PostScriptDestroyed();
-    virtual void ShouldTrace();
-    virtual void GetPrimitive();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void SetBase();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void IsNetRelevantFor();
-    virtual void VirtualSlot58();
-    virtual void SetZone(UBOOL bTest, UBOOL bForceRefresh);
-
-    BYTE         unk_28[0x58];
-    FVector      Location;
-    BYTE         unk_8c[0x114];
-    ALevelInfo  *Level;
-    ULevel      *XLevel;
-    BYTE         LifeSpan[0x4];
-    FPointRegion Region;
-    BYTE         unk_1b8[0x130];
-    BITFIELD     unk_2e8_0 : 15;
-    BITFIELD     bDeleteMe : 1;
-    BITFIELD     unk_2e8_16 : 16;
-
-    ULevel *GetLevel() const { return XLevel; }
-    void eventZoneChange(AZoneInfo *NewZone);
-};
-
-class AInfo : public AActor {
-public:
-    virtual ~AInfo();
-};
-
-class AZoneInfo : public AInfo {
-public:
-    virtual ~AZoneInfo();
-
-    void eventActorEntered(AActor *Other);
-    void eventActorLeaving(AActor *Other);
-};
-
-class ALevelInfo : public AZoneInfo {
-public:
-    virtual ~ALevelInfo();
-    virtual void SetZone(UBOOL bTest, UBOOL bForceRefresh);
 };
 
 // AActor::SetZone -- updates the actor's BSP zone region and fires zone transition events.
@@ -246,10 +162,16 @@ FPointRegion UModel::PointRegion(AZoneInfo *Zone, const FVector &Location) const
 
 // Scaffolding for the LTCG link, not part of the unit.
 void Escape(void *);
+#pragma inline_depth(0)
+void Keep_SetZone(AActor *Object, UBOOL bTest, UBOOL bForceRefresh)
+{
+    Object->AActor::SetZone(bTest, bForceRefresh);
+}
+#pragma inline_depth()
+
 void Driver_11d700(AActor *A, AZoneInfo *Z, UModel *M, const FVector &V)
 {
-    AActor ActorInstance;
-    Escape(&ActorInstance);
+    Escape((void *)&Keep_SetZone);
     A->eventZoneChange(Z);
     Z->eventActorEntered(A);
     Z->eventActorLeaving(A);

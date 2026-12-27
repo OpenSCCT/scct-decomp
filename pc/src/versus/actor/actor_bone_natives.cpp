@@ -7,6 +7,8 @@
 #include "../math/core_math.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 typedef __int64 SQWORD;
 
@@ -19,47 +21,13 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-class UClass;
-class UStruct;
 class AActor;
 class UMeshInstance;
 
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    inline void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_NAME(var) FName var(NAME_None); Stack.Step(Stack.Object, &var);
 #define P_GET_INT_OPTX(var, def) INT var = def; Stack.Step(Stack.Object, &var);
 #define P_GET_UBOOL_OPTX(var, def) UBOOL var = def; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
-
-class UStruct : public UField
-{
-public:
-    UField *Children;       // +0x30
-};
-
-class UClass : public UStruct
-{
-public:
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

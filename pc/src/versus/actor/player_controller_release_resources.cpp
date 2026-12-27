@@ -7,16 +7,13 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../core/qword.h"
+#include "pawn.h"
+#include "../game/player/splayer_controller.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
-typedef unsigned __int64 QWORD;
 
-
-struct FStateFrame
-{
-	char unk_0[0x1c];
-	QWORD ProbeMask;
-};
 
 class UFunction;
 
@@ -30,9 +27,6 @@ UBOOL UObject::IsProbing(FName ProbeName) const
 		|| (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
 
-class APawn;
-class AController;
-
 class ULevel : public UObject
 {
 public:
@@ -42,87 +36,6 @@ public:
     virtual UBOOL IsPlayer();
     BYTE unk_28[0x190 - 0x28];
 	DOUBLE TimeSeconds;                 // 0x190
-};
-
-class ALevelInfo;
-
-class AActor : public UObject
-{
-public:
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual UBOOL IsPlayer();
-    BYTE unk_28[0x80 - 0x28];
-	FVector Location;                   // 0x80
-	char unk_8c[0x194 - 0x8c];
-	APawn* Instigator;                  // 0x194
-	char unk_198[0x1a0 - 0x198];
-	ALevelInfo* Level;                  // 0x1a0
-	ULevel* XLevel;                     // 0x1a4
-	char unk_1a8[0x2bc - 0x1a8];
-	FName Tag;                          // 0x2bc
-	ULevel* GetLevel() const { return XLevel; }
-	void CheckNoiseHearing(FLOAT Loudness);
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual UBOOL IsPlayer();
-	char unk_2c0[0x510 - 0x2c0];
-	AController* ControllerList;        // 0x510
-};
-
-class AController : public AActor
-{
-public:
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual UBOOL IsPlayer();
-	char unk_2c0[0x2fc - 0x2c0];
-	APawn* Pawn;                        // 0x2fc
-	INT unk_300;
-	FLOAT SightCounter;                 // 0x304
-	INT unk_308[2];
-	DWORD bIsPlayer : 1;                // 0x310
-	char unk_314[0x324 - 0x314];
-	AController* nextController;        // 0x324
-	char unk_328[0x350 - 0x328];
-	APawn* Enemy;                       // 0x350
-	void ShowSelf();
-	__declspec(noinline) void CheckEnemyVisible();
-	__declspec(noinline) UBOOL LineOfSightTo(AActor* Other, INT bUseLOSFlag = 0);
-	__declspec(noinline) INT SeePawn(APawn* Other, UBOOL bMaySkipChecks = 1);
-	void eventSeePlayer(APawn* Seen);
-	void eventSeeMonster(APawn* Seen);
-	void eventEnemyNotVisible();
-	void eventHearNoise(FLOAT Loudness, AActor* NoiseMaker);
-};
-
-class APawn : public AActor
-{
-public:
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual UBOOL IsPlayer();
-	char unk_2c0[0x310 - 0x2c0];
-	FVector noise1spot;                 // 0x310
-	FVector noise2spot;                 // 0x31c
-	char unk_328[0x38c - 0x328];
-	AController* Controller;            // 0x38c
-	char unk_390[0x414 - 0x390];
-	FLOAT noise1time;                   // 0x414
-	FLOAT unk_418;
-	FLOAT noise1loudness;               // 0x41c
-	FLOAT noise2time;                   // 0x420
-	FLOAT unk_424;
-	FLOAT noise2loudness;               // 0x428
 };
 
 // RVA 0xf1a50
@@ -179,8 +92,8 @@ void AActor::CheckNoiseHearing(FLOAT Loudness)
 
 	// if the noise is not made by a player or an AI with a player as an enemy, then only send it to
 	// other AIs with the same tag
-	if (!Instigator->IsPlayer()
-		&& (!Instigator->Controller->Enemy || !Instigator->Controller->Enemy->IsPlayer()))
+	if (!Instigator->IsPlayerPawn()
+		&& (!Instigator->Controller->Enemy || !Instigator->Controller->Enemy->IsPlayerPawn()))
 	{
 		for (AController* next = Level->ControllerList; next != 0; next = next->nextController)
 			if ((next->Pawn != Instigator) && next->IsProbing(NAME_HearNoise)
@@ -236,7 +149,7 @@ void AController::eventSeeMonster(APawn* Seen)
 }
 
 // RVA 0xf1de0
-void AController::CheckEnemyVisible()
+__declspec(noinline) void AController::CheckEnemyVisible()
 {
 	if (Enemy)
 	{
@@ -274,7 +187,7 @@ INT SightTrace(AController* Viewer, AActor* Other, INT Flags);
 INT SightRange(AController* Viewer, APawn* Other);
 struct FCheckResult { INT Data[0x28]; };
 INT SightTraceHit(FCheckResult& Hit, AController* Viewer, AActor* Other, INT Flags);
-UBOOL AController::LineOfSightTo(AActor* Other, INT bUseLOSFlag)
+__declspec(noinline) UBOOL AController::LineOfSightTo(AActor* Other, INT bUseLOSFlag)
 {
 	if (!Other)
 		return 0;
@@ -286,7 +199,7 @@ UBOOL AController::LineOfSightTo(AActor* Other, INT bUseLOSFlag)
 		return SightTraceHit(Hit, this, Other, bUseLOSFlag + A);
 	return 0;
 }
-INT AController::SeePawn(APawn* Other, UBOOL bMaySkipChecks)
+__declspec(noinline) INT AController::SeePawn(APawn* Other, UBOOL bMaySkipChecks)
 {
 	if (!Other || !Pawn)
 		return 0;
@@ -309,26 +222,15 @@ public:
 	virtual void Release(INT Flags);
 };
 
-// ASPlayerController (reflected vtable 0x2fa678 slot 42); field and method names are neutral.
-class ASPlayerController
-{
-public:
-	unsigned char unk_0[0x5b0];
-	FReleasable* Resource5B0;           // 0x5b0
-	INT unk_5b4;
-	FReleasable* Resource5B8;           // 0x5b8
-	void ReleaseResources();
-};
-
 // RVA 0xf1ee0
-void ASPlayerController::ReleaseResources()
+void APlayerController::PostScriptDestroyed()
 {
-	if (Resource5B8)
-		Resource5B8->Release(1);
-	Resource5B8 = 0;
-	if (Resource5B0)
-		Resource5B0->Release(1);
-	Resource5B0 = 0;
+	if (PlayerInput)
+		((FReleasable *)PlayerInput)->Release(1);
+	PlayerInput = 0;
+	if (CheatManager)
+		((FReleasable *)CheatManager)->Release(1);
+	CheatManager = 0;
 }
 
 #pragma pack(pop)

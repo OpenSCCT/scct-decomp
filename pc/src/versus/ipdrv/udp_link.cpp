@@ -1,15 +1,31 @@
 // udp_link.cpp -- the script class IpDrv.UdpLink: datagrams for script
 
-#include "udp_link.h"
+#include "ipdrv_links.h"
 #include "../core/config_cache.h"
 
-void appMemcpy(void *Dest, const void *Src, INT Count);
+enum { SO_BROADCAST = 0x20 };
 
-// An array out parameter; only a variable that is an array can be passed for one.
-#define P_GET_ARRAY_REF(Type, Var, Count) Type Var##T[Count]; \
-    GPropAddr = 0; Stack.Step(Stack.Object, Var##T); \
-    if (GPropObject) GPropObject->NetDirty(GProperty); \
-    Type *Var = GPropAddr ? (Type *)GPropAddr : Var##T
+extern "C" {
+int __stdcall sendto(SOCKET Socket, const char *Buffer, int Length, int Flags, const sockaddr *To,
+                     int ToLen);
+ULONG __stdcall ntohl(ULONG Value);
+}
+
+struct UdpLink_eventReceivedText_Parms {
+    FIpAddr Addr;
+    FString Text;
+};
+
+struct UdpLink_eventReceivedLine_Parms {
+    FIpAddr Addr;
+    FString Line;
+};
+
+struct UdpLink_eventReceivedBinary_Parms {
+    FIpAddr Addr;
+    INT     Count;
+    BYTE    B[255];
+};
 
 // AUdpLink::eventReceivedBinary
 void AUdpLink::eventReceivedBinary(FIpAddr Addr, INT Count, BYTE *B)
@@ -37,6 +53,13 @@ void AUdpLink::eventReceivedText(FIpAddr Addr, const FString &Text)
     Parms.Addr = Addr;
     Parms.Text = Text;
     ProcessEvent(FindFunctionChecked((EName)NAME_ReceivedText), &Parms, 0);
+}
+
+// AUdpLink::PostScriptDestroyed (name inferred from its role)
+void AUdpLink::PostScriptDestroyed()
+{
+    if (Socket != INVALID_SOCKET)
+        closesocket(Socket);
 }
 
 // AUdpLink::execBindPort
@@ -124,7 +147,7 @@ void AUdpLink::execSendBinary(FFrame &Stack, RESULT_DECL)
 {
     P_GET_STRUCT(FIpAddr, IpAddr);
     P_GET_INT(Count);
-    P_GET_ARRAY_REF(BYTE, B, 255);
+    P_GET_ARRAY_REF(BYTE, B);
     P_FINISH;
 
     if (GetSocket() != INVALID_SOCKET) {
@@ -175,7 +198,7 @@ void AUdpLink::execReadBinary(FFrame &Stack, RESULT_DECL)
 {
     P_GET_STRUCT_REF(FIpAddr, IpAddr);
     P_GET_INT(Count);
-    P_GET_ARRAY_REF(BYTE, B, 255);
+    P_GET_ARRAY_REF(BYTE, B);
     P_FINISH;
 
     if (GetSocket() != INVALID_SOCKET) {
@@ -213,15 +236,19 @@ AUdpLink::AUdpLink()
     debugUseAnonymousPlateform = bAnonymous;
 }
 
-// The level an actor is in.
-inline ALevelInfo *GetLevel(AActor *Actor) { return Actor->Level; }
+// Engine.Level, as far as the link needs it.
+class ULevel {
+public:
+    BYTE   unk_0[0x190];
+    double TimeSeconds;
+};
 
 // AUdpLink::Tick: measures the frame time and hands over a datagram that has arrived.
-INT AUdpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
+UBOOL AUdpLink::Tick(FLOAT DeltaTime, ELevelTick TickType)
 {
-    INT Result = AInternetLink::Tick(DeltaTime, TickType);
+    UBOOL Result = AInternetLink::Tick(DeltaTime, TickType);
 
-    FLOAT Time = GetLevel(this)->TimeSeconds;
+    FLOAT Time = GetLevel()->TimeSeconds;
     nbFrameTimes++;
     cumFrameTime += Time - lastFrameTime;
     if (nbFrameTimes > 30) {

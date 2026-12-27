@@ -4,10 +4,10 @@
 #include "construction.h"
 
 // 0xcda60
-FStaticMeshVertexStream::FStaticMeshVertexStream() : CacheId(MakeCacheId(0xe1)), Revision(0) {}
+FStaticMeshVertexStream::FStaticMeshVertexStream() : CacheId(MakeCacheID(CID_RenderVertices)), Revision(0) {}
 
 // 0x1128d0
-FRawColorStream::FRawColorStream() : CacheId(MakeCacheId(0xe1)), Revision(0) {}
+FRawColorStream::FRawColorStream() : CacheId(MakeCacheID(CID_RenderVertices)), Revision(0) {}
 
 // 0x1126e0
-FRawIndexBuffer::FRawIndexBuffer() : CacheId(MakeCacheId(0xe2)), Revision(0) {}
+FRawIndexBuffer::FRawIndexBuffer() : CacheId(MakeCacheID(CID_RenderIndices)), Revision(0) {}

@@ -3,6 +3,7 @@
 
 #include "../materials/base_texture.h"
 #include "../core/exec.h"
+#include "../render/render_targets.h"
 
 class APlayerController;
 class UCanvas;
@@ -15,40 +16,14 @@ class UViewport;
 
 // The viewport owns its render target. Its cache ID and owner are set by UViewport's constructor.
 #pragma pack(push, 4)
-class FViewportRenderTarget : public FRenderTarget {
-public:
-    virtual unsigned __int64 GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-    virtual INT GetFirstMip();
-    virtual INT GetNumMips();
-    virtual ETextureFormat GetFormat();
-    virtual ETexClampMode GetUClamp();
-    virtual ETexClampMode GetVClamp();
-
-    UViewport *Viewport;
-    unsigned __int64 CacheId;
-};
 #pragma pack(pop)
 
 #include "../math/plane_array.h"
-
-// Engine registers Player with a size of 0x68 and Viewport with a size of 0x190.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    APlayerController *Actor;
-    BYTE unk_34[0x44 - 0x34];
-    INT CurrentNetSpeed;
-    BYTE unk_48[0x54 - 0x48];
-    class UInteractionMaster *InteractionMaster;
-    TArray<UInteraction *> LocalInteractions;
-    BYTE unk_64[4];
-};
+#include "player.h"
 
 class UViewport : public UPlayer {
 public:
-    virtual void VirtualSlot22();
+    virtual void ReadInput(FLOAT DeltaSeconds);
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();

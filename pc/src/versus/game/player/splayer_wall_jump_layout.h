@@ -14,52 +14,19 @@
 #include "../../object/object.h"
 #include "../../core/containers.h"
 #include "../../materials/material.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
+#include "../../object/uclass_defaults.h"
 
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
 
-class UClass;
 class UProperty;
 class AActor;
 class ULevel;
-struct FFrame;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
-
-class UClass : public UObject {
-public:
-    BYTE         unk_28[0xac - 0x28];
-    TArray<BYTE> Defaults;
-
-    // The assertion is the shipped editor's (0x10e1c9e0).
-    UObject *GetDefaultObject()
-    {
-        DebugCheck(Defaults.Num());
-        return (UObject *)&Defaults(0);
-    }
-    AActor *GetDefaultActor();
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    void    *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_VECTOR(Var) FVector Var; Stack.Step(Stack.Object, &Var)
@@ -93,8 +60,6 @@ public:
 
     ULevel *GetLevel() const { return XLevel; }
 };
-
-inline AActor *UClass::GetDefaultActor() { return (AActor *)GetDefaultObject(); }
 
 // Engine.Pawn: this check uses only what it has from the actor.
 class APawn : public AActor {

@@ -1,12 +1,6 @@
 // cubemap_face_texture.cpp -- the texture of one face of a static cubemap
 #include "texture_layout.h"
-
-class FStaticCubemap : public FCubemap {
-public:
-    virtual FTexture *GetFace(INT Face);
-
-    UCubemap *Owner;
-};
+#include "static_textures.h"
 
 // FStaticCubemap::GetFace: the render interface of the face's current animation frame.
 FTexture *FStaticCubemap::GetFace(INT Face)

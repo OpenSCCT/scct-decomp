@@ -1,18 +1,8 @@
 // trail_emitter_update.cpp -- moves the head of a particle's trail
 #include "beam_emitter_types.h"
 #include "trail_emitter_types.h"
-
-class ALevelInfo {
-public:
-    BYTE unk_0[0x3b0];
-    FLOAT TimeSeconds;
-};
-
-class AEmitter {
-public:
-    BYTE unk_0[0x1a0];
-    ALevelInfo *Level;
-};
+#include "../actor/info.h"
+#include "emitter.h"
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 inline FLOAT SizeSquared(const FVector &V) { return Square(V.X) + Square(V.Y) + Square(V.Z); }

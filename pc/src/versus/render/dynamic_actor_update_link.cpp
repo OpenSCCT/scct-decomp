@@ -7,7 +7,6 @@ extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
 inline FLOAT appSqrtInline(FLOAT Value) { return (FLOAT)sqrt(Value); }
-inline FLOAT SizeSquared(const FVector &V) { return V.X * V.X + V.Y * V.Y + V.Z * V.Z; }
 
 // The larger of two numbers that are not negative, compared by their bits.
 inline FLOAT FloatMax(FLOAT A, FLOAT B)
@@ -19,7 +18,7 @@ inline FLOAT FloatMax(FLOAT A, FLOAT B)
 
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
-    return SizeSquared(V1 - V2);
+    return (V1 - V2).SizeSquared();
 }
 
 // 0x86830
@@ -36,13 +35,6 @@ __declspec(noinline) FBox &FBox::operator+=(const FBox &Other)
         *this = Other;
     }
     return *this;
-}
-
-// 0x81b40
-__declspec(noinline) void FBox::Init()
-{
-    Min = GMath_UnitX;
-    Max = GMath_Zero;
 }
 
 // 0x81ad0
@@ -73,8 +65,8 @@ __declspec(noinline) FSphere FSphere::TransformBy(const FMatrix &M) const
     FVector XAxis(M.M[0][0], M.M[0][1], M.M[0][2]);
     FVector YAxis(M.M[1][0], M.M[1][1], M.M[1][2]);
     FVector ZAxis(M.M[2][0], M.M[2][1], M.M[2][2]);
-    FLOAT Scale = appSqrtInline(FloatMax(SizeSquared(XAxis),
-                                   FloatMax(SizeSquared(YAxis), SizeSquared(ZAxis))));
+    FLOAT Scale = appSqrtInline(FloatMax(XAxis.SizeSquared(),
+                                   FloatMax(YAxis.SizeSquared(), ZAxis.SizeSquared())));
     return FSphere(Center, Scale * W);
 }
 

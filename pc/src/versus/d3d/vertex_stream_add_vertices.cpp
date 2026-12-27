@@ -10,22 +10,11 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
 #include "../lib/directx/d3d8_device.h"
+#include "../render/render_streams.h"
 
 #pragma pack(push, 4)
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FVertexStream {
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual INT GetStride();
-    virtual INT GetSize();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void GetStreamData(void *Dest);
-};
 
 class UD3DRenderDevice;
 

@@ -1,4 +1,5 @@
 // linker_load.cpp -- the package loader: finding, importing and creating objects
+
 #include "linker_tables.h"
 #include "../classes/object_globals.h"
 #include "object_flags.h"
@@ -162,4 +163,32 @@ void Driver_LinkerLoad(ULinkerLoad *Linker, FName *Names, INT Index)
 void Driver_IndexToObject(ULinkerLoad *Linker, INT Index)
 {
     Escape(Linker->IndexToObject(Index));
+}
+
+// Not a unit. The bodies are those of the units recorded at 0x15d60 and 0x1d6f0. noinline stands
+// for the callers this link does not have.
+
+// The link reads the functions below as context. Other sources record them.
+
+// UObject::SetLinker
+__declspec(noinline) void UObject::SetLinker(ULinkerLoad *InLinker, INT InLinkerIndex)
+{
+    if (Linker)
+        Linker->ExportMap(LinkerIndex).Object = 0;
+    Linker = InLinker;
+    LinkerIndex = InLinkerIndex;
+}
+
+// UObject::StaticConstructObject
+__declspec(noinline) UObject *UObject::StaticConstructObject(UClass *InClass, UObject *InOuter,
+                                                             FName InName, DWORD SetFlags,
+                                                             UObject *Template,
+                                                             FOutputDevice *Error,
+                                                             UObject *SubobjectRoot)
+{
+    UObject *Result = StaticAllocateObject(InClass, InOuter, InName, SetFlags, Template, Error, 0,
+                                           SubobjectRoot);
+    if (Result)
+        (*InClass->ClassConstructor)(Result);
+    return Result;
 }

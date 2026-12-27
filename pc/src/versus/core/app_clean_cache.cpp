@@ -5,6 +5,7 @@
 #include "file_manager.h"
 #include "containers.h"
 #include "array_free.h"
+#include "../object/system_object.h"
 
 // guess: assertions that this build compiles out. They emit nothing, but the link still sees a
 // branch that never returns, and that decides which calls after it are expanded: retail expands
@@ -25,17 +26,6 @@ template<class T> void TArray<T>::Remove(INT Index, INT Count)
         (&(*this)(i))->~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-// The engine's settings object; object/system_object.h has all of it.
-class USystem {
-public:
-    INT unk_0[12];
-    INT PurgeCacheDays;
-    INT unk_34[3];
-    FString CachePath;
-    FString CacheExt;
-};
-extern USystem *GSys;
 
 INT GetFileAgeDays(const TCHAR *Filename);
 

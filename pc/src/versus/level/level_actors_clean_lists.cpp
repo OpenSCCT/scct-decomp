@@ -1,16 +1,7 @@
 // level_actors_clean_lists.cpp -- ULevel::CompactActors
 
 #include "../core/containers.h"
-
-typedef int INT;
-typedef unsigned long DWORD;
-
-class AActor
-{
-public:
-    char unk_0[0x2e8];
-    DWORD Flags2E8; // bit 0x8000 marks the entry for removal (likely bDeleteMe)
-};
+#include "../actor/actor.h"
 
 // Its integer arguments are one-word structs, so __fastcall passes them on the stack.
 struct SizeArg { INT Value; SizeArg(INT V) : Value(V) {} };
@@ -22,7 +13,7 @@ INT __fastcall CompactActorList(FArray *List, INT Out)
 {
     for (INT i = Out; i < List->ArrayNum; i++) {
         AActor *A = ((AActor **)List->Data)[i];
-        if (A && !(A->Flags2E8 & 0x8000)) {
+        if (A && !A->bDeleteMe) {
             if (Out != i)
                 ((AActor **)List->Data)[Out] = A;
             Out++;

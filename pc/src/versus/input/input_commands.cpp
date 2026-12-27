@@ -1,40 +1,14 @@
 // input_commands.cpp -- what the commands of a key binding do when their key is used
 #include "input_commands.h"
 #include "../engine/interactions.h"
+#include "../actor/controller.h"
+#include "../actor/pawn.h"
+#include "../engine/player.h"
 
 extern "C" double __cdecl fabs(double Value);
 #pragma intrinsic(fabs)
 
 #define appFabs(Value) ((FLOAT)fabs((FLOAT)(Value)))
-
-// The player side of the viewport.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-class APlayerController *Actor;     // 0x30
-    BYTE unk_34[0x54 - 0x34];
-    UInteractionMaster *InteractionMaster; // 0x54
-};
-
-class APlayerController : public AActor {
-public:
-    BYTE unk_300[0x5f0 - 0x300];
-    UBOOL bBehindView : 1;              // 0x5f0
-    UBOOL bFrozen : 1;
-    UBOOL bPressedJump : 1;
-    UBOOL bDoubleJump : 1;
-    UBOOL bUpdatePosition : 1;
-    UBOOL bIsTyping : 1;
-    UBOOL bJumpStatus : 1;
-    UBOOL bUpdating : 1;
-    UBOOL bCheatFlying : 1;
-    UBOOL UseFixedVisibility : 1;
-    UBOOL bForcePrecache : 1;
-    UBOOL bCaptureRemanence : 1;
-    UBOOL bIsInInventoryMode : 1;
-};
 
 // FPulseCommand::Execute
 void FPulseCommand::Execute(UInput *Input)
@@ -106,7 +80,7 @@ void FConsoleCommand::Execute(UInput *Input)
         return;
     UPlayer *Player = reinterpret_cast<UPlayer *>(Input->Viewport);
     if (Player->InteractionMaster && Player->InteractionMaster->Console && Player->Actor)
-        Player->InteractionMaster->Console->ScriptConsoleExec(*Text, *GLog, Player->Actor->Pawn);
+        Player->InteractionMaster->Console->ScriptConsoleExec(*Text, *GLog, (UObject *)Player->Actor->Pawn);
 }
 
 // FAliasCommand::Execute

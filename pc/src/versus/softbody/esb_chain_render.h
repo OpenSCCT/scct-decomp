@@ -18,8 +18,9 @@
 #include "../core/array_remove.h"
 #include "soft_body_records.h"
 #include "../actor/draw_type.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
+#include "../render/line_batcher.h"
+#include "../render/line_batcher_destroy.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -56,11 +57,6 @@ inline FVector FVector::UnsafeNormal() const
 
 __declspec(noinline) inline FCoords::FCoords(const FVector &InOrigin)
     : Origin(InOrigin), XAxis(GMath_UnitX), YAxis(GMath_UnitY), ZAxis(GMath_UnitZ) {}
-
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
 
 class FIndexBuffer;
 class UMaterial;
@@ -131,28 +127,6 @@ public:
     {
         Target->SetMaterial(this, Material, Flags);
     }
-};
-
-struct FLineVertex {
-    FVector Position;
-    FColor Color;
-
-    FLineVertex(FVector InPosition, FColor InColor) { Position = InPosition; Color = InColor; }
-};
-
-// Collects lines and draws them together.
-class FLineBatcher : public FVertexStream {
-public:
-    FLineBatcher(FRenderInterface *InRI, UBOOL InZTest);    // 0x1116c0
-    virtual void VirtualSlot0();
-    ~FLineBatcher() { Flush(); }
-    void DrawLine(FVector Start, FVector End, FColor Color);    // 0x1119a0
-    void Flush(DWORD PolyFlags = 0);                            // 0x111790
-
-    TArray<FLineVertex> Vertices;
-    QWORD CacheId;
-    UBOOL ZTest;
-    FRenderInterface *RI;
 };
 
 class UStaticMesh;

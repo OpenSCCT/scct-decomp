@@ -160,9 +160,10 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
             }
         }
 
-        if (!SceneNode->Parent && SceneNode->Viewport->Actor->RendMap != REN_23 &&
-            !SceneNode->Viewport->Actor->bBehindView && SceneNode->Viewport->Actor->Pawn)
-            SceneNode->Viewport->Actor->Pawn->Invalidate();
+        if (!SceneNode->Parent && SceneNode->Viewport->Actor->RendMap != REN_23) {
+            if (!SceneNode->Viewport->Actor->bBehindView && SceneNode->Viewport->Actor->Pawn)
+                SceneNode->Viewport->Actor->Pawn->Invalidate();
+        }
 
         if (SceneNode->Viewport->Actor->RendMap != REN_23) {
             INT i;
@@ -200,7 +201,7 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
         if (!SceneNode->Parent && bDynamicLighting) {
             for (INT i = 0; i < Model->DynamicLightMaps.Num(); i++) {
                 FLightMap &LightMap = Model->LightMaps(Model->DynamicLightMaps(i));
-                LightMap.DynamicData.Empty();
+                LightMap.DynamicLights.Empty();
                 LightMap.Revision++;
                 Model->LightMapTextures(LightMap.iTexture).Revision++;
             }
@@ -416,7 +417,7 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
                     State->LeafLights[Node->iLeaf[Front]] =
                         New<FDynamicLight *>(GSceneMem, NumChildLights[Front] + 1);
                     appMemcpy(State->LeafLights[Node->iLeaf[Front]], ChildLights[Front],
-                              (NumChildLights[Front] + 1) * sizeof(FDynamicLight *));
+                              (NumChildLights[Front] + 1) << 2);
                 }
                 if (NumChildProjectors[Front]) {
                     ChildProjectors[Front][NumChildProjectors[Front]] = 0;
@@ -489,11 +490,11 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
                         TList<FDynamicActor *>(DynamicActor, State->GlassActors);
                 } else if (!DynamicActor->Actor->UsesLightBeam) {
                     TList<FTranslucentElement> **Link = &State->Translucent;
-                    FLOAT Distance = (DynamicActor->BoundingSphere -
+                    FLOAT Distance = ((const FVector &)DynamicActor->BoundingSphere -
                                       FVector(State->SceneNode->ViewOrigin)).SizeSquared();
                     while (*Link) {
                         if (!(*Link)->Element.bIsBsp &&
-                            ((*Link)->Element.DynamicActor->BoundingSphere -
+                            ((const FVector &)(*Link)->Element.DynamicActor->BoundingSphere -
                              FVector(State->SceneNode->ViewOrigin)).SizeSquared() > Distance) {
                             Link = &(*Link)->Next;
                         } else if ((*Link)->Element.bIsBsp) {
@@ -523,7 +524,7 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
         FDynamicActor *DynamicActor = GlassList->Element;
         TList<FTranslucentElement> **Link = &State->Translucent;
         FLOAT Distance =
-            (DynamicActor->BoundingSphere - FVector(State->SceneNode->ViewOrigin)).SizeSquared();
+            ((const FVector &)DynamicActor->BoundingSphere - FVector(State->SceneNode->ViewOrigin)).SizeSquared();
         while (*Link) {
             if ((*Link)->Element.bIsBsp) {
                 if (IsSameSide(State->Model->Nodes((*Link)->Element.iNode).Plane,
@@ -534,7 +535,7 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
             } else {
                 FDynamicActor *OtherActor = (*Link)->Element.DynamicActor;
                 FLOAT CenterDistance =
-                    (DynamicActor->BoundingSphere - OtherActor->BoundingSphere).SizeSquared();
+                    ((const FVector &)DynamicActor->BoundingSphere - OtherActor->BoundingSphere).SizeSquared();
                 FLOAT Radii = OtherActor->BoundingSphere.W + DynamicActor->BoundingSphere.W;
                 if (OtherActor->Actor->bPlanarDepthSortingWithGlass &&
                     CenterDistance < Radii * Radii) {
@@ -542,7 +543,7 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
                         Link = &(*Link)->Next;
                     else
                         break;
-                } else if ((OtherActor->BoundingSphere - FVector(State->SceneNode->ViewOrigin))
+                } else if (((const FVector &)OtherActor->BoundingSphere - FVector(State->SceneNode->ViewOrigin))
                                .SizeSquared() > Distance) {
                     Link = &(*Link)->Next;
                 } else {
@@ -643,9 +644,11 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
             !SceneNode->Viewport->bHitTesting && !SceneNode->Parent;
         if (bMainScene && SceneNode->Viewport->Actor->RendMap == REN_DynLight) {
             RI->SetRenderPass(0);
-            if (!SceneNode->Viewport->RenDev->unk_5c && State->SceneDrawLists) {
-                State->RenderDrawLists(RI);
-                RI->Clear(0, FColor(0, 0, 0), 1, 1.f, 0, 0);
+            if (!SceneNode->Viewport->RenDev->unk_5c) {
+                if (State->SceneDrawLists) {
+                    State->RenderDrawLists(RI);
+                    RI->Clear(0, FColor(0, 0, 0), 1, 1.f, 0, 0);
+                }
             }
             State->Batches.Render(State->SceneNode, RI);
             RI->unk_1c = 1;
@@ -774,9 +777,11 @@ void RenderLevelScene(FLevelSceneNode *SceneNode, FRenderInterface *RI)
             GProjectorList = SavedProjectors;
             RI->SetRenderPass(0);
         } else {
-            if (!SceneNode->Viewport->RenDev->unk_5c && State->SceneDrawLists) {
-                State->RenderDrawLists(RI);
-                RI->Clear(0, FColor(0, 0, 0), 1, 1.f, 0, 0);
+            if (!SceneNode->Viewport->RenDev->unk_5c) {
+                if (State->SceneDrawLists) {
+                    State->RenderDrawLists(RI);
+                    RI->Clear(0, FColor(0, 0, 0), 1, 1.f, 0, 0);
+                }
             }
             INT SavedPass = RI->CurrentPass;
             if (State->SceneNode->Viewport->Actor->RendMap == REN_Heat) {

@@ -4,6 +4,7 @@
 
 #include "setup_classes.h"
 #include "../core/app_memzero.h"
+#include "../math/identity_matrix.h"
 
 #define D3DLIGHT_DIRECTIONAL 3
 #define TCS_WorldCoords 8
@@ -178,7 +179,7 @@ void FD3DSetup4c::Set(FD3DRenderInterface *Interface)
             Pass->Stages[2].AlphaArg2 = D3DTA_CURRENT;
         } else {
             Pass->Stages[2].Texture = RI->CacheTexture(
-                RI->LockedViewport->Actor->Level->DefaultTexture->Get(
+                RI->LockedViewport->Actor->Level->pWhiteDotTexture->Get(
                     RI->LockedViewport->CurrentTime, RI->LockedViewport)->GetRenderInterface());
             Pass->Stages[2].ColorOp = D3DTOP_SELECTARG2;
             Pass->Stages[2].AlphaOp = D3DTOP_MODULATE;
@@ -311,6 +312,6 @@ void Driver_spotlight_setup(FD3DMaterialSetup **Setups)
     Escape(&GMalloc);
     Escape(&GShadowMapFormat);
     Escape(&GShadowDetail);
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     Setups[0] = new(L"D3DMaterialState") FD3DSetup4c;
 }

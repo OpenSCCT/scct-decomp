@@ -1,7 +1,7 @@
-// Work item 0204: Versus RVA 0x500c0-0x5057e.
-// Core UnMath.cpp: FVector::Rotation, FVector::FindBestAxisVectors,
-// FCoords::Inverse, FCoords::ApplyPivot and one more FCoords helper.
-// All five came out of the LTCG link with register calling conventions.
+// coords_pivot_inverse.cpp -- FVector::Rotation, FCoords::ApplyPivot, FCoords::PivotInverse
+//
+// Core UnMath.cpp: FVector::Rotation, FVector::FindBestAxisVectors, FCoords::Inverse,
+// FCoords::ApplyPivot and one more FCoords helper.
 
 #include "core_math.h"
 
@@ -11,7 +11,7 @@ extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, atan2, fabs)
 
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
-inline INT appTrunc(FLOAT F) { return (INT)F; } // _ftol at 0x10b83aa0
+inline INT appTrunc(FLOAT F) { return (INT)F; } // _ftol
 inline FLOAT Abs(FLOAT A) { return (FLOAT)fabs(A); }
 
 #define PI 3.1415926535897932f
@@ -24,7 +24,7 @@ inline FLOAT FTriple(const FVector &X, const FVector &Y, const FVector &Z)
          + (X.Z * (Y.X * Z.Y - Y.Y * Z.X));
 }
 
-// RVA 0x40ab0: UnMath.h's ASMTransformVector, a whole __asm body (see item 0154).
+// UnMath.h's ASMTransformVector, a whole __asm body.
 void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
 
 inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
@@ -34,10 +34,8 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-// Unit axis vectors reached through references (0x10ccacc4 and 0x10ccacbc).
+// Unit axis vectors reached through references.
 
-// RVA 0x50d30, defined here only so the link gives it the register
-// convention retail callers use; it is matched in its own item.
 #pragma auto_inline(off)
 FVector FVector::SafeNormal() const
 {
@@ -49,7 +47,7 @@ FVector FVector::SafeNormal() const
 }
 #pragma auto_inline(on)
 
-// RVA 0x500c0
+// FVector::Rotation
 FRotator FVector::Rotation()
 {
     FRotator R;
@@ -62,8 +60,7 @@ FRotator FVector::Rotation()
     return R;
 }
 
-// RVA 0x50110 (near: 25 bytes differ, the order of the dot-product terms
-// and of one cross-product multiply)
+// FVector::FindBestAxisVectors
 void FVector::FindBestAxisVectors(FVector &Axis1, FVector &Axis2) const
 {
     FLOAT NX = Abs(X);
@@ -78,9 +75,7 @@ void FVector::FindBestAxisVectors(FVector &Axis1, FVector &Axis2) const
     Axis2 = Axis1 ^ *this;
 }
 
-// RVA 0x50220 (near: 22 bytes differ, the operand order of six cofactor
-// products; the compiler orders commuted operands itself, so the source
-// order of the products has no effect)
+// FCoords::Inverse
 FCoords FCoords::Inverse() const
 {
     FLOAT Div = FTriple(XAxis, YAxis, ZAxis);
@@ -104,7 +99,7 @@ FCoords FCoords::Inverse() const
     );
 }
 
-// RVA 0x503c0
+// FCoords::ApplyPivot
 FCoords FCoords::ApplyPivot(const FCoords &CoordsB) const
 {
     // Fast solution assuming orthogonal coordinate system.
@@ -116,8 +111,7 @@ FCoords FCoords::ApplyPivot(const FCoords &CoordsB) const
     return Temp;
 }
 
-// RVA 0x50480: name not recovered. Expresses this coordinate system
-// relative to Other, using the inverses of both.
+// Expresses this coordinate system relative to Other, using the inverses of both.
 FCoords FCoords::PivotInverse(const FCoords &Other) const
 {
     FCoords InvOther = Other.Inverse();
@@ -130,7 +124,7 @@ FCoords FCoords::PivotInverse(const FCoords &Other) const
     return Temp;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 #pragma inline_depth(0)
 void Escape(void *);
 void Driver_500c0(FVector *V, FRotator *R) { *R = V->Rotation(); }

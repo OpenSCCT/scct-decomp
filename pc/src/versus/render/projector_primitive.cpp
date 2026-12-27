@@ -3,6 +3,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/projectors.h"
 
 
 // How far a box of the given half size reaches along a plane's normal.
@@ -16,20 +17,6 @@ inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)
     *(DWORD *)&Z &= 0x7fffffff;
     return X + Y + Z;
 }
-
-class AActor {
-public:
-    BYTE unk_00[0xe0];
-    FRotator Rotation;          // 0xe0
-    BYTE unk_ec[0x2f8 - 0xec];
-};
-
-class AProjector : public AActor {
-public:
-    FPlane FrustumPlanes[6];    // 0x2f8
-    BYTE unk_358[0x444 - 0x358];
-    FBox Box;                   // 0x444
-};
 
 struct FCheckResult {
     FCheckResult *Next;

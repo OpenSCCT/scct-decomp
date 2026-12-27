@@ -1,4 +1,5 @@
 // model_render_sections.cpp -- builds the vertex streams a model is drawn from
+
 #include "model_render_sections.h"
 
 // Poly flags that separate one render section from another. The flag names are invented.
@@ -36,7 +37,7 @@ void UModel::BuildRenderData()
         UMaterial *Material = Surf.Material ? Surf.Material : GEngine->DefaultMaterial;
         DWORD PolyFlags = Surf.PolyFlags & PF_SectionMask;
         INT iLightMapTexture = LightMap ? LightMap->iTexture : INDEX_NONE;
-        INT LightMap10 = LightMap ? LightMap->unk_10 : INDEX_NONE;
+        INT LightMap10 = LightMap ? LightMap->iZone : INDEX_NONE;
 
         if (Node.NumVertices > 0) {
             FBspSection *Section = 0;
@@ -45,7 +46,7 @@ void UModel::BuildRenderData()
                     && (Sections(SectionIndex).PolyFlags & ~PF_SectionMaterial) == PolyFlags
                     && Sections(SectionIndex).iLightMapTexture == iLightMapTexture
                     && Sections(SectionIndex).Vertices.Num() + Node.NumVertices < 65535
-                    && (GPlatformInfo->unk_78 != 1
+                    && (GSys->CurrentPlatform != 1
                         || Sections(SectionIndex).unk_2c == LightMap10)) {
                     Section = &Sections(SectionIndex);
                     break;
@@ -107,4 +108,47 @@ void Driver_BuildRenderData(UModel *First, UModel *Second)
     Escape(&GMalloc);
     First->BuildRenderData();
     Second->BuildRenderData();
+}
+
+// Bodies of functions that UModel::BuildRenderData calls, so that the linker gives each call the
+// registers retail has.
+
+// The link reads the functions below as context. Other sources record them.
+
+// FCoords::Matrix (0x50830)
+__declspec(noinline) FMatrix FCoords::Matrix() const
+{
+    FMatrix M;
+    M.M[0][0] = XAxis.X; M.M[0][1] = YAxis.X; M.M[0][2] = ZAxis.X; M.M[0][3] = 0.f;
+    M.M[1][0] = XAxis.Y; M.M[1][1] = YAxis.Y; M.M[1][2] = ZAxis.Y; M.M[1][3] = 0.f;
+    M.M[2][0] = XAxis.Z; M.M[2][1] = YAxis.Z; M.M[2][2] = ZAxis.Z; M.M[2][3] = 0.f;
+    M.M[3][0] = -Origin | XAxis;
+    M.M[3][1] = -Origin | YAxis;
+    M.M[3][2] = -Origin | ZAxis;
+    M.M[3][3] = 1.f;
+    return M;
+}
+
+// The constructor that FBspSection calls first (0x10a250).
+__declspec(noinline) FBspVertexStream::FBspVertexStream()
+{
+    CacheId = GCacheIdCounter++ * 0x100 + 0xe1;
+    Revision = 0;
+}
+
+// FBspSection::FBspSection (0x10a730)
+__declspec(noinline) FBspSection::FBspSection(UMaterial *InMaterial, DWORD InPolyFlags,
+                                              INT InLightMapTexture, INT In2c)
+    : NumNodes(0), Material(InMaterial), PolyFlags(InPolyFlags),
+      iLightMapTexture(InLightMapTexture), unk_2c(In2c)
+{
+    if (Material->IsEchelonLightFriendly())
+        PolyFlags |= 0x80000;
+    else
+        PolyFlags &= ~0x80000;
+}
+
+// FAKEMATCH: the original is the section destructor that frees both arrays, 0xa8c70.
+__declspec(noinline) FBspSection::~FBspSection()
+{
 }

@@ -1,6 +1,7 @@
 // Work item 0332: Versus RVA 0x91be0-0x91e8e.
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "volume.h"
 
 
 // 0x91be0: a 56-byte plain struct assigned by value (14 dwords).
@@ -12,7 +13,6 @@ struct UnnamedStruct_91be0
 };
 
 class UClass;
-class AActor;
 
 // The single argument passed to FUN_10992b40 (0x10cc1568); an object whose
 // address is pushed, likely a class/name descriptor. Neutral name.
@@ -27,43 +27,6 @@ struct ULevel_partial
 {
     char unk_0[0x2c];
     AActor **Actors;    // Actors(0) is the level info
-};
-
-// AActor, reflected vtable slot 43 is AActor::ShouldTrace (UE2).
-class AActor
-{
-public:
-    virtual void VSlot0();
-    char unk_4[0x100 - 4];
-    void *Ptr100;
-    char unk_104[0x1a4 - 0x104];
-    ULevel_partial *XLevel;
-    char unk_1a8[0x1bc - 0x1a8];
-    void *Ptr1bc;
-    char unk_1c0[0x2d9 - 0x1c0];
-    unsigned char Physics;
-    char unk_2da[0x2e8 - 0x2da];
-    DWORD Flags2e8;
-    DWORD Flags2ec;
-    // Bitfield DWORD at 0x2f0 (UE2 actor bool flags; names unknown).
-    DWORD Bits2f0_Pad0 : 14;
-    DWORD bFlag2f0_14 : 1;
-    DWORD bFlag2f0_15 : 1;
-    DWORD Bits2f0_Pad16 : 1;
-    DWORD bFlag2f0_17 : 1;
-    DWORD Bits2f0_Pad18 : 6;
-    DWORD bFlag2f0_24 : 1;
-    DWORD Bits2f0_Pad25 : 7;
-
-    UBOOL IsA_92b40(void *Class);   // FUN_10992b40
-    UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);
-};
-
-// Same layout; the volume override (ABlockingVolume/AVolume slot 43).
-class AVolume : public AActor
-{
-public:
-    UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);
 };
 
 // Source actor class used only for the vtable call at +0x68.
@@ -83,37 +46,38 @@ struct UnnamedVTableCaller
     virtual UBOOL Slot26(AActor *Other);   // vtable +0x68
 };
 
+// FAKEMATCH: the original names the flags one by one; this reads their word as a whole.
 UBOOL AActor::ShouldTrace(AActor *SourceActor, DWORD TraceFlags)
 {
-    if (XLevel && this != XLevel->Actors[0] && !(Flags2ec & 0x4000000) && (TraceFlags & 0x100))
+    if (XLevel && this != ((ULevel_partial *)XLevel)->Actors[0] && !bBlockInGameLights && (TraceFlags & 0x100))
         return 0;
-    if (SourceActor && (SourceActor->Flags2e8 & 0x8000000))
+    if (SourceActor && SourceActor->bOnlyAffectPawns)
         return 0;
-    DWORD Flags = Flags2e8;
-    if ((Flags & 0x8000000) && SourceActor && !SourceActor->IsA_92b40(&Unnamed_10cc1568))
+    DWORD Flags = ((DWORD *)this)[0x2e8 / 4];
+    if ((Flags & 0x8000000) && SourceActor && !SourceActor->IsA((UClass *)&Unnamed_10cc1568))
         return 0;
-    if ((TraceFlags & 0x10000) && !bFlag2f0_24)
+    if ((TraceFlags & 0x10000) && !bBlockCamera)
         return 0;
     if (TraceFlags & 0x8000)
         return (Flags >> 25) & 1;
     if (TraceFlags & 0x2000)
     {
-        if ((Ptr100 && Physics == 8) || (Ptr1bc && Physics == 2))
+        if ((StaticMesh && DrawType == 8) || (Mesh && DrawType == 2))
             return 1;
     }
     if (TraceFlags & 0x100)
-        return (Flags2ec >> 26) & 1;
+        return bBlockInGameLights;
     if (Flags & 0x1000000)
     {
-        if (Ptr100 && Physics == 8 && SourceActor && SourceActor->IsA_92b40(&Unnamed_10cc1568) && (TraceFlags & 0x80))
-            return bFlag2f0_15;
+        if (StaticMesh && DrawType == 8 && SourceActor && SourceActor->IsA((UClass *)&Unnamed_10cc1568) && (TraceFlags & 0x80))
+            return bBlockPlayers;
         return TraceFlags & 0x80;
     }
     if (TraceFlags & 0x10)
     {
         if (TraceFlags & 0x20)
         {
-            if (bFlag2f0_17 || (bFlag2f0_14 && bFlag2f0_15))
+            if (bProjTarget || (bBlockActors && bBlockPlayers))
                 return 1;
         }
         else if (TraceFlags & 0x40)
@@ -127,14 +91,15 @@ UBOOL AActor::ShouldTrace(AActor *SourceActor, DWORD TraceFlags)
     return 0;
 }
 
+// FAKEMATCH: the original names the flags one by one; this reads their word as a whole.
 UBOOL AVolume::ShouldTrace(AActor *SourceActor, DWORD TraceFlags)
 {
-    if (!(Flags2ec & 0x4000000) && (TraceFlags & 0x100))
+    if (!bBlockInGameLights && (TraceFlags & 0x100))
         return 0;
-    if (SourceActor && (SourceActor->Flags2e8 & 0x8000000))
+    if (SourceActor && SourceActor->bOnlyAffectPawns)
         return 0;
-    DWORD Flags = Flags2e8;
-    if ((Flags & 0x8000000) && SourceActor && !SourceActor->IsA_92b40(&Unnamed_10cc1568))
+    DWORD Flags = ((DWORD *)this)[0x2e8 / 4];
+    if ((Flags & 0x8000000) && SourceActor && !SourceActor->IsA((UClass *)&Unnamed_10cc1568))
         return 0;
     if ((Flags & 0x1000000) && (TraceFlags & 0x80))
         return 1;
@@ -142,7 +107,7 @@ UBOOL AVolume::ShouldTrace(AActor *SourceActor, DWORD TraceFlags)
     {
         if (TraceFlags & 0x20)
         {
-            if (bFlag2f0_17 || (bFlag2f0_14 && bFlag2f0_15))
+            if (bProjTarget || (bBlockActors && bBlockPlayers))
                 return 1;
         }
         else if (TraceFlags & 0x40)

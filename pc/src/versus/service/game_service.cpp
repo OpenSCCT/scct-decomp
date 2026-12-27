@@ -67,7 +67,7 @@ inline UBOOL USXBoxLiveRef::delegateOnCDKeyEvent(BYTE EventType)
 }
 
 // Engine's object that shows travel errors; its class is not known beyond this event.
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventErrorEventLAN(BYTE EventType)
     {
@@ -92,7 +92,7 @@ void UGameServiceSubsystem::NotifyLogonEvent(INT Event)
     if (Listener) {
         Cast<USXBoxLiveRef>(Listener)->eventLogonEvent(Event);
     } else if (Event == 9) {
-        UTravelNotify *Notify = GTravelNotifyObject;
+        ULANErrorHandler *Notify = GTravelNotifyObject;
         Notify->eventErrorEventLAN(12);
     }
 }

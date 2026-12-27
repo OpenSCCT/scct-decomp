@@ -1,14 +1,15 @@
 // net_connection.cpp -- one end of a network game: construction, channels and sends
 #include "net_connection_types.h"
+#include "../engine/player_class.h"
 
 // UNetConnection::UNetConnection
 UNetConnection::UNetConnection(UNetDriver *InDriver, const FURL &InURL)
     : Driver(InDriver), State(USOCK_Invalid), URL(InURL), ProtocolVersion(1), MaxPacket(0),
-      NegotiatedVer(2000), RequestURL(E_NoInit), LastReceiveTime(Driver->Time),
+      NegotiatedVer(2000), LastReceiveTime(Driver->Time),
       LastSendTime(Driver->Time), LastTickTime(Driver->Time), LastRepTime(0),
       StatUpdateTime(Driver->Time), StatPeriod(1.f), BestLag(9999.f), AvgLag(9999.f),
       LagAcc(9999.f), BestLagAcc(9999.f), Out(0), SendBunchHeader(64), InPacketId(-1),
-      OutAckPacketId(-1), unk_ee8(0), unk_eec(0)
+      OutAckPacketId(-1), ClosedReason(0), unk_eec(0)
 {
     CurrentNetSpeed = Driver->bLan ? GetDefault<UPlayer>()->ConfiguredLanSpeed
                                    : GetDefault<UPlayer>()->ConfiguredInternetSpeed;
@@ -17,17 +18,17 @@ UNetConnection::UNetConnection(UNetDriver *InDriver, const FURL &InURL)
     else
         CurrentNetSpeed = Max<INT>(CurrentNetSpeed, 1500);
     PackageMap = new(this) UPackageMapLevel(this);
-    unk_47bc = 0;
+    VoiceCount = 0;
     for (INT i = 0; i < MAX_PLAYERS; i++)
-        MutedPlayers[i] = 0;
+        VoiceRecipients[i] = 0;
     appMemzero(Channels, sizeof(Channels));
     appMemzero(OutReliable, sizeof(OutReliable));
     appMemzero(InReliable, sizeof(InReliable));
-    CurrentMovement = 0;
-    MovementKeys[1] = GMovementCount;
-    MovementKeys[0] = MovementKeys[1];
-    MovementCountdown = 0;
-    UpdateMovement();
+    CurrentCipher = 0;
+    CipherKeys[1] = GMovementCount;
+    CipherKeys[0] = CipherKeys[1];
+    CipherCountdown = 0;
+    UpdateCipher();
 }
 
 // UNetConnection::Serialize
@@ -118,7 +119,7 @@ UChannel *UNetConnection::CreateChannel(EChannelType ChType, UBOOL bOpenedLocall
         }
     }
     UChannel *Channel = (UChannel *)UObject::StaticConstructObject(
-        UChannel::ChannelClasses[ChType], GObjTransientPkg, NAME_None, 0, 0, GError, 0);
+        UChannel::ChannelClasses[ChType], UObject::GObjTransientPkg, NAME_None, 0, 0, GError, 0);
     Channel->Init(this, ChIndex, bOpenedLocally);
     Channels[ChIndex] = Channel;
     OpenChannels.AddItem(Channel);
@@ -132,7 +133,7 @@ void Driver_net_connection(UNetConnection *First, UNetConnection *Second, UNetDr
 {
     Escape(&GMalloc);
     Escape(&GMovementCount);
-    Escape(new (Mem) UNetConnection(Driver, URL));
+    First->UNetConnection::UNetConnection(Driver, URL);
     First->SendRawBunch(Bunch, N);
     Second->SendRawBunch(Bunch, 0);
     Escape(First->CreateChannel(CHTYPE_Control, 1));

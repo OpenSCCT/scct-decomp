@@ -2,10 +2,9 @@
 #include "../core/archive.h"
 #include "../classes/object_globals.h"
 #include "field.h"
+#include "uclass.h"
 
 extern UObject *GAutoRegister;  // 0x10c925b0
-
-class UClass;
 
 // 0x3be70: Super::Serialize, then SuperField and Next.
 void UField::Serialize(FArchive &Ar)
@@ -32,30 +31,3 @@ void UField::PostLoad()
         LoadLocalized();
     Bind();
 }
-
-class __declspec(novtable) UStruct : public UField
-{
-public:
-    UField *Children;       // 0x30
-    INT PropertiesSize;     // 0x34
-    INT Unknown38;          // 0x38 (not set by the native constructor)
-    INT Unknown3C;
-    INT Unknown40;
-    INT Unknown44;
-    INT Unknown48;
-    INT Unknown4C;
-    INT Unknown50;
-    INT Unknown54;
-    INT Unknown58;
-    INT Unknown5C;
-    INT Unknown60;
-    INT Unknown64;
-};
-
-class UClass : public UStruct
-{
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-

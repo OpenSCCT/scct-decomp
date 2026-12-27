@@ -6,22 +6,14 @@
 #include "../core/app_from_ansi.h"
 #include "../ubi/ubi_globals.h"
 #include "gameservice_subsystem.h"
+#include "../actor/replication_info.h"
 
 enum { PLAYER_Waiting = 0x10 };            // FUbiPlayer::Flags
 enum { ROOM_ConfirmPlayers = 0x1000 };     // FRoomInfo::Flags
-enum { GAME_InProgress = 4 };              // AGameReplicationInfo::Flags
-
 extern "C" int __cdecl strcmp(const char *A, const char *B);
 #pragma intrinsic(strcmp)
 
 // Set when the service was lost during a match, to be reported after it.
-
-// Engine.GameReplicationInfo
-class AGameReplicationInfo {
-public:
-    BYTE unk_0[0x310];
-    BYTE Flags;                            // 0x310
-};
 
 // FUbiClient::OnRouterLost
 void FUbiClient::OnRouterLost()
@@ -32,7 +24,7 @@ void FUbiClient::OnRouterLost()
         CurrentLobby = -1;
         WantedLobby = -1;
     }
-    if (bLoggedOn && Owner->GameInfo && Owner->GameInfo->Flags & GAME_InProgress)
+    if (bLoggedOn && Owner->GameInfo && Owner->GameInfo->bMatchHasBegun)
         GMatchCancelled = 1;
     if (LoginState)
         Owner->Logout(0);
@@ -217,7 +209,7 @@ void FUbiClient::OnRoomClosed(INT RoomId, INT LobbyId, const ANSICHAR *Text)
         if (RoomId == CurrentRoom && LobbyId == GetLobbyId()) {
             // FAKEMATCH: the original most likely calls through GTravelNotifyObject directly, as
             // Kicked does; the local sets the register it is loaded in.
-            UTravelNotify *Notify = GTravelNotifyObject;
+            ULANErrorHandler *Notify = GTravelNotifyObject;
             Notify->eventErrorEventLAN(0x11);
         }
     }

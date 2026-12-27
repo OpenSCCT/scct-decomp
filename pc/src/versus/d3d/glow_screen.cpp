@@ -25,6 +25,19 @@ struct FCrossEyedVertex {
     FLOAT U3, V3;
 };
 
+// FAKEMATCH: the original is FSphere(GMath_Zero, 0.f), whose constructors take the vector by value here.
+// Those of versus/math/core_math.h take a reference, which other functions need for their bytes. The
+// names of these two are invented.
+inline FPlane PlaneAt(FVector V, FLOAT W)
+{
+    return FPlane(V, W);
+}
+
+inline FSphere SphereAt(FVector V, FLOAT W)
+{
+    return FSphere(PlaneAt(V, W));
+}
+
 /*
 ================
 FD3DRenderInterface::DrawGlow
@@ -46,15 +59,15 @@ void FD3DRenderInterface::DrawGlow()
     FTextureRect GlowRect;
     FPlane Color;
     if (Viewport->Actor->DoGlow & 3) {
-        if (Viewport->Actor->GlowColor.A == 0) {
+        if (Viewport->Actor->FlashColor.A == 0) {
             Glow(0, &GlowTexture, RenDev->unk_30e24, &GlowRect,
                 Viewport->Actor->Level->GlowThreshold / 255.f, 0);
         } else {
-            FLOAT Alpha = Viewport->Actor->GlowColor.A / 255.f;
-            Color = FPlane(Viewport->Actor->GlowColor.R / 255.f,
-                Viewport->Actor->GlowColor.G / 255.f, Viewport->Actor->GlowColor.B / 255.f, 1.f);
+            FLOAT Alpha = Viewport->Actor->FlashColor.A / 255.f;
+            Color = FPlane(Viewport->Actor->FlashColor.R / 255.f,
+                Viewport->Actor->FlashColor.G / 255.f, Viewport->Actor->FlashColor.B / 255.f, 1.f);
             FPlane Scaled;
-            if (Viewport->Actor->GlowColor.A < 128) {
+            if (Viewport->Actor->FlashColor.A < 128) {
                 Scaled.Set(Color.X * Alpha, Color.Y * Alpha, Color.Z * Alpha, Color.W * Alpha);
                 Color = Scaled;
                 Color.W = 1.f - Alpha;
@@ -98,7 +111,7 @@ void FD3DRenderInterface::DrawGlow()
     Pass->Stages[1].UseMatrix = 0;
     Pass->Stages[2].UseMatrix = 0;
     Pass->Stages[3].UseMatrix = 0;
-    Setup->EnableLighting(this, 0, 1, 0, 0, FSphere(GMath_Zero, 0.f));
+    Setup->EnableLighting(this, 0, 1, 0, 0, SphereAt(GMath_Zero, 0.f));
     if (Viewport->Actor->DoGlow & 3) {
         Pass->StagesUsed = 2;
     } else {
@@ -135,7 +148,7 @@ void FD3DRenderInterface::DrawGlow()
             Verts[2].V1 = Verts[3].V1 = GlowRect.V2;
             if (Viewport->Actor->DoGlow & 2) {
                 RenDev->DeferredState.PixelShader = RenDev->unk_30f88;
-            } else if (Viewport->Actor->GlowColor.A == 0) {
+            } else if (Viewport->Actor->FlashColor.A == 0) {
                 RenDev->DeferredState.PixelShader = RenDev->unk_30f80;
             } else {
                 RenDev->DeferredState.PixelShader = RenDev->unk_30f84;

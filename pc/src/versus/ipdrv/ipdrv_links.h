@@ -1,48 +1,11 @@
-// ipdrv_links.h -- the script classes IpDrv.InternetLink and IpDrv.TcpLink
-//
-// Member names and offsets come from the retail script package; the event names from the retail
-// name table.
+// ipdrv_links.h -- what the sources of the socket owning script classes share
 #ifndef VERSUS_IPDRV_IPDRV_LINKS_H
 #define VERSUS_IPDRV_IPDRV_LINKS_H
 
-#include "ip_addr.h"
 #include "ipdrv_sockets.h"
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
-#include "../actor/actor_types.h"
-
-
-// The script function lookup every object has.
-class UScriptObject : public UObject {
-public:
-    UFunction *FindFunctionChecked(FName InName, UBOOL bGlobal = 0);
-};
-
-const ULONG INADDR_NONE = 0xffffffff;
-
-class ULevel;
-
-// Engine.Actor, as far as the links use it.
-class AActor : public UScriptObject {
-public:
-    virtual void ScriptConsoleExec(); virtual void Register();
-    virtual INT Tick(FLOAT DeltaTime, ELevelTick TickType);     // +0x50
-
-    BYTE unk_28[0x2d0];
-};
-
-// A host name being resolved by a thread of its own; 0x308 bytes.
-class FResolveInfo {
-public:
-    in_addr Addr;                   // +0x00
-    INT     bWorking;               // +0x04
-    char    HostName[0x100];        // +0x08
-    TCHAR   Error[0x100];           // +0x108
-
-    FResolveInfo(const TCHAR *InHostName);
-    UBOOL Resolved() const { return bWorking == 0; }
-    const TCHAR *GetError() const { return *Error ? Error : 0; }
-};
+#include "internet_links.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -59,40 +22,23 @@ inline void operator delete(void *Ptr)
     GMalloc->Free(Ptr);
 }
 
-class AInternetLink : public AActor {
-public:
-    BYTE          LinkMode;         // +0x2f8
-    SOCKET        Socket;           // +0x2fc
-    INT           Port;             // +0x300
-    SOCKET        RemoteSocket;     // +0x304
-    FResolveInfo *PrivateResolveInfo;   // +0x308
-    INT           DataPending;      // +0x30c
-    BYTE          ReceiveMode;      // +0x310
+const ULONG INADDR_NONE = 0xffffffff;
 
-    SOCKET &GetSocket() { return Socket; }
+void appMemcpy(void *Dest, const void *Src, INT Count);
 
-    virtual INT Tick(FLOAT DeltaTime, ELevelTick TickType);
+inline void FD_ZERO(fd_set *Set) { Set->fd_count = 0; }
+inline void FD_SET(SOCKET Socket, fd_set *Set)
+{
+    if (Set->fd_count < 64)
+        Set->fd_array[Set->fd_count++] = Socket;
+}
 
-    DECLARE_NATIVE(execParseURL)
-    DECLARE_NATIVE(execResolve)
-    DECLARE_NATIVE(execGetLastError)
-    DECLARE_NATIVE(execIpAddrToString)
-    DECLARE_NATIVE(execStringToIpAddr)
-    DECLARE_NATIVE(execGetLocalIP)
-    DECLARE_NATIVE(execIsDataPending)
+// An array out parameter: only a variable that is an array can be passed for one.
+#define P_GET_ARRAY_REF(Type, Var) Type Var##T[255]; \
+    GPropAddr = 0; Stack.Step(Stack.Object, Var##T); \
+    if (GPropObject) GPropObject->NetDirty(GProperty); \
+    Type *Var = GPropAddr ? (Type *)GPropAddr : Var##T
 
-    void eventResolved(FIpAddr Addr)
-    {
-        struct {
-            FIpAddr Addr;
-        } Parms;
-        Parms.Addr = Addr;
-        ProcessEvent(FindFunctionChecked((EName)NAME_Resolved), &Parms, 0);
-    }
-    void eventResolveFailed()
-    {
-        ProcessEvent(FindFunctionChecked((EName)NAME_ResolveFailed), 0, 0);
-    }
-};
+#define P_GET_STR_REF(Var) FString Var##T; P_GET_REF(FString, Var)
 
-#endif // VERSUS_IPDRV_LINKS_H
+#endif // VERSUS_IPDRV_IPDRV_LINKS_H

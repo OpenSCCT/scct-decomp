@@ -1,5 +1,6 @@
 // wall_jump.cpp -- room to jump up between two walls
 #include "../gadgets/launchers_layout.h"
+#include "../../object/uclass_defaults.h"
 
 enum { TRACE_Wall = 0x1084 };      // the flags of the traces, name invented
 
@@ -68,7 +69,7 @@ void ASPlayerController::execCheckWallJump(FFrame &Stack, RESULT_DECL)
         }
 
         Start = Pawn->Location - Z * (Pawn->CollisionHeight * 0.4f - 153.0f);
-        Start += Pawn->PrePivot - Pawn->Class->DefaultActor->PrePivot;
+        Start += Pawn->PrePivot - Pawn->Class->GetDefaultActor()->PrePivot;
         End = Start + *HitNormal * 200.0f;
         if (TraceWall(FirstLocation, FirstNormal, End, Start) == 1) {
             Length = (Start - FirstLocation).Size();
@@ -91,7 +92,7 @@ void ASPlayerController::execCheckWallJump(FFrame &Stack, RESULT_DECL)
         }
     } else if (SBPawn->nJumpNumber == 2) {
         Start = Pawn->Location - Z * (Pawn->CollisionHeight * 0.4f);
-        Start += Pawn->PrePivot - Pawn->Class->DefaultActor->PrePivot;
+        Start += Pawn->PrePivot - Pawn->Class->GetDefaultActor()->PrePivot;
         End = Start + Y * 200.0f;
         if (TraceWall(FirstLocation, FirstNormal, End, Start) == 1) {
             First = (Start - FirstLocation).Size();

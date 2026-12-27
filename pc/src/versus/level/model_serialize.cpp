@@ -16,8 +16,7 @@
 #include "../core/array_clear.h"
 #include "../core/array_count.h"
 #include "../core/array_remove.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
 
 #pragma pack(push, 4)
 
@@ -60,6 +59,7 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 #include "model_elements.h"
 #include "../object/object.h"
 #include "primitive.h"
+#include "../object/system_object.h"
 
 // RVA 0x107960
 FArchive &operator<<(FArchive &Ar, UnnamedElement_5c &R)
@@ -245,12 +245,6 @@ public:
     INT AddExact(INT Count);    // 0x207ec0 (array in ESI, count in EAX)
 };
 
-struct FUnnamedGlobal_c946cc
-{
-    BYTE unk_0[0x80];
-    INT Mode;                   // 0x80
-};
-extern FUnnamedGlobal_c946cc *GUnnamed_c946cc;
 extern INT GUnnamed_c47f60;
 extern INT GUnnamed_c47f64;
 
@@ -302,7 +296,7 @@ void UModel::Serialize(FArchive &Ar)
     Ar << ArrayA4 << ArrayB0 << ArrayBC << ArrayC8;
     Ar << RootOutside << Linked;
     Ar << ArrayD4;
-    if (Ar.Ver() < 161 || (GUnnamed_c946cc->Mode != 1 && GUnnamed_c946cc->Mode != 2 && GUnnamed_c946cc->Mode != 3))
+    if (Ar.Ver() < 161 || (GSys->PackagePlatform != 1 && GSys->PackagePlatform != 2 && GSys->PackagePlatform != 3))
         Ar << ArrayEC;
     Ar << ArrayE0;
     GUnnamed_c47f60 = 1;
@@ -528,7 +522,7 @@ __declspec(noinline) INT FZoneArray::AddExact(INT Count)
         Data = GMalloc->Realloc(Data, ArrayNum * sizeof(FZoneProperties), L"FSArray");
     return Index;
 }
-void Driver_107bd0(void *Mem) { Escape(&GMalloc); Escape(&GUnnamed_c946cc); Escape(new(Mem) UModel); }
+void Driver_107bd0(void *Mem) { Escape(&GMalloc); Escape(&GSys); Escape(new(Mem) UModel); }
 // Stand-in body so the linker gives LoadLocalized its retail register convention (this in ESI).
 __declspec(noinline) void UObject::LoadLocalized()
 {

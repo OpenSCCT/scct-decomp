@@ -57,7 +57,7 @@ void SlerpQuat(const FQuat &Quat1, const FQuat &Quat2, FQuat &Result, FLOAT Sler
     Result.Normalize();
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_SlerpQuat(FQuat *Quats, FLOAT *Slerp)
 {
     SlerpQuat(Quats[0], Quats[1], Quats[2], Slerp[0]);

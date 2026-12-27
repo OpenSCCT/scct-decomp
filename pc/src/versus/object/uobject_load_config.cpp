@@ -20,7 +20,7 @@ void UObject::LoadConfig(UBOOL bPropagate, UClass *InClass, const TCHAR *InFilen
     UBOOL bPerObject = (GetClass()->ClassFlags & CLASS_PerObjectConfig) && GetIndex() != -1;
     TCHAR Filename[400];
     appSprintf(Filename, InFilename ? InFilename
-        : bPerObject && Outer != GObjTransientPkg ? GetOuter()->GetName()
+        : bPerObject && Outer != UObject::GObjTransientPkg ? GetOuter()->GetName()
         : GetLocalizedPackageName(GetClass()->ClassConfigName));
     if (wcsstr(Filename, UserAccountsFolder))
         appSprintf(Filename, UserAccountsPathFormat, GUbiAccountsDir);

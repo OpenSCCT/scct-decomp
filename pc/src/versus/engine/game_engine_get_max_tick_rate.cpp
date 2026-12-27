@@ -17,6 +17,12 @@
 #include "../core/output_device.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../actor/actor.h"
+#include "../actor/info.h"
+#include "../net/net_driver.h"
+#include "../object/uclass.h"
+#include "../object/property_types.h"
+#include "../object/struct_is_child_of.h"
 
 typedef unsigned int size_t;
 typedef char *va_list;
@@ -103,34 +109,6 @@ void FOutputDevice::Logf(const TCHAR *Fmt, ...)
 }
 #pragma auto_inline(on)
 
-class UClass;
-class UStruct;
-
-class UStruct : public UField
-{
-public:
-    UField *Children;   // 0x30
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-    virtual UStruct *GetInheritanceSuper();
-    UBOOL IsChildOf(const UStruct *SomeBase) const
-    {
-        for (const UStruct *Struct = this; Struct; Struct = Struct->GetSuperStruct())
-            if (Struct == SomeBase)
-                return 1;
-        return 0;
-    }
-};
-
-class UClass : public UStruct
-{
-public:
-    BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;   // 0x88
-    BYTE unk_8c[0xac - 0x8c];
-    BYTE *Defaults;     // 0xac, Defaults.Data
-    BYTE *GetDefaults() { return Defaults; }
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     for (UClass *TempClass = Class; TempClass; TempClass = (UClass *)TempClass->SuperField)
@@ -140,41 +118,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
 }
 
 enum { CPF_ExportObject = 0x10000 }; // the flag the dump tests; name is a guess
-
-class UProperty : public UField
-{
-public:
-    SWORD ArrayDim;      // 0x30
-    SWORD ElementSize;   // 0x32
-    DWORD PropertyFlags; // 0x34
-    BYTE unk_38[4];
-    INT Offset;          // 0x3c
-    // Slots 1-33 stand in for the UObject/UField/UProperty virtuals before ExportText.
-      virtual void V27(); virtual void V28();
-    virtual void V29(); virtual void V30(); virtual void V31(); virtual void V32();
-    virtual void V33();
-    virtual UBOOL ExportText(INT ArrayElement, TCHAR *ValueStr, BYTE *Data, BYTE *Delta, INT PortFlags) const; // slot 34
-};
-
-class UObjectProperty : public UProperty
-{
-public:
-    BYTE unk_40[0x58 - 0x40];
-    UClass *PropertyClass; // 0x58
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x2f0 - 0x28];
-    DWORD ActorFlags2F0;   // bit 4 enables the dump (neutral name)
-    BYTE unk_2f4[0x434 - 0x2f4];
-    DWORD ActorFlags434;   // LevelInfo flags; bit 0x40 is tested by GetMaxTickRate (neutral name)
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // Retail 0x1f850 (out of line, `this` in ESI).
 template <class T, DWORD ClassFlag>
@@ -212,7 +155,7 @@ extern const TCHAR Text_DumpEnd[];     // 0x10c49be0
 // the other order.
 void DumpActorProperties(FOutputDevice &Ar, AActor *Actor)
 {
-    if (!(Actor->ActorFlags2F0 & 4))
+    if (!Actor->bTravel)
         return;
     TCHAR Value[1024];
     Ar.Logf(Text_ClassName, Actor->GetClass()->GetPathName(), Actor->GetName());
@@ -221,7 +164,7 @@ void DumpActorProperties(FOutputDevice &Ar, AActor *Actor)
         for (INT i = 0; i < It->ArrayDim; i++)
         {
             if ((It->PropertyFlags & CPF_ExportObject)
-             && It->ExportText(i, Value, (BYTE *)Actor, &Actor->GetClass()->Defaults[0], 0))
+             && It->ExportText(i, Value, (BYTE *)Actor, &Actor->GetClass()->Defaults(0), 0))
             {
                 Ar.Log(It->GetName());
                 if (It->ArrayDim != 1)
@@ -240,23 +183,6 @@ void DumpActorProperties(FOutputDevice &Ar, AActor *Actor)
     Ar.Logf(Text_DumpEnd);
 }
 
-class UNetConnection
-{
-public:
-    BYTE unk_0[0x44];
-    INT CurrentNetSpeed;     // 0x44
-};
-
-class UNetDriver
-{
-public:
-    BYTE unk_0[0x38];
-    UNetConnection *ServerConnection; // 0x38
-    BYTE unk_3c[0x68 - 0x3c];
-    INT NetServerMaxTickRate; // 0x68
-    INT LanServerMaxTickRate; // 0x6c
-};
-
 class ULevel
 {
 public:
@@ -266,11 +192,11 @@ public:
     UNetDriver *NetDriver;   // 0xec
 };
 
-class UPlayer
+class UViewport
 {
 public:
     BYTE unk_0[0x11c];
-    INT TravelType;          // 0x11c
+    ETravelType TravelType;  // 0x11c
     FString TravelURL;       // 0x120
     UBOOL bTravelItems;      // 0x12c
 };
@@ -291,7 +217,7 @@ public:
     virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
     virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
     virtual void V36(); virtual void V37();
-    virtual void SetClientTravel(UPlayer *Viewport, const TCHAR *NextURL, UBOOL bItems, INT TravelType); // slot 38
+    virtual void SetClientTravel(UViewport *Viewport, const TCHAR *NextURL, UBOOL bItems, ETravelType TravelType); // slot 38
     virtual void V39();
     virtual FLOAT GetMaxTickRate(); // slot 40
     virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
@@ -306,7 +232,7 @@ public:
 };
 
 // 0xecac0, UGameEngine vtable slot 38.
-void UGameEngine::SetClientTravel(UPlayer *Viewport, const TCHAR *NextURL, UBOOL bItems, INT TravelType)
+void UGameEngine::SetClientTravel(UViewport *Viewport, const TCHAR *NextURL, UBOOL bItems, ETravelType TravelType)
 {
     if (GPendingLevel)
         CancelPending();
@@ -329,7 +255,7 @@ FLOAT UGameEngine::GetMaxTickRate()
     }
     if (GLevel && GLevel->NetDriver && !GIsClient)
         return (FLOAT)Clamp(GetMaxTickRate_LanPlay ? GLevel->NetDriver->LanServerMaxTickRate : GLevel->NetDriver->NetServerMaxTickRate, 10, 120);
-    else if (GLevel && GLevel->NetDriver && GLevel->NetDriver->ServerConnection && (GLevel->Actors[0]->ActorFlags434 & 0x40))
+    else if (GLevel && GLevel->NetDriver && GLevel->NetDriver->ServerConnection && ((ALevelInfo *)GLevel->Actors[0])->bCapFramerate)
         return Min(90.0f, GLevel->NetDriver->ServerConnection->CurrentNetSpeed * 0.015625f);
     else
         return 0.f;
@@ -340,5 +266,5 @@ FLOAT UGameEngine::GetMaxTickRate()
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_ec850(FOutputDevice *Ar, AActor *A) { Escape(&FName::Names); Escape(&FName::Initialized); DumpActorProperties(*Ar, A); }
-void Driver_ecac0(UGameEngine *E, UPlayer *P, const TCHAR *U, UBOOL B, INT T) { E->UGameEngine::SetClientTravel(P, U, B, T); }
+void Driver_ecac0(UGameEngine *E, UViewport *P, const TCHAR *U, UBOOL B, ETravelType T) { E->UGameEngine::SetClientTravel(P, U, B, T); }
 FLOAT Driver_ecb10(UGameEngine *E) { Escape(&GetMaxTickRate_Guard); return E->UGameEngine::GetMaxTickRate(); }

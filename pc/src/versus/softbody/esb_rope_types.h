@@ -30,6 +30,8 @@ inline FVector FVector::SafeNormal() const
 #include "../core/containers.h"
 #include "../core/array_empty_all_plain.h"
 #include "soft_body_records.h"
+#include "../render/raw_streams.h"
+#include "soft_body_actors.h"
 // FAKEMATCH: the original is Array.Num(). Retail's code shows the count read without a call in between.
 template<class T> inline INT CountOf(const TArray<T> &Array)
 {
@@ -51,37 +53,23 @@ struct FStreamVertex {            // 0x20 bytes
     FLOAT V;                      // +0x1c
 };
 
-class FRenderResource {
+#pragma pack(push, 4)
+class FESBVertexStream : public FVertexStream {
 public:
-    virtual ~FRenderResource();
-};
-
-class FRopeVertexStream : public FRenderResource {
-public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FStreamVertex> Vertices; // +0x04
-    DWORD CacheId[2];             // +0x10
+    QWORD CacheId;                // +0x10
     INT Revision;                 // +0x18
 };
-
-class FRawIndexBuffer : public FRenderResource {
-public:
-    TArray<_WORD> Indices;        // +0x04
-    DWORD CacheId[2];             // +0x10
-    INT Revision;                 // +0x18
-};
-
-class AESBRopeActor {
-public:
-    BYTE unk_0[0x268];
-    FLOAT CollisionRadius;        // +0x268
-    FLOAT CollisionHeight;        // +0x26c
-    BYTE unk_270[0x394 - 0x270];
-    FLOAT scaleU;                 // +0x394
-    FLOAT lengthV;                // +0x398
-    INT nbSeg;                    // +0x39c
-    FLOAT Length;                 // +0x3a0
-    FLOAT Radius;                 // +0x3a4
-};
+#pragma pack(pop)
 
 class UESBRope {
 public:
@@ -93,7 +81,7 @@ public:
     BYTE unk_58[0x70 - 0x58];
     TArray<FESBParticle> Particles;       // +0x70
     BYTE unk_7c[0x164 - 0x7c];
-    FRopeVertexStream VertexStream;       // +0x164
+    FESBVertexStream VertexStream;        // +0x164
     FRawIndexBuffer IndexBuffer;          // +0x180
 };
 

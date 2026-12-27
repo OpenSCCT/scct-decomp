@@ -1,26 +1,23 @@
-// Work item 0138: RVA 0x3d9d0, LTCG serializer for an unnamed struct
-// holding a name followed by a 4-byte integer.
-#include "../core/name.h"
+// class_archive.cpp -- the serializer of a label in the code of a script state
 #include "../core/archive.h"
+#include "../core/name.h"
 
-
-// Neutral name: no evidence for the struct's real name.
-struct FUnnamedStruct_3d9d0
-{
+// A label and the place in the code it stands for.
+struct FLabelEntry {
     FName Name;
-    INT Value;
+    INT CodeOffset;
 };
 
-__declspec(noinline) FArchive &operator<<(FArchive &Ar, FUnnamedStruct_3d9d0 &S)
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, FLabelEntry &Label)
 {
-    Ar << S.Name;
-    Ar << S.Value;
+    Ar << Label.Name;
+    Ar << Label.CodeOffset;
     return Ar;
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_3d9d0(FArchive *Ar, FUnnamedStruct_3d9d0 *S, INT N)
+void Driver_SerializeLabels(FArchive *Ar, FLabelEntry *Labels, INT Count)
 {
-    for (INT i = 0; i < N; i++)
-        *Ar << S[i];
+    for (INT i = 0; i < Count; i++)
+        *Ar << Labels[i];
 }

@@ -1,30 +1,7 @@
 // w4_item_0096.cpp -- Versus RVA 0x14f4a0 (FIndexBuffer subclass constructor)
 
 #include "../object/cache_ids.h"
-
-typedef int INT;
-typedef unsigned short _WORD;
-typedef unsigned __int64 QWORD;
-
-enum ECacheIDBase {
-    CID_RenderIndices = 0xe2,
-};
-
-static inline QWORD MakeCacheID(ECacheIDBase Base) {
-    return (GCacheIdCounter++) * 0x100 + Base;
-}
-
-class FRenderResource {
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-};
-
-class FIndexBuffer : public FRenderResource {
-public:
-    virtual INT GetSize() = 0;
-    virtual void GetContents(void *Data) = 0;
-};
+#include "render_streams.h"
 
 // Neutral name: FIndexBuffer subclass constructed at 0x14f4a0 (vtable 0x10c03398).
 // GetContents (0x14f510) tracks MinVertexIndex (+0x10) and MaxVertexIndex (+0x12).

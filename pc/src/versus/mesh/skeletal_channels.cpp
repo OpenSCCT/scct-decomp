@@ -1,68 +1,175 @@
-// skeletal_channels.cpp -- copies, speeds up and blends the animation channels of a skeletal mesh
-// instance
-#include "../build.h"
-#include "../../unreal_types.h"
-#include "../core/name.h"
-#include "../core/containers.h"
-#include "animation_channel.h"
+// skeletal_channels.cpp -- the animation channels of a skeletal mesh instance
+#include "skeletal_mesh.h"
+#include "../core/array_shrink.h"
+#include "../core/array_add.h"
+#include "../core/array_add_zeroed.h"
+#include "../core/array_empty_all.h"
+#include "../math/core_math_functions.h"
+#include "../math/min_max.h"
 
-typedef void *HMeshAnim;
+#define MAX_CHANNELS 256
 
-template<class T> inline T Clamp(const T X, const T Min, const T Max)
-{
-    return X < Min ? Min : X < Max ? X : Max;
-}
-inline FLOAT Abs(FLOAT A) { return A >= 0.f ? A : -A; }
-
-extern void InitChannels_c0d50();
-
-class USkeletalMeshInstance {
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
-    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
-    virtual void V28(); virtual void V29(); virtual void V30(); virtual void V31();
-    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35();
-    virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40();
-    virtual HMeshAnim GetAnimNamed(FName Name);                   /* 41, +0xa4 */
-    virtual void V42(); virtual void V43(); virtual void V44();
-    virtual FLOAT AnimGetFrameCount(HMeshAnim Anim);              /* 45, +0xb4 */
-    virtual FLOAT AnimGetRate(HMeshAnim Anim);                    /* 46, +0xb8 */
-    virtual INT AnimGetNotifyCount(HMeshAnim Anim);               /* 47, +0xbc */
-    virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53();
-    virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57();
-    virtual void V58(); virtual void V59(); virtual void V60(); virtual void V61();
-    virtual void SetAnimFrame(INT Channel, FLOAT Frame, INT UnitFlag); /* 62, +0xf8 */
-
-    __declspec(noinline) UBOOL ValidateAnimChannel(INT Channel);
-    __declspec(noinline) void CopyAnimation(INT SrcChannel, INT DestChannel);
-    __declspec(noinline) void SetAnimRate(INT Channel, FLOAT Rate);
-    __declspec(noinline) void SetBlendAlpha(INT Channel, FLOAT Alpha);
-    __declspec(noinline) void UpdateBlendAlpha(INT Channel, FLOAT Target, FLOAT Rate);
-    void SetAnimSequence(INT Channel, FName Sequence);
-
-    MeshAnimChannel &Chan(INT i) { return ((MeshAnimChannel *)Channels.Data)[i]; }
-
-    unsigned char unk_4[0xfc];
-    FArray Channels;
-};
+template <class T> void TArray<T>::Shrink() { FArray::Shrink(sizeof(T)); }
 
 UBOOL USkeletalMeshInstance::ValidateAnimChannel(INT Channel)
 {
-    if (Channel > 256 || Channel < 0)
+    if (Channel > MAX_CHANNELS || Channel < 0)
         return 0;
     if (Channels.Num() <= Channel) {
         do {
-            Channels.AddZeroed(sizeof(MeshAnimChannel), 1);
+            Channels.AddZeroed();
         } while (Channels.Num() <= Channel);
-        InitChannels_c0d50();
+        Channels.Shrink();
     }
+    return 1;
+}
+
+UBOOL USkeletalMeshInstance::IsAnimating(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0 && Channels(Channel).AnimSequence != NAME_None) {
+        if (Channels(Channel).AnimFrame >= 0.f ? Channels(Channel).AnimRate != 0.f
+                                               : Channels(Channel).TweenRate != 0.f)
+            return 1;
+    }
+    return 0;
+}
+
+// Stops every channel. bClearAll also drops the bone controllers and all channels but the first.
+UBOOL USkeletalMeshInstance::StopAnimating(UBOOL bClearAll)
+{
+    for (INT i = 0; i < Channels.Num(); i++) {
+        Channels(i).AnimRate = 0.0f;
+        Channels(i).TweenRate = 0.0f;
+    }
+    if (bClearAll) {
+        BoneAdjustments.Empty();
+        BoneDirections.Empty();
+        for (INT i = 1; i < Channels.Num(); i++) {
+            Channels(i).CurrentAlpha = 0.0f;
+            Channels(i).AnimSequence = NAME_None;
+        }
+    }
+    return 1;
+}
+
+// Time is the number of a frame of the sequence.
+UBOOL USkeletalMeshInstance::FreezeAnimAt(FLOAT Time, INT Channel)
+{
+    if (Channel >= 0 && Channel < Channels.Num()) {
+        void *Sequence = GetAnimNamed(Channels(Channel).AnimSequence);
+        FLOAT FrameCount = AnimGetFrameCount(Sequence);
+        if (FrameCount > 0.0001f)
+            Time /= FrameCount;
+        Channels(Channel).AnimFrame = Max(Min(Time, 1.f), 0.f);
+        Channels(Channel).AnimRate = 0.f;
+        Channels(Channel).TweenRate = 0.f;
+        return 1;
+    }
+    return 0;
+}
+
+// A channel tweens while its frame is below zero.
+UBOOL USkeletalMeshInstance::IsAnimTweening(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0 && Channels(Channel).AnimFrame < 0.0
+        && IsAnimating(Channel))
+        return 1;
+    return 0;
+}
+
+UBOOL USkeletalMeshInstance::IsAnimLooping(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0)
+        return Channels(Channel).bAnimLoop;
+    return 0;
+}
+
+UBOOL USkeletalMeshInstance::IsAnimBackwards(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0)
+        return Channels(Channel).bAnimBackwards;
+    return 0;
+}
+
+UBOOL USkeletalMeshInstance::IsAnimPastLastFrame(INT Channel)
+{
+    return Channels.Num() > Channel && Channel >= 0
+        && Channels(Channel).AnimFrame >= Channels(Channel).AnimLast;
+}
+
+UBOOL USkeletalMeshInstance::AnimStopLooping(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0) {
+        Channels(Channel).bAnimLoop = 0;
+        Channels(Channel).bAnimFinished = 0;
+        return 1;
+    }
+    return 0;
+}
+
+FName USkeletalMeshInstance::GetActiveAnimSequence(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0)
+        return Channels(Channel).AnimSequence;
+    return NAME_None;
+}
+
+FLOAT USkeletalMeshInstance::GetActiveAnimRate(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0)
+        return Channels(Channel).AnimRate;
+    return 0.f;
+}
+
+FLOAT USkeletalMeshInstance::GetActiveAnimFrame(INT Channel)
+{
+    if (Channels.Num() > Channel && Channel >= 0)
+        return Channels(Channel).AnimFrame;
+    return 0.f;
+}
+
+// The channel plays Sequence when its present sequence has ended.
+void USkeletalMeshInstance::PlayAnimAfter(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime,
+                                          UBOOL bLoop, UBOOL bBackwards)
+{
+    if (Channel >= 0 && ValidateAnimChannel(Channel) && GetActor()) {
+        MeshAnimChannel &AnimChannel = Channels(Channel);
+        AnimChannel.QueuedSequence = Sequence;
+        AnimChannel.QueuedRate = Rate;
+        AnimChannel.QueuedTween = TweenTime;
+        AnimChannel.bQueuedLoop = bLoop;
+        AnimChannel.bQueuedBackwards = bBackwards;
+        AnimChannel.bQueued = 1;
+    }
+}
+
+// Blends a channel over the ones before it, from the bone BoneName on. The first channel does not
+// blend.
+UBOOL USkeletalMeshInstance::ApplyBlendParams(INT Channel, FLOAT Alpha, FLOAT InTime, FLOAT OutTime,
+                                              FName BoneName, UBOOL bGlobalPose)
+{
+    if (!ValidateAnimChannel(Channel))
+        return 0;
+    if (!Channel)
+        return 0;
+    INT BoneIndex = MatchRefBone(BoneName);
+    if (BoneIndex < 0)
+        BoneIndex = 0;
+    MeshAnimChannel &AnimChannel = Channels(Channel);
+    AnimChannel.CurrentAlpha = Alpha;
+    AnimChannel.CurrentInTime = InTime <= 1.f ? InTime : 1.f;
+    AnimChannel.CurrentOutTime = OutTime <= 1.f ? OutTime : 1.f;
+    AnimChannel.StartBoneIndex = BoneIndex;
+    AnimChannel.bBlending = 0;
+    AnimChannel.bGlobalPose = bGlobalPose != 0;
+    return 1;
+}
+
+UBOOL USkeletalMeshInstance::EnableChannelNotify(INT Channel, UBOOL bEnable)
+{
+    if (!ValidateAnimChannel(Channel))
+        return 0;
+    Channels(Channel).bNotifyDisabled = !bEnable;
     return 1;
 }
 
@@ -72,62 +179,55 @@ void USkeletalMeshInstance::CopyAnimation(INT SrcChannel, INT DestChannel)
         return;
     if (!ValidateAnimChannel(DestChannel))
         return;
-    MeshAnimChannel &Src = Chan(SrcChannel);
-    MeshAnimChannel &Dst = Chan(DestChannel);
-    Dst.AnimSequence = Src.AnimSequence;
-    Dst.MeshAnimIndex = Src.MeshAnimIndex;
-    Dst.AnimRate = Src.AnimRate;
-    Dst.OrigRate = Src.OrigRate;
-    Dst.AnimFrame = Src.AnimFrame;
-    Dst.CurrentAlpha = Src.CurrentAlpha;
-    Dst.AnimLast = Src.AnimLast;
-    Dst.bNotifies = Src.bNotifies;
-    Dst.bAnimFinished = Src.bAnimFinished;
-    Dst.bAnimLoop = Src.bAnimLoop;
-    Dst.TweenRate = Src.TweenRate;
-    Dst.RateAfterTween = Src.RateAfterTween;
-    Dst.bBlending = Src.bBlending;
-    Dst.BlendTarget = Src.BlendTarget;
-    Dst.BlendTimeLeft = Src.BlendTimeLeft;
+    MeshAnimChannel &Src = Channels(SrcChannel);
+    MeshAnimChannel &Dest = Channels(DestChannel);
+    Dest.AnimSequence = Src.AnimSequence;
+    Dest.MeshAnimIndex = Src.MeshAnimIndex;
+    Dest.AnimRate = Src.AnimRate;
+    Dest.OrigRate = Src.OrigRate;
+    Dest.AnimFrame = Src.AnimFrame;
+    Dest.CurrentAlpha = Src.CurrentAlpha;
+    Dest.AnimLast = Src.AnimLast;
+    Dest.bNotifies = Src.bNotifies;
+    Dest.bAnimFinished = Src.bAnimFinished;
+    Dest.bAnimLoop = Src.bAnimLoop;
+    Dest.TweenRate = Src.TweenRate;
+    Dest.RateAfterTween = Src.RateAfterTween;
+    Dest.bBlending = Src.bBlending;
+    Dest.BlendTarget = Src.BlendTarget;
+    Dest.BlendTimeLeft = Src.BlendTimeLeft;
 }
 
-void USkeletalMeshInstance::SetAnimRate(INT Channel, FLOAT Rate)
-{
-    if (Channel >= 0 && Channel < Channels.Num())
-    {
-        MeshAnimChannel &C = Chan(Channel);
-        C.AnimRate = Rate * C.OrigRate;
-    }
-}
-
-void USkeletalMeshInstance::SetBlendAlpha(INT Channel, FLOAT Alpha)
-{
-    if (Channel >= 0 && Channel < Channels.Num()) {
-        MeshAnimChannel &C = Chan(Channel);
-        C.CurrentAlpha = Clamp(Alpha, 0.f, 1.f);
-    }
-}
-
+// Without UnitFlag the frame is a part of the whole sequence, else the number of a frame.
 void USkeletalMeshInstance::SetAnimFrame(INT Channel, FLOAT Frame, INT UnitFlag)
 {
     if (Channel >= 0 && Channel < Channels.Num()) {
-        MeshAnimChannel &C = Chan(Channel);
+        MeshAnimChannel &AnimChannel = Channels(Channel);
         if (UnitFlag == 0) {
-            C.AnimFrame = Frame;
+            AnimChannel.AnimFrame = Frame;
             return;
         }
-        FLOAT Count = AnimGetFrameCount(GetAnimNamed(C.AnimSequence));
-        C.AnimFrame = Count >= 1.f ? Frame / (Count - 1.f) : Frame;
+        FLOAT FrameCount = AnimGetFrameCount(GetAnimNamed(AnimChannel.AnimSequence));
+        AnimChannel.AnimFrame = FrameCount >= 1.f ? Frame / (FrameCount - 1.f) : Frame;
     }
 }
 
-#include "skeletal_channel_alpha.inl"
-
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
-void Driver_c0120(USkeletalMeshInstance *M, INT A, INT B) { M->CopyAnimation(5, 10); M->CopyAnimation(8, 13); M->CopyAnimation(6, 11); }
-void Driver_c01c0(USkeletalMeshInstance *M, INT A, FLOAT B) { M->SetAnimRate(A, B); }
-void Driver_c01f0(USkeletalMeshInstance *M, INT A, FLOAT B) { M->SetBlendAlpha(A, B); }
-void Driver_c0250() { USkeletalMeshInstance Obj; Escape(&Obj); }
-void Driver_c02d0(USkeletalMeshInstance *M, INT A, FLOAT B, FLOAT C) { M->UpdateBlendAlpha(A, B, C); }
-void Driver_c0340(USkeletalMeshInstance *M, INT A, FName B) { M->SetAnimSequence(A, B); }
+
+void Driver_SkeletalChannels(USkeletalMeshInstance *Instance, INT First, INT Second, FName Name,
+                             FLOAT Value, FLOAT Other)
+{
+    Escape(&GMalloc);
+    Instance->StopAnimating(First);
+    Instance->StopAnimating(Second);
+    Escape((void *)Instance->ApplyBlendParams(First, Value, Other, Value, Name, Second));
+    Escape((void *)Instance->ApplyBlendParams(Second, Other, Value, Other, Name, First));
+    Instance->USkeletalMeshInstance::PlayAnimAfter(First, Name, Value, Other, First, Second);
+    Instance->USkeletalMeshInstance::PlayAnimAfter(Second, Name, Other, Value, Second, First);
+    Instance->EnableChannelNotify(First, Second);
+    Instance->EnableChannelNotify(Second, First);
+    Instance->CopyAnimation(5, 10);
+    Instance->CopyAnimation(8, 13);
+    Instance->CopyAnimation(6, 11);
+}

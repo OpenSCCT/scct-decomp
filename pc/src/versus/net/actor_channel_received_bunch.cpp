@@ -101,7 +101,7 @@ void UActorChannel::ReceivedBunch(FInBunch &Bunch)
             }
             Property->NetSerializeItem(Bunch, Connection->PackageMap, Data);
             if (DestRecent)
-                Property->CopyCompleteValue(DestRecent + Offset, Data);
+                Property->CopySingleValue(DestRecent + Offset, Data);
 
             FieldIndex = Bunch.ReadInt(ActorClassCache->GetMaxIndex());
             FieldCache = Bunch.IsError() ? 0 : ActorClassCache->GetFromIndex(FieldIndex);
@@ -141,7 +141,7 @@ void UActorChannel::ReceivedBunch(FInBunch &Bunch)
                 appMemzero(Parms, Function->ParmsSize);
             for (; It && ((*It)->PropertyFlags & (CPF_Param | CPF_ReturnParm)) == CPF_Param; ++It) {
                 if (Connection->PackageMap->ObjectToIndex(*It) != -1
-                    && (((*It)->GetClass()->ClassCastFlags & CASTCLASS_UBoolProperty)
+                    && (((*It)->GetClass()->ClassFlags & CASTCLASS_UBoolProperty)
                         || Bunch.ReadBit()))
                     (*It)->NetSerializeItem(Bunch, Connection->PackageMap, Parms + (*It)->Offset);
             }
@@ -179,6 +179,6 @@ void UActorChannel::ReceivedBunch(FInBunch &Bunch)
 void Escape(void *);
 void Driver_ReceivedBunch()
 {
-    void (UActorChannel::*Function)(FInBunch &) = &UActorChannel::ReceivedBunch;
-    Escape(&Function);
+    static UActorChannel Channel;
+    Escape(&Channel);
 }

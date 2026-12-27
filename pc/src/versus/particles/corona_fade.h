@@ -12,6 +12,7 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../object/uclass.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -35,13 +36,6 @@ inline UBOOL FVector::Normalize()
     }
     return 0;
 }
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
 
 class UTexture : public UObject {
 public:

@@ -3,22 +3,14 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "actor.h"
+#include "../script/frame.h"
 
 class UFunction;
 
-struct FScriptDelegate {
-    UObject *Object;
-    INT      FunctionName;
-};
-
 // The members keep the four-byte alignment of the engine's structures.
 #pragma pack(push, 4)
-struct FStateFrame {
-    BYTE  unk_0[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -31,10 +23,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 // Engine.Actor
 struct AActor_eventTick_Parms {
     FLOAT DeltaTime;
-};
-class AActor : public UObject {
-public:
-    void eventTick(FLOAT DeltaTime);
 };
 
 // AActor::eventTick

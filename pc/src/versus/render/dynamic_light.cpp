@@ -4,6 +4,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -30,15 +31,6 @@ enum ELightEffect
     LE_Cylinder              = 17,
     LE_Sunlight              = 19,
     LE_QuadraticNonIncidence = 20,
-};
-
-class AActor
-{
-public:
-    BYTE unk_000[0x2d2];
-    BYTE LightEffect;
-    BYTE unk_2d3[0x4];
-    BYTE LightCone;
 };
 
 class FDynamicLight

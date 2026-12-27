@@ -54,7 +54,7 @@ __declspec(noinline) FDynamicActor::FDynamicActor(AActor *InActor)
 }
 
 // FAKEMATCH: the original is the rebuild of a stale render record, 0x90e60
-__declspec(noinline) void AActor::RebuildRenderData()
+__declspec(noinline) void AActor::UpdateRenderData()
 {
     INT Local[20];
     if (RenderRevision & 0x8000)
@@ -75,7 +75,7 @@ __declspec(noinline) FDynamicActor *AActor::GetActorRenderData()
     if (!ActorRenderData)
         ActorRenderData = new(L"new") FDynamicActor(this);
     if (ActorRenderData->Revision != RenderRevision)
-        RebuildRenderData();
+        UpdateRenderData();
     return ActorRenderData;
 }
 
@@ -225,8 +225,8 @@ __declspec(noinline) UBOOL CanActorReceiveLight(AActor *Actor, AActor *LightActo
         return 0;
     if (LightActor->bDynamicLight && Actor->bIgnoreDynamicEchelonLighting)
         return 0;
-    for (INT i = 0; i < Actor->ManualExcludes.Num(); i++)
-        if (Actor->ManualExcludes(i) == LightActor)
+    for (INT i = 0; i < Actor->IgnoredEchelonLights.Num(); i++)
+        if (Actor->IgnoredEchelonLights(i) == LightActor)
             return 0;
     return Actor->GlassEffect == 0;
 }

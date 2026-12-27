@@ -105,7 +105,7 @@ void MercHud::UpdateBackpack()
             SelfPackPage->SetVisible(1, 1);
             INT Count = static_cast<ASTeamInfo *>(Controller->GameReplicationInfo->Teams[1])->ClassInventory.Num();
             for (INT i = 0; i < Count; ++i) {
-                ASGadget *Gadget = static_cast<ASGadget *>(static_cast<ASTeamInfo *>(GetMgmGameReplicationInfo()->Teams[1])->ClassInventory(i)->GetDefaultObject());
+                ASGadget *Gadget = static_cast<ASGadget *>(static_cast<UObject *>(static_cast<ASTeamInfo *>(GetMgmGameReplicationInfo()->Teams[1])->ClassInventory(i)->Defaults.Data));
                 for (INT j = 0; j < 4; ++j) {
                     if ((j == 0 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_A0 == Gadget->GetUniqueIDByClass()) ||
                         (j == 1 && static_cast<ASBasePawn *>(Pawn)->aIDGad_Mate_A1 == Gadget->GetUniqueIDByClass()) ||

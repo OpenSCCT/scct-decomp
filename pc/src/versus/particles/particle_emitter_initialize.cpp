@@ -6,6 +6,9 @@
 #include "../render/render_globals.h"
 #include "../math/core_math.h"
 #include "particle_records.h"
+#include "../script/frame.h"
+#include "../core/simple_array_add.h"
+#include "../core/simple_array.h"
 
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -14,29 +17,12 @@ extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
 // 0x10ccacc0, read through the import pointer.
-struct FFrame { BYTE unk_0[0xc]; BYTE *Code; };
 
 // Global particle counters (0x10c92414 / 0x10c92418).
 
 // Tags for the SCCT simple array (no ArrayMax); retail keeps them in .data.
 extern const unsigned short FSArray_Tag[];      // L"FSArray"
 extern const unsigned short FSArray_Add_Tag[];  // L"FSArray::Add"
-
-// Simple dynamic array used by the emitters: Data and Num only.
-template<class T> struct TSArray
-{
-    T *Data;
-    INT Num;
-    void Empty()
-    {
-        Num = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-    }
-    INT Add(INT Count);
-};
 
 inline FLOAT appFrand() { return rand() / 32768.f; }
 
@@ -114,7 +100,7 @@ void UParticleEmitter::execTrigger(FFrame &Stack, void *Result)
 
 void UParticleEmitter::PostEditChange_8e80()
 {
-    if (Particles.Num != MaxParticles || (Flags1E0 & 0x80)) {
+    if (Particles.ArrayNum != MaxParticles || (Flags1E0 & 0x80)) {
         CleanUp();
         Initialize(MaxParticles);
     }
@@ -133,10 +119,10 @@ void UParticleEmitter::Reset()
 
 void UParticleEmitter::Initialize(INT InMaxParticles)
 {
-    GActiveParticleMemory -= Particles.Num;
+    GActiveParticleMemory -= Particles.ArrayNum;
     Particles.Empty();
     Particles.Add(InMaxParticles);
-    GActiveParticleMemory += Particles.Num;
+    GActiveParticleMemory += Particles.ArrayNum;
     if (GActiveParticleMemory > GPeakParticleMemory)
         GPeakParticleMemory = GActiveParticleMemory;
     Reset();
@@ -148,7 +134,7 @@ void UParticleEmitter::Initialize(INT InMaxParticles)
 
 void UParticleEmitter::CleanUp()
 {
-    GActiveParticleMemory -= Particles.Num;
+    GActiveParticleMemory -= Particles.ArrayNum;
     Particles.Empty();
     Field3B0 = 0;
     Field3AC = 0;
@@ -171,18 +157,9 @@ void UParticleEmitter::Scale(FLOAT S)
 // them their retail register conventions (TSArray::Add at 0xfbec0 takes this
 // in esi and Count in eax; FVector::SafeNormal at 0x950d30 takes the result
 // in ecx and this in edx). Both belong to other work items.
-template<class T> __declspec(noinline) INT TSArray<T>::Add(INT Count)
+template <> __declspec(noinline) INT TSArray<FParticle>::Add(INT Count)
 {
-    INT Index = Num;
-    Num += Count;
-    INT Bytes = Num * sizeof(T);
-    if (Data)
-        Data = (T *)GMalloc->Realloc(Data, Bytes, FSArray_Tag);
-    else if (Bytes > 0)
-        Data = (T *)GMalloc->Malloc(Bytes, FSArray_Add_Tag);
-    else
-        Data = 0;
-    return Index;
+    return FSArray::Add(Count, sizeof(FParticle));
 }
 
 FVector FVector::SafeNormal() const

@@ -6,18 +6,6 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 static const DWORD CPF_CompactArray = 0x80000000;
 static const DWORD CPF_NeedCtorLink = 0x00400000;
 
-INT FSArray::Add(INT Count, INT ElementSize)
-{
-    INT Index = Num;
-    Num += Count;
-    if (!Data)
-        Data = Num * ElementSize > 0
-            ? static_cast<BYTE *>(GMalloc->Malloc(Num * ElementSize, L"FSArray::Add")) : 0;
-    else
-        Data = static_cast<BYTE *>(GMalloc->Realloc(Data, Num * ElementSize, L"FSArray"));
-    return Index;
-}
-
 void UArrayProperty::CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject)
 {
     INT Size = Inner->ElementSize;
@@ -28,10 +16,10 @@ void UArrayProperty::CopyCompleteValue(void *Dest, void *Src, UObject *SuperObje
         DestArray->Empty();
         if (Inner->PropertyFlags & CPF_NeedCtorLink)
         {
-            DestArray->AddZeroed(Size, SrcArray->Num);
-            BYTE *SrcData = SrcArray->Data;
-            BYTE *DestData = DestArray->Data;
-            for (INT i = DestArray->Num; i > 0; i--)
+            DestArray->AddZeroed(Size, SrcArray->ArrayNum);
+            BYTE *SrcData = (BYTE *)SrcArray->Data;
+            BYTE *DestData = (BYTE *)DestArray->Data;
+            for (INT i = DestArray->ArrayNum; i > 0; i--)
             {
                 Inner->CopyCompleteValue(DestData, SrcData, SuperObject);
                 DestData += Size;
@@ -40,8 +28,8 @@ void UArrayProperty::CopyCompleteValue(void *Dest, void *Src, UObject *SuperObje
         }
         else
         {
-            DestArray->Add(SrcArray->Num, Size);
-            appMemcpy(DestArray->Data, SrcArray->Data, SrcArray->Num * Size);
+            DestArray->Add(SrcArray->ArrayNum, Size);
+            appMemcpy(DestArray->Data, SrcArray->Data, SrcArray->ArrayNum * Size);
         }
     }
     else
@@ -80,7 +68,7 @@ void UArrayProperty::DestroyValue(void *Dest)
         {
             INT Size = Inner->ElementSize;
             BYTE *DestData = static_cast<BYTE *>(DestArray->Data);
-            for (INT i = DestArray->Num; i > 0; i--)
+            for (INT i = DestArray->ArrayNum; i > 0; i--)
             {
                 Inner->DestroyValue(DestData);
                 DestData += Size;
@@ -91,7 +79,7 @@ void UArrayProperty::DestroyValue(void *Dest)
             GMalloc->Free(DestArray->Data);
             DestArray->Data = 0;
         }
-        DestArray->Num = 0;
+        DestArray->ArrayNum = 0;
     }
     else
     {

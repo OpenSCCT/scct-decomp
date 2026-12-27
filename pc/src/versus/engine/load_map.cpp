@@ -1,5 +1,6 @@
 // load_map.cpp -- UGameEngine::LoadMap
 #include "load_map_layout.h"
+#include "interactions.h"
 #include "../core/core_globals.h"
 #include "../core/localize_globals.h"
 #include "../service/travel_globals.h"
@@ -67,7 +68,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
             if (URL.HasOption(L"push")) {
                 TCHAR Filename[256];
                 GLevel->CleanupDestroyed(1);
-                appSprintf(Filename, L"%s\\Game%i.usa", *GPlatformInfo->SavePath, HubLevel);
+                appSprintf(Filename, L"%s\\Game%i.usa", *GSys->SavePath, HubLevel);
                 SavePackage(GLevel->GetOuter(), GLevel, 0, Filename, GLog, 0);
             }
             for (INT i = 0; i < GPendingFlushCount; i++)
@@ -514,9 +515,9 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
                 UViewport *Viewport = Client->Viewports(i);
                 GIsLoadingGameMap = 1;
                 if (GLevel == GEntry)
-                    Viewport->Controller->eventLoadMenuClasses(0);
+                    ((UGUIController *)Viewport->GUIController)->eventLoadMenuClasses(0);
                 else if (GLevel->GetOuter()->GetFName() == NAME_Lobby)
-                    Viewport->Controller->eventLoadMenuClasses(1);
+                    ((UGUIController *)Viewport->GUIController)->eventLoadMenuClasses(1);
             }
             ULevel *PlayLevel = GLevel;
             if (GLevel->NetDriver && GLevel->NetDriver->ServerConnection)
@@ -539,10 +540,10 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
         LastURL = URL;
 
         if (Result == 1) {
-            UTravelNotify *Notify = GTravelNotifyObject;
+            ULANErrorHandler *Notify = GTravelNotifyObject;
             Notify->eventErrorEventLAN(0);
         } else if (Result == -2) {
-            UTravelNotify *Notify = GTravelNotifyObject;
+            ULANErrorHandler *Notify = GTravelNotifyObject;
             Notify->eventErrorEventLAN(15);
         }
 
@@ -559,7 +560,7 @@ ULevel *UGameEngine::LoadMap(const FURL &URL, UPendingLevel *Pending, const FTra
         unk_94 = 0;
         GTravelStartTime = 0.0;
         if (Client && Client->Viewports.Num())
-            Cast<UGUIController>(Client->Viewports(0)->Controller)->bCanHandleRJ45Events = 1;
+            Cast<UGUIController>(Client->Viewports(0)->GUIController)->bCanHandleRJ45Events = 1;
         return GLevel;
     }
 }

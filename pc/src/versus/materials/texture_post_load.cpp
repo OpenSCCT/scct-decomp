@@ -7,6 +7,7 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "mipmap.h"
 
 // UObject::PostLoad
 inline void UObject::PostLoad()
@@ -43,13 +44,6 @@ public:
     {
         return UObject_StaticAllocateObject(StaticClass(), Outer, Name, SetFlags);
     }
-};
-
-struct FMipmap {
-    INT unk_0;
-    INT USize;
-    INT VSize;
-    BYTE unk_c[0x1c];
 };
 
 inline INT Clamp(INT X, INT Min, INT Max)

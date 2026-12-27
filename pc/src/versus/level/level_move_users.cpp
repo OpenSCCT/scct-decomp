@@ -1,6 +1,4 @@
 // level_move_users.cpp -- an ordinary caller of ULevel::MoveActor, linked in as context
-//
-// Compiled without /GL, so the link keeps MoveActor on the ordinary member convention as retail does.
 
 #include "../build.h"
 #include "../../unreal_types.h"

@@ -4,6 +4,7 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all_plain.h"
 #include "../math/core_math.h"
+#include "soft_body_actors.h"
 
 // FAKEMATCH: the original is operator^ of versus/math/core_math.h, a free function. As a member it gives
 // retail's order of the x87 loads in this function. The type and its method are invented for that.
@@ -28,44 +29,11 @@ inline FVector FVector::SafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// A particle of the soft body. The two accessors are inferred from the generated code; their names
-// are invented.
-struct FESBParticle {            // 0x48 bytes
-    BYTE bFixed : 1;             // +0x00
-    FVector Location;            // +0x04
-    FVector OldLocation;         // +0x10
-    FVector Acceleration;        // +0x1c
-    FVector ConstantForce;       // +0x28
-    FVector Force;               // +0x34
-    FLOAT U;                     // +0x40
-    FLOAT V;                     // +0x44
-
-    FLOAT GetV() const { return V; }
-    const FVector &GetLocation() const { return Location; }
-};
-
 struct FESBVertex {              // 0x20 bytes
     FVector Position;
     FVector Normal;
     FLOAT U;
     FLOAT V;
-};
-
-// The members of the patch actor, named as in the script package SoftBody.
-class AESBPatchActor {
-public:
-    BYTE unk_000[0x268];
-    FLOAT CollisionRadius;       // +0x268
-    FLOAT CollisionHeight;       // +0x26c
-    BYTE unk_270[0x398 - 0x270];
-    FLOAT scaleU;                // +0x398
-    FLOAT scaleV;                // +0x39c
-    FLOAT ULength;               // +0x3a0
-    FLOAT VLength;               // +0x3a4
-    FLOAT prevUlength;           // +0x3a8
-    FLOAT prevVlength;           // +0x3ac
-    INT nbU;                     // +0x3b0
-    INT nbV;                     // +0x3b4
 };
 
 class UESBStripDoor {

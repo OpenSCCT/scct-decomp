@@ -13,25 +13,25 @@ void UNetConnection::UpdateNetSpeed()
     if (this == Driver->ServerConnection) {
         INT MinRate, MaxRate;
         if (_lan_mode == 1) {
-            MinRate = Driver->ClientLimits.LanMinRate;
-            MaxRate = Driver->ClientLimits.LanMaxRate;
+            MinRate = Driver->CONFClientLanMinNetSpeed;
+            MaxRate = Driver->CONFClientLanMaxNetSpeed;
         } else {
-            MinRate = Driver->ClientLimits.MinRate;
-            MaxRate = Driver->ClientLimits.MaxRate;
+            MinRate = Driver->CONFClientInternetMinNetSpeed;
+            MaxRate = Driver->CONFClientInternetMaxNetSpeed;
         }
         if (CurrentNetSpeed > MaxRate)
             CurrentNetSpeed = MaxRate;
         else if (CurrentNetSpeed < MinRate)
             CurrentNetSpeed = MinRate;
 
-        if (RoundTrip > Driver->ClientLimits.BadTrip)
+        if (BestLag > Driver->CONFClientMaxAllowedLag)
             CurrentNetSpeed = MinRate;
-        else if (RoundTrip > Driver->ClientLimits.GoodTrip) {
+        else if (BestLag > Driver->CONFClientLagToTakeAction) {
             if (CurrentNetSpeed > MinRate)
-                CurrentNetSpeed = (RoundTrip - Driver->ClientLimits.GoodTrip) * (MinRate - MaxRate)
-                    / (Driver->ClientLimits.BadTrip - Driver->ClientLimits.GoodTrip) + MaxRate;
+                CurrentNetSpeed = (BestLag - Driver->CONFClientLagToTakeAction) * (MinRate - MaxRate)
+                    / (Driver->CONFClientMaxAllowedLag - Driver->CONFClientLagToTakeAction) + MaxRate;
         } else if (CurrentNetSpeed < MaxRate)
-            CurrentNetSpeed += Driver->ClientLimits.Step;
+            CurrentNetSpeed += Driver->CONFClientNetSpeedStepUp;
 
         if (appSeconds() - Driver->PingResetTime < PING_SETTLE_SECONDS)
             CurrentNetSpeed = MaxRate;
@@ -39,48 +39,48 @@ void UNetConnection::UpdateNetSpeed()
         INT Step, MinRate, MaxRate;
         FLOAT GoodTrip, BadTrip;
         if (Actor && Actor->Level && Actor->Level->NetMode == NM_DedicatedServer) {
-            Step = Driver->DedicatedLimits.Step;
-            GoodTrip = Driver->DedicatedLimits.GoodTrip;
-            BadTrip = Driver->DedicatedLimits.BadTrip;
+            Step = Driver->CONFDedicatedServerNetSpeedStepUp;
+            GoodTrip = Driver->CONFDedicatedServerLagToTakeAction;
+            BadTrip = Driver->CONFDedicatedServerMaxAllowedLag;
             if (_lan_mode == 1) {
-                MinRate = Driver->DedicatedLimits.LanMinRate;
-                MaxRate = Driver->DedicatedLimits.LanMaxRate;
+                MinRate = Driver->CONFDedicatedServerLanMinNetSpeed;
+                MaxRate = Driver->CONFDedicatedServerLanMaxNetSpeed;
             } else {
-                MinRate = Driver->DedicatedLimits.MinRate;
-                MaxRate = Driver->DedicatedLimits.MaxRate;
+                MinRate = Driver->CONFDedicatedServerInternetMinNetSpeed;
+                MaxRate = Driver->CONFDedicatedServerInternetMaxNetSpeed;
             }
         } else {
-            Step = Driver->ListenLimits.Step;
-            GoodTrip = Driver->ListenLimits.GoodTrip;
-            BadTrip = Driver->ListenLimits.BadTrip;
+            Step = Driver->CONFListenServerNetSpeedStepUp;
+            GoodTrip = Driver->CONFListenServerLagToTakeAction;
+            BadTrip = Driver->CONFListenServerMaxAllowedLag;
             if (_lan_mode == 1) {
-                MinRate = Driver->ListenLimits.LanMinRate;
-                MaxRate = Driver->ListenLimits.LanMaxRate;
+                MinRate = Driver->CONFListenServerLanMinNetSpeed;
+                MaxRate = Driver->CONFListenServerLanMaxNetSpeed;
             } else {
-                MinRate = Driver->ListenLimits.MinRate;
-                MaxRate = Driver->ListenLimits.MaxRate;
+                MinRate = Driver->CONFListenServerInternetMinNetSpeed;
+                MaxRate = Driver->CONFListenServerInternetMaxNetSpeed;
             }
         }
-        if (Driver->MaxClientRate > MaxRate)
-            Driver->MaxClientRate = MaxRate;
-        else if (Driver->MaxClientRate < MinRate)
-            Driver->MaxClientRate = MinRate;
+        if (Driver->ClientRate > MaxRate)
+            Driver->ClientRate = MaxRate;
+        else if (Driver->ClientRate < MinRate)
+            Driver->ClientRate = MinRate;
 
         FLOAT WorstTrip = 0.f;
         for (INT i = 0; i < Driver->ClientConnections.Num(); i++) {
-            if (WorstTrip < Driver->ClientConnections(i)->RoundTrip)
-                WorstTrip = Driver->ClientConnections(i)->RoundTrip;
+            if (WorstTrip < Driver->ClientConnections(i)->BestLag)
+                WorstTrip = Driver->ClientConnections(i)->BestLag;
         }
         if (WorstTrip > BadTrip)
-            Driver->MaxClientRate = MinRate;
+            Driver->ClientRate = MinRate;
         else if (WorstTrip > GoodTrip) {
-            if (Driver->MaxClientRate > MinRate)
-                Driver->MaxClientRate = (WorstTrip - GoodTrip) * (MinRate - MaxRate)
+            if (Driver->ClientRate > MinRate)
+                Driver->ClientRate = (WorstTrip - GoodTrip) * (MinRate - MaxRate)
                     / (BadTrip - GoodTrip) + MaxRate;
-        } else if (Driver->ClientConnections.Num() > 0 && Driver->MaxClientRate < MaxRate)
-            Driver->MaxClientRate += Step / Driver->ClientConnections.Num();
+        } else if (Driver->ClientConnections.Num() > 0 && Driver->ClientRate < MaxRate)
+            Driver->ClientRate += Step / Driver->ClientConnections.Num();
 
         if (appSeconds() - Driver->PingResetTime < PING_SETTLE_SECONDS)
-            Driver->MaxClientRate = MaxRate;
+            Driver->ClientRate = MaxRate;
     }
 }

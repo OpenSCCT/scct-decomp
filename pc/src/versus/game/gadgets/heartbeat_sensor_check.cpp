@@ -10,6 +10,11 @@
 #include "../../core/output_device.h"
 #include "../../math/core_math.h"
 #include "../../core/containers.h"
+#include "gadgets.h"
+#include "../../actor/controller.h"
+#include "../pawn/spawns.h"
+#include "../../actor/actor.h"
+#include "../../script/frame.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -18,15 +23,6 @@ template <class T> inline T Square(const T A) { return A * A; }
 
 class UObject;
 class UStruct;
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-};
-
-class ASGadHeartBeatSensor;
 
 // The object whose rotation gives the sensor's facing; its class is not identified.
 struct UnkType_10abd0e0_View {
@@ -51,22 +47,7 @@ struct UnkType_10abd0e0_Actor {
 
 struct UnkType_10abd0e0_List {
     BYTE                             unk_0[0x5c];
-    TArray<UnkType_10abd0e0_Actor *> unk_5c;
-};
-
-class ASGadHeartBeatSensor {
-public:
-    BYTE                    unk_0[0x104];
-    UnkType_10abd0e0_Actor *unk_104;
-    BYTE                    unk_108[0x1a4 - 0x108];
-    UnkType_10abd0e0_List  *unk_1a4;
-    BYTE                    unk_1a8[0x35c - 0x1a8];
-    FLOAT                   fDetectionDistance;
-    FLOAT                   fDemiAngle;
-    BYTE                    fDateActivation[0x368 - 0x364];
-    INT                     StateOfDetect;
-
-    void execCheckForPawn(FFrame &Stack, void *const Result);
+    TArray<ASBasePawn *> unk_5c;
 };
 
 // Retail 0x140e00 (unit versus-vd-140e00), reproduced so the link gives it the retail register
@@ -90,18 +71,18 @@ void ASGadHeartBeatSensor::execCheckForPawn(FFrame &Stack, void *const Result)
 {
     Stack.Code++;
 
-    if (unk_104 && unk_104->unk_a90 == this && unk_104->unk_ab4) {
+    if (Owner && ((ASBasePawn *)Owner)->SelectedGadget == this && ((ASBasePawn *)Owner)->WeaponLoaded) {
         StateOfDetect = 0;
-        for (INT i = 0; i < unk_1a4->unk_5c.Num(); i++) {
-            UnkType_10abd0e0_Actor *Other = unk_1a4->unk_5c(i);
-            if (Other && Other != unk_104) {
-                if ((Other->unk_80 - unk_104->unk_80).SizeSquared() < Square(fDetectionDistance)
-                    && ((Other->unk_80 - unk_104->unk_80).SafeNormalInPlace()
-                        | unk_104->unk_38c->unk_e0.Vector()) > fDemiAngle) {
+        for (INT i = 0; i < ((UnkType_10abd0e0_List *)XLevel)->unk_5c.Num(); i++) {
+            ASBasePawn *Other = ((UnkType_10abd0e0_List *)XLevel)->unk_5c(i);
+            if (Other && Other != Owner) {
+                if ((Other->Location - Owner->Location).SizeSquared() < Square(fDetectionDistance)
+                    && ((Other->Location - Owner->Location).SafeNormalInPlace()
+                        | ((ASBasePawn *)Owner)->Controller->Rotation.Vector()) > fDemiAngle) {
                     StateOfDetect = 1;
-                    Other->unk_af4_1 = 1;
+                    Other->bDetectedByHBS = 1;
                 } else {
-                    Other->unk_af4_1 = 0;
+                    Other->bDetectedByHBS = 0;
                 }
             }
         }

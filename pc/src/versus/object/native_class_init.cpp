@@ -49,9 +49,9 @@ void UStruct::InitNative(ENativeConstructor, DWORD Size, FName InName, FName InP
     unk_50 = 0;
     Children = 0;
     unk_54 = 0;
+    RefLink = 0;
     PropertyLink = 0;
-    unk_5c = 0;
-    unk_60 = 0;
+    ConfigLink = 0;
     ConstructorLink = 0;
     PropertiesSize = Size;
 }

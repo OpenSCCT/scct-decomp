@@ -23,29 +23,24 @@
 #include "../../core/array_insert.h"
 #include "../../core/array_remove.h"
 #include "../../actor/actor_types.h"
+#include "../../engine/player.h"
 #include "../../materials/material.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
+#include "../../object/property_base.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl fabs(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
 #pragma intrinsic(sqrt, fabs, atan2)
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -57,69 +52,7 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 }
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0xac - 0x8c];
-    BYTE *Defaults;             // the default object of the class
-    BYTE  unk_b0[0x10c - 0xb0];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -231,12 +164,13 @@ class ULevel;
 class ULevelSummary;
 class UMesh;
 class UMeshInstance;
+#include "../../render/render_targets.h"
+
 class UModel;
 class UNetConnection;
 class UObjectPool;
 class UParticleEmitter;
 class UParticleMaterial;
-class UPlayer;
 class UPlayerInput;
 class USXBoxLiveRef;
 class USound;
@@ -1380,14 +1314,9 @@ public:
 
 class FRenderInterface;
 
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-    BYTE unk_4[0x5c - 0x4];
-};
-
 #include "../../canvas/canvas.h"
 #include "../../engine/interactions.h"
+#include "../../canvas/canvas_util.h"
 
 class UViewport;
 
@@ -1398,20 +1327,12 @@ public:
     TArray<UViewport *> Viewports;      // name invented
 };
 
-// Engine.Player
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-    UInteraction      *Console;
-    BYTE               unk_38[0x68 - 0x38];
-};
-
 class UViewport : public UPlayer {
 public:
     UCanvas          *Canvas;
     BYTE              unk_6c[0xe4 - 0x6c];
-    FRenderTarget     RenderTarget;
+    FViewportRenderTarget RenderTarget;
+    BYTE              unk_f4[0x140 - 0xf4];
     FRenderInterface *RenderInterface;
     BYTE              unk_144[0x14c - 0x144];
     UBOOL             Precaching;       // name invented
@@ -1455,18 +1376,6 @@ class FActorSceneNode : public FSceneNode {
 public:
     FActorSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget, AActor *InViewActor,
                     AActor *InCameraActor, FLOAT InFovAngle);
-};
-
-class FCanvasUtil {
-public:
-    virtual void VirtualSlot0();
-
-    BYTE    unk_4[0x14 - 0x4];
-    FMatrix CanvasToScreen;
-    BYTE    unk_54[0xa8 - 0x54];
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRenderInterface);
-    ~FCanvasUtil();
 };
 
 typedef char SizeOfASPlayerController[sizeof(ASPlayerController) == 0xc70 ? 1 : -1];

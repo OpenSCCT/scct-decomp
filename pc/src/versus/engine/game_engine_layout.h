@@ -19,12 +19,13 @@
 #include "../actor/actor_types.h"
 #include "interactions.h"
 #include "../sound/audio_subsystem.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../net/channels.h"
+#include "../net/net_driver.h"
+#include "../object/system_object.h"
 
 double __cdecl appSeconds();
 
-class UPlayer;
 class UViewport;
 class ULevel;
 class UEngine;
@@ -70,21 +71,6 @@ UBOOL __cdecl SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags,
 // The warning device is one.
 inline FFeedbackContext *SlowTasks() { return (FFeedbackContext *)GWarn; }
 
-// Machine facts; only the folder that saved games go to is used here.
-struct FPlatformInfo_46cc {
-    BYTE    unk_0[0x34];
-    FString SavePath;               // +0x34, name inferred from its use
-};
-
-extern FPlatformInfo_46cc *GPlatformInfo;
-
-// The class of an actor, as far as cleaning up calls it.
-class UActorClass : public UClass {
-public:
-    virtual void VirtualSlot28(); virtual void VirtualSlot29(); virtual void VirtualSlot30();
-    virtual void CleanupDestroyed(BYTE *Data);      // +0x7c
-};
-
 class AActor : public UObject {
 public:
     static UClass PrivateStaticClass;
@@ -102,7 +88,7 @@ public:
     BITFIELD unk_2f0_2 : 1;
     BITFIELD unk_2f0_3 : 29;
 
-    UActorClass *GetActorClass() const { return (UActorClass *)Class; }
+    UClass *GetActorClass() const { return Class; }
 };
 
 class AMover : public AActor {
@@ -173,78 +159,7 @@ public:
     AGameReplicationInfo   *GameReplicationInfo;    // +0x598
 };
 
-// Engine.Player: the owner of a player controller, a viewport or a connection.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    APlayerController *Actor;       // +0x30
-};
-
-class UNetDriver;
 class FNetworkNotify;               // who hears about new connections
-
-class UChannel : public UObject {
-public:
-    virtual void Init(); virtual void SetClosingFlag();
-    virtual void Close();           // +0x60
-};
-
-class UNetConnection : public UPlayer {
-public:
-    BYTE        unk_34[0x44 - 0x34];
-    INT         CurrentNetSpeed;    // +0x44, role inferred
-    BYTE        unk_48[0x68 - 0x48];
-    UNetDriver *Driver;             // +0x68
-    BYTE        unk_6c[0x1d0 - 0x6c];
-    FLOAT       RoundTrip;          // +0x1d0, role inferred
-    INT         unk_1d4;            // +0x1d4
-    INT         unk_1d8;            // +0x1d8
-    BYTE        unk_1dc[0x210 - 0x1dc];
-    INT         unk_210;            // +0x210
-
-    void UpdateNetSpeed();          // name invented, RVA 0x10eac0
-};
-
-// How the rate of a connection follows its round trips: it climbs by Step while they stay below
-// GoodTrip, falls from the maximum to the minimum up to BadTrip. Names invented.
-struct FNetSpeedLimits {
-    INT   Step;
-    INT   MinRate;
-    INT   MaxRate;
-    INT   LanMinRate;
-    INT   LanMaxRate;
-    FLOAT GoodTrip;
-    FLOAT BadTrip;
-};
-
-class UNetDriver : public UObject {
-public:
-    virtual void VirtualSlot22(); virtual void LowLevelDestroy(); virtual void LowLevelGetNetworkNumber();
-    virtual UBOOL InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &Error);     // +0x64
-    virtual UBOOL InitListen(FNetworkNotify *InNotify, FURL &URL, FString &Error);      // +0x68
-    virtual void TickFlush();
-    virtual void TickDispatch(FLOAT DeltaTime);     // +0x70
-    virtual void NotifyActorDestroyed(AActor *Actor);   // +0x74, name inferred
-
-    BYTE                     unk_28[0x4];
-    TArray<UNetConnection *> ClientConnections;     // +0x2c
-    UNetConnection          *ServerConnection;      // +0x38
-    FNetworkNotify          *Notify;                // +0x3c
-    BYTE                     unk_40[0x4c - 0x40];
-    FLOAT                    ConnectionTimeout;     // +0x4c, role inferred
-    FLOAT                    InitialConnectTimeout; // +0x50, role inferred
-    BYTE                     unk_54[0x90 - 0x54];
-    INT                      MaxClientRate;         // +0x90, role inferred
-    INT                      unk_94;                // +0x94
-    FNetSpeedLimits          ClientLimits;          // +0x98
-    FNetSpeedLimits          ListenLimits;          // +0xb4
-    FNetSpeedLimits          DedicatedLimits;       // +0xd0
-    BYTE                     unk_ec[0x4];
-    double                   PingResetTime;         // +0xf0, name invented
-    BYTE                     unk_f8[0x4];
-    UBOOL                    bLan;                  // +0xfc, name inferred
-
-    void ResetConnectionPing();
-};
 
 class ULevelBase : public UObject, public FExec {
 public:
@@ -282,7 +197,7 @@ public:
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
 
-    virtual void ReadInput(); virtual void VirtualSlot23(); virtual void RumblePadStart();
+    virtual void ReadInput(FLOAT DeltaSeconds); virtual void VirtualSlot23(); virtual void RumblePadStart();
     virtual void RumblePadStop(); virtual void RumblePadUpdate(); virtual void RumblePadTime();
     virtual void RumbleEnable(); virtual void RumblePadTest(); virtual void VirtualSlot30();
     virtual void VirtualSlot31(); virtual void GetLockedPad(); virtual void VirtualSlot33();
@@ -295,11 +210,6 @@ public:
     // Name inferred: takes the mouse from the desktop or gives it back.
     virtual void SetMouseCapture(UBOOL unk_1, UBOOL unk_2, UBOOL unk_3);    // +0xbc
 
-    BYTE        unk_34[0x38 - 0x34];
-    BITFIELD    unk_38_0 : 1;       // +0x38
-    BITFIELD    bShowMouse : 1;     // name inferred
-    BYTE        unk_3c[0x64 - 0x3c];
-    UObject    *Controller;         // +0x64: the menu controller of the viewport
     UCanvas    *Canvas;             // +0x68, type inferred
     BYTE        unk_6c[0x114 - 0x6c];
     INT         unk_114;            // +0x114

@@ -9,37 +9,26 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "actor.h"
+#include "../script/frame.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 // UE2 FStateFrame: probe mask lives at +0x1c.
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;
-};
 #pragma pack(pop)
 
 class UFunction;
 
-class AActor : public UObject
-{
-public:
-    void eventProbe13b(INT A);
-    void eventProbe144(INT A);
-};
-
 struct ProbeEvent_Parms
 {
-    INT A;
+    AActor *A;
 };
 
 // RVA 0x92dc0 (LTCG: this in ESI). Probe event for name index 0x13b (probe bit 15).
-__declspec(noinline) void AActor::eventProbe13b(INT A)
+__declspec(noinline) void AActor::eventBump(AActor *A)
 {
     if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 15)))
     {
@@ -50,11 +39,16 @@ __declspec(noinline) void AActor::eventProbe13b(INT A)
 }
 
 // RVA 0x92e70 (LTCG: this in ESI). Probe event for name index 0x144 (probe bit 24).
-__declspec(noinline) void AActor::eventProbe144(INT A)
+struct AActor_eventAnimEnd_Parms
+{
+    INT A;
+};
+
+__declspec(noinline) void AActor::eventAnimEnd(INT A)
 {
     if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 24)))
     {
-        ProbeEvent_Parms Parms;
+        AActor_eventAnimEnd_Parms Parms;
         Parms.A = A;
         ProcessEvent(FindFunctionChecked(NAME_AnimEnd), &Parms);
     }
@@ -95,7 +89,7 @@ UBOOL KeysDiffer_92f40(UnnamedKey_92f40 X, UnnamedKey_92f40 Y)
 
 // Scaffolding for the LTCG link, not part of the unit. __declspec(noinline)
 // above stands in for retail call sites the LTCG inliner declined.
-void Driver_92dc0(AActor *A, AActor *B, AActor *C, INT X) { A->eventProbe13b(X); B->eventProbe13b(X + 1); C->eventProbe13b(0); }
-void Driver_92e70(AActor *A, AActor *B, AActor *C, INT X) { A->eventProbe144(X); B->eventProbe144(X + 1); C->eventProbe144(0); }
+void Driver_92dc0(AActor *A, AActor *B, AActor *C, AActor *X) { A->eventBump(X); B->eventBump(X + 1); C->eventBump(0); }
+void Driver_92e70(AActor *A, AActor *B, AActor *C, INT X) { A->eventAnimEnd(X); B->eventAnimEnd(X + 1); C->eventAnimEnd(0); }
 UBOOL Driver_92e20(const FRotator *A, const FRotator *B, const FRotator *C, const FRotator *D) { return (*A != *B) + (*C != *D) + (*B != *C) + (*D != *A); }
 UBOOL Driver_92e40(const FVector *A, const FVector *B, const FVector *C, const FVector *D) { return (*A != *B) + (*C != *D) + (*B != *C) + (*D != *A); }

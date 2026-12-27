@@ -4,19 +4,8 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
-
-struct UClass
-{
-    char unk_0[0x10c];
-    DWORD Prime;        // 0x10c
-    DWORD PrimeProduct; // 0x110
-};
-
-struct AActor
-{
-    char unk_0[0x24];
-    UClass *Class; // 0x24
-};
+#include "../actor/actor.h"
+#include "../object/uclass.h"
 
 extern UClass *GPawnClass;
 extern UClass *GPlayerControllerClass;
@@ -29,8 +18,9 @@ extern UClass *GObjectiveClass;
 
 struct FActorList { AActor **Data; INT Num, Max; INT Add(INT Count, INT Size); };
 
-struct ULevel
+class ULevel
 {
+public:
     char unk_0[0x5c];
     FActorList Lists[8];
 

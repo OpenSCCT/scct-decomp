@@ -4,6 +4,7 @@
 #include "../lib/directx/dinput8_formats.h"
 #include "viewport_window.h"
 #include "../lib/crt/kept_text.h"
+#include "../object/system_object.h"
 
 #define BLIT_Fullscreen 0x0001
 #define BLIT_Temporary 0x0002
@@ -57,13 +58,6 @@ inline void DirectInputError(FString Text, LONG Result)
 
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
-// The console whose version of the game the program shows, after the member at 0x68.
-struct FPlatformInfo {
-    BYTE unk_0[0x68];
-    INT ShownPlatform;
-};
-
-extern FPlatformInfo *GPlatformInfo;
 enum { SHOWN_PSX2 = 1, SHOWN_XBOX = 2, SHOWN_PC = 3 };
 enum { WM_CHAR = 0x0102, WM_COMMAND = 0x0111 };
 
@@ -188,7 +182,7 @@ void UWindowsViewport::UpdateWindowFrame()
     TCHAR Version[80];
     appSprintf(WindowName, GameTitle);
     appSprintf(Version, EmptyVersion);
-    switch (GPlatformInfo->ShownPlatform) {
+    switch (GSys->Platform) {
     case SHOWN_PC:
         wcscat(WindowName, *FString::Printf(PCFormat, PCVersion));
         break;

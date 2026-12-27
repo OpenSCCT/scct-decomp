@@ -8,6 +8,9 @@
 
 #include "hud_layout.h"
 #include "../../materials/material.h"
+#include "../../materials/base_texture.h"
+#include "../../canvas/canvas_util.h"
+#include "../../engine/player.h"
 
 class FRenderInterface;
 class UModel;
@@ -28,21 +31,12 @@ public:
     FRotator Rotation;
 };
 
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-};
-
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-};
+#include "../../render/render_targets.h"
 
 class UViewport : public UPlayer {
 public:
-    BYTE          unk_34[0xe4 - 0x34];
-    FRenderTarget RenderTarget;
+    BYTE          unk_68[0xe4 - 0x68];
+    FViewportRenderTarget RenderTarget;
 };
 
 class FSceneNode {
@@ -81,14 +75,6 @@ class FActorSceneNode : public FSceneNode {
 public:
     FActorSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget, AActor *InViewActor,
                     AActor *InCameraActor, FLOAT InFovAngle);
-};
-
-class FCanvasUtil {
-public:
-    virtual void VirtualSlot0();
-
-    BYTE    unk_4[0x14 - 0x4];
-    FMatrix CanvasToScreen;
 };
 
 // SBase.SFlag and SBase.SFlagDropZone; no member of theirs is used here.

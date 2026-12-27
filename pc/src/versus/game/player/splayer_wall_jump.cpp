@@ -1,5 +1,6 @@
 // splayer_wall_jump.cpp -- where a jump up between two walls leads
 #include "splayer_wall_jump_layout.h"
+#include "../../object/uclass_defaults.h"
 
 enum { TRACE_Wall = 0x1084 };      // the flags of the traces, name invented
 

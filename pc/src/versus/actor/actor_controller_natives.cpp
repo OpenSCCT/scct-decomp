@@ -11,138 +11,22 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "pawn.h"
+#include "controller.h"
+#include "info.h"
+#include "../script/frame.h"
 
 class __single_inheritance UObject;
 class UStruct;
-struct FFrame;
 
 FLOAT appSqrt(FLOAT F);
 
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_FLOAT(Var) FLOAT Var = 0.0f; Stack.Step(Stack.Object, &Var)
 #define P_GET_VECTOR(Var) FVector Var; Stack.Step(Stack.Object, &Var)
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
 
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x80 - 0x28];
-    FVector Location;
-    BYTE unk_8c[0x1a0 - 0x8c];
-    class ALevelInfo *Level;
-    class ULevel *XLevel;
-    BYTE unk_1a8[0x268 - 0x1a8];
-    FLOAT CollisionRadius;
-    FLOAT CollisionHeight;
-    UBOOL IsA(class UClass *SomeBase) const;
-
-    // Virtual slots 1-78 are not used here; GetViewTarget is vtable +0x13c.
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
-    virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
-    virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
-    virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
-    virtual void VirtualSlot77();
-    virtual void VirtualSlot78();
-    virtual AActor *GetViewTarget();
-
-    FVector SuggestFallVelocity(const FVector &Dest, const FVector &Start, FLOAT XYSpeed,
-                                FLOAT BaseZ, FLOAT JumpZ, FLOAT MaxXYSpeed);
-    void execSuggestFallVelocity(FFrame &Stack, RESULT_DECL);
-};
-
 class ULevel;
-class ALevelInfo;
-class APawn : public AActor
-{
-public:
-    BYTE PPad[0x3f4 - 0x270];
-    FLOAT EyeHeight;
-};
-class AController : public AActor
-{
-public:
-    BYTE CPad[0x2fc - 0x270];
-    APawn *Pawn;
-    BYTE CPad3[0x310 - 0x300];
-    DWORD Flags;
-    BYTE CPad4[0x350 - 0x314];
-    APawn *Enemy;
-    BYTE CPad5[0x358 - 0x354];
-    FVector LastSeenPos;
-    FVector LastSeeingPos;
-    FLOAT LastSeenTime;
-
-    UBOOL LineOfSightTo(AActor *Other, INT bUseLOSFlag);
-    void execLineOfSightTo(FFrame &Stack, RESULT_DECL);
-};
 
 void AActor::execSuggestFallVelocity(FFrame &Stack, RESULT_DECL)
 {
@@ -197,12 +81,6 @@ public:
     void SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVector &End,
                          const FVector &Start, DWORD TraceFlags, DWORD Extra);
 };
-class ALevelInfo
-{
-public:
-    BYTE unk_0[0x3b0];
-    FLOAT TimeSeconds;
-};
 extern DWORD GTraceExtra;
 extern class UClass *PlayerClass;
 
@@ -213,7 +91,7 @@ UBOOL AController::LineOfSightTo(AActor *Other, INT bUseLOSFlag)
     AActor *ViewTarg = GetViewTarget();
     FVector ViewPoint = ViewTarg->Location;
     if (ViewTarg == Pawn)
-        ViewPoint.Z += Pawn->EyeHeight;
+        ViewPoint.Z += Pawn->BaseEyeHeight;
     FCheckResult Hit(1.f, 0);
     FLOAT DistSq;
     const FVector &OtherLoc = Other->Location;
@@ -222,7 +100,7 @@ UBOOL AController::LineOfSightTo(AActor *Other, INT bUseLOSFlag)
         XLevel->SingleLineCheck(Hit, this, OtherLoc, ViewPoint, 0x286, GTraceExtra);
         if (Hit.Actor && Hit.Actor != Other)
         {
-            FVector Head(Enemy->Location.X, Enemy->Location.Y, Enemy->Location.Z + Enemy->EyeHeight);
+            FVector Head(Enemy->Location.X, Enemy->Location.Y, Enemy->Location.Z + Enemy->BaseEyeHeight);
             XLevel->SingleLineCheck(Hit, this, Head, ViewPoint, 0x286, GTraceExtra);
         }
         if (!Hit.Actor || Hit.Actor == Other)
@@ -230,7 +108,7 @@ UBOOL AController::LineOfSightTo(AActor *Other, INT bUseLOSFlag)
             LastSeenTime = Level->TimeSeconds;
             LastSeeingPos = GetViewTarget()->Location;
             LastSeenPos = Enemy->Location;
-            Flags |= 0x100;
+            bEnemyInfoValid = 1;
             return 1;
         }
         FVector D = OtherLoc - ViewTarg->Location;
@@ -247,16 +125,16 @@ UBOOL AController::LineOfSightTo(AActor *Other, INT bUseLOSFlag)
         DistSq = D.SizeSquared();
         if (DistSq > 64000000.f)
             return 0;
-        if ((!(Flags & 1) || !Other->IsA(PlayerClass)) && DistSq > 4000000.f)
+        if ((!bIsPlayer || !Other->IsA(PlayerClass)) && DistSq > 4000000.f)
             return 0;
-        if (!bUseLOSFlag || !(Flags & 4))
+        if (!bUseLOSFlag || !bLOSflag)
         {
             FVector Head(OtherLoc.X, OtherLoc.Y, OtherLoc.Z + Other->CollisionHeight * 0.8f);
             XLevel->SingleLineCheck(Hit, this, Head, ViewPoint, 0x286, GTraceExtra);
             if (!Hit.Actor || Hit.Actor == Other)
                 return 1;
         }
-        if (bUseLOSFlag && !(Flags & 4))
+        if (bUseLOSFlag && !bLOSflag)
             return 0;
         if (Other->CollisionRadius * Other->CollisionRadius / DistSq < 0.00015f)
             return 0;

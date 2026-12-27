@@ -6,6 +6,8 @@
 #include "../engine/engine_globals.h"
 #include "../object/subsystem.h"
 #include "../input/input.h"
+#include "../net/channels.h"
+#include "../net/net_driver.h"
 
 // The Core registrar initializes all 256 entries before Engine selects the first key.
 BYTE GByteTable_10c814d8[256];
@@ -31,7 +33,6 @@ DECLARE_ENGINE_CLASS(AActor, UObject, 0x260);
 DECLARE_ENGINE_CLASS(UAnimNotify, UObject, 0x7dd);
 DECLARE_ENGINE_CLASS(UAnimation, UObject, 0x26886);
 DECLARE_ENGINE_CLASS(UCanvas, UObject, 0xcd);
-DECLARE_ABSTRACT_ENGINE_CLASS(UChannel, UObject, 0x268a9);
 DECLARE_ENGINE_CLASS(UCheatManager, UObject, 0x471);
 class UClient : public UObject {
 public:
@@ -53,7 +54,6 @@ DECLARE_ENGINE_CLASS(UPalette, UObject, 0x2687a);
 DECLARE_ENGINE_CLASS(UParticleEmitter, UObject, 0x7da);
 DECLARE_ABSTRACT_ENGINE_CLASS(UPendingLevel, UObject, 0x26892);
 DECLARE_ENGINE_CLASS(UPersistentData, UObject, 0xcb45e);
-DECLARE_ABSTRACT_ENGINE_CLASS(UPlayer, UObject, 0x2682d);
 DECLARE_ENGINE_CLASS(UPlayerInput, UObject, 0xa3);
 DECLARE_ENGINE_CLASS(UPolys, UObject, 0x2689b);
 DECLARE_ENGINE_CLASS(UPrimitive, UObject, 0x26857);
@@ -87,11 +87,6 @@ DECLARE_ENGINE_CLASS(ASImpactManager, AActor, 0xcec75);
 DECLARE_ENGINE_CLASS(ASLogManager, AActor, 0x7ea);
 DECLARE_ENGINE_CLASS(AStaticMeshActor, AActor, 0x7ec);
 DECLARE_ENGINE_CLASS(ATriggers, AActor, 0x482);
-class UActorChannel : public UChannel {
-public:
-    NATIVE_CLASS_MEMBERS(0x2a9ed);
-    void StaticConstructor();
-};
 DECLARE_ENGINE_CLASS(UAnimNotify_DestroyEffect, UAnimNotify, 0x7e0);
 DECLARE_ENGINE_CLASS(UAnimNotify_Effect, UAnimNotify, 0x7df);
 DECLARE_ENGINE_CLASS(UAnimNotify_Script, UAnimNotify, 0x7e3);
@@ -101,11 +96,6 @@ DECLARE_ENGINE_CLASS(UAnimNotify_StopSound, UAnimNotify, 0x7e2);
 DECLARE_ABSTRACT_ENGINE_CLASS(UAudioSubsystem, USubsystem, 0x26853);
 DECLARE_ENGINE_CLASS(UBeamEmitter, UParticleEmitter, 0x477);
 DECLARE_ENGINE_CLASS(UCombiner, UMaterial, 0x45f);
-class UControlChannel : public UChannel {
-public:
-    NATIVE_CLASS_MEMBERS(0x2a9ef);
-    void StaticConstructor();
-};
 DECLARE_ENGINE_CLASS(UConvexVolume, UPrimitive, 0x268a7);
 DECLARE_ENGINE_CLASS(UEMFChannelTextures, UMaterial, 0x44b);
 DECLARE_ENGINE_CLASS(UERainPrimitive, UPrimitive, 0x447);
@@ -123,12 +113,6 @@ DECLARE_ENGINE_CLASS(UMeshEmitter, UParticleEmitter, 0x448);
 DECLARE_ENGINE_CLASS(UMeshInstance, UPrimitive, 0x26873);
 DECLARE_ENGINE_CLASS(UModel, UPrimitive, 0x26895);
 DECLARE_ENGINE_CLASS(UModifier, UMaterial, 0x44a);
-DECLARE_ABSTRACT_ENGINE_CLASS(UNetConnection, UPlayer, 0x26870);
-class UNetDriver : public USubsystem {
-public:
-    NATIVE_CLASS_MEMBERS(0x2685d);
-    void StaticConstructor();
-};
 DECLARE_ENGINE_CLASS(UNetPendingLevel, UPendingLevel, 0x2a9e5);
 DECLARE_ENGINE_CLASS(UPackageMapLevel, UPackageMap, 0x2a9e6);
 DECLARE_ENGINE_CLASS(UProjectorPrimitive, UPrimitive, 0x2a9e4);
@@ -233,11 +217,15 @@ DECLARE_ENGINE_CLASS(UTexPannerTriggered, UTexPanner, 0x45b);
 #undef DECLARE_ENGINE_CLASS
 #undef NATIVE_CLASS_MEMBERS
 
-#define REGISTER_WITH_CONSTRUCTOR(type, size, flags, base, within, package, staticOwner, constructor) \
+#define REGISTER_NAMED_CLASS(type, name, size, flags, base, within, package, staticOwner, constructor) \
     type::PrivateStaticClass.InitNative(EC_NativeConstructor, size, flags, \
         &base::PrivateStaticClass, &within::PrivateStaticClass, FGuid(0, 0, 0, 0), \
-        (EName)type::NativeNameIndex, package, type::StaticConfigName(), NativeClassObjectFlags, \
+        name, package, type::StaticConfigName(), NativeClassObjectFlags, \
         constructor, (StaticConstructorType)&staticOwner::StaticConstructor)
+
+#define REGISTER_WITH_CONSTRUCTOR(type, size, flags, base, within, package, staticOwner, constructor) \
+    REGISTER_NAMED_CLASS(type, (EName)type::NativeNameIndex, size, flags, base, within, package, \
+        staticOwner, constructor)
 
 #define REGISTER_ENGINE_CLASS(type, size, flags, base, within, package, staticOwner) \
     REGISTER_WITH_CONSTRUCTOR(type, size, flags, base, within, package, staticOwner, type::InternalConstructor)
@@ -296,10 +284,14 @@ void RegisterEngineClasses()
     REGISTER_ABSTRACT_ENGINE_CLASS(UViewport, 0x190, 0x9, UPlayer, UClient, Package, UObject);
     REGISTER_ABSTRACT_ENGINE_CLASS(UClient, 0xa8, 0x5, UObject, UObject, Package, UClient);
     REGISTER_ENGINE_CLASS(UCanvas, 0x80, 0x8, UObject, UObject, Package, UObject);
-    REGISTER_ABSTRACT_ENGINE_CLASS(UChannel, 0x58, 0x9, UObject, UObject, Package, UObject);
-    REGISTER_ENGINE_CLASS(UControlChannel, 0x5c, 0x8, UChannel, UObject, Package, UControlChannel);
-    REGISTER_ENGINE_CLASS(UActorChannel, 0xa4, 0x8, UChannel, UObject, Package, UActorChannel);
-    REGISTER_ABSTRACT_ENGINE_CLASS(UNetConnection, 0x49e0, 0xd, UPlayer, UObject, Package, UObject);
+    REGISTER_NAMED_CLASS(UChannel, NAME_Channel, 0x58, 0x9, UObject, UObject, Package, UObject,
+        place_UObject);
+    REGISTER_NAMED_CLASS(UControlChannel, NAME_ControlChannel, 0x5c, 0x8, UChannel, UObject, Package,
+        UControlChannel, UControlChannel::InternalConstructor);
+    REGISTER_NAMED_CLASS(UActorChannel, NAME_ActorChannel, 0xa4, 0x8, UChannel, UObject, Package,
+        UActorChannel, UActorChannel::InternalConstructor);
+    REGISTER_NAMED_CLASS(UNetConnection, NAME_NetConnection, 0x49e0, 0xd, UPlayer, UObject, Package,
+        UObject, place_UObject);
     REGISTER_ENGINE_CLASS(UCheatManager, 0x28, 0x0, UObject, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UPlayerInput, 0x7c, 0xc, UObject, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UConvexVolume, 0x80, 0x0, UPrimitive, UObject, Package, UObject);
@@ -366,14 +358,16 @@ void RegisterEngineClasses()
     REGISTER_ENGINE_CLASS(AMover, 0x4e8, 0x800, AActor, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(AMoverRotating, 0x500, 0x800, AMover, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UPackageMapLevel, 0x74, 0x8, UPackageMap, UObject, Package, UObject);
-    REGISTER_ABSTRACT_ENGINE_CLASS(UNetDriver, 0x51c, 0xd, USubsystem, UObject, Package, UNetDriver);
+    REGISTER_NAMED_CLASS(UNetDriver, NAME_NetDriver, 0x51c, 0xd, USubsystem, UObject, Package,
+        UNetDriver, place_UObject);
     REGISTER_ENGINE_CLASS(UParticleEmitter, 0x3e8, 0x0, UObject, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(AEmitter, 0x364, 0x0, AActor, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UParticleMaterial, 0x2dc, 0x0, URenderedMaterial, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(APawn, 0x4b0, 0x804, AActor, UObject, Package, UObject);
     REGISTER_ABSTRACT_ENGINE_CLASS(UPendingLevel, 0x154, 0x1, UObject, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UNetPendingLevel, 0x154, 0x8, UPendingLevel, UObject, Package, UObject);
-    REGISTER_ABSTRACT_ENGINE_CLASS(UPlayer, 0x68, 0xd, UObject, UObject, Package, UObject);
+    REGISTER_NAMED_CLASS(UPlayer, NAME_Player, 0x68, 0xd, UObject, UObject, Package, UObject,
+        place_UObject);
     REGISTER_ENGINE_CLASS(UPrimitive, 0x50, 0x0, UObject, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(UProjectorPrimitive, 0x50, 0x0, UPrimitive, UObject, Package, UObject);
     REGISTER_ENGINE_CLASS(AProjector, 0x47c, 0x800, AActor, UObject, Package, UObject);

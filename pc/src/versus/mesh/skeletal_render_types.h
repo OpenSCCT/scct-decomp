@@ -16,9 +16,10 @@
 #include "../core/array_destroy.h"
 #include "../math/core_math.h"
 #include "../materials/material.h"
+#include "../render/raw_streams.h"
+#include "../object/uclass.h"
 
 typedef __int64 SQWORD;
-typedef unsigned __int64 QWORD;
 
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
@@ -27,63 +28,17 @@ template <class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
 
 template<class T> inline void TArray<T>::Remove(INT Index, INT Count) { FArray::Remove(Index, Count, sizeof(T)); }
 
-class UClass;
-
-// A class is identified by a prime. Its product covers the primes of its super classes.
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x10c - 0x28];
-    DWORD ClassPrime;                                       // 0x10c
-    DWORD ClassProduct;                                     // 0x110
-};
-
 inline UBOOL UObject::IsKindOfClass(UClass *SomeBase) const
 {
     if (!SomeBase || Class == SomeBase)
         return 1;
-    return Class->ClassProduct % SomeBase->ClassPrime == 0;
+    return Class->PrimeProduct % SomeBase->Prime == 0;
 }
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-};
 
 // A dynamic vertex buffer that streams share from frame to frame.
 #pragma pack(push, 4)
-class FVertexPool : public FVertexStream {
-public:
-    QWORD CacheId;                                          // 0x04
-    INT Size;                                               // 0x0c
-    INT Revision;                                           // 0x10
-    INT NumStreams;                                         // 0x14
-    FVertexStream *Stream;                                  // 0x18
-    FVertexPool *NextPool;                                  // 0x1c
-    INT UnusedFrames;                                       // 0x20
-
-    void SetStream(FVertexStream *InStream)
-    {
-        if (Stream != InStream) {
-            Stream = InStream;
-            if (InStream)
-                Revision = ++NumStreams;
-        }
-        UnusedFrames = 500;
-    }
-};
 #pragma pack(pop)
 FVertexPool *GetVertexPool(FVertexStream *Stream);          // 0x146750
-
-class FIndexBuffer {
-public:
-    virtual void VirtualSlot0();
-
-    BYTE unk_4[0x18 - 0x4];
-    INT Revision;                                           // 0x18
-};
 
 class FRenderInterface;
 class FLevelSceneNode;
@@ -157,6 +112,7 @@ public:
 // FAKEMATCH: the original has callers this link lacks, so Render (0x9e510) stays a call there.
 #define Render __declspec(noinline) Render
 #include "../render/projector_render_info.h"
+#include "../materials/base_texture.h"
 #undef Render
 
 class ALevelInfo;
@@ -281,18 +237,6 @@ public:
     APlayerController *Actor;                               // 0x30
 };
 
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual INT GetWidth();                                 // +0x1c
-};
-
 class FSceneNode {
 public:
     virtual void VirtualSlot0();
@@ -337,15 +281,29 @@ struct FMeshMaterial {
     INT TextureIndex;
 };
 
+// The vertices of a level of detail that follow one bone each. The name is invented.
+class FRigidVertexStream : public FVertexStream {
+public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
+};
+
 // One level of detail: 0x110 bytes.
 struct FStaticLODModel {
     BYTE unk_0[0x18];
     INT NumVertices;                                        // 0x18
     TArray<FSkelMeshSection> SmoothSections;                // 0x1c
     TArray<FSkelMeshSection> RigidSections;                 // 0x28
-    FIndexBuffer SmoothIndexBuffer;                         // 0x34
-    FIndexBuffer RigidIndexBuffer;                          // 0x50
-    FVertexStream RigidVertices;                            // 0x6c
+    FRawIndexBuffer SmoothIndexBuffer;                      // 0x34
+    FRawIndexBuffer RigidIndexBuffer;                       // 0x50
+    FRigidVertexStream RigidVertices;                       // 0x6c
     BYTE unk_70[0xf8 - 0x70];
     FLOAT DisplayFactor;                                    // 0xf8
     FLOAT Hysteresis;                                       // 0xfc
@@ -431,6 +389,15 @@ class USkeletalMeshInstance;
 // Hands the skinned vertices of an instance to the renderer.
 class FSkinVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     INT unk_4;
     USkeletalMeshInstance *Instance;                        // 0x08
     BYTE unk_c[0x1c - 0xc];

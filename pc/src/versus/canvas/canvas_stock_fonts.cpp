@@ -3,6 +3,8 @@
 #include "../math/core_math.h"
 #include "../core/name.h"
 #include "font.h"
+#include "../materials/base_texture.h"
+#include "canvas_util.h"
 
 // The names the engine package registers. The values are retail's; the names follow their use.
 #define ANY_PACKAGE ((UObject *)-1)
@@ -13,26 +15,16 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
 
-class FRenderTarget {
-public:
-    virtual unsigned __int64 GetCacheId();
-};
-
 class FRenderInterface;
+
+#include "../render/render_targets.h"
 
 class UViewport : public UObject {
 public:
     BYTE unk_28[0xe4 - 0x28];
-    FRenderTarget RenderTarget;
-    BYTE unk_e8[0x140 - 0xe8];
+    FViewportRenderTarget RenderTarget;
+    BYTE unk_f4[0x140 - 0xf4];
     FRenderInterface *RI;
-};
-
-class FCanvasUtil {
-public:
-    BYTE unk_0[0xa8];
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI);
 };
 
 #include "canvas.h"

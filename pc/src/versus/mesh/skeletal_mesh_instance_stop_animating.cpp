@@ -4,19 +4,7 @@
 #include "../script/script_frame.h"
 #include "skeletal_animation_instance.h"
 #include "../object/field.h"
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-};
-class UState : public UStruct {
-public:
-    BYTE unk_68[0x88 - 0x68];
-};
-class UClass : public UState {
-public:
-    BYTE unk_88[0x114 - 0x88];
-};
+#include "../object/uclass.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

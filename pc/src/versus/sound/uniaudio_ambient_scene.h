@@ -24,6 +24,9 @@
 #include "../lib/directx/directsound_3d.h"
 #include "audio_subsystem.h"
 #include "sound.h"
+#include "../object/uclass.h"
+#include "../core/simple_array_remove.h"
+#include "../core/simple_array_add.h"
 
 extern "C" double sqrt(double X);
 
@@ -62,76 +65,6 @@ class FSceneNode;
 struct FListenerProperties;
 
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
-
-// An array without a capacity field; FSArray is the name its allocation tag gives.
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    FSArray() : Data(0), ArrayNum(0) {}
-    ~FSArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize)      // RVA 0x11aa0
-    {
-        if (Count) {
-            memmove((BYTE *)Data + Index * ElementSize,
-                    (BYTE *)Data + (Index + Count) * ElementSize,
-                    (ArrayNum - (Index + Count)) * ElementSize);
-            ArrayNum -= Count;
-            if (ArrayNum == 0) {
-                GMalloc->Free(Data);
-                Data = 0;
-            } else {
-                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-            }
-        }
-    }
-    INT Add(INT Count, INT ElementSize)                     // RVA 0x3b5e0
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (!Data)
-            Data = ArrayNum * ElementSize > 0
-                ? GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add") : 0;
-        else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-        return Index;
-    }
-    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-    }
-};
-
-template<class T> class TSArray : public FSArray {
-public:
-    TSArray() {}
-    ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index, INT Count = 1) { FSArray::Remove(Index, Count, sizeof(T)); }
-};
-
-// A class: the test for a base class divides the product of the bases' prime numbers.
-class UClass : public UObject {
-public:
-    BYTE  unk_28[0xe4];
-    DWORD Prime;                        // +0x10c, invented name
-    DWORD PrimeProduct;                 // +0x110, invented name
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

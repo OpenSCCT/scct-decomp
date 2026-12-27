@@ -17,15 +17,12 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
+#include "../object/uclass.h"
 
-class UClass;
 class UFunction;
 class USound;
 class UPrimitive;
 class UMaterial;
-
-class UClass : public UField {
-};
 
 struct FCheckResult;
 
@@ -228,6 +225,7 @@ public:
 
 #include "../ubi/stacked_message.h"
 #include "../engine/interactions.h"
+#include "../engine/player.h"
 
 class ASHud : public AHUD {
 public:
@@ -258,13 +256,6 @@ enum EMouseWheelKey {
 };
 
 class APlayerController;
-
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    APlayerController *Actor;
-    BYTE unk_34[0x64 - 0x34];
-    UBaseGUIController *GUIController;
-};
 
 class AController : public AActor {
 public:
@@ -394,13 +385,7 @@ public:
 };
 
 #include "../game/mission/player_profile_class.h"
-
-// SBase.SPersistentData
-class USPersistentData : public UObject {
-public:
-    BYTE unk_28[0x7c - 0x28];
-    USPlayerProfile *PlayerProfile;
-};
+#include "../game/mission/spersistent_data.h"
 
 APlayerController *GetMgmPlayerController();
 USPersistentData *GetMgmPersistentData();

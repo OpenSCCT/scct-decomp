@@ -1,3 +1,5 @@
+// global_math_sincos.cpp -- FGlobalMath::SinCos
+
 #include "core_math_functions.h"
 
 #include "../build.h"

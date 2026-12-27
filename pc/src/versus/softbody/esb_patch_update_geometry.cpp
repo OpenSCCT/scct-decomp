@@ -5,6 +5,7 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
 #include "../math/core_math.h"
+#include "soft_body_actors.h"
 
 // FAKEMATCH: the original indexes the arrays themselves. The bytes need one more inline call between
 // the source and the element here.
@@ -20,18 +21,6 @@ inline FVector FVector::SafeNormal() const
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector((X * Scale), (Y * Scale), (Z * Scale));
 }
-
-struct FESBParticle {            // 0x48 bytes
-    BYTE bFixed : 1;             // +0x00
-    FVector Location;            // +0x04
-    FVector OldLocation;         // +0x10
-    FVector Acceleration;        // +0x1c
-    FVector ConstantForce;       // +0x28
-    FVector Force;               // +0x34
-    FLOAT U, V;                  // +0x40
-
-    const FVector &GetLocation() const { return Location; }
-};
 
 struct FESBVertex {              // 0x20 bytes
     FVector Position;            // +0x00
@@ -55,19 +44,6 @@ public:
     TArray<_WORD> Indices;       // +0x04
     BYTE unk_10[8];
     INT Revision;                // +0x18
-};
-
-// SoftBody.ESBPatchActor; the members have their script names.
-class AESBPatchActor {
-public:
-    BYTE unk_000[0x268];
-    FLOAT CollisionRadius;       // +0x268
-    FLOAT CollisionHeight;       // +0x26c
-    BYTE unk_270[0x398 - 0x270];
-    FLOAT scaleU, scaleV;        // +0x398
-    FLOAT ULength, VLength;      // +0x3a0
-    BYTE unk_3a8[0x3b0 - 0x3a8];
-    INT nbU, nbV;                // +0x3b0
 };
 
 class UESBPatch {

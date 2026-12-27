@@ -8,48 +8,18 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
+#include "pawn.h"
+#include "controller.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 #define DECLARE_NATIVE(Name) void Name(struct FFrame &Stack, RESULT_DECL);
 
 struct FGuid;
-class UClass;
-class UStruct;
 class UProperty;
 class UMaterial;
 class UPrimitive;
 class ULevel;
-class AActor;
-class APawn;
-class AController;
-
-class UStruct : public UField {
-public:
-    virtual ~UStruct();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-
-    BYTE unk_30[0x38];
-};
-
-class UState : public UStruct {
-public:
-    virtual ~UState();
-
-    BYTE unk_68[0x20];
-};
-
-class UClass : public UState {
-public:
-    virtual ~UClass();
-
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -58,22 +28,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
             return 1;
     return SomeBase == 0;
 }
-
-typedef void (UObject::*Native)(struct FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_UBOOL(Var) DWORD Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_UBOOL_OPTX(Var, Def) DWORD Var = Def; Stack.Step(Stack.Object, &Var)
@@ -134,44 +88,6 @@ public:
                        const FRotator &Rotation, AActor *Template, UBOOL bNoCollisionFail,
                        UBOOL bRemoteOwned, AActor *Owner, APawn *Instigator);
     UBOOL DestroyActor(AActor *Actor, UBOOL bNetForce = 0);
-};
-
-class AActor : public UObject {
-public:
-    BYTE     unk_28[0x58];
-    FVector  Location;
-    BYTE     unk_8c[0x54];
-    FRotator Rotation;
-    BYTE     unk_ec[0xa8];
-    APawn   *Instigator;
-    BYTE     unk_198[0xc];
-    ULevel  *XLevel;
-    BYTE     unk_1a8[0x114];
-    FName    Tag;
-    BYTE     unk_2c0[0x30];
-    BITFIELD unk_2f0_0 : 12;
-    BITFIELD bCollideActors : 1;
-    BITFIELD unk_2f0_13 : 19;
-    BYTE     unk_2f4[0x4];
-
-    ULevel *GetLevel() const { return XLevel; }
-
-    DECLARE_NATIVE(execTrace)
-    DECLARE_NATIVE(execFastTrace)
-    DECLARE_NATIVE(execSpawn)
-    DECLARE_NATIVE(execDestroy)
-};
-
-class APawn : public AActor {
-};
-
-class AController : public AActor {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE   unk_2f8[0x4];
-    APawn *Pawn;
 };
 
 // AActor::execTrace (RVA 0x127450)

@@ -3,6 +3,7 @@
 // The original file is DS\DSAudioVoice.cpp by its trace string. It was compiled without
 // optimisation.
 #include "ds_audio_voice.h"
+#include "../actor/controller.h"
 #include "../core/core_globals.h"
 #include "../lib/directx/directsound_guids.h"
 #include "../lib/speex/modes.h"
@@ -24,46 +25,20 @@ public:
     DOUBLE TimeSeconds;
 };
 
-// guess: an actor. Only the virtual function in slot 79 and the level are read here.
-class AActor {
-public:
-    ULevel *GetLevel();
-};
-
-class APlayerController;
-
-// The player controller. The event is the script function ServerChangeVoiceChatter.
-class UnkType_10b0b070 {
-public:
-#define SLOTS_10(n) virtual void Unk_##n##0(); virtual void Unk_##n##1(); \
-    virtual void Unk_##n##2(); virtual void Unk_##n##3(); virtual void Unk_##n##4(); \
-    virtual void Unk_##n##5(); virtual void Unk_##n##6(); virtual void Unk_##n##7(); \
-    virtual void Unk_##n##8(); virtual void Unk_##n##9();
-    SLOTS_10(0) SLOTS_10(1) SLOTS_10(2) SLOTS_10(3)
-    SLOTS_10(4) SLOTS_10(5) SLOTS_10(6)
-    virtual void Unk_70();
-    virtual void Unk_71();
-    virtual void Unk_72();
-    virtual void Unk_73();
-    virtual void Unk_74();
-    virtual void Unk_75();
-    virtual void Unk_76();
-    virtual void Unk_77();
-    virtual void Unk_78();
-    virtual AActor *UnkSlot79();        // +0x13c
-    void eventServerChangeVoiceChatter(APlayerController *Player, UBOOL Add);
-};
-
 // The local player.
 class UnkPlayer {
 public:
-    BYTE              unk_0[0x30];
-    UnkType_10b0b070 *Actor;
+    BYTE               unk_0[0x30];
+    APlayerController *Actor;
 };
 
 // The engine. Slot 49 returns the local player.
 class UnkEngine {
 public:
+#define SLOTS_10(n) virtual void Unk_##n##0(); virtual void Unk_##n##1(); \
+    virtual void Unk_##n##2(); virtual void Unk_##n##3(); virtual void Unk_##n##4(); \
+    virtual void Unk_##n##5(); virtual void Unk_##n##6(); virtual void Unk_##n##7(); \
+    virtual void Unk_##n##8(); virtual void Unk_##n##9();
     SLOTS_10(0) SLOTS_10(1) SLOTS_10(2) SLOTS_10(3)
     virtual void Unk_40();
     virtual void Unk_41();
@@ -74,7 +49,7 @@ public:
     virtual void Unk_46();
     virtual void Unk_47();
     virtual void Unk_48();
-    virtual UnkPlayer *UnkSlot49();     // +0xc4
+    virtual UnkPlayer *GetViewport();     // +0xc4
 };
 
 extern UnkEngine *GVoiceEngine;
@@ -470,13 +445,13 @@ void FVoiceChat::OpenDevice()
             if (Open() == 0) {
                 DeviceFlags |= 1;
                 LogVoiceEvent();
-                GVoiceEngine->UnkSlot49()->Actor->eventServerChangeVoiceChatter(
-                    (APlayerController *)GVoiceEngine->UnkSlot49()->Actor, 1);
+                GVoiceEngine->GetViewport()->Actor->eventServerChangeVoiceChatter(
+                    GVoiceEngine->GetViewport()->Actor, 1);
             }
         } else {
             LogVoiceEvent();
-            GVoiceEngine->UnkSlot49()->Actor->eventServerChangeVoiceChatter(
-                (APlayerController *)GVoiceEngine->UnkSlot49()->Actor, 0);
+            GVoiceEngine->GetViewport()->Actor->eventServerChangeVoiceChatter(
+                GVoiceEngine->GetViewport()->Actor, 0);
         }
     }
 }
@@ -492,9 +467,9 @@ void FVoiceChat::Start()
         return;
     bStarted = 1;
     if (GVoiceEngine) {
-        LocalPlayer = GVoiceEngine->UnkSlot49();
-        if (LocalPlayer && LocalPlayer->Actor && LocalPlayer->Actor->UnkSlot79()) {
-            Map = LocalPlayer->Actor->UnkSlot79()->GetLevel();
+        LocalPlayer = GVoiceEngine->GetViewport();
+        if (LocalPlayer && LocalPlayer->Actor && LocalPlayer->Actor->GetViewTarget()) {
+            Map = LocalPlayer->Actor->GetViewTarget()->GetLevel();
             StartTime = Map->TimeSeconds + 4.0;
         } else {
             StartTime = 0.f;
@@ -512,9 +487,9 @@ UBOOL FVoiceChat::CanCapture()
     ULevel *Map;
 
     if (GVoiceEngine) {
-        LocalPlayer = GVoiceEngine->UnkSlot49();
-        if (LocalPlayer && LocalPlayer->Actor && LocalPlayer->Actor->UnkSlot79()) {
-            Map = LocalPlayer->Actor->UnkSlot79()->GetLevel();
+        LocalPlayer = GVoiceEngine->GetViewport();
+        if (LocalPlayer && LocalPlayer->Actor && LocalPlayer->Actor->GetViewTarget()) {
+            Map = LocalPlayer->Actor->GetViewTarget()->GetLevel();
             return StartTime < Map->TimeSeconds;
         } else {
             return 0;
@@ -557,7 +532,7 @@ INT FVoiceChat::Send(BYTE *Data, INT Count)
 
     if (!IsStarted())
         return 0;
-    Level = GVoiceEngine->UnkSlot49()->Actor->UnkSlot79()->GetLevel();
+    Level = GVoiceEngine->GetViewport()->Actor->GetViewTarget()->GetLevel();
     return Level->SendVoiceData(Data, Count);
 }
 
@@ -611,7 +586,7 @@ INT FVoiceChat::Receive()
     BYTE Tag;
     INT NumBits;
 
-    Level = GVoiceEngine->UnkSlot49()->Actor->UnkSlot79()->GetLevel();
+    Level = GVoiceEngine->GetViewport()->Actor->GetViewTarget()->GetLevel();
     if (DeviceFlags & 1) {
         Decode();
         while (Level->ReceiveVoiceData(&Who, 1)) {

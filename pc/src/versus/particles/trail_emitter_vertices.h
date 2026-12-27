@@ -9,6 +9,7 @@
 #include "../../unreal_types.h"
 #include "../core/containers.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -81,14 +82,6 @@ struct FParticle {
     INT Flags;
     INT Subdivision;
     INT unk_c4;
-};
-
-class AActor {
-public:
-    BYTE unk_0[0x80];
-    FVector Location;
-    BYTE unk_8c[0xe0 - 0x8c];
-    FRotator Rotation;
 };
 
 enum EParticleCoordinateSystem { PTCS_Independent, PTCS_Relative };

@@ -46,18 +46,14 @@ inline void operator delete(void *Ptr)
 #include "../object/field.h"
 
 #include "../core/string_output_device_construct.h"
+#include "controller.h"
+#include "../net/net_driver.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
 struct FGuid;
-struct FFrame;
-class UClass;
 class UFunction;
 
-#define RESULT_DECL void *const Result
-
-class UClass : public UField {
-public:
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -71,22 +67,6 @@ template <class T> inline T *Cast(UObject *Src)
 {
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void    *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_BYTE(Var)  BYTE Var = 0; Stack.Step(Stack.Object, &Var)
@@ -106,20 +86,6 @@ struct UNetConnectionChannelPad {
     INT Field210;
 };
 
-class UNetDriver : public UObject {
-public:
-    BYTE unk_28[4];
-    TArray<UNetConnectionChannelPad *> ClientConnections; // +0x2c
-    BYTE unk_38[0x58];
-    INT MaxPing;        // +0x90
-    BYTE unk_94[0x5c];
-    DOUBLE ResetTime;   // +0xf0
-
-    void ResetConnectionPing();
-};
-
-class AActor;
-
 class ULevel : public UObject {
 public:
     BYTE unk_28[0xc4];
@@ -127,22 +93,6 @@ public:
     UEngine    *Engine;     // +0xf0
 
     UBOOL DestroyActor(AActor *ThisActor, UBOOL bNetForce = 0);
-};
-
-class UPlayer : public UObject {
-public:
-    BYTE unk_28[8];
-    void *Actor; // +0x30
-};
-
-class UNetConnection : public UPlayer {
-public:
-    virtual void ReadInput();
-    virtual void VirtualSlot23();
-    virtual FString LowLevelGetRemoteAddress(); // slot 24 (+0x60)
-
-    static UClass PrivateStaticClass; // 0x10cbc5e8
-    static UClass *StaticClass() { return &PrivateStaticClass; }
 };
 
 // Neutral name: manager at *(0x10c923c4) + 0x184 holding scanned map names and current map.
@@ -155,7 +105,7 @@ struct FMapListManager {
     void LoadMaps();
 };
 
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventTravelError(BYTE Reason)
     {
@@ -166,28 +116,6 @@ public:
 };
 
 // Neutral name: 0x48-byte travel launcher object constructed in execClientTravel (0x10a84060).
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x17c];
-    ULevel *XLevel;         // +0x1a4
-
-    ULevel *GetLevel() const { return XLevel; }
-
-    void execConsoleCommand(FFrame &Stack, RESULT_DECL);
-    void execError(FFrame &Stack, RESULT_DECL);
-};
-
-class APlayerController : public AActor {
-public:
-    BYTE unk_1a8[0x2fc];
-    UPlayer *Player;        // +0x4a4
-
-    void execresetConnectionPing(FFrame &Stack, RESULT_DECL);
-    void execClientTravel(FFrame &Stack, RESULT_DECL);
-    void execGetPlayerNetworkAddress(FFrame &Stack, RESULT_DECL);
-    FString GetPlayerNetworkAddress();
-};
 
 // 0x121d70: AActor::execConsoleCommand
 void AActor::execConsoleCommand(FFrame &Stack, RESULT_DECL)
@@ -356,14 +284,14 @@ __declspec(noinline) UBOOL ULevel::DestroyActor(AActor *ThisActor, UBOOL bNetFor
 // 0xef0a0: UNetDriver::ResetConnectionPing (LTCG: this in ESI, ret)
 __declspec(noinline) void UNetDriver::ResetConnectionPing()
 {
-    ResetTime = appSeconds();
+    PingResetTime = appSeconds();
     if (ClientConnections.Num() != 0)
     {
-        MaxPing = 999999;
+        ClientRate = 999999;
         for (INT i = 0; i < ClientConnections.Num(); i++)
         {
-            ClientConnections(i)->Field1D8 = 0;
-            ClientConnections(i)->Field210 = 0;
+            ClientConnections(i)->LagAcc = 0.f;
+            ClientConnections(i)->LagCount = 0;
         }
     }
 }

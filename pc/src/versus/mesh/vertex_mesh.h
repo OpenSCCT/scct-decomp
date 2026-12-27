@@ -19,6 +19,7 @@
 #include "../core/array_add_item.h"
 #include "../level/primitive.h"
 #include "lod_mesh_records.h"
+#include "../render/raw_streams.h"
 
 typedef unsigned int size_t;
 
@@ -50,17 +51,6 @@ public:
     INT unk_20;
     INT unk_24;
     INT unk_28;
-};
-
-// A list of 16-bit indices with a cache identifier.
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer();
-    virtual void VirtualSlot0();
-
-    TArray<_WORD> Indices;
-    unsigned __int64 CacheId;
-    INT Revision;
 };
 
 // A run of triangles drawn with one material.

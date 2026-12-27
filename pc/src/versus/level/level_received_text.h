@@ -37,12 +37,10 @@ template <class T> inline T Clamp(const T X, const T Low, const T High)
 }
 
 class UFunction;
-class UPlayer;
-class UNetDriver;
-class UNetConnection;
 class ULevel;
 
 #include "../core/array_iterator.h"
+#include "../net/net_driver.h"
 
 UBOOL GuidsEqual(const FGuid &First, const FGuid &Second);      // name recorded with 0xf8810
 
@@ -52,7 +50,7 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FGuid &Guid);
 
 // Told when the player is taken elsewhere.
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventTravelError(BYTE Reason)
     {
@@ -142,57 +140,6 @@ public:
     BITFIELD   bLonePlayer : 1;     // +0x434
     BYTE       unk_438[0x4dc - 0x438];
     AGameInfo *Game;                // +0x4dc
-};
-
-// Engine.Player: 0x68 bytes.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    APlayerController *Actor;       // +0x30
-    BYTE               unk_34[0x44 - 0x34];
-    INT                CurrentNetSpeed;     // +0x44
-    BYTE               unk_48[0x68 - 0x48];
-};
-
-enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
-
-class UNetConnection : public UPlayer {
-public:
-    virtual void ReadInput(); virtual void VirtualSlot23();
-    virtual FString LowLevelGetRemoteAddress();     // +0x60
-    virtual void LowLevelSend(); virtual void InitOut(); virtual void SendAck();
-    virtual void FlushNet();        // +0x70
-
-    void SendPackageMap();          // name invented, RVA 0x10d0b0
-
-    UNetDriver      *Driver;        // +0x68
-    EConnectionState State;
-    FURL             URL;           // +0x70
-    UPackageMap     *PackageMap;    // +0xb4
-    BYTE             unk_b8[0xcc - 0xb8];
-    INT              Challenge;     // +0xcc, name from the text it is sent with
-    INT              NegotiatedVer; // +0xd0
-    INT              UserFlags;     // +0xd4, name from the text it arrives with
-    FString          RequestURL;    // +0xd8
-    BYTE             unk_e4[0xee8 - 0xe4];
-    INT              ClosedReason;  // +0xee8, name from the text it arrives with
-    UBOOL            unk_eec;       // +0xeec
-    BYTE             unk_ef0[0x47b0 - 0xef0];
-    UBOOL            bJoined;       // +0x47b0, name inferred
-    INT              GameStates;    // +0x47b4, name inferred
-    INT              CriticalObjects;       // +0x47b8, name from the text it arrives with
-};
-
-class UNetDriver : public UObject {
-public:
-    BYTE                     unk_28[0x4];
-    TArray<UNetConnection *> ClientConnections;     // +0x2c
-    UNetConnection          *ServerConnection;      // +0x38
-    BYTE                     unk_3c[0x40 - 0x3c];
-    UPackageMap             *MasterMap;             // +0x40
-    BYTE                     unk_44[0x64 - 0x44];
-    INT                      MaxClientRate;         // +0x64, role inferred
-    BYTE                     unk_68[0x100 - 0x68];
-    INT                      LanClients;            // +0x100, name inferred
 };
 
 class UViewport : public UPlayer {

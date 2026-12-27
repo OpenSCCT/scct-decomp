@@ -1,7 +1,7 @@
 // Work item 0331: UNetConnection::InitOut (0x10d580) and
 // UNetConnection::ReceivedRawPacket (0x10d5f0). Names inferred from the
 // UE2 shape of the code (FBitWriter/FBitReader temporaries built from
-// MaxPacket and the raw packet, InBytes/InPackets counters). This object was
+// MaxPacket and the raw packet, InByteAcc/InPktAcc counters). This object was
 // built with LTCG; the callees FBitWriter::FBitWriter, FBitReader::FBitReader,
 // FBitReader::~FBitReader and UNetConnection::ReceivedPacket take `this` on the
 // stack in retail, written here as __stdcall members.
@@ -11,46 +11,9 @@
 #include "../core/containers.h"
 #include "../core/array_assign.h"
 #include "../core/array_new.h"
+#include "../ipdrv/tcp_net_classes.h"
 
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FBitWriter : public FArchive
-{
-public:
-    TArray<BYTE> Buffer;    // 0x40
-    _WORD Num;              // 0x4c
-    _WORD Max;              // 0x4e
-    FBitWriter(INT InMaxBits);
-    FBitWriter &operator=(const FBitWriter &Other);
-};
-
-class FBitReader : public FArchive
-{
-public:
-    TArray<BYTE> Buffer;
-    _WORD Num;
-    _WORD Pos;
-    FBitReader(BYTE *Src, INT CountBits);
-    ~FBitReader();
-};
-
-class UNetConnection
-{
-public:
-    BYTE unk_0[0xc0];
-    INT MaxPacket;          // 0xc0
-    INT PacketOverhead;     // 0xc4
-    BYTE unk_c8[0x1e8 - 0xc8];
-    INT InPackets;          // 0x1e8
-    BYTE unk_1ec[0x1f8 - 0x1ec];
-    INT InBytes;            // 0x1f8
-    BYTE unk_1fc[0x23c - 0x1fc];
-    FBitWriter Out;         // 0x23c
-
-    void InitOut();
-    void ReceivedRawPacket(void *InData, INT Count);
-    void __stdcall ReceivedPacket(FBitReader &Reader);
-};
 
 #pragma auto_inline(off)
 FBitWriter &FBitWriter::operator=(const FBitWriter &Other)
@@ -70,8 +33,8 @@ void UNetConnection::InitOut()
 void UNetConnection::ReceivedRawPacket(void *InData, INT Count)
 {
     BYTE *Data = (BYTE *)InData;
-    InBytes += Count + PacketOverhead;
-    InPackets++;
+    InByteAcc += Count + PacketOverhead;
+    InPktAcc++;
     if (Count > 0)
     {
         BYTE LastByte = Data[Count - 1];
@@ -108,6 +71,14 @@ FBitReader::FBitReader(BYTE *Src, INT CountBits)
     Ext(Src, Buffer.ArrayNum + Bytes);
 }
 FBitReader::~FBitReader() { Ext(this, 0); }
+void UNetConnection::ReceivedPacket(FBitReader &Reader)
+{
+    INT I = Reader.Num, J = Reader.Pos, K = MaxPacket, L = InPktAcc;
+    do {
+        Ext(this, I + K); Ext(&Reader, J * L); Ext(&Out, I * K + L);
+        I += J; J ^= K; K -= L; L += I;
+    } while (I < K * J);
+}
 #pragma auto_inline(on)
-void Driver_10d580(UNetConnection *C) { void (UNetConnection::*P)() = &UNetConnection::InitOut; Escape(&P); C->InitOut(); }
+void Driver_10d580(UNetConnection *C) { ((UTcpipConnection *)C)->UTcpipConnection::UTcpipConnection(); Escape(C); }
 void Driver_10d5f0(UNetConnection *C, void *D, INT N) { C->ReceivedRawPacket(D, N); }

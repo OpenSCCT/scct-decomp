@@ -15,6 +15,8 @@
 #include "../math/core_math.h"
 #include "field.h"
 #include "../actor/actor_types.h"
+#include "uclass.h"
+#include "property_types.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -38,22 +40,7 @@ template<class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 template<class T> inline T Clamp(const T X, const T Min, const T Max) { return X < Min ? Min : X < Max ? X : Max; }
 
-class UClass;
-class UStruct;
 class UPackageMap;
-
-class UStruct : public UField
-{
-public:
-    UField *Children;       // +0x30
-    UStruct *GetInheritanceSuper();
-};
-class UClass : public UStruct
-{
-public:
-    BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;       // +0x88
-};
 
 class UPackageMap : public UObject
 {
@@ -62,27 +49,6 @@ public:
     virtual void V23();
     virtual void V24();
 virtual INT ObjectToIndex(UObject *Object);             // +0x64
-};
-
-class UProperty : public UField
-{
-public:
-    SWORD ArrayDim;         // +0x30
-    SWORD ElementSize;      // +0x32
-    DWORD PropertyFlags;    // +0x34
-    INT unk_38;
-    INT Offset;             // +0x3c
-      virtual void V27(); virtual void V28();
-    virtual void V29(); virtual void V30();
-    virtual UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const; // +0x7c
-};
-
-class UStructProperty : public UProperty
-{
-public:
-    BYTE unk_40[0x58 - 0x40];
-    UStruct *Struct;        // +0x58
-    UBOOL NetSerializeItem(FArchive &Ar, UPackageMap *Map, void *Data) const;
 };
 
 // 0x1f850
@@ -198,5 +164,5 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_567e0(void *Mem)
 {
     // Emits the vtable so the function keeps its virtual (thiscall) form.
-    Escape(new (Mem) UStructProperty);
+    Escape(::new(Mem) UStructProperty);
 }

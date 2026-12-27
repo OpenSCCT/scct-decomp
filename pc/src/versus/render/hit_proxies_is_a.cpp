@@ -12,61 +12,24 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../object/object.h"
+#include "render_streams.h"
+#include "../materials/solid_color_texture.h"
+#include "bsp_vertex_stream.h"
+#include "../object/uclass.h"
 
 typedef unsigned int size_t;
-typedef unsigned __int64 QWORD;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline void *operator new(size_t, void *Mem) { return Mem; }
 
 class FOutputDevice;
 
-inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
 
-class FVertexStream
+__declspec(noinline) FSolidColorTexture::FSolidColorTexture(FColor InColor) : Color(InColor), Revision(1)
 {
-public:
-    virtual void V00();
-};
+    CacheId = MakeCacheID(CID_RenderTexture);
+}
 
-class FIndexBuffer
-{
-public:
-    virtual void V00();
-};
-
-class FBaseTexture
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06();
-    virtual INT GetWidth();      // 0x1c
-    virtual INT GetHeight();     // 0x20
-    virtual void V09(); virtual void V10();
-    virtual BYTE GetFormat();    // 0x2c
-    virtual BYTE GetUClamp();    // 0x30
-    virtual BYTE GetVClamp();    // 0x34
-};
-
-#pragma pack(push, 4)
-class FSolidColorTexture : public FBaseTexture
-{
-public:
-    FColor Color;
-    INT Revision;
-    QWORD CacheId;
-    __declspec(noinline) FSolidColorTexture(FColor InColor) : Color(InColor), Revision(1)
-    {
-        CacheId = MakeCacheID(0xe0);
-    }
-};
-#pragma pack(pop)
-
-struct UClass
-{
-    BYTE unk_0[0x104];
-    void (*ClassConstructor)(void *);
-};
 extern UClass UProxyBitmapMaterial_PrivateStaticClass;
 extern UClass UFinalBlend_PrivateStaticClass;
 
@@ -180,7 +143,7 @@ public:
 
 struct FBspSection
 {
-    FVertexStream Vertices;             // 0x00
+    FBspVertexStream Vertices;             // 0x00
     BYTE unk_4[0x34];                   // sizeof(FBspSection) == 0x38
 };
 
@@ -204,6 +167,10 @@ class FBspStencilDrawList;
 class FBspDynamicIndexBuffer : public FIndexBuffer
 {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetSize();
+    virtual void GetContents(void *Dest);
     FBspStencilDrawList *DrawList;      // 0x04
     QWORD CacheId;                      // 0x08
     _WORD MinIndex;                     // 0x10
@@ -212,7 +179,7 @@ public:
     __declspec(noinline) FBspDynamicIndexBuffer(FBspStencilDrawList *InDrawList)
         : DrawList(InDrawList)
     {
-        CacheId = MakeCacheID(0xe2);
+        CacheId = MakeCacheID(CID_RenderIndices);
         MinIndex = 0x7fff;
         MaxIndex = 0;
     }

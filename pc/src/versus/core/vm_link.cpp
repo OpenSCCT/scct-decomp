@@ -62,12 +62,7 @@ void FOutputDevice::Logf(EName Event, const TCHAR *Format, ...)
         Flush();
 }
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-__declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash,
+__declspec(noinline) UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash,
                                                         FName InName)
 {
     for (;;) {
@@ -81,7 +76,7 @@ __declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldH
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UStruct *Super = (UStruct *)Struct->SuperField;
+        UState *Super = Struct->GetSuperState();
         if (!Super)
             return 0;
         Struct = Super;

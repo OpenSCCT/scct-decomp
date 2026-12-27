@@ -13,7 +13,7 @@ enum { LANMODE_Online = 3 };
 // What InfoEventLAN reports, by who is ready. Names invented.
 enum { LANINFO_ServerReady = 0, LANINFO_ClientReady = 1, LANINFO_OtherReady = 2 };
 
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventInfoEventLAN(BYTE Info);
 };
@@ -234,14 +234,14 @@ void ASPlayerController::eventPlayerAreReady(ASPlayerController *Other)
     ProcessEvent(FindFunctionChecked(NAME_PlayerAreReady, 0), &Parms, 0);
 }
 
-struct UTravelNotify_eventInfoEventLAN_Parms {
+struct ULANErrorHandler_eventInfoEventLAN_Parms {
     BYTE Info;
 };
 
 // The travel notice event InfoEventLAN, 0xedce0
-__declspec(noinline) void UTravelNotify::eventInfoEventLAN(BYTE Info)
+__declspec(noinline) void ULANErrorHandler::eventInfoEventLAN(BYTE Info)
 {
-    UTravelNotify_eventInfoEventLAN_Parms Parms;
+    ULANErrorHandler_eventInfoEventLAN_Parms Parms;
     Parms.Info = Info;
     ProcessEvent(FindFunctionChecked(NAME_InfoEventLAN, 0), &Parms, 0);
 }
@@ -267,7 +267,7 @@ void ASBasePawn::ActionsWereSent()
 }
 
 // Scaffolding for the link, not part of the unit.
-void Driver_SPlayerTickLink(ASPlayerController *A, UTravelNotify *N, const FString *Text, INT K)
+void Driver_SPlayerTickLink(ASPlayerController *A, ULANErrorHandler *N, const FString *Text, INT K)
 {
     A->eventPunkBusterCheckPlayer(Text[0]);
     A[1].eventPunkBusterCheckPlayer(Text[1]);

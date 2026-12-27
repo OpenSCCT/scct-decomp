@@ -8,6 +8,7 @@
 #include "../core/containers.h"
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
+#include "../render/light_maps.h"
 
 // template  void TArray::Remove
 template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Count)
@@ -16,14 +17,6 @@ template <class T> __declspec(noinline) void TArray<T>::Remove(INT Index, INT Co
         (&(*this)(i))->~T();
     FArray::Remove(Index, Count, sizeof(T));
 }
-
-// FLightBitmap
-class FLightBitmap
-{
-public:
-    INT unk_0[13];
-    ~FLightBitmap();
-};
 
 // This is TArray<FLightBitmap>::~TArray, is TArray<FLightBitmap>::Remove.
 template class TArray<FLightBitmap>;

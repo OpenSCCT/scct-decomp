@@ -4,6 +4,7 @@
 #include "../core/name.h"
 #include "../core/archive.h"
 #include "core_expr_token.h"
+#include "../object/struct.h"
 
 class UObject;
 
@@ -22,54 +23,6 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FLabelEntry &Label)
 }
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class FSArray {
-public:
-    BYTE &operator()(INT i) { return Data[i]; }
-
-    BYTE *Data;
-    INT   ArrayNum;
-};
-
-class UStruct {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void ProcessEvent();
-    virtual void ProcessDelegate();
-    virtual void ProcessState();
-    virtual void ProcessRemoteFunction();
-    virtual void PostLoad();
-    virtual void Destroy();
-    virtual void Serialize();
-    virtual void VirtualSlot11();
-    virtual void GotoState();
-    virtual void GotoLabel();
-    virtual void InitExecution();
-    virtual void ShutdownAfterError();
-    virtual void PostEditChange();
-    virtual void VirtualSlot17();
-    virtual void ScriptConsoleExec();
-    virtual void Register();
-    virtual void LanguageChange();
-    virtual void VirtualSlot21();
-    virtual void AddCppProperty();
-    virtual void VirtualSlot23();
-    virtual void Bind();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void Link();
-    virtual void SerializeBin();
-    virtual void SerializeTaggedProperties();
-    virtual void CleanupDestroyed();
-    virtual EExprToken SerializeExpr(INT &iCode, FArchive &Ar);
-
-    BYTE    unk_4[0x3c - 0x4];
-    FSArray Script;
-};
 
 // UStruct::SerializeExpr
 EExprToken UStruct::SerializeExpr(INT &iCode, FArchive &Ar)

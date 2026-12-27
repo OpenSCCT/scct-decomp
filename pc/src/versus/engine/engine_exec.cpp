@@ -1,8 +1,6 @@
 // engine_exec.cpp -- UEngine::Exec, the engine's console commands
 //
 // The declarations follow engine/game_engine_destroy.cpp, which holds the engine's other functions.
-// The other bodies are only here to give the callees the register conventions of the retail link;
-// members whose role is not evident are named after their offset.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -16,19 +14,11 @@
 #include "../core/containers.h"
 #include "../object/subsystem.h"
 #include "../object/system_object.h"
+#include "../object/object_unmerged.h"
 #include "../sound/audio_subsystem.h"
 #include "../service/matchmaking_subsystem.h"
 #include "../object/subsystem_construct.h"
-
-typedef unsigned __int64 QWORD;
-extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
-extern "C" __declspec(dllimport) int _wcsnicmp(const TCHAR* A, const TCHAR* B, unsigned int Count);
-inline INT appStrlen(const TCHAR* S) { return (INT)wcslen(S); }
-inline INT appStrnicmp(const TCHAR* A, const TCHAR* B, INT Count) { return _wcsnicmp(A, B, Count); }
-inline UBOOL appIsAlnum(TCHAR c)
-{
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
-}
+#include "../core/qword.h"
 
 template<class T> inline FArchive& operator<<(FArchive& Ar, T*& Res)
 {
@@ -60,7 +50,7 @@ virtual void Flush(UBOOL AllowPrecache);       // 0x5c
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar); // 0x74
-    DWORD Field28;                                 // 0x28
+    DWORD unk_28;                                 // 0x28
     UViewport** Viewports;                         // 0x2c (TArray data)
     INT ViewportsNum;
     INT ViewportsMax;
@@ -68,7 +58,7 @@ virtual void Flush(UBOOL AllowPrecache);       // 0x5c
     class UInteractionMaster* InteractionMaster;   // 0xa4
 };
 
-extern const TCHAR GUnnamedCommand[];              // stand-in use only
+extern const TCHAR StatCommand[];              // stand-in use only
 
 // FMemCache::Exec: the recorded unit is versus-mem-cache-exec. Its body is here for the link alone.
 __declspec(noinline) UBOOL FMemCache::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
@@ -89,9 +79,7 @@ __declspec(noinline) UBOOL FMemCache::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
     return 0;
 }
 
-extern USystem* GSys;        // retail 0x10c946cc
-
-// Object at retail 0x10c8bbf8.
+// Object.
 class FStatGraph
 {
 public:
@@ -100,9 +88,9 @@ public:
     // which reads the GRAPH command. This body is invented.
     __declspec(noinline) UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar)
     {
-        if (ParseCommand(&Cmd, GUnnamedCommand))
+        if (ParseCommand(&Cmd, StatCommand))
         {
-            Ar.Log(GUnnamedCommand);
+            Ar.Log(StatCommand);
             return 1;
         }
         return 0;
@@ -115,8 +103,8 @@ public:
     UObject*    Cylinder;                          // 0x2c
     UClient*    Client;                            // 0x30
     UAudioSubsystem* Audio;                        // 0x34
-    UObject*    Field38;                           // 0x38
-    DWORD       Field3C;                           // 0x3c
+    UObject*    unk_38;                           // 0x38
+    DWORD       unk_3c;                           // 0x3c
     UMatchmakingSubsystem* Matchmaking;                       // 0x40
     UObject*    Field44;                           // 0x44
 
@@ -176,7 +164,7 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
         return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void*);
 inline void* operator new(unsigned int, void* Where) { return Where; }
 INT Driver_Exec(void* Mem, UGameEngine* E, const TCHAR* Cmd, FOutputDevice* Ar)

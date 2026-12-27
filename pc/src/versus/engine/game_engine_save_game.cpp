@@ -10,8 +10,8 @@ void UGameEngine::SaveGame(INT Position)
 {
     TCHAR Filename[MAX_PATH_TEXT];
 
-    GFileManager->MakeDirectory(*GPlatformInfo->SavePath);
-    appSprintf(Filename, L"%s\\Save%i.usa", *GPlatformInfo->SavePath, Position);
+    GFileManager->MakeDirectory(*GSys->SavePath);
+    appSprintf(Filename, L"%s\\Save%i.usa", *GSys->SavePath, Position);
     GLevel->GetLevelInfo()->LevelAction = LEVACT_Saving;
     PaintProgress();
     SlowTasks()->BeginSlowTask(L"Saving", 1);
@@ -20,12 +20,12 @@ void UGameEngine::SaveGame(INT Position)
         INT i;
         for (i = 0; i < GLevel->GetLevelInfo()->HubStackLevel; i++) {
             TCHAR Src[MAX_PATH_TEXT], Dest[MAX_PATH_TEXT];
-            appSprintf(Src, L"%s\\Game%i.usa", *GPlatformInfo->SavePath, i);
-            appSprintf(Dest, L"%s\\Save%i%i.usa", *GPlatformInfo->SavePath, Position, i);
+            appSprintf(Src, L"%s\\Game%i.usa", *GSys->SavePath, i);
+            appSprintf(Dest, L"%s\\Save%i%i.usa", *GSys->SavePath, Position, i);
             GFileManager->Copy(Src, Dest);
         }
         for (;;) {
-            appSprintf(Filename, L"%s\\Save%i%i.usa", *GPlatformInfo->SavePath, Position, i++);
+            appSprintf(Filename, L"%s\\Save%i%i.usa", *GSys->SavePath, Position, i++);
             if (GFileManager->FileSize(Filename) <= 0)
                 break;
             GFileManager->Delete(Filename);

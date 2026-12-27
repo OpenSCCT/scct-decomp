@@ -1,7 +1,15 @@
 // gameservice_constructor.cpp -- UGameServiceSubsystem::UGameServiceSubsystem
+
 #include "gameservice_match.h"
 #include "../ubi/ubi_globals.h"
 #include "../object/subsystem_construct.h"
+#include "../build.h"
+#include "../core/owning_arrays.h"
+#include "../core/containers.h"
+
+#include "../ubi/ubi_account.h"
+#include "gameservice_result.h"
+#include "game_service_room.h"
 
 #define GAME_VERSION 1.2f
 #define MAX_RESULTS 4
@@ -36,3 +44,13 @@ void Driver_Construct(UGameServiceSubsystem *Place)
 {
     new(Place) UGameServiceSubsystem;
 }
+
+// Link context only, never a unit of its own. UGameServiceSubsystem's exception clean-up calls
+// these destructors, and the link picks how they take the array from their bodies. They are
+// recorded at 0x170550, 0x170640 and 0x1706e0.
+
+// The link reads the functions below as context. Other sources record them.
+
+template class TArray<FUbiAccount>;
+template class TArray<FRoomInfo>;
+template class TArray<FGameServiceResult>;

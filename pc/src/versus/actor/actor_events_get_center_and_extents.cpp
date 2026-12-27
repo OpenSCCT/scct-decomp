@@ -15,8 +15,10 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_construct.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "actor.h"
+#include "actor_volume_brush.h"
+#include "../script/frame.h"
 
 __declspec(noinline) inline void FBox::GetCenterAndExtents(FVector &Center, FVector &Extents) const
 {
@@ -37,50 +39,27 @@ __declspec(noinline) UBOOL FPointBoxIntersection(const FVector &Point, const FBo
 }
 
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;
-};
 #pragma pack(pop)
 
 class UFunction;
 
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x238 - 0x28];
-    INT Field238;
-    BYTE unk_23c[0x2e8 - 0x23c];
-    DWORD Flags2e8;
-    BYTE unk_2ec[0x2f4 - 0x2ec];
-    DWORD Flags2f4;
-
-    __declspec(noinline) void eventUnnamed_13a(INT A);
-    void eventUnnamed_139(INT A, FVector B, FVector C);
-    __declspec(noinline) UBOOL TestFlag_92b20()
-    {
-        return Field238 && (Flags2f4 & 0x8000);
-    }
-};
-
 // RVA 0x92a50: probe event, FName index 0x13a (probe bit 14).
-void AActor::eventUnnamed_13a(INT A)
+__declspec(noinline) void AActor::eventUnTouch(AActor *A)
 {
     if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 14)))
     {
-        struct { INT A; } Parms;
+        struct { AActor *A; } Parms;
         Parms.A = A;
         ProcessEvent(FindFunctionChecked(NAME_UnTouch), &Parms);
     }
 }
 
 // RVA 0x92aa0: probe event, FName index 0x139 (probe bit 13).
-void AActor::eventUnnamed_139(INT A, FVector B, FVector C)
+void AActor::eventTouch(AActor *A, FVector B, FVector C)
 {
     if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 13)))
     {
-        struct Unnamed_139_Parms { INT A; FVector B; FVector C; } Parms;
+        struct Unnamed_139_Parms { AActor *A; FVector B; FVector C; } Parms;
         Parms.A = A;
         Parms.B = B;
         Parms.C = C;
@@ -132,7 +111,7 @@ public:
 };
 
 UnnamedLight_92980::UnnamedLight_92980(AActor *InActor)
-    : UnnamedLight_92980Base(InActor), ArrayC(((InActor->Flags2e8 >> 17) & 1) * 4)
+    : UnnamedLight_92980Base(InActor), ArrayC((InActor->bDynamicLight) * 4)
 {
 }
 
@@ -146,6 +125,6 @@ struct BoxOwner { BYTE unk_0[0x68]; FVector Center; FVector Extents; };
 void Driver_92880(FBox *B, BoxOwner *O) { B->GetCenterAndExtents(O->Center, O->Extents); }
 UBOOL Driver_92920(FBox *B, FVector P) { return FPointBoxIntersection(P, *B); }
 UnnamedLight_92980 *Driver_92980(AActor *A, void *Mem) { Escape(&GMalloc); return new (Mem) UnnamedLight_92980(A); }
-void Driver_92a50(AActor *A, INT X) { A->eventUnnamed_13a(X); }
-void Driver_92aa0(AActor *A, INT X, FVector B, FVector C) { A->eventUnnamed_139(X, B, C); }
-UBOOL Driver_92b20(AActor *A) { return A->TestFlag_92b20(); }
+void Driver_92a50(AActor *A, AActor *X) { A->eventUnTouch(X); }
+void Driver_92aa0(AActor *A, AActor *X, FVector B, FVector C) { A->eventTouch(X, B, C); }
+UBOOL Driver_92b20(AActor *A) { return A->IsVolumeBrush(); }

@@ -8,6 +8,9 @@
 #include "../../../unreal_types.h"
 #include "../../math/core_math.h"
 #include "../../object/object.h"
+#include "../../actor/pawn.h"
+#include "../../actor/controller.h"
+#include "../../object/uclass.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -35,22 +38,14 @@ enum EPhysics {
     PHYS_FollowParent = 12,
 };
 
-class AActor;
-class AController;
-class UClass;
 class ULevel;
 class UMaterial;
 class UPrimitive;
 
-class UClass : public UObject {
-public:
-    UClass *SuperField;                     // +0x28
-};
-
 // True if Object is of class SomeBase or of one derived from it. The name is ours.
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *Test = Class; Test; Test = Test->SuperField)
+    for (UClass *Test = Class; Test; Test = Test->GetSuperClass())
         if (Test == SomeBase)
             return 1;
     return SomeBase == 0;
@@ -69,121 +64,6 @@ struct FCheckResult {
     UBOOL         bNonBlocking;
 
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
-};
-
-class AActor : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58();
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
-    virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual FRotator FindSlopeRotation(const FVector &FloorNormal, FRotator &NewRotation);
-
-    BYTE     unk_28[0x8c - 0x28];
-    FVector  Velocity;                      // +0x8c
-    BYTE     unk_98[0xe0 - 0x98];
-    FRotator Rotation;                      // +0xe0
-    BYTE     unk_ec[0x1a4 - 0xec];
-    ULevel  *XLevel;                        // +0x1a4
-    BYTE     unk_1a8[0x280 - 0x1a8];
-    FRotator RotationRate;                  // +0x280
-    FRotator DesiredRotation;               // +0x28c
-    BYTE     unk_298[0x2d8 - 0x298];
-    BYTE     Physics;                       // +0x2d8
-    BYTE     unk_2d9[0x2f0 - 0x2d9];
-    DWORD    unk_2f0_0 : 27;                // +0x2f0
-    DWORD    bFixedRotationDir : 1;
-    DWORD    bRotateToDesired : 1;
-    DWORD    unk_2f0_29 : 3;
-    DWORD    unk_2f4_0 : 16;                // +0x2f4
-    DWORD    bIsAPlayerController : 1;
-
-    ULevel *GetLevel() const { return XLevel; }
-    INT fixedTurn(INT Current, INT Desired, INT DeltaRate);
-};
-
-class APawn : public AActor {
-public:
-    BYTE         unk_2f8[0x304 - 0x2f8];
-    FVector      Floor;                     // +0x304
-    BYTE         unk_310[0x38c - 0x310];
-    AController *Controller;                // +0x38c
-    BYTE         unk_390[0x3d8 - 0x390];
-    FLOAT        AccelRate;                 // +0x3d8
-    BYTE         unk_3dc[0x4a2 - 0x3dc];
-    BYTE         Visibility;                // +0x4a2
-    BYTE         unk_4a3[0x4a8 - 0x4a3];
-    DWORD        unk_4a8_0 : 8;             // +0x4a8
-    DWORD        bCrawler : 1;
-    DWORD        unk_4a8_9 : 23;
-    DWORD        unk_4ac_0 : 9;             // +0x4ac
-    DWORD        bRollToDesired : 1;
-
-    virtual void physicsRotation(FLOAT DeltaTime, const FVector &OldVelocity);
-};
-
-class AController : public AActor {
-public:
-    BYTE     unk_2f8[0x310 - 0x2f8];
-    DWORD    unk_310_0 : 12;                // +0x310
-    DWORD    bEnemyAcquired : 1;
-    BYTE     unk_314[0x340 - 0x314];
-    AActor  *Focus;                         // +0x340
-    BYTE     unk_344[0x34c - 0x344];
-    INT      AcquisitionYawRate;            // +0x34c
-    APawn   *Enemy;                         // +0x350
-};
-
-class APlayerController : public AController {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE     unk_354[0x5a8 - 0x354];
-    INT      unk_5a8;                       // +0x5a8, a turn rate
 };
 
 template <class T> inline T *Cast(UObject *Object)

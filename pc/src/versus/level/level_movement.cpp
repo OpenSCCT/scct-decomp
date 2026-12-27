@@ -10,13 +10,7 @@
 #include "../collision/level_trace_types.h"
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
-
-struct FBox
-{
-    FVector Min;
-    FVector Max;
-    BYTE IsValid;
-};
+#include "../math/core_math.h"
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -238,7 +232,6 @@ UBOOL ULevel::SingleLineCheck(FCheckResult &Hit, AActor *SourceActor, const FVec
 void Escape(void *);
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-extern FVector *GZeroVector_10ccacc0;
 
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
 {
@@ -322,7 +315,7 @@ __declspec(noinline) FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return *GZeroVector_10ccacc0;
+        return GMath_Zero;
     FLOAT Scale = 1.0f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
@@ -385,7 +378,7 @@ void Driver_11d200(ULevel *L, FCheckResult *Hit, AActor *Src, const FVector *End
     Escape(&GMem);
     Escape(&GMalloc);
     Escape(&FMemStack::UnusedChunks);
-    Escape(&GZeroVector_10ccacc0);
+    Escape((void *)&GMath_Zero);
     typedef UBOOL (ULevel::*SingleLineCheckFn)(FCheckResult &, AActor *, const FVector &,
                                                const FVector &, DWORD, const FVector &);
     SingleLineCheckFn Fn = &ULevel::SingleLineCheck;

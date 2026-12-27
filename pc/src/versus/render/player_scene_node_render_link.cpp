@@ -4,6 +4,7 @@
 #include "../object/object_unmerged.h"
 #include "../canvas/canvas_util.h"
 #include "render_interface.h"
+#include "../core/array_add_item.h"
 #include "../core/global_temp_objects.h"
 #include "../canvas/canvas_materials.h"
 #include "../materials/solid_color_texture.h"
@@ -15,10 +16,7 @@ void UGlobalTempObjects::AddReference(UObject **Ref)
     GlobalObjectPtrs.AddItem(Ref);
 }
 
-static const DWORD CID_RenderTexture = 0xe0;
-static const DWORD CID_RenderVertices = 0xe1;
 
-inline unsigned __int64 MakeCacheID(DWORD Base) { return GCacheIdCounter++ * 256 + Base; }
 
 // Retail expands FArray::Empty in both functions that call this. Here it is a function of its own,
 // because a visible body of that member would change how other callers are compiled.

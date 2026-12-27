@@ -69,7 +69,7 @@ void Escape(void *);
 __declspec(noinline) void FCanvasUtil::Flush()
 {
     Escape(this);
-    Escape(unk_0);
+    Escape(Material);
 }
 
 // FAKEMATCH: the original is UViewport::UpdateScreenEffects, RVA 0x10af70. Only the register of

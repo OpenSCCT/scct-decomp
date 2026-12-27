@@ -2,6 +2,7 @@
 //
 // The constructors and the other members are units of core/file_archives_is_drive.cpp and
 // core/file_archives.cpp.
+
 #include "file_archives.h"
 
 extern "C" {
@@ -77,8 +78,8 @@ void FArchiveFileWriter::Flush()
     BufferCount = 0;
 }
 
-// Scaffolding for the link, not part of the unit. The constructors are recorded from
-// core/file_archives_is_drive.cpp and core/file_archives.cpp.
+// Scaffolding for the link, not part of the units.
+// The constructors are recorded from core/file_archives_is_drive.cpp and core/file_archives.cpp.
 extern "C" __declspec(dllimport) void *__stdcall VirtualAlloc(void *Address, DWORD Size, DWORD Type,
                                                               DWORD Protect);
 FArchiveFileReader::FArchiveFileReader(HANDLE InHandle, FOutputDevice *InError, INT InSize)
@@ -100,4 +101,30 @@ void Driver_FileArchives(void *Storage)
 {
     Escape(new (Storage) FArchiveFileReader(0, 0, 0));
     Escape(new (Storage) FArchiveFileWriter(0, 0, 0));
+}
+
+// The body follows the unit versus-vd-d4d0. Retail calls it from several places; noinline stands
+// for the callers this link does not have. Never a unit of its own.
+
+extern "C" __declspec(dllimport) DWORD __stdcall GetLastError();
+extern "C" __declspec(dllimport) TCHAR *__cdecl wcschr(const TCHAR *Text, TCHAR Find);
+extern "C" DWORD (__stdcall *slot_FormatMessageW)(DWORD Flags, const void *Source, DWORD Message,
+    DWORD Language, TCHAR *Buffer, DWORD Size, char **Arguments);
+enum { FORMAT_MESSAGE_FROM_SYSTEM = 0x1000, LANGUAGE_DEFAULT = 0x400 };
+
+extern TCHAR appGetSystemErrorMessage_Msg[1024];
+
+// appGetSystemErrorMessage
+__declspec(noinline) const TCHAR *appGetSystemErrorMessage(INT Error)
+{
+    TCHAR *Msg = appGetSystemErrorMessage_Msg;
+    *Msg = 0;
+    if (Error == 0)
+        Error = GetLastError();
+    slot_FormatMessageW(FORMAT_MESSAGE_FROM_SYSTEM, 0, Error, LANGUAGE_DEFAULT, Msg, 1024, 0);
+    if (wcschr(Msg, '\r'))
+        *wcschr(Msg, '\r') = 0;
+    if (wcschr(Msg, '\n'))
+        *wcschr(Msg, '\n') = 0;
+    return Msg;
 }

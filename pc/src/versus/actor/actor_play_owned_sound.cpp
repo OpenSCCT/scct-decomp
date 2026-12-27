@@ -24,7 +24,7 @@ void AActor::execPlayOwnedSound(FFrame &Stack, RESULT_DECL)
     if (Instigator && (Instigator == this || Instigator == Owner))
         Volume *= Instigator->SoundDampening;
 
-    INT AnimIndex = (BoneName != NAME_None) ? MeshInstance->FindAnimIndex(BoneName) : -1;
+    INT AnimIndex = (BoneName != NAME_None) ? ((USkeletalMeshInstance *)MeshInstance)->FindAnimIndex(BoneName) : -1;
     INT Id = GetIndex() * 16 + Slot * 2 + bNoOverride;
     FVector Parameters(Volume, Radius, Pitch);
 

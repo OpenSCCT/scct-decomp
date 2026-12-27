@@ -6,39 +6,9 @@
 #include "../engine/engine_globals.h"
 #include "../object/object.h"
 #include "../core/containers.h"
-
-enum EChannelType {
-    CHTYPE_Control = 1,
-    CHTYPE_Actor = 2
-};
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
-
-    BYTE unk_28[0xac - 0x28];
-    TArray<BYTE> Defaults;
-};
-
-class UChannel : public UObject {
-public:
-    BYTE unk_28[0x54 - 0x28];
-    _WORD ChType;
-};
-
-class UActorChannel : public UChannel {
-public:
-    void StaticConstructor();
-    static UClass PrivateStaticClass;
-};
-
-class UControlChannel : public UChannel {
-public:
-    void StaticConstructor();
-    static UClass PrivateStaticClass;
-};
+#include "channels.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
 template <class T> T *GetDefault()
 {

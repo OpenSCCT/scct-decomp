@@ -5,43 +5,14 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/object.h"
+#include "../math/core_math.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
-struct FVector {
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-struct FRotator {
-    INT Pitch, Yaw, Roll;
-};
-
-extern FVector *GZeroVector_10ccacc0;       // points at the zero vector
-
-struct FFrame;
 class __single_inheritance UObject;
 class UPrimitive;
 class UMaterial;
 class ULevel;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame {
-    void *VTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_VECTOR(Var) FVector Var; Stack.Step(Stack.Object, &Var)
 #define P_GET_ROTATOR(Var) FRotator Var; Stack.Step(Stack.Object, &Var)
@@ -99,7 +70,7 @@ void AActor::execSetRotation(FFrame &Stack, RESULT_DECL)
     P_FINISH;
 
     FCheckResult Hit(1.f);
-    *(UBOOL *)Result = GetLevel()->MoveActor(this, *GZeroVector_10ccacc0, NewRotation, Hit);
+    *(UBOOL *)Result = GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit);
 }
 
 // Scaffolding for the link, not part of the unit.
@@ -108,7 +79,7 @@ void Escape(void *);
 void Driver_MoveNatives(void (AActor::**Out)(FFrame &, RESULT_DECL))
 {
     Escape(GNatives);
-    Escape(&GZeroVector_10ccacc0);
+    Escape((void *)&GMath_Zero);
     Out[0] = &AActor::execMove;
     Out[1] = &AActor::execSetRotation;
 }

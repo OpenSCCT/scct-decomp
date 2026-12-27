@@ -6,7 +6,7 @@
 
 // FindFieldInHash (retail 0x158d0): looks a field up by name in a structure's field hash and then
 // in its parents'.
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName)
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName)
 {
     for (;;) {
         if (Hash->HashCount) {
@@ -19,11 +19,11 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UStruct *Super = Struct->GetSuperStruct();
+        UState *Super = Struct->GetSuperState();
         if (!Super)
             return 0;
         Struct = Super;
-        Hash = &((UState *)Struct)->FieldHash;
+        Hash = &Struct->FieldHash;
     }
 }
 

@@ -8,7 +8,6 @@
 #include "../object/object.h"
 #include "../object/object_destroy.h"
 #include "../level/primitive.h"
-typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };
 
@@ -38,11 +37,6 @@ UERainPrimitive::~UERainPrimitive() { ConditionalDestroy(); }
 
 // ---------------------------------------------------------------------------
 // 0xa2f40: render-resource constructor. The cache id is the global counter
-// shifted into the high bits plus the resource type 0xE1 (UE2 MakeCacheID).
-inline QWORD MakeCacheID(INT Base)
-{
-    return GCacheIdCounter++ * 256 + Base;
-}
 
 #pragma pack(push, 4)
 class FRenderResource_A2F40 {
@@ -57,7 +51,7 @@ public:
 
 __declspec(noinline) FRenderResource_A2F40::FRenderResource_A2F40()
 {
-    CacheId = MakeCacheID(0xE1);
+    CacheId = MakeCacheID(CID_RenderVertices);
     Revision = 0;
 }
 

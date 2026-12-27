@@ -6,18 +6,11 @@
 #include "../core/containers.h"
 #include "../level/primitive.h"
 #include "animation_channel.h"
+#include "../actor/actor.h"
+#include "../object/uclass.h"
 
-class AActor;
 class UMeshInstance;
 enum { INDEX_NONE = -1 };
-
-class UClass : public UObject
-{
-public:
-    UClass *SuperField; // +0x28
-
-    UClass *GetSuperClass() const { return SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -61,17 +54,6 @@ public:
     UBOOL SetBoneLocation(FName BoneName, const FVector &BoneTrans, FLOAT Alpha, FLOAT FadeIn, FLOAT FadeOut);
     UBOOL SetBoneRotation(FName BoneName, const FRotator &BoneTurn, INT Space, FLOAT Alpha, FLOAT FadeIn, FLOAT FadeOut);
     UBOOL SetBoneDirection(FName BoneName, const FRotator &BoneTurn, const FVector &BoneTrans, FLOAT Alpha, INT Space);
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x194];
-    UMesh *Mesh; // +0x1bc
-
-    void execSetBoneLocation(FFrame &Stack, RESULT_DECL);
-    void execSetBoneRotation(FFrame &Stack, RESULT_DECL);
-    void execSetBoneDirection(FFrame &Stack, RESULT_DECL);
 };
 
 // AActor::execSetBoneLocation

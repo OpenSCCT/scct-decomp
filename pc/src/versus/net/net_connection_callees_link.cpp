@@ -33,32 +33,8 @@ __declspec(noinline) void UNetConnection::ReceivedNak(INT NakPacketId)
     }
 }
 
-// 0xdfcb0
-void UChannel::ReceivedAcks()
-{
-    INT DoClose = 0;
-    while (OutRec && OutRec->ReceivedAck) {
-        DoClose |= OutRec->bClose;
-        FOutBunch *Release = OutRec;
-        OutRec = OutRec->Next;
-        delete Release;
-        NumOutRec--;
-        Connection->unk_b8--;
-    }
-    if (DoClose || (OpenTemporary && OpenAcked))
-        delete this;
-}
-
-// 0xe04e0
-UBOOL UChannel::IsKnownChannelType(INT Type)
-{
-    if (Type >= 0 && Type < CHTYPE_MAX && ChannelClasses[Type])
-        return 1;
-    return 0;
-}
-
 // 0x10ed60
-__declspec(noinline) void AActor::eventUnknown83f93(INT A)
+__declspec(noinline) void APlayerController::eventUnknown83f93(INT A)
 {
     struct { INT A; } Parms;
     Parms.A = A;
@@ -66,7 +42,7 @@ __declspec(noinline) void AActor::eventUnknown83f93(INT A)
 }
 
 // 0xcab00
-__declspec(noinline) void UTravelNotify::eventUnknown1411(BYTE A)
+__declspec(noinline) void ULANErrorHandler::eventUnknown1411(BYTE A)
 {
     struct { BYTE A; } Parms;
     Parms.A = A;
@@ -81,59 +57,6 @@ FOutBunch::FOutBunch(UChannel *InChannel, UBOOL bInClose)
 {
     if (Channel->NumOutRec >= RELIABLE_BUFFER - 1 + bClose)
         ArIsError = 1;
-}
-
-// 0xe0090
-INT UChannel::SendBunch(FOutBunch *Bunch, UBOOL Merge)
-{
-    unk_48 += Bunch->GetNumBytes();
-    if (OpenPacketId == INDEX_NONE && OpenedLocally) {
-        Bunch->bOpen = 1;
-        OpenTemporary = !Bunch->bReliable;
-    }
-    FOutBunch *OutBunch = 0;
-    if (Merge && Connection->LastOut.ChIndex == Bunch->ChIndex && Connection->AllowMerge
-        && Connection->LastEnd.GetNumBits()
-        && Connection->LastEnd.GetNumBits() == Connection->Out.GetNumBits()
-        && Connection->Out.GetNumBits() + Bunch->GetNumBits() + 65 <= Connection->MaxPacket) {
-        Connection->LastOut.SerializeBits(Bunch->GetData(), Bunch->GetNumBits());
-        Connection->LastOut.bReliable |= Bunch->bReliable;
-        Connection->LastOut.bOpen |= Bunch->bOpen;
-        Connection->LastOut.bClose |= Bunch->bClose;
-        OutBunch = Connection->LastOutBunch;
-        Bunch = &Connection->LastOut;
-        Connection->LastStart.Pop(Connection->Out);
-        Connection->OutBunAcc--;
-    }
-    if (Bunch->bReliable) {
-        if (!OutBunch) {
-            Bunch->Next = 0;
-            Bunch->ChSequence = ++Connection->OutReliable[ChIndex];
-            NumOutRec++;
-            Connection->unk_b8++;
-            OutBunch = new (L"FOutBunch") FOutBunch(*Bunch);
-            FOutBunch **OutLink;
-            for (OutLink = &OutRec; *OutLink; OutLink = &(*OutLink)->Next)
-                ;
-            *OutLink = OutBunch;
-        } else {
-            Bunch->Next = OutBunch->Next;
-            *OutBunch = *Bunch;
-        }
-        Connection->LastOutBunch = OutBunch;
-    } else {
-        OutBunch = Bunch;
-        Connection->LastOutBunch = 0;
-    }
-    OutBunch->ReceivedAck = 0;
-    INT PacketId = Connection->SendRawBunch(*OutBunch, 1);
-    if (OpenPacketId == INDEX_NONE && OpenedLocally)
-        OpenPacketId = PacketId;
-    if (OutBunch->bClose)
-        SetClosingFlag();
-    Connection->LastOut = *OutBunch;
-    Connection->LastEnd = FBitWriterMark(Connection->Out);
-    return PacketId;
 }
 
 // 0xc550
@@ -174,54 +97,54 @@ UPackageMap::UPackageMap() : NameIndices()
 }
 
 // 0x85800: at most 0x48 bytes of a record, unpacked from the stack
-void LoadMovementRecord(FMovementRecord *Record, const void *Source, INT Size)
+void BlowfishSetKey(FBlowfish *Record, const void *Source, INT Size)
 {
     if (Size > 0x48)
         Size = 0x48;
     void *Buffer = _alloca((Size + 3) & ~3);
     memcpy(Buffer, Source, Size);
-    UnpackMovementRecord(Buffer, Size);
-    Record->Data[0] = 0;
+    BlowfishHashKey((BYTE *)Buffer, Size);
+    Record->P[0] = 0;
 }
 
 // 0x10c760
-FMovementRecord *UNetConnection::GetMovementRecord(BYTE Key)
+FBlowfish *UNetConnection::GetCipher(BYTE Key)
 {
-    if (Key == MovementKeys[0])
-        return &MovementRecords[0];
-    if (Key == MovementKeys[1])
-        return &MovementRecords[1];
-    INT Index = 1 - CurrentMovement;
-    CurrentMovement = Index;
-    MovementKeys[Index] = Key;
-    FMovementRecord *Record = &MovementRecords[Index];
-    LoadMovementRecord(Record, GMovementSources[Key], 0x48);
+    if (Key == CipherKeys[0])
+        return &Ciphers[0];
+    if (Key == CipherKeys[1])
+        return &Ciphers[1];
+    INT Index = 1 - CurrentCipher;
+    CurrentCipher = Index;
+    CipherKeys[Index] = Key;
+    FBlowfish *Record = &Ciphers[Index];
+    BlowfishSetKey(Record, GMovementSources[Key], 0x48);
     return Record;
 }
 
 // 0x10c7d0
-void UNetConnection::UpdateMovement()
+void UNetConnection::UpdateCipher()
 {
-    if (--MovementCountdown < 0) {
-        MovementCountdown = rand() * 999 / 0x7fff;
+    if (--CipherCountdown < 0) {
+        CipherCountdown = rand() * 999 / 0x7fff;
         FLOAT Fraction = rand() * (1.f / 0x7fff);
         BYTE Key = (BYTE)(INT)(GMovementCount * Fraction);
-        if (Key == MovementKeys[0])
-            CurrentMovement = 0;
-        else if (Key == MovementKeys[1])
-            CurrentMovement = 1;
+        if (Key == CipherKeys[0])
+            CurrentCipher = 0;
+        else if (Key == CipherKeys[1])
+            CurrentCipher = 1;
         else
-            GetMovementRecord(Key);
+            GetCipher(Key);
     }
 }
 
 // Scaffolding for the link.
 void Escape(void *);
-void Driver_net_connection_callees(UNetConnection *C, UNetConnection *D, FMovementRecord *Record,
+void Driver_net_connection_callees(UNetConnection *C, UNetConnection *D, FBlowfish *Record,
                                    const void *Source, INT N)
 {
-    LoadMovementRecord(Record, Source, N);
-    Escape(C->GetMovementRecord(N));
-    C->UpdateMovement();
-    D->UpdateMovement();
+    BlowfishSetKey(Record, Source, N);
+    Escape(C->GetCipher(N));
+    C->UpdateCipher();
+    D->UpdateCipher();
 }

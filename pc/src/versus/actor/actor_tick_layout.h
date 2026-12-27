@@ -20,31 +20,25 @@
 #include "../core/array_remove.h"
 #include "../math/down_vector.h"
 #include "actor_types.h"
+#include "../core/qword.h"
+#include "../engine/player.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
+#include "../object/property_base.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
 #pragma intrinsic(sqrt, atan2)
 
-class UClass;
 class UFunction;
-class UProperty;
 class UPackageMap;
 class UActorChannel;
 struct FPropertyRetirement;
 class FArchive;
 class UEngine;
 class UNetDriver;
-struct FFrame;
-struct FStateFrame;
 struct FPropertyRetirement;
 
-typedef unsigned __int64 QWORD;
-
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -57,81 +51,11 @@ template<class T> inline T Clamp(const T X, const T Low, const T High)
 template<class T> inline T Abs(const T A) { return A >= (T)0 ? A : -A; }
 
 
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void CleanupDestroyed(BYTE *Data);
-
-    UField *Children;
-    BYTE    unk_34[0x68 - 0x34];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0xac - 0x8c];
-    TArray<BYTE> Defaults;
-    BYTE  unk_b8[0x104 - 0xb8];
-    void (*ClassConstructor)(void *);
-    BYTE  unk_108[0x10c - 0x108];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_30[0x56 - 0x30];
-    _WORD RepIndex;
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UStruct *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 // The frame of an object that runs state code.
 // The mask sits at 0x1c: the engine packs its structures to four bytes.
 #pragma pack(push, 4)
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-    QWORD   ProbeMask;
-};
 #pragma pack(pop)
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
@@ -233,7 +157,6 @@ class UModel;
 class UNetConnection;
 class UObjectPool;
 class UParticleEmitter;
-class UPlayer;
 class UPlayerInput;
 class UPrimitive;
 class USXBoxLiveRef;
@@ -1300,11 +1223,6 @@ struct FCheckResult {
 
     FCheckResult() {}
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
-};
-
-class UPlayer : public UObject {
-public:
-    virtual void ReadInput(FLOAT DeltaTime);
 };
 
 // An actor made during the level's tick, still to be ticked itself.

@@ -2,12 +2,7 @@
 
 #include "objects.h"
 #include "field_iterator.h"
-
-class UProperty : public UField {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
+#include "property_base.h"
 
 inline INT appStricmp(const TCHAR *A, const TCHAR *B)
 {

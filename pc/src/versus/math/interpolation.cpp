@@ -1,19 +1,17 @@
-// Work item 0212: Versus RVA 0x530c0-0x5345b.
-// Core math helpers (UnMath): matrix to quaternion, rotation-unit and float
-// constant-rate interpolation, vector constant-rate move, perpendicular axes.
+// interpolation.cpp -- moving a value, an angle or a vector towards a target; a matrix as a
+// quaternion
+//
+// Core math helpers (UnMath): matrix to quaternion, rotation-unit and float constant-rate
+// interpolation, vector constant-rate move, perpendicular axes.
 
 #include "core_math.h"
-
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
 
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
     return X < Min ? Min : X < Max ? X : Max;
 }
-template <class T> inline T Abs(const T A) { return (A >= (T)0) ? A : -A; }
 
-// RVA 0x530c0 (LTCG: matrix in ECX, result pointer on the stack, caller pops).
+// FMatrixToQuat
 FQuat FMatrixToQuat(const FMatrix &M)
 {
     FQuat Q;
@@ -49,8 +47,7 @@ FQuat FMatrixToQuat(const FMatrix &M)
     return Q;
 }
 
-// RVA 0x53200 (LTCG: Desired in EDX, Rate and Current on the stack).
-// Turns a 16-bit rotation component toward Desired by at most Rate.
+// FixedTurnTo: turns a 16-bit rotation component toward Desired by at most Rate.
 INT FixedTurnTo(INT Desired, FLOAT Rate, INT Current)
 {
     Current &= 0xFFFF;
@@ -97,7 +94,7 @@ INT FixedTurnTo(INT Desired, FLOAT Rate, INT Current)
     return Result & 0xFFFF;
 }
 
-// RVA 0x532c0: move Current toward Target by at most DeltaTime * Speed.
+// FInterpConstantTo: move Current toward Target by at most DeltaTime * Speed.
 FLOAT FInterpConstantTo(FLOAT Current, FLOAT Target, FLOAT DeltaTime, FLOAT Speed)
 {
     FLOAT MaxStep = DeltaTime * Speed;
@@ -105,7 +102,7 @@ FLOAT FInterpConstantTo(FLOAT Current, FLOAT Target, FLOAT DeltaTime, FLOAT Spee
     return Delta + Current;
 }
 
-// RVA 0x53310 (LTCG: Current in ECX, Target in EAX, result pointer in EDX).
+// VInterpConstantTo
 FVector VInterpConstantTo(const FVector &Current, const FVector &Target, FLOAT DeltaTime, FLOAT Speed)
 {
     FLOAT MaxStep = DeltaTime * Speed;
@@ -120,31 +117,7 @@ FVector VInterpConstantTo(const FVector &Current, const FVector &Target, FLOAT D
     }
     return FVector(Current.X + DX, Current.Y + DY, Current.Z + DZ);
 }
-// RVA 0x53380 (LTCG: this in ECX, Axis1 in EDX, Axis2 in ESI). Near miss:
-// the cross product loads two operand pairs in the other order (8 bytes).
-// Neutral name: two unit axes perpendicular to this vector.
-void FVector::FindPerpendicularAxes(FVector &Axis1, FVector &Axis2) const
-{
-    if (Abs(X) >= Abs(Y))
-    {
-        FLOAT Scale = 1.f / appSqrt(X * X + Z * Z);
-        Axis1.X = -(Scale * Z);
-        Axis1.Y = 0.f;
-        Axis1.Z = Scale * X;
-    }
-    else
-    {
-        FLOAT Scale = 1.f / appSqrt(Y * Y + Z * Z);
-        Axis1.X = 0.f;
-        Axis1.Y = Scale * Z;
-        Axis1.Z = -(Scale * Y);
-    }
-    Axis2 = *this ^ Axis1;
-}
 
-// Scaffolding for the link, not part of the unit.
-void Escape(void *);
 void Driver_530c0(FQuat *Out, const FMatrix *M) { *Out = FMatrixToQuat(*M); }
 INT Driver_53200(INT D, FLOAT R, INT C) { return FixedTurnTo(D, R, C); }
 void Driver_53310(FVector *Out, const FVector *C, const FVector *T, FLOAT A, FLOAT B) { *Out = VInterpConstantTo(*C, *T, A, B); }
-void Driver_53380(const FVector *N, FVector *A, FVector *B) { N->FindPerpendicularAxes(*A, *B); }

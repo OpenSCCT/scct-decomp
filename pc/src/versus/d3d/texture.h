@@ -5,11 +5,6 @@
 #include "../lib/directx/d3d8_device.h"
 #include "../materials/base_texture.h"
 
-class FCompositeTexture : public FBaseTexture {
-public:
-    virtual INT GetNumChildren() = 0;
-    virtual FTexture *GetChild(INT index, INT *x, INT *y) = 0;
-};
 class FD3DTexture : public FD3DResource {
 public:
     IDirect3DSurface8 *RenderTargetSurface, *DepthStencilSurface;

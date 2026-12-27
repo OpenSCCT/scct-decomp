@@ -6,13 +6,10 @@
 #include "../object/subsystem.h"
 #include "../engine/interactions.h"
 
-inline UNameProperty::UNameProperty(ECppProperty, INT InOffset, FName InCategory, DWORD InFlags)
-    : UProperty(EC_CppProperty, InOffset, InCategory, InFlags)
-{}
-
 #include "input_alias.h"
 #include "../object/object_flags.h"
 #include "input.h"
+#include "../object/uclass_defaults.h"
 
 // RegisterEngineClasses initializes this stock UClass in place. The Core class
 // record gives its 0x114-byte extent, and the shutdown table uses this C symbol.

@@ -149,25 +149,3 @@ void CLobbySrvConnectionList::RemoveReceived( int ServerId, int RoomId )
         }
     }
 }
-
-// FAKEMATCH: the original is CLobbySrvConnectionList::AddMessage, which stands before
-// SendToAllServers in the program. The first function of a file that destroys a clDataList numbers
-// its exception states differently.
-bool HasData( clDataList Data )
-{
-    clDataList Message;
-
-    Message.Add( Data );
-    return Message.Count() != 0;
-}
-
-// CLobbySrvConnectionList::SendToAllServers: wraps a message in one of the lobby servers' type and sends it
-// to every one of them.
-bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataList Data )
-{
-    clDataList Message;
-
-    Message.Add( Type );
-    Message.Add( Data );
-    return SendToAll( MESSAGE_LOBBY, Priority, &Message );
-}

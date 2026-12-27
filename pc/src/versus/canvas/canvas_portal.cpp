@@ -14,20 +14,17 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../materials/material.h"
+#include "../render/render_streams.h"
+#include "../actor/controller.h"
+#include "../materials/base_texture.h"
+#include "canvas_util.h"
+#include "../script/frame.h"
 
-typedef unsigned __int64 QWORD;
-#define RESULT_DECL void *const Result
 #define NULL 0
 
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
 extern FMatrix GIdentityMatrix;
-extern FVector *GAmbientLight;
 
 class FRenderInterface;
-class FVertexStream;
 
 class FRenderState
 {
@@ -63,37 +60,7 @@ public:
     FRenderState *State;                                           // +0x14
 };
 
-class FRenderTarget
-{
-public:
-    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
-    virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual INT GetHeight();                                       // +0x1c
-    virtual INT GetWidth();                                        // +0x20
-};
-
-class AActor : public UObject
-{
-public:
-    virtual void GetViewpoint(FVector *Location, FRotator *Rotation);
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual INT MaterialUSize();
-    virtual INT MaterialVSize();
-BYTE unk_28[0x1a0 - 0x28];
-    void *Region;                                                  // +0x1a0
-};
-
-class APlayerController
-{
-public:
-    BYTE unk_0[0x308];
-    FLOAT FovAngle;                                                // +0x308
-};
-
 class UCanvas;
-class FCanvasUtil;
 
 class FCacheFlusher
 {
@@ -109,6 +76,8 @@ public:
     virtual void Flush(QWORD CacheId);                             // +0x7c
 };
 
+#include "../render/render_targets.h"
+
 class UViewport
 {
 public:
@@ -119,8 +88,8 @@ public:
     BYTE unk_6c[0x70 - 0x6c];
     FCacheFlusher *RenDev;                                         // +0x70
     BYTE unk_74[0xe4 - 0x74];
-    FRenderTarget RenderTarget;                                    // +0xe4
-    BYTE unk_e8[0x140 - 0xe8];
+    FViewportRenderTarget RenderTarget;                                    // +0xe4
+    BYTE unk_f4[0x140 - 0xf4];
     FRenderInterface *RI;                                          // +0x140
     BYTE unk_144[0x14c - 0x144];
     INT Precaching;                                                // +0x14c
@@ -130,49 +99,7 @@ public:
 #include "../core/containers.h"
 #include "../actor/actor_types.h"
 
-struct FFrame
-{
-    void *VfTable;
-    void *Node;                 // +0x04
-    UObject *Object;            // +0x08
-    BYTE *Code;                 // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-struct FCanvasVertex { FLOAT X, Y, Z; DWORD Color; FLOAT U, V; };
-
-class FVertexStream
-{
-public:
-    virtual QWORD GetCacheId();
-};
-
 extern const FLOAT GOne;
-
-class FCanvasUtil : public FVertexStream
-{
-public:
-    INT PrimitiveType;                                             // +0x04
-    UMaterial *Material;                                           // +0x08
-    INT NumPrimitives;                                             // +0x0c
-    FRenderInterface *RI;                                          // +0x10
-    BYTE unk_14[0x54 - 0x14];
-    FMatrix ScreenToClip;                                          // +0x54
-    TArray<FCanvasVertex> Vertices;                                // +0x94
-    QWORD CacheId;                                                 // +0xa0
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI);
-    ~FCanvasUtil();
-    void Flush();
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                  FLOAT Z, UMaterial *InMaterial, FColor Color);
-    void Init(FRenderInterface *InRI, FLOAT Width, FLOAT Height);  // 0x103f00
-};
 
 FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
 {
@@ -190,7 +117,7 @@ FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
         else
             Vertices.Data = GMalloc->Malloc(1362 * sizeof(FCanvasVertex), L"FArray::Empty");
     }
-    Init(InRI, (FLOAT)RenderTarget->GetWidth(), (FLOAT)RenderTarget->GetHeight());
+    SetTransforms(InRI, (FLOAT)RenderTarget->GetHeight(), (FLOAT)RenderTarget->GetWidth());
 }
 
 void FCanvasUtil::Flush()
@@ -202,7 +129,7 @@ void FCanvasUtil::Flush()
         RI->State->SetTransform(RI, 1, &GIdentityMatrix);
         RI->State->SetTransform(RI, 2, &ScreenToClip);
         INT FirstVertex = RI->State->SetDynamicStream(RI, 0, this);
-        RI->State->SetLight(RI, 0, FPlane(*GAmbientLight, 0), 1, 0, 0);
+        RI->State->SetLight(RI, 0, FPlane(GMath_Zero, 0), 1, 0, 0);
         RI->State->SetMaterial(RI, Material, 0);
         RI->EnableLighting(0, 0);
         RI->SetCullMode(2);
@@ -337,10 +264,10 @@ FActorSceneNode::FActorSceneNode(UViewport *InViewport, FRenderTarget *InRenderT
     : FSceneNode(InViewport, InRenderTarget)
 {
     FPointRegion Temp;
-    InCameraActor->GetViewpoint(&ViewOrigin, &ViewRotation);
-    PointRegion(&ViewOrigin, Model, &Temp, InViewActor->Region);
+    InCameraActor->GetTransform(ViewOrigin, ViewRotation);
+    PointRegion(&ViewOrigin, Model, &Temp, InViewActor->Level);
     ViewActor = InViewActor;
-    ViewZone = Viewport->Precaching ? 0 : PointRegion(&ViewOrigin, Model, &Temp, InViewActor->Region)->ZoneNumber;
+    ViewZone = Viewport->Precaching ? 0 : PointRegion(&ViewOrigin, Model, &Temp, InViewActor->Level)->ZoneNumber;
     FovAngle = InFOV;
     SceneNode_Setup(this);
 }

@@ -7,6 +7,7 @@
 #define VERSUS_VECTOR_SIZE_CALLED   // retail calls the copy out of line
 #include "shadow_bitmap_render.h"
 #include "../render/render_proxy_materials.h"
+#include "../math/identity_matrix.h"
 
 BYTE appCeilLogTwo(DWORD Value);                            // 0x12050
 
@@ -77,14 +78,14 @@ void FShadowRenderState::SetMaterial(FRenderInterface *RI, UMaterial *Material, 
     UShader *Shader = Cast<UShader>(Material);
     if (!ShadowColor) {
         ShadowColor = ConstructObject<UConstantColor>(&UConstantColor::PrivateStaticClass,
-                                                      GObjTransientPkg);
+                                                      UObject::GObjTransientPkg);
         GGlobalTempObjects->GlobalObjectPtrs.AddItem((UObject **)&ShadowColor);
     }
     ShadowColor->Color = FColor(128, 128, 128, 255 - ShadowRI->ShadowState.Darkness);
     if (Shader) {
         if (!ShadowShader) {
             ShadowShader = ConstructObject<UShader>(&UShader::PrivateStaticClass,
-                                                    GObjTransientPkg);
+                                                    UObject::GObjTransientPkg);
             GGlobalTempObjects->GlobalObjectPtrs.AddItem((UObject **)&ShadowShader);
         }
         ShadowShader->Diffuse = ShadowColor;
@@ -93,8 +94,6 @@ void FShadowRenderState::SetMaterial(FRenderInterface *RI, UMaterial *Material, 
     } else
         ShadowRI->RI->SetMaterial(ShadowColor, 0);
 }
-
-extern FMatrix GIdentityMatrix;
 
 // FCanvasUtil::FCanvasUtil (0x111ad0)
 FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
@@ -115,7 +114,7 @@ __declspec(noinline) void FCanvasUtil::Flush()
         RI->EnableFog(0, 0, 0, FColor(0, 0, 0));
         RI->SetTransform(0, GIdentityMatrix);
         RI->SetTransform(1, GIdentityMatrix);
-        RI->SetTransform(2, CanvasToScreen);
+        RI->SetTransform(2, ScreenToClip);
         INT FirstVertex = RI->SetDynamicStream(0, this);
         RI->EnableLighting(0, 1, 0, 0, 0, FSphere(GMath_Zero, 0.f));
         RI->SetMaterial(Material, 0);

@@ -5,40 +5,7 @@
 #include "../script/core_natives.h"
 #include "../core/exec.h"
 #include "../object/subsystem.h"
-
-// Engine.Player, as far as its constructor shows it: an object that is also an output device and
-// that takes console commands.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    virtual ~UPlayer();
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
-
-class UNetConnection : public UPlayer {
-public:
-    UNetConnection();
-    virtual ~UNetConnection();
-};
-
-class UTcpipConnection : public UNetConnection {
-public:
-    virtual ~UTcpipConnection();
-    static void InternalConstructor(void *X);
-};
-
-class UNetDriver : public USubsystem, public FExec {
-public:
-    UNetDriver();
-    virtual ~UNetDriver();
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
-
-class UTcpNetDriver : public UNetDriver {
-public:
-    virtual ~UTcpNetDriver();
-    static void InternalConstructor(void *X);
-};
+#include "tcp_net_classes.h"
 
 // Placement in the storage the object system allocated.
 enum EInternal { EC_Internal };

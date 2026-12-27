@@ -3,11 +3,13 @@
 // The executable does not name these functions or the global. LinkerNameSort, LinkerImportSort,
 // LinkerExportSort and GTempSave follow common usage for this engine and are not confirmed by
 // evidence. SavePackage passes the functions to qsort.
+
 #include "object_saving.h"
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/archive.h"
 #include "object.h"
+#include "../core/containers.h"
 
 struct UnnamedOwner_1b9a0
 {
@@ -15,7 +17,7 @@ struct UnnamedOwner_1b9a0
     INT *Counts;        // +0xe8, indexed by UObject::Index
 };
 
-// Neutral name: the concrete archive class is not identified.
+// FArchiveTagUsed_1b9a0
 class FArchiveTagUsed_1b9a0 : public FArchive
 {
 public:
@@ -67,4 +69,21 @@ INT __cdecl LinkerExportSort(const void *A, const void *B)
 {
     return GTempSave->MapObject(((FObjectExport *)B)->Object)
         - GTempSave->MapObject(((FObjectExport *)A)->Object);
+}
+
+// Context for the link, never a unit of its own.
+
+// The link reads the functions below as context. Other sources record them.
+INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
+
+// UseCallees: name and body are ours
+void UseCallees(FArray &Array, TArray<TCHAR> &Text, TArray<BYTE> &Bytes, TCHAR *Buffer)
+{
+    Array.Remove(1, 2, 3);
+    Array.Empty(1, 2);
+    Array.~FArray();
+    Text.Remove(1, 2);
+    Text.~TArray();
+    Bytes.~TArray();
+    appSprintf(Buffer, Buffer, 1);
 }

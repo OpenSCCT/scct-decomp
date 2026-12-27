@@ -1,5 +1,7 @@
-// Work item 0062 (LTCG retry): Versus RVA 0xf820-0xfd4a. FString helpers and
-// the INI text parser of FConfigFile. All link-time optimised (/GL + /LTCG).
+// config_file.cpp -- FConfigFile: reading and writing one configuration file
+//
+// FString helpers and the INI text parser of FConfigFile.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
@@ -19,7 +21,7 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
     return X < Min ? Min : X < Max ? X : Max;
 }
 
-// RVA 0xf820
+// FString::Mid
 FString FString::Mid(INT Start, INT Count) const
 {
     DWORD End = Start + Count;
@@ -28,7 +30,7 @@ FString FString::Mid(INT Start, INT Count) const
     return FString(End - Start, **this + Start);
 }
 
-// RVA 0xf890
+// FString::InStr
 INT FString::InStr(const TCHAR* SubStr, UBOOL Right) const
 {
     if (!Right)
@@ -51,15 +53,15 @@ INT FString::InStr(const TCHAR* SubStr, UBOOL Right) const
     }
 }
 
-UBOOL appLoadFileToString(FString& Result, const TCHAR* Filename, FFileManager* FileManager = GFileManager); // RVA 0x12b10
-INT appParseConfigLine(TCHAR* Str);           // RVA 0x11960
+UBOOL appLoadFileToString(FString& Result, const TCHAR* Filename, FFileManager* FileManager = GFileManager);
+INT appParseConfigLine(TCHAR* Str);
 
 // TArray<TPair> of FConfigSection (0x1c-byte pairs).
 class FSectionPairArray : public FArray
 {
 public:
     FSectionPairArray() { Data = 0; ArrayNum = 0; ArrayMax = 0; }
-    ~FSectionPairArray();                     // RVA 0x14980
+    ~FSectionPairArray();
 };
 
 // FConfigSection: TMultiMap<FString,FString> (pairs of 0x1c bytes).
@@ -70,10 +72,10 @@ public:
     INT* Hash;
     INT HashCount;
     FConfigSection();
-    ~FConfigSection();                        // RVA 0x9ab0d0
-    void Rehash();                            // RVA 0x14850
-    void Shrink();                            // RVA 0x14250
-    FString& Add(const TCHAR* InKey, const TCHAR* InValue); // RVA 0x14900
+    ~FConfigSection();
+    void Rehash();
+    void Shrink();
+    FString& Add(const TCHAR* InKey, const TCHAR* InValue);
 };
 
 // TMap<FString,FConfigSection> pair (0x24 bytes).
@@ -87,8 +89,8 @@ struct FConfigPair
 class FConfigPairArray : public FArray
 {
 public:
-    void Empty(INT Slack);                    // RVA 0x14bd0
-    static void DestructPair(FConfigPair* Pair); // RVA 0x14e50
+    void Empty(INT Slack);
+    static void DestructPair(FConfigPair* Pair);
 };
 
 class FConfigFile
@@ -98,22 +100,22 @@ public:
     INT* Hash;
     INT HashCount;
 
-    void Rehash();                            // RVA 0x14a30
+    void Rehash();
     void Empty(INT Slack = 0)
     {
         Pairs.Empty(Slack);
         HashCount = 8;
         Rehash();
     }
-    void Shrink();                            // RVA 0x14390
-    FConfigSection* Find(const FString& Key);                            // RVA 0x14480
-    FConfigSection& Set(const TCHAR* InKey, const FConfigSection& Value); // RVA 0x143f0
+    void Shrink();
+    FConfigSection* Find(const FString& Key);
+    FConfigSection& Set(const TCHAR* InKey, const FConfigSection& Value);
 
     void ProcessInputFileContents(FString& Contents);
     void Read(const TCHAR* Filename);
 };
 
-// RVA 0x14200. Not marked inline: the linker expands it into 0xf930 at /Ob2,
+// FConfigSection::FConfigSection: not marked inline: the linker expands it into 0xf930 at /Ob2,
 // while 0xfb40 calls it, which reproduces only when built with /Ob1.
 FConfigSection::FConfigSection()
 :   Hash(0), HashCount(8)
@@ -121,7 +123,7 @@ FConfigSection::FConfigSection()
     Rehash();
 }
 
-// RVA 0xf930
+// FConfigFile::ProcessInputFileContents
 void FConfigFile::ProcessInputFileContents(FString& Contents)
 {
     Empty();
@@ -174,7 +176,7 @@ void FConfigFile::ProcessInputFileContents(FString& Contents)
     Shrink();
 }
 
-// RVA 0xfb40
+// FConfigFile::Read
 void FConfigFile::Read(const TCHAR* Filename)
 {
     Empty();
@@ -227,9 +229,7 @@ void FConfigFile::Read(const TCHAR* Filename)
     }
 }
 
-// Scaffolding for the link, not part of the unit. The bodies below stand in
-// for callees in other units of the same LTCG module; they are defined only so
-// the linker gives them retail's register conventions.
+// Scaffolding for the link, not part of the units.
 void Escape(void*);
 void* Alloc(INT);
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcsncpy(TCHAR*, const TCHAR*, unsigned int);
@@ -244,11 +244,11 @@ extern "C" __declspec(dllimport) TCHAR* __cdecl wcschr(const TCHAR*, TCHAR);
 extern "C" __declspec(dllimport) INT __cdecl _wtoi(const TCHAR*);
 extern "C" __declspec(dllimport) void* __cdecl memmove(void*, const void*, unsigned int);
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR*, const TCHAR*);
-extern const TCHAR ConfigParseTag[];          // 0x10c71080
+extern const TCHAR ConfigParseTag[];
 class FOutputDevice;
 inline TCHAR appToUpper(TCHAR c) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c - ('a' - 'A')); }
 #pragma auto_inline(off)
-DWORD appStrihash(const TCHAR* Data)          // RVA 0xf6b0
+DWORD appStrihash(const TCHAR* Data)
 {
     DWORD Hash = 0;
     while (*Data)

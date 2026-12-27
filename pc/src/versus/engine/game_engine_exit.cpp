@@ -1,8 +1,7 @@
-/* Work item 0212: UGameEngine virtuals (RVA 0xe8380-0xe86ca).
-   Reflected vtable UGameEngine@3041e8 slots 25 (0xe8380), 9 (0xe83f0),
-   41 (0xe8450), 26 (0xe8580). Field names follow UE2 UGameEngine where the
-   offsets agree (GLevel 0x130, GPendingLevel 0x138, LastURL 0x13c); the
-   subsystem pointers at 0x34-0x40 are named neutrally. */
+// game_engine_exit.cpp -- UGameEngine::Exit, UGameEngine::Destroy, UGameEngine::SetProgress and more
+//
+// Reflected vtable UGameEngine@3041e8 slots 25, 9, 41, 26.
+// Earlier notes cite UE2.
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -14,8 +13,9 @@
 #include "../core/containers.h"
 #include "../core/string_compare.h"
 #include "url.h"
+#include "../net/channels.h"
+#include "../net/net_driver.h"
 
-class UnnamedObject_ec;
 /* Object at UGameEngine 0x130 (GLevel); its field 0xec is an owned object. */
 class ULevel : public UObject
 {
@@ -24,7 +24,7 @@ public:
     virtual void Virtual23();
     virtual void Virtual24();
     virtual void Exit();
-    virtual void UnnamedVirtual26();
+    virtual void HandleDisconnect();
     virtual void Virtual27();
     virtual void Virtual28();
     virtual void Virtual29();
@@ -37,107 +37,39 @@ public:
     virtual void Virtual36();
     virtual void Virtual37();
     BYTE unk_28[0xec - 0x28];
-    UnnamedObject_ec *OwnedEC;
+    UNetDriver *NetDriver;
 };
 
-/* Unnamed global object freed in Destroy (0x10c8bbf0). Its destructor is
-   FUN_10a84b30 (outside this item): it stores the vtable and destroys the
-   member at 0xc; the LTCG build passes this in EAX. */
-struct FUnnamedMember_a85390
+// The queue of travel requests, freed in Destroy.
+struct FTravelRequestArray
 {
-    ~FUnnamedMember_a85390();
+    ~FTravelRequestArray();
 };
-class FUnnamedGlobal_c8bbf0
+class FTravelQueue
 {
 public:
     virtual void Virtual00();
-    __declspec(noinline) ~FUnnamedGlobal_c8bbf0();
+    __declspec(noinline) ~FTravelQueue();
     void operator delete(void *P) { GMalloc->Free(P); }
-    INT Field04, Field08;
-    FUnnamedMember_a85390 Member0C;
+    INT unk_4, unk_8;
+    FTravelRequestArray unk_c;
 };
-extern FUnnamedGlobal_c8bbf0 *GUnnamedGlobal_c8bbf0;
+extern FTravelQueue *GTravelLauncher;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-/* Objects reached through GLevel/GPendingLevel 0xec -> 0x38 -> 0xef0;
-   neutral names. */
-class UnnamedObject_ef0 : public UObject {
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Exit();
-    virtual void UnnamedVirtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-};
-class UnnamedObject_38 : public UObject
-{
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Exit();
-    virtual void UnnamedVirtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    BYTE unk_28[0xef0 - 0x28];
-    UnnamedObject_ef0 *ObjectEF0;
-};
-class UnnamedObject_ec : public UObject
-{
-public:
-    virtual void Virtual22();
-    virtual void Virtual23();
-    virtual void Virtual24();
-    virtual void Exit();
-    virtual void UnnamedVirtual26();
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void Virtual32();
-    virtual void Virtual33();
-    virtual void Virtual34();
-    virtual void Virtual35();
-    virtual void Virtual36();
-    virtual void Virtual37();
-    BYTE unk_28[0x38 - 0x28];
-    UnnamedObject_38 *Object38;
-};
-
 class UFunction;
 
-/* Actor->0x52c (HUD in UE2 terms); event thunk at 0xee0a0. */
-class UnnamedHUD : public UObject
+// Actor->0x52c (HUD in UE2 terms); event thunk.
+class AHUD : public UObject
 {
 public:
     virtual void Virtual22();
     virtual void Virtual23();
     virtual void Virtual24();
     virtual void Exit();
-    virtual void UnnamedVirtual26();
+    virtual void HandleDisconnect();
     virtual void Virtual27();
     virtual void Virtual28();
     virtual void Virtual29();
@@ -150,21 +82,21 @@ public:
     virtual void Virtual36();
     virtual void Virtual37();
 UFunction *FindFunctionChecked(FName Name, INT Global = 0);
-    __declspec(noinline) void eventUnnamed_b19()
+    __declspec(noinline) void eventShowUpgradeMenu()
     {
         ProcessEvent(FindFunctionChecked(NAME_ShowUpgradeMenu), 0);
     }
 };
 
-/* Viewport->Actor (player controller); event thunk at 0xee010. */
-class UnnamedPlayerController : public UObject
+// Viewport->Actor (player controller); event thunk.
+class APlayerController : public UObject
 {
 public:
     virtual void Virtual22();
     virtual void Virtual23();
     virtual void Virtual24();
     virtual void Exit();
-    virtual void UnnamedVirtual26();
+    virtual void HandleDisconnect();
     virtual void Virtual27();
     virtual void Virtual28();
     virtual void Virtual29();
@@ -177,7 +109,7 @@ public:
     virtual void Virtual36();
     virtual void Virtual37();
 UFunction *FindFunctionChecked(FName Name, INT Global = 0);
-    __declspec(noinline) void eventUnnamed_f86(INT Index, const FString &Text, FColor Color)
+    __declspec(noinline) void eventSetProgressMessage(INT Index, const FString &Text, FColor Color)
     {
         struct { INT Index; FString Text; FColor Color; } Parms;
         Parms.Index = Index;
@@ -185,14 +117,14 @@ UFunction *FindFunctionChecked(FName Name, INT Global = 0);
         Parms.Color = Color;
         ProcessEvent(FindFunctionChecked(NAME_SetProgressMessage), &Parms);
     }
-    void eventUnnamed_f87(FLOAT Duration)
+    void eventSetProgressTime(FLOAT Duration)
     {
         struct { FLOAT Duration; } Parms;
         Parms.Duration = Duration;
         ProcessEvent(FindFunctionChecked(NAME_SetProgressTime), &Parms);
     }
     BYTE unk_28[0x52c - 0x28];
-    UnnamedHUD *HUD52C;
+    AHUD *myHUD;
 };
 
 class UViewport : public UObject
@@ -202,7 +134,7 @@ public:
     virtual void Virtual23();
     virtual void Virtual24();
     virtual void Exit();
-    virtual void UnnamedVirtual26();
+    virtual void HandleDisconnect();
     virtual void Virtual27();
     virtual void Virtual28();
     virtual void Virtual29();
@@ -215,8 +147,8 @@ public:
     virtual void Virtual36();
     virtual void Virtual37();
     BYTE unk_28[0x2c - 0x28];
-INT Unknown2C;
-    UnnamedPlayerController *Actor; /* 0x30 */
+INT unk_2c;
+    APlayerController *Actor; /* 0x30 */
 };
 class UClient : public UObject
 {
@@ -225,7 +157,7 @@ public:
     virtual void Virtual23();
     virtual void Virtual24();
     virtual void Exit();
-    virtual void UnnamedVirtual26();
+    virtual void HandleDisconnect();
     virtual void Virtual27();
     virtual void Virtual28();
     virtual void Virtual29();
@@ -238,8 +170,8 @@ public:
     virtual void Virtual36();
     virtual void Virtual37();
     BYTE unk_28[0x2c - 0x28];
-UViewport **ViewportsData; /* TArray<UViewport*> Viewports at 0x2c */
-    INT ViewportsNum;
+UViewport **Viewports; /* TArray<UViewport*> Viewports at 0x2c */
+    INT NumViewports;
 };
 class UEngine : public UObject
 {
@@ -248,7 +180,7 @@ public:
     virtual void Virtual23();
     virtual void Virtual24();
     virtual void Exit();
-    virtual void UnnamedVirtual26();
+    virtual void HandleDisconnect();
     virtual void Virtual27();
     virtual void Virtual28();
     virtual void Virtual29();
@@ -261,10 +193,9 @@ public:
     virtual void Virtual36();
     virtual void Virtual37();
 virtual void SetClientTravel(UViewport *Viewport, const TCHAR *NextURL, UBOOL bItems, INT TravelType); /* slot 38 */
-    /* Slots 39-47 not recovered. */
     virtual void Virtual39();
     virtual void Virtual40();
-    virtual void UnnamedVirtual41(const TCHAR *First, const TCHAR *Second, FLOAT Duration); /* slot 41, name not recovered */
+    virtual void SetProgress(const TCHAR *First, const TCHAR *Second, FLOAT Duration); /* slot 41, name invented */
     virtual void Virtual42();
     virtual void Virtual43();
     virtual void Virtual44();
@@ -285,8 +216,8 @@ class UGameEngine : public UEngine
 public:
     virtual void Exit();
     virtual void Destroy();
-    virtual void UnnamedVirtual26();
-    virtual void UnnamedVirtual41(const TCHAR *First, const TCHAR *Second, FLOAT Duration);
+    virtual void HandleDisconnect();
+    virtual void SetProgress(const TCHAR *First, const TCHAR *Second, FLOAT Duration);
 
     UClient *Client;        /* 0x30 */
     UObject *Subsystem34;   /* 0x34 */
@@ -300,23 +231,21 @@ public:
     FURL LastURL;           /* 0x13c */
 };
 
-/* 0xe8380, vtable slot 25. */
 void UGameEngine::Exit()
 {
     if (Subsystem34) { delete Subsystem34; Subsystem34 = 0; }
-    if (GLevel->OwnedEC) { delete GLevel->OwnedEC; GLevel->OwnedEC = 0; }
+    if (GLevel->NetDriver) { delete GLevel->NetDriver; GLevel->NetDriver = 0; }
     if (Subsystem38) { delete Subsystem38; Subsystem38 = 0; }
     if (Subsystem40) { delete Subsystem40; Subsystem40 = 0; }
     if (Subsystem3C) { delete Subsystem3C; Subsystem3C = 0; }
 }
 
-/* 0xe83f0, vtable slot 9. */
 void UGameEngine::Destroy()
 {
-    if (GUnnamedGlobal_c8bbf0)
+    if (GTravelLauncher)
     {
-        delete GUnnamedGlobal_c8bbf0;
-        GUnnamedGlobal_c8bbf0 = 0;
+        delete GTravelLauncher;
+        GTravelLauncher = 0;
     }
     if (GPendingLevel)
         CancelPending();
@@ -324,45 +253,43 @@ void UGameEngine::Destroy()
     UEngine::Destroy();
 }
 
-/* 0xe8450, vtable slot 41. */
-void UGameEngine::UnnamedVirtual41(const TCHAR *First, const TCHAR *Second, FLOAT Duration)
+void UGameEngine::SetProgress(const TCHAR *First, const TCHAR *Second, FLOAT Duration)
 {
-    if (Client && Client->ViewportsNum)
+    if (Client && Client->NumViewports)
     {
-        UnnamedPlayerController *Actor = Client->ViewportsData[0]->Actor;
-        if (Duration == -1.f && Actor->HUD52C)
-            Actor->HUD52C->eventUnnamed_b19();
+        APlayerController *Actor = Client->Viewports[0]->Actor;
+        if (Duration == -1.f && Actor->myHUD)
+            Actor->myHUD->eventShowUpgradeMenu();
         {
             FString Text(First);
-            Actor->eventUnnamed_f86(0, Text, FColor(255, 255, 255, 255));
+            Actor->eventSetProgressMessage(0, Text, FColor(255, 255, 255, 255));
         }
         {
             FString Text(Second);
-            Actor->eventUnnamed_f86(1, Text, FColor(255, 255, 255, 255));
+            Actor->eventSetProgressMessage(1, Text, FColor(255, 255, 255, 255));
         }
-        Actor->eventUnnamed_f87(Duration);
+        Actor->eventSetProgressTime(Duration);
     }
 }
 
 /* Literals in writable .data (retail keeps a second copy of each). */
 
-/* 0xe8580, vtable slot 26. */
-void UGameEngine::UnnamedVirtual26()
+void UGameEngine::HandleDisconnect()
 {
     FString Error;
-    if (Client && Client->ViewportsNum)
+    if (Client && Client->NumViewports)
     {
-        if (GLevel && GLevel->OwnedEC && GLevel->OwnedEC->Object38 && GLevel->OwnedEC->Object38->ObjectEF0)
+        if (GLevel && GLevel->NetDriver && GLevel->NetDriver->ServerConnection && GLevel->NetDriver->ServerConnection->Channels[0])
         {
-            GLevel->OwnedEC->Object38->ObjectEF0->Virtual24();
-            GLevel->OwnedEC->Object38->Virtual28();
+            GLevel->NetDriver->ServerConnection->Channels[0]->Close();
+            GLevel->NetDriver->ServerConnection->FlushNet();
         }
-        if (GPendingLevel && GPendingLevel->OwnedEC && GPendingLevel->OwnedEC->Object38 && GPendingLevel->OwnedEC->Object38->ObjectEF0)
+        if (GPendingLevel && GPendingLevel->NetDriver && GPendingLevel->NetDriver->ServerConnection && GPendingLevel->NetDriver->ServerConnection->Channels[0])
         {
-            GPendingLevel->OwnedEC->Object38->ObjectEF0->Virtual24();
-            GPendingLevel->OwnedEC->Object38->Virtual28();
+            GPendingLevel->NetDriver->ServerConnection->Channels[0]->Close();
+            GPendingLevel->NetDriver->ServerConnection->FlushNet();
         }
-        SetClientTravel(Client->ViewportsData[0], L"?failed", 0, TRAVEL_Absolute);
+        SetClientTravel(Client->Viewports[0], L"?failed", 0, TRAVEL_Absolute);
     }
     else
     {
@@ -371,22 +298,19 @@ void UGameEngine::UnnamedVirtual26()
     }
 }
 
-/* Constructor at 0xa33560, outside this item; defined so the LTCG link
-   sees it. Stand-in body. */
+// Stand-in body.
 extern const TCHAR *URLDefaultProtocol, *URLDefaultHost, *URLDefaultMap, *URLDefaultPortal;
 extern INT URLDefaultPort;
-void UnnamedParseURL_a33560(FURL *URL, FURL *Base, const TCHAR *TextURL, INT Type, TCHAR *Buffer);
+void ParseURL(FURL *URL, FURL *Base, const TCHAR *TextURL, INT Type, TCHAR *Buffer);
 FURL::FURL(FURL *Base, const TCHAR *TextURL, ETravelType Type)
 :   Protocol(URLDefaultProtocol), Host(URLDefaultHost), Port(URLDefaultPort),
     Map(URLDefaultMap), Portal(URLDefaultPortal), Valid(1)
 {
     TCHAR Buffer[1024];
-    UnnamedParseURL_a33560(this, Base, TextURL, Type, Buffer);
+    ParseURL(this, Base, TextURL, Type, Buffer);
 }
 
-/* Destructor at 0xa84b30, outside this item; defined so the LTCG link
-   gives it retail's convention. */
-FUnnamedGlobal_c8bbf0::~FUnnamedGlobal_c8bbf0()
+FTravelQueue::~FTravelQueue()
 {
 }
 
@@ -394,4 +318,4 @@ FUnnamedGlobal_c8bbf0::~FUnnamedGlobal_c8bbf0()
    emits the vtable, which keeps the virtuals out of line. */
 void Escape(void *);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-void Driver_e83f0(void *Mem) { Escape(&GMalloc); Escape(&GUnnamedGlobal_c8bbf0); Escape(new (Mem) UGameEngine); }
+void Driver_e83f0(void *Mem) { Escape(&GMalloc); Escape(&GTravelLauncher); Escape(new (Mem) UGameEngine); }

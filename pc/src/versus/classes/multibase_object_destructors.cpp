@@ -10,12 +10,9 @@
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
 #include "../sound/audio_subsystem.h"
-
-// Only its one table pointer matters here.
-class FNetworkNotify {
-public:
-    virtual void VirtualSlot0() = 0;
-};
+#include "../service/matchmaking_subsystem.h"
+#include "../ipdrv/tcp_net_classes.h"
+#include "../net/network_notify.h"
 
 class UTextBuffer : public UObject, public FOutputDevice {
 public:
@@ -40,11 +37,6 @@ public:
     virtual ~UEngine();
 };
 
-class UMatchmakingSubsystem : public USubsystem, public FExec {
-public:
-    virtual ~UMatchmakingSubsystem();
-};
-
 class UPendingLevel : public UObject {
 public:
     virtual ~UPendingLevel();
@@ -53,26 +45,6 @@ public:
 class UNetPendingLevel : public UPendingLevel, public FNetworkNotify {
 public:
     virtual ~UNetPendingLevel();
-};
-
-class UNetDriver : public USubsystem {
-public:
-    virtual ~UNetDriver();
-};
-
-class UTcpNetDriver : public UNetDriver, public FExec {
-public:
-    virtual ~UTcpNetDriver();
-};
-
-class UNetConnection : public UObject {
-public:
-    virtual ~UNetConnection();
-};
-
-class UTcpipConnection : public UNetConnection, public FOutputDevice, public FExec {
-public:
-    virtual ~UTcpipConnection();
 };
 
 class UViewport : public UObject {

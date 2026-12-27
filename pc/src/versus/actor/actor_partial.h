@@ -6,7 +6,7 @@
 #include "../object/object_unmerged.h"
 
 #include "../core/array_no_init.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 
 struct FPropertyRetirement;
 class UPackageMap;

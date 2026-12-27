@@ -20,12 +20,14 @@
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
 #include "draw_type.h"
+#include "../render/render_streams.h"
+#include "../render/line_batcher.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
 typedef unsigned int size_t;
-typedef unsigned __int64 QWORD;
 
 #define FORCEINLINE __forceinline
-#define RESULT_DECL void *const Result
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -96,13 +98,7 @@ inline FLOAT FloatMax(FLOAT A, FLOAT B) { return *(DWORD *)&A >= *(DWORD *)&B ? 
 
 // ---- Core objects and script frame ----
 
-class UClass;
 class UStruct;
-struct FFrame;
-
-class UClass : public UField
-{
-};
 
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -118,23 +114,6 @@ template <class T> inline T *Cast(UObject *Src)
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : 0;
 }
 
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_ACTOR(Var) P_GET_OBJECT(AActor, Var)
 #define P_GET_VECTOR(Var) FVector Var; Stack.Step(Stack.Object, &Var)
@@ -145,41 +124,13 @@ struct FFrame : public FOutputDevice
 
 class FRenderInterface;
 
-class FVertexStream
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-};
-
-struct FLineVertex
-{
-    FVector Position;
-    FColor Color;
-    FLineVertex(FVector InPosition, FColor InColor) { Position = InPosition; Color = InColor; }
-};
-
-inline QWORD MakeCacheID(INT Type) { return GCacheIdCounter++ * 256 + Type; }
-
-class FLineBatcher : public FVertexStream
-{
-public:
-    TArray<FLineVertex> Vertices;
-    QWORD CacheId;
-    UBOOL ZTest;
-    FRenderInterface *RI;
-
-    FLineBatcher(FRenderInterface *InRI, UBOOL InZTest);
-    ~FLineBatcher();
-    void DrawLine(FVector P1, FVector P2, FColor Color);
-    void Flush(DWORD PolyFlags = 0);
-};
-
 // ---- Projector / Level / Mesh / Primitive / Viewport ----
 
 #include "../engine/client_types.h"
 #include "../render/projector_render_info.h"
 #include "../level/primitive.h"
 #include "../object/subsystem.h"
+#include "../engine/player.h"
 
 class URenderDevice : public USubsystem {
 public:
@@ -208,14 +159,10 @@ public:
     TArray<TArray<FProjectorRenderInfo *> *> ActorProjectors; // 0x4ac8
 };
 
-class UPlayer : public UObject
-{
-};
-
 class UViewport : public UPlayer
 {
 public:
-    BYTE unk_28[0x140 - 0x28];
+    BYTE unk_68[0x140 - 0x68];
     FRenderInterface *RI;   // 0x140
 
     static UClass PrivateStaticClass;
@@ -431,7 +378,7 @@ __declspec(noinline) FLineBatcher::FLineBatcher(FRenderInterface *InRI, UBOOL In
 {
     RI = InRI;
     ZTest = InZTest;
-    CacheId = MakeCacheID(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
 }
 
 __declspec(noinline) FLineBatcher::~FLineBatcher()

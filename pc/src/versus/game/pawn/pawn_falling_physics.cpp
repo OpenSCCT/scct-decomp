@@ -256,7 +256,7 @@ void ASBasePawn::physFalling(FLOAT DeltaTime, INT Iterations)
                 if ((Fallen < Fell_MinHeightForDmg
                      || Health > (Fallen - Fell_MinHeightForDmg)
                                      / (Fell_MaxHeightForDmg - Fell_MinHeightForDmg)
-                                     * ((ASBasePawn *)GetClass()->ClassDefaultObject)->Health)
+                                     * ((ASBasePawn *)(UObject *)GetClass()->Defaults.Data)->Health)
                     && FDist(Location, Other->Location) < CollisionHeight * 2.1
                     && Other && ((Other->Location - Location) | Rotation.Vector()) > 0.7) {
                     FLOAT Above = Location.Z - Other->Location.Z;

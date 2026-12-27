@@ -1,9 +1,8 @@
-// uniaudio_subsystem.h -- the Versus UNIAudio subsystem: classes and arrays
+// uniaudio_subsystem.h -- the UNIAudio subsystem and its DirectSound device
 //
-// Class, base and size come from the class registration, the named members from the properties
-// it registers. The DirectSound device object at 0x100 is not named by anything in the
-// executable: its name and its members' names are invented, and what is not understood is named
-// by offset.
+// Class, base and size come from the class registration, the named members from the properties it
+// registers. The DirectSound device object at 0x100 is not named by anything in the executable: its
+// name and its members' names are invented, and what is not understood is named by offset.
 #ifndef VERSUS_SOUND_UNIAUDIO_SUBSYSTEM_H
 #define VERSUS_SOUND_UNIAUDIO_SUBSYSTEM_H
 
@@ -13,8 +12,10 @@
 #include "../core/no_init_array_index.h"
 #include "../core/windows_iunknown.h"
 #include "../core/exec.h"
+#include "sound_globals.h"
 #include "../lib/directx/directsound_buffer.h"
 #include "../core/lazy_array.h"
+#include "../actor/actor_types.h"
 #include "../actor/chatter_state.h"
 #include "../lib/directx/directsound_3d.h"
 #include "audio_subsystem.h"
@@ -22,108 +23,54 @@
 
 typedef long LONG;
 
+#include "../render/render_targets.h"
+#include "../core/simple_array.h"
+#include "../core/simple_array_add.h"
+#include "../core/simple_array_remove.h"
+
 class UModel;
 class ULevel;
 class FOutputDevice;
 class FArchive;
 class FVoiceChat;
 class UI3DL2Listener;
+class FSceneNode;
+class AZoneInfo;
 struct FListenerProperties;
 
+extern "C" void *__cdecl memset(void *Dest, int Value, size_t Count);
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
-
-// An array without a capacity field; FSArray is the name its allocation tag gives.
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    FSArray() : Data(0), ArrayNum(0) {}
-    ~FSArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize)      // RVA 0x11aa0
-    {
-        if (Count) {
-            memmove((BYTE *)Data + Index * ElementSize,
-                    (BYTE *)Data + (Index + Count) * ElementSize,
-                    (ArrayNum - (Index + Count)) * ElementSize);
-            ArrayNum -= Count;
-            if (ArrayNum == 0) {
-                GMalloc->Free(Data);
-                Data = 0;
-            } else {
-                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-            }
-        }
-    }
-    INT Add(INT Count, INT ElementSize)                     // RVA 0x3b5e0
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (!Data)
-            Data = ArrayNum * ElementSize > 0
-                ? GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add") : 0;
-        else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-        return Index;
-    }
-    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-    }
-};
-
-template<class T> class TSArray : public FSArray {
-public:
-    TSArray() {}
-    ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index, INT Count = 1) { FSArray::Remove(Index, Count, sizeof(T)); }
-};
 
 // The actor, as far as the subsystem reads it.
 class AActor : public UObject {
 public:
     virtual ~AActor();
     virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
+    virtual void GetOptimizedRepList();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
     virtual void VirtualSlot26();
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
+    virtual void Tick();
     virtual void VirtualSlot30();
     virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
+    virtual void PreRaytrace();
+    virtual void PostRaytrace();
     virtual void VirtualSlot34();
-    virtual void SetVoiceChatterId();
-    virtual void VirtualSlot36();
+    virtual void PreNetReceive();
+    virtual void PostNetReceive();
     virtual void VirtualSlot37();
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void ShouldTickInEntry();
     virtual void VirtualSlot40();
     virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void OutputVoiceToSpeakers();
+    virtual void PostScriptDestroyed();
+    virtual void ShouldTrace();
+    virtual void GetPrimitive();
     virtual void VirtualSlot45();
     virtual void VirtualSlot46();
-    virtual void IsLowQualitySound();
+    virtual void SetBase();
     virtual void VirtualSlot48();
     virtual void VirtualSlot49();
     virtual void VirtualSlot50();
@@ -133,40 +80,43 @@ public:
     virtual void VirtualSlot54();
     virtual void VirtualSlot55();
     virtual void VirtualSlot56();
-    virtual void VirtualSlot57();
+    virtual void IsNetRelevantFor();
     virtual FLOAT GetAmbientVolume(FLOAT Volume, FLOAT Radius);     // slot 58, invented name
-    virtual void VirtualSlot59();
-    virtual void VirtualSlot60();
+    virtual void SetZone();
+    virtual void SetVolumes();
     virtual void VirtualSlot61();
-    virtual void VirtualSlot62();
-    virtual void VirtualSlot63();
-    virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
-    virtual void VirtualSlot67();
-    virtual void VirtualSlot68();
-    virtual void VirtualSlot69();
+    virtual void PostBeginPlay();
+    virtual void setPhysics();
+    virtual void performPhysics();
+    virtual void BoundProjectileVelocity();
+    virtual void processHitWall();
+    virtual void processLanded();
+    virtual void physFalling();
+    virtual void FindSlopeRotation();
     virtual void VirtualSlot70();
-    virtual void VirtualSlot71();
+    virtual void stepUp();
     virtual void VirtualSlot72();
-    virtual void VirtualSlot73();
-    virtual void VirtualSlot74();
+    virtual void PlayAnim();
+    virtual void PlayAnimAfter();
     virtual void VirtualSlot75();
-    virtual void VirtualSlot76();
+    virtual void EndRootMotion();
     virtual void VirtualSlot77();
 
     BYTE      unk_28[0x58];
     FVector   Location;                 // +0x80
-    BYTE      unk_8c[0x54];
+    FVector   Velocity;                 // +0x8c
+    BYTE      unk_98[0x48];
     FRotator  Rotation;                 // +0xe0
     BYTE      unk_ec[0xac];
     USound   *AmbientSound;             // +0x198
-    BYTE      unk_19c[0x4];
+    BYTE      m_AmbientSoundRequest[0x4];
     AActor   *Level;                    // +0x1a0, the level's LevelInfo
     ULevel   *XLevel;                   // +0x1a4
     BYTE      unk_1a8[0x14];
     UObject  *Mesh;                     // +0x1bc
-    BYTE      unk_1c0[0xb0];
+    BYTE      unk_1c0[0x14];
+    UObject  *MeshInstance;             // +0x1d4
+    BYTE      unk_1d8[0x98];
     FLOAT     SoundRadius;              // +0x270
     BYTE      unk_274[0x71];
     BYTE      unk_2e5;
@@ -179,14 +129,23 @@ class APlayerController : public AActor {
 public:
     virtual void VirtualSlot78();
     virtual AActor *GetViewTarget();    // slot 79, invented name
+    virtual UBOOL IsLocal();            // slot 80, invented name
+    virtual void WantsLedgeCheck();
+    virtual void VirtualSlot82();
+    // Slot 83, invented name: the actor and place the player sees the level from.
+    virtual void GetPlayerView(AActor *&ViewActor, FVector &ViewLocation, FRotator &ViewRotation,
+                               UBOOL bRecalculate);
     void eventServerGetVoiceChatters(APlayerController *Player);
     void eventServerChangeVoiceChatter(APlayerController *Player, UBOOL bEnabled);
+
+    BYTE      unk_2ec[0x1c];
+    FLOAT     FovAngle;                 // +0x308
 };
 
 class UViewport : public UObject {
 public:
     virtual ~UViewport();
-    virtual void VirtualSlot22();
+    virtual void ReadInput();
     virtual void VirtualSlot23();
     virtual void VirtualSlot24();
     virtual void VirtualSlot25();
@@ -198,21 +157,25 @@ public:
     virtual void VirtualSlot31();
     virtual void VirtualSlot32();
     virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void SetVoiceChatterId();
+    virtual void Lock();
+    virtual void Unlock();
     virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
+    virtual void SetDrag();
     virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
+    virtual void ResizeViewport();
     virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
+    virtual void UpdateWindowFrame();
+    virtual void OpenWindow();
     virtual void VirtualSlot43();
-    virtual void OutputVoiceToSpeakers();
+    virtual void UpdateInput();
     virtual void *GetWindow();          // slot 45, invented name
 
     BYTE               unk_28[0x8];
     APlayerController *Actor;           // +0x30
+    BYTE               unk_34[0xb0];
+    FViewportRenderTarget RenderTarget; // +0xe4
+    BYTE               unk_f4[0x130 - 0xf4];
+    DOUBLE             CurrentTime;     // +0x130, seconds, invented name
 };
 
 struct FSoundSequence;
@@ -224,13 +187,13 @@ struct FSoundSequence {
     INT     Index;
     INT     Repeats;
     AActor *Actor;                      // +0xc
-    INT     unk_10;
+    INT     Bone;
     INT     Id;                         // +0x14
     FLOAT   Volume;
     FLOAT   Radius;
     FLOAT   Pitch;                      // +0x20
     DWORD   Flags;
-    FLOAT   unk_28;
+    FLOAT   Priority;
     DOUBLE  EndTime;                    // +0x2c
 };
 #pragma pack(pop)
@@ -248,35 +211,37 @@ struct FSoundSequence {
 #define MIN_VOLUME 0.00001f
 #define MAX_VOLUME 1.f
 
+// How far a sound that carries through the whole level reaches.
+#define MAX_DISTANCE 1.0e9f
+
 // One playing sound: 0x68 bytes.
+#pragma pack(push, 4)
 struct FSoundSource {
     USound              *Sound;
     IDirectSoundBuffer  *Buffer;        // +0x4
     IDirectSound3DBuffer *Buffer3D;
     IKsPropertySet      *EAX;           // +0xc
     AActor              *Actor;         // +0x10
-    INT                  unk_14;
+    INT                  Bone;          // +0x14, the bone of Actor it follows, or -1
     FVector              Location;      // +0x18
-    INT                  unk_24;
-    BYTE                 unk_28[0x4];
+    FLOAT                Priority;      // +0x24
+    FLOAT                BaseRadius;    // +0x28, before the view's zoom scales it
     FLOAT                Radius;        // +0x2c
-    BYTE                 unk_30[0x8];
-    FLOAT                unk_38;
-    BYTE                 unk_3c[0x8];
+    FLOAT                AudibleRadius; // +0x30, how far it carries through the level
+    FLOAT                OldRadius;     // +0x34, the occluded radius it changes from
+    FLOAT                NewRadius;     // +0x38, the occluded radius it changes to
+    DOUBLE               RadiusTime;    // +0x3c, when OldRadius was reached
     FLOAT                Volume;        // +0x44
-    BYTE                 unk_48[0x8];
-    INT                  State;         // +0x50, ESourceState
+    FLOAT                FadeTime;      // +0x48, guess
+    FLOAT                FadeElapsed;   // +0x4c, guess
+    INT                  State;         // +0x50, 1 fading in, 2 fading out
     DWORD                Flags;         // +0x54, SOURCE_ values
     INT                  SlotId;        // +0x58, 0 when the source is free
     INT                  unk_5c;
-    INT                  unk_60;
+    INT                  bPaused;       // +0x60
     FSoundSequence      *Sequence;      // +0x64
 };
-
-enum EMuteState {
-    MUTE_FadingIn = 1,                  // from silence back to the target volumes
-    MUTE_FadingOut = 2
-};
+#pragma pack(pop)
 
 enum ESourceState {
     SOURCESTATE_Stopped = 0,
@@ -307,17 +272,26 @@ struct FSoundSample {
     BYTE   *Data;                       // +0x24
 };
 
+// What a stream does now. A source may only ask for the states of ESourceState.
+enum EStreamStage {
+    STREAM_Stopped = 0,
+    STREAM_Filling = 1,
+    STREAM_Playing = 2,
+    STREAM_Paused = 3,
+    STREAM_Ending = 4
+};
+
 // A sound that is read from its file while it plays: 0x28 bytes.
 struct FSoundStream {
     IDirectSoundBuffer *Buffer;
     INT                 FileIndex;      // +0x4
     DWORD               Flags;          // +0x8, SOURCE_ values
-    INT                 bPlaying;       // +0xc
-    INT                 State;          // +0x10, ESourceState
-    INT                 unk_14;
-    BYTE                unk_18[0x4];
+    INT                 Stage;          // +0xc, EStreamStage
+    INT                 WantedState;    // +0x10, ESourceState
+    INT                 NextPart;       // +0x14, of the four parts of Buffer
+    INT                 LastPart;       // +0x18, where a sound that does not repeat ends
     INT                 bReserved;      // +0x1c
-    void               *unk_20;
+    BYTE               *Data;           // +0x20, one part, read ahead
     INT                 Frequency;      // +0x24
 };
 
@@ -343,12 +317,20 @@ struct FSurfaceSound {
 // The DirectSound device object of the subsystem.
 class FSoundDevice {
 public:
+    FSoundDevice()
+    {
+        Window = 0;
+        Voice = 0;
+        VoiceVolume = 1.f;
+    }
     UBOOL Init(UBOOL bInHardware, void *InWindow, INT Channels, UBOOL *bUseEAX);
     UBOOL Reset(UBOOL bInHardware, void *InWindow, INT Channels, UBOOL *bUseEAX);
     void Shutdown();
     UBOOL EnableEAX(UBOOL bEnable);
     void SetRolloffFactor(FLOAT Factor);
+    void SetRolloff(FLOAT Factor) { Listener->SetRolloffFactor(Factor, DS3D_DEFERRED); }   // invented name
     void SetEffect(UI3DL2Listener *Effect);
+    void SetWeirdEffect(UI3DL2Listener *Effect, FLOAT Amount);  // RVA 0x20c680, invented name
     bool InterpolateListener(const FListenerProperties &Start, const FListenerProperties &Finish,
                              FLOAT Ratio, FListenerProperties &Result);
     UBOOL HasBusyStreams()
@@ -372,17 +354,40 @@ public:
     INT OpenStream(USound *Sound);
     INT AllocateStream();
     void CloseUnusedStreams();
+    void SetPosition(FSoundSource *Source, FVector Location)
+    {
+        if (Source->Buffer3D)
+            Source->Buffer3D->SetPosition(Location.X, Location.Y, Location.Z, DS3D_IMMEDIATE);
+    }
+    void SetVelocity(FSoundSource *Source, FVector Velocity)
+    {
+        if (Source->Buffer3D)
+            Source->Buffer3D->SetVelocity(Velocity.X, Velocity.Y, Velocity.Z, DS3D_IMMEDIATE);
+    }
+    void SetDistances(FSoundSource *Source, FLOAT MinDistance, FLOAT MaxDistance, DWORD Apply)
+    {
+        IDirectSound3DBuffer *Buffer = Source->Buffer3D;
+        if (Buffer) {
+            Buffer->SetMinDistance(MinDistance, Apply);
+            Buffer->SetMaxDistance(MaxDistance, Apply);
+        }
+    }
     void PauseSource(FSoundSource *Source)
     {
         if (Source->Flags & SOURCE_Stream)
-            Streams(Source->Sound->Handle - 1).State = SOURCESTATE_Paused;
+            Streams(Source->Sound->Handle - 1).WantedState = SOURCESTATE_Paused;
         else
             Source->Buffer->Stop();
     }
     void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     void EnterVoiceChat(UViewport *Viewport);
     void MuteVoiceChatter(BYTE Id, UBOOL bMute);
+    void LeaveVoiceChat();
+    UBOOL CreateVoice();
+    void SetVoiceVolume(FLOAT Volume);
     void UpdateVoiceChannels();
+    void SetDistanceFactor(FLOAT Factor) { Listener->SetDistanceFactor(Factor, DS3D_DEFERRED); }
+    void SetDopplerFactor(FLOAT Factor) { Listener->SetDopplerFactor(Factor, DS3D_DEFERRED); }
     void OpenOwnVoice(UBOOL bOpen)
     {
         if (ChatterId) {
@@ -413,32 +418,82 @@ public:
     BYTE                     ForcedSurface; // +0x5c, 0xff for none
 };
 
+enum EMuteState {
+    MUTE_FadingIn = 1,                  // from silence back to the target volumes
+    MUTE_FadingOut = 2
+};
+
+// FSoundSource::State, invented names.
+enum ESourceFade {
+    SOURCEFADE_None = 0,
+    SOURCEFADE_In = 1,
+    SOURCEFADE_Out = 2
+};
+
+#include "audio_stat_ids.h"
+
+class UUNIAudioSubsystem;
+// The subsystem that plays the sounds, 0 while there is none.
+
+#pragma pack(push, 4)
 class UUNIAudioSubsystem : public UAudioSubsystem {
 public:
+    UUNIAudioSubsystem();
+    void StaticConstructor();
+    static void InternalConstructor(void *X);
     virtual ~UUNIAudioSubsystem();
+    virtual void Serialize(FArchive &Ar);
+    virtual void Destroy();
+    virtual void ShutdownAfterError();
+    virtual void PostEditChange();
     virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
+    virtual UBOOL Init();
+    virtual void SetViewport(UViewport *InViewport);
     virtual void RegisterSound(USound *Sound);
     virtual void UnregisterSound(USound *Sound);
-    virtual void SetSwitch(BYTE Surface);
+    virtual UBOOL PlaySound(AActor *Actor, INT Id, USound *Sound, const FVector &Location,
+                            FLOAT Volume, FLOAT Radius, FLOAT Pitch, DWORD Flags,
+                            FLOAT FadeInTime, FLOAT Priority, INT Bone);
+    virtual UBOOL StopSound(AActor *Actor, USound *Sound);
     virtual INT PlayMusic(USound *Song, FLOAT FadeInTime);
-    virtual USound *GetCurrentMusic();
-    virtual void SetVoiceChatterId(BYTE Id);
+    virtual UBOOL StopMusic(USound *Song, INT SongHandle, FLOAT FadeOutTime);
+    virtual INT StopAllMusic(FLOAT FadeOutTime);
+    virtual void NoteDestroy(AActor *Actor);
+    virtual void CleanUp();
+    virtual void UpdateRadius(FSceneNode *SceneNode);
+    virtual void SetZoom(FLOAT Zoom);
+    virtual void SetWeirdEffect(FLOAT Amount);
     virtual void ChangeVoiceChatter(BYTE Id, UBOOL bAdd);
     virtual void EnterVoiceChat();
     virtual void MuteVoiceChatter(BYTE Id, UBOOL bMute);
     virtual UBOOL IsVoiceChatter(BYTE Id);
     virtual void SetVoiceLoopBack(UBOOL bOpen);
+    virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
+    virtual void SetSoundVolume(FLOAT Volume);
+    virtual void SetMusicVolume(FLOAT Volume);
+    virtual void SetAmbientVolume(FLOAT Volume);
+    virtual void Update(FSceneNode *Scene);
+    virtual void SetSwitch(BYTE Switch);
+    virtual USound *GetCurrentMusic();
+    virtual void SetVoiceChatterId(BYTE Id);
+    virtual void LeaveVoiceChat();
+    virtual void SetVoiceMask(INT Mask);
+    virtual BYTE GetVoiceMask();
+    virtual UBOOL OutputVoiceToSpeakers(UBOOL bToSpeakers);
+    virtual UBOOL GetVoiceToSpeakersState();
+    virtual void SetVoiceChatQuality(INT Quality);
     virtual UBOOL IsLowQualitySound();
     virtual UViewport *GetViewport();
-    virtual void GetAllPlayingSounds(TArray<FVector> *SoundLocation, TArray<INT> *SoundIntensity);
     virtual FLOAT GetSoundVolume();
-    virtual void SetSoundVolume(FLOAT Volume);
     virtual FLOAT GetMusicVolume();
-    virtual void SetMusicVolume(FLOAT Volume);
     virtual FLOAT GetAmbientVolume();
-    virtual void SetAmbientVolume(FLOAT Volume);
     virtual FLOAT GetVoiceChatVolume();
+    virtual void SetVoiceChatVolume(FLOAT Volume);
     virtual UBOOL isEAXEnabled();
+    virtual void SetMap(FString Map);
+    virtual void VirtualSlot65(INT Unknown);
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
     virtual void Mute();
     virtual void FadeOut();
     FLOAT GetPriority(UViewport *Listener, FVector Location, FLOAT Volume, FLOAT Radius,
@@ -450,23 +505,28 @@ public:
     UBOOL PlaySequence(FSoundSequence *Sequence, FVector Location);
     UBOOL UpdateSequence(INT Index);
     UBOOL StartSound(AActor *Actor, INT Id, USound *Sound, const FVector &Location, FLOAT Volume,
-                     FLOAT Radius, FLOAT Pitch, DWORD Flags, FLOAT unk_20, FLOAT unk_24,
-                     INT unk_28, FSoundSequence *Sequence);
+                     FLOAT Radius, FLOAT Pitch, DWORD Flags, FLOAT FadeInTime, FLOAT Priority,
+                     INT Bone, FSoundSequence *Sequence);
+    // RVA 0x206280, name invented.
+    FLOAT GetZoomFactor(FSceneNode *SceneNode, const FVector &Location);
     void SetEAX(UBOOL bEnable);
     void Restart(UBOOL bInUseEAX, UBOOL bInUseHardware);
     void UpdateMusicVolume();
     void StopSource(INT Index);
 
     UViewport       *Viewport;          // +0x2c
-    BYTE             unk_30[0x14];
+    INT              unk_30;
+    DOUBLE           LastTime;          // +0x34, of the last update
+    DOUBLE           LastHWUpdateTime;  // +0x3c
     FVector          ListenerLocation;  // +0x44, guess
-    BYTE             unk_50[0x4];
+    UBOOL            bWasPlaying;       // +0x50
     USound          *CurrentMusic;      // +0x54
     UI3DL2Listener  *Effect;            // +0x58, guess
-    BYTE             unk_5c[0xc];
+    FPointRegion     ListenerRegion;    // +0x5c, guess
     TArray<AActor *> unk_68;
     FSurfaceSound    Surfaces[11];      // +0x74, guess: one for each surface type
-    BYTE             unk_f8[0x8];
+    FLOAT            Zoom;              // +0xf8
+    FLOAT            WeirdSounds;       // +0xfc, guess
     FSoundDevice     Device;            // +0x100
     INT              MuteState;         // +0x160, EMuteState
     FLOAT            TargetSoundVolume; // +0x164, what unmuting fades back to
@@ -486,7 +546,9 @@ public:
     UBOOL            DisablePitch;
     UBOOL            LowQualitySound;
     INT              MusicSource;       // +0x1a4, 1 + the source that plays the music, or 0
-    BYTE             unk_1a8[0x38];
+    FAudioStats      Stats;             // +0x1a8
+    BYTE             unk_1dc[0x4];
 };
+#pragma pack(pop)
 
 #endif

@@ -8,6 +8,8 @@
 #include "../../unreal_types.h"
 #include "../object/object.h"
 #include "../math/core_math.h"
+#include "../actor/projectors.h"
+#include "../object/uclass.h"
 
 #define NULL 0
 #define MAX_FLT (3.402823466e+38F)
@@ -47,16 +49,9 @@ inline FLOAT BoxPushOut(const FVector &Normal, const FVector &Size)
     return Abs(Normal.X * Size.X) + Abs(Normal.Y * Size.Y) + Abs(Normal.Z * Size.Z);
 }
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == Base)
             return 1;
     }
@@ -67,21 +62,6 @@ template <class T> inline T *Cast(UObject *Object)
 {
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : NULL;
 }
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x2f8 - 0x28];
-};
-
-class AProjector : public AActor {
-public:
-    static UClass PrivateStaticClass;
-
-    FPlane FrustumPlanes[6];    // 0x2f8
-    FVector FrustumVertices[8]; // 0x358
-    BYTE unk_3b8[0x444 - 0x3b8];
-    FBox Box;                   // 0x444
-};
 
 class UPrimitive;
 

@@ -23,8 +23,12 @@
 #include "../core/array_add_item_grow.h"
 #include "../core/string_free.h"
 #include "../core/string_empty.h"
+#include "../service/blowfish.h"
 #include "../engine/url.h"
+#include "tcpip_connection_allocate.h"
 #include "../net/network_notify.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 // Room for Slack items. The array never gives its memory back here.
 template<class T> inline void TArray<T>::Empty(INT Slack)
@@ -39,15 +43,12 @@ template<class T> inline void TArray<T>::Empty(INT Slack)
     }
 }
 
-typedef unsigned int SOCKET;
-
 inline UBOOL operator==(const sockaddr_in &A, const sockaddr_in &B)
 {
     return A.sin_addr.s_addr == B.sin_addr.s_addr && A.sin_port == B.sin_port
         && A.sin_family == B.sin_family;
 }
 
-class UClass;
 class FOutputDevice;
 
 double appSeconds();
@@ -66,28 +67,10 @@ __declspec(dllimport) int __stdcall WSAGetLastError();
 FString AddressText(in_addr Addr, INT Port = 0);
 extern INT GSocketState_10c74730;       // cleared when the socket fails; name invented
 
-class UStruct;
 class UFunction;
 
-struct FStateFrame {
-    BYTE     unk_0[0x18];
-    UStruct *StateNode;
-};
 
-extern UObject *GObjTransientPkg;
-
-class UStruct : public UObject {
-public:
-    BYTE       unk_28[0x80 - 0x28];
-    FFieldHash FieldHash;
-};
-
-class UClass : public UStruct {
-public:
-    DWORD ClassFlags;
-};
-
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
 {
@@ -100,16 +83,6 @@ inline UFunction *UObject::FindFunction(FName InName, UBOOL bGlobal)
         Found = FindFieldInHash(Class, &Class->FieldHash, InName);
     return Found && (Found->Class->ClassFlags & CLASS_IsAUFunction) ? (UFunction *)Found : 0;
 }
-
-// The schedule of one key: 18 words, then four tables of 256.
-struct UnnamedSlot_1048 {
-    DWORD unk_0[0x412];
-};
-
-// Prepares a slot for a key.
-void LoadSlot(UnnamedSlot_1048 *Slot, const void *Key, INT KeyLength);
-// Decrypts a packet in place; name invented.
-void DecryptPacket(BYTE *Data, INT Count, UnnamedSlot_1048 *Slot);
 
 // One of the eight objects that hear a connection's voice data.
 class UVoiceListener : public UObject {
@@ -137,59 +110,11 @@ public:
     virtual UBOOL VirtualSlot80();
 };
 
-enum EConnectionState { USOCK_Invalid, USOCK_Closed, USOCK_Pending, USOCK_Open };
-
-class UNetDriver;
-
 #pragma pack(push, 4)
-class UNetConnection : public UObject {
-public:
-    BYTE             unk_28[0x30 - 0x28];
-    UObject         *Actor;             // +0x30
-    BYTE             unk_34[0x6c - 0x34];
-    EConnectionState State;             // +0x6c
-    FURL             URL;               // +0x70
-    BYTE             unk_b4[0x208 - 0xb4];
-    INT              NumBytes;          // +0x208
-    BYTE             unk_20c[0x2714 - 0x20c];
-    UnnamedSlot_1048 KeySlots[2];       // +0x2714
-    BYTE             Keys[2];           // +0x47a4
-    BYTE             unk_47a6[0x47ac - 0x47a6];
-    INT              CurrentKey;        // +0x47ac
-    BYTE             unk_47b0[0x49c0 - 0x47b0];
-    UVoiceListener  *Listeners[8];      // +0x49c0
 
-    void ReceivedRawPacket(void *Data, INT Count);
-};
-
-class UTcpipConnection : public UNetConnection {
-public:
-    sockaddr_in         RemoteAddr;     // +0x49e0
-    SOCKET              Socket;         // +0x49f0
-    UBOOL               OpenedLocally;  // +0x49f4
-    class FResolveInfo *ResolveInfo;    // +0x49f8
-    double              OpenTime;       // +0x49fc
-
-    UTcpipConnection(SOCKET InSocket, UNetDriver *InDriver, sockaddr_in InRemoteAddr,
-        EConnectionState InState, UBOOL InOpenedLocally, const FURL &InURL);
-    void *operator new(unsigned int, UObject *Outer, FName Name = NAME_None, DWORD SetFlags = 0)
-    {
-        return StaticAllocateObject(&PrivateStaticClass, Outer, Name, SetFlags, 0, GError, 0, 0);
-    }
-    void operator delete(void *) {}
-    UnnamedSlot_1048 *FindSlot(BYTE Key);                   // 0x10c760
-
-    static UClass PrivateStaticClass;
-};
 #pragma pack(pop)
 
 enum { ACCEPTC_Accept = 1 };
-
-// The class the ring buffer of received voice data is a member of.
-class UnnamedNetOwner {
-public:
-    void Write(const BYTE *Source, DWORD Size);
-};
 
 struct FUbiHolePacket;
 
@@ -206,31 +131,5 @@ public:
 };
 
 #include "../engine/running_engine.h"
-
-class UnnamedClass_eeff0 {
-public:
-    void Tick(FLOAT DeltaTime);
-};
-
-class UNetDriver : public UObject {
-public:
-    BYTE                       unk_28[0x2c - 0x28];
-    TArray<UTcpipConnection *> ClientConnections;   // +0x2c
-    UTcpipConnection          *ServerConnection;    // +0x38
-    FNetworkNotify            *Notify;              // +0x3c
-    BYTE                       unk_40[0x51c - 0x40];
-    UBOOL                      unk_51c;
-    BYTE                       unk_520[0x4];
-
-    INT __stdcall NotifySlots(const BYTE *Data, INT Size, UNetConnection *Source);
-};
-
-class UTcpNetDriver : public UNetDriver {
-public:
-    SOCKET Socket;                      // +0x524
-    INT    SpareSocket;                 // +0x528: an index into GSpareSockets, or -1
-
-    void TickDispatch(FLOAT DeltaTime);
-};
 
 #endif // VERSUS_TCP_NET_DRIVER_H

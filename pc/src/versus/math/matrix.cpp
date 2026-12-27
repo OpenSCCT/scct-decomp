@@ -1,8 +1,8 @@
-// matrix.cpp -- homogeneous scale and translation matrices
+// matrix.cpp -- the constructors of FScaleMatrix and FTranslationMatrix
 #include "../build.h"
 #include "../canvas/canvas_matrix.h"
 
-// FScaleMatrix::FScaleMatrix
+// The three factors stand on the diagonal.
 FScaleMatrix::FScaleMatrix(const FVector& Scale)
     : FMatrix(FPlane(Scale.X, 0, 0, 0),
               FPlane(0, Scale.Y, 0, 0),
@@ -11,7 +11,7 @@ FScaleMatrix::FScaleMatrix(const FVector& Scale)
 {
 }
 
-// FTranslationMatrix::FTranslationMatrix
+// The distance stands in the last row.
 FTranslationMatrix::FTranslationMatrix(const FVector& Delta)
     : FMatrix(FPlane(1, 0, 0, 0),
               FPlane(0, 1, 0, 0),

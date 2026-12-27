@@ -7,6 +7,7 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../core/array_free.h"
+#include "../actor/actor.h"
 
 inline void operator delete[](void *Ptr) { GMalloc->Free(Ptr); }
 
@@ -14,14 +15,6 @@ struct FBoxMinMax { FVector Min; FVector Max; };
 struct FCube { FLOAT X, Y, Z, W; };
 
 extern FLOAT OctreeChildScale_118170; // constant at 0x10c10a10 (0.5)
-
-class AActor {
-public:
-    char unk_0[0xc8];
-    FBoxMinMax Bounds;          // 0xc8
-    char unk_e0[0x1ec - 0xe0];
-    INT HashCount;              // 0x1ec
-};
 
 class FCollisionHash;
 // FAKEMATCH: the original is an ordinary member function; the link passes its
@@ -77,7 +70,7 @@ void FOctreeNode_1183c0::RemoveAll(FCollisionHash *Hash)
 {
     while (Actors.Num()) {
         AActor *Actor = Actors(0);
-        if (Actor->HashCount > 0)
+        if (Actor->OctreeNodes.Num() > 0)
             FCollisionHash_RemoveActor(Hash, Actor);
         else
             Actors.RemoveItem(Actor);
@@ -91,7 +84,7 @@ void FOctreeNode_1183c0::RemoveAll(FCollisionHash *Hash)
 // RVA 0x1184c0
 void FOctreeNode_1183c0::AddActor(AActor *Actor, FCollisionHash *Hash, const FCube *Cube)
 {
-    INT Index = ChildIndex_118340(Cube, &Actor->Bounds);
+    INT Index = ChildIndex_118340(Cube, (const FBoxMinMax *)&Actor->OctreeBox);
     if (Children && Index != -1) {
         FCube ChildCube;
         ChildCube_118170(&ChildCube, Index, Cube);

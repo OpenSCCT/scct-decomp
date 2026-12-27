@@ -13,28 +13,18 @@
 #include "../math/core_convex_volume.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../math/identity_matrix.h"
+#include "../object/uclass.h"
 
 enum { INDEX_NONE = -1 };
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-extern FMatrix GIdentityMatrix;
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-    BYTE unk_2c[0x10c - 0x2c];
-    DWORD unk_10c;              // the class's own prime
-    DWORD unk_110;              // the product of the primes of the class and its supers
-};
-
 inline UBOOL UObject::IsKindOfClass(UClass *Base) const
 {
     if (!Base || Class == Base)
         return 1;
-    return Class->unk_110 % Base->unk_10c == 0;
+    return Class->PrimeProduct % Base->Prime == 0;
 }
 
 class UMesh : public UObject {

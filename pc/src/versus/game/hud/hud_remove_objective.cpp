@@ -6,35 +6,10 @@
 #include "../../core/containers.h"
 #include "../../core/array_find.h"
 #include "../../core/array_remove.h"
+#include "shud.h"
+#include "../../script/frame.h"
 
 enum { INDEX_NONE = -1 };
-
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-// SBase.SHud as far as this native reads it.
-class ASHud {
-public:
-    virtual ~ASHud();
-    void execRemoveObjective(FFrame &Stack, void *const Result);
-
-    BYTE unk_4[0x520];
-    TArray<UObject *> unk_524;
-};
 
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
@@ -44,9 +19,9 @@ public:
 // four-byte values compared for equality.
 void ASHud::execRemoveObjective(FFrame &Stack, void *const Result)
 {
-    P_GET_OBJECT(UObject, Objective);
+    P_GET_OBJECT(ASObjectiveTrigger, Objective);
     P_FINISH;
-    INT Index = unk_524.FindItemIndex(Objective);
+    INT Index = ObjectivesList.FindItemIndex(Objective);
     if (Index != INDEX_NONE)
-        unk_524.Remove(Index);
+        ObjectivesList.Remove(Index);
 }

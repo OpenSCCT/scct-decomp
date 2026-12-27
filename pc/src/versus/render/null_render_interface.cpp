@@ -15,6 +15,7 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
 
 #define SLOT(n) virtual void VirtualSlot##n();
 
@@ -24,18 +25,9 @@ class FIndexBuffer;
 class FOutputDevice;
 
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperClass;                 // 0x28
-    BYTE    unk_2c[0x104 - 0x2c];
-    void  (*ClassConstructor)(void *);  // 0x104
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperClass)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;

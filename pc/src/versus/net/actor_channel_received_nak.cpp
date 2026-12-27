@@ -7,6 +7,7 @@
 #include "../core/memory_allocator.h"
 #include "../core/containers.h"
 #include "../core/array_add.h"
+#include "channels.h"
 
 // TArray<T>::AddUniqueItem, 0xc9bb0
 template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &Item)
@@ -20,36 +21,7 @@ template <class T> __declspec(noinline) INT TArray<T>::AddUniqueItem(const T &It
     return Index;
 }
 
-// The packet that last carried a property.
-struct FPropertyRetirement {
-    INT  InPacketId;
-    INT  OutPacketId;
-    BYTE Reliable;
-};
-
 class FClassNetCache;
-
-class UChannel {
-public:
-    virtual ~UChannel();
-    void ReceivedNak(INT NakPacketId);
-
-    BYTE unk_04[0x54];
-};
-
-class UActorChannel : public UChannel {
-public:
-    void ReceivedNak(INT NakPacketId);
-
-    BYTE                        unk_58[0x60 - 0x58];
-    FClassNetCache             *ActorClassCache;
-    BYTE                        unk_64[0x7d - 0x64];
-    BYTE                        bActorMustStayDirty;
-    BYTE                        unk_7e[0x80 - 0x7e];
-    TArray<INT>                 Dirty;
-    BYTE                        unk_8c[0x98 - 0x8c];
-    TArray<FPropertyRetirement> Retirement;
-};
 
 // UActorChannel::ReceivedNak
 void UActorChannel::ReceivedNak(INT NakPacketId)
@@ -59,7 +31,7 @@ void UActorChannel::ReceivedNak(INT NakPacketId)
         for (INT i = Retirement.Num() - 1; i >= 0; i--)
             if (Retirement(i).OutPacketId == NakPacketId && !Retirement(i).Reliable)
                 Dirty.AddUniqueItem(i);
-        bActorMustStayDirty = 1;
+        bActorDirty = 1;
     }
 }
 
@@ -67,9 +39,9 @@ void UActorChannel::ReceivedNak(INT NakPacketId)
 void Escape(void *);
 void Driver_ActorChannelNak(UActorChannel *Channel, UActorChannel *Other, INT PacketId)
 {
-    void (UActorChannel::*Function)(INT) = &UActorChannel::ReceivedNak;
-    Escape(*(void **)&Function);
     Escape(&GMalloc);
-    Channel->ReceivedNak(PacketId);
-    Other->ReceivedNak(PacketId + 1);
+    Channel->UActorChannel::UActorChannel();
+    Escape(Channel);
+    Channel->UActorChannel::ReceivedNak(PacketId);
+    Other->UActorChannel::ReceivedNak(PacketId + 1);
 }

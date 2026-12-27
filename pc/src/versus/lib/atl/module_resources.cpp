@@ -1,7 +1,7 @@
 /* module_resources.cpp -- ATL base module: the resource modules of the program and the
  * critical section that guards them */
 
-#include "critical_section.h"
+#include "base_module.h"
 
 struct OSVERSIONINFO {
     unsigned long dwOSVersionInfoSize;
@@ -18,18 +18,6 @@ void __cdecl free(void *block);
 __declspec(dllimport) int __stdcall GetVersionExA(OSVERSIONINFO *version);
 }
 
-/* Growing array of module handles. */
-class CModuleArray {
-public:
-    CModuleArray() : Data(0), Size(0), AllocSize(0) {}
-    ~CModuleArray() { RemoveAll(); }
-    void RemoveAll();
-
-    void **Data;
-    int Size;
-    int AllocSize;
-};
-
 /* Holds a critical section for the life of a scope. */
 class CComCritSecLock {
 public:
@@ -40,28 +28,6 @@ public:
 private:
     CComCriticalSection &Section;
     bool bLocked;
-};
-
-struct ATL_BASE_MODULE {
-    ATL_BASE_MODULE();
-    ~ATL_BASE_MODULE();
-
-    unsigned int cbSize;
-    void *hInst;
-    void *hInstResource;
-    bool bNT5orWin98;
-    unsigned long dwAtlBuildVer;
-    const GUID *pguidVer;
-    CComCriticalSection ResourceSection;
-    CModuleArray ResourceInstances;
-};
-
-class CAtlBaseModule : public ATL_BASE_MODULE {
-public:
-    CAtlBaseModule();
-    void *GetHInstanceAt(int index);
-
-    static bool bInitFailed;
 };
 
 /* CModuleArray::RemoveAll */
@@ -157,3 +123,6 @@ CAtlBaseModule::CAtlBaseModule()
         bInitFailed = true;
     }
 }
+
+/* The one object of the class (0x10c75054). */
+CAtlBaseModule _AtlBaseModule;

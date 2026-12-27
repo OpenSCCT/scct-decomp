@@ -17,7 +17,7 @@ struct FElement_48 {
     BYTE unk_0[0x48];
 };
 
-// A parsed address of a level; its constructor is at RVA 0x133490.
+// A parsed address of a level; its constructor is.
 
 // A key and a value of the map below, with the index of the next pair of its hash chain.
 struct FStringPair {
@@ -25,8 +25,7 @@ struct FStringPair {
     BYTE unk_0[0x1c];
 };
 
-// A map from string to string: the pairs and the hash chains that index them. Its constructor is
-// at RVA 0x14200.
+// A map from string to string: the pairs and the hash chains that index them. Its constructor is.
 class FStringMap {
 public:
     TArray<FStringPair> Pairs;
@@ -68,7 +67,7 @@ public:
 #include "../geometric/level_index.h"
 
 // The map type the engine's classes use: it adds no data to the plain map. The clean-up code calls
-// one destructor for it, at RVA 0xab0d0, which frees the hash chains and then the pairs.
+// one destructor for it,, which frees the hash chains and then the pairs.
 class FStringTable : public FStringMap {
 public:
     FStringTable() {}
@@ -147,7 +146,7 @@ void ULevel::InternalConstructor(void *Storage)
     new ((EInternal *)Storage) ULevel;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_LevelConstructors(void *Storage, const TCHAR *Filename)
 {
     new ((EInternal *)Storage) FURL(Filename);

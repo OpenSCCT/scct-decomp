@@ -295,25 +295,24 @@ bool LobbyClient::OnMemberList()
     return true;
 }
 
-// LobbyClient::OnBannedPlayerList: the names of the members of a room.
+// LobbyClient::OnBannedPlayerList: the players a room has banned.
 bool LobbyClient::OnBannedPlayerList()
 {
     int RoomId;
     clDataList Values;
     unsigned short Type;
     char Name[0x10];
-    // The stack slots of the unwind code leave room for one more local here. Nothing reads it.
-    // Its type is a guess.
-    int Unused;
 
     memset( Name, 0, sizeof( Name ) );
-    WaitFor( LOBBY_BANNED_PLAYER_LIST );
+    int Wanted = LOBBY_BANNED_PLAYER_LIST;
+
+    WaitFor( Wanted );
     if ( Message == 0 ) {
         return false;
     }
     Message->Data->GetNumber( &Type, 0 );
     Message->Data->GetList( &Values, 1 );
-    if ( Type != LOBBY_BANNED_PLAYER_LIST ) {
+    if ( Type != Wanted ) {
         return false;
     }
 

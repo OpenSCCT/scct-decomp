@@ -18,9 +18,12 @@
 #include "../core/array_pop.h"
 #include "../math/core_math.h"
 #include "../materials/material.h"
+#include "../render/render_streams.h"
+#include "../render/sprite_vertex_stream.h"
+#include "../math/identity_matrix.h"
+#include "../object/uclass.h"
 
 typedef unsigned int size_t;
-typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };
 
@@ -65,21 +68,11 @@ inline FVector FVector::TransformVectorBy(const FCoords &Coords) const
     return Temp;
 }
 
-extern FMatrix GIdentityMatrix;
-
-class UClass;
 class FOutputDevice;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-    BYTE unk_2c[0x104 - 0x2c];
-    void (*ClassConstructor)(void *);
-};
 
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == Base)
             return 1;
     }
@@ -91,7 +84,6 @@ template <class T> inline T *Cast(UObject *Object)
     return Object && Object->IsA(&T::PrivateStaticClass) ? (T *)Object : 0;
 }
 
-extern UObject *GObjTransientPkg;
 
 inline UObject *ConstructObject(UClass *Type, UObject *Outer, FName Name = 0, DWORD Flags = 0,
                                 UObject *Template = 0, FOutputDevice *Error = GError,
@@ -204,19 +196,6 @@ struct HActor : public HHitProxy {
 };
 
 struct FVertexComponent;
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-    virtual INT HintDynamic();
-    virtual INT UseNPatches();
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
 
 class FIndexBuffer;
 class FRenderInterface;
@@ -334,37 +313,7 @@ public:
     ULevel *GetLevel() { return Viewport->GetLevel(); }
 };
 
-struct FCoronaVertex {
-    FVector Position;
-    FColor Color;
-    FLOAT U, V;
-
-    FCoronaVertex() {}
-    void Set(const FVector &InPosition, const FColor &InColor, const FLOAT InU, const FLOAT InV)
-    {
-        Position = InPosition;
-        U = InU;
-        V = InV;
-        Color = InColor;
-    }
-};
-
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
-
 // The four corners of one corona. Vtable 0x10c03560.
-class FCoronaVertexStream : public FVertexStream {
-public:
-    FCoronaVertex Vertices[4];
-    QWORD CacheId;              // 0x64
-
-    FCoronaVertexStream() { CacheId = MakeCacheID(0xe1); }
-    virtual QWORD GetCacheId();
-    virtual INT GetStride();
-    virtual INT GetSize();
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
 
 struct FCoronaEntry {
     AActor *Actor;

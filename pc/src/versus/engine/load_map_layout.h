@@ -19,6 +19,7 @@
 #include "../core/windows_system_types.h"
 #include "engine_globals.h"
 #include "../core/mem_cache.h"
+#include "../core/cache_tick_guard.h"
 #include "../core/containers.h"
 #include "../core/string_no_init.h"
 #include "../core/array_free.h"
@@ -27,8 +28,7 @@
 #include "../core/array_destroy.h"
 #include "../core/array_add_item.h"
 #include "../core/array_shrink_items.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/raw_streams.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *S);
 extern "C" __declspec(dllimport) int __cdecl wcscmp(const TCHAR *A, const TCHAR *B);
@@ -92,6 +92,14 @@ inline FString::~FString()
 #include "../net/network_notify.h"
 #include "../sound/audio_subsystem.h"
 #include "../materials/material.h"
+#include "../gui/gui_core.h"
+#include "../net/net_driver.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
+#include "../object/property_base.h"
+#include "../object/package.h"
+#include "../object/system_object.h"
+#include "../input/input.h"
 
 // FAKEMATCH: the original is a plain FString. The link that built the game called its destructor
 // (0x48b0) here and expanded it for the string before it; this class makes the first a call.
@@ -165,13 +173,6 @@ inline const TCHAR *GetLocalizedPackageName(FName Package)
     return *Package;
 }
 
-class FArchive {
-public:
-    virtual ~FArchive() {}
-
-    BYTE unk_4[0x40 - 0x4];
-};
-
 // Marks what a garbage collection must keep.
 class FArchiveTagUsed : public FArchive {
 public:
@@ -180,21 +181,6 @@ public:
     class UObject *Context;
 };
 
-// Empties the cache while a level loads and restarts it on every way out of the function.
-class FCacheTickGuard {
-public:
-    FCacheTickGuard() { GCache.Exit(); }
-    ~FCacheTickGuard() { GCache.Tick(); }
-};
-
-// Facts about the machine; only the folder of saved games is used here.
-struct FPlatformInfo {
-    BYTE    unk_0[0x34];
-    FString SavePath;               // +0x34, name inferred from its use
-};
-extern FPlatformInfo *GPlatformInfo;
-
-class UClass;
 class UFunction;
 class ULinkerLoad;
 class UPackageMap;
@@ -213,10 +199,6 @@ enum {
 #define MEMBER_OFFSET(Class, Member) ((INT)&((Class *)0)->Member)
 
 #pragma pack(push, 4)
-struct FStateFrame {
-    BYTE  unk_0[0x1c];
-    QWORD ProbeMask;                // +0x1c: a bit for each event the state lets through
-};
 #pragma pack(pop)
 
 // Whether an event reaches the object: events without a probe bit always do (0x40450).
@@ -248,33 +230,6 @@ inline void UObject::CollectGarbage(DWORD KeepFlags)
 void CompactObjectTable();
 UBOOL SavePackage(UObject *InOuter, UObject *Base, DWORD TopLevelFlags, const TCHAR *Filename,
                   FOutputDevice *Error, ULinkerLoad *Conform);
-
-class UStruct : public UField {
-public:
-    UField *Children;               // +0x30
-};
-
-class UClass : public UStruct {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE  unk_34[0x10c - 0x34];
-    DWORD ClassPrime;               // +0x10c
-    DWORD ClassProduct;             // +0x110: the primes of the class and of all it derives from
-};
-
-class UProperty : public UField {
-public:
-    BYTE unk_30[0x3c - 0x30];
-    INT  Offset;                    // +0x3c: of the member in an object
-};
-
-class UPackage : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 class ULinkerLoad : public UObject {
 public:
@@ -349,7 +304,6 @@ protected:
     INT                Index;
 };
 
-class UPlayer;
 class UViewport;
 class ULevel;
 class UEngine;
@@ -488,30 +442,6 @@ public:
     AActor  *Pawn;                  // +0x2fc
     BYTE     unk_300[0x4a4 - 0x300];
     UPlayer *Player;                // +0x4a4
-};
-
-// The owner of a player controller: a viewport or a connection.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    APlayerController *Actor;       // +0x30
-};
-
-class UNetConnection : public UPlayer {
-public:
-    BYTE         unk_34[0xb4 - 0x34];
-    UPackageMap *PackageMap;        // +0xb4
-};
-
-class UNetDriver : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE            unk_28[0x38 - 0x28];
-    UNetConnection *ServerConnection;       // +0x38
-    FNetworkNotify *Notify;                 // +0x3c
-    BYTE            unk_40[0x4c - 0x40];
-    FLOAT           ConnectionTimeout;      // +0x4c, role inferred
 };
 
 // One package that both ends agreed on: 0x44 bytes.
@@ -672,17 +602,6 @@ public:
     virtual void VirtualSlot42();
 };
 
-class UInput : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void ResetInput();              // +0x70, name inferred
-};
-
 class URenderDevice : public UObject {
 public:
     virtual void VirtualSlot22();
@@ -700,28 +619,8 @@ public:
     UBOOL bSuperHighDetailActors;           // +0x48, name inferred
 };
 
-// The menu controller of a viewport.
-class UGUIController : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    void eventLoadMenuClasses(UBOOL bInLobby)
-    {
-        struct { UBOOL bInLobby; } Parms;
-        Parms.bInLobby = bInLobby;
-        ProcessEvent(FindFunctionChecked(NAME_LoadMenuClasses), &Parms);
-    }
-
-    BYTE     unk_28[0xe64 - 0x28];
-    BITFIELD unk_e64_0 : 2;                 // +0xe64
-    BITFIELD bCanHandleRJ45Events : 1;
-};
-
 class UViewport : public UPlayer {
 public:
-    BYTE              unk_34[0x64 - 0x34];
-    UGUIController   *Controller;           // +0x64
     BYTE              unk_68[0x6c - 0x68];
     UInput           *Input;                // +0x6c
     URenderDevice    *RenDev;               // +0x70
@@ -734,13 +633,7 @@ public:
     TArray<UViewport *> Viewports;          // +0x2c
 };
 
-// What the engine keeps at +0x44.
-class UEnginePart_44 : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();           // +0x60
-};
+#include "engine_part_44.h"
 
 class UEngine : public UObject, public FExec {
 public:
@@ -803,17 +696,7 @@ public:
 // Gives every viewport of a client a player in the level; name invented.
 void SpawnViewportActors(UClient *Client, ULevel *Level, const FURL &URL);
 
-// One measured value of the graph.
-struct FStatGraphLine {
-    UBOOL         bHideLine;
-    TArray<FLOAT> DataHistory;              // +0x04
-    INT           WritePos;
-    FColor        LineColor;
-    FString       LineName;                 // +0x18
-    FLOAT         YRange[2];
-    FLOAT         AutoScale;
-    UBOOL         bAutoScale;
-};
+#include "stat_graph_line.h"
 
 template <> struct TArrayItem<FStatGraphLine> {
     enum { HasDestructor = 1 };
@@ -841,25 +724,8 @@ template <class T> inline void DeleteAndClear(T *&Object)
     Object = 0;
 }
 
-// A vertex buffer that follows one vertex stream; the pools form a list.
-class FVertexPool {
-public:
-    ~FVertexPool()
-    {
-        if (NextPool)
-            delete NextPool;
-    }
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-
-    BYTE         unk_4[0x1c - 0x4];
-    FVertexPool *NextPool;                  // +0x1c
-};
-
 // The object that tells the script about travel errors.
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventErrorEventLAN(BYTE Reason)
     {

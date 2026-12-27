@@ -15,61 +15,14 @@
 enum { PPF_Delimited = 2 };
 enum { NAME_TagExport = 0x20000000 }; // FNameEntry flag set by Versus export.
 
-class UClass;
-class UStruct;
-class UProperty;
-
 #include "../core/name_table.h"
 #include "field.h"
+#include "uclass.h"
+#include "property_types.h"
 
 extern "C" __declspec(dllimport) TCHAR* __cdecl wcscat( TCHAR* D, const TCHAR* S );
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen( const TCHAR* S );
 INT appSprintf( TCHAR* Dest, const TCHAR* Fmt, ... );
-
-class UStruct : public UField
-{
-public:
-	UField* Children;
-	INT unk_34[12];
-	UProperty* ConstructorLink;
-	virtual UStruct* GetInheritanceSuper();
-};
-class UClass : public UStruct
-{
-public:
-	INT unk_68[8];
-	DWORD ClassFlags;
-};
-class UProperty : public UField
-{
-public:
-	SWORD ArrayDim;
-	SWORD ElementSize;
-	DWORD PropertyFlags;
-	INT unk_38;
-	INT Offset;
-	INT unk_40[6];
-	void Serialize( FArchive& Ar );
-	virtual void UPropertyVirtual27();
-	virtual void UPropertyVirtual28();
-	virtual void UPropertyVirtual29();
-	virtual void UPropertyVirtual30();
-	virtual void UPropertyVirtual31();
-	virtual void ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags );
-	virtual void UPropertyVirtual33();
-	virtual UBOOL ExportText( INT Index, TCHAR* ValueStr, BYTE* Data, BYTE* Delta, INT PortFlags );
-	virtual void UPropertyVirtual35();
-	virtual void UPropertyVirtual36();
-	virtual void UPropertyVirtual37();
-	virtual UBOOL Port();
-};
-class UStructProperty : public UProperty
-{
-public:
-	UStruct* Struct;
-	void Serialize( FArchive& Ar );
-	void ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags );
-};
 
 template <class T, DWORD ClassFlag>
 __declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
@@ -96,7 +49,7 @@ void UStructProperty::Serialize( FArchive& Ar )
 }
 
 // RVA 0x56f40
-void UStructProperty::ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags )
+void UStructProperty::ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags ) const
 {
 	INT Count = 0;
 	for( TFieldIterator<UProperty, CLASS_IsAUProperty> It( Struct ); It; ++It )

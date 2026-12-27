@@ -14,7 +14,6 @@ extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, cos, fabs)
 
 static inline FLOAT appCos(FLOAT Angle) { return (FLOAT)cos(Angle); }
-static inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
 static inline FLOAT Abs(FLOAT Value) { return (FLOAT)fabs(Value); }
 
 // Sign

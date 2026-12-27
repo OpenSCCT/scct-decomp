@@ -1,12 +1,7 @@
-// Work item w3 0266: Versus RVA 0xf8640-0xf8945 (LTCG objects, VC7.0 /GL).
-// 0xf8640 operator<<(FArchive&, TArray<TMap<FString,FString>::TPair>&).
-// 0xf8750 a script event thunk with parms (FString, FString, out FString),
-//         event name index 0xcfc; class and event names not recovered.
-// 0xf8810 FGuid operator==; 0xf8840 an actor predicate (neutral name);
-// 0xf8870 FColor::FColor(const FPlane&).
-// The archive class and FCompactIndex serializer below are copied from
-// pc/src/versus/object/function.cpp (RVA 0x1ea40, not part of this item; defined
-// so the link gives it its retail register convention).
+// level_connection.cpp -- ULevel: listening for players and answering them
+//
+// Scaffolding for the link, not part of the units.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -22,7 +17,6 @@ inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-// RVA 0x1ea40 (not part of this item; defined for its register convention).
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving)
@@ -68,9 +62,7 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// RVA 0x11b80 (not part of this item). Body approximated, not a match: it
-// stands in so the link gives the call its retail convention (Ar in EAX,
-// the string in EBX).
+// Body approximated, not a match: it stands in so the link gives the call its retail convention.
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &A)
 {
     Ar.CountBytes(A.ArrayNum * sizeof(TCHAR), A.ArrayMax * sizeof(TCHAR));
@@ -90,7 +82,6 @@ struct TPair
     ~TPair();
     friend FArchive &operator<<(FArchive &Ar, TPair &F) { return Ar << F.Key << F.Value; }
 };
-// RVA 0xf8730 (not part of this item; defined for its convention, this in EAX).
 __declspec(noinline) TPair::TPair() {}
 
 // TArray<TPair> (named TPairArray in pc/src/versus/core/config_maps.cpp).
@@ -101,8 +92,7 @@ public:
     void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(TPair), ArrayMax * sizeof(TPair)); }
     void Empty(INT Slack);
 };
-// RVA 0x149f0 (published in core/config_maps.cpp; defined for its
-// convention, this in ESI).
+// TPairArray::Empty
 __declspec(noinline) void TPairArray::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
@@ -115,7 +105,7 @@ inline void *operator new(unsigned int Size, TPairArray &Array)
     return &Array(Index);
 }
 
-// RVA 0xf8640: TArray<TPair> serializer (TMap<FString,FString> pairs).
+// operator<<: TArray<TPair> serializer (TMap<FString,FString> pairs).
 FArchive &operator<<(FArchive &Ar, TPairArray &A)
 {
     A.CountBytes(Ar);
@@ -136,10 +126,9 @@ FArchive &operator<<(FArchive &Ar, TPairArray &A)
     return Ar;
 }
 
-// RVA 0xf8750: a script event thunk (UE2 eventXxx pattern). The class, the
-// event (FName index 0xcfc) and the parameter names are not recovered.
+// A script event thunk (UE2 eventXxx pattern).
 class UFunction;
-class UnnamedObject_f8750
+class AGameInfo
 {
 public:
     virtual void Slot00();
@@ -147,23 +136,22 @@ public:
     virtual void Slot08();
     virtual void Slot0c();
     virtual void ProcessEvent(UFunction *Function, void *Parms, void *Result = 0);  // +0x10
-    UFunction *FindFunctionChecked(FName InName, INT Global = 0);                    // RVA 0x16830
-    void eventUnnamed_f8750(const FString &A, const FString &B, FString &C);
+    UFunction *FindFunctionChecked(FName InName, INT Global = 0);
+    void eventPreLogin(const FString &A, const FString &B, FString &C);
 };
-struct UnnamedObject_f8750_eventUnnamed_Parms
+struct FPreLoginParms
 {
     FString A;
     FString B;
     FString C;
-    ~UnnamedObject_f8750_eventUnnamed_Parms();
+    ~FPreLoginParms();
 };
-// RVA 0x6200 (identical code folded with ~FPreferencesInfo; defined for its
-// convention, this on the stack).
-__declspec(noinline) UnnamedObject_f8750_eventUnnamed_Parms::~UnnamedObject_f8750_eventUnnamed_Parms() {}
+// FPreLoginParms::~FPreLoginParms
+__declspec(noinline) FPreLoginParms::~FPreLoginParms() {}
 
-void UnnamedObject_f8750::eventUnnamed_f8750(const FString &A, const FString &B, FString &C)
+void AGameInfo::eventPreLogin(const FString &A, const FString &B, FString &C)
 {
-    UnnamedObject_f8750_eventUnnamed_Parms Parms;
+    FPreLoginParms Parms;
     Parms.A = A;
     Parms.B = B;
     Parms.C = C;
@@ -176,12 +164,13 @@ extern "C" __declspec(dllimport) double __cdecl floor(double);
 inline INT appFloor(FLOAT F) { return (INT)floor(F); }
 inline INT Clamp(INT X, INT Min, INT Max) { return X < Min ? Min : X < Max ? X : Max; }
 
-// RVA 0xf8810: FGuid equality (this in ECX, other in EAX after LTCG).
+// GuidsEqual: FGuid equality.
 __declspec(noinline) UBOOL GuidsEqual(const FGuid& X, const FGuid& Y) { return X == Y; }
 
-// RVA 0xf8840: actor predicate. Neutral names; offsets only.
-struct UnnamedActor_f8840
+// Actor predicate.
+class AActor
 {
+public:
     BYTE unk_0[0x214];
     void *Ptr214;            // +0x214
     BYTE unk_218[0x2d9 - 0x218];
@@ -189,12 +178,12 @@ struct UnnamedActor_f8840
     BYTE unk_2da[0x2e8 - 0x2da];
     DWORD Flags2e8;          // +0x2e8
 };
-__declspec(noinline) UBOOL IsActor_f8840(UnnamedActor_f8840 *A)
+__declspec(noinline) UBOOL IsBatchedStaticMesh(AActor *A)
 {
     return A->Byte2d9 == 8 && (A->Flags2e8 & 0x800) && A->Ptr214 == 0;
 }
 
-// RVA 0xf8870: FColor from FPlane.
+// FColor from FPlane.
 __declspec(noinline) FColor::FColor(const FPlane& P)
 :   B((BYTE)Clamp(appFloor(P.Z * 256.f), 0, 255))
 ,   G((BYTE)Clamp(appFloor(P.Y * 256.f), 0, 255))
@@ -203,10 +192,9 @@ __declspec(noinline) FColor::FColor(const FPlane& P)
 {
 }
 
-// Scaffolding for the link, not part of the unit.
 void Escape(void *);
 UBOOL Driver_f8810(FGuid *X, FGuid *Y) { return GuidsEqual(*X, *Y) + GuidsEqual(*Y, *X); }
-UBOOL Driver_f8840(UnnamedActor_f8840 *A, UnnamedActor_f8840 *B) { return IsActor_f8840(A) + IsActor_f8840(B); }
+UBOOL Driver_f8840(AActor *A, AActor *B) { return IsBatchedStaticMesh(A) + IsBatchedStaticMesh(B); }
 inline void *operator new(unsigned int, void *M) { return M; }
 void Driver_f8870(FColor *C, FPlane *P, FColor *C2, FPlane *P2) { new (C) FColor(*P); new (C2) FColor(*P2); }
 typedef FArchive &(*EntrySerializeFn)(FArchive &, TPairArray &);
@@ -217,4 +205,4 @@ void Driver_f8640(FArchive *Ar, TPairArray *A)
     Escape(&Fn);
     *Ar << *A;
 }
-void Driver_f8750(UnnamedObject_f8750 *O, const FString *A, const FString *B, FString *C) { O->eventUnnamed_f8750(*A, *B, *C); }
+void Driver_f8750(AGameInfo *O, const FString *A, const FString *B, FString *C) { O->eventPreLogin(*A, *B, *C); }

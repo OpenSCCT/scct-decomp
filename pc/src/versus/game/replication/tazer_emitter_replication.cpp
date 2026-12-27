@@ -20,7 +20,7 @@ INT *ASTazerEmitter::GetOptimizedRepList(BYTE *Recent, FPropertyRetirement *Reti
                                          UPackageMap *Map, UActorChannel *Channel)
 {
     Ptr = AActor::GetOptimizedRepList(Recent, Retire, Ptr, Map, Channel);
-    if ((StaticClass()->ClassCastFlags & CLASS_NativeReplication) && Role == ROLE_Authority) {
+    if ((StaticClass()->ClassFlags & CLASS_NativeReplication) && Role == ROLE_Authority) {
         DOREP(ASTazerEmitter, PawnOwner);
         DOREP(ASTazerEmitter, PawnTarget);
         DOREP(ASTazerEmitter, fDefaultLength);

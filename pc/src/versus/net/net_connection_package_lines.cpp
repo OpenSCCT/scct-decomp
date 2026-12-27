@@ -24,6 +24,7 @@ inline TCHAR *appStrstr(const TCHAR *Text, const TCHAR *Find) { return wcsstr(Te
 #include "../object/object.h"
 
 #include "../core/array_iterator.h"
+#include "net_connection.h"
 
 // One package both ends agreed on: 0x44 bytes.
 struct FPackageInfo {
@@ -41,18 +42,6 @@ struct FPackageInfo {
 class UPackageMap : public UObject {
 public:
     TArray<FPackageInfo> List;      // +0x28
-};
-
-class UPlayer : public UObject, public FOutputDevice {
-public:
-    BYTE unk_2c[0xb4 - 0x2c];
-};
-
-class UNetConnection : public UPlayer {
-public:
-    void SendPackageMap();
-
-    UPackageMap *PackageMap;        // +0xb4
 };
 
 // UNetConnection::SendPackageMap

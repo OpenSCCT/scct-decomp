@@ -6,6 +6,8 @@
 #include "../ubi/ubi_globals.h"
 #include "../input/input_globals.h"
 #include "../engine/interactions.h"
+#include "../game/mission/sbase_game_info.h"
+#include "../actor/controller.h"
 
 extern "C" __declspec(dllimport) int __cdecl sprintf(ANSICHAR *Dest, const ANSICHAR *Fmt, ...);
 
@@ -46,27 +48,6 @@ public:
     INT      LevelGap;                   // 0xc0
 };
 
-// SBase.SGameInfo
-class ASGameInfo : public UObject {
-public:
-    BYTE         unk_28[0x47c];
-    USMatchInfo *MatchInfo;              // 0x4a4
-};
-
-// Engine.LevelInfo
-class ALevelInfo : public UObject {
-public:
-    BYTE        unk_28[0x4b4];
-    ASGameInfo *Game;                    // 0x4dc
-};
-
-// Engine.PlayerController
-class APlayerController : public UObject {
-public:
-    BYTE        unk_28[0x178];
-    ALevelInfo *Level;                   // 0x1a0
-};
-
 // Engine.Viewport
 class UViewport : public UObject {
 public:
@@ -77,6 +58,7 @@ public:
 };
 
 #include "../game/mission/persistent_data_types.h"
+#include "../game/mission/sbase_game_info.h"
 
 // Engine.GameEngine
 class UGameEngine : public UObject {
@@ -89,7 +71,7 @@ extern UGameEngine *GEngine;                    // 0x10c923c4
 
 inline USMatchInfo *GetMatchInfo()
 {
-    return GViewport->Actor->Level->Game->MatchInfo;
+    return ((ASGameInfo *)GViewport->Actor->Level->Game)->MatchInfo;
 }
 
 // BoolText

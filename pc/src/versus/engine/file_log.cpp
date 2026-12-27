@@ -7,6 +7,8 @@
 #include "../core/file_manager.h"
 #include "../object/object_destroy.h"
 #include "../core/containers.h"
+#include "../actor/game_info.h"
+#include "../script/frame.h"
 
 enum { INDEX_NONE = -1 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };
@@ -15,8 +17,6 @@ extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
 inline TCHAR *appStrcpy(TCHAR *D, const TCHAR *S) { return wcscpy(D, S); }
-
-struct FFrame;
 
 // ---------------------------------------------------------------------------
 // RVA 0xef740. No vtable label names this class (primary vtable 0x10c04168,
@@ -67,29 +67,7 @@ inline FString &FString::operator+=(const TCHAR *Str)
     return *this;
 }
 
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 // File extension appended to log names (retail 0x10c49558, L".txt").
-
-class AFileLog : public UObject {
-public:
-    BYTE unk_28[0x2f8 - 0x28];
-    FArchive *LogAr;          // 0x2f8
-    FString LogFileName;      // 0x2fc
-    void execOpenLog(FFrame &Stack, void *const Result);
-};
 
 void AFileLog::execOpenLog(FFrame &Stack, void *const Result)
 {
@@ -101,5 +79,5 @@ void AFileLog::execOpenLog(FFrame &Stack, void *const Result)
             ((TCHAR *)*FName)[i] = '_';
     FName += FileLog_Extension;
     LogFileName = FName;
-    LogAr = GFileManager->CreateFileWriter(*LogFileName, FILEWRITE_EvenIfReadOnly | FILEWRITE_Append, GNull, 0);
+    LogAr = (INT)GFileManager->CreateFileWriter(*LogFileName, FILEWRITE_EvenIfReadOnly | FILEWRITE_Append, GNull, 0);
 }

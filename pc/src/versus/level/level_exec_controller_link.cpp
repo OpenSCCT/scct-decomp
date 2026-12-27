@@ -3,14 +3,8 @@
 // The body of the recorded unit in level/level_check_a.cpp, under the level's own types.
 #include "../build.h"
 #include "../../unreal_types.h"
+#include "../object/uclass.h"
 
-
-class UClass {
-public:
-    unsigned char unk_0[0x10c];
-    DWORD         Prime;
-    DWORD         PrimeProduct;
-};
 
 class AActor {
 public:

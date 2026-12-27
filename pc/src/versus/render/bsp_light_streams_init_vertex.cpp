@@ -10,20 +10,10 @@
 #include "../../unreal_types.h"
 #include "../object/cache_ids.h"
 #include "../math/core_math.h"
-
-typedef unsigned __int64 QWORD;
+#include "render_streams.h"
+#include "bsp_vertex_stream.h"
 
 #pragma pack(push, 4)
-
-struct FBspVertex
-{
-    FVector Position;   // +0x00
-    FVector Normal;     // +0x0c
-    FLOAT U;            // +0x18
-    FLOAT V;            // +0x1c
-    FLOAT U2;           // +0x20
-    FLOAT V2;           // +0x24
-};
 
 // 32-byte dynamic light vertex emitted by FBspLightVertexStream::GetStreamData.
 struct FBspLightVertex
@@ -45,30 +35,6 @@ public:
 
 struct FBspLightSection;
 
-enum ECacheIDBase
-{
-    CID_RenderVertices = 0xe1
-};
-
-inline QWORD MakeCacheID(ECacheIDBase Base)
-{
-    return (GCacheIdCounter++) * 0x100 + Base;
-}
-
-class FVertexStream
-{
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-    virtual INT GetStride() = 0;
-    virtual INT GetSize() = 0;
-    virtual UBOOL HintDynamic() = 0;
-    virtual UBOOL UseNPatches() = 0;
-    virtual INT GetComponents(void *OutComponents) = 0;
-    virtual void GetStreamData(void *Dest) = 0;
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex) = 0;
-};
-
 // Unexported FVertexStream subclass (vtable 0x10c033a8).
 class FBspLightVertexStream : public FVertexStream
 {
@@ -83,9 +49,9 @@ public:
     virtual INT GetRevision();
     virtual INT GetStride();
     virtual INT GetSize();
-    virtual UBOOL HintDynamic();
-    virtual UBOOL UseNPatches();
-    virtual INT GetComponents(void *OutComponents);
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
     virtual void GetStreamData(void *Dest);
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);
 

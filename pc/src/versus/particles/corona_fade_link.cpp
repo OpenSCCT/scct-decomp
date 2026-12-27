@@ -9,7 +9,7 @@ __declspec(noinline) UTexture *CastTexture(UObject *Object)
 {
     if (Object == 0)
         return 0;
-    for (UClass *Class = Object->Class; Class != 0; Class = Class->SuperField)
+    for (UClass *Class = Object->Class; Class != 0; Class = Class->GetSuperClass())
         if (Class == &UTexture::PrivateStaticClass
             && ((INT *)Class)[((INT *)Object)[3]] != ((INT *)Object)[5])
             return (UTexture *)Object;

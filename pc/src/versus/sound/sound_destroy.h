@@ -11,8 +11,7 @@
 #include "../object/object.h"
 #include "audio_subsystem.h"
 #include "sound.h"
-
-class UClass;
+#include "../object/uclass.h"
 
 // The access to an element, 0xac2d0. noinline keeps it a call, as in all of retail's unoptimised code.
 template <> __declspec(noinline) inline UObject *&TArray<UObject *>::operator()(INT Index)
@@ -52,17 +51,12 @@ inline void EmptyWeights(TArray<INT> &Array, INT Slack)
     Array.FArray::Empty(sizeof(INT), Slack);
 }
 
-class UClass : public UObject {
-public:
-    UClass *SuperField; // 0x28
-};
-
 // UObject::IsA, 0x4bc0
 inline UBOOL UObject::IsA(UClass *Base) const
 {
     if (!Base)
         return 1;
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == Base)
             return 1;
     return 0;

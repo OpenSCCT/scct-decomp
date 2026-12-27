@@ -15,6 +15,9 @@ extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 #include "../object/field.h"
 #include "input_keys.h"
 #include "input.h"
+#include "../actor/actor.h"
+#include "../object/uclass.h"
+#include "../object/property_types.h"
 
 inline INT appStrlen(const TCHAR *String) { return (INT)wcslen(String); }
 
@@ -23,19 +26,6 @@ const TCHAR *Localize(const TCHAR *Section, const TCHAR *Key, const TCHAR *Packa
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 
 // ---- Core field reflection (minimal layout) ----
-class UClass;
-class UStruct;
-class UStruct : public UField
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-UField *Children;       // +0x30
-};
-class UClass : public UStruct
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-};
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     for (UClass *TempClass = Class; TempClass; TempClass = (UClass *)TempClass->SuperField)
@@ -44,30 +34,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 0;
 }
 enum { CPF_Input = 0x4 };
-class UProperty : public UField
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-short ArrayDim;         // +0x30
-    short ElementSize;      // +0x32
-    DWORD PropertyFlags;    // +0x34
-    FName Category;         // +0x38
-    INT Offset;             // +0x3c
-};
-class UByteProperty : public UProperty
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-class UFloatProperty : public UProperty
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 template <class T, DWORD ClassFlag>
 __declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 {
@@ -91,11 +57,6 @@ public:
 TArray<FName> Names;    // +0x30
 };
 
-class AActor : public UField
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-};
 class UViewport : public UField
 {
 public:

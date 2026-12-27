@@ -144,17 +144,7 @@ public:
     }
 };
 
-struct FStatGraphLine
-{
-    UBOOL bHideLine;                // +0x00
-    TArray<FLOAT> DataHistory;      // +0x04
-    INT WritePos;                   // +0x10
-    FColor LineColor;               // +0x14
-    FString LineName;               // +0x18
-    FLOAT YRange[2];                // +0x24
-    FLOAT AutoScale;                // +0x2c
-    UBOOL bAutoScale;               // +0x30
-};
+#include "stat_graph_line.h"
 
 class FStatGraph
 {

@@ -88,26 +88,17 @@ template <class T> inline void *operator new(unsigned int Size, TArray<T> &Array
 #include "../core/output_device_file.h"
 #include "../core/file_manager.h"
 #include "../object/object.h"
+#include "../actor/controller.h"
+#include "../actor/info.h"
+#include "../actor/projectile.h"
+#include "../game/objects/objectives.h"
+#include "../actor/mover.h"
+#include "../object/system_object.h"
 
 class UClass;
 struct UnnamedPeriodic;
 class UEngine {};
 class UGameEngine : public UEngine {};
-
-// The platform's settings: where packages live, and which platform's packages to use.
-struct FPlatformInfo_46cc {
-    INT unk_0[16];
-    FArray CachePath;
-    FArray CacheExt;
-    INT unk_58;
-    TArray<FString> Paths;
-    INT Platform;
-    INT unk_6c[3];
-    INT unk_78;
-    INT unk_7c;
-    INT unk_80;
-};
-extern FPlatformInfo_46cc *GPlatformInfo;
 
 extern WLog *GLogWindow;
 extern UBOOL unk_10c92328;
@@ -121,26 +112,6 @@ extern UClass *GClass_f5250_A, *GClass_f5250_B;
 extern UnnamedPeriodic *GUnnamed_10c92428, *GUnnamed_10c92430, *GUnnamed_10c92434;
 extern UnnamedPeriodic *GUnnamed_10c92438;
 extern char Unnamed_10cc1568;           // a class object whose class is not named
-class APlayerController {
-public:
-    static UClass PrivateStaticClass;
-};
-class AInfo {
-public:
-    static UClass PrivateStaticClass;
-};
-class AProjectile {
-public:
-    static UClass PrivateStaticClass;
-};
-class ASObjective {
-public:
-    static UClass PrivateStaticClass;
-};
-class AMover {
-public:
-    static UClass PrivateStaticClass;
-};
 
 const TCHAR *appPackage();
 inline const TCHAR *appCmdLine() { return GCmdLine; }
@@ -270,41 +241,41 @@ extern "C" INT __stdcall WinMain(HINSTANCE hInInstance, HINSTANCE hPrevInstance,
 
     appInit(L"Launch", CmdLine, &Malloc, &GLogFile, &Error, &Warn, &FileManager);
 
-    GPlatformInfo->Platform = PLATFORM_PC;
-    GPlatformInfo->unk_78 = PLATFORM_PC;
-    switch (GPlatformInfo->Platform) {
+    GSys->Platform = PLATFORM_PC;
+    GSys->CurrentPlatform = PLATFORM_PC;
+    switch (GSys->Platform) {
     case PLATFORM_PC:
-        new (GPlatformInfo->Paths, 1) FString(L"../System/_PC_/*.u");
-        new (GPlatformInfo->Paths) FString(L"../Packages/Textures/*.utx");
-        new (GPlatformInfo->Paths) FString(L"../Packages/Textures/*.utc");
-        new (GPlatformInfo->Paths) FString(L"../Packages/StaticMeshes/*.usx");
-        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sds");
-        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sdc");
-        GPlatformInfo->unk_80 = 3;
+        new (GSys->Paths, 1) FString(L"../System/_PC_/*.u");
+        new (GSys->Paths) FString(L"../Packages/Textures/*.utx");
+        new (GSys->Paths) FString(L"../Packages/Textures/*.utc");
+        new (GSys->Paths) FString(L"../Packages/StaticMeshes/*.usx");
+        new (GSys->Paths) FString(L"../Packages/Maps/*.sds");
+        new (GSys->Paths) FString(L"../Packages/Maps/*.sdc");
+        GSys->PackagePlatform = 3;
         break;
     case PLATFORM_Xbox:
-        new (GPlatformInfo->Paths, 1) FString(L"../System/XBOX/*.u");
-        new (GPlatformInfo->Paths) FString(L"../Packages/TexturesXBOX/*.utx");
-        new (GPlatformInfo->Paths) FString(L"../Packages/StaticMeshesXBOX/*.usx");
-        new (GPlatformInfo->Paths) FString(L"../Packages/MapsXBOX/*.sds");
-        GPlatformInfo->unk_80 = 2;
+        new (GSys->Paths, 1) FString(L"../System/XBOX/*.u");
+        new (GSys->Paths) FString(L"../Packages/TexturesXBOX/*.utx");
+        new (GSys->Paths) FString(L"../Packages/StaticMeshesXBOX/*.usx");
+        new (GSys->Paths) FString(L"../Packages/MapsXBOX/*.sds");
+        GSys->PackagePlatform = 2;
         break;
     case PLATFORM_PS2:
-        new (GPlatformInfo->Paths, 1) FString(L"../System/PSX2/*.u");
-        new (GPlatformInfo->Paths) FString(L"../Packages/TexturesPSX2/*.utx");
-        new (GPlatformInfo->Paths) FString(L"../Packages/StaticMeshesPSX2/*.usx");
-        new (GPlatformInfo->Paths) FString(L"../Packages/MapsPSX2/*.sds");
-        GPlatformInfo->unk_80 = 1;
+        new (GSys->Paths, 1) FString(L"../System/PSX2/*.u");
+        new (GSys->Paths) FString(L"../Packages/TexturesPSX2/*.utx");
+        new (GSys->Paths) FString(L"../Packages/StaticMeshesPSX2/*.usx");
+        new (GSys->Paths) FString(L"../Packages/MapsPSX2/*.sds");
+        GSys->PackagePlatform = 1;
         break;
     default:
-        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sds");
-        new (GPlatformInfo->Paths) FString(L"../Packages/Maps/*.sdc");
-        GPlatformInfo->unk_80 = -1;
+        new (GSys->Paths) FString(L"../Packages/Maps/*.sds");
+        new (GSys->Paths) FString(L"../Packages/Maps/*.sdc");
+        GSys->PackagePlatform = -1;
         break;
     }
-    if (GPlatformInfo->Platform == PLATFORM_PC) {
+    if (GSys->Platform == PLATFORM_PC) {
         wcscpy(L"..\\packages\\sounds\\", L"..\\packages\\soundsPC\\");
-        new (GPlatformInfo->Paths, 0) FString(L"../packages/soundsPC/*.uax");
+        new (GSys->Paths, 0) FString(L"../packages/soundsPC/*.uax");
     }
 
     GIsServer = 1;

@@ -1,6 +1,9 @@
-// Work item w4 0058: Versus RVA 0x134940-0x134db2 (4 functions).
-// UE2 FStatGraph-style stat graph methods (class/method names inferred from
-// structure and algorithm; no symbol strings in these four functions).
+// stat_graph_update_auto_scale.cpp -- FStatGraph::AddLineAutoRange, FStatGraph::AddDataPoint,
+// FindStatGraphFilter and more
+//
+// UE2 FStatGraph-style stat graph methods (class/method names inferred from structure and
+// algorithm; no symbol strings in these four functions).
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../classes/object_globals.h"
@@ -33,7 +36,7 @@ template<class T> inline T Clamp(const T X, const T MinVal, const T MaxVal)
     return X < MinVal ? MinVal : X < MaxVal ? X : MaxVal;
 }
 
-// 0x1090f6b0: outside this item, defined so the link gives it its retail convention.
+// Defined here so that the link gives it the convention of the executable.
 __declspec(noinline) DWORD appStrihash(const TCHAR *Data)
 {
     DWORD Hash = 0;
@@ -65,7 +68,6 @@ public:
     INT *Hash;
     INT HashCount;
 
-    // 0x1091f690: outside this item, defined so the link gives it its retail convention.
     __declspec(noinline) TI *Find(const TK &Key)
     {
         for (INT i = Hash[GetTypeHash(Key) & (HashCount - 1)]; i != -1; i = Pairs(i).HashNext)
@@ -84,8 +86,7 @@ template<class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha)
     return A + (B - A) * Alpha;
 }
 
-
-// 0x109f22d0: outside this item, defined so the link gives it its retail convention.
+// Defined here so that the link gives it the convention of the executable.
 __declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
 {
     FLOAT FH = H;
@@ -99,7 +100,7 @@ __declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
     return FPlane(Lerp(Hue, *GMath_One.Vector, FS * (1.f / 255.f)) * Brightness, 1.f);
 }
 
-// 0x109f8870: outside this item, defined so the link gives it its retail convention.
+// Defined here so that the link gives it the convention of the executable.
 __declspec(noinline) FColor::FColor(const FPlane &P)
 :   B((BYTE)Clamp(appFloor(P.Z * 256.f), 0, 255))
 ,   G((BYTE)Clamp(appFloor(P.Y * 256.f), 0, 255))
@@ -108,16 +109,7 @@ __declspec(noinline) FColor::FColor(const FPlane &P)
 {
 }
 
-struct FStatGraphLine
-{
-    DWORD unk_00;          // +0x00
-    TArray<FLOAT> Data;    // +0x04
-    INT DataPos;           // +0x10
-    BYTE unk_14[0x10];     // +0x14
-    FLOAT YRange[2];       // +0x24
-    FLOAT unk_2c;          // +0x2c
-    UBOOL bAutoScale;      // +0x30
-};
+#include "stat_graph_line.h"
 
 extern void ExternalAddLine(void *, const FString &, FColor, FLOAT, FLOAT);
 
@@ -128,8 +120,6 @@ public:
     TMap<FString, DWORD> GetLineIndex;   // +0x08
     TArray<FStatGraphLine> Lines;        // +0x1c
 
-    // 0x10a34720: outside this item, defined so the link gives it its retail
-    // stack-this convention.
     __declspec(noinline) void AddLine(FString LineName, FColor Color, FLOAT YRangeMin, FLOAT YRangeMax)
     {
         ExternalAddLine(this, LineName, Color, YRangeMin, YRangeMax);
@@ -140,7 +130,7 @@ public:
     __declspec(noinline) void UpdateAutoScale();
 };
 
-// RVA 0x134940: FStatGraph::AddLineAutoRange (inferred name).
+// FStatGraph::AddLineAutoRange (inferred name).
 void FStatGraph::AddLineAutoRange(FString LineName, FColor Color)
 {
     AddLine(LineName, Color, 0.f, 0.f);
@@ -149,7 +139,7 @@ void FStatGraph::AddLineAutoRange(FString LineName, FColor Color)
     Line->bAutoScale = 1;
 }
 
-// RVA 0x1349d0: FStatGraph::AddDataPoint (inferred name).
+// FStatGraph::AddDataPoint (inferred name).
 void FStatGraph::AddDataPoint(FString LineName, FLOAT Data, UBOOL bAutoAdd)
 {
     DWORD *LineIndex = GetLineIndex.Find(LineName);
@@ -167,10 +157,10 @@ void FStatGraph::AddDataPoint(FString LineName, FLOAT Data, UBOOL bAutoAdd)
     }
 
     FStatGraphLine *Line = &Lines(*LineIndex);
-    Line->Data(Line->DataPos) = Data;
-    Line->DataPos++;
-    if (Line->DataPos > 255)
-        Line->DataPos = 0;
+    Line->DataHistory(Line->WritePos) = Data;
+    Line->WritePos++;
+    if (Line->WritePos > 255)
+        Line->WritePos = 0;
 
     if (Line->bAutoScale)
     {
@@ -179,7 +169,7 @@ void FStatGraph::AddDataPoint(FString LineName, FLOAT Data, UBOOL bAutoAdd)
     }
 }
 
-// RVA 0x134b00: FindStatGraphFilter (inferred name).
+// FindStatGraphFilter (inferred name).
 INT FindStatGraphFilter(FString FilterName)
 {
     INT Index = -1;
@@ -191,7 +181,7 @@ INT FindStatGraphFilter(FString FilterName)
     return Index;
 }
 
-// RVA 0x134b80: FStatGraph::UpdateAutoScale (inferred name).
+// FStatGraph::UpdateAutoScale (inferred name).
 void FStatGraph::UpdateAutoScale()
 {
     for (INT i = 0; i < Lines.Num(); i++)
@@ -203,14 +193,14 @@ void FStatGraph::UpdateAutoScale()
             Line.YRange[1] = 0.f;
             for (INT j = 0; j < 256; j++)
             {
-                Line.YRange[0] = Min(Line.YRange[0], Line.Data(j));
-                Line.YRange[1] = Max(Line.YRange[1], Line.Data(j));
+                Line.YRange[0] = Min(Line.YRange[0], Line.DataHistory(j));
+                Line.YRange[1] = Max(Line.YRange[1], Line.DataHistory(j));
             }
         }
     }
 }
 
-// ---- Scaffolding for the link, not part of the unit ----
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_134940(FStatGraph *G, FString S, FColor C)
 {

@@ -4,23 +4,12 @@
 
 #include "../build.h"
 #include "../core/name.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 #include "../static_mesh/static_mesh_arrays.h"
 #include "../core/lazy_archive.h"
 #include "mesh_animation_channels.h"
 #include "../core/unknown.h"
 #include "../object/object.h"
-
-struct FBox
-{
-    FVector Min, Max;
-};
-
-struct FSphere
-{
-    FVector Center;
-    FLOAT Radius;
-};
 
 FArchive &operator<<(FArchive &Ar, FBox &Bound);            // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);        // 0x86060

@@ -7,6 +7,8 @@
 #include "object.h"
 #include "../core/containers.h"
 #include "../core/array_destroy.h"
+#include "uclass.h"
+#include "struct_is_child_of.h"
 
 // FAKEMATCH: the original has no __forceinline; the link expands FArray::Add here in retail.
 template<class T> __forceinline INT TArray<T>::AddItem(const T &Item)
@@ -22,29 +24,6 @@ template<class T> __forceinline INT TArray<T>::AddItem(const T &Item)
     (*this)(Index) = Item;
     return Index;
 }
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *GetSuperClass() const { return SuperField; }
-    UBOOL IsChildOf(const UClass *Base) const
-    {
-        for (const UClass *Test = this; Test; Test = Test->GetSuperClass())
-            if (Test == Base)
-                return 1;
-        return 0;
-    }
-    void AssignPrime();
-    static void AssignAllPrimes();
-
-    static UClass PrivateStaticClass;
-
-    UClass *SuperField;             // +0x28
-    BYTE    unk_2c[0x10c - 0x2c];
-    INT     Prime;                  // +0x10c
-    INT     PrimeProduct;           // +0x110: the use count while the numbers are handed out
-};
 
 inline UBOOL UObject::IsA(UClass *Base) const
 {

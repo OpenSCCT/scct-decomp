@@ -7,8 +7,10 @@
 #include "../../core/name.h"
 #include "../../core/output_device.h"
 #include "../../object/field.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
 #ifndef VERSUS_GAME_PAWN_PAWN_COLLISION_MATH_H
-#include "../../../unreal_math.h"
+#include "../../math/core_math.h"
 #endif
 #if !defined(VERSUS_ARRAYS_H) && !defined(VERSUS_ENGINE_STATS_ARRAYS_H)
 #include "../../core/containers.h"
@@ -18,15 +20,6 @@ class UFunction;
 class AActor;
 class AController;
 struct FGuid;
-
-struct FFrame : public FOutputDevice {
-    class UStruct *Node;
-    class UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, void *const Result);
-};
 
 struct FPropertyRetirement;
 class UPackageMap;
@@ -457,47 +450,7 @@ public:
 };
 
 APlayerController *GetTopOwner(AActor *Actor);
-extern const FVector &GMath_UnitZ;
 extern UBOOL GIsScriptable; // Descriptive name for the gate read at 0x10c968f0.
-
-struct FFieldHashEntry {
-    UObject *Field;
-    INT Next;
-};
-
-struct FFieldHash {
-    INT HashCount;
-    FFieldHashEntry *Entries;
-};
-
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-};
-
-class UState : public UStruct {
-public:
-    BYTE unk_68[0x80 - 0x68];
-    UState *GetSuperState() const { return (UState *)SuperField; }
-    FFieldHash FieldHash;
-};
-
-class UClass : public UState {
-public:
-    DWORD ClassCastFlags;
-    BYTE unk_8c[0xac - 0x8c];
-    TArray<BYTE> Defaults;
-    BYTE unk_b8[0x104 - 0xb8];
-    void (*ClassConstructor)(void *);
-    BYTE unk_108[0x114 - 0x108];
-};
-
-struct FStateFrame : public FFrame {
-    BYTE unk_14[4];
-    UState *StateNode;
-    BYTE unk_1c[0x28 - 0x1c];
-    INT LatentAction;
-};
 
 inline UBOOL UObject::IsInState(FName StateName) const
 {

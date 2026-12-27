@@ -1,7 +1,7 @@
 // app_init_link.cpp -- functions with double locals, linked in as context for appInit
 //
-// The link keeps the stack aligned to eight bytes at a call to such a function. It pads the frame of
-// the caller for it, and gives that caller no tail jump. Never a unit of its own.
+// The link keeps the stack aligned to eight bytes at a call to such a function. It pads the frame
+// of the caller for it, and gives that caller no tail jump. Never a unit of its own.
 #include "timing.h"
 
 void Escape(double *Value);
@@ -23,7 +23,7 @@ void appPlatformInit()
 
 #pragma optimize("", on)
 
-// Scaffolding for the driver: three functions that keep a double local.
+// Scaffolding for the link, not part of the units.
 __declspec(noinline) void DoubleUser1()
 {
     double Value = 1.0;

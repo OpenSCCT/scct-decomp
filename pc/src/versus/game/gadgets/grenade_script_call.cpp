@@ -1,7 +1,7 @@
 // grenade_script_call.cpp -- how a grenade of SBase calls script functions by name
 #include "../objects/devices_layout.h"
 
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 {
@@ -16,7 +16,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    if (Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction))
+    if (Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction))
         return (UFunction *)Found;
     return 0;
 }

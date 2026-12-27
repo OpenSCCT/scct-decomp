@@ -9,6 +9,7 @@
 #include "../core/memory_allocator.h"
 #include "../core/mem_mark.h"
 #include "../math/core_math.h"
+#include "../materials/base_texture.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
@@ -52,11 +53,6 @@ public:
     }
 };
 
-class FRenderTarget
-{
-public:
-    void Touch();
-};
 class FSceneNode;
 struct FDynamicActor;
 class AActor;
@@ -221,7 +217,7 @@ void Escape(void *);
 FLevelSceneNode::FLevelSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget)
     : FSceneNode(InViewport, InRenderTarget)
 {
-    InRenderTarget->Touch();
+    InRenderTarget->GetWidth();
     AActor *A = InViewport->Actor;
     Field1C0 = A->Revision;
     Escape(A->Level);

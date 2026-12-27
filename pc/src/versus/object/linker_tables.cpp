@@ -1,9 +1,6 @@
-// Work item w3 0024: Versus RVA 0x57a80 (724 bytes).
-// Serialiser operator<<(FArchive&, T&) for an unidentified record, built with
-// /GL + /LTCG: Ar arrives in ESI, the record in ECX, Ar is returned in EAX.
-// Record and field names are neutral (UnnamedRecord_57a80): nine DWORDs, a
-// 16-byte block at 0x24 and a TArray of 8-byte pairs at 0x34. The low word of
-// the DWORD at +4 is a version; below 0x44 the old layout is read.
+// linker_tables.cpp -- reading and writing the tables of a package file: its summary and its dependencies
+//
+// The low word of the second value is the version of the file. Below 0x44 the old layout is read.
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -16,7 +13,63 @@
 #include "../core/array_remove.h"
 #include "../core/array_clear.h"
 
-void *appMemcpy(void *Dest, const void *Src, INT Count); // 0x40a0
+// An array whose elements hold an object reference and two values.
+// guess: the dependencies of an export.
+
+class UObject;
+
+FArchive &SerializeIndex(FArchive &Ar, INT &Value);
+
+// FObjectPair_3e260
+struct FObjectPair_3e260
+{
+    UObject *Object;
+    INT A;
+    INT B;
+    friend FArchive &operator<<(FArchive &Ar, FObjectPair_3e260 &P)
+    {
+        return Ar << P.Object << P.A << P.B;
+    }
+};
+
+// operator<<
+__declspec(noinline) FArchive &operator<<(FArchive &Ar, TArray<FObjectPair_3e260> &A)
+{
+    Ar.CountBytes(A.ArrayNum * sizeof(FObjectPair_3e260), A.ArrayMax * sizeof(FObjectPair_3e260));
+    if (Ar.ArIsLoading) {
+        INT NewNum;
+        SerializeIndex(Ar, NewNum);
+        A.FArray::Empty(sizeof(FObjectPair_3e260), NewNum);
+        for (INT i = 0; i < NewNum; i++)
+            Ar << A(A.FArray::Add(1, sizeof(FObjectPair_3e260)));
+    } else {
+        SerializeIndex(Ar, A.ArrayNum);
+        for (INT i = 0; i < A.ArrayNum; i++)
+            Ar << A(i);
+    }
+    return Ar;
+}
+
+// Scaffolding for the link, not part of the units.
+void Escape(void *);
+// SerializeIndex: stand-in for the compact index serializer.
+__declspec(noinline) FArchive &SerializeIndex(FArchive &Ar, INT &Value)
+{
+    if (!Ar.ArIsLoading && !Ar.ArIsSaving) {
+        Ar.Serialize(&Value, sizeof(INT));
+        return Ar;
+    }
+    unsigned char B0 = (unsigned char)Value;
+    Ar.Serialize(&B0, 1);
+    Value = B0;
+    return Ar;
+}
+void Driver_3e260(FArchive &Ar, TArray<FObjectPair_3e260> &A)
+{
+    Ar << A;
+}
+
+void *appMemcpy(void *Dest, const void *Src, INT Count);
 #include "../core/array_assign_plain.h"
 
 // Drops the items and keeps memory for Slack new ones, where retail has no test of Slack.
@@ -30,7 +83,7 @@ template <class T> inline void ResetTo(TArray<T> &Array, INT Slack)
     }
 }
 
-// 0xa7f6a0 for the pair array (retail keeps it out of line).
+// The pair array keeps it out of line.
 template <class T> __declspec(noinline) TArray<T>::~TArray()
 {
     Remove(0, ArrayNum);
@@ -113,8 +166,6 @@ FArchive &operator<<(FArchive &Ar, UnnamedRecord_57a80 &R)
     return Ar;
 }
 
-// Scaffolding for the link, not part of the unit.
-void Escape(void *);
 void Driver_57a80(FArchive &Ar, UnnamedRecord_57a80 &R)
 {
     Escape(&GMalloc);

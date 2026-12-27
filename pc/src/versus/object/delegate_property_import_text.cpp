@@ -19,14 +19,12 @@
 #include "../core/containers.h"
 #include "../core/array_remove.h"
 #include "../core/array_pop.h"
+#include "uclass.h"
+#include "property_types.h"
+#include "ufunction.h"
 
 enum { INDEX_NONE = -1 };
 enum { CPF_Transient = 0x2000, CPF_Config = 0x4000 };
-
-class UClass;
-class UStruct;
-class UProperty;
-class UObjectProperty;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCHAR* B );
 inline TCHAR appToUpper( TCHAR c ) { return (c < 'a' || c > 'z') ? c : (TCHAR)(c + 'A' - 'a'); }
@@ -65,53 +63,6 @@ inline void appMemzero( void* Dest, INT Count )
 }
 
 #define ANY_PACKAGE ((UObject*)-1)
-
-class UStruct : public UField
-{
-public:
-	UField* Children;
-	INT unk_34[12];
-	UProperty* ConstructorLink;
-	virtual UStruct* GetInheritanceSuper();
-
-};
-class UClass : public UStruct
-{
-public:
-	INT unk_68[8];
-	DWORD ClassFlags;
-	INT unk_8c[8];
-	TArray<BYTE> Defaults;
-};
-class UProperty : public UField
-{
-public:
-	SWORD ArrayDim;
-	SWORD ElementSize;
-	DWORD PropertyFlags;
-	INT unk_38;
-	INT Offset;
-	INT unk_40[2];
-	UProperty* ConstructorLinkNext;
-	INT GetSize() const { return ArrayDim * ElementSize; }
-	virtual void UPropertyVirtual27();
-	virtual void UPropertyVirtual28();
-	virtual void UPropertyVirtual29();
-	virtual void UPropertyVirtual30();
-	virtual void UPropertyVirtual31();
-	virtual void UPropertyVirtual32();
-	virtual void ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags );
-	virtual void UPropertyVirtual34();
-	virtual void CopySingleValue( void* Dest, void* Src, UObject* SuperObject );
-	virtual void CopyCompleteValue( void* Dest, void* Src, UObject* SuperObject );
-	virtual void DestroyValue( void* Dest );
-};
-class UObjectProperty : public UProperty
-{
-public:
-	static UClass PrivateStaticClass;
-	static UClass* StaticClass() { return &PrivateStaticClass; }
-};
 
 // UObject::IsA (out of line at 0x4bc0), inlined where retail inlines it.
 inline UBOOL IsAInline( const UObject* Obj, UClass* SomeBase )
@@ -335,13 +286,6 @@ enum { CPF_OutParm = 0x100 };
 
 inline const TCHAR* GetObjName( const UObject* Obj ) { return ((FNameEntry**)FName::Names.Data)[Obj->Name.Index]->Name; }
 
-class UFunction : public UStruct
-{
-public:
-	BYTE unk_68[0x79 - 0x68];
-	BYTE NumParms;
-};
-
 class UObjectClassHolder
 {
 public:
@@ -362,20 +306,6 @@ template<class T> __declspec(noinline) T* FindField( UStruct* Owner, const TCHAR
 			return *It;
 	return 0;
 }
-
-struct FScriptDelegate
-{
-	UObject* Object;
-	FName FunctionName;
-};
-
-class UDelegateProperty : public UProperty
-{
-public:
-	// Virtual slot 33 in retail; declared non-virtual here so the driver can
-	// take its address (the vtable is not emitted in this unit).
-	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* PropertyValue, INT PortFlags ) const;
-};
 
 const TCHAR* UDelegateProperty::ImportText( const TCHAR* Buffer, BYTE* PropertyValue, INT PortFlags ) const
 {
@@ -433,6 +363,8 @@ const TCHAR* UDelegateProperty::ImportText( const TCHAR* Buffer, BYTE* PropertyV
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 extern UClass DriverClassA, DriverClassB;
+// Scaffolding for the link: an object, so that its functions are reached through the vtable.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_54a00(UDelegateProperty *P, const TCHAR *B, BYTE *V, INT F, UObject *O, const TCHAR *N, const TCHAR *M, UBOOL E)
 {
     UBOOL (*ResolveByString)( UObject*&, const TCHAR*, TCHAR*, UBOOL, UBOOL ) = &UObject::ResolveName;
@@ -445,7 +377,5 @@ void Driver_54a00(UDelegateProperty *P, const TCHAR *B, BYTE *V, INT F, UObject 
     if( !R )
         R = UObject::StaticFindObject( &DriverClassB, O, M, E );
     Escape( R );
-    const TCHAR* (UDelegateProperty::*Import)( const TCHAR*, BYTE*, INT ) const = &UDelegateProperty::ImportText;
-    Escape( *(void**)&Import );
-    Escape( (void*)(P->*Import)( B, V, F ) );
+    Escape( ::new(P) UDelegateProperty );
 }

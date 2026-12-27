@@ -7,8 +7,9 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "event_parms.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "controller.h"
+#include "../script/frame.h"
 
 #define KINDA_SMALL_NUMBER (1.e-4f)
 
@@ -21,11 +22,6 @@ struct FGuid;
 class UFunction;
 
 #pragma pack(push, 4)
-struct FStateFrame {
-    BYTE  unk_0[0x1c];
-    QWORD ProbeMask;
-    INT   LatentAction;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -36,22 +32,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
             (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst))));
 }
 #pragma pack(pop)
-
-class AActor : public UObject {
-public:
-    BYTE    unk_28[0xe0];
-    AActor *Owner;
-
-    void eventBulletWentTru(AActor *Instigator, FVector HitLocation, FVector HitNormal,
-                            FVector Momentum);
-    BITFIELD eventEncroachingOn(AActor *Other);
-    UBOOL IsOwnedBy(const AActor *TestOwner) const;
-};
-
-class AController : public AActor {
-public:
-    BITFIELD eventNotifyBump(AActor *Other);
-};
 
 // RVA 0x11db70: AActor::eventBulletWentTru
 struct AActor_eventBulletWentTru_Parms {
@@ -102,10 +82,10 @@ BITFIELD AActor::eventEncroachingOn(AActor *Other)
     return Parms.ReturnValue;
 }
 
-// RVA 0x11dcb0: AActor::IsOwnedBy
-UBOOL AActor::IsOwnedBy(const AActor *TestOwner) const
+// RVA 0x11dcb0: AActor::IsBasedOn
+UBOOL AActor::IsBasedOn(const AActor *TestOwner) const
 {
-    for (const AActor *Arg = this; Arg; Arg = Arg->Owner) {
+    for (const AActor *Arg = this; Arg; Arg = Arg->Base) {
         if (Arg == TestOwner)
             return 1;
     }
@@ -145,8 +125,8 @@ void Driver_11dc50(AActor *A, AActor *Other)
 
 void Driver_11dcb0(const AActor *A, const AActor *B)
 {
-    Sink(A->IsOwnedBy(B));
-    Sink(B->IsOwnedBy(A));
+    Sink(A->IsBasedOn(B));
+    Sink(B->IsBasedOn(A));
 }
 
 void Driver_11dd40(const FRotator *A, const FRotator *B)

@@ -7,24 +7,14 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
 
 struct FGuid;
-struct FFrame;
 struct FStateFrame;
 class UClass;
 class UStruct;
 class UViewport;
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    class UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-};
 
 #define P_FINISH Stack.Code++
 

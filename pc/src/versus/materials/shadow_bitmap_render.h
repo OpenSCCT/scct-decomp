@@ -7,8 +7,7 @@
 
 #include "../build.h"
 #include "../../unreal_types.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
 
 #include "texture_format.h"
 #include "../core/memory_allocator.h"
@@ -20,6 +19,10 @@ typedef unsigned __int64 QWORD;
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "material.h"
+#include "base_texture.h"
+#include "../canvas/canvas_util.h"
+#include "../canvas/canvas_util_destroy.h"
+#include "../object/uclass.h"
 
 inline FArray::~FArray()
 {
@@ -68,22 +71,11 @@ DOUBLE Clamp(DOUBLE X, DOUBLE Min, DOUBLE Max);             // 0xe4750, name inf
 
 inline INT Clamp(INT X, INT Min, INT Max) { return X < Min ? Min : X < Max ? X : Max; }
 
-enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
-inline QWORD MakeCacheID(ECacheIDBase Base) { return GCacheIdCounter++ * 256 + Base; }
 
 class FOutputDevice;
 
-class UClass;
-extern UObject *GObjTransientPkg;
 
 #define SLOT(n) virtual void VirtualSlot##n();
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;                                     // 0x28
-    BYTE unk_2c[0x104 - 0x2c];
-    void (*ClassConstructor)(void *);                       // 0x104
-};
 
 __forceinline UObject *UObject::StaticConstructObject(UClass *Class, UObject *InOuter, FName Name, DWORD SetFlags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot)
@@ -98,7 +90,7 @@ __forceinline UObject *UObject::StaticConstructObject(UClass *Class, UObject *In
 template <class T> T *Cast(UObject *Object)                 // 0xb0600 for skeletal instances
 {
     if (Object) {
-        for (UClass *Type = Object->GetClass(); Type; Type = Type->SuperField)
+        for (UClass *Type = Object->GetClass(); Type; Type = Type->GetSuperClass())
             if (Type == &T::PrivateStaticClass)
                 return (T *)Object;
     }
@@ -121,34 +113,19 @@ public:
 class UViewport;
 class AActor;
 class FRenderInterface;
-class FVertexStream;
 class FIndexBuffer;
-
-class FRenderResource {
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-};
-
-class FBaseTexture : public FRenderResource {
-public:
-    SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6)
-    virtual INT GetWidth();                                 // 0x1c
-    virtual INT GetHeight();
-    virtual INT GetFirstMip();
-    virtual INT GetNumMips();
-    virtual ETextureFormat GetFormat();                     // 0x2c
-    virtual ETexClampMode GetUClamp();
-    virtual ETexClampMode GetVClamp();
-};
-
-class FRenderTarget : public FBaseTexture {
-};
 
 // A texture that a scene can be drawn into: 0x1c bytes.
 #pragma pack(push, 4)
 class FAuxRenderTarget : public FRenderTarget {
 public:
+    virtual INT GetWidth();
+    virtual INT GetHeight();
+    virtual INT GetFirstMip();
+    virtual INT GetNumMips();
+    virtual ETextureFormat GetFormat();
+    virtual ETexClampMode GetUClamp();
+    virtual ETexClampMode GetVClamp();
     FAuxRenderTarget(INT InWidth, INT InHeight, ETextureFormat InFormat);   // 0x112a40
 
     virtual QWORD GetCacheId();
@@ -346,36 +323,7 @@ public:
     virtual void Render(FRenderInterface *RI, UBOOL Clear); // 0xe3cb0
 };
 
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-};
-
-struct FCanvasVertex {
-    FVector Point;
-    FColor Color;
-    FLOAT U, V;
-};
-
 #pragma pack(push, 4)
-class FCanvasUtil : public FVertexStream {
-public:
-    INT PrimitiveType;                                      // 0x04
-    UMaterial *Material;
-    INT NumPrimitives;
-    FRenderInterface *RI;
-    FMatrix ScreenToCanvas;                                 // 0x14
-    FMatrix CanvasToScreen;                                 // 0x54
-    TArray<FCanvasVertex> Vertices;                         // 0x94
-    QWORD CacheId;                                          // 0xa0
-
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI);   // 0x111ad0
-    ~FCanvasUtil() { Flush(); }
-    void Flush();                                           // 0x111c60
-    void SetTransforms(FRenderInterface *InRI, FLOAT SizeX, FLOAT SizeY) throw();   // 0x103f00
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                  FLOAT Z, UMaterial *InMaterial, FColor Color);        // 0x111f50
-};
 #pragma pack(pop)
 
 class UMeshInstance : public UObject {

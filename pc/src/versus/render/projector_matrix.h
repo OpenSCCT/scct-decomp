@@ -16,14 +16,14 @@ extern "C" DOUBLE __cdecl fabs(DOUBLE X);
 #include "../core/app_memzero.h"
 #include "../math/core_math.h"
 #include "../materials/material.h"
+#include "../actor/projectors.h"
+#include "../math/identity_matrix.h"
 
 #define PI (3.1415926535897932f)
 
 inline FLOAT appCos(FLOAT X) { return (FLOAT)cos(X); }
 inline FLOAT Abs(FLOAT X) { return (FLOAT)fabs(X); }
 __forceinline FLOAT Sgn(FLOAT X) { return X < 0.f ? -1.f : (X > 0.f ? 1.f : 0.f); }
-
-extern FMatrix GIdentityMatrix;
 
 class UTexture : public UMaterial {
 public:
@@ -39,40 +39,5 @@ public:
 };
 
 enum { PHYS_Rotating = 3 };
-
-class AActor {
-public:
-    virtual void VirtualSlot0(); // stands for the actor's virtual functions
-
-    BYTE unk_04[0x80 - 0x04];
-    FVector Location;   // 0x80
-    BYTE unk_8c[0xe0 - 0x8c];
-    FRotator Rotation;  // 0xe0
-    BYTE unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;    // 0x23c
-    BYTE unk_240[0x2d8 - 0x240];
-    BYTE Physics;       // 0x2d8
-    BYTE unk_2d9[0x2f8 - 0x2d9];
-};
-
-class AProjector : public AActor {
-public:
-    FPlane FrustumPlanes[6];     // 0x2f8
-    FVector FrustumVertices[8];  // 0x358
-    FMatrix GradientMatrix;      // 0x3b8
-    FMatrix Matrix;              // 0x3f8
-    FVector OldLocation;         // 0x438
-    FBox Box;        // 0x444
-    INT FOV;                     // 0x45c
-    INT MaxTraceDistance;        // 0x460
-    FProjectorRenderInfo *RenderInfo; // 0x464
-    UTexture *GradientTexture;   // 0x468
-    UMaterial *ProjTexture;      // 0x46c
-    BYTE unk_470[0x478 - 0x470];
-    BITFIELD unk_478_b0 : 9;     // 0x478
-    BITFIELD bGradient : 1;
-
-    virtual void CalcMatrix(); // slot 81, vtable offset +0x144
-};
 
 #endif

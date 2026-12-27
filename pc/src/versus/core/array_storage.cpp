@@ -2,16 +2,8 @@
 // bytes through GMalloc, tagged "FSArray". LTCG: this in ESI, ElementSize on the stack.
 #include "../build.h"
 #include "memory_allocator.h"
+#include "simple_array.h"
 
-
-// Neutral name: a simple array with only Data and Num.
-class FSArray
-{
-public:
-    void *Data;
-    INT ArrayNum;
-    void Realloc(INT ElementSize);
-};
 
 __declspec(noinline) void FSArray::Realloc(INT ElementSize)
 {

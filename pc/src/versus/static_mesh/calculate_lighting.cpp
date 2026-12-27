@@ -33,7 +33,7 @@ void CalculateStaticMeshLighting(UStaticMesh *StaticMesh, UStaticMeshInstance *I
                         DynamicActor->LocalToWorld.TransformNormal(SrcVertex->Normal).SafeNormal();
 
                     if (*VisibilityByte & BitMask) {
-                        FVector Color = Light->Color * DynamicActor->Actor->LightScale
+                        FVector Color = Light->Color * DynamicActor->Actor->ScaleGlow
                             * Light->SampleIntensity(SamplePoint, SampleNormal);
                         *DestColor += FColor(FPlane(Color, 0.f));
                     }

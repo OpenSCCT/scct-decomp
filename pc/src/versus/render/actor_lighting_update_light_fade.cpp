@@ -6,16 +6,16 @@
 // neutral/inferred where retail carries no symbol.
 
 #include "../build.h"
-#include "../../unreal_math.h"
+#include "../math/core_math.h"
 #include "zone_visibility.h"
 #include "../core/memory_allocator.h"
 #include "../core/mem_stack.h"
 #include "../core/mem_cache.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../core/qword.h"
 
 typedef unsigned int UINT;
-typedef unsigned __int64 QWORD;
 
 enum { DEFAULT_ALIGNMENT = 8 };
 enum { COST_INFINITE = 0x1000000, HASH_COUNT = 16384 };

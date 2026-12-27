@@ -4,6 +4,7 @@
 #include "../math/asm_transform_vector.h"
 #include "../core/containers.h"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
 
 struct FESBParticle {            // 0x48 bytes
     BYTE bFixed : 1;             // +0x00
@@ -13,14 +14,6 @@ struct FESBParticle {            // 0x48 bytes
     FVector ConstantForce;       // +0x28
     FVector Force;               // +0x34
     BYTE unk_40[8];
-};
-
-class AActor {
-public:
-    BYTE unk_00[0x80];
-    FVector Location;            // +0x80
-    BYTE unk_8c[0xe0 - 0x8c];
-    FRotator Rotation;           // +0xe0
 };
 
 class UESBPatch {

@@ -5,33 +5,15 @@
 #include "../object/property_globals.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "actor.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 class UProperty;
 class UClass;
 class UMesh;
 class UMeshInstance;
 class ULevel;
-class AActor;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;                     // +0x04
-    UObject *Object;                // +0x08
-    BYTE *Code;                     // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 class UMesh : public UObject
 {
@@ -76,55 +58,6 @@ class ULevel
 public:
     BYTE unk_0000[0x3a48];
     FCollisionHash *Hash;           // 0x3a48
-};
-
-class AActor : public UObject
-{
-public:
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-virtual UBOOL IsBlockedBy(const AActor *Other) const;           // +0x68 (slot 26)
-    virtual void Slot27(); virtual void Slot28(); virtual void Tick();
-    virtual void Slot30(); virtual void Slot31(); virtual void PreRaytrace(); virtual void PostRaytrace();
-    virtual void Slot34(); virtual void PreNetReceive(); virtual void PostNetReceive(); virtual void Slot37();
-    virtual void Slot38(); virtual void ShouldTickInEntry(); virtual void Slot40(); virtual void Slot41();
-    virtual void PostScriptDestroyed(); virtual void ShouldTrace(); virtual void GetPrimitive(); virtual void Slot45();
-    virtual void Slot46();
-    virtual void SetBase(AActor *NewBase, const FVector &NewFloor, UBOOL bNotifyActor); // +0xbc
-
-    BYTE unk_028[0x1a4 - 0x28];
-    ULevel *XLevel;                 // 0x1a4
-    BYTE unk_1a8[0x1bc - 0x1a8];
-    UMesh *Mesh;                    // 0x1bc
-    BYTE unk_1c0[0x1d4 - 0x1c0];
-    UMeshInstance *MeshInstance;    // 0x1d4
-    BYTE unk_1d8[0x23c - 0x1d8];
-    FLOAT DrawScale;                // 0x23c
-    BYTE unk_240[0x268 - 0x240];
-    FLOAT CollisionRadius;          // 0x268
-    FLOAT CollisionHeight;          // 0x26c
-    BYTE unk_270[0x2e8 - 0x270];
-    DWORD unk_2e8 : 27;
-    DWORD bOnlyAffectPawns : 1;     // 0x2e8 bit 27
-    DWORD unk_2ec;                  // 0x2ec (bit 2: bNetDirty)
-    DWORD unk_2f0 : 12;
-    DWORD bCollideActors : 1;       // 0x2f0 bit 12
-    DWORD unk_2f0_b13 : 1;
-    DWORD bBlockActors : 1;         // 0x2f0 bit 14
-    DWORD bBlockPlayers : 1;        // 0x2f0 bit 15
-
-    void SetCollision(UBOOL NewCollideActors, UBOOL NewBlockActors, UBOOL NewBlockPlayers);
-    void SetCollisionSize(FLOAT NewRadius, FLOAT NewHeight);
-    void SetDrawScale(FLOAT NewScale);
-
-    void execGetAnimParams(FFrame &Stack, RESULT_DECL);
-    void execSetCollision(FFrame &Stack, RESULT_DECL);
-    void execOnlyAffectPawns(FFrame &Stack, RESULT_DECL);
-    void execSetCollisionSize(FFrame &Stack, RESULT_DECL);
-    void execSetBase(FFrame &Stack, RESULT_DECL);
-    void execSetDrawScale(FFrame &Stack, RESULT_DECL);
 };
 
 #define P_GET_INT(var)              INT var = 0; Stack.Step(Stack.Object, &var);
@@ -231,20 +164,20 @@ __declspec(noinline) void AActor::SetCollision(UBOOL NewCollideActors, UBOOL New
     bBlockPlayers = NewBlockPlayers;
     if (bCollideActors && XLevel->Hash)
         XLevel->Hash->AddActor(this);
-    unk_2ec |= 4;
+    bNetDirty = 1;
 }
 
 __declspec(noinline) void AActor::SetCollisionSize(FLOAT NewRadius, FLOAT NewHeight)
 {
     CollisionRadius = NewRadius;
     CollisionHeight = NewHeight;
-    unk_2ec |= 4;
+    bNetDirty = 1;
 }
 
 __declspec(noinline) void AActor::SetDrawScale(FLOAT NewScale)
 {
     DrawScale = NewScale;
-    unk_2ec |= 4;
+    bNetDirty = 1;
 }
 
 typedef void (AActor::*ActorNative)(FFrame &Stack, RESULT_DECL);

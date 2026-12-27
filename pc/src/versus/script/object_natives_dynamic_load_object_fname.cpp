@@ -6,38 +6,20 @@
 #include "../core/name.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "frame.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
-class UClass;
-class UState;
 class UPackageMap;
-struct FFrame;
 
 enum { CPF_Config = 0x4000 };
 enum { LOAD_NoWarn = 0x2, LOAD_Quiet = 0x2000 };
-
-struct FStateFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
 
 class UEnum : public UField {
 public:
     TArray<FName> Names; // +0x30
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStruct : public UField {
-};
-
-class UState : public UStruct {
-};
-
-class UClass : public UState {
-public:
-    BYTE unk_30[0xac - 0x30];
-    TArray<BYTE> Defaults;
-    UObject *GetDefaultObject() { return (UObject *)Defaults.Data; }
 };
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
@@ -48,24 +30,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
     return 0;
 }
 
-struct FFrame {
-    void *VTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-struct FStateFrame {
-    BYTE unk_0[0x18];
-    UState *StateNode;
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_NAME(var) FName var = NAME_None; Stack.Step(Stack.Object, &var);
 #define P_GET_INT(var) INT var = 0; Stack.Step(Stack.Object, &var);
 #define P_GET_UBOOL(var) DWORD var = 0; Stack.Step(Stack.Object, &var);

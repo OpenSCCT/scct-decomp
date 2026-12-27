@@ -1,12 +1,12 @@
 // classes.cpp -- the driver and support packages construct their UClass objects
 #include "../object/registered_classes.h"
+#include "../ipdrv/tcp_net_classes.h"
 
 DECLARE_BASE_CLASS(AActor, UObject);
 DECLARE_BASE_CLASS(AESoftBodyActor, AActor);
 DECLARE_BASE_CLASS(AInfo, AActor);
 DECLARE_BASE_CLASS(AInternetInfo, AInfo);
 DECLARE_BASE_CLASS(UClient, UObject);
-DECLARE_BASE_CLASS(UPlayer, UObject);
 DECLARE_BASE_CLASS(UPrimitive, UObject);
 
 class FString;
@@ -15,8 +15,6 @@ template<class T> class TArray;
 DECLARE_BASE_CLASS(UViewport, UPlayer);
 DECLARE_BASE_CLASS(UAudioSubsystem, USubsystem);
 DECLARE_BASE_CLASS(UESoftBody, UPrimitive);
-DECLARE_BASE_CLASS(UNetConnection, UPlayer);
-DECLARE_BASE_CLASS(UNetDriver, USubsystem);
 DECLARE_BASE_CLASS(URenderDevice, USubsystem);
 DECLARE_BASE_CLASS(USaveGameDevice, USubsystem);
 
@@ -30,15 +28,6 @@ public:
 
 DECLARE_REGISTERED_CLASS(AInternetLink, AInternetInfo);
 DECLARE_REGISTERED_CLASS(ATcpLink, AInternetLink);
-DECLARE_REGISTERED_CLASS(UTcpipConnection, UNetConnection);
-
-class UTcpNetDriver : public UNetDriver
-{
-public:
-    static UClass PrivateStaticClass;
-    static void InternalConstructor(void *Storage);
-    void StaticConstructor();
-};
 
 DECLARE_REGISTERED_CLASS(AUdpLink, AInternetLink);
 DECLARE_REGISTERED_CLASS(AESBPatchActor, AESoftBodyActor);

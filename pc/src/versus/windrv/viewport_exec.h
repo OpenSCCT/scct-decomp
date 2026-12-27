@@ -14,17 +14,15 @@
 #include "../core/output_device.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../engine/player.h"
+#include "../object/uclass.h"
 
 extern "C" {
 __declspec(dllimport) TCHAR *__cdecl wcschr(const TCHAR *Text, TCHAR Find);
 __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 }
 
-class UClass;
 class UViewport;
-
-class UClass : public UObject {
-};
 
 class URenderDevice : public UObject {
 public:
@@ -47,14 +45,6 @@ public:
     BYTE unk_64[0x68 - 0x64];
     INT FullscreenViewportX;
     INT FullscreenViewportY;
-};
-
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    virtual void VirtualSlot22();
-
-    BYTE unk_30[0x68 - 0x30];
 };
 
 class UViewport : public UPlayer {

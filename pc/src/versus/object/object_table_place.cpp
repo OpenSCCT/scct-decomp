@@ -1,4 +1,4 @@
-// object_table_place.cpp -- the table of all objects and a place in it
+// object_table_place.cpp -- the table of all objects, a place in it and the access to an element
 //
 // The function and class names are invented from their use in the object iterators.
 #include "../core/containers.h"
@@ -30,6 +30,12 @@ __declspec(noinline) void FObjectIteratorBase::Init(TArray<UObject *> *InObjects
     Index = InIndex;
 }
 
+// TArray<UObject *>::operator()
+template<> __declspec(noinline) UObject *&TArray<UObject *>::operator()(INT Index)
+{
+    return ((UObject **)Data)[Index];
+}
+
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
 void Driver_Place(TArray<UObject *> *Other)
@@ -40,4 +46,9 @@ void Driver_Place(TArray<UObject *> *Other)
     It.Init(Other, Other->ArrayNum);
     Escape(&It);
     Escape(GetObjectArray());
+}
+
+UObject *Driver_ObjectArrayIndex(TArray<UObject *> *Array, INT Index)
+{
+    return (*Array)(Index);
 }

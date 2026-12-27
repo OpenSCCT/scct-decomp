@@ -1,7 +1,6 @@
 // call_function_link.cpp -- callees of UObject::CallFunctionByName, linked in as context
 //
-// Its caller passes their arguments in the registers that link-time code generation chose. Each is
-// a unit of another file; noinline stands for the callers this link does not have.
+// Each is a unit of another file; noinline stands for the callers this link does not have.
 #include "../object/function_core.h"
 
 // ParseNext
@@ -12,7 +11,7 @@ __declspec(noinline) void ParseNext(const TCHAR **Stream)
 }
 
 // FindFieldInHash
-__declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash,
+__declspec(noinline) UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash,
     FName InName)
 {
     for (;;) {
@@ -26,10 +25,10 @@ __declspec(noinline) UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldH
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UStruct *Super = static_cast<UStruct *>(Struct->SuperField);
+        UState *Super = Struct->GetSuperState();
         if (!Super)
             return 0;
         Struct = Super;
-        Hash = &static_cast<UState *>(Struct)->FieldHash;
+        Hash = &Struct->FieldHash;
     }
 }

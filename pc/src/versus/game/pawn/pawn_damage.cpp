@@ -2,6 +2,7 @@
 #include "pawn_action_events.h"
 #include "../../mesh/mesh_instance_types.h"
 #include "../../mesh/skeletal_animation_types.h"
+#include "../../core/qword.h"
 
 // Direction spellings are inferred from the named actions in ASBasePawn::ExecuteAction.
 enum EDeathDirection { DeathDown, DeathForward, DeathBack, DeathLeft, DeathRight, DeathDropAttack };
@@ -345,8 +346,6 @@ struct UnkType_10ae77c0_eventMyFalling_Parms {
 struct UnkType_10ae77c0_eventCanBeDropAttacked_Parms {
     UBOOL ReturnValue;
 };
-
-typedef unsigned __int64 QWORD;
 
 // The first of the names that have a bit in the probe mask.
 

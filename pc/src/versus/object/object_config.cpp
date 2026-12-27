@@ -8,27 +8,10 @@
 #include "../mesh/anim_notify.h"
 #include "../level/primitive.h"
 #include "../mesh/mesh_animation_data.h"
+#include "uclass.h"
 
-class UClass;
 class FOutputDevice;
 enum { CLASS_Localized = 0x20 };
-
-class UStruct : public UField {
-public:
-    UField *Children;
-    BYTE unk_34[0x68-0x34];
-};
-class UState : public UStruct {
-public:
-    BYTE unk_68[0x88-0x68];
-};
-class UClass : public UState {
-public:
-    DWORD ClassFlags;
-    BYTE unk_8c[0x104-0x8c];
-    void (*ClassConstructor)(void *);
-    BYTE unk_108[0x114-0x108];
-};
 
 inline UObject *ConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags) {
     if (Outer == (UObject *)-1)

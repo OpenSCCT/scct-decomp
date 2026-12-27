@@ -6,6 +6,7 @@
 #include "../object/field.h"
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
+#include "../object/uclass.h"
 
 inline void *operator new(unsigned int, void *P) { return P; }
 
@@ -36,7 +37,6 @@ FProjectorExtent UProjectorPrimitive::GetExtent(AProjector_Unnamed *Owner)
 // 0xc5270 (LTCG, this in ESI): constructor of a render-resource style object.
 // Neutral name: vtable at 0x10c04908 is unlabelled. The 64-bit field at 0x10
 // is a cache id made from a global 64-bit counter and type tag 0xE1.
-typedef unsigned __int64 QWORD;
 
 // Unreal headers pack to 4, so the QWORD follows the three ints directly.
 #pragma pack(push, 4)
@@ -44,7 +44,6 @@ struct FArray_Unnamed {
     void *Data; INT ArrayNum; INT ArrayMax;
     FArray_Unnamed() : Data(0), ArrayNum(0), ArrayMax(0) {}
 };
-inline QWORD MakeCacheID_Unnamed(QWORD Type) { return GCacheIdCounter++ * 256 + Type; }
 class FUnnamedResource_c5270 {
 public:
     FUnnamedResource_c5270();
@@ -58,7 +57,7 @@ public:
 #pragma auto_inline(off)
 FUnnamedResource_c5270::FUnnamedResource_c5270()
 {
-    CacheId = MakeCacheID_Unnamed(0xE1);
+    CacheId = MakeCacheID(CID_RenderVertices);
 }
 #pragma auto_inline(on)
 
@@ -86,9 +85,6 @@ void Driver2_c5270(INT V)
 // 0xc52d0 (LTCG, object in EAX): resolve an object to its owning object.
 // Classes are unlabelled; names are neutral. UObject::Class is at 0x24 and
 // UField::SuperField at 0x28 as in Unreal Engine 2.
-class UClass;
-class UClass : public UField {
-};
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     for (UClass *TempClass = Class; TempClass; TempClass = (UClass *)TempClass->SuperField)

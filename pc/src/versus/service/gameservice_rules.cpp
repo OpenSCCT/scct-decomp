@@ -1,5 +1,7 @@
 // gameservice_rules.cpp -- telling the service the rules of the match that starts
 #include "gameservice_match.h"
+#include "../actor/replication_info.h"
+#include "../game/mission/sbase_game_info.h"
 
 enum { GROUP_Rules = 1 };
 
@@ -73,10 +75,10 @@ void UGameServiceSubsystem::SendLadderStats()
     Data.AddItem(Client->Standings[0].Level);
     Data.AddItem(Client->MatchInfo.LevelRange);
     Data.AddItem(GetSpyGadgets());
-    ASTeamInfo *Spies = GameInfo->Teams[0];
+    ASTeamInfo *Spies = (ASTeamInfo *)GameInfo->Teams[0];
     Data.AddItem(Spies->iNBGadgets);
     Data.AddItem(GetMercGadgets());
-    ASTeamInfo *Mercs = GameInfo->Teams[1];
+    ASTeamInfo *Mercs = (ASTeamInfo *)GameInfo->Teams[1];
     Data.AddItem(Mercs->iNBGadgets);
     INT Id = SendGroup(&Data(0), Data.Num(), GROUP_Rules);
     if (Id) {

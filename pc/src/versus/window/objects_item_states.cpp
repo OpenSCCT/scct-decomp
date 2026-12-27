@@ -1,16 +1,8 @@
 // objects_item_states.cpp -- the states offered for an object's initial state
 #include "property_items.h"
+#include "../object/state.h"
 
 #define STATE_Editable 0x01
-
-class UState : public UStruct {
-public:
-    INT unk_68[4];
-    DWORD StateFlags;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // FObjectsItem::GetStates: the names of the states of the objects' class marked for the editor.
 void FObjectsItem::GetStates(TArray<FName> &Names)

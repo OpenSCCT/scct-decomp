@@ -4,8 +4,7 @@
 
 #include "input_bindings.h"
 #include "../core/mem_cache.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
 
 enum { CID_InputProperties = 0x1f };    // name invented; the kind in the low byte of a cache id
 

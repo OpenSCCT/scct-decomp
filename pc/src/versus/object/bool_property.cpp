@@ -4,6 +4,8 @@
 #include "../core/archive.h"
 #include "../core/localize_globals.h"
 #include "field.h"
+#include "uclass.h"
+#include "property_types.h"
 
 
 #define FIRST_BITFIELD 1
@@ -14,54 +16,6 @@ extern "C" __declspec(dllimport) int __cdecl _wcsicmp( const TCHAR* A, const TCH
 // RVA 0x53ec0. Built with /GL; the linker gave it a register convention
 // (Buffer in EAX, MaxLen in EDX, DottedNames in ECX, String on the stack).
 const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL DottedNames );
-
-class UClass;
-
-// Outer of a property: a UStruct. Only the two virtuals used here are named.
-class UStruct
-{
-public:
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();
-	virtual void PostLoad(); virtual void Destroy(); virtual void Serialize(); virtual void v11();
-	virtual void GotoState(); virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
-	virtual void PostEditChange(); virtual void v17(); virtual void ScriptConsoleExec(); virtual void Register();
-	virtual void LanguageChange(); virtual void v21(); virtual void AddCppProperty();
-	virtual UBOOL MergeBools();
-	virtual void Bind(); virtual void v25();
-	virtual INT GetPropertiesSize();
-};
-
-class UClass : public UField
-{
-};
-
-class UProperty : public UField
-{
-public:
-	_WORD ArrayDim;
-	_WORD ElementSize;
-	DWORD PropertyFlags;
-	INT Category;
-	INT Offset;
-	INT unk_40[6];
-	void Serialize( FArchive& Ar );
-};
-
-class UBoolProperty : public UProperty
-{
-public:
-	BITFIELD BitMask;
-	static UClass PrivateStaticClass;
-	static UClass* StaticClass() { return &PrivateStaticClass; }
-
-	INT Link( FArchive& Ar, UProperty* Prev );
-	void Serialize( FArchive& Ar );
-	void ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags ) const;
-	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;
-	UBOOL Identical( const void* A, const void* B ) const;
-	void SerializeItem( FArchive& Ar, void* Value, INT MaxReadBytes ) const;
-};
 
 inline UBoolProperty* CastBool( UObject* Src )
 {
@@ -184,13 +138,12 @@ __declspec(noinline) const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String,
 	String[Count] = 0;
 	return Buffer;
 }
-typedef const TCHAR* (UBoolProperty::*ImportTextFn)( const TCHAR*, BYTE*, INT ) const;
+// Scaffolding for the link: an object, so that its functions are reached through the vtable.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_54d80( UBoolProperty* P, const TCHAR* Buffer, BYTE* Data, INT PortFlags, TCHAR* S, INT N, UBOOL D )
 {
 	Escape( (void*)GTrue );
 	Escape( (void*)GFalse );
-	ImportTextFn F = &UBoolProperty::ImportText;
-	Escape( &F );
-	(P->*F)( Buffer, Data, PortFlags );
+	Escape( ::new(P) UBoolProperty );
 	Escape( (void*)ReadToken( Buffer, S, N, D ) );
 }

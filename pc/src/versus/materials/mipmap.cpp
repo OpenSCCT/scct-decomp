@@ -11,29 +11,9 @@
 #include "../core/array_construct.h"
 #include "../core/array_free.h"
 #include "../core/lazy_array.h"
+#include "mipmap.h"
 
 class FArchive;
-
-struct FMipmapBase
-{
-    BYTE *DataPtr;
-    INT USize, VSize;
-    BYTE UBits, VBits;
-    FMipmapBase() {}
-    FMipmapBase(BYTE InUBits, BYTE InVBits)
-        : DataPtr(0), USize(1 << InUBits), VSize(1 << InVBits), UBits(InUBits), VBits(InVBits)
-    {
-    }
-};
-
-struct FMipmap : public FMipmapBase
-{
-    TLazyArray<BYTE> DataArray;
-    FMipmap();
-    FMipmap(BYTE InUBits, BYTE InVBits);
-    FMipmap(BYTE InUBits, BYTE InVBits, INT InSize);
-    ~FMipmap(); // retail 0xf49e0
-};
 
 // 0xf4d10
 FMipmap::FMipmap()

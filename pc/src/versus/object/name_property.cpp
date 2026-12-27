@@ -12,73 +12,12 @@ enum { PPF_Delimited = 2 };
 
 #include "../core/name_table.h"
 #include "field.h"
+#include "uclass.h"
+#include "property_types.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *, const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *, const TCHAR *);
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);
-
-class UClass;
-
-class UStruct : public UField
-{
-public:
-    UBOOL IsChildOf(const UStruct *SomeBase) const
-    {
-        for (const UStruct *Struct = this; Struct; Struct = (const UStruct *)Struct->SuperField)
-            if (Struct == SomeBase)
-                return 1;
-        return 0;
-    }
-};
-
-class UClass : public UStruct
-{
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UProperty : public UField
-{
-public:
-    _WORD ArrayDim;         // +0x30
-    _WORD ElementSize;      // +0x32
-    DWORD PropertyFlags;    // +0x34
-    FName Category;         // +0x38
-    INT Offset;             // +0x3c
-    BYTE unk_40[0x58 - 0x40];
-
-    void Serialize(FArchive &Ar);
-};
-
-class UObjectProperty : public UProperty
-{
-public:
-    UClass *PropertyClass;  // +0x58
-    const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;
-};
-
-class UClassProperty : public UObjectProperty
-{
-public:
-    UClass *MetaClass;      // +0x5c
-    void Serialize(FArchive &Ar);
-    const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;
-};
-
-class UNameProperty : public UProperty
-{
-public:
-    UBOOL Identical(const void *A, const void *B) const;
-    void ExportTextItem(TCHAR *ValueStr, BYTE *PropertyValue, BYTE *DefaultValue, INT PortFlags) const;
-    const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;
-};
-
-class UStrProperty : public UProperty
-{
-public:
-    INT Link(FArchive &Ar, UProperty *Prev);
-};
 
 void UClassProperty::Serialize(FArchive &Ar)
 {
@@ -194,13 +133,13 @@ __declspec(noinline) const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String,
 	return Buffer;
 }
 #include "../core/memory_allocator.h"
+#include "struct_is_child_of.h"
 void Escape( void* );
-typedef const TCHAR* (UNameProperty::*ImportTextFn)( const TCHAR*, BYTE*, INT ) const;
+// Scaffolding for the link: an object, so that its functions are reached through the vtable.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_556b0( UNameProperty* P, const TCHAR* Buffer, BYTE* Data, INT PortFlags, TCHAR* S, INT N, UBOOL D )
 {
 	Escape( &FName::Names );
-	ImportTextFn F = &UNameProperty::ImportText;
-	Escape( &F );
-	(P->*F)( Buffer, Data, PortFlags );
+	Escape( ::new(P) UNameProperty );
 	Escape( (void*)ReadToken( Buffer, S, N, D ) );
 }

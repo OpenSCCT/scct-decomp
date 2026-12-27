@@ -1,5 +1,6 @@
 // viewport_order.cpp -- viewport helpers the linker gave register arguments
 #include "viewport.h"
+#include "../actor/controller.h"
 
 #define HWND_TOPMOST ((HWND)-1)
 #define HWND_NOTOPMOST ((HWND)-2)
@@ -46,7 +47,7 @@ void UWindowsViewport::ToggleFullscreen()
     if (BlitFlags & 1) {
         SetDisplaySize();
         SetMouseCapture(1, 1, 0);
-    } else if (!(Actor->ShowFlags & 0x200)) {
+    } else if (!(((APlayerController *)Actor)->ShowFlags & 0x200)) {
         TryRenderDevice((EName)0xbf, (EName)0xc8, -1, -1, 1);
     }
     Running = 0;

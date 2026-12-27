@@ -1,6 +1,6 @@
-// Work item 0202: Versus RVA 0x4f940-0x4ff34.
-// Core math (UnMath.h): FQuat::Normalize, AlignFQuatWith, SlerpQuat,
-// FMatrix::operator*= and FMatrix::TransformFPlane.
+// quaternion.cpp -- FQuat: normalizing, aligning and blending rotations, and FMatrix::operator*=
+//
+// Core math (UnMath.h).
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -9,28 +9,25 @@
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
-FLOAT appAcos(FLOAT A);   // RVA 0x40290
-FLOAT appSin(FLOAT A);    // RVA 0x402a0
+FLOAT appAcos(FLOAT A);
+FLOAT appSin(FLOAT A);
 
 inline FLOAT Square(FLOAT A) { return A * A; }
 
 #define DELTA (0.00001f)
 
-// RVA 0x4f940
+// FQuat::Normalize: a quaternion too short to scale becomes (0, 0, 0.1, 0)
 UBOOL FQuat::Normalize()
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z + W * W;
-    if (SquareSum >= DELTA)
-    {
+    if (SquareSum >= DELTA) {
         FLOAT Scale = 1.0f / appSqrt(SquareSum);
         X *= Scale;
         Y *= Scale;
         Z *= Scale;
         W *= Scale;
         return 1;
-    }
-    else
-    {
+    } else {
         X = 0.0f;
         Y = 0.0f;
         Z = 0.1f;
@@ -39,13 +36,14 @@ UBOOL FQuat::Normalize()
     }
 }
 
-// RVA 0x4f9c0 (LTCG: Quat1 in ECX, Quat2 in EAX).
+// AlignFQuatWith: negates Quat1 when that brings it closer to Quat2. Both stand for one rotation.
 void AlignFQuatWith(FQuat &Quat1, const FQuat &Quat2)
 {
-    FLOAT Minus = Square(Quat1.X - Quat2.X) + Square(Quat1.Y - Quat2.Y) + Square(Quat1.Z - Quat2.Z) + Square(Quat1.W - Quat2.W);
-    FLOAT Plus = Square(Quat1.X + Quat2.X) + Square(Quat1.Y + Quat2.Y) + Square(Quat1.Z + Quat2.Z) + Square(Quat1.W + Quat2.W);
-    if (Minus > Plus)
-    {
+    FLOAT Minus = Square(Quat1.X - Quat2.X) + Square(Quat1.Y - Quat2.Y)
+        + Square(Quat1.Z - Quat2.Z) + Square(Quat1.W - Quat2.W);
+    FLOAT Plus = Square(Quat1.X + Quat2.X) + Square(Quat1.Y + Quat2.Y)
+        + Square(Quat1.Z + Quat2.Z) + Square(Quat1.W + Quat2.W);
+    if (Minus > Plus) {
         Quat1.X = -Quat1.X;
         Quat1.Y = -Quat1.Y;
         Quat1.Z = -Quat1.Z;
@@ -53,8 +51,8 @@ void AlignFQuatWith(FQuat &Quat1, const FQuat &Quat2)
     }
 }
 
-// RVA 0x4fa70 (built without optimisation in retail; the lower-case UnMath.h
-// local names matter, since the unoptimised frame layout follows them).
+// SlerpQuat: blends two rotations. Retail has this function without optimization. The names of the
+// locals decide their places in its frame and stay as they are (lower case, as in UnMath.h).
 #pragma optimize("", off)
 FQuat SlerpQuat(const FQuat &quat1, const FQuat &quat2, FLOAT slerp)
 {
@@ -62,8 +60,7 @@ FQuat SlerpQuat(const FQuat &quat1, const FQuat &quat2, FLOAT slerp)
     FLOAT omega, cosom, sininv, scale0, scale1;
 
     cosom = quat1.X * quat2.X + quat1.Y * quat2.Y + quat1.Z * quat2.Z + quat1.W * quat2.W;
-    if (cosom < 0.99999999f)
-    {
+    if (cosom < 0.99999999f) {
         omega = appAcos(cosom);
         sininv = 1.f / appSin(omega);
         scale0 = appSin((1.f - slerp) * omega) * sininv;
@@ -74,63 +71,62 @@ FQuat SlerpQuat(const FQuat &quat1, const FQuat &quat2, FLOAT slerp)
         result.Z = scale0 * quat1.Z + scale1 * quat2.Z;
         result.W = scale0 * quat1.W + scale1 * quat2.W;
         return result;
-    }
-    else
-    {
+    } else {
         return quat1;
     }
 }
 
 #pragma optimize("", on)
 
-
-// RVA 0x4fc30 (LTCG: this in ECX, Other in EAX).
+// FMatrix::operator*=
 void FMatrix::operator*=(const FMatrix &Other)
 {
     FMatrix Result;
-    Result.M[0][0] = M[0][0] * Other.M[0][0] + M[0][1] * Other.M[1][0] + M[0][2] * Other.M[2][0] + M[0][3] * Other.M[3][0];
-    Result.M[0][1] = M[0][0] * Other.M[0][1] + M[0][1] * Other.M[1][1] + M[0][2] * Other.M[2][1] + M[0][3] * Other.M[3][1];
-    Result.M[0][2] = M[0][0] * Other.M[0][2] + M[0][1] * Other.M[1][2] + M[0][2] * Other.M[2][2] + M[0][3] * Other.M[3][2];
-    Result.M[0][3] = M[0][0] * Other.M[0][3] + M[0][1] * Other.M[1][3] + M[0][2] * Other.M[2][3] + M[0][3] * Other.M[3][3];
+    Result.M[0][0] = M[0][0] * Other.M[0][0] + M[0][1] * Other.M[1][0]
+        + M[0][2] * Other.M[2][0] + M[0][3] * Other.M[3][0];
+    Result.M[0][1] = M[0][0] * Other.M[0][1] + M[0][1] * Other.M[1][1]
+        + M[0][2] * Other.M[2][1] + M[0][3] * Other.M[3][1];
+    Result.M[0][2] = M[0][0] * Other.M[0][2] + M[0][1] * Other.M[1][2]
+        + M[0][2] * Other.M[2][2] + M[0][3] * Other.M[3][2];
+    Result.M[0][3] = M[0][0] * Other.M[0][3] + M[0][1] * Other.M[1][3]
+        + M[0][2] * Other.M[2][3] + M[0][3] * Other.M[3][3];
 
-    Result.M[1][0] = M[1][0] * Other.M[0][0] + M[1][1] * Other.M[1][0] + M[1][2] * Other.M[2][0] + M[1][3] * Other.M[3][0];
-    Result.M[1][1] = M[1][0] * Other.M[0][1] + M[1][1] * Other.M[1][1] + M[1][2] * Other.M[2][1] + M[1][3] * Other.M[3][1];
-    Result.M[1][2] = M[1][0] * Other.M[0][2] + M[1][1] * Other.M[1][2] + M[1][2] * Other.M[2][2] + M[1][3] * Other.M[3][2];
-    Result.M[1][3] = M[1][0] * Other.M[0][3] + M[1][1] * Other.M[1][3] + M[1][2] * Other.M[2][3] + M[1][3] * Other.M[3][3];
+    Result.M[1][0] = M[1][0] * Other.M[0][0] + M[1][1] * Other.M[1][0]
+        + M[1][2] * Other.M[2][0] + M[1][3] * Other.M[3][0];
+    Result.M[1][1] = M[1][0] * Other.M[0][1] + M[1][1] * Other.M[1][1]
+        + M[1][2] * Other.M[2][1] + M[1][3] * Other.M[3][1];
+    Result.M[1][2] = M[1][0] * Other.M[0][2] + M[1][1] * Other.M[1][2]
+        + M[1][2] * Other.M[2][2] + M[1][3] * Other.M[3][2];
+    Result.M[1][3] = M[1][0] * Other.M[0][3] + M[1][1] * Other.M[1][3]
+        + M[1][2] * Other.M[2][3] + M[1][3] * Other.M[3][3];
 
-    Result.M[2][0] = M[2][0] * Other.M[0][0] + M[2][1] * Other.M[1][0] + M[2][2] * Other.M[2][0] + M[2][3] * Other.M[3][0];
-    Result.M[2][1] = M[2][0] * Other.M[0][1] + M[2][1] * Other.M[1][1] + M[2][2] * Other.M[2][1] + M[2][3] * Other.M[3][1];
-    Result.M[2][2] = M[2][0] * Other.M[0][2] + M[2][1] * Other.M[1][2] + M[2][2] * Other.M[2][2] + M[2][3] * Other.M[3][2];
-    Result.M[2][3] = M[2][0] * Other.M[0][3] + M[2][1] * Other.M[1][3] + M[2][2] * Other.M[2][3] + M[2][3] * Other.M[3][3];
+    Result.M[2][0] = M[2][0] * Other.M[0][0] + M[2][1] * Other.M[1][0]
+        + M[2][2] * Other.M[2][0] + M[2][3] * Other.M[3][0];
+    Result.M[2][1] = M[2][0] * Other.M[0][1] + M[2][1] * Other.M[1][1]
+        + M[2][2] * Other.M[2][1] + M[2][3] * Other.M[3][1];
+    Result.M[2][2] = M[2][0] * Other.M[0][2] + M[2][1] * Other.M[1][2]
+        + M[2][2] * Other.M[2][2] + M[2][3] * Other.M[3][2];
+    Result.M[2][3] = M[2][0] * Other.M[0][3] + M[2][1] * Other.M[1][3]
+        + M[2][2] * Other.M[2][3] + M[2][3] * Other.M[3][3];
 
-    Result.M[3][0] = M[3][0] * Other.M[0][0] + M[3][1] * Other.M[1][0] + M[3][2] * Other.M[2][0] + M[3][3] * Other.M[3][0];
-    Result.M[3][1] = M[3][0] * Other.M[0][1] + M[3][1] * Other.M[1][1] + M[3][2] * Other.M[2][1] + M[3][3] * Other.M[3][1];
-    Result.M[3][2] = M[3][0] * Other.M[0][2] + M[3][1] * Other.M[1][2] + M[3][2] * Other.M[2][2] + M[3][3] * Other.M[3][2];
-    Result.M[3][3] = M[3][0] * Other.M[0][3] + M[3][1] * Other.M[1][3] + M[3][2] * Other.M[2][3] + M[3][3] * Other.M[3][3];
+    Result.M[3][0] = M[3][0] * Other.M[0][0] + M[3][1] * Other.M[1][0]
+        + M[3][2] * Other.M[2][0] + M[3][3] * Other.M[3][0];
+    Result.M[3][1] = M[3][0] * Other.M[0][1] + M[3][1] * Other.M[1][1]
+        + M[3][2] * Other.M[2][1] + M[3][3] * Other.M[3][1];
+    Result.M[3][2] = M[3][0] * Other.M[0][2] + M[3][1] * Other.M[1][2]
+        + M[3][2] * Other.M[2][2] + M[3][3] * Other.M[3][2];
+    Result.M[3][3] = M[3][0] * Other.M[0][3] + M[3][1] * Other.M[1][3]
+        + M[3][2] * Other.M[2][3] + M[3][3] * Other.M[3][3];
     *this = Result;
 }
 
-// RVA 0x4fe60: not matched. Retail is the hand-scheduled x87 inline-assembly
-// block of UnMath.h (P reloaded for every product, fxch/faddp st(7) chains,
-// this spilled for "mov edx, this"); this is the C fallback path.
-FPlane FMatrix::TransformFPlane(const FPlane &P) const
-{
-    FPlane Result;
-    Result.X = P.X * M[0][0] + P.Y * M[1][0] + P.Z * M[2][0] + P.W * M[3][0];
-    Result.Y = P.X * M[0][1] + P.Y * M[1][1] + P.Z * M[2][1] + P.W * M[3][1];
-    Result.Z = P.X * M[0][2] + P.Y * M[1][2] + P.Z * M[2][2] + P.W * M[3][2];
-    Result.W = P.X * M[0][3] + P.Y * M[1][3] + P.Z * M[2][3] + P.W * M[3][3];
-    return Result;
-}
-
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_4f9c0(FQuat *A, const FQuat *B) { AlignFQuatWith(*A, *B); AlignFQuatWith(A[1], B[1]); }
 void Driver_4fa70(FQuat *Out, const FQuat *A, const FQuat *B, FLOAT S) { *Out = SlerpQuat(*A, *B, S); }
 void Driver_4fbc0(FMatrix *Out, const FPlane *P)
 {
-    for (INT i = 0; i < 8; i++)
-    {
+    for (INT i = 0; i < 8; i++) {
         new (&Out[i * 4 + 0]) FMatrix(P[0], P[1], P[2], P[3]);
         new (&Out[i * 4 + 1]) FMatrix(P[4], P[5], P[6], P[7]);
         new (&Out[i * 4 + 2]) FMatrix(P[8], P[9], P[10], P[11]);

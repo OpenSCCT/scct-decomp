@@ -18,6 +18,7 @@
 #include "../core/array_free.h"
 #include "../core/string_compare.h"
 #include "../core/array_copy.h"
+#include "uclass.h"
 
 enum { INDEX_NONE = -1 };
 enum { CLASS_IsAUProperty = 0x8000 };
@@ -105,22 +106,6 @@ void TMultiMap_FString::MultiFind(const FString &Key, TArray<FString> &Values)
         i = Pair.HashNext;
     }
 }
-
-// Field iteration (UE2 UnClass.h), layouts as in item 0098.
-class UClass;
-class UStruct;
-class UStruct : public UField
-{
-public:
-    UField *Children;       // +0x30
-    UStruct *GetInheritanceSuper();
-};
-class UClass : public UStruct
-{
-public:
-    BYTE unk_34[0x88 - 0x34];
-    DWORD ClassFlags;       // +0x88
-};
 
 class TFieldIterator_UProperty
 {

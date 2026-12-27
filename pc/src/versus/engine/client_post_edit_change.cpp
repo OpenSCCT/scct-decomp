@@ -3,6 +3,7 @@
 #include "../../unreal_types.h"
 #include "../core/containers.h"
 #include "../object/object.h"
+#include "../object/uclass.h"
 
 template <class T> inline T Clamp(const T X, const T Min, const T Max)
 {
@@ -11,16 +12,9 @@ template <class T> inline T Clamp(const T X, const T Min, const T Max)
 
 enum { CPF_Config = 0x4000 };
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;

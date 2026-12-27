@@ -15,28 +15,20 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../materials/material.h"
-
-typedef unsigned __int64 QWORD;
+#include "render_streams.h"
+#include "sprite_vertex_stream.h"
+#include "../math/identity_matrix.h"
+#include "../object/uclass.h"
 
 enum { INDEX_NONE = -1 };
 
-extern FMatrix GIdentityMatrix;
-
-class UClass;
 class FOutputDevice;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-    BYTE unk_2c[0x104 - 0x2c];
-    void (*ClassConstructor)(void *);
-};
 
 // Object, if it is of class T or of a class made from it.
 template <class T> T *Cast(UObject *Object)
 {
     if (Object) {
-        for (UClass *Type = Object->Class; Type; Type = Type->SuperField) {
+        for (UClass *Type = Object->Class; Type; Type = Type->GetSuperClass()) {
             if (Type == &T::PrivateStaticClass)
                 return (T *)Object;
         }
@@ -44,7 +36,6 @@ template <class T> T *Cast(UObject *Object)
     return 0;
 }
 
-extern UObject *GObjTransientPkg;
 
 // object/construct_object.h declares the same helper force-inline.
 __forceinline UObject *ConstructObject(UClass *Type, UObject *Outer, FName Name = NAME_None,
@@ -140,19 +131,6 @@ public:
 
 struct FVertexComponent;
 
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-    virtual INT HintDynamic();
-    virtual INT UseNPatches();
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
-
 class FIndexBuffer;
 class FRenderInterface;
 
@@ -237,31 +215,10 @@ public:
     FVector CameraY;            // 0x1ac
 };
 
-struct FSpriteVertex {
-    FVector Position;
-    FColor Color;
-    FLOAT U, V;
-};
-
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
-
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
 // The four corners of one sprite. Vtable 0x10c03560.
-class FCoronaVertexStream : public FVertexStream {
-public:
-    FSpriteVertex Vertices[4];
-    QWORD CacheId;              // 0x64
-
-    FCoronaVertexStream(); // 0x117f30
-    virtual QWORD GetCacheId();
-    virtual INT GetStride();
-    virtual INT GetSize();
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
 
 #pragma pack(pop)
 

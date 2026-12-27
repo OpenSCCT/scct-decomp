@@ -15,8 +15,8 @@
 #include "../actor/actor_types.h"
 #include "../actor/draw_type.h"
 #include "../level/primitive.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../object/uclass.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
@@ -48,23 +48,14 @@ inline UObject *UObject::GetIndexedObject(INT Index)
 
 inline QWORD MakeCacheID(DWORD Base, DWORD Index) { return (QWORD)Index * 256 + Base; }
 
-class UClass;
 class AActor;
 class ALevelInfo;
 class ULevel;
 class FDynamicLight;
 
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-    BYTE unk_2c[0x10c - 0x2c];
-    DWORD unk_10c;
-    DWORD unk_110;
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == Base)
             return 1;
     }

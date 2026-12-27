@@ -5,6 +5,7 @@
 #include "file_manager.h"
 #include "containers.h"
 #include "array_destroy.h"
+#include "../object/system_object.h"
 
 extern "C" {
 __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
@@ -17,13 +18,6 @@ inline TCHAR *appStrcpy(TCHAR *Dest, const TCHAR *Src) { return wcscpy(Dest, Src
 inline TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Src) { return wcscat(Dest, Src); }
 inline INT appStrlen(const TCHAR *Text) { return (INT)wcslen(Text); }
 
-// The engine's settings object. Platform picks the folder of the platform's own files.
-class USystem {
-public:
-    INT unk_0[26];
-    INT Platform;
-};
-extern USystem *GSys;
 enum { PLATFORM_PS2 = 1, PLATFORM_Xbox = 2, PLATFORM_PC = 3 };
 
 // The map of a file's sections, and the map of all files; their members are units of their own.

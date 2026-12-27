@@ -9,6 +9,7 @@
 #include "field_iterator.h"
 #include "field.h"
 #include "../core/containers.h"
+#include "uclass.h"
 
 template<class T> UBOOL TArray<T>::FindItem(const T &Item, INT &Index) const
 {
@@ -17,23 +18,6 @@ template<class T> UBOOL TArray<T>::FindItem(const T &Item, INT &Index) const
             return 1;
     return 0;
 }
-
-class UClass;
-class UStruct;
-
-class UStruct : public UField
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-UField *Children;       // +0x30
-};
-
-class UClass : public UStruct
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

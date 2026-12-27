@@ -3,32 +3,9 @@
 #include "../object/object_unmerged.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
+#include "../actor/actor.h"
 
 class UMaterial;
-
-class AActor : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void GetOptimizedRepList();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void Tick();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void PreRaytrace();
-    virtual void PostRaytrace();
-    virtual void VirtualSlot34();
-    virtual void PreNetReceive();
-    virtual void PostNetReceive();
-    virtual void VirtualSlot37();
-    virtual UMaterial *GetSkin(INT Index);                  // slot 38, vtable offset +0x98
-
-    BYTE unk_28[0x240 - 0x28];
-    TArray<UMaterial *> Skins;
-};
 
 // The mesh that a mesh instance shows, as far as this file reads it.
 class ULodMesh : public UPrimitive {

@@ -1,5 +1,6 @@
 // player_cam.cpp -- the camera that follows the player: where it stands, what it collides with,
 // how it turns
+
 #include "level.h"
 #include "../objects/actor_layout.h"
 #include "../objects/objects_globals.h"
@@ -342,4 +343,16 @@ void Driver_GetView(ASPlayerCam *Camera, FVector *Location, FRotator *Rotation)
 {
     Camera->GetView(Location[0], Rotation[0]);
     Camera->GetView(Location[1], Rotation[1]);
+}
+
+// Its own source is recorded from collision/check_result.cpp; this is the same body against the
+// camera's declarations.
+
+// The link reads the functions below as context. Other sources record them.
+
+// FCheckResult::FCheckResult (retail 0x927b0)
+FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
+    : FIteratorActorList(InNext, 0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0),
+      Time(InTime), Item(-1), Material(0), unk_34(0)
+{
 }

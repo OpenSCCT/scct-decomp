@@ -1,8 +1,8 @@
-// Versus RVA 0x524f0: distance between two line segments. The algorithm is
-// Dave Eberly's segment/segment SqrDistance (Magic Software), with each segment
-// given as two end points and the closest-point parameters dropped. The name is
-// neutral: no symbol or string names it.
-// Built with /GL and linked /LTCG: P0 arrives in ECX, P1 in ESI, Q0 in EAX, Q1 in EDX.
+// distance_segment_segment_dist.cpp -- SegmentSegmentDist
+//
+// Distance between two line segments. The algorithm is Dave Eberly's segment/segment SqrDistance
+// (Magic Software), with each segment given as two end points and the closest-point parameters
+// dropped.
 
 #include "core_math.h"
 
@@ -268,8 +268,7 @@ FLOAT SegmentSegmentDist(const FVector &P0, const FVector &P1, const FVector &Q0
     return appSqrt(Abs(fSqrDist));
 }
 
-// Scaffolding for the link, not part of the unit: retail callers load
-// ECX = P0, ESI = P1, EAX = Q0, EDX = Q1.
+// Scaffolding for the link, not part of the units.
 void Sink(FLOAT);
 void Driver_524f0(const FVector &P0, const FVector &P1, const FVector &Q0, const FVector &Q1)
 {

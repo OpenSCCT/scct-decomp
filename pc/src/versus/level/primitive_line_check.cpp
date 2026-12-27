@@ -1,4 +1,5 @@
 // primitive_line_check.cpp -- a line against an actor's collision cylinder
+
 #define VERSUS_VECTOR_PLUS_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_SUBTRACT_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
@@ -8,6 +9,7 @@
 #include "../core/containers.h"
 #include "../math/down_vector.h"
 #include "primitive.h"
+#include "../actor/actor.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -17,19 +19,7 @@ template<class T> T Min(const T A, const T B);              // 0xc880
 template<class T> T Max(const T A, const T B);              // 0xc860
 template<class T> T Clamp(const T X, const T Low, const T High); // 0x4f040
 
-
 class UMaterial;
-
-class AActor {
-public:
-    unsigned char unk_0[0x80];
-    FVector Location;                                       // 0x80
-    unsigned char unk_8c[0x240 - 0x8c];
-    TArray<UMaterial *> Skins;                              // 0x240
-    unsigned char unk_24c[0x268 - 0x24c];
-    FLOAT CollisionRadius;                                  // 0x268
-    FLOAT CollisionHeight;                                  // 0x26c
-};
 
 struct FCheckResult {
     FCheckResult *Next;
@@ -151,3 +141,13 @@ UBOOL UPrimitive::LineCheck(FCheckResult &Result, AActor *Owner, const FVector &
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Escape(void *);
 void Driver_LineCheck(void *Mem) { Escape(new(Mem) UPrimitive); }
+
+// FVector::SafeNormal
+FVector FVector::SafeNormal() const
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum < 1.e-8f)
+        return GMath_Zero;
+    FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}

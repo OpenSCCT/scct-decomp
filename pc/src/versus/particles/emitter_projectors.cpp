@@ -5,13 +5,7 @@
 #include "../math/core_math.h"
 #include "../core/mem_mark.h"
 #include "../object/object.h"
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-
-    UClass *GetSuperClass() const { return SuperField; }
-};
+#include "../object/uclass.h"
 
 // UObject::IsA: whether the object's class is SomeBase or derives from it
 inline UBOOL UObject::IsA(UClass *SomeBase) const

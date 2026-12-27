@@ -12,6 +12,7 @@
 #include "../core/app_memzero.h"
 #include "../math/core_math.h"
 #include "../lib/directx/d3d8_device.h"
+#include "../actor/actor.h"
 
 #define SMALL_NUMBER (1.e-8f)
 
@@ -47,14 +48,6 @@ enum ELightEffect {
     LE_Sunlight = 19,
     LE_QuadraticNonIncidence = 20,
     LE_PointAmbient = 21
-};
-
-class AActor {
-public:
-    BYTE unk_0[0x2d2];
-    BYTE LightEffect;                   // 0x2d2
-    BYTE unk_2d3[0x2d7 - 0x2d3];
-    BYTE LightCone;                     // 0x2d7
 };
 
 class FDynamicLight {

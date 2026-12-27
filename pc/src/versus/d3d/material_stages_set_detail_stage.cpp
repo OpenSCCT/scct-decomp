@@ -5,7 +5,9 @@
 #include "../../unreal_types.h"
 #include "shadow_globals.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
 
 struct UnnamedSettings_7ebc0 {
     char unk_0[0x30e48];
@@ -126,7 +128,6 @@ struct FD3DDeviceState
     FD3DPass *Passes[8];            // 0x534
 };
 
-class UClass;
 class UBitmapMaterial : public UMaterial
 {
 public:
@@ -136,15 +137,10 @@ public:
     BYTE UClampMode;        // 0x5d
     BYTE VClampMode;        // 0x5e
 };
-struct UClass
-{
-    BYTE unk_0[0x28];
-    UClass *SuperClass;     // 0x28
-};
 
 inline UBOOL IsA(UMaterial *M, UClass *C)
 {
-    for (UClass *Cls = M->Class; Cls; Cls = Cls->SuperClass)
+    for (UClass *Cls = M->Class; Cls; Cls = Cls->GetSuperClass())
         if (Cls == C)
             return 1;
     return 0;
@@ -295,7 +291,7 @@ __declspec(noinline) void FD3DRenderInterface::SetTexModifier(FD3DModifierInfo *
     case TCS_Stream0: case TCS_Stream1: case TCS_Stream2: case TCS_Stream3:
     case TCS_Stream4: case TCS_Stream5: case TCS_Stream6: case TCS_Stream7:
         Stage->TexCoordIndex = Info->TexCoordSource;
-        if (!Info->TexCoordProjected && Info->Matrix == FMatrix::Identity)
+        if (!Info->TexCoordProjected && Info->Matrix == GIdentityMatrix)
             Stage->UseMatrix = 0;
         else
         {
@@ -307,7 +303,7 @@ __declspec(noinline) void FD3DRenderInterface::SetTexModifier(FD3DModifierInfo *
     {
         FMatrix Inverse, Combined;
         D3DXMatrixInverse(&Inverse, 0, &State->View);
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             D3DXMatrixMultiply(&Combined, &Inverse, &Info->Matrix);
             Stage->Matrix = Combined;
@@ -319,7 +315,7 @@ __declspec(noinline) void FD3DRenderInterface::SetTexModifier(FD3DModifierInfo *
         break;
     }
     case TCS_CameraCoords:
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             Stage->Matrix = Info->Matrix;
             Stage->UseMatrix = 1;
@@ -331,7 +327,7 @@ __declspec(noinline) void FD3DRenderInterface::SetTexModifier(FD3DModifierInfo *
     case TCS_WorldEnvMapCoords:
     {
         FMatrix Temp;
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             D3DXMatrixMultiply(&Temp, &State->View, &Info->Matrix);
             D3DXMatrixTranspose(&Temp, &Temp);
@@ -344,7 +340,7 @@ __declspec(noinline) void FD3DRenderInterface::SetTexModifier(FD3DModifierInfo *
         break;
     }
     case TCS_CameraEnvMapCoords:
-        if (!(Info->Matrix == FMatrix::Identity))
+        if (!(Info->Matrix == GIdentityMatrix))
         {
             Stage->Matrix = Info->Matrix;
             Stage->UseMatrix = 1;
@@ -443,7 +439,7 @@ void Escape(void *);
 void Driver_7ed70(FD3DRenderInterface *RI, void *Unused, UMaterial *Material, FD3DModifierInfo *Info)
 {
     Escape(&GShadowMapFormat);
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     UMaterial *M = CheckConstantMaterial_74100(RI, Material, Info, 0);
     if (M)
         RI->SetDetailStage(Unused, M, *Info);

@@ -9,37 +9,14 @@
 #include "../core/name.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 class UProperty;
 class UFont;
 class UCanvas;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
 
 // The default end-of-line text of the optional parameter (shared literal).
-
-struct FFrame {
-    void *VfTable;
-    void *Node;                 // +0x04
-    UObject *Object;            // +0x08
-    BYTE *Code;                 // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    __forceinline void StepRef(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        GPropAddr = 0;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #include "canvas.h"
 

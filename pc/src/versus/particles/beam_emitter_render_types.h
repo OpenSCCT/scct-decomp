@@ -8,22 +8,13 @@
 
 #include "beam_emitter_types.h"
 #include "../math/core_math.h"
+#include "../render/raw_streams.h"
+#include "emitter.h"
+#include "../math/identity_matrix.h"
 
 #pragma pack(push, 4)
 
 void ASMTransformPoint(const FCoords &Coords, const FVector &In, FVector &Out);    // RVA 0x40a30
-
-extern FMatrix GIdentityMatrix;
-
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
-class FIndexBuffer {
-public:
-    virtual void VirtualSlot0();
-};
 
 struct FBeamVertex {
     FVector Position;
@@ -35,21 +26,19 @@ struct FBeamVertex {
 // A vertex stream that owns its vertices. Its name in the executable is not recovered.
 class UnnamedClass_b29a0 : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     UnnamedClass_b29a0();                                   // RVA 0xb29a0
-    virtual void VirtualSlot0();
 
     TArray<FBeamVertex> Vertices;
     unsigned __int64 CacheId;
-};
-
-class FRawIndexBuffer : public FIndexBuffer {
-public:
-    FRawIndexBuffer();                                      // RVA 0x1126e0
-    virtual void VirtualSlot0();
-
-    TArray<_WORD> Indices;
-    unsigned __int64 CacheId;
-    INT Revision;
 };
 
 class UParticleMaterial : public UObject {
@@ -68,23 +57,10 @@ public:
     DWORD AcceptsProjectors : 1;
 };
 
-class AEmitter {
-public:
-    virtual void VirtualSlot0();
-
-    // The emitter's rotation and position, without its scale.
-    FMatrix ParticleToWorld() const
-    {
-        return FRotationMatrix(Rotation) * FTranslationMatrix(Location);
-    }
-
-    BYTE unk_4[0x80 - 0x4];
-    FVector Location;
-    BYTE unk_8c[0xe0 - 0x8c];
-    FRotator Rotation;
-    BYTE unk_ec[0x35c - 0xec];
-    UParticleMaterial *ParticleMaterial;
-};
+inline FMatrix AEmitter::ParticleToWorld() const
+{
+    return FRotationMatrix(Rotation) * FTranslationMatrix(Location);
+}
 
 class FLevelSceneNode {
 public:

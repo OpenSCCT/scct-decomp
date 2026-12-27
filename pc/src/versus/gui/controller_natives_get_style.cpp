@@ -9,6 +9,7 @@
 #include "../core/containers.h"
 #include "../core/string_compare.h"
 #include "gui_core.h"
+#include "../script/frame.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 
@@ -18,29 +19,10 @@ inline INT appStricmp(const TCHAR *String1, const TCHAR *String2)
 }
 
 struct FGuid;
-struct FFrame;
 struct FStateFrame;
 class UClass;
 class UStruct;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++

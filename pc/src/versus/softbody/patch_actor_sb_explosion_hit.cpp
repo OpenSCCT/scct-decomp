@@ -5,23 +5,9 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "soft_body_actors.h"
+#include "../script/frame.h"
 
-
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 // Soft-body simulation object held by the actor; slot 0xcc / 4 = 51 is the
 // explosion-hit handler. Name is neutral (UnnamedSoftBody_e2030).
@@ -38,13 +24,6 @@ public:
     virtual void ExplosionHit(FVector &HitLocation, FVector &Momentum);
 };
 
-class AESoftBodyActor : public UObject {
-public:
-    BYTE unk_28[0x2f8 - 0x28];
-    UnnamedSoftBody_e2030 *SoftBody;
-    void execSBExplosionHit(FFrame &Stack, void *const Result);
-};
-
 void AESoftBodyActor::execSBExplosionHit(FFrame &Stack, void *const Result)
 {
     FVector HitLocation;
@@ -53,5 +32,5 @@ void AESoftBodyActor::execSBExplosionHit(FFrame &Stack, void *const Result)
     Stack.Step(Stack.Object, &Momentum);
     Stack.Code++;
     if (SoftBody)
-        SoftBody->ExplosionHit(HitLocation, Momentum);
+        ((UnnamedSoftBody_e2030 *)SoftBody)->ExplosionHit(HitLocation, Momentum);
 }

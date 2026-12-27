@@ -7,6 +7,8 @@
 // materials/texture_lazy_arrays.cpp and static_mesh/triangle_copy.cpp.
 #include "archive_types.h"
 #include "../core/compact_index.inl"
+#include "../actor/actor.h"
+#include "../object/system_object.h"
 
 // Plain element arrays are serialized as one block, allocated under this label.
 
@@ -81,38 +83,19 @@ __declspec(noinline) FStaticMeshLightInfo::FStaticMeshLightInfo() {}
 // 0xa4770
 __declspec(noinline) FStaticMeshLightInfo::~FStaticMeshLightInfo() {}
 
-// The build settings; the console targets are 1 to 3.
-struct FBuildSettings {
-    BYTE unk_0[0x80];
-    INT TargetPlatform;
-};
-extern FBuildSettings *GBuildSettings;                          // 0x10c946cc
-
 inline UBOOL IsConsoleTarget()
 {
-    INT Target = GBuildSettings->TargetPlatform;
+    INT Target = GSys->PackagePlatform;
     return Target == 1 || Target == 2 || Target == 3;
 }
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x174 - 0x28];
-    FLOAT unk_174;
-    FLOAT unk_178;
-    BYTE unk_17c[0x2d2 - 0x17c];
-    BYTE unk_2d2;
-    BYTE unk_2d3[0x2e8 - 0x2d3];
-    DWORD unk_2e8;
-    DWORD unk_2ec;
-};
 
 // 0xcd0f0
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FStaticMeshLightInfo &Light)
 {
     AActor *SavedActor = Light.LightActor;
-    if (Ar.IsSaving() && IsConsoleTarget() && SavedActor && !(SavedActor->unk_2ec & 0x800000)
-        && !(SavedActor->unk_2e8 & 0x20000) && SavedActor->unk_2d2 != 0x16
-        && (SavedActor->unk_174 == 0.f || SavedActor->unk_178 == 0.f))
+    if (Ar.IsSaving() && IsConsoleTarget() && SavedActor && !SavedActor->bApplyToInGameLighting
+        && !SavedActor->bDynamicLight && SavedActor->LightEffect != 0x16
+        && (SavedActor->HeatRadius == 0.f || SavedActor->HeatIntensity == 0.f))
         Light.LightActor = 0;
     Ar << (UObject *&)Light.LightActor << Light.VisibilityBits << Light.Applied;
     if (Ar.IsSaving() && IsConsoleTarget())
@@ -123,14 +106,14 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FStaticMeshLightInfo &Li
 // 0xcda60
 __declspec(noinline) FStaticMeshVertexStream::FStaticMeshVertexStream()
 {
-    CacheId = MakeCacheId(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
     Revision = 0;
 }
 
 // 0xcd6a0
 __declspec(noinline) FStaticMeshUVStream::FStaticMeshUVStream()
 {
-    CacheId = MakeCacheId(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
     unk_10 = 0;
     Revision = 0;
 }
@@ -362,10 +345,6 @@ template FArchive &operator<<(FArchive &Ar, TSArray<FPlane> &Array);
 template FArchive &operator<<(FArchive &Ar, TSArray<FStaticMeshCollisionTriangle> &Array);
 
 // 0x207ec0 for the planes, 0xcc470 for the triangles
-template <class T> INT TSArray<T>::Add(INT Count)
-{
-    return FSArray::Add(Count, sizeof(T));
-}
 template INT TSArray<FPlane>::Add(INT Count);
 template INT TSArray<FStaticMeshCollisionTriangle>::Add(INT Count);
 

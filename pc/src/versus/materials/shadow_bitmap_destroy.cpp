@@ -3,8 +3,7 @@
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
 #include "../object/object.h"
-
-typedef unsigned __int64 QWORD;
+#include "base_texture.h"
 
 inline void operator delete(void *Ptr) { GMalloc->Free(Ptr); }
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -34,12 +33,20 @@ public:
 };
 extern UEngine *GEngine;
 
-// A resource the render device may hold a copy of.
+// A texture that a scene can be drawn into, of which the render device may hold a copy.
 #pragma pack(push, 4)
-class FRenderResource {
+class FAuxRenderTarget : public FRenderTarget {
 public:
+    virtual INT GetRevision();
+    virtual INT GetWidth();
+    virtual INT GetHeight();
+    virtual INT GetFirstMip();
+    virtual INT GetNumMips();
+    virtual ETextureFormat GetFormat();
+    virtual ETexClampMode GetUClamp();
+    virtual ETexClampMode GetVClamp();
     virtual QWORD GetCacheId();
-    ~FRenderResource()
+    ~FAuxRenderTarget()
     {
         if (GEngine && GEngine->Client && GEngine->Client->RenDev && CacheId)
             GEngine->Client->RenDev->FlushResource(CacheId);
@@ -54,7 +61,7 @@ public:
     virtual void Destroy();
 
     BYTE unk_28[0x64 - 0x28];
-    FRenderResource *TextureInterfaces[2];
+    FAuxRenderTarget *TextureInterfaces[2];
 };
 
 // UShadowBitmapMaterial::Destroy

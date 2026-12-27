@@ -1,5 +1,4 @@
 // view_frustum_link.cpp -- link context for math/math_view_frustum.cpp: the math functions it
-// calls, with bodies that give them the retail register conventions
 #include "view_frustum.h"
 
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
@@ -55,7 +54,7 @@ FSphere::FSphere(const FVector *Pts, INT Count)
 #include "matrix_determinant.inl"
 #include "matrix_inverse.inl"
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
 void Driver_FrustumLink(FBox *Box, const FVector *Points)
 {

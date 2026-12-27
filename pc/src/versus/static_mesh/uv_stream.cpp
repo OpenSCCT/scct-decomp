@@ -10,7 +10,7 @@ inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
 // The next cache identifier; each cached resource takes one.
 
-inline unsigned __int64 MakeCacheId(INT Kind)
+inline unsigned __int64 MakeCacheID(INT Kind)
 {
     return GCacheIdCounter++ * 0x100 + Kind;
 }
@@ -35,7 +35,7 @@ public:
 // FStaticMeshUVStream::FStaticMeshUVStream (0xcd6a0)
 __declspec(noinline) FStaticMeshUVStream::FStaticMeshUVStream()
 {
-    CacheId = MakeCacheId(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
     CoordinateIndex = 0;
     Revision = 0;
 }

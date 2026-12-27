@@ -2,8 +2,6 @@
 #include "pawn_action_events.h"
 #include "../../math/global_math.h"
 
-FVector operator*(FLOAT Scale, const FVector &V);
-
 enum { ROLE_AutonomousProxy = 3 };
 enum {
     PHYS_Walking = 1, PHYS_Falling = 2, PHYS_OnPipe = 6, PHYS_Linear = 7,
@@ -11,6 +9,8 @@ enum {
 };
 enum { SA_LEDGEFALL = 119 };
 
+// FAKEMATCH: the original writes 250.f * vWallJumpDir. This link expands the operator there, and
+// retail calls it (0x40570). The call through its address stays a call.
 void ASBasePawn::MyDoJump()
 {
     if (!Controller || Controller->RemoteRole == ROLE_AutonomousProxy)
@@ -25,7 +25,8 @@ void ASBasePawn::MyDoJump()
         setPhysics(PHYS_Falling, 0, GMath_UnitZ);
     } else if (Physics == PHYS_Falling) {
         if (nJumpNumber == 1) {
-            Velocity = 250.f * vWallJumpDir;
+            FVector (*Multiply)(FLOAT, const FVector &) = &operator*;
+            Velocity = Multiply(250.f, vWallJumpDir);
             Velocity.Z = 700.f;
             nJumpNumber = 2;
         }

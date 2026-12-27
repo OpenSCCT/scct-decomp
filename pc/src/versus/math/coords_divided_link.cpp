@@ -10,4 +10,3 @@ __declspec(noinline) FCoords FCoords::operator/(const FRotator &R) const
 {
     return FCoords(*this) /= R;
 }
-

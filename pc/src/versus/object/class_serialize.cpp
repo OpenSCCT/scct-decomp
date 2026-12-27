@@ -23,7 +23,7 @@ void UClass::Serialize(FArchive &Ar)
     Ar << ClassFlags << ClassGuid;
     Ar << Dependencies << PackageImports;
     if (Ar.Ver() >= 62)
-        Ar << ClassWithin << ClassConfigName;
+        Ar << *(UObject **)&ClassWithin << ClassConfigName;
     else
         ClassConfigName.Index = NAME_System;
     if (Ar.Ver() >= 99)

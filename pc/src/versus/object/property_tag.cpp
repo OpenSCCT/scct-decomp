@@ -15,6 +15,8 @@ enum { NAME_SIZE = 64 };
 
 #include "../core/name_table.h"
 #include "field.h"
+#include "uclass.h"
+#include "property_types.h"
 
 // Counts the bytes serialized into it; constructor at 0x3b8d0 (LTCG: this in
 // EAX, source archive in EDX). That constructor belongs to work item 0128 and is
@@ -35,48 +37,6 @@ FArchiveCountMem::FArchiveCountMem(FArchive *InSrc)
     ArIsSaving = Src ? Src->ArIsSaving : 0;
     ArIsPersistent = Src ? Src->ArIsPersistent : 0;
 }
-
-class UClass;
-
-class UStruct : public UField
-{
-public:
-    BYTE unk_30[0x58 - 0x30];
-};
-
-class UClass : public UStruct
-{
-public:
-};
-
-class UProperty : public UField
-{
-public:
-    // Vtable slots used here; the rest are placeholders.
-      virtual void V6C(); virtual void V70();
-    virtual void V74();
-    virtual void SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const; // +0x78
-    virtual void V7C(); virtual void V80(); virtual void V84(); virtual void V88();
-    virtual void V8C(); virtual void V90(); virtual void V94(); virtual void V98();
-    virtual BYTE GetID() const;                                                   // +0x9c
-    BYTE unk_30[0x58 - 0x30];
-};
-
-class UBoolProperty : public UProperty
-{
-public:
-    BITFIELD BitMask;       // 0x58
-    static UClass PrivateStaticClass; // 0x10cc8a70
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStructProperty : public UProperty
-{
-public:
-    UStruct *Struct;        // 0x58
-    static UClass PrivateStaticClass; // 0x10cc9448
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const

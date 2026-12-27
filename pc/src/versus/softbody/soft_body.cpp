@@ -5,6 +5,7 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../core/array_remove.h"
+#include "../actor/actor.h"
 
 // One mass point of the body.
 struct FESBParticle {
@@ -31,12 +32,6 @@ struct FESBKeyedEntry {
     INT Hook;
     INT TargetX;
     INT TargetZ;
-};
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x108 - 0x28];
-    AActor *Base;
 };
 
 class UESoftBody : public UObject {

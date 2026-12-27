@@ -17,8 +17,7 @@ template <class T> inline T Abs(const T A) { return (A < (T)0) ? -A : A; }
 template <class T> inline T Square(const T A) { return A * A; }
 
 #include "../collision/level_trace_vector.h"
-
-__declspec(dllimport) extern const FVector GZeroVector;
+#include "../math/core_math.h"
 
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 {
@@ -26,8 +25,6 @@ inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)
 }
 
 #include "scene_base_node.h"
-
-struct FSphere : public FPlane {};
 
 class AActor
 {
@@ -135,7 +132,7 @@ FVector FVector::SafeNormal() const
 {
     FLOAT SquareSum = X * X + Y * Y + Z * Z;
     if (SquareSum < 1.e-8f)
-        return GZeroVector;
+        return GMath_Zero;
     FLOAT Scale = 1.f / (FLOAT)sqrt(SquareSum);
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }

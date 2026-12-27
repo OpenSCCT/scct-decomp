@@ -10,33 +10,14 @@
 #include "../core/array_add_item.h"
 #include "../core/array_remove.h"
 #include "../core/array_find.h"
+#include "../actor/info.h"
+#include "../actor/projectors.h"
+#include "../script/frame.h"
 
 #define NULL 0
 #define INDEX_NONE -1
-#define RESULT_DECL void *const Result
 
 enum ETraceFlags { TRACE_Projectors = 0x4000 };
-
-struct FFrame;
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-    void Step(UObject *Context, RESULT_DECL);
-};
-
-typedef void (UObject::*Native)(FFrame &TheStack, RESULT_DECL);
-extern Native GNatives[];
-
-inline void FFrame::Step(UObject *Context, RESULT_DECL)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
 
 #define P_GET_FLOAT(var) FLOAT var = 0.f; Stack.Step(Stack.Object, &var);
 #define P_GET_ACTOR(var) AActor *var = NULL; Stack.Step(Stack.Object, &var);
@@ -58,76 +39,13 @@ public:
     }
 };
 
-class ALevelInfo;
 class ULevel;
-
-class AActor : public UObject
-{
-public:
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-virtual UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);  // slot 43
-    virtual void GetPrimitive(); virtual void v45(); virtual void v46(); virtual void SetBase();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void IsNetRelevantFor(); virtual void v58(); virtual void SetZone();
-    virtual void SetVolumes(); virtual void v61(); virtual void PostBeginPlay(); virtual void setPhysics();
-    virtual void performPhysics(); virtual void BoundProjectileVelocity(); virtual void processHitWall(); virtual void processLanded();
-    virtual void physFalling(); virtual void FindSlopeRotation(); virtual void v70(); virtual void stepUp();
-    virtual void v72(); virtual void PlayAnim(); virtual void PlayAnimAfter(); virtual void v75();
-    virtual void EndRootMotion(); virtual void v77(); virtual void v78(); virtual void v79();
-    virtual void Abandon();  // slot 80 (0x140); name is a guess
-
-    BYTE unk_28[0x1a0 - 0x28];
-    ALevelInfo *Level;                         // 0x1a0
-    ULevel *XLevel;                            // 0x1a4
-    BYTE unk_1a8[0x210 - 0x1a8];
-    TArray<FProjectorRenderInfo *> Projectors; // 0x210
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    BYTE unk_21c[0x3b0 - 0x21c];
-    FLOAT TimeSeconds;  // 0x3b0
-};
 
 class ULevel
 {
 public:
     BYTE unk_0[0x4ac8];
     TArray<TArray<FProjectorRenderInfo *> *> ProjectorLists;  // 0x4ac8 (name is a guess)
-};
-
-class AProjector : public AActor
-{
-public:
-    BYTE unk_21c[0x464 - 0x21c];
-    FProjectorRenderInfo *RenderInfo;  // 0x464
-
-    void execAbandonProjector(FFrame &Stack, RESULT_DECL);
-    void execAttachActor(FFrame &Stack, RESULT_DECL);
-    void execDetachActor(FFrame &Stack, RESULT_DECL);
-    UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);
 };
 
 // RVA 0xc6790

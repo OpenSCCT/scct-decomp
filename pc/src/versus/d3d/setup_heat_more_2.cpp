@@ -108,12 +108,9 @@ public:
     UViewport *Viewport;                    // +0x10c
     BYTE unk_110[0x2af10 - 0x110];
     FD3DRenderState *CurrentState;          // +0x2af10
-};
 
-// RVA 0x620f0 (declared): looks the texture up in the device cache.
-// FAKEMATCH: the original is an ordinary member function; the link passes its
-// object on the stack, which __stdcall imitates here.
-FD3DTexture *__stdcall CacheTexture_620f0(FD3DRenderInterface *RI, FBaseTexture *Texture);
+    FD3DTexture *CacheTexture(FBaseTexture *Texture);   // 0x620f0
+};
 
 // RVA 0x75ce0: resets stage Index and makes it the last one.
 void __fastcall ResetStage_75ce0(INT Index, FD3DRenderInterface *RI, INT Unused)
@@ -178,7 +175,7 @@ void __stdcall SetTextureStages_75e20(FD3DRenderInterface *RI, INT Unused, FUnna
     FUnnamedMaterialState_75ce0 *State = RI->CurrentState->MaterialState;
     UBitmapMaterial *Bitmap = Info->Bitmap;
     FD3DTexture *Texture = Bitmap
-        ? CacheTexture_620f0(RI, Bitmap->Get(RI->Viewport->Time0, RI->Viewport->Time1, RI->Viewport)->GetRenderInterface())
+        ? RI->CacheTexture(Bitmap->Get(RI->Viewport->Time0, RI->Viewport->Time1, RI->Viewport)->GetRenderInterface())
         : 0;
     INT NumStages;
     State->Stages[0].Texture = Texture;

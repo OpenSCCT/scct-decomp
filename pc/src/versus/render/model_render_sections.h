@@ -17,9 +17,11 @@
 #include "../level/model_vertex.h"
 #include "../level/primitive.h"
 #include "../materials/material.h"
+#include "light_maps.h"
+#include "bsp_vertex_stream.h"
+#include "../object/system_object.h"
 
 typedef unsigned short WORD;
-typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };
 
@@ -38,13 +40,6 @@ template <class T> class TTransArray : public TArray<T> {
 public:
     UObject *Owner;
 };
-
-// Facts about the machine.
-struct FPlatformInfo {
-    BYTE unk_0[0x78];
-    INT unk_78;
-};
-extern FPlatformInfo *GPlatformInfo;
 
 class UEngine : public UObject {
 public:
@@ -93,40 +88,10 @@ struct FBspSurf {
     BYTE unk_20[0x2c - 0x20];
 };
 
-class FLightMap {
-public:
-    BYTE unk_0[0x8];
-    INT iTexture;
-    BYTE unk_c[0x4];
-    INT unk_10;
-    INT OffsetX;
-    INT OffsetY;
-    BYTE unk_1c[0x28 - 0x1c];
-    FMatrix WorldToLightMap;
-    BYTE unk_68[0xa4 - 0x68];
-};
-
 // guess: the edge of the texture that light maps are packed into.
 #define LIGHTMAP_TEXTURE_SIZE 512
 
-struct FBspVertex {
-    FVector Position;
-    FVector Normal;
-    FLOAT U, V;
-    FLOAT U2, V2;
-};
-
 #pragma pack(push, 4)
-// The vertices of the nodes that are drawn together.
-class FBspVertexStream {
-public:
-    FBspVertexStream();
-    virtual INT GetComponents(struct FVertexComponent *Components);
-
-    TArray<FBspVertex> Vertices;
-    QWORD CacheId;
-    INT Revision;
-};
 
 // An array without a capacity field.
 class FByteArray {

@@ -2,21 +2,13 @@
 #include "../build.h"
 #include "../object/native_properties.h"
 #include "../object/object_flags.h"
+#include "tcp_net_classes.h"
 
 // Property names and categories, by their index in the global name table.
 
 enum { CPF_Config = 0x4000 };
 
 #define STRUCT_OFFSET(type, member) ((INT)&((type *)0)->member)
-
-class UTcpNetDriver : public UObject {
-public:
-    BYTE  unk_28[0x51c - 0x28];
-    UBOOL AllowPlayerPortUnreach;       // +0x51c
-    UBOOL LogPortUnreach;               // +0x520
-
-    void StaticConstructor();
-};
 
 // UTcpNetDriver::StaticConstructor
 void UTcpNetDriver::StaticConstructor()

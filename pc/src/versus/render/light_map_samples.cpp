@@ -1,6 +1,8 @@
 // light_map_samples.cpp -- from a light's bits to samples, and from samples to colours
+
 #include "light_map_samples.h"
 #include "render_globals.h"
+#include "../math/fast_math_tables.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 
@@ -97,4 +99,26 @@ void Driver_SpreadLightBits(FLightBitmap *Bitmap, FDynamicLight *Light, FColor *
     }
     Escape(SpreadLightBits(Bitmap, Stride, 1, i, 2));
     AddLightSamples(Light, 0, 1, 2, i, 3, Colors, Stride);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+extern "C" void *__cdecl memset(void *Dest, int Value, unsigned int Count);
+#pragma intrinsic(memset)
+
+// as in actor/actor_new_oned.cpp
+__declspec(noinline) BYTE *NewOned(FMemStack &Mem, INT Count, INT Alignment)
+{
+    BYTE *Result = Mem.PushBytes(Count, Alignment);
+    memset(Result, 0xff, Count);
+    return Result;
+}
+
+// as in core/platform_windows_more.cpp
+__declspec(noinline) BYTE CeilLog2(DWORD N)
+{
+    if (--N == (DWORD)-1)
+        return 0;
+    BYTE Shift = N <= 0x10000 ? (N > 0x100 ? 8 : 0) : (N > 0x1000000 ? 24 : 16);
+    return GCeilLogTable[N >> Shift] + Shift;
 }

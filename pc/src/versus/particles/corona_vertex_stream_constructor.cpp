@@ -1,39 +1,21 @@
 // corona_vertex_stream_constructor.cpp -- the constructor of a corona's vertex stream
-// particles/corona_render.h has the same class with the constructor in the class body, for the code
-// that expands it.
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../object/cache_ids.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
+#include "../render/sprite_vertex_stream.h"
 
 #pragma pack(push, 4)
 
 struct FVertexComponent;
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-};
-
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
-
-class FCoronaVertexStream : public FVertexStream {
-public:
-    FCoronaVertexStream();
-    virtual QWORD GetCacheId();
-
-    BYTE  Vertices[4 * 0x18];
-    QWORD CacheId;              // 0x64
-};
 
 #pragma pack(pop)
 
 // FCoronaVertexStream::FCoronaVertexStream
 __declspec(noinline) FCoronaVertexStream::FCoronaVertexStream()
 {
-    CacheId = MakeCacheID(0xe1);
+    CacheId = MakeCacheID(CID_RenderVertices);
 }
 
 QWORD FCoronaVertexStream::GetCacheId()

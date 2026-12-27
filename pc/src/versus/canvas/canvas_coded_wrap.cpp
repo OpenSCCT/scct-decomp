@@ -1,5 +1,7 @@
 // canvas_coded_wrap.cpp -- UCanvas: measuring and drawing wrapped text with button codes
 #include "canvas_coded_text.h"
+#include "character_map_find.h"
+#include "font_char_size.h"
 
 class UViewport {
 public:

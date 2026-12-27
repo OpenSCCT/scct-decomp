@@ -111,3 +111,9 @@ void Driver_Files(void *Storage, const TCHAR *Text)
 {
     Escape(new (Storage) FConfigCacheIni(Text, Text));
 }
+
+void Driver_ConfigFiles(FConfigFile *A, FConfigFile *B)
+{
+    A->~FConfigFile();
+    B->~FConfigFile();
+}

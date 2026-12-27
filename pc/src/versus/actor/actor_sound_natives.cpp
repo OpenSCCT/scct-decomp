@@ -15,35 +15,12 @@
 #include "../core/array_empty.h"
 #include "../core/array_clear.h"
 #include "../sound/audio_subsystem.h"
+#include "actor.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 
 class UProperty;
 class USound;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;         // +0x04
-    UObject *Object;    // +0x08
-    BYTE *Code;         // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    __forceinline void StepRef(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        GPropAddr = 0;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 class UEngine
 {
@@ -57,18 +34,6 @@ class ULevel
 public:
     BYTE unk_00[0xf0];
     UEngine *Engine;        // +0xf0
-};
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ULevel *XLevel;         // +0x1a4
-
-    void execGetAllPlayingSounds(FFrame &Stack, RESULT_DECL);
-    void execSetAudioZoom(FFrame &Stack, RESULT_DECL);
-    void execSetWeirdEffect(FFrame &Stack, RESULT_DECL);
-    void execPlayMusic(FFrame &Stack, RESULT_DECL);
 };
 
 // Command-line query helpers (Core UnMisc.cpp / appCmdLine).

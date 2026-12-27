@@ -15,6 +15,7 @@
 #include "../object/object.h"
 #include "../math/core_math.h"
 #include "../level/primitive.h"
+#include "../object/uclass.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
@@ -27,10 +28,6 @@ inline FLOAT appFrand()
 
 class FArchive;
 class FOutputDevice;
-class UClass {
-public:
-    BYTE unk_0;
-};
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 

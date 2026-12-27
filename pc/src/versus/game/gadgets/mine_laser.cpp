@@ -1,7 +1,6 @@
 // mine_laser.cpp -- the laser mines: the beam, where it ends and the pawn that crosses it
 #include "../objects/devices_layout.h"
-
-enum { DT_StaticMesh = 8 };
+#include "../../actor/draw_type.h"
 
 #define LASER_END_TRACE_FLAGS 0x80096
 #define PRESENCE_TRACE_FLAGS 0x40001

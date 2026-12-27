@@ -4,6 +4,7 @@
 #include "../core/containers.h"
 
 #include "sxbox_live_ref.h"
+#include "travel_globals.h"
 
 // Set when the server cancelled the match. The name is invented.
 
@@ -22,7 +23,6 @@ public:
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }
 };
-extern ULANErrorHandler *GTravelNotifyObject;
 
 // USXBoxLiveRef::execHandleDisconnectionAtTheEndOfTheMatch: whether the match was cancelled; shows
 // the disconnection error once

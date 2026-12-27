@@ -11,18 +11,13 @@
 #include "../core/array_construct.h"
 #include "../core/array_assign.h"
 #include "../core/array_new.h"
+#include "bunch_destroy.h"
+#include "channels.h"
 
 enum { MAX_BUNCH_OVERHEAD_BITS = 0x51 };
 enum { RELIABLE_BUFFER = 128 };
 
-extern "C" void *__cdecl memset(void *Dest, int Val, unsigned int Size);
-#pragma intrinsic(memset)
 void *appMemcpy(void *Dest, const void *Src, INT Count);
-
-inline void appMemzero(void *Dest, INT Count)
-{
-    memset(Dest, 0, Count);
-}
 
 class FName;
 class UClass;
@@ -34,64 +29,6 @@ public:
     virtual UBOOL CanSerializeObject(UObject *Obj);
     virtual UBOOL SerializeObject(FArchive &Ar, UClass *Class, UObject *&Obj);
     virtual UBOOL SerializeName(FArchive &Ar, FName &Name);
-};
-
-class UNetConnection
-{
-public:
-    BYTE unk_00[0xb4];
-    UPackageMap *PackageMap; // 0xb4
-    BYTE unk_b8[0x08];
-    INT MaxPacket;           // 0xc0
-};
-
-class UChannel : public UObject
-{
-public:
-    UNetConnection *Connection; // 0x28
-    INT ChIndex;                // 0x2c
-    BYTE unk_30[0x08];
-    INT NumOutRec;              // 0x38
-    BYTE unk_3c[0x18];
-    _WORD ChType;               // 0x54
-};
-
-class FBitWriter : public FArchive
-{
-public:
-    TArray<BYTE> Buffer;    // 0x40
-    _WORD Num;              // 0x4c
-    _WORD Max;              // 0x4e
-
-    FBitWriter(INT InMaxBits);
-    void Reset(INT InMaxBits);
-    void SetOverflowed() { ArIsError = 1; }
-    void Reset()
-    {
-        Num = 0;
-        ArIsError = 0;
-        appMemzero(&Buffer(0), (Max + 7) / 8);
-    }
-};
-
-class FOutBunch : public FBitWriter
-{
-public:
-    BYTE unk_50[0x04];
-    UChannel *Channel;      // 0x54
-    BYTE unk_58[0x08];
-    INT ChIndex;            // 0x60
-    INT ChType;             // 0x64
-    BYTE unk_68[0x08];
-    BYTE bOpen;             // 0x70
-    BYTE bClose;            // 0x71
-    BYTE bReliable;         // 0x72
-    BYTE unk_73;
-
-    FOutBunch(UChannel *InChannel, UBOOL bInClose);
-    void Init(UChannel *InChannel, BYTE bInClose, BYTE bInReliable);
-    FArchive &operator<<(FName &N);
-    FArchive &operator<<(UObject *&Object);
 };
 
 // RVA 0x14a580: FOutBunch::FOutBunch

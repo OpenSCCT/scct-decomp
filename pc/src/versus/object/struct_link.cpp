@@ -4,36 +4,11 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
+#include "property_types.h"
 
 extern "C" int __cdecl memcmp(const void *A, const void *B, unsigned int Count);
 
 enum { CPF_400000 = 0x400000 };     // meaning not known; its properties get a list of their own
-
-class UBoolProperty : public UProperty {
-public:
-    DWORD BitMask;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UObjectProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStructProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UArrayProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 // A fourth kind of property that owns memory; its class is at 0x10cc8958.
 class UnnamedProperty_10cc8958 : public UProperty {
@@ -185,13 +160,13 @@ void UStruct::Link(FArchive &Ar, UBOOL bLinkProperties)
     }
 
     // The properties whose values own memory.
-    UProperty **ConstructorLinkEnd = &ConstructorLink;
+    UProperty **ConstructorLinkEnd = &RefLink;
     for (TFieldIterator<UProperty, CLASS_IsAUProperty> ItC(this); ItC; ++ItC) {
         if (ItC->IsA(UObjectProperty::StaticClass()) || ItC->IsA(UStructProperty::StaticClass())
             || ItC->IsA(UArrayProperty::StaticClass())
             || ItC->IsA(UnnamedProperty_10cc8958::StaticClass())) {
             *ConstructorLinkEnd = *ItC;
-            ConstructorLinkEnd = &(*ItC)->ConstructorLinkNext;
+            ConstructorLinkEnd = &(*ItC)->NextRef;
         }
     }
     *ConstructorLinkEnd = 0;
@@ -201,7 +176,7 @@ void UStruct::Link(FArchive &Ar, UBOOL bLinkProperties)
     FObjectMap ConditionEnds;
     UProperty **PropertyLinkEnd = &PropertyLink;
     UProperty **ConfigLinkEnd = &ConfigLink;
-    UProperty **unk_64End = &unk_64;
+    UProperty **unk_64End = &ConstructorLink;
     for (TFieldIterator<UProperty, CLASS_IsAUProperty> It(this); It; ++It) {
         UProperty *Property = *It;
         if (Property->PropertyFlags & CPF_Net) {
@@ -221,7 +196,7 @@ void UStruct::Link(FArchive &Ar, UBOOL bLinkProperties)
         }
         if (Property->PropertyFlags & CPF_400000) {
             *unk_64End = Property;
-            unk_64End = &Property->unk_48;
+            unk_64End = &Property->ConstructorLinkNext;
         }
         if (Property->PropertyFlags & CPF_Config) {
             *ConfigLinkEnd = Property;
@@ -241,6 +216,6 @@ void Escape(void *);
 void Driver_StructLink()
 {
     Escape(&GMalloc);
-    Escape(new UStruct);
+    Escape(::new UStruct);
     Escape(new FArray[2]);        // keeps the calling convention of the destructor
 }

@@ -2,6 +2,7 @@
 //
 // The strings the function builds and the settings it reads show what it does. The names of its
 // helpers and locals are invented.
+
 #include "../core/array_storage.h"
 #include "../core/guid_text.h"
 #include "../core/archive.h"
@@ -12,6 +13,7 @@
 #include "../core/array_remove.h"
 #include "../core/string_free.h"
 #include "../core/string_empty.h"
+#include "system_object.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -43,19 +45,6 @@ inline TCHAR *appStrncpy(TCHAR *Dest, const TCHAR *Source, INT MaxLen)
 
 template<class T> inline TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
-class FOutputDevice;
-
-// The part of the engine's settings that says where packages live.
-struct FPlatformInfo_46cc {
-    INT unk_0[16];
-    FString CachePath;
-    FString CacheExt;
-    INT unk_58;
-    TArray<FString> Paths;
-    INT Platform;           // guess: which console's packages are wanted
-};
-extern FPlatformInfo_46cc *GPlatformInfo;
-
 inline UBOOL FileExists(const TCHAR *Filename)
 {
     return GFileManager->FileSize(Filename) >= 0;
@@ -80,7 +69,7 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
         return 0;
 
     TCHAR PlatformName[10];
-    switch (GPlatformInfo->Platform) {
+    switch (GSys->Platform) {
     case 1:
         appStrcpy(PlatformName, L"PSX2");
         break;
@@ -116,7 +105,7 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
     // First the names as they are and with the extensions of the paths, translated or not.
     for (j = 0; j < (UserPath[0] != 0) + 1; j++) {
         NumCaches = Guid != 0;
-        for (INT i = j; i < GPlatformInfo->Paths.Num() + NumCaches; i++) {
+        for (INT i = j; i < GSys->Paths.Num() + NumCaches; i++) {
             for (INT k = 0; k < bInternational + 1; k++) {
                 Path[0] = 0;
                 if (j) {
@@ -125,8 +114,8 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
                     appStrcat(Path, L"\\");
                 }
                 const TCHAR *Ext;
-                if (i < GPlatformInfo->Paths.Num()) {
-                    appStrcat(Path, *GPlatformInfo->Paths(i));
+                if (i < GSys->Paths.Num()) {
+                    appStrcat(Path, *GSys->Paths(i));
                     TCHAR *Star = appStrstr(Path, L"*");
                     if (Star)
                         *Star++ = 0;
@@ -147,9 +136,9 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
                     appStrcpy(Path, Out);
                     appStrcat(Out, Name);
                 } else {
-                    appStrcat(Path, *GPlatformInfo->CachePath);
+                    appStrcat(Path, *GSys->CachePath);
                     appStrcat(Path, L"\\");
-                    Ext = *GPlatformInfo->CacheExt;
+                    Ext = *GSys->CacheExt;
                     appStrcpy(Out, Path);
                     appStrcat(Out, Guid->String(GuidText));
                 }
@@ -164,7 +153,7 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
                     bFound = FileExists(Out);
                 }
                 if (bFound) {
-                    if (i == GPlatformInfo->Paths.Num())
+                    if (i == GSys->Paths.Num())
                         TouchFile(Out);
                     return 1;
                 }
@@ -175,7 +164,7 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
     // Then the files that are really there, whatever the case of their names.
     for (j = 0; j < (UserPath[0] != 0) + 1; j++) {
         NumCaches = Guid != 0;
-        for (INT i = 0; i < GPlatformInfo->Paths.Num() + NumCaches; i++) {
+        for (INT i = 0; i < GSys->Paths.Num() + NumCaches; i++) {
             Path[0] = 0;
             if (j) {
                 appStrcat(Path, UserPath);
@@ -183,8 +172,8 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
                 appStrcat(Path, L"\\");
             }
             const TCHAR *Ext;
-            if (i < GPlatformInfo->Paths.Num()) {
-                appStrcat(Path, *GPlatformInfo->Paths(i));
+            if (i < GSys->Paths.Num()) {
+                appStrcat(Path, *GSys->Paths(i));
                 TCHAR *Star = appStrstr(Path, L"*");
                 if (Star)
                     *Star++ = 0;
@@ -205,9 +194,9 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
                 appStrcpy(Path, Out);
                 appStrcat(Out, Name);
             } else {
-                appStrcat(Path, *GPlatformInfo->CachePath);
+                appStrcat(Path, *GSys->CachePath);
                 appStrcat(Path, L"\\");
-                Ext = *GPlatformInfo->CacheExt;
+                Ext = *GSys->CacheExt;
                 appStrcpy(Out, Path);
                 appStrcat(Out, Guid->String(GuidText));
             }
@@ -235,7 +224,7 @@ UBOOL appFindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
                 }
             }
             if (bFound) {
-                if (i == GPlatformInfo->Paths.Num())
+                if (i == GSys->Paths.Num())
                     TouchFile(Out);
                 return 1;
             }
@@ -250,4 +239,50 @@ UBOOL Driver_FindPackageFile(const TCHAR *In, const FGuid *Guid, TCHAR *Out)
     if (appFindPackageFile(In, 0, Out))
         return 1;
     return appFindPackageFile(Out, Guid, Out + 1);
+}
+
+// The linker gave the assignment its convention: the target in eax and the source in edi. noinline
+// stands for the callers this link does not have. Frozen: the unit of
+// object/package.cpp depends on this file.
+
+// The link reads the functions below as context. Other sources record them.
+
+inline void *operator new(unsigned int Size, FArray &Array)
+{
+    INT Index = Array.Add(1, Size);
+    return static_cast<BYTE *>(Array.Data) + Index * Size;
+}
+
+void __cdecl appMemcpy(void *Dest, const void *Source, INT Count);
+
+// FString::FString(const FString &)
+__declspec(noinline) FString::FString(const FString &Other)
+{
+    ArrayMax = ArrayNum = Other.ArrayNum;
+    if (!ArrayMax)
+        Data = 0;
+    else
+        Data = GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"Farray::protectedcstor");
+    if (ArrayNum)
+        appMemcpy(Data, Other.Data, ArrayNum * sizeof(TCHAR));
+}
+
+// TArray<FString>::Empty
+template <> __declspec(noinline) void TArray<FString>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        static_cast<FString *>(Data)[i].~FString();
+    FArray::Empty(sizeof(FString), Slack);
+}
+
+// TArray<FString>::operator=
+template <> __declspec(noinline)
+TArray<FString> &TArray<FString>::operator=(const TArray<FString> &Other)
+{
+    if (this != &Other) {
+        Empty(Other.ArrayNum);
+        for (INT i = 0; i < Other.ArrayNum; i++)
+            new (*this) FString(Other(i));
+    }
+    return *this;
 }

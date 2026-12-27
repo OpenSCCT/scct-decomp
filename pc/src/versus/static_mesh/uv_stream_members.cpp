@@ -18,6 +18,13 @@ struct FStaticMeshUV {
 // Positions and normals (vtable slots 6 and 8: 0xcdac0, 0xcdae0).
 class FStaticMeshVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual void GetStreamData(void *Dest);
     virtual INT GetComponents(FVertexComponent *Components);
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);
 
@@ -27,12 +34,26 @@ public:
 // One colour for each vertex (vtable 0x10c048e4).
 class FStaticMeshColorStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     virtual INT GetComponents(FVertexComponent *Components);
 };
 
 // One set of texture coordinates (vtable 0x10c048cc).
 class FStaticMeshUVStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
     virtual INT GetComponents(FVertexComponent *Components);
     virtual void GetStreamData(void *Dest);
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);

@@ -3,6 +3,7 @@
 // Link context: these bodies give the calls their register conventions. Each one is recorded in a
 // unit of its own at the RVA given above it.
 #include "beam_emitter_types.h"
+#include "../script/frame.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 inline FLOAT appFrand() { return rand() * (1.0f / 32767.0f); }
@@ -16,11 +17,6 @@ __declspec(noinline) FVector FRangeVector::GetRand() const
     return FVector(X.Max + (X.Min - X.Max) * RandomX, Y.Max + (Y.Min - Y.Max) * RandomY,
                    Z.Max + (Z.Min - Z.Max) * RandomZ);
 }
-
-struct FStateFrame {
-    BYTE unk_0[0x1c];
-    unsigned __int64 ProbeMask;
-};
 
 class AActor : public UObject {
 public:

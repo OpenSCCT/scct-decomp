@@ -3,12 +3,7 @@
 // Not a unit: the function's own record is versus-vd-edc40. The driver's callers need its body in
 // the link, so that they pass its arguments in the registers retail uses.
 #include "../windrv/viewport.h"
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x104 - 0x28];
-    void (*ClassConstructor)(void *);
-};
+#include "uclass.h"
 
 // ConstructObject: a new object of the class, constructed in place.
 __declspec(noinline) UObject *ConstructObject(UClass *Class, UObject *Outer, FName Name,

@@ -11,91 +11,31 @@
 #include "../script/core_expr_token.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "actor.h"
+#include "actor_owned.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 typedef unsigned short WORD;
 
 #define NULL 0
-#define RESULT_DECL void *const Result
 #define MAX_SIMPLE_RETURN_VALUE_SIZE 32
 
 class __single_inheritance UObject;
-class UClass;
-class UStruct;
 class UProperty;
 class ULevel;
-class AActor;
-struct FFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-
-extern Native GNatives[];       // 0x10c819d8
-
-struct FFrame {
-    void *VfTable;
-    UStruct *Node;              // +0x04
-    UObject *Object;            // +0x08
-    BYTE *Code;                 // +0x0c
-
-    __forceinline void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-
-    __forceinline INT ReadWord()
-    {
-        INT Result = *(WORD *)Code;
-        Code += sizeof(WORD);
-        return Result;
-    }
-};
-
-class UStruct : public UObject {
-public:
-    BYTE unk_28[0x3c - 0x28];
-    TArray<BYTE> Script;                            // +0x3c
-};
-
-class UClass : public UStruct {
-public:
-    BYTE unk_48[0x10c - 0x48];
-    DWORD ParentDivisor;                            // +0x10c
-    DWORD ClassProduct;                             // +0x110
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     if (!SomeBase || Class == SomeBase)
         return 1;
-    return Class->ClassProduct % SomeBase->ParentDivisor == 0;
+    return Class->PrimeProduct % SomeBase->Prime == 0;
 }
 
 class ULevel : public UObject {
 public:
     BYTE unk_28[0x2c - 0x28];
     TArray<AActor *> Actors;                        // +0x2c
-};
-
-class AActor : public UObject {
-public:
-    static UClass PrivateStaticClass;               // 0x10cc52a8
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    BYTE unk_28[0x104 - 0x28];
-    AActor *Owner;                                  // +0x104
-    BYTE unk_108[0x1a4 - 0x108];
-    ULevel *XLevel;                                 // +0x1a4
-
-    UBOOL IsOwnedBy(const AActor *SomeOwner) const
-    {
-        for (const AActor *Actor = this; Actor; Actor = Actor->Owner) {
-            if (Actor == SomeOwner)
-                return 1;
-        }
-        return 0;
-    }
-
-    void execChildActors(FFrame &Stack, RESULT_DECL);
 };
 
 #define P_GET_OBJECT(cls, var) \

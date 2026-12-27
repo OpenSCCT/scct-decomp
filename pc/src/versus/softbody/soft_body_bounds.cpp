@@ -3,6 +3,7 @@
 #include "../object/object_unmerged.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
+#include "soft_body_records.h"
 
 template<class T> inline T Min(const T A, const T B) { return A <= B ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return A >= B ? A : B; }
@@ -133,22 +134,6 @@ public:
     DWORD bCollideActors : 1;
 };
 
-// One mass point of the body.
-struct FESBParticle {
-    DWORD Flags;
-    FVector Location;
-    FVector OldLocation;
-    BYTE unk_1c[0x48 - 0x1c];
-};
-
-// An actor hung on the body.
-struct FSBAttachment {
-    AActor *Actor;
-    INT Hook;
-    INT TargetX;
-    INT TargetZ;
-};
-
 class UESoftBody : public UPrimitive {
 public:
     virtual void VirtualSlot30();
@@ -187,7 +172,7 @@ void UESoftBody::UpdateBounds()
 
     FMatrix WorldToLocal = Owner->WorldToLocal();
     for (INT i = 0; i < Attachments.Num(); i++) {
-        AActor *Actor = Attachments(i).Actor;
+        AActor *Actor = Attachments(i).AttachedActor;
         FMatrix LocalToWorld;
         Actor->LocalToWorld(LocalToWorld);
         UPrimitive *Primitive = Actor->GetPrimitive();

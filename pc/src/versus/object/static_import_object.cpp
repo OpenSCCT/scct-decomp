@@ -1,4 +1,5 @@
 // static_import_object.cpp -- finds a factory for a file and lets it make an object
+
 #include "../core/array_storage.h"
 #include "../core/name.h"
 #include "../core/feedback_context.h"
@@ -7,15 +8,18 @@
 #include "../core/containers.h"
 #include "../core/array_destroy_plain.h"
 #include "../core/array_add_item.h"
+#include "../core/misc.h"
+#include "../core/core_globals.h"
+#include "../core/name_table.h"
+#include "uclass.h"
+#include "uclass_defaults.h"
+#include "struct_is_child_of.h"
 
 // Retail keeps this one out of line, at 0x147e0.
 extern template class TArray<BYTE>;
-class UClass;
 class ULevel;
 
 // The byte array, whose destructor retail keeps out of line at 0xf250.
-
-class FFileManager;
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
@@ -28,27 +32,6 @@ UBOOL appLoadFileToArray(TArray<BYTE> &Result, const TCHAR *Filename,
                          FFileManager *FileManager = GFileManager);
 const TCHAR *UnnamedStripPath_11ec0(const TCHAR *Str);
 void __stdcall ParseParms(UObject *Object, const TCHAR *Parms);
-
-class UClass : public UObject {
-public:
-    UClass *GetSuperClass() const { return SuperField; }
-    UBOOL IsChildOf(const UClass *Base) const
-    {
-        for (const UClass *Test = this; Test; Test = Test->GetSuperClass())
-            if (Test == Base)
-                return 1;
-        return 0;
-    }
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
-
-    static UClass PrivateStaticClass;
-
-    UClass *SuperField;
-    BYTE unk_2c[0xac - 0x2c];
-    TArray<BYTE> Defaults;          // the default object
-    BYTE unk_b8[0x104 - 0xb8];
-    void (*ClassConstructor)(void *);
-};
 
 inline UBOOL UObject::IsA(UClass *Base) const
 {
@@ -192,3 +175,83 @@ UObject *Driver_59c40(ULevel *Level, UClass *Class, UObject *Outer, FName Name, 
     return StaticImportObject(Level, Class, Outer, Name, Flags, Filename, Context, Factory, Parms,
                               Warn);
 }
+
+// Never a unit of its own. The bodies are those of versus-vd-121c0, versus-outputdevice-logf-text,
+// versus-array-add and versus-array-remove. The link needs them to see which registers they take and that the array
+// functions keep no pointer to the array.
+
+// The link reads the functions below as context. Other sources record them.
+
+typedef char *va_list;
+#define va_start(List, Last) (List = (va_list)&Last + sizeof(Last))
+
+extern "C" __declspec(dllimport) int __cdecl _vsnwprintf(TCHAR *Buffer, unsigned int Count,
+                                                         const TCHAR *Format, va_list Args);
+const TCHAR *appStrfind(const TCHAR *Text, const TCHAR *Find);
+
+// ParseParam (0x121c0)
+__declspec(noinline) UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param)
+{
+    const TCHAR *Start = Stream;
+    if (*Stream) {
+        while ((Start = appStrfind(Start + 1, Param)) != 0) {
+            if (Start > Stream && (Start[-1] == '-' || Start[-1] == '/'))
+                return 1;
+        }
+    }
+    return 0;
+}
+
+// FOutputDevice::Logf (0x118d0)
+__declspec(noinline) void FOutputDevice::Logf(const TCHAR *Format, ...)
+{
+    if (!FName::Initialized || !(FName::Names(NAME_Log)->Flags & RF_Suppress)) {
+        TCHAR *Buffer = (TCHAR *)GMalloc->Malloc(0x10000, L"new");
+        va_list Args;
+        va_start(Args, Format);
+        _vsnwprintf(Buffer, 0x8000, Format, Args);
+        Serialize(Buffer, NAME_Log);
+        GMalloc->Free(Buffer);
+    }
+    if (!ParseParam(GCmdLine, L"NOFLUSH"))
+        Flush();
+}
+
+// FArray::Add (0x44e0)
+__declspec(noinline) INT FArray::Add(INT Count, INT ElementSize)
+{
+    INT Index = ArrayNum;
+    if ((ArrayNum += Count) > ArrayMax) {
+        ArrayMax = ArrayNum + 3 * ArrayNum / 8 + 32;
+        if (!Data)
+            Data = GMalloc->Malloc(ArrayMax * ElementSize, L"FArray::Add");
+        else
+            Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+    }
+    return Index;
+}
+
+// FArray::Remove (0x119c0)
+__declspec(noinline) void FArray::Remove(INT Index, INT Count, INT ElementSize)
+{
+    if (Count) {
+        memmove((BYTE *)Data + Index * ElementSize, (BYTE *)Data + (Index + Count) * ElementSize,
+                (ArrayNum - Index - Count) * ElementSize);
+        ArrayNum -= Count;
+        if ((3 * ArrayNum < 2 * ArrayMax || (ArrayMax - ArrayNum) * ElementSize >= 16384)
+            && (ArrayMax - ArrayNum > 64 || ArrayNum == 0)) {
+            ArrayMax = ArrayNum;
+            if (!ArrayNum) {
+                GMalloc->Free(Data);
+                Data = 0;
+            } else {
+                Data = GMalloc->Realloc(Data, ArrayMax * ElementSize, L"FArray");
+            }
+        }
+    }
+}
+
+// Retail also calls both from objects built without link-time code generation, which holds them to
+// the ordinary member convention. Taking their addresses has the same effect here.
+INT (FArray::*GStaticImportAdd)(INT, INT) = &FArray::Add;
+void (FArray::*GStaticImportRemove)(INT, INT, INT) = &FArray::Remove;

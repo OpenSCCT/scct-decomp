@@ -14,8 +14,8 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../script/frame.h"
 
 template<class T> inline void Exchange(T &A, T &B)
 {
@@ -34,10 +34,6 @@ struct FCheckResult;
 
 // The frame of an object that runs state code. The mask sits on a four-byte boundary.
 #pragma pack(push, 4)
-struct FStateFrame {
-    BYTE  unk_00[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const

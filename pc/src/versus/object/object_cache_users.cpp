@@ -4,19 +4,14 @@
 // arrays are, so the destructors keep their ordinary convention.
 #include "../core/containers.h"
 
-class FInlineString {
-public:
-    ~FInlineString();
-};
-
 // Scaffolding for the link, not part of any unit.
 void DestroyTexts(FArray *Array, TArray<unsigned short> *Characters, TArray<FString> *Texts,
-                  FInlineString *Text)
+                  FString *Text)
 {
     Array->~FArray();
     Characters->~TArray();
     Texts->~TArray();
-    Text->~FInlineString();
+    Text->~FString();
 }
 void (*GObjectCacheDestroyTexts)(FArray *, TArray<unsigned short> *, TArray<FString> *,
-                                 FInlineString *) = &DestroyTexts;
+                                 FString *) = &DestroyTexts;

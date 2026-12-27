@@ -1,40 +1,23 @@
-// Work item 0336: RVA 0x10ea50, LTCG (this in ESI, ret 8).
-// Appends a length-prefixed byte string into a 512-byte buffer and returns
-// the space left. Class and member names are neutral: no symbols identify it.
-#include "../build.h"
-#include "../../unreal_types.h"
+// net_connection_append_string.cpp -- voice data that waits for the next packet of a connection
+#include "net_connection.h"
 
+void appMemcpy(void *Dest, const void *Src, INT Count);
 
-void appMemcpy(void *Dest, const void *Src, INT Count); // FUN_109040a0
-
-class UnnamedClass_10ea50
+// UNetConnection::SendVoice queues voice data with its length in front. Returns the room left.
+INT UNetConnection::SendVoice(const void *Data, INT Count)
 {
-public:
-    BYTE unk_0[0x1cc];
-    FLOAT BytesWritten;          // 0x1cc
-    BYTE unk_1d0[0x47bc - 0x1d0];
-    INT BufferCount;             // 0x47bc
-    BYTE Buffer[0x200];          // 0x47c0
-
-    INT Remaining() { return 0x200 - BufferCount; }
-    INT AppendString(const void *Src, INT Len);
-};
-
-INT UnnamedClass_10ea50::AppendString(const void *Src, INT Len)
-{
-    if (Len <= 255 && Remaining() >= Len + 1)
-    {
-        BYTE *Dest = &Buffer[BufferCount];
-        *Dest = (BYTE)Len;
-        appMemcpy(Dest + 1, Src, Len);
-        BufferCount += Len + 1;
-        BytesWritten += Len;
+    if (Count <= 255 && MAX_VOICE_DATA - VoiceCount >= Count + 1) {
+        BYTE *Dest = &VoiceData[VoiceCount];
+        *Dest = (BYTE)Count;
+        appMemcpy(Dest + 1, Data, Count);
+        VoiceCount += Count + 1;
+        OutVoiceRate += Count;
     }
-    return Remaining();
+    return MAX_VOICE_DATA - VoiceCount;
 }
 
 // Scaffolding for the link, not part of the unit.
-INT Driver_10ea50(UnnamedClass_10ea50 *Obj, const void *Src, INT Len)
+INT Driver_SendVoice(UNetConnection *Connection, const void *Data, INT Count)
 {
-    return Obj->AppendString(Src, Len);
+    return Connection->SendVoice(Data, Count);
 }

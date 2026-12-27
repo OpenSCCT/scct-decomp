@@ -16,6 +16,7 @@
 #include "../core/containers.h"
 #include "../core/array_add_item_grow.h"
 #include "soft_body_records.h"
+#include "../actor/actor.h"
 
 #define SMALL_NUMBER 1.e-8f
 
@@ -70,15 +71,6 @@ struct FESBRecord28    // 28 bytes
     INT A;
     FVector B;
     FVector C;
-};
-
-class AActor
-{
-public:
-    FMatrix WorldToLocal() const;                       // retail 0x9e3b0 (this in EAX)
-    char unk_0[0x70];
-    FLOAT Coeffs[16];
-    FVector DrawScale3D;                                // 0xb0
 };
 
 class UESBPatch
@@ -173,13 +165,13 @@ __declspec(noinline) FMatrix AActor::WorldToLocal() const
     FLOAT *Out;
     INT i;
     Out = &S.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = A->Coeffs[i] / A->DrawScale3D.X;
+    for (i = 0; i < 16; i++) Out[i] = ((FLOAT *)A)[i] / A->DrawScale3D.X;
     Out = &T.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = A->Coeffs[i] / A->DrawScale3D.Y;
+    for (i = 0; i < 16; i++) Out[i] = ((FLOAT *)A)[i] / A->DrawScale3D.Y;
     Out = &R.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = A->Coeffs[i] / A->DrawScale3D.Z;
+    for (i = 0; i < 16; i++) Out[i] = ((FLOAT *)A)[i] / A->DrawScale3D.Z;
     Out = &P.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = -A->Coeffs[i];
+    for (i = 0; i < 16; i++) Out[i] = -((FLOAT *)A)[i];
     return T * R * S * P;
 }
 // Stand-in body for FMatrix::operator* (retail 0x7b110), for the same reason.

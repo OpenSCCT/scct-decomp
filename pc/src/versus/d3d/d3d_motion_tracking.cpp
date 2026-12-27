@@ -151,17 +151,17 @@ void FD3DRenderInterface::DrawMotionTracking(INT SizeX, INT SizeY)
 
     RenDev->Direct3DDevice8->SetRenderTarget(RenDev->unk_30e1c, RenDev->unk_30e20);
     RenDev->DeferredState.AlphaBlendEnable = 0;
-    if (Viewport->Actor->unk_520 != 0.f) {
+    if (Viewport->Actor->SoundWaveDistanceToCamera != 0.f) {
         RenDev->DeferredState.Textures[0] = RenDev->unk_30e24;
     } else {
         RenDev->DeferredState.Textures[0] = RenDev->GlowTextures[4];
     }
 
-    UBitmapMaterial *Noise = Viewport->Actor->Level->pNoise0Gauss;
+    UBitmapMaterial *Noise = (UBitmapMaterial *)Viewport->Actor->Level->pNoise0Gauss;
     RenDev->DeferredState.Textures[1] = CacheTexture(
         Noise->Get(Viewport->CurrentTime, Viewport)->GetRenderInterface())->Texture;
     RenDev->DeferredState.Textures[2] = CacheTexture(
-        Viewport->Actor->Level->pSoundVisionBackground->Get(
+        ((UBitmapMaterial *)Viewport->Actor->Level->pSoundVisionBackground)->Get(
             Viewport->CurrentTime, Viewport)->GetRenderInterface())->Texture;
 
     RenDev->DeferredState.PixelShader = RenDev->MotionScreenShader;
@@ -234,7 +234,7 @@ void FD3DRenderInterface::DrawMotionTracking(INT SizeX, INT SizeY)
 
     CurrentState->NumVertexStreams = 1;
 
-    if (Viewport->Actor->unk_520 != 0.f) {
+    if (Viewport->Actor->SoundWaveDistanceToCamera != 0.f) {
         RenDev->Direct3DDevice8->SetRenderTarget(RenDev->unk_30e1c, RenDev->unk_30e20);
         RenDev->DeferredState.ZFunc = 4;
         RenDev->DeferredState.ZWriteEnable = 0;
@@ -242,7 +242,7 @@ void FD3DRenderInterface::DrawMotionTracking(INT SizeX, INT SizeY)
         RenDev->DeferredState.Commit();
         RenDev->Direct3DDevice8->SetPixelShaderConstant(0, Constants, 6);
         Vertices[0].Z = Vertices[1].Z = Vertices[2].Z = Vertices[3].Z =
-            (1.f - GNearClippingPlane / Viewport->Actor->unk_520) *
+            (1.f - GNearClippingPlane / Viewport->Actor->SoundWaveDistanceToCamera) *
             (GFarClippingPlane / (GFarClippingPlane - GNearClippingPlane));
         Vertices[0].RHW = Vertices[1].RHW = Vertices[2].RHW = Vertices[3].RHW = 1.f;
         RenDev->Direct3DDevice8->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, Vertices,

@@ -12,7 +12,7 @@ public:
     INT Stride;                        // +0x0c
 
     FCompositeVertexStream(FProjectorRenderBatch *InInfo);
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetStride();
     virtual INT GetSize();
@@ -30,7 +30,7 @@ public:
     INT Size;                          // +0x08
 
     FCompositeIndexBuffer(FProjectorRenderBatch *InInfo);
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetSize();
     virtual void GetContents(void *Data);

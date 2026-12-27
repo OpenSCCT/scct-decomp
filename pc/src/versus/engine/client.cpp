@@ -12,6 +12,8 @@
 #include "../core/archive.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../actor/controller.h"
+#include "../object/uclass.h"
 
 extern "C" __declspec(dllimport) double __cdecl atof(const char *);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
@@ -32,21 +34,13 @@ enum EPropertyFlags
 };
 
 class FOutputDevice;
-class UClass;
 class UViewport;
-class APlayerController;
 
 FArchive &operator<<(FArchive &Ar, TArray<UViewport *> &A);
 
-class UClass : public UObject
-{
-public:
-    UClass *SuperField; // +0x28
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return SomeBase == 0;
@@ -68,12 +62,6 @@ struct APlayerController_eventClientMessage_Parms
 {
     FString S;
     FName Type;
-};
-
-class APlayerController : public UObject
-{
-public:
-    void eventClientMessage(const FString &S, FName Type = NAME_None);
 };
 
 class UViewport : public UObject

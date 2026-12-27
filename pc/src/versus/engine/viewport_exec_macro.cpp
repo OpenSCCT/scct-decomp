@@ -11,6 +11,7 @@
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../actor/actor.h"
 
 // UTextBuffer: UObject (0x2c) + FOutputDevice (0x2c) + Pos/Top + Text (0x34).
 class UTextBuffer : public UObject
@@ -33,7 +34,6 @@ public:
 class UClass;
 class ULevel;
 class FFeedbackContext;
-class AActor { public: BYTE unk_0[0x1a4]; ULevel* XLevel; };
 
 
 class UFactory;

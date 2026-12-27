@@ -3,6 +3,7 @@
 #include "../classes/object_globals.h"
 #include "../core/output_device.h"
 #include "object.h"
+#include "package.h"
 
 // Names the engine registers in a fixed order.
 
@@ -33,20 +34,6 @@ inline void UObject::AddToRoot() { ((TObjectList<UObject *> &)GObjRoot).AddItem(
 
 class UClass;
 
-class UPackage : public UObject {
-public:
-    BYTE unk_28[8];
-    void *DllHandle;
-
-    static UClass PrivateStaticClass;
-
-    UPackage();
-    void *operator new(unsigned int, UObject *InOuter, FName InName)
-    {
-        return StaticAllocateObject(&PrivateStaticClass, InOuter, InName, 0, 0, GError, 0, 0);
-    }
-};
-
 // UObject::StaticInit
 __declspec(noinline) void UObject::StaticInit()
 {
@@ -57,8 +44,8 @@ __declspec(noinline) void UObject::StaticInit()
         GObjHash[i] = 0;
     GObjInitialized = 1;
     ProcessRegistrants();
-    GObjTransientPkg = new(0, NAME_Transient) UPackage;
-    GObjTransientPkg->AddToRoot();
+    UObject::GObjTransientPkg = new(0, NAME_Transient) UPackage;
+    UObject::GObjTransientPkg->AddToRoot();
 }
 
 // Scaffolding for the link, not part of the unit.

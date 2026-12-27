@@ -1,4 +1,4 @@
-// uniaudio_voice.cpp -- the UNIAudio subsystem's list of voice chatters
+// uniaudio_voice.cpp -- voice chat in the UNIAudio subsystem and its device
 #include "uniaudio_subsystem.h"
 #include "ds_audio_voice.h"
 
@@ -26,6 +26,42 @@ inline void APlayerController::eventServerChangeVoiceChatter(APlayerController *
     Parms.Player = Player;
     Parms.bEnabled = bEnabled;
     ProcessEvent(FindFunctionChecked(NAME_ServerChangeVoiceChatter, 0), &Parms, 0);
+}
+
+// UUNIAudioSubsystem::OpenOwnVoice
+void UUNIAudioSubsystem::SetVoiceLoopBack(UBOOL bOpen)
+{
+    Device.OpenOwnVoice(bOpen);
+}
+
+// UUNIAudioSubsystem::SetVoiceChatVolume
+void UUNIAudioSubsystem::SetVoiceChatVolume(FLOAT Volume)
+{
+    Device.SetVoiceVolume(Volume);
+}
+
+// UUNIAudioSubsystem::ChangeVoiceChatter
+void UUNIAudioSubsystem::ChangeVoiceChatter(BYTE Id, UBOOL bAdd)
+{
+    Device.ChangeVoiceChatter(Id, bAdd);
+}
+
+// UUNIAudioSubsystem::EnterVoiceChat
+void UUNIAudioSubsystem::EnterVoiceChat()
+{
+    Device.EnterVoiceChat(Viewport);
+}
+
+// UUNIAudioSubsystem::LeaveVoiceChat
+void UUNIAudioSubsystem::LeaveVoiceChat()
+{
+    Device.LeaveVoiceChat();
+}
+
+// UUNIAudioSubsystem::MuteVoiceChatter
+void UUNIAudioSubsystem::MuteVoiceChatter(BYTE Id, UBOOL bMute)
+{
+    Device.MuteVoiceChatter(Id, bMute);
 }
 
 // FSoundDevice::ChangeVoiceChatter
@@ -67,6 +103,18 @@ void FSoundDevice::EnterVoiceChat(UViewport *Viewport)
     }
 }
 
+// FSoundDevice::MuteVoiceChatter
+void FSoundDevice::MuteVoiceChatter(BYTE Id, UBOOL bMute)
+{
+    for (INT i = 0; i < Chatters.Num(); i++) {
+        if (Chatters(i).ChatterId == Id) {
+            Chatters(i).bWanted = bMute;
+            break;
+        }
+    }
+    UpdateVoiceChannels();
+}
+
 // FSoundDevice::UpdateVoiceChannels
 void FSoundDevice::UpdateVoiceChannels()
 {
@@ -83,43 +131,7 @@ void FSoundDevice::UpdateVoiceChannels()
     }
 }
 
-// FSoundDevice::MuteVoiceChatter
-void FSoundDevice::MuteVoiceChatter(BYTE Id, UBOOL bMute)
-{
-    for (INT i = 0; i < Chatters.Num(); i++) {
-        if (Chatters(i).ChatterId == Id) {
-            Chatters(i).bWanted = bMute;
-            break;
-        }
-    }
-    UpdateVoiceChannels();
-}
-
-// UUNIAudioSubsystem::ChangeVoiceChatter
-void UUNIAudioSubsystem::ChangeVoiceChatter(BYTE Id, UBOOL bAdd)
-{
-    Device.ChangeVoiceChatter(Id, bAdd);
-}
-
-// UUNIAudioSubsystem::EnterVoiceChat
-void UUNIAudioSubsystem::EnterVoiceChat()
-{
-    Device.EnterVoiceChat(Viewport);
-}
-
-// UUNIAudioSubsystem::MuteVoiceChatter
-void UUNIAudioSubsystem::MuteVoiceChatter(BYTE Id, UBOOL bMute)
-{
-    Device.MuteVoiceChatter(Id, bMute);
-}
-
-// UUNIAudioSubsystem::OpenOwnVoice
-void UUNIAudioSubsystem::SetVoiceLoopBack(UBOOL bOpen)
-{
-    Device.OpenOwnVoice(bOpen);
-}
-
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(FMalloc **Allocator);
 void Driver_Voice(UUNIAudioSubsystem *Audio, BYTE Id, UBOOL bOn)
 {
@@ -132,4 +144,11 @@ void Driver_Voice(UUNIAudioSubsystem *Audio, BYTE Id, UBOOL bOn)
     Audio->UUNIAudioSubsystem::EnterVoiceChat();
     Audio->UUNIAudioSubsystem::MuteVoiceChatter(Id, !bOn);
     Audio->UUNIAudioSubsystem::SetVoiceLoopBack(!bOn);
+}
+
+void Driver_VoiceForward(UUNIAudioSubsystem *Audio, FLOAT Volume)
+{
+    Audio->UUNIAudioSubsystem::LeaveVoiceChat();
+    Audio->UUNIAudioSubsystem::SetVoiceChatVolume(Volume);
+    Audio->UUNIAudioSubsystem::LeaveVoiceChat();
 }

@@ -7,6 +7,7 @@
 #include "name.h"
 #include "archive.h"
 #include "containers.h"
+#include "simple_array.h"
 
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR *);
 extern "C" __declspec(dllimport) TCHAR *wcscpy(TCHAR *, const TCHAR *);
@@ -54,13 +55,6 @@ FNameEntry *AllocateNameEntry(const TCHAR *Name, DWORD Index, DWORD Flags, FName
 }
 
 // RVA 0x3b5e0
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    INT Add(INT Count, INT ElementSize);
-    INT AddZeroed(INT ElementSize, INT n);
-};
 
 INT FSArray::Add(INT Count, INT ElementSize)
 {

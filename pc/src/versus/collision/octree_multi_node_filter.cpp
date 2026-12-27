@@ -3,6 +3,7 @@
 #include "../core/containers.h"
 #include "../object/object_unmerged.h"
 #include "octree_bounds.h"
+#include "../actor/actor.h"
 
 static UBOOL __fastcall BoxContainsNode(const FOctreeNodeBounds *Bounds, const FBox *Box)
 {
@@ -16,11 +17,6 @@ static UBOOL __fastcall BoxContainsNode(const FOctreeNodeBounds *Bounds, const F
     return 1;
 }
 
-class AActor : public UObject {
-public:
-    BYTE unk_28[0xc8 - sizeof(UObject)];
-    FBox OctreeBox;
-};
 class FCollisionOctree;
 class FOctreeNode {
 public:

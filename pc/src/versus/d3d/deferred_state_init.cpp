@@ -9,6 +9,7 @@
 // member names follow d3d/deferred_state_commit.cpp; "Init" is this lane's name for the function.
 #include "../build.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 #include "../lib/directx/d3d8_device.h"
 
 typedef unsigned int UINT;
@@ -90,8 +91,8 @@ struct FD3DDeferredState
     HardwareState.Stages[StageIndex].Member = Value;
 
 #define INIT_TRANSFORM(Index, State) \
-    RenDev->Direct3DDevice8->SetTransform(State, (D3DMATRIX *)&FMatrix::Identity); \
-    appMemcpy(&HardwareState.Matrices[Index], &FMatrix::Identity, sizeof(D3DMATRIX));
+    RenDev->Direct3DDevice8->SetTransform(State, (D3DMATRIX *)&GIdentityMatrix); \
+    appMemcpy(&HardwareState.Matrices[Index], &GIdentityMatrix, sizeof(D3DMATRIX));
 
 // FD3DDeferredState::Init
 void FD3DDeferredState::Init(UD3DRenderDevice *InRenDev)

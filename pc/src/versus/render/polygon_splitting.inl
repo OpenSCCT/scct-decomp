@@ -4,13 +4,14 @@
 // This FPoly is the slim SCCT layout: no texture vectors, 16 vertices,
 // a word vertex count at +0xE0, total size 0xE4.
 
+#include "../math/core_math.h"
+
 #include "../build.h"
 #include "../collision/level_trace_vector.h"
 #include "../math/plane.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-inline FLOAT FVector::Size() const { return (FLOAT)sqrt(SizeSquared()); }
 
 #define THRESH_SPLIT_POLY_WITH_PLANE 0.25f
 
@@ -151,7 +152,7 @@ INT FPoly::Split(const FVector &Normal, const FVector &Base, INT NoOverflow)
     if (NoOverflow && NumVertices >= VERTEX_THRESHOLD)
     {
         // Don't split it, just reject it.
-        if (SplitWithPlaneFast(FPlane(Base, Normal), 0, 0) == SP_Back)
+        if (SplitWithPlaneFast(FPlane(Normal, Base | Normal), 0, 0) == SP_Back)
             return 0;
         else
             return NumVertices;
@@ -162,7 +163,7 @@ INT FPoly::Split(const FVector &Normal, const FVector &Base, INT NoOverflow)
         FPoly Front, Back;
         Front.Init();
         Back.Init();
-        switch (SplitWithPlaneFast(FPlane(Base, Normal), &Front, &Back))
+        switch (SplitWithPlaneFast(FPlane(Normal, Base | Normal), &Front, &Back))
         {
             case SP_Back:
                 return 0;

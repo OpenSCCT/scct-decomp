@@ -9,6 +9,7 @@
 #include "../core/memory_allocator.h"
 #include "../math/fast_math_tables.h"
 #include "../math/core_math.h"
+#include "light_maps.h"
 
 extern "C" __declspec(dllimport) double __cdecl floor(double);
 extern "C" double __cdecl sin(double);
@@ -102,25 +103,6 @@ struct FBspSurf {
     FPlane Plane;
     INT    unk_10;
     DWORD  PolyFlags;
-};
-
-// The samples of a light map one light reaches: a bit for each.
-struct FLightBitmap {
-    AActor *LightActor;
-    BYTE    unk_4[0x18 - 0x4];
-    INT     MinX, MinY, MaxX, MaxY;
-    INT     SizeX, SizeY;
-    INT     Stride;                 // bytes in one row
-};
-
-// The light falling on one surface. Its samples lie on a plane through Base.
-class FLightMap {
-public:
-    BYTE    unk_0[0x1c];
-    INT     SizeX, SizeY;
-    BYTE    unk_24[0x68 - 0x24];
-    FVector Base;
-    FVector StepX, StepY;
 };
 
 // The square root of Value from a table. The original is this assembly. Retail also keeps a copy

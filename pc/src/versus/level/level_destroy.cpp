@@ -1,7 +1,6 @@
-// ULevel::Destroy (Versus RVA 0xf6390, ULevel vtable slot 9), UnLevel.cpp.
-// The object was built with VC7.0 /GL and linked with /LTCG: the projector
-// detach helper (retail 0xc9830) takes its render info in EBX and a flag in EAX.
-// Member names other than Unreal's own are neutral (Field_<offset>).
+// level_destroy.cpp -- ULevel::Destroy
+// ULevel::Destroy, UnLevel.cpp.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -35,8 +34,8 @@ class FOctreeNode {
 public:
     TArray<void *> Items;
     FOctreeNode *Children;
-    void RemoveAllActors(void *Tree);   // 0x118440
-    ~FOctreeNode();                     // 0x1183c0
+    void RemoveAllActors(void *Tree);
+    ~FOctreeNode();
 };
 class FCollisionOctree {
 public:
@@ -57,12 +56,12 @@ public:
     virtual ~FLevelHelper_EC();
 };
 
-// Global cleared by retail 0x112e60 (a stack-this member after LTCG).
-struct FGlobal_CA7068;
-extern FGlobal_CA7068 GGlobal_CA7068;
+// Global cleared by retail 0x112e60.
+struct FCoronaRenderer;
+extern FCoronaRenderer GCoronaRenderer;
 // FAKEMATCH: the original is an ordinary member function; the link passes its
 // object on the stack, which __stdcall imitates here.
-void __stdcall ClearGlobal_112e60(FGlobal_CA7068 *G);
+void __stdcall ResetCoronaRenderer(FCoronaRenderer *G);
 
 void __stdcall DetachProjector(FProjectorRenderInfo *Info, ULevel *Level, UBOOL bClear, UBOOL bStatic);
 
@@ -95,7 +94,7 @@ void ULevel::Destroy()
         DynamicProjectors(i)->RemoveReference();
         DetachProjector(DynamicProjectors(i), this, 1, 0);
     }
-    ClearGlobal_112e60(&GGlobal_CA7068);
+    ResetCoronaRenderer(&GCoronaRenderer);
     if (Field_EC) {
         delete Field_EC;
         Field_EC = 0;
@@ -103,9 +102,7 @@ void ULevel::Destroy()
     ULevelBase::Destroy();
 }
 
-// Scaffolding for the LTCG link, not part of the unit: a reduced stand-in for
-// the projector detach helper (retail 0xc9830, UnProjector.cpp) so the linker
-// gives it its register convention (render info in EBX, bClear in EAX).
+// Scaffolding for the link, not part of the units.
 void RemoveItem(void *Array, INT Index, INT Count, INT ElementSize);
 class FProjectorPrimitive { public: FProjectorRenderInfo *Info; ~FProjectorPrimitive(); };
 void RemoveFromSet(void *Set, FProjectorRenderInfo **Key);

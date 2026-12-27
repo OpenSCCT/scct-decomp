@@ -4,16 +4,11 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/containers.h"
+#include "../actor/info.h"
+#include "../net/channels.h"
+#include "../net/net_driver.h"
 
-class UNetConnection;
 class APlayerController;
-
-class UActorChannel
-{
-public:
-    BYTE unk_00[0x7d];
-    BYTE bDirty;                    // +0x7d (inferred name: dirty flag set by ServerTickClients)
-};
 
 // Inferred struct name: 4-slot inline connection/channel cache on AActor.
 struct FActorChannelEntry
@@ -22,63 +17,17 @@ struct FActorChannelEntry
     UActorChannel *Channel;         // +0x04
 };
 
-class AActor
+inline UActorChannel *AActor::FindChannel(UNetConnection *Conn)
 {
-public:
-    BYTE unk_00[0x10c];
-    FActorChannelEntry Channels[4]; // +0x10c
-    BYTE unk_12c[0x2e8 - 0x12c];
-    DWORD bFlag2E8 : 1;             // +0x2e8 bit 0 (neutral name; cleared in AActor ctor)
-    DWORD unk_2e8_bits : 31;
-    DWORD unk_2ec_bits0 : 2;
-    DWORD bNetDirty : 1;            // +0x2ec bit 2
-    DWORD unk_2ec_bits3 : 29;
-
-    inline UActorChannel *FindChannel(UNetConnection *Conn)
-    {
-        if (bFlag2E8)
-            return 0;
-        for (INT i = 0; i < 4; i++)
-        {
-            if (Channels[i].Connection == Conn)
-                return Channels[i].Channel;
-        }
+    if (bMustInitNetChannels)
         return 0;
+    for (INT i = 0; i < 4; i++)
+    {
+        if (ActorNetChannels[i].ActorConnection == Conn)
+            return ActorNetChannels[i].NetChannel;
     }
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    BYTE unk_2f0[0x3d4 - 0x2f0];
-    FLOAT PauseDelay;               // +0x3d4
-    BYTE unk_3d8[0x410 - 0x3d8];
-    void *Pauser;                   // +0x410
-};
-
-enum EConnectionState
-{
-    USOCK_Invalid = 0,
-    USOCK_Closed  = 1,
-    USOCK_Pending = 2,
-    USOCK_Open    = 3,
-};
-
-class UNetConnection
-{
-public:
-    BYTE unk_00[0x30];
-    APlayerController *Actor;       // +0x30
-    BYTE unk_34[0x6c - 0x34];
-    EConnectionState State;         // +0x6c
-};
-
-class UNetDriver
-{
-public:
-    BYTE unk_00[0x2c];
-    TArray<UNetConnection *> ClientConnections; // +0x2c
-};
+    return 0;
+}
 
 class UEngine
 {
@@ -137,7 +86,7 @@ void ULevel::ServerTickClients(FLOAT DeltaSeconds)
                 {
                     UActorChannel *Ch = Actor->FindChannel(Conn);
                     if (Ch)
-                        Ch->bDirty = 1;
+                        Ch->bActorDirty = 1;
                 }
             }
             Actor->bNetDirty = 0;

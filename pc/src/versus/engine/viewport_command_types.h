@@ -11,8 +11,7 @@
 #include "../core/exec.h"
 #include "../core/name.h"
 #include "../core/containers.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
 
 extern "C" {
 __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
@@ -37,6 +36,11 @@ template <class T> inline T Min(const T A, const T B) { return (A < B) ? A : B; 
 #include "../net/network_notify.h"
 #include "interactions.h"
 #include "../input/input.h"
+#include "../actor/game_info.h"
+#include "../actor/pawn.h"
+#include "../actor/controller.h"
+#include "../net/net_driver.h"
+#include "../object/uclass.h"
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
 
 class FFileManager;
@@ -45,103 +49,10 @@ class FFileManager;
 
 enum { CPF_Config = 0x4000 };
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    BYTE         unk_28[0xac - 0x28];
-    TArray<BYTE> Defaults;              // +0xac
-};
-
 // The object that holds the default values of a class.
 template <class T> inline T *GetDefault() { return (T *)&T::StaticClass()->Defaults(0); }
 
-class AActor : public UObject {
-public:
-    SLOT(22) SLOT(23) SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29) SLOT(30) SLOT(31)
-    SLOT(32) SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37) SLOT(38) SLOT(39) SLOT(40) SLOT(41)
-    SLOT(42) SLOT(43) SLOT(44) SLOT(45) SLOT(46) SLOT(47) SLOT(48) SLOT(49) SLOT(50) SLOT(51)
-    SLOT(52) SLOT(53) SLOT(54) SLOT(55) SLOT(56) SLOT(57) SLOT(58) SLOT(59) SLOT(60) SLOT(61)
-    SLOT(62) SLOT(63) SLOT(64) SLOT(65) SLOT(66) SLOT(67) SLOT(68) SLOT(69) SLOT(70) SLOT(71)
-    SLOT(72) SLOT(73) SLOT(74) SLOT(75) SLOT(76) SLOT(77) SLOT(78) SLOT(79) SLOT(80) SLOT(81)
-    SLOT(82)
-
-#include "../object/script_members_actor.inl"
-
-    class ULevel *GetLevel() const { return XLevel; }
-};
-
-class AGameInfo : public AActor {
-public:
-    DWORD unk_2f8;
-    FLOAT GameDifficulty;               // +0x2fc
-};
-
-class APawn : public AActor {
-};
-
 struct FSnapCameraFloorStruct;
-
-class ALevelInfo : public AActor {
-public:
-#include "../object/script_members_zone_info.inl"
-#include "../object/script_members_level_info.inl"
-};
-
-class AController : public AActor {
-public:
-#include "../object/script_members_controller.inl"
-};
-
-class APlayerController : public AController {
-public:
-    virtual void PlayerCalcView(AActor *&ViewActor, FVector &CameraLocation,
-                                FRotator &CameraRotation, UBOOL unk_4);     // +0x14c
-
-#include "../object/script_members_player_controller.inl"
-};
-
-// The owner of a player controller: a viewport or a connection. 0x68 bytes.
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    SLOT(22)
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    virtual UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-
-    APlayerController *Actor;                   // +0x30
-    class UInteraction *Console;
-    BITFIELD           bWindowsMouseAvailable : 1;
-    BITFIELD           bShowWindowsMouse : 1;
-    BITFIELD           bSuspendPrecaching : 1;
-    BITFIELD           bIsChattingInLobby : 1;
-    FLOAT              WindowsMouseX;
-    FLOAT              WindowsMouseY;
-    INT                CurrentNetSpeed;         // +0x44
-    INT                ConfiguredInternetSpeed;
-    INT                ConfiguredLanSpeed;
-    BYTE               SelectedCursor;
-    class UInteractionMaster *InteractionMaster;
-    TArray<UInteraction *>    LocalInteractions;
-    class UBaseGUIController *GUIController;    // +0x64
-};
-
-class UNetConnection : public UPlayer {
-public:
-    class UNetDriver *Driver;           // +0x68
-    INT               State;
-    FURL              URL;              // +0x70
-};
-
-class UNetDriver : public UObject {
-public:
-    BYTE            unk_28[0x38 - 0x28];
-    UNetConnection *ServerConnection;   // +0x38
-    BYTE            unk_3c[0x64 - 0x3c];
-    INT             MaxClientRate;      // +0x64, name inferred from its use
-};
 
 class ULevel : public UObject, public FNetworkNotify {
 public:
@@ -165,6 +76,8 @@ public:
 
 class UViewport : public UPlayer {
 public:
+    virtual void Serialize(const TCHAR *Text, EName Event);
+    virtual void ReadInput(FLOAT DeltaSeconds);
     SLOT(23) SLOT(24) SLOT(25) SLOT(26) SLOT(27) SLOT(28) SLOT(29) SLOT(30) SLOT(31) SLOT(32)
     SLOT(33) SLOT(34) SLOT(35) SLOT(36) SLOT(37)
     virtual UBOOL IsFullscreen();       // +0x98

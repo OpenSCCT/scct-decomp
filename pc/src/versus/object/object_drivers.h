@@ -11,7 +11,6 @@
 #include "../core/name.h"
 #include "../core/containers.h"
 #include "../core/array_free.h"
-#include "../core/array_add.h"
 #include "../core/array_remove.h"
 
 extern "C" {
@@ -30,30 +29,22 @@ inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
-// FAKEMATCH: the original is FArray::Add (0x44e0). This second name stands where the link calls it.
-class FArrayCall : public FArray {
-public:
-    INT AddCall(INT Count, INT ElementSize);
-};
-
-// FAKEMATCH: the original is the destructor of FString, which the link expands here.
-template<class T> inline void EmptyInline(TArray<T> &Array)
+inline FString::~FString()
 {
-    for (INT i = 0; i < Array.ArrayNum; i++)
-        (&Array(i))->~T();
-    Array.ArrayNum = 0;
-    if (Array.Data) {
-        GMalloc->Free(Array.Data);
-        Array.Data = 0;
-        Array.ArrayMax = 0;
+    ArrayNum = 0;
+    if (Data) {
+        GMalloc->Free(Data);
+        Data = 0;
+        ArrayMax = 0;
     }
 }
 
-template<class T> __forceinline TArray<T>::~TArray() { Remove(0, ArrayNum); }
+template<class T> inline TArray<T>::~TArray() { Remove(0, ArrayNum); }
 
 #include "../core/name_table.h"
 #include "../core/file_manager.h"
 #include "object.h"
+#include "uclass.h"
 
 template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
 {
@@ -61,8 +52,6 @@ template <class T> inline void *operator new(unsigned int, TArray<T> &Array)
     return &Array(Index);
 }
 
-class UClass : public UObject {
-};
 // The class at 0x10cca9c8; its name is a guess.
 class UCommandlet : public UObject {
 public:
@@ -74,6 +63,7 @@ private:
 
 #include "../core/preferences_info.h"
 #include "registry_object_info.h"
+#include "system_object.h"
 
 inline FPreferencesInfo::FPreferencesInfo() : Category(NAME_None), Immediate(0) {}
 inline FPreferencesInfo::FPreferencesInfo(const FPreferencesInfo &Other)
@@ -92,12 +82,6 @@ inline FRegistryObjectInfo::~FRegistryObjectInfo() {}
 
 extern TArray<FPreferencesInfo> GObjPreferences;    // 0x10cc9eb0
 extern TArray<FRegistryObjectInfo> GObjDrivers;     // 0x10cc9ebc
-
-struct FPlatformInfo {
-    BYTE unk_0[0x5c];
-    TArray<FString> Paths;
-};
-extern FPlatformInfo *GPlatformInfo;
 
 extern TCHAR GLanguage[];                           // 0x10c6f868
 extern TCHAR GCachedLanguage[];                     // 0x10c925b8; the language last read

@@ -23,6 +23,10 @@
 #include "../core/lazy_array.h"
 #include "../level/primitive.h"
 #include "static_mesh_records.h"
+#include "../render/raw_streams.h"
+#include "../render/raw_index_buffer_construct.h"
+#include "../core/simple_array.h"
+#include "../core/simple_array_add.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);         // 0x40a0
 
@@ -64,41 +68,6 @@ template <class T> void TArray<T>::Empty(INT Slack)
 extern const TCHAR SimpleArrayTag[];                            // L"FSArray"
 extern const TCHAR SimpleArrayAddTag[];                         // L"FSArray::Add"
 
-// Data and a count, without spare room.
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-
-    INT Add(INT Count, INT ElementSize)
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (Data == 0)
-            Data = ArrayNum * ElementSize > 0
-                ? GMalloc->Malloc(ArrayNum * ElementSize, SimpleArrayAddTag) : 0;
-        else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, SimpleArrayTag);
-        return Index;
-    }
-    void Realloc(INT ElementSize);                              // 0x11a70
-};
-
-template <class T> class TSArray : public FSArray {
-public:
-    T &operator()(INT Index) { return static_cast<T *>(Data)[Index]; }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count);
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-    }
-};
-
 FArchive &operator<<(FArchive &Ar, FBox &Box);                  // 0x860d0
 FArchive &operator<<(FArchive &Ar, FSphere &Sphere);            // 0x86060
 FArchive &operator<<(FArchive &Ar, FCoords &Coords);            // 0xc2d50
@@ -111,7 +80,7 @@ class UMaterial;
 
 // The next cache identifier; each cached resource takes one.
 
-inline unsigned __int64 MakeCacheId(DWORD Kind)
+inline unsigned __int64 MakeCacheID(DWORD Kind)
 {
     return GCacheIdCounter++ * 0x100 + Kind;
 }
@@ -143,21 +112,6 @@ public:
 
     TArray<FStaticMeshUV> UVs;
     INT unk_10;
-    unsigned __int64 CacheId;
-    INT Revision;
-};
-
-// Triangle corner indices with the identifier the renderer caches them under.
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer()                                           // 0x1126e0
-    {
-        CacheId = MakeCacheId(0xe2);
-        Revision = 0;
-    }
-    virtual void VirtualSlot0();
-
-    TArray<_WORD> Indices;
     unsigned __int64 CacheId;
     INT Revision;
 };

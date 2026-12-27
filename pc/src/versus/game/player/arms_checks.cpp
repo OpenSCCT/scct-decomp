@@ -1,6 +1,7 @@
 // arms_checks.cpp -- what the arms of the player can grab: ladders, bars, pipes, zip lines
 #define VERSUS_COORDS_SUBTRACT_POINT_CALLED   // retail calls the copy out of line
 #include "splayer_geometry.h"
+#include "../../object/uclass_defaults.h"
 
 // The angles as the network sends them, without their two low bits. Name invented.
 inline FRotator RoundTurn(const FRotator &R)

@@ -13,6 +13,7 @@
 #include "../core/array_free.h"
 #include "../core/array_empty_all.h"
 #include "../core/array_add_item.h"
+#include "../actor/actor.h"
 
 typedef unsigned int size_t;
 
@@ -49,16 +50,6 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
 class FCollisionOctree;
 class FOctreeNode;
 
-class AActor
-{
-public:
-    char unk_0[0x1e8];
-    TArray<FOctreeNode *> OctreeNodes; // 0x1e8
-    char unk_1f4[0x2e8 - 0x1f4];
-    DWORD BitsLow : 31;                // 0x2e8
-    DWORD bWasSNFiltered : 1;
-};
-
 #define MAX_ACTORS_PER_NODE 3
 #define MIN_NODE_SIZE 100.0f
 
@@ -87,7 +78,7 @@ void FOctreeNode::StoreActor(AActor *Actor, FCollisionOctree *o, const FPlane *N
         Actors.Empty();
         for (INT i = 0; i < PendingActors.Num(); i++)
         {
-            PendingActors(i)->OctreeNodes.RemoveItem(this);
+            PendingActors(i)->OctreeNodes.RemoveItem((INT)this);
             if (PendingActors(i)->bWasSNFiltered)
                 SingleNodeFilter(PendingActors(i), o, NodeBox);
             else
@@ -97,7 +88,7 @@ void FOctreeNode::StoreActor(AActor *Actor, FCollisionOctree *o, const FPlane *N
     else
     {
         Actors.AddItem(Actor);
-        Actor->OctreeNodes.AddItem(this);
+        Actor->OctreeNodes.AddItem((INT)this);
     }
 }
 

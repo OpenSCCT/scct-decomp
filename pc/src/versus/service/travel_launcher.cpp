@@ -5,7 +5,7 @@
 FTravelLauncher::~FTravelLauncher()
 {
     if (Connection) {
-        Connection->Channel->Close();
+        Connection->Channels[0]->Close();
         delete Connection;
         Connection = 0;
     } else if (bOwnNetDriver) {

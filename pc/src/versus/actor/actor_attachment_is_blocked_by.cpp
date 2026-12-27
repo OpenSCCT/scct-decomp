@@ -9,21 +9,12 @@
 #include "../math/core_math.h"
 #include "../object/stock_class_objects.h"
 #include "../object/object.h"
-
-// UE2 UStruct: Class at UObject+0x24, SuperField at +0x28.
-class UClass
-{
-public:
-    void   *VTable;
-    DWORD   unk_4[8];
-    UClass *Class;          // 0x24
-    UClass *SuperField;     // 0x28
-};
+#include "../object/uclass.h"
 
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;

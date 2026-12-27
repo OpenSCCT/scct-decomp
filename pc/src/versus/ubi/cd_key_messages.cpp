@@ -87,13 +87,13 @@ int CCDKeyProcess::RequestValidation( const UbiAddress* To, const unsigned char*
     clDataList Message;
 
     Message.Add( Request );
-    Message.Add( 4 );
+    Message.Add( KindValidation );
     Message.Add( 2 );
     Values.Add( (const char*)AuthorizationId, AuthorizationIdSize );
     Values.Add( Name );
     Message.Add( Values );
     AddAuthorizationId( Request, AuthorizationId );
-    AddRequest( Request, 4, Timeout, To->Host, To->Port );
+    AddRequest( Request, KindValidation, Timeout, To->Host, To->Port );
     Socket->Post( To->Host, To->Port, Message );
     return Request;
 }
@@ -158,7 +158,7 @@ int CCDKeyProcess::RequestActivation( const UbiAddress* To, const CdKeyText* InK
 {
     int Request = ++GCdKeyRequest;
 
-    AddChallengeKind( Request, 2 );
+    AddChallengeKind( Request, KindActivation );
     _STL::transform( InKey->Key, InKey->Key + 32, Key.Key, toupper );
     _STL::transform( InKey->Game, InKey->Game + 23, Key.Game, toupper );
     SendChallenge( Request, To, 2, Timeout );
@@ -171,7 +171,7 @@ int CCDKeyProcess::RequestAuthorization( const UbiAddress* To, const CdKeyActiva
 {
     int Request = ++GCdKeyRequest;
 
-    AddChallengeKind( Request, 3 );
+    AddChallengeKind( Request, KindAuthorization );
     memcpy( Activation.Id, InActivation->Id, sizeof( Activation.Id ) );
     _STL::transform( InActivation->Text, InActivation->Text + 23, Activation.Text, toupper );
     SendChallenge( Request, To, 3, Timeout );
@@ -180,14 +180,18 @@ int CCDKeyProcess::RequestAuthorization( const UbiAddress* To, const CdKeyActiva
 
 #define CD_KEY_MESSAGE_KEY "SKJDHF$0maoijfn4i8$aJdnv1jaldifar93-AS_dfo;hjhC4jhflasnF3fnd"
 
-// The cipher, whether it was made, and the function that takes it down when the program ends.
+// The cipher and whether it was made.
 extern CipherModule_Blowfish GCdKeyCipher;
 extern unsigned char GCdKeyCipherMade;
-extern "C" void __cdecl DestroyCdKeyCipher();
 
-// FAKEMATCH: the original is a function-local static CipherModule_Blowfish( Key, strlen( Key ) ).
-// A new expression,
-// unlike a static, would add an exception frame; the file is therefore built without /GX.
+// FAKEMATCH: the compiler writes this function for the local static below. It destroys the cipher at exit.
+extern "C" void __cdecl DestroyCdKeyCipher()
+{
+    GCdKeyCipher.~CipherModule_Blowfish();
+}
+
+// FAKEMATCH: the original is a function-local static CipherModule_Blowfish( Key, strlen( Key ) ). With it the compiler gives
+// these same bytes without /GX, but it puts the cipher and its guard into one section, which the verifier cannot bind.
 // clCDKeyMessage::GetCipher: the cipher all CD key messages share.
 CryptoAlgorithm* __stdcall clCDKeyMessage::GetCipher()
 {

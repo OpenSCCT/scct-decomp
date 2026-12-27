@@ -15,8 +15,8 @@
 #include "../core/windows_gdi_types.h"
 #include "geometry.h"
 #include "delegate.h"
+#include "../core/qword.h"
 
-typedef unsigned __int64 QWORD;
 typedef unsigned int UINT;
 typedef long LONG;
 typedef struct HWND__ *HWND;

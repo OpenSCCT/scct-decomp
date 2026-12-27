@@ -5,6 +5,7 @@
 // classes, so that the link gives the caller the registers retail uses.
 #include "pawn_action_layout.h"
 #include "pawn_actions.h"
+#include "../../object/uclass_defaults.h"
 
 __declspec(noinline) void AActor::SetCollisionSize(FLOAT NewRadius, FLOAT NewHeight)
 {
@@ -466,7 +467,7 @@ __declspec(noinline) BYTE ASBasePawn::UnZipSpeed(UBOOL bTest)
         return 0;
     initSlowReplication = 1;
     FCheckResult Hit(1.f);
-    const AActor *Defaults = ((AActor *)Class->Defaults);
+    const AActor *Defaults = ((AActor *)Class->GetDefaultObject());
     FLOAT HeightAdjust = Defaults->CollisionHeight - CollisionHeight;
     if (Role == ROLE_SimulatedProxy)
         HeightAdjust = 0.f;
@@ -477,7 +478,7 @@ __declspec(noinline) BYTE ASBasePawn::UnZipSpeed(UBOOL bTest)
     if (GetLevel()->FarMoveActor(this, NewLocation, bTest, 0, 1)) {
         bBlocked = 0;
         if (!bTest) {
-            PrePivot = ((AActor *)Class->Defaults)->PrePivot;
+            PrePivot = ((AActor *)Class->GetDefaultObject())->PrePivot;
             bIsZipSpeed = 0;
             ZoneConfig = 0;
             ZoneConfigForClient = 0;
@@ -503,7 +504,7 @@ __declspec(noinline) BYTE ASBasePawn::SetColAfterPipe4(UBOOL bTest)
     initSlowReplication = 1;
     FCheckResult Hit(1.f);
     FLOAT OldHeight = CollisionHeight;
-    const AActor *Defaults = ((AActor *)Class->Defaults);
+    const AActor *Defaults = ((AActor *)Class->GetDefaultObject());
     FLOAT HeightAdjust = CollisionHeight - Defaults->CollisionHeight;
     if (Role == ROLE_SimulatedProxy)
         HeightAdjust = 0.f;
@@ -515,7 +516,7 @@ __declspec(noinline) BYTE ASBasePawn::SetColAfterPipe4(UBOOL bTest)
     if (GetLevel()->FarMoveActor(this, NewLocation, 1, 0, 1)) {
         bBlocked = 0;
         if (!bTest) {
-            PrePivot = ((AActor *)Class->Defaults)->PrePivot;
+            PrePivot = ((AActor *)Class->GetDefaultObject())->PrePivot;
             bIsPipe4Decal = 0;
             ZoneConfig = 0;
             ZoneConfigForClient = 0;
@@ -537,7 +538,7 @@ __declspec(noinline) void ASBasePawn::SetZipSpeed()
     if (Role == ROLE_SimulatedProxy)
         return;
     initSlowReplication = 1;
-    FVector DefaultPrePivot = ((AActor *)Class->Defaults)->PrePivot;
+    FVector DefaultPrePivot = ((AActor *)Class->GetDefaultObject())->PrePivot;
     FLOAT OldHeight = CollisionHeight;
     SetCollisionSize(CrouchRadius, ZipHeight);
     FLOAT HeightAdjust = OldHeight - ZipHeight;
@@ -566,7 +567,7 @@ __declspec(noinline) void ASBasePawn::SetColForPipe4()
     FVector NewLocation(Location);
     NewLocation.Z += HeightAdjust;
     GetLevel()->FarMoveActor(this, NewLocation, 1, 0, 1);
-    PrePivot = ((AActor *)Class->Defaults)->PrePivot;
+    PrePivot = ((AActor *)Class->GetDefaultObject())->PrePivot;
     PrePivot.Z -= Pipe4DecalCol;
     ZoneConfig = 3;
     ZoneConfigForClient = 3;
@@ -580,10 +581,10 @@ __declspec(noinline) void ASBasePawn::ResetCollisionToDefault()
         return;
     }
     FLOAT HeightAdjust =
-        ((AActor *)Class->Defaults)->CollisionHeight - CollisionHeight;
-    PrePivot = ((AActor *)Class->Defaults)->PrePivot;
-    SetCollisionSize(((AActor *)Class->Defaults)->CollisionRadius,
-                     ((AActor *)Class->Defaults)->CollisionHeight);
+        ((AActor *)Class->GetDefaultObject())->CollisionHeight - CollisionHeight;
+    PrePivot = ((AActor *)Class->GetDefaultObject())->PrePivot;
+    SetCollisionSize(((AActor *)Class->GetDefaultObject())->CollisionRadius,
+                     ((AActor *)Class->GetDefaultObject())->CollisionHeight);
     FCheckResult Hit(1.f);
     BYTE bOldCollideWorld = bCollideWorld;
     bCollideWorld = 0;
@@ -893,7 +894,7 @@ __declspec(noinline) BYTE ASBasePawn::UnCrouch(UBOOL bTest)
         return 0;
     }
     FCheckResult Hit(1.f);
-    FLOAT HeightAdjust = ((AActor *)Class->Defaults)->CollisionHeight - CollisionHeight;
+    FLOAT HeightAdjust = ((AActor *)Class->GetDefaultObject())->CollisionHeight - CollisionHeight;
     FVector End = Location;
     End.Z += 2.f * HeightAdjust;
     GetLevel()->SingleLineCheck(Hit, this, End, Location, 0x2df,
@@ -902,9 +903,9 @@ __declspec(noinline) BYTE ASBasePawn::UnCrouch(UBOOL bTest)
     if (bTest)
         return bCanStand;
     if (bCanStand) {
-        PrePivot = ((AActor *)Class->Defaults)->PrePivot;
-        SetCollisionSize(((AActor *)Class->Defaults)->CollisionRadius,
-                         ((AActor *)Class->Defaults)->CollisionHeight);
+        PrePivot = ((AActor *)Class->GetDefaultObject())->PrePivot;
+        SetCollisionSize(((AActor *)Class->GetDefaultObject())->CollisionRadius,
+                         ((AActor *)Class->GetDefaultObject())->CollisionHeight);
         GetLevel()->MoveActor(this, FVector(0.f, 0.f, HeightAdjust), Rotation, Hit);
         bIsCrouched = 0;
         ZoneConfig = 0;

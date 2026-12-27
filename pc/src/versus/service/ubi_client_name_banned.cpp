@@ -20,12 +20,7 @@ void FUbiClient::OnIgnoreFriend(const ANSICHAR *Name)
         }
     }
     if (Index == -1) {
-        // FAKEMATCH: the original is most likely BannedNames.AddZeroed(). That form stays a call
-        // here, where retail has the two steps inline.
-        FArray *Names = &BannedNames;
-        INT New = Names->FArray::Add(1, sizeof(FUbiBannedName));
-        ZeroItems(*Names, New, 1, sizeof(FUbiBannedName));
-        Index = New;
+        Index = BannedNames.AddZeroed();
     }
     appStrncpy(BannedNames(Index).Name, appAnsiToText(Name, 0), BANNED_NAME_LENGTH);
     bListChanged[UBILIST_BlackList] = 1;

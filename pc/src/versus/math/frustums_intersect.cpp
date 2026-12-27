@@ -99,7 +99,7 @@ __declspec(noinline) UBOOL FViewFrustum::Intersects(const FViewFrustum &Other) c
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 UBOOL Driver_51870(const FViewFrustum *Volumes)
 {
     return Volumes[0].Intersects(Volumes[1]) + Volumes[2].Intersects(Volumes[3]);

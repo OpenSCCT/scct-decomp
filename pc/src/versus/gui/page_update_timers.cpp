@@ -8,17 +8,13 @@
 #include "../core/containers.h"
 #include "../core/array_remove.h"
 #include "gui_core.h"
-
-typedef unsigned __int64   QWORD;
+#include "../core/qword.h"
+#include "../script/frame.h"
 
 struct FGuid;
 class UFunction;
 
 #pragma pack(push, 4)
-struct FStateFrame {
-    BYTE  unk_0[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const

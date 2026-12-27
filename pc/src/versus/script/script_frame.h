@@ -7,50 +7,9 @@
 #include "../object/object_unmerged.h"
 #include "../object/property_globals.h"
 #include "../core/output_device.h"
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
+#include "frame.h"
 
 #define EX_DebugInfo 0x42       // bytecode token of a debugger line record
-
-// The state of one executing script function.
-struct FFrame : public FOutputDevice {
-    class UStruct *Node;        // the function or state being executed
-    UObject       *Object;      // the object it executes on
-    BYTE          *Code;        // next bytecode to read
-    BYTE          *Locals;
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    INT ReadWord()
-    {
-        INT Result = *(_WORD *)Code;
-        Code += sizeof(_WORD);
-        return Result;
-    }
-    UObject *ReadObject()
-    {
-        UObject *Result = *(UObject **)Code;
-        Code += sizeof(INT);
-        return Result;
-    }
-    FName ReadName()
-    {
-        FName Result = *(FName *)Code;
-        Code += sizeof(FName);
-        return Result;
-    }
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE unk_14[0x14];
-    INT  LatentAction;          // native index of the latent function in progress, or 0
-};
 
 // the property the last variable expression addressed
 

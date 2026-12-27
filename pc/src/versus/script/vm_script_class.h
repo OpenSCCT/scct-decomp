@@ -1,4 +1,4 @@
-/* vm_script_class.h -- the part of a class object the Core class natives read. */
+/* vm_script_class.h -- the part of a class object the Core class natives read (class_natives.c) */
 #ifndef VERSUS_SCRIPT_VM_SCRIPT_CLASS_H
 #define VERSUS_SCRIPT_VM_SCRIPT_CLASS_H
 

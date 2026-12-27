@@ -8,8 +8,7 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../core/containers.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
 
 #pragma pack(push, 4)
 

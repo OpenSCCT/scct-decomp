@@ -1,18 +1,6 @@
 // cache_tick_guard.cpp -- the destructor of a guard object in UGameEngine::LoadMap
 #include "mem_cache_includes.h"
-
-// A local object of UGameEngine::LoadMap whose destructor ages the memory cache however the load
-// ends: the first unwind state of LoadMap calls it. Class name invented.
-struct FCacheTickGuard {
-    FCacheTickGuard() {}
-    ~FCacheTickGuard();
-};
-
-// FCacheTickGuard::~FCacheTickGuard
-FCacheTickGuard::~FCacheTickGuard()
-{
-    GCache.Tick();
-}
+#include "cache_tick_guard.h"
 
 // Scaffolding for the link, not part of the units.
 void Escape(void *);

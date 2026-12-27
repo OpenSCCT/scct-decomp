@@ -1,6 +1,7 @@
 // light_map_tables.cpp -- the tables the shaping of light maps reads, filled once at start
 //
 // The users read the same tables under the names used here, which are all invented.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/fast_math_tables.h"
@@ -109,3 +110,13 @@ void Driver_11e9f0()
     Escape(&Other);
     Escape(&GLightTables);
 }
+
+// The initializers make the link place them in this order.
+
+// The link reads the functions below as context. Other sources record them.
+
+FLOAT GFastInvExpTable[512] = { 0 };
+FLOAT GFastInvSqrtExpTable[512] = { 0 };
+FLOAT GFastInvMantTable[1024] = { 0 };
+FLOAT GFastInvSqrtMantTable[1024] = { 0 };
+DWORD GFastSqrtTable[2048] = { 0 };

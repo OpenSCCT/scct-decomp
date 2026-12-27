@@ -10,10 +10,9 @@
 #include "../core/mem_stack_includes.h"
 #include "../render/scene_list.h"
 #include "../math/core_math.h"
+#include "../render/render_streams.h"
 
 class FLevelSceneNode;
-
-typedef unsigned __int64 QWORD;
 
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
@@ -41,37 +40,51 @@ BYTE unk_28[0x40 - 0x28];
 };
 extern UEngine *GEngine;
 
-class FVertexStream {
-public:
-    virtual void VirtualSlot0();
-};
-
-class FIndexBuffer {
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-    virtual INT GetSize() = 0;
-    virtual void GetContents(void *Data) = 0;
-};
-
 struct FStaticMeshUV {
     FLOAT U, V;
 };
 
 class FStaticMeshVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FStaticMeshVertex> Vertices;                         // 0x04
     BYTE unk_10[0x1c - 0x10];
 };
 
 class FStaticMeshColorStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FColor> Colors;                                      // 0x04
     BYTE unk_10[0x1c - 0x10];
 };
 
 class FStaticMeshUVStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FStaticMeshUV> UVs;                                  // 0x04
     BYTE unk_10[0x20 - 0x10];
 };

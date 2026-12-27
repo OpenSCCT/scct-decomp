@@ -39,46 +39,6 @@ inline FSurfaceMaterial *CastModifier(FSurfaceMaterial *Object)
 
 #define NO_SURFACE 255
 
-// UUNIAudioSubsystem::ChooseBySurface, RVA 0x206cf0
-USound *UUNIAudioSubsystem::ChooseBySurface(USound *Sound, AActor *Actor, FVector Location)
-{
-    INT Surface = 0;
-    if (Device.ForcedSurface == NO_SURFACE) {
-        FCheckResult Hit(1.f);
-        if (Actor) {
-            FVector Down(0.f, 0.f, -1.5f);
-            if (!Actor->Mesh || !Actor->Mesh->IsA(&USkeletalMesh::PrivateStaticClass)) {
-                FCoords Coords = GMath.UnitCoords / Actor->Rotation;
-                Down = -Coords.XAxis;
-            }
-            Actor->XLevel->SingleLineCheck(Hit, Actor, Location + Down * 100.f,
-                                           Location - Down * 10.f, 0x1297, GMath_Zero);
-            if (Hit.Material && Hit.Primitive) {
-                FSurfaceMaterial *Material = (FSurfaceMaterial *)Hit.Material;
-                FSurfaceMaterial *Modifier = (FSurfaceMaterial *)Unk_746e0(Material);
-                while (Modifier) {
-                    Material = Modifier->Material;
-                    Modifier = CastModifier(Material);
-                }
-                Surface = Material->SurfaceType;
-            }
-        }
-    } else {
-        Surface = Device.ForcedSurface;
-        Device.ForcedSurface = NO_SURFACE;
-    }
-    INT i;
-    for (i = 0; i < Sound->Sounds.Num(); i++) {
-        if (Surface == Sound->Choices(i))
-            return Sound->Sounds(i);
-    }
-    for (i = 0; i < Sound->Sounds.Num(); i++) {
-        if (Sound->Choices(i) == 0)
-            return Sound->Sounds(i);
-    }
-    return 0;
-}
-
 // FSceneNode::Project, RVA 0x112d60
 FPlane FSceneNode::Project(const FVector &Point)
 {
@@ -90,16 +50,6 @@ FPlane FSceneNode::Project(const FVector &Point)
 template<class T> inline T Min(const T A, const T B)
 {
     return A <= B ? A : B;
-}
-
-// UUNIAudioSubsystem::GetZoomFactor, RVA 0x206280
-FLOAT UUNIAudioSubsystem::GetZoomFactor(FSceneNode *SceneNode, const FVector &Location)
-{
-    FPlane Screen = SceneNode->Project(Location);
-    FVector View = SceneNode->ScreenToCamera.TransformFPlane(FPlane(Screen, 1.f));
-    FLOAT Factor = Min<FLOAT>(Screen.W > 0.f
-        ? sqrt(View.X * View.X + View.Y * View.Y) * (112.5 / Viewport->Actor->FovAngle) : 1.0, 1.f);
-    return (3.f - Factor * 3.9f) * Zoom + 1.f;
 }
 
 // UClass, as far as Cast walks it: each class points to the one it extends.

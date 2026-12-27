@@ -14,6 +14,9 @@
 #include "../../object/object.h"
 #include "../../sound/audio_subsystem.h"
 #include "../../materials/material.h"
+#include "../mission/spersistent_data.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl atan2(double Y, double X);
@@ -21,38 +24,10 @@ extern "C" double __cdecl atan2(double Y, double X);
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 
 class AActor;
-class UClass;
 class UFunction;
 class UMeshInstance;
 class USound;
-struct FFrame;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
-
-class UClass : public UObject {
-public:
-    BYTE  unk_28[0x10c - 0x28];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;         // name invented
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UObject *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-
-    // Executes one bytecode expression and stores its value in Result.
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 // Parameter readers of a script native. P_FINISH steps over the end-of-parameters token.
 #define P_GET_UBOOL(Var) UBOOL Var = 0; Stack.Step(Stack.Object, &Var)
@@ -213,12 +188,6 @@ public:
     void execUseStickyCam(FFrame &Stack, RESULT_DECL);
     void eventSpawnCam(UClass *CamClass, ASBasePawn *P, FVector Loc, FRotator Rot,
                        INT NbGasCharge, AActor *HitActor);
-};
-
-// The game's saved state.
-class USPersistentData : public UObject {
-public:
-    UBOOL eventCurLevelIsTutorial(INT &NumTut, INT &NumTeam);
 };
 
 // The object the game keeps its long-lived objects in. Name invented.

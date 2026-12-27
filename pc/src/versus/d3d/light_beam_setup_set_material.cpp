@@ -3,6 +3,7 @@
 // Class and member names are invented unless a comment says otherwise.
 
 #include "light_beam_setup.h"
+#include "../math/identity_matrix.h"
 
 // guess: what the bits of the source mean. The names are invented.
 #define SUF_Parallel 4
@@ -169,7 +170,7 @@ void FD3DLightBeamSetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Materia
         Flags |= LBF_ShadowDepth;
         if (!(Flags & LBF_Lighting)) {
             Pass->Stages[1].Texture = RI->CacheTexture(
-                RI->LockedViewport->Actor->Level->pWhiteDotTexture->Get(
+                ((UBitmapMaterial *)RI->LockedViewport->Actor->Level->pWhiteDotTexture)->Get(
                     RI->LockedViewport->CurrentTime, RI->LockedViewport)->GetRenderInterface());
             Pass->Stages[1].ColorOp = D3DTOP_SELECTARG1;
             Pass->Stages[1].ColorArg1 = D3DTA_TEXTURE;
@@ -179,7 +180,7 @@ void FD3DLightBeamSetup::SetMaterial(FD3DRenderInterface *RI, UMaterial *Materia
         }
         if (!(Flags & LBF_Effect)) {
             Pass->Stages[2].Texture = RI->CacheTexture(
-                RI->LockedViewport->Actor->Level->pWhiteDotTexture->Get(
+                ((UBitmapMaterial *)RI->LockedViewport->Actor->Level->pWhiteDotTexture)->Get(
                     RI->LockedViewport->CurrentTime, RI->LockedViewport)->GetRenderInterface());
             Pass->Stages[2].ColorOp = D3DTOP_SELECTARG1;
             Pass->Stages[2].ColorArg1 = D3DTA_TEXTURE;
@@ -241,6 +242,6 @@ void Driver_light_beam(FD3DMaterialSetup **Setups)
 {
     Escape(&GMalloc);
     Escape(&GShadowMapFormat);
-    Escape(&FMatrix::Identity);
+    Escape(&GIdentityMatrix);
     Setups[0] = new(L"D3DMaterialState") FD3DLightBeamSetup;
 }

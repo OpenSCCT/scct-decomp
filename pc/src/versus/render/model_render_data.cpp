@@ -4,34 +4,18 @@
 #include "../static_mesh/static_mesh_arrays.h"
 #include "render_streams.h"
 #include "../math/core_math.h"
+#include "bsp_vertex_stream.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);    // RVA 0x40a0
-
-struct FModelVertex {
-    FVector Position;
-    FVector Normal;
-    FLOAT U, V;
-    FLOAT U2, V2;
-};
 
 enum { CT_Float3 = 1, CT_Float2 = 2 };
 enum { FVF_Position = 0, FVF_Normal = 1, FVF_TexCoord0 = 4, FVF_TexCoord1 = 5 };
 
 #pragma pack(push, 4)
-class FModelVertexStream : public FVertexStream {
-public:
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-
-    TArray<FModelVertex> Vertices;
-    unsigned __int64 CacheId;
-    INT Revision;
-};
 #pragma pack(pop)
 
-// FModelVertexStream::GetComponents
-INT FModelVertexStream::GetComponents(FVertexComponent *Components)
+// FBspVertexStream::GetComponents
+INT FBspVertexStream::GetComponents(FVertexComponent *Components)
 {
     Components[0].Type = CT_Float3;
     Components[0].Function = FVF_Position;
@@ -44,14 +28,14 @@ INT FModelVertexStream::GetComponents(FVertexComponent *Components)
     return 4;
 }
 
-// FModelVertexStream::GetStreamData
-void FModelVertexStream::GetStreamData(void *Dest)
+// FBspVertexStream::GetStreamData
+void FBspVertexStream::GetStreamData(void *Dest)
 {
-    appMemcpy(Dest, &Vertices(0), Vertices.Num() * sizeof(FModelVertex));
+    appMemcpy(Dest, &Vertices(0), Vertices.Num() * sizeof(FBspVertex));
 }
 
-// FModelVertexStream::GetRawStreamData
-void FModelVertexStream::GetRawStreamData(void **Dest, INT FirstVertex)
+// FBspVertexStream::GetRawStreamData
+void FBspVertexStream::GetRawStreamData(void **Dest, INT FirstVertex)
 {
     *Dest = &Vertices(FirstVertex);
 }

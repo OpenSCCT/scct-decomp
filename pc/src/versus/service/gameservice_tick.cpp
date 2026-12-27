@@ -1,4 +1,5 @@
 // gameservice_tick.cpp -- UGameServiceSubsystem::Tick
+
 #include "gameservice.h"
 #include "../ubi/ubi_globals.h"
 
@@ -81,4 +82,21 @@ void UGameServiceSubsystem::Tick(FLOAT DeltaTime)
 void Driver_Tick(UGameServiceSubsystem *Service, FLOAT DeltaTime)
 {
     Service->UGameServiceSubsystem::Tick(DeltaTime);
+}
+
+// Never a unit of its own. The function is matched in service/ubi_client_match_info.cpp; this is
+// the same body for the class as service/gameservice.h declares it. Names are invented apart from
+// the Windows calls.
+
+// The link reads the functions below as context. Other sources record them.
+
+// FUbiClient::StopThread: gives the thread three seconds.
+void FUbiClient::StopThread()
+{
+    EnterCriticalSection(&ThreadSection);
+    SignalStop();
+    WaitForStop(3000);
+    Close();
+    bThreadRunning = 0;
+    LeaveCriticalSection(&ThreadSection);
 }

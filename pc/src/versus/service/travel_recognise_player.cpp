@@ -2,7 +2,7 @@
 #include "../engine/travel.h"
 
 // The lookup is inlined into one of the calls below. Its unit is versus-object-find-function.
-inline UFunction *UTravelNotify::FindFunctionChecked(FName InName, UBOOL bGlobal)
+inline UFunction *ULANErrorHandler::FindFunctionChecked(FName InName, UBOOL bGlobal)
 {
     if (!GIsScriptable)
         return 0;

@@ -27,23 +27,7 @@ void appMemcpy(void *Dest, const void *Src, INT Count);
 
 #include "../core/name_table.h"
 #include "../object/object.h"
-
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];                // 0x10c819d8
-
-struct FFrame : public FOutputDevice
-{
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void *Locals;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
+#include "frame.h"
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_GET_NAME(Var) FName Var = NAME_None; Stack.Step(Stack.Object, &Var)

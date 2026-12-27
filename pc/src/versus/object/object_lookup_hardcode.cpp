@@ -11,6 +11,7 @@
 #include "../classes/object_globals.h"
 #include "field.h"
 #include "../core/array_add.h"
+#include "uclass.h"
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -118,20 +119,6 @@ __declspec(noinline) const TCHAR *GetLocalizedPackageName(FName Name)
 
 // ---- 0x1fe20: field iterator over a class whose static class sits at
 // 0x10cc8610 (neutral name: no symbol survives for it) ----
-class UClass;
-class UStruct;
-class UStruct : public UField
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-UField *Children;       // +0x30
-};
-class UClass : public UStruct
-{
-public:
-    virtual UStruct *GetInheritanceSuper();
-UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())

@@ -40,17 +40,19 @@ INT UGameServiceSubsystem::SendGroup(const INT *Values, INT Count, INT Kind)
 }
 
 // UGameServiceSubsystem::GetSpyGadgets: the gadgets the spies may use.
+// FAKEMATCH: the original names the flags one by one; this reads their word as a whole.
 INT UGameServiceSubsystem::GetSpyGadgets()
 {
-    return GameInfo->Teams[0]->bDisallowedInv << 5 | GameInfo->Gadgets & 0x1f;
+    return ((ASTeamInfo *)GameInfo->Teams[0])->bDisallowedInv << 5 | ((DWORD *)GameInfo)[0x3b8 / 4] & 0x1f;
 }
 
 // UGameServiceSubsystem::GetMercGadgets: the gadgets the mercenaries may use.
+// FAKEMATCH: the original names the flags one by one; this reads their word as a whole.
 INT UGameServiceSubsystem::GetMercGadgets()
 {
-    DWORD Gadgets = GameInfo->Gadgets;
+    DWORD Gadgets = ((DWORD *)GameInfo)[0x3b8 / 4];
     return ((Gadgets >> 2 & 0x60 | Gadgets & 0x1e00) >> 2 | Gadgets & 0x60) >> 3
-           | GameInfo->Teams[1]->bDisallowedInv << 8;
+           | ((ASTeamInfo *)GameInfo->Teams[1])->bDisallowedInv << 8;
 }
 
 // UGameServiceSubsystem::SendSession
@@ -64,6 +66,14 @@ void UGameServiceSubsystem::SendSession()
         if (Id)
             Client->AddGroupRequest(Id, GROUP_Session, Data);
     }
+}
+
+// UObject::IsA
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    if (!SomeBase || Class == SomeBase)
+        return 1;
+    return Class->PrimeProduct % SomeBase->Prime == 0;
 }
 
 // UGameServiceSubsystem::AddObjectiveStats: three numbers for each part of the objective the
@@ -90,7 +100,7 @@ void UGameServiceSubsystem::AddObjectiveStats(ASObjective *Objective, TArray<INT
                 if (Trigger->complete)
                     Percent = 100;
                 else
-                    Percent = Trigger->VirtualSlot79();
+                    Percent = Trigger->GetProgress();
             }
             if (Percent) {
                 Data->AddItem(Number);

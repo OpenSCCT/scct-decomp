@@ -2,6 +2,7 @@
 // pass or as a pass of its own.
 
 #include "material_stages.h"
+#include "../math/identity_matrix.h"
 
 /*
 ================
@@ -72,7 +73,7 @@ FModifierInfo::FModifierInfo()
     ModifyFramebufferBlending = 0;
     ModifyColor = 0;
     ModifyOpacity = 0;
-    Matrix = FMatrix::Identity;
+    Matrix = GIdentityMatrix;
     TexCoordSource = 0;
     TexCoordCount = 0;
     TexCoordProjected = 0;

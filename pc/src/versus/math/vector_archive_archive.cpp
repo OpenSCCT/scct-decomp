@@ -1,5 +1,7 @@
-// Work item 0201: Versus RVA 0x4f670-0x4f937.
+// vector_archive_archive.cpp -- operator<<
+//
 // FVector / box helpers (Unreal Engine 2 UnMath.h style).
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -8,80 +10,14 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-
-#define INDEX_NONE -1
-
-inline DWORD GetTypeHash(const UObject *A) { return A ? A->GetIndex() : 0; }
-
-// TMap keyed by an object pointer with a 4-byte value (UnTemplate.h TMapBase).
-template<class TK, class TI> class TMapBase
-{
-protected:
-    class TPair
-    {
-    public:
-        INT HashNext;
-        TK Key;
-        TI Value;
-    };
-    TArray<TPair> Pairs;
-    INT *Hash;
-    INT HashCount;
-    void Rehash()
-    {
-        INT *NewHash = (INT *)GMalloc->Malloc(HashCount * sizeof(INT), L"HashMapHash");
-        {for (INT i = 0; i < HashCount; i++)
-            NewHash[i] = INDEX_NONE;}
-        {for (INT i = 0; i < Pairs.Num(); i++)
-        {
-            TPair &Pair = Pairs(i);
-            INT iHash = (GetTypeHash(Pair.Key) & (HashCount - 1));
-            Pair.HashNext = NewHash[iHash];
-            NewHash[iHash] = i;
-        }}
-        if (Hash)
-            GMalloc->Free(Hash);
-        Hash = NewHash;
-    }
-public:
-    TMapBase() : Hash(0), HashCount(8) { Rehash(); }
-};
-
-template<class TK, class TI> class TMap : public TMapBase<TK, TI>
-{
-};
-
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-#define SMALL_NUMBER (1.e-8f)
-
-template<class T> inline T Square(const T A) { return A*A; }
 template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-// 0x4f7a0
-UBOOL FVector::Normalize()
-{
-    FLOAT SquareSum = X * X + Y * Y + Z * Z;
-    if (SquareSum >= SMALL_NUMBER)
-    {
-        FLOAT Scale = 1.f / appSqrt(SquareSum);
-        X *= Scale; Y *= Scale; Z *= Scale;
-        return 1;
-    }
-    return 0;
-}
-
 #pragma auto_inline(off)
-// 0x4f800 (LTCG: this in EAX)
-UBOOL FBox::CheckValid() const
-{
-    return IsValid();
-}
 
-// 0x4f820 (LTCG: this in ECX, Other in EDX)
+// FBox::operator+=
 FBox &FBox::operator+=(const FVector &Other)
 {
     if (IsValid())
@@ -101,23 +37,13 @@ FBox &FBox::operator+=(const FVector &Other)
     return *this;
 }
 
-// 0x4f910 (LTCG: V2 in EAX, V1 in ECX)
-FLOAT FDistSquared(const FVector &V1, const FVector &V2)
-{
-    return Square(V2.X-V1.X) + Square(V2.Y-V1.Y) + Square(V2.Z-V1.Z);
-}
 #pragma auto_inline(on)
 
-// 0x4f670: TMap<UObject*,INT>::TMap() with TMapBase's ctor inlined (LTCG:
-// this on the stack, ret 4). Rehash (0x5aca0, this in ESI) is defined so the
-// linker gives it the retail calling convention.
-
-// ---- 0x4f6c0: operator<<(FArchive&, TArray<FUnnamedArray_4f6c0>&) ----
+// TMap<UObject*,INT>::TMap() with TMapBase's ctor inlined.
 
 #define AR_INDEX(intref) (*(FCompactIndex *)&(intref))
 
-// 0x1ea40 (body approximated, not a match; defined so the linker picks its
-// register convention).
+// operator<<
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving)
@@ -142,8 +68,8 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// Element: a 12-byte array type whose constructor (FArray::FArray, 0x4630)
-// this unit calls rather than inlines. Neutral name.
+// Element: a 12-byte array type whose constructor (FArray::FArray) this unit calls rather than
+// inlines.
 class FUnnamedArray_4f6c0 : public FArray
 {
 public:
@@ -158,8 +84,6 @@ public:
     friend FArchive &operator<<(FArchive &Ar, FUnnamedArray_4f6c0 &A);
 };
 
-// 0x11b80 (body assumed: a byte array; defined so the linker picks its
-// register convention).
 #pragma auto_inline(off)
 FArchive &operator<<(FArchive &Ar, FUnnamedArray_4f6c0 &InA)
 {
@@ -182,7 +106,7 @@ FArchive &operator<<(FArchive &Ar, FUnnamedArray_4f6c0 &InA)
 }
 #pragma auto_inline(on)
 
-class TArrayUnnamed : public FArray
+class TWordArray : public FArray
 {
 public:
     FUnnamedArray_4f6c0 &operator()(INT i) { return ((FUnnamedArray_4f6c0 *)Data)[i]; }
@@ -196,25 +120,25 @@ public:
         for (INT i = Index; i < Index + Count; i++)
             (&(*this)(i))->~FUnnamedArray_4f6c0();
     }
-    friend FArchive &operator<<(FArchive &Ar, TArrayUnnamed &A);
+    friend FArchive &operator<<(FArchive &Ar, TWordArray &A);
 };
 #pragma auto_inline(off)
-// 0xc660 (defined so the linker picks its register convention).
-void TArrayUnnamed::Empty(INT Slack)
+// TWordArray::Empty
+void TWordArray::Empty(INT Slack)
 {
     for (INT i = 0; i < ArrayNum; i++)
         (&(*this)(i))->~FUnnamedArray_4f6c0();
     ((FArrayEx *)this)->Empty(sizeof(FUnnamedArray_4f6c0), Slack);
 }
 #pragma auto_inline(on)
-inline void *operator new(unsigned int, TArrayUnnamed &Array)
+inline void *operator new(unsigned int, TWordArray &Array)
 {
     INT Index = Array.AddSlots(1);
     return &Array(Index);
 }
 
 #pragma auto_inline(off)
-FArchive &operator<<(FArchive &Ar, TArrayUnnamed &A)
+FArchive &operator<<(FArchive &Ar, TWordArray &A)
 {
     A.CountBytes(Ar);
     if (Ar.IsLoading())
@@ -235,11 +159,8 @@ FArchive &operator<<(FArchive &Ar, TArrayUnnamed &A)
 }
 #pragma auto_inline(on)
 
-// Scaffolding for the LTCG link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
-TMap<UObject *, INT> *Driver_4f670(void *Mem) { Escape(&GMalloc); return new(Mem) TMap<UObject *, INT>; }
-typedef FArchive &(*SerializeArrayFn)(FArchive &, TArrayUnnamed &);
-FArchive *Driver_4f6c0(FArchive *Ar, TArrayUnnamed *A) { Escape((void *)(SerializeArrayFn)operator<<); return &(*Ar << *A); }
-UBOOL Driver_4f800(const FBox *B) { return B->CheckValid(); }
+typedef FArchive &(*SerializeArrayFn)(FArchive &, TWordArray &);
+FArchive *Driver_4f6c0(FArchive *Ar, TWordArray *A) { Escape((void *)(SerializeArrayFn)operator<<); return &(*Ar << *A); }
 void Driver_4f820(FBox *B, const FVector *V) { *B += *V; }
-FLOAT Driver_4f910(const FVector *A, const FVector *B) { return FDistSquared(*A, *B); }

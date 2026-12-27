@@ -12,6 +12,8 @@
 
 enum { INDEX_NONE = -1 };
 
+TArray<INT> GLeafNodeStack;
+
 extern "C" double __cdecl sqrt(double Value);
 #pragma intrinsic(sqrt)
 

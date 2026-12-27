@@ -11,22 +11,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../lib/directx/d3d8_device.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
 
 #pragma pack(push, 4)
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual void Slot02();              // neutral
-    virtual INT GetSize();
-    virtual INT HintDynamic();
-    virtual INT UseNPatches();
-    virtual void Slot06();              // neutral
-    virtual void GetStreamData(void *Dest);
-};
 
 class UD3DRenderDevice;
 

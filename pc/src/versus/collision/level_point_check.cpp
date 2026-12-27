@@ -7,14 +7,7 @@
 #include "../core/memory_allocator.h"
 #include "../core/name.h"
 
-struct FBox
-{
-    FVector Min;
-    FVector Max;
-
-    FBox() {}
-    FBox(const FVector &InMin, const FVector &InMax);
-};
+#include "../math/core_math.h"
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -79,7 +72,6 @@ class ALevelInfo : public AActor
 {
 };
 
-extern FVector *GZeroVector;
 class FCollisionOctree;
 
 struct FOctreeNodeBounds
@@ -257,8 +249,8 @@ __declspec(noinline) FPointCheckHit::FPointCheckHit(FLOAT InTime)
 {
     Next = 0;
     Actor = 0;
-    Location = *GZeroVector;
-    Normal = *GZeroVector;
+    Location = GMath_Zero;
+    Normal = GMath_Zero;
     Primitive = 0;
     Time = InTime;
     Item = -1;

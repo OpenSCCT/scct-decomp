@@ -7,10 +7,6 @@
 #include "../object/object_unmerged.h"
 #include "../canvas/canvas_matrix.h"
 
-struct FInverseRotationMatrix : public FMatrix {
-    FInverseRotationMatrix(const FRotator &Rot);            // RVA 0x50ed0
-};
-
 class AActor : public UObject {
 public:
     FMatrix WorldToLocal() const;

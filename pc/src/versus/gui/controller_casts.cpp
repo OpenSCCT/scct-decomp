@@ -7,18 +7,12 @@
 #include "../object/object.h"
 #include "../engine/interactions.h"
 #include "gui_core.h"
+#include "../object/uclass.h"
 
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;                 // +0x28
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;

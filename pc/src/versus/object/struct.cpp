@@ -8,29 +8,17 @@
 #include "../core/memory_operators.h"
 #include "object.h"
 #include "object_destroy.h"
+#include "state.h"
+#include "struct.h"
 
 
 enum { INDEX_NONE = -1 };
 
-// Name-keyed hash of a struct's fields: entries are {field, next index}.
-struct FFieldHashEntry {
-    UObject *Field;
-    INT Next;
-};
-
-class UStruct : public UObject {
-public:
-    UStruct *SuperField;            // +0x28
-    unsigned char unk_2c[0x80 - 0x2c];
-    FFieldHash FieldHash;           // +0x80
-
-    UBOOL IsChildOf(const UStruct *SomeBase) const;
-};
-
 // RVA 0x158b0: walk the SuperField chain looking for SomeBase.
-UBOOL UStruct::IsChildOf(const UStruct *SomeBase) const
+// It is an inline member of the header struct_is_child_of.h. Noinline stands for the copy that the link keeps.
+__declspec(noinline) inline UBOOL UStruct::IsChildOf(const UStruct *SomeBase) const
 {
-    for (const UStruct *Struct = this; Struct; Struct = Struct->SuperField)
+    for (const UStruct *Struct = this; Struct; Struct = Struct->GetSuperStruct())
         if (Struct == SomeBase)
             return 1;
     return 0;
@@ -38,7 +26,7 @@ UBOOL UStruct::IsChildOf(const UStruct *SomeBase) const
 
 // RVA 0x158d0: look a field up by name in a struct's field hash and then in
 // its parents' hashes. Callers pass the struct and its hash together.
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName)
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName)
 {
     for (;;) {
         if (Hash->HashCount) {
@@ -51,7 +39,7 @@ UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InNa
                 Entry = &Hash->Entries[Entry->Next];
             }
         }
-        UStruct *Super = Struct->SuperField;
+        UState *Super = Struct->GetSuperState();
         if (!Super)
             return 0;
         Struct = Super;
@@ -78,7 +66,7 @@ void Driver_158b0(const UStruct *S, const UStruct *B)
 {
     Escape((void *)S->IsChildOf(B));
 }
-void Driver_158d0(UStruct *S, UStruct *T, FName N, FName M)
+void Driver_158d0(UState *S, UState *T, FName N, FName M)
 {
     Escape(FindFieldInHash(S, &S->FieldHash, N)); Escape(FindFieldInHash(T, &T->FieldHash, M));
     Escape(FindFieldInHash(S, &S->FieldHash, M)); Escape(FindFieldInHash(T, &T->FieldHash, N));

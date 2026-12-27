@@ -1,11 +1,21 @@
-// tcp_net_driver.cpp -- joining and hosting a network game
+// tcp_net_driver.cpp -- IpDrv.TcpNetDriver: joining and hosting a network game
 #include "tcp_net_play.h"
+#include "ipdrv_net_classes.h"
+#include "../object/subsystem_construct.h"
+
+void Escape(void *);
+
+// UTcpNetDriver::InternalConstructor
+void UTcpNetDriver::InternalConstructor(void *X)
+{
+    new ((EInternal *)X) UTcpNetDriver;
+}
 
 // UTcpNetDriver::InitConnect: the client's side opens one connection, to the server.
 UBOOL UTcpNetDriver::InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &Error)
 {
     Notify = InNotify;
-    bLanGame = URL.HasOption(L"LAN");
+    bLan = URL.HasOption(L"LAN");
     if (!InitBase(1, InNotify, URL, Error))
         return 0;
 
@@ -17,7 +27,7 @@ UBOOL UTcpNetDriver::InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &E
     Addr.sin_addr.S_un.S_un_b.s_b2 = 0;
     Addr.sin_addr.S_un.S_un_b.s_b3 = 0;
     Addr.sin_addr.S_un.S_un_b.s_b4 = 0;
-    ServerConnection = new (GObjTransientPkg) UTcpipConnection(GSpareSockets[SpareSocket], this,
+    ServerConnection = new (UObject::GObjTransientPkg) UTcpipConnection(GSpareSockets[SpareSocket], this,
         Addr, USOCK_Pending, 1, URL);
     ServerConnection->CreateChannel(CHTYPE_Control, 1, -1);
     return 1;
@@ -27,7 +37,7 @@ UBOOL UTcpNetDriver::InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &E
 UBOOL UTcpNetDriver::InitListen(FNetworkNotify *InNotify, FURL &URL, FString &Error)
 {
     Notify = InNotify;
-    bLanGame = URL.HasOption(L"LAN");
+    bLan = URL.HasOption(L"LAN");
     if (!InitBase(0, InNotify, URL, Error))
         return 0;
     URL.Host = AddressText(GListenAddress.sin_addr);
@@ -43,16 +53,35 @@ FString UTcpNetDriver::LowLevelGetNetworkNumber()
     return AddressText(GSpareAddresses[SpareSocket].sin_addr);
 }
 
-// Scaffolding for the link, not part of the unit.
-void Escape(void *);
+// UTcpNetDriver::LowLevelDestroy (name inferred from its role)
+void UTcpNetDriver::LowLevelDestroy()
+{
+    if (Socket) {
+        closesocket(Socket);
+        Socket = 0;
+    }
+}
+
+// FAKEMATCH: the original is the 245-byte constructor in net/net_driver_lifetime.cpp. NetPart is
+// invented. The body lets the link choose the convention of the call.
+void NetPart(void *Part);
+
+UNetDriver::UNetDriver()
+{
+    NetPart(this);
+}
+
+// Scaffolding for the link, not part of the units.
+typedef void (*FInternalConstructor)(void *X);
+FInternalConstructor GDriverConstructor;
+
+void Driver_tcp_net_driver_constructor()
+{
+    GDriverConstructor = UTcpNetDriver::InternalConstructor;
+}
+
 void Driver_net_driver_connect()
 {
-    static UBOOL (UTcpNetDriver::*Connect)(FNetworkNotify *, FURL &, FString &) =
-        &UTcpNetDriver::InitConnect;
-    static UBOOL (UTcpNetDriver::*Listen)(FNetworkNotify *, FURL &, FString &) =
-        &UTcpNetDriver::InitListen;
-    static FString (UTcpNetDriver::*Number)() = &UTcpNetDriver::LowLevelGetNetworkNumber;
-    Escape(&Connect);
-    Escape(&Listen);
-    Escape(&Number);
+    static UTcpNetDriver Driver;
+    Escape(&Driver);
 }

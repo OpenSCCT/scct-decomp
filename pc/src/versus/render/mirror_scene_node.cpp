@@ -12,10 +12,9 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../core/containers.h"
+#include "../math/identity_matrix.h"
 
 inline void* operator new(unsigned int, void* Mem) { return Mem; }
-
-extern FMatrix GIdentityMatrix;
 
 struct FMirrorMatrix : public FMatrix { FMirrorMatrix(const FPlane& Plane); };                       // 0x117a00
 

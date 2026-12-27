@@ -8,6 +8,7 @@
 #include "../core/containers.h"
 #include "../core/array_destroy.h"
 #include "../core/array_empty_all.h"
+#include "bsp_vertex_stream.h"
 
 // The renderer's device interface, as far as this function goes.
 class FRenderInterface {
@@ -33,17 +34,13 @@ struct FModelNode {
     BYTE unk_54[0x5c - 0x54];
 };
 
-struct FModelVertex {
-    BYTE unk_0[0x28];
-};
-
 #pragma pack(push, 4)
 // The vertices of one material with their cache entry: 0x38 bytes.
 struct FModelSection {
     ~FModelSection();                                       // RVA 0xa8c70
 
     void *unk_0;
-    TArray<FModelVertex> Vertices;
+    TArray<FBspVertex> Vertices;
     unsigned __int64 CacheId;       // +0x10
     BYTE unk_18[0x30 - 0x18];
     void *unk_30;

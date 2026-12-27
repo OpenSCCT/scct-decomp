@@ -13,26 +13,10 @@
 #include "../../math/core_math.h"
 #include "../../object/object.h"
 #include "../../materials/material.h"
+#include "../../canvas/canvas_util.h"
 
 class UClass;
 class UPackageMap;
-
-// A batch of tiles, text and lines in canvas coordinates.
-class FCanvasUtil {
-public:
-    // One color in all four corners (invented name).
-    void DrawBlendedTile(const FVector *Points, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                         UMaterial *InMaterial, FColor Color, BYTE Blending, UBOOL ZWrite,
-                         UBOOL AlphaTest)
-    {
-        DrawBlendedQuad(Points, U1, V1, U2, V2, InMaterial, Color, Color, Color, Color, Blending,
-                        ZWrite, AlphaTest);
-    }
-
-    void DrawBlendedQuad(const FVector *Points, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                         UMaterial *InMaterial, FColor Color1, FColor Color2, FColor Color3,
-                         FColor Color4, BYTE Blending, UBOOL ZWrite, UBOOL AlphaTest);
-};
 
 class FRenderInterface;
 

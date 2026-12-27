@@ -7,15 +7,11 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../level/primitive.h"
+#include "../object/uclass.h"
 
 class AActor;
 struct FVector;
 struct FCheckResult;
-
-class UClass {
-public:
-    BYTE unk_0[0x1cc];
-};
 
 class UMesh : public UPrimitive {
 public:

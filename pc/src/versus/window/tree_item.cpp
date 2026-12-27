@@ -1,4 +1,5 @@
 // tree_item.cpp -- how a line of a property window finds, draws and passes on itself
+
 #include "../build.h"
 #include "property_items.h"
 #include "../../unreal_types.h"
@@ -275,4 +276,31 @@ void Driver_17290(FTreeItem **Items, INT *Depths)
         Depths[i] = Items[i]->GetDepth();
     Depths[8] = Items[8]->GetDepth();
     Depths[9] = Items[9]->GetDepth();
+}
+
+// Never units of their own here; noinline stands for the callers this link does not have.
+
+// The link reads the functions below as context. Other sources record them.
+
+// WControl::WControl
+__declspec(noinline) WControl::WControl(WWindow *InOwnerWindow, INT InId, WNDPROC InSuperProc)
+    : WWindow(FName(NAME_None), InOwnerWindow), WindowDefWndProc(InSuperProc)
+{
+    ControlId = InId ? InId : InOwnerWindow->NextControlId++;
+    OwnerWindow->Controls.AddItem(this);
+}
+
+// WButton::WButton
+__declspec(noinline) WButton::WButton(WWindow *InOwner, INT InId, FDelegate InClicked,
+    WNDPROC InSuperProc)
+    : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), ClickDelegate(InClicked),
+      bDown(0)
+{
+}
+
+// WCoolButton::WCoolButton
+__declspec(noinline) WCoolButton::WCoolButton(WWindow *InOwner, INT InId, FDelegate InClicked,
+    DWORD InFrameFlags)
+    : WButton(InOwner, InId, InClicked), unk_94(0), FrameFlags(InFrameFlags)
+{
 }

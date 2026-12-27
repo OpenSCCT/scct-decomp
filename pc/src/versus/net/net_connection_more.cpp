@@ -6,17 +6,13 @@
 #include "../../unreal_types.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../actor/controller.h"
 
 
 class UFunction;
 
-class APlayerController : public UObject {
-public:
-    __declspec(noinline) void eventRecoveredServerConnection(INT A);
-};
-
 // RVA 0x10ed60
-void APlayerController::eventRecoveredServerConnection(INT A)
+__declspec(noinline) void APlayerController::eventRecoveredServerConnection(INT A)
 {
     struct { INT A; } Parms;
     Parms.A = A;

@@ -10,9 +10,9 @@
 #include "../core/containers.h"
 #include "../actor/detail_mode.h"
 #include "../actor/actor_types.h"
+#include "../core/qword.h"
 
 typedef unsigned int UINT;
-typedef unsigned __int64 QWORD;
 
 enum EClassFlags
 {
@@ -47,24 +47,21 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 
 #include "../core/mem_stack.h"
 #include "../core/output_device.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
+#include "../object/struct_is_child_of.h"
 
 void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8);
 
 class FOutputDevice;
 
 class UFunction;
-class UClass;
 class AActor;
 class APawn;
 class AZoneInfo;
 class ALevelInfo;
 class ULevel;
-
-struct FStateFrame
-{
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -74,31 +71,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
         || !StateFrame
         || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
-
-class UStruct : public UField
-{
-public:
-    UBOOL IsChildOf(const UStruct *SomeBase) const
-    {
-        for (const UStruct *Struct = this; Struct; Struct = (const UStruct *)Struct->SuperField)
-            if (Struct == SomeBase)
-                return 1;
-        return 0;
-    }
-};
-
-class UClass : public UStruct
-{
-public:
-    BYTE unk_30[0x88 - 0x30];
-    DWORD ClassFlags;                       // +0x88
-    BYTE unk_8c[0xac - 0x8c];
-    TArray<BYTE> Defaults;                  // +0xac
-    BYTE unk_b8[0x104 - 0xb8];
-    void (*ClassConstructor)(void *);       // +0x104
-
-    AActor *GetDefaultActor() { return (AActor *)Defaults.Data; }
-};
 
 class FCollisionHashBase
 {
@@ -382,8 +354,6 @@ UBOOL UnnamedSpotCheck(ULevel *Level, AActor *Info, const FVector *Extent, FVect
 void UnnamedSortHelper(ULevel *Level, AActor *Actor, INT Slot);
 void UnnamedFindBaseHelper(AActor *Actor, FLOAT Z);
 
-extern const FVector *GZeroVec_Standin;
-
 __declspec(noinline) UBOOL ULevel::FindSpot(const FVector &Extent, FVector &Location)
 {
     FVector *Loc = &Location;
@@ -393,7 +363,7 @@ __declspec(noinline) UBOOL ULevel::FindSpot(const FVector &Extent, FVector &Loca
     INT Best = 0;
     if (!UnnamedSpotCheck(Lev, Lev->GetLevelInfo(), Ext, Loc, Best))
         return 1;
-    if (Ext->X == GZeroVec_Standin->X && Ext->Y == GZeroVec_Standin->Y && Ext->Z == GZeroVec_Standin->Z)
+    if (Ext->X == GMath_Zero.Vector->X && Ext->Y == GMath_Zero.Vector->Y && Ext->Z == GMath_Zero.Vector->Z)
         return 0;
     for (INT i = 1; i <= 4; i++) {
         FVector Try = Start;
@@ -402,7 +372,7 @@ __declspec(noinline) UBOOL ULevel::FindSpot(const FVector &Extent, FVector &Loca
         if (!UnnamedSpotCheck(Lev, Lev->GetLevelInfo(), Ext, &Try, i)) {
             *Loc = Try;
             Loc = &Start;
-            Ext = GZeroVec_Standin;
+            Ext = GMath_Zero.Vector;
             Lev = (ULevel *)Lev->Outer;
             Best++;
             if (Best > 1)
@@ -560,7 +530,7 @@ __declspec(noinline) void Driver_Aux(ULevel **Levels, UClass **Classes, FName N,
     Escape(&GMalloc);
     Escape(&FMemStack::UnusedChunks);
     Escape(&AActor::PrivateStaticClass);
-    Escape(&GZeroVec_Standin);
+    Escape(&GMath_Zero);
     Escape(&GActorListClassA_Standin);
     Escape(&GActorListClassB_Standin);
     for (INT i = 0; i < Count; i++) {

@@ -1,8 +1,11 @@
-// Work item 0156: Versus RVA 0x40ff0-0x4150f.
-// Core math: FCoords::operator/=(FRotator), FCoords::operator/, VRand,
-// FRotator::Vector and FQuat helpers (UnMath.h / UnMath.cpp).
+// coords.cpp -- FCoords: rotating, scaling and inverting coordinate systems
+//
+// Core math: FCoords::operator/=(FRotator), FCoords::operator/, VRand, FRotator::Vector and FQuat
+// helpers (UnMath.h / UnMath.cpp).
 
+#include "../build.h"
 #include "core_math.h"
+#include "../../unreal_types.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" double __cdecl sqrt(double);
@@ -14,12 +17,7 @@ inline FVector FVector::UnsafeNormal() const
     return FVector(X * Scale, Y * Scale, Z * Scale);
 }
 
-// Global math table (GMath at 0x10ccac00); UnitCoords is its first member.
-// RVA 0x40950 is its sine/cosine helper for Unreal rotation units.
-
-// Constant vectors reached through references (0x10ccacc0, c4, b8, bc).
-
-// RVA 0x40ff0
+// FCoords::operator/=
 FCoords &FCoords::operator/=(const FRotator &Rot)
 {
     FLOAT S, C;
@@ -39,19 +37,19 @@ FCoords &FCoords::operator/=(const FRotator &Rot)
     return *this;
 }
 
-// RVA 0x411a0
+// FCoords::operator/
 FCoords FCoords::operator/(const FRotator &Rot) const
 {
     return FCoords(*this) /= Rot;
 }
 
-// RVA 0x41330 is the copy that the program keeps of the inline FRotator::Vector.
+// This is the copy that the program keeps of the inline FRotator::Vector.
 
-extern const FLOAT InvRandMax_41260; // 0x10c10a88, 1/RAND_MAX
+extern const FLOAT InvRandMax; // 1/RAND_MAX
 
-inline FLOAT appFrand() { return rand() * InvRandMax_41260; }
+inline FLOAT appFrand() { return rand() * InvRandMax; }
 
-// RVA 0x41260 (LTCG: result pointer in EDI)
+// VRand
 FVector VRand()
 {
     FVector Result;
@@ -73,10 +71,7 @@ inline FQuat FQuat::operator*(const FQuat &Q) const
         W * Q.W - X * Q.X - Y * Q.Y - Z * Q.Z);
 }
 
-// RVA 0x41370 is the out-of-line FQuat::operator* (LTCG: this in ECX,
-// Q in EDX, result in EAX).
-
-// RVA 0x413f0 (LTCG: this in ECX, result in EAX, vector by value).
+// FQuat::RotateVector
 FVector FQuat::RotateVector(FVector V) const
 {
     // (q.W*q.W - qv.qv) v + 2 (qv.v) qv + 2 q.W (qv x v)
@@ -87,7 +82,58 @@ FVector FQuat::RotateVector(FVector V) const
     return vOut;
 }
 
-// Scaffolding for the link, not part of the unit.
+// The compiler orders the operands of a product itself; the order follows the shape of the whole
+// function, so the helpers and the parentheses here are part of the match.
+
+// The determinant of the matrix with these rows.
+inline FLOAT FTriple(const FVector &X, const FVector &Y, const FVector &Z)
+{
+    return (X.X * (Y.Y * Z.Z - Y.Z * Z.Y)) + (X.Y * (Y.Z * Z.X - Y.X * Z.Z))
+         + (X.Z * (Y.X * Z.Y - Y.Y * Z.X));
+}
+
+inline FLOAT FCoords::Determinant() const { return FTriple(XAxis, YAxis, ZAxis); }
+
+void ASMTransformVector(const FCoords &Coords, const FVector &InVector, FVector &OutVector);
+
+// FCoords::GetInverse: unlike FCoords::Inverse it moves the origin by the new axes and does not
+// test for a zero determinant. The name is invented.
+__declspec(noinline) FCoords FCoords::GetInverse() const
+{
+    FLOAT RDet = 1.0f / (Determinant());
+    FCoords Temp;
+    Temp.XAxis = RDet * FVector((YAxis.Y * ZAxis.Z - YAxis.Z * ZAxis.Y),
+                                (ZAxis.Y * XAxis.Z - ZAxis.Z * XAxis.Y),
+                                (XAxis.Y * YAxis.Z - XAxis.Z * YAxis.Y));
+    Temp.YAxis = RDet * FVector((YAxis.Z * ZAxis.X - ZAxis.Z * YAxis.X),
+                                (ZAxis.Z * XAxis.X - XAxis.Z * ZAxis.X),
+                                (XAxis.Z * YAxis.X - XAxis.X * YAxis.Z));
+    Temp.ZAxis = RDet * FVector((YAxis.X * ZAxis.Y - YAxis.Y * ZAxis.X),
+                                (ZAxis.X * XAxis.Y - ZAxis.Y * XAxis.X),
+                                (XAxis.X * YAxis.Y - XAxis.Y * YAxis.X));
+    FVector NewOrigin;
+    ASMTransformVector(Temp, -Origin, NewOrigin);
+    return FCoords(NewOrigin, Temp.XAxis, Temp.YAxis, Temp.ZAxis);
+}
+
+// FCoords::operator+(const FVector&): translate the origin, keep the axes.
+
+// FCoords::operator+
+__declspec(noinline) FCoords FCoords::operator+(const FVector &Point) const
+{
+    FCoords Result(*this);
+    Result.Origin += Point;
+    return Result;
+}
+
+// Scaffolding for the link, not part of the units.
+void Driver_GetInverse(FCoords *Out, const FCoords *In)
+{
+    *Out = In->GetInverse();
+}
+
+void Driver_7c470(const FCoords *C, const FVector *P, FCoords *Out) { *Out = *C + *P; }
+
 void Escape(void *);
 void Driver_41260(FVector *Out) { *Out = VRand(); }
 void Driver_41370(FQuat *Out, const FQuat *A, const FQuat *B) { *Out = *A * *B; }

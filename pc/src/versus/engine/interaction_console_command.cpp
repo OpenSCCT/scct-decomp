@@ -18,15 +18,13 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "interactions.h"
+#include "player.h"
+#include "../script/frame.h"
 
 typedef char *va_list;
 
 extern "C" __declspec(dllimport) INT __cdecl _vsnwprintf(TCHAR *, unsigned int, const TCHAR *, va_list);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *, const TCHAR *);
-
-class UPlayer : public UObject, public FOutputDevice, public FExec
-{
-};
 
 class UViewport : public UPlayer
 {
@@ -46,23 +44,6 @@ static UBOOL ExecViewport(UInteractionMaster *Master, const TCHAR *Cmd, FOutputD
         return Master->Client->Viewports(0)->Exec(Cmd, Ar);
     return 0;
 }
-
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];                // 0x10c819d8
-
-struct FFrame : public FOutputDevice
-{
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void *Locals;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++

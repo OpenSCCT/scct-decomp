@@ -1,6 +1,8 @@
 // terminal_w_terminal_constructor.cpp -- constructors of the Window package's terminal and log
 // windows
+
 #include "controls.h"
+#include "../build.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscpy(TCHAR *Dest, const TCHAR *Source);
 
@@ -11,7 +13,6 @@ extern "C" void *__cdecl _alloca(unsigned int Size);
 // The Window package is built for a Unicode system; the ANSI call of each pair is never made, but
 // its stack storage still gives the calling function a frame pointer.
 #define GUnicodeOS 1
-typedef char ANSICHAR;
 INT winGetSizeANSI(const TCHAR *Source);
 ANSICHAR *winToANSI(ANSICHAR *Dest, const TCHAR *Source, INT Count);
 #define TCHAR_TO_ANSI(str) \
@@ -58,4 +59,20 @@ void Driver_54f0(void **Mem, FName *Names, WWindow *Owner, const TCHAR *Text, FA
 {
     new (Mem[0]) WLog(Text, File, Names[0], Owner);
     new (Mem[1]) WLog(Text, File, Names[1], Owner);
+}
+
+// Not recorded sources. The constructors' unwind code calls these destructors.
+
+// The link reads the functions below as context. Other sources record them.
+
+// WTerminalBase::~WTerminalBase
+WTerminalBase::~WTerminalBase()
+{
+    MaybeDestroy();
+}
+
+// WTerminal::~WTerminal
+WTerminal::~WTerminal()
+{
+    MaybeDestroy();
 }

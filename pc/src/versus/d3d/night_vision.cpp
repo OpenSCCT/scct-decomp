@@ -183,7 +183,7 @@ void FD3DRenderInterface::DrawNightVision(INT SizeX, INT SizeY)
     CurrentState->CommittedPass = 0;
     SetMaterialState(CurrentState->Passes[0], CurrentState->CullMode);
 
-    UBitmapMaterial *Noise = Viewport->Actor->Level->pNoise0Gauss;
+    UBitmapMaterial *Noise = (UBitmapMaterial *)Viewport->Actor->Level->pNoise0Gauss;
     RenDev->DeferredState.Textures[1] =
         CacheTexture(Noise->Get(Viewport->CurrentTime, Viewport)->GetRenderInterface())->Texture;
     RenDev->Direct3DDevice8->SetRenderTarget(RenDev->unk_30e1c, RenDev->unk_30e20);

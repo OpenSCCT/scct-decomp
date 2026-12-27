@@ -6,6 +6,7 @@
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client.h"
 #include "gameservice_subsystem.h"
+#include "../actor/replication_info.h"
 
 extern "C" __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE Value);
 
@@ -15,37 +16,6 @@ void AseWritePlayer(const char *Name, const char *Team, const char *Skin, const 
                     const char *Ping, const char *Time);
 
 #define UNKNOWN_PING 0xffff
-
-// Engine.TeamInfo
-class ATeamInfo {
-public:
-    BYTE unk_0[0x30c];
-    INT TeamIndex;                         // 0x30c
-};
-
-// Engine.PlayerReplicationInfo
-class APlayerReplicationInfo {
-public:
-    BYTE unk_0[0x310];
-    FString PlayerName;                    // 0x310
-    BYTE unk_31c[0x3c8 - 0x31c];
-    ATeamInfo *Team;                       // 0x3c8
-    BYTE unk_3cc[0x420 - 0x3cc];
-    INT GlobalScore;                       // 0x420
-    INT GlobalLevel;                       // 0x424
-    BYTE unk_428[0x448 - 0x428];
-    DWORD IsChatting : 1;                  // 0x448
-    DWORD bAdmin : 1;
-    DWORD bIsSpectator : 1;
-    DWORD bOnlySpectator : 1;
-};
-
-// Engine.GameReplicationInfo
-class AGameReplicationInfo {
-public:
-    BYTE unk_0[0x3ac];
-    TArray<APlayerReplicationInfo *> PRIArray;     // 0x3ac
-};
 
 extern FUbiClient *GReportedClient;        // 0x10c9224c
 

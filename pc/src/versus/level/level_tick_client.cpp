@@ -37,7 +37,7 @@ INT ULevel::ServerTickClient(UNetConnection *Connection, FLOAT DeltaTime)
                 && (Actor->NetUpdateFrequency >= MaxTickRate
                     || SinceLastRep * Actor->NetUpdateFrequency > 1.f)) {
                 UActorChannel *Channel = Actor->FindChannel(Connection);
-                if (Actor->bOnlyDirtyReplication && Channel && Channel->unk_90 && !Channel->unk_84
+                if (Actor->bOnlyDirtyReplication && Channel && Channel->Recent.Num() && !Channel->Dirty.Num()
                     && !Channel->bActorDirty) {
                     Channel->RelevantTime = NetDriver->Time;
                     continue;

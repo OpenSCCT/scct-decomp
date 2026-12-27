@@ -13,45 +13,22 @@
 #include "../object/object.h"
 #include "draw_type.h"
 #include "actor_types.h"
+#include "../core/qword.h"
+#include "pawn.h"
+#include "controller.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 #pragma pack(push, 4)
 
-typedef unsigned __int64 QWORD;
-
-#define RESULT_DECL void *const Result
 
 
 class UFunction;
 class UStruct;
-class UClass;
 class UStaticMesh;
 class USound;
 class ULevel;
-class AActor;
-class APawn;
 class ALevelInfo;
-struct FFrame;
-
-struct FStateFrame {
-    BYTE unk_0[0x1c];
-    QWORD ProbeMask;
-};
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_OBJECT(Cls, Var) Cls *Var = 0; Stack.Step(Stack.Object, &Var)
@@ -78,63 +55,6 @@ public:
                                                    AActor *SoundMaker, BYTE OcclusionType);
     UBOOL SingleLineCheck(void *Hit, AActor *SourceActor, const FVector &End,
                           const FVector &Start, DWORD TraceFlags, void *Extent);
-};
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x80 - 0x28];
-    FVector Location;               // 0x80
-    BYTE unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;            // 0xb0
-    BYTE PrePivot[0xc8 - 0xbc];
-    FBox Box;                       // 0xc8
-    BYTE unk_e0[0x100 - 0xe0];
-    UStaticMesh *StaticMesh;        // 0x100
-    BYTE unk_104[0x134 - 0x104];
-    INT RenderRevision;             // 0x134
-    BYTE unk_138[0x1a0 - 0x138];
-    ALevelInfo *Level;              // 0x1a0
-    ULevel *XLevel;                 // 0x1a4
-    BYTE unk_1a8[0x1c4 - 0x1a8];
-    INT *unk_1c4;                   // 0x1c4
-    INT unk_1c8;                    // 0x1c8
-    BYTE unk_1cc[0x250 - 0x1cc];
-    DWORD AntiPortal;               // 0x250
-    BYTE unk_254[0x2d9 - 0x254];
-    BYTE DrawType;                  // 0x2d9
-    BYTE unk_2da[0x2e5 - 0x2da];
-    BYTE SoundOcclusion;            // 0x2e5
-    BYTE unk_2e6[0x2ec - 0x2e6];
-    DWORD unk_2ec;                  // 0x2ec
-    DWORD unk_2f0;                  // 0x2f0
-
-    void Refresh_90de0();
-    __declspec(noinline) void SetStaticMesh(UStaticMesh *NewStaticMesh);
-    __declspec(noinline) void SetDrawType(EDrawType NewDrawType);
-    __declspec(noinline) void SetDrawScale3D(FVector NewScale3D);
-
-    void execSetStaticMesh(FFrame &Stack, RESULT_DECL);
-    void execSetDrawType(FFrame &Stack, RESULT_DECL);
-    void execSetDrawScale3D(FFrame &Stack, RESULT_DECL);
-};
-
-class APawn : public AActor {
-public:
-};
-
-class AController : public AActor {
-public:
-    BYTE unk_2f4[0x2fc - 0x2f4];
-    APawn *Pawn;                    // 0x2fc
-
-    virtual void CheckHearSound(AActor *SoundMaker, INT Id, USound *S,
-                                const FVector &Parameters, FLOAT Radius,
-                                UBOOL bAttenuate, UBOOL bUnused);
-    __declspec(noinline) UBOOL CanHearSound(const FVector &HearSource,
-                                            AActor *SoundMaker, FLOAT Radius);
-    __declspec(noinline) void eventAIHearSound(AActor *Actor, INT Id, USound *S,
-                                               FVector SoundLocation, FVector Parameters,
-                                               UBOOL Attenuate);
 };
 
 // AActor::execSetStaticMesh (RVA 0x124ea0)
@@ -184,59 +104,54 @@ void UnnamedInsert(FCollisionHash *Hash, AActor *Actor, INT X);
 __declspec(noinline) void FCollisionHash::AddActor(AActor *Actor)
 {
     FBox Tmp, Tmp2;
-    if (!Actor || (Actor->unk_2f0 & 0x40))
+    if (!Actor || Actor->bPendingDelete)
         return;
     if (Actor->RenderRevision > 0)
         FCollisionHash_RemoveActor(this, Actor);
-    Actor->Box = *UnnamedBox(Actor, &Tmp);
-    Actor->Box = *UnnamedExpand(&Actor->Box, &Tmp2, 4.2f);
-    for (INT i = 0; i < Actor->unk_1c8; i++)
-        UnnamedInsert(this, Actor, Actor->unk_1c4[i]);
+    Actor->OctreeBox = *UnnamedBox(Actor, &Tmp);
+    Actor->OctreeBox = *UnnamedExpand(&Actor->OctreeBox, &Tmp2, 4.2f);
+    for (INT i = 0; i < Actor->Leaves.Num(); i++)
+        UnnamedInsert(this, Actor, Actor->Leaves(i));
 }
 
-__declspec(noinline) void AActor::Refresh_90de0()
+__declspec(noinline) void AActor::ClearRenderData()
 {
     RenderRevision++;
     if (AntiPortal)
-        for (INT i = 0; i < unk_1c8; i++)
-            UnnamedUse(this, unk_1c4[i]);
+        for (INT i = 0; i < Leaves.Num(); i++)
+            UnnamedUse(this, Leaves(i));
 }
 
-void AActor::SetStaticMesh(UStaticMesh *NewStaticMesh)
+__declspec(noinline) void AActor::SetStaticMesh(UStaticMesh *NewStaticMesh)
 {
-    if ((unk_2f0 & 0x1000) && XLevel->Hash)
+    if (bCollideActors && XLevel->Hash)
         FCollisionHash_RemoveActor(XLevel->Hash, this);
     StaticMesh = NewStaticMesh;
-    if ((unk_2f0 & 0x1000) && XLevel->Hash)
+    if (bCollideActors && XLevel->Hash)
         XLevel->Hash->AddActor(this);
-    unk_2ec |= 4;
-    Refresh_90de0();
+    bNetDirty = 1;
+    ClearRenderData();
 }
 
-void AActor::SetDrawType(EDrawType NewDrawType)
+__declspec(noinline) void AActor::SetDrawType(EDrawType NewDrawType)
 {
-    if ((unk_2f0 & 0x1000) && XLevel->Hash)
+    if (bCollideActors && XLevel->Hash)
         FCollisionHash_RemoveActor(XLevel->Hash, this);
     DrawType = (BYTE)NewDrawType;
-    if ((unk_2f0 & 0x1000) && XLevel->Hash)
+    if (bCollideActors && XLevel->Hash)
         XLevel->Hash->AddActor(this);
-    unk_2ec |= 4;
+    bNetDirty = 1;
 }
 
-void AActor::SetDrawScale3D(FVector NewScale3D)
+__declspec(noinline) void AActor::SetDrawScale3D(FVector NewScale3D)
 {
-    if ((unk_2f0 & 0x1000) && XLevel->Hash)
+    if (bCollideActors && XLevel->Hash)
         FCollisionHash_RemoveActor(XLevel->Hash, this);
     DrawScale3D = NewScale3D;
-    if ((unk_2f0 & 0x1000) && XLevel->Hash)
+    if (bCollideActors && XLevel->Hash)
         XLevel->Hash->AddActor(this);
-    unk_2ec |= 4;
+    bNetDirty = 1;
 }
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;
-};
 
 extern UClass *GPawnStaticClass;
 extern void *GZeroExtent;
@@ -261,7 +176,7 @@ UBOOL ULevel::CheckSoundOcclusion(const FVector &Start, const FVector &End,
     }
 }
 
-UBOOL AController::CanHearSound(const FVector &HearSource, AActor *SoundMaker, FLOAT Radius)
+__declspec(noinline) UBOOL AController::CanHearSound(const FVector &HearSource, AActor *SoundMaker, FLOAT Radius)
 {
     if (!XLevel->CheckSoundOcclusion(SoundMaker->Location, HearSource, SoundMaker,
                                      SoundMaker->SoundOcclusion)) {
@@ -269,7 +184,7 @@ UBOOL AController::CanHearSound(const FVector &HearSource, AActor *SoundMaker, F
         PointRegionQuery(XLevel->Model, &R1, Level, &HearSource);
         PointRegionQuery(XLevel->Model, &R2, Level, &SoundMaker->Location);
         AActor *A = 0;
-        for (UClass *C = SoundMaker->Class; C; C = C->SuperField) {
+        for (UClass *C = SoundMaker->Class; C; C = C->GetSuperClass()) {
             if (C == GPawnStaticClass) {
                 A = SoundMaker;
                 break;
@@ -291,7 +206,7 @@ UBOOL AController::CanHearSound(const FVector &HearSource, AActor *SoundMaker, F
     return (dx * dx + dy * dy + dz * dz) < (MaxDist * MaxDist);
 }
 
-void AController::eventAIHearSound(AActor *Actor, INT Id, USound *S, FVector SoundLocation,
+__declspec(noinline) void AController::eventAIHearSound(AActor *Actor, INT Id, USound *S, FVector SoundLocation,
                                    FVector Parameters, UBOOL Attenuate)
 {
     struct AController_eventAIHearSound_Parms {
@@ -341,10 +256,16 @@ void Driver_124f20(AActor *A, AActor *B, FVector V)
     B->SetDrawScale3D(V);
 }
 
+#pragma inline_depth(0)
+void Keep_CheckHearSound(AController *Object, AActor *SoundMaker, INT Id, USound *Sound, const FVector &Parameters, FLOAT Radius, UBOOL bAttenuate, UBOOL bUnused)
+{
+    Object->AController::CheckHearSound(SoundMaker, Id, Sound, Parameters, Radius, bAttenuate, bUnused);
+}
+#pragma inline_depth()
+
 void Driver_124f70(AController *C, AActor *Maker, INT Id, USound *S,
                    const FVector &Params, FLOAT Radius, UBOOL bAtt, UBOOL bUn)
 {
-    AController Inst;
-    Escape(&Inst);
+    Escape((void *)&Keep_CheckHearSound);
     Escape((void *)(INT)C->CanHearSound(Params, Maker, Radius));
 }

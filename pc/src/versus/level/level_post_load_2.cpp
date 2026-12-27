@@ -16,12 +16,7 @@ extern "C" double pow(double, double);
 #include "../core/name_table.h"
 #include "../math/core_math.h"
 #include "../object/field.h"
-
-class UClass;
-
-class UClass : public UField
-{
-};
+#include "../object/uclass.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

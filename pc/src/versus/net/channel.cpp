@@ -1,57 +1,184 @@
-// Work item 0180 (RVA 0xe0020-0xe04d4): UChannel::SendBunch and its helpers.
-// Names follow UE2 UnChan.cpp: the "FOutBunch" allocation tag, the reliable
-// buffer limit of 127, the merge test against LastOut/LastEnd and the
-// SetClosingFlag call on bClose identify UChannel::SendBunch and
-// UChannel::IsNetReady. The copy constructors and assignment operators are the
-// compiler-generated members of FArchive, FBitWriter and FOutBunch.
-// This object was built with LTCG (custom register conventions) and only
-// explicitly inline functions inlined (match flags /O2 /Ob1 /Gy /GX); see the
-// drivers at the end. FArchive's copy constructor and FBitWriter's assignment
-// are written out of line because retail calls them rather than inlining them.
-// Retail inlines the final LastOut assignment in SendBunch but calls
-// FOutBunch::operator= for the merge case, so that copy is spelled out member
-// by member here.
-#include "../build.h"
-#include "../../unreal_types.h"
-#include "../core/memory_allocator.h"
-#include "../core/archive.h"
-#include "../core/containers.h"
+// channel.cpp -- UChannel, a numbered stream of bunches over a network connection
+//
+// A reliable bunch stays in a list of its channel until the other side has acknowledged it. One
+// that arrives too early waits in a list too.
+#include "channels.h"
+#include "net_driver.h"
+#include "../core/memory_operators.h"
 #include "../core/array_construct.h"
+#include "../core/array_remove.h"
+#include "../core/array_remove_item.h"
+#include "../object/object_destroy.h"
 
-void *appMemcpy(void *Dest, const void *Src, INT Count);
+void appMemcpy(void *Dest, const void *Src, INT Count);
 #include "../core/array_assign_plain.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 
-// TArray copy constructor (RVA 0xe1a90), out of line in retail.
-template<class T> TArray<T>::TArray(const TArray &Other)
-:   FArray(Other.ArrayNum, sizeof(T))
+enum { INDEX_NONE = -1 };
+enum {
+    RELIABLE_BUFFER = 128       // bunches of one channel that may wait for an answer
+};
+
+// TArray<T>::TArray
+template<class T> __declspec(noinline) TArray<T>::TArray(const TArray &Other)
+    : FArray(Other.ArrayNum, sizeof(T))
 {
     appMemcpy(Data, Other.Data, ArrayNum * sizeof(T));
 }
 
-FArchive::FArchive(const FArchive &Other)
-:   ArVer(Other.ArVer), ArNetVer(Other.ArNetVer), ArLicenseeVer(Other.ArLicenseeVer),
-    ArIsLoading(Other.ArIsLoading), ArIsSaving(Other.ArIsSaving), ArIsTrans(Other.ArIsTrans),
-    ArIsPersistent(Other.ArIsPersistent), ArForEdit(Other.ArForEdit), ArForClient(Other.ArForClient),
-    ArForServer(Other.ArForServer), ArIsError(Other.ArIsError), ArIsCriticalError(Other.ArIsCriticalError),
-    unk_34(Other.unk_34), MaxTextLength(Other.MaxTextLength), Limit(Other.Limit)
+// UChannel::RouteDestroy: a connection that goes takes its channels along.
+__declspec(noinline) UBOOL UChannel::RouteDestroy()
+{
+    if (Connection && (Connection->GetFlags() & RF_Unreachable)) {
+        ClearFlags(RF_Destroyed);
+        if (Connection->ConditionalDestroy())
+            return 1;
+        SetFlags(RF_Destroyed);
+    }
+    return 0;
+}
+
+// UChannel::SetClosingFlag
+void UChannel::SetClosingFlag()
+{
+    Closing = 1;
+}
+
+// UChannel::Close
+void UChannel::Close()
+{
+    if (!Closing && (Connection->State == USOCK_Open || Connection->State == USOCK_Pending)) {
+        FOutBunch CloseBunch(this, 1);
+        CloseBunch.bReliable = 1;
+        SendBunch(&CloseBunch, 0);
+    }
+}
+
+// UChannel::Destroy
+void UChannel::Destroy()
+{
+    for (FOutBunch *Out = OutRec, *NextOut; Out; Out = NextOut) {
+        NextOut = Out->Next;
+        delete Out;
+    }
+    for (FInBunch *In = InRec, *NextIn; In; In = NextIn) {
+        NextIn = In->Next;
+        delete In;
+    }
+    Connection->OpenChannels.RemoveItem(this);
+    Connection->Channels[ChIndex] = 0;
+    Connection = 0;
+    UObject::Destroy();
+}
+
+// UChannel::ReceivedAcks: frees the acknowledged bunches at the head of the list.
+void UChannel::ReceivedAcks()
+{
+    UBOOL bClosed = 0;
+    while (OutRec && OutRec->ReceivedAck) {
+        bClosed |= OutRec->bClose;
+        FOutBunch *Release = OutRec;
+        OutRec = OutRec->Next;
+        delete Release;
+        NumOutRec--;
+        Connection->UnAckBunches--;
+    }
+    if (bClosed || (OpenTemporary && OpenAcked))
+        delete this;
+}
+
+// UChannel::Tick sends the opening bunches again that have waited more than a second for an answer
+void UChannel::Tick()
+{
+    if (ChIndex == 0 && !OpenAcked) {
+        for (FOutBunch *Out = OutRec; Out; Out = Out->Next) {
+            if (!Out->ReceivedAck) {
+                FLOAT Wait = Connection->Driver->Time - Out->Time;
+                if (Wait > 1.f)
+                    Connection->SendRawBunch(*Out, 0);
+            }
+        }
+    }
+}
+
+// UChannel::ReceivedSequencedBunch
+inline UBOOL UChannel::ReceivedSequencedBunch(FInBunch &Bunch)
+{
+    if (Bunch.bReliable)
+        Connection->InReliable[ChIndex] = Bunch.ChSequence;
+    if (!Closing)
+        ReceivedBunch(Bunch);
+    if (Bunch.bClose) {
+        delete this;
+        return 1;
+    }
+    return 0;
+}
+
+// UChannel::ReceivedRawBunch puts the bunches in sequence.
+void UChannel::ReceivedRawBunch(FInBunch &Bunch)
+{
+    if (Bunch.bReliable
+        && BestSignedDifference(Bunch.ChSequence, Connection->InReliable[ChIndex] + 1,
+                                MAX_CHSEQUENCE) != 0) {
+        FInBunch **InPtr;
+        for (InPtr = &InRec; *InPtr; InPtr = &(*InPtr)->Next) {
+            INT Difference =
+                BestSignedDifference(Bunch.ChSequence, (*InPtr)->ChSequence, MAX_CHSEQUENCE);
+            if (Difference == 0)
+                return;
+            if (Difference < 0)
+                break;
+        }
+        FInBunch *New = new (L"FInBunch") FInBunch(Bunch);
+        New->Next = *InPtr;
+        *InPtr = New;
+        NumInRec++;
+    } else {
+        if (ReceivedSequencedBunch(Bunch))
+            return;
+        while (InRec) {
+            if (InRec->ChSequence != Connection->InReliable[ChIndex] + 1)
+                break;
+            FInBunch *Release = InRec;
+            InRec = InRec->Next;
+            NumInRec--;
+            UBOOL bDeleted = ReceivedSequencedBunch(*Release);
+            delete Release;
+            if (bDeleted)
+                return;
+        }
+    }
+}
+
+// FBitReader::FBitReader
+__declspec(noinline) FBitReader::FBitReader(const FBitReader &Other)
+    : FArchive(Other), Buffer(Other.Buffer), Num(Other.Num), Pos(Other.Pos)
 {
 }
 
-class FBitWriter : public FArchive
+// FInBunch::FInBunch
+__declspec(noinline) FInBunch::FInBunch(const FInBunch &Other)
+    : FBitReader(Other), Next(Other.Next), Connection(Other.Connection), ChIndex(Other.ChIndex),
+      ChType(Other.ChType), ChSequence(Other.ChSequence), PacketId(Other.PacketId),
+      bOpen(Other.bOpen), bClose(Other.bClose), bReliable(Other.bReliable)
 {
-public:
-    TArray<BYTE> Buffer;    // 0x40
-    _WORD Num;              // 0x4c
-    _WORD Max;              // 0x4e
-    BYTE *GetData() { return &((BYTE *)Buffer.Data)[0]; }
-    _WORD GetNumBits() { return Num; }
-    _WORD GetNumBytes() { return (Num + 7) >> 3; }
-    FBitWriter &operator=(const FBitWriter &Other);
-};
+}
 
-FBitWriter &FBitWriter::operator=(const FBitWriter &Other)
+// FArchive::FArchive
+__declspec(noinline) FArchive::FArchive(const FArchive &Other)
+    : ArVer(Other.ArVer), ArNetVer(Other.ArNetVer), ArLicenseeVer(Other.ArLicenseeVer),
+      ArIsLoading(Other.ArIsLoading), ArIsSaving(Other.ArIsSaving), ArIsTrans(Other.ArIsTrans),
+      ArIsPersistent(Other.ArIsPersistent), ArForEdit(Other.ArForEdit),
+      ArForClient(Other.ArForClient), ArForServer(Other.ArForServer), ArIsError(Other.ArIsError),
+      ArIsCriticalError(Other.ArIsCriticalError), unk_34(Other.unk_34),
+      MaxTextLength(Other.MaxTextLength), Limit(Other.Limit)
+{
+}
+
+// FBitWriter::operator=
+__declspec(noinline) FBitWriter &FBitWriter::operator=(const FBitWriter &Other)
 {
     Buffer = Other.Buffer;
     Num = Other.Num;
@@ -59,125 +186,20 @@ FBitWriter &FBitWriter::operator=(const FBitWriter &Other)
     return *this;
 }
 
-class FBitWriterMark
-{
-public:
-    UBOOL Overflowed;
-    _WORD Num;
-    FBitWriterMark() {}
-    FBitWriterMark(FBitWriter &Writer) : Overflowed(Writer.ArIsError), Num(Writer.GetNumBits()) {}
-    void __stdcall Pop(FBitWriter &Writer);
-};
-
-class UChannel;
-
-struct FTime { DWORD Lo, Hi; };
-
-class FOutBunch : public FBitWriter
-{
-public:
-    FOutBunch *Next;        // 0x50
-    UChannel *Channel;      // 0x54
-    FTime Time;             // 0x58
-    INT ChIndex;            // 0x60
-    INT ChType;             // 0x64
-    INT ChSequence;         // 0x68
-    INT PacketId;           // 0x6c
-    BYTE bOpen;             // 0x70
-    BYTE bClose;            // 0x71
-    BYTE bReliable;         // 0x72
-    BYTE ReceivedAck;       // 0x73
-};
-
-struct FNetQueue            // unnamed sub-object at UNetConnection+0x68
-{
-    BYTE unk_0[0x8c];
-    INT QueuedBytes;        // 0x8c
-};
-
-class UNetConnection
-{
-public:
-    BYTE unk_0[0x68];
-    FNetQueue *Queue;       // 0x68
-    BYTE unk_6c[0xb8 - 0x6c];
-    INT OutBunches;         // 0xb8
-    BYTE unk_bc[0xc0 - 0xbc];
-    INT MaxPacket;          // 0xc0
-    BYTE unk_c4[0x104 - 0xc4];
-    FBitWriterMark LastStart;   // 0x104
-    FBitWriterMark LastEnd;     // 0x10c
-    UBOOL AllowMerge;           // 0x114
-    INT unk_118;                // 0x118
-    FOutBunch *LastOutBunch;    // 0x11c
-    FOutBunch LastOut;          // 0x120
-    BYTE unk_194[0x1f4 - 0x194];
-    INT OutBunAcc;              // 0x1f4
-    BYTE unk_1f8[0x23c - 0x1f8];
-    FBitWriter Out;             // 0x23c
-    BYTE unk_28c[0x16ec - 0x28c];
-    INT OutReliable[1];         // 0x16ec
-
-    INT __stdcall SendRawBunch(FOutBunch &Bunch, UBOOL InAllowMerge);
-    UBOOL IsNetReady(UBOOL Saturate)
-    {
-        if (Saturate)
-            Queue->QueuedBytes = -Out.GetNumBytes();
-        return Queue->QueuedBytes + Out.GetNumBytes() <= 0;
-    }
-};
-
-class UChannel
-{
-public:
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
-    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
-    virtual void V08(); virtual void V09(); virtual void V10(); virtual void V11();
-    virtual void V12(); virtual void V13(); virtual void V14(); virtual void V15();
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22();
-    virtual void SetClosingFlag();  // slot 0x5c
-
-    BYTE ObjPad[0x28 - 4];
-    UNetConnection *Connection; // 0x28
-    INT ChIndex;                // 0x2c
-    INT OpenPacketId;           // 0x30
-    INT unk_34;
-    INT NumOutRec;              // 0x38
-    INT unk_3c;
-    INT unk_40;
-    FOutBunch *OutRec;          // 0x44
-    INT OutBytes;               // 0x48
-    INT unk_4c;
-    INT unk_50;
-    _WORD unk_54;
-    _WORD OpenTemporary : 1;    // 0x56 bit 0
-    _WORD OpenedLocally : 1;    // 0x56 bit 1
-
-    INT SendBunch(FOutBunch *Bunch, UBOOL Merge);
-    UBOOL IsNetReady(UBOOL Saturate);
-};
-
-INT UChannel::SendBunch(FOutBunch *Bunch, UBOOL Merge)
+// UChannel::SendBunch joins the bunch with the last one when both are of this channel and fit
+// into the packet. A reliable bunch is kept until its packet is acknowledged.
+__declspec(noinline) INT UChannel::SendBunch(FOutBunch *Bunch, UBOOL Merge)
 {
     OutBytes += Bunch->GetNumBytes();
-
-    // Set bunch flags.
-    if (OpenPacketId == -1 && OpenedLocally)
-    {
+    if (OpenPacketId == INDEX_NONE && OpenedLocally) {
         Bunch->bOpen = 1;
         OpenTemporary = !Bunch->bReliable;
     }
 
-    // Contemplate merging.
     FOutBunch *OutBunch = 0;
-    if (Merge
-        && Connection->LastOut.ChIndex == Bunch->ChIndex
-        && Connection->AllowMerge
-        && Connection->LastEnd.Num
-        && Connection->LastEnd.Num == Connection->Out.GetNumBits()
-        && Connection->Out.GetNumBits() + Bunch->GetNumBits() + 65 <= Connection->MaxPacket)
-    {
+    if (Merge && Connection->LastOut.ChIndex == Bunch->ChIndex && Connection->AllowMerge
+        && Connection->LastEnd.Num && Connection->LastEnd.Num == Connection->Out.GetNumBits()
+        && Connection->Out.GetNumBits() + Bunch->GetNumBits() + 65 <= Connection->MaxPacket) {
         Connection->LastOut.SerializeBits(Bunch->GetData(), Bunch->GetNumBits());
         Connection->LastOut.bReliable |= Bunch->bReliable;
         Connection->LastOut.bOpen |= Bunch->bOpen;
@@ -188,42 +210,35 @@ INT UChannel::SendBunch(FOutBunch *Bunch, UBOOL Merge)
         Connection->OutBunAcc--;
     }
 
-    // Find outgoing bunch index.
-    if (Bunch->bReliable)
-    {
-        if (!OutBunch)
-        {
+    if (Bunch->bReliable) {
+        if (!OutBunch) {
             Bunch->Next = 0;
             Bunch->ChSequence = ++Connection->OutReliable[ChIndex];
             NumOutRec++;
-            Connection->OutBunches++;
-            OutBunch = new(L"FOutBunch") FOutBunch(*Bunch);
+            Connection->UnAckBunches++;
+            OutBunch = new (L"FOutBunch") FOutBunch(*Bunch);
             FOutBunch **OutLink;
-            for (OutLink = &OutRec; *OutLink; OutLink = &(*OutLink)->Next);
+            for (OutLink = &OutRec; *OutLink; OutLink = &(*OutLink)->Next)
+                ;
             *OutLink = OutBunch;
-        }
-        else
-        {
+        } else {
             Bunch->Next = OutBunch->Next;
             *OutBunch = *Bunch;
         }
         Connection->LastOutBunch = OutBunch;
-    }
-    else
-    {
+    } else {
         OutBunch = Bunch;
         Connection->LastOutBunch = 0;
     }
 
-    // Send the raw bunch.
     OutBunch->ReceivedAck = 0;
     INT PacketId = Connection->SendRawBunch(*OutBunch, 1);
-    if (OpenPacketId == -1 && OpenedLocally)
+    if (OpenPacketId == INDEX_NONE && OpenedLocally)
         OpenPacketId = PacketId;
     if (OutBunch->bClose)
         SetClosingFlag();
 
-    // Update channel sequence count.
+    // The members one by one: the assignment above is a call, this one stands in line.
     FOutBunch &Last = Connection->LastOut;
     Last.Buffer = OutBunch->Buffer;
     Last.Num = OutBunch->Num;
@@ -240,26 +255,59 @@ INT UChannel::SendBunch(FOutBunch *Bunch, UBOOL Merge)
     Last.bReliable = OutBunch->bReliable;
     Last.ReceivedAck = OutBunch->ReceivedAck;
     Connection->LastEnd = FBitWriterMark(Connection->Out);
-
     return PacketId;
 }
 
+// UChannel::IsNetReady
 UBOOL UChannel::IsNetReady(UBOOL Saturate)
 {
-    if (NumOutRec >= 127)
+    if (NumOutRec >= RELIABLE_BUFFER - 1)
         return 0;
     return Connection->IsNetReady(Saturate);
 }
 
-// Scaffolding for the link, not part of the unit.
+// UChannel::IsKnownChannelType
+UBOOL UChannel::IsKnownChannelType(INT Type)
+{
+    return Type >= 0 && Type < CHTYPE_MAX && ChannelClasses[Type];
+}
+
+// UChannel::ReceivedNak sends the bunches of a lost packet again.
+void UChannel::ReceivedNak(INT NakPacketId)
+{
+    for (FOutBunch *Out = OutRec; Out; Out = Out->Next)
+        if (Out->PacketId == NakPacketId && !Out->ReceivedAck)
+            Connection->SendRawBunch(*Out, 0);
+}
+
+// UChannel::Init
+void UChannel::Init(UNetConnection *InConnection, INT InChIndex, UBOOL InOpenedLocally)
+{
+    Connection = InConnection;
+    ChIndex = InChIndex;
+    OpenedLocally = InOpenedLocally;
+    OpenPacketId = INDEX_NONE;
+    unk_3c = Connection->NegotiatedVer;
+}
+
+// Scaffolding for the link, not part of the units; the program takes the allocator's address.
+#pragma inline_depth(0)
 void Escape(void *);
-INT Driver_e0090(UChannel *C, FOutBunch *B, FOutBunch *B2, UBOOL M)
+INT Driver_Channel(UChannel *Channel, UChannel *Other, FInBunch *In, FOutBunch *Out, INT Number)
 {
     Escape(&GMalloc);
-    C->SendBunch(B, M);
-    return C->SendBunch(B2, 0);
+    Channel->UChannel::Init(Other->Connection, Number, 1);
+    Channel->UChannel::Tick();
+    Channel->UChannel::ReceivedNak(Number);
+    Channel->UChannel::Close();
+    Channel->ReceivedRawBunch(In[0]);
+    Other->ReceivedRawBunch(In[1]);
+    Channel->ReceivedAcks();
+    Other->ReceivedAcks();
+    Channel->SendBunch(Out, Number);
+    Other->SendBunch(Out + 1, 0);
+    return Channel->IsNetReady(Number) + Other->IsNetReady(0) + Channel->IsNetReady(1)
+           + UChannel::IsKnownChannelType(Number) + UChannel::IsKnownChannelType(Number ^ 3)
+           + Channel->RouteDestroy() + Other->RouteDestroy();
 }
-UBOOL Driver_e0480(UChannel *C, UChannel *D, UBOOL S)
-{
-    return C->IsNetReady(S) && D->IsNetReady(0) && C->IsNetReady(1);
-}
+#pragma inline_depth()

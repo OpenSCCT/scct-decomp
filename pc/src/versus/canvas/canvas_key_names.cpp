@@ -1,6 +1,7 @@
 // canvas_key_names.cpp -- UCanvas: the names of the player's keys in canvas text
 #include "canvas_natives.h"
 #include "../core/exec.h"
+#include "../engine/interactions.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
@@ -11,18 +12,7 @@ extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCH
 INT __cdecl appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 
 #include "../core/string_output_device_construct.h"
-
-// The object at 0x64 of the player's viewport, as far as this file uses it. Names invented.
-struct FKeyNameTable {
-    BYTE unk_00[0x34];
-    FString Names[255];         // 0x34
-};
-
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-public:
-    BYTE unk_30[0x34];
-    FKeyNameTable *KeyTable;    // 0x64
-};
+#include "../engine/player.h"
 
 class APlayerController {
 public:
@@ -161,7 +151,7 @@ void UCanvas::ReplaceTextTokens(TCHAR *Text)
                 Key = FindKeyForBinding(L"ShowMenu", Player);
             }
             if (Key != -1) {
-                appSprintf(Buffer, L"%s", *Player->Player->KeyTable->Names[Key]);
+                appSprintf(Buffer, L"%s", *Player->Player->GUIController->LocalizedKeyName[Key]);
                 INT Added = wcslen(Buffer);
                 wcscat(Buffer, Text + i + Count + 1);
                 Text[i] = 0;

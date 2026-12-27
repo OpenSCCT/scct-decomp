@@ -164,23 +164,17 @@ template <class T, class U> inline T Lerp(const T &A, const T &B, const U &Alpha
 }
 
 class UViewport;
+class FOutputDevice;
 class FRenderInterface;
 
-struct FStatGraphLine {
-    UBOOL bHideLine;
-    TArray<FLOAT> DataHistory;
-    INT WritePos;
-    FColor LineColor;
-    FString LineName;
-    FLOAT YRange[2];
-    FLOAT AutoScale;
-    UBOOL bAutoScale;
-};
+#include "stat_graph_line.h"
 
 class FStatGraph {
 public:
     void AddDataPoint(FString LineName, FLOAT Data, UBOOL bAutoAdd);
     void RemoveLine(FString LineName);
+    void AutoScale();
+    UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
     void Render(UViewport *Viewport, FRenderInterface *RI);
 
     UBOOL bHideGraph;

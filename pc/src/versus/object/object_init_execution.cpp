@@ -7,8 +7,8 @@
 #include "../core/memory_allocator.h"
 #include "../core/output_device.h"
 #include "object.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../script/frame.h"
 
 // Unreal Core is built with 4-byte packing.
 #pragma pack(push, 4)
@@ -26,28 +26,6 @@ inline void operator delete(void *Ptr)
 class UClass;
 class UStruct;
 class UState;
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    FFrame(UObject *InObject);
-    virtual void Serialize(const TCHAR *Text, EName Event);
-};
-
-struct FStateFrame : public FFrame
-{
-    FFrame *CurrentFrame;
-    UState *StateNode;
-    QWORD ProbeMask;
-    INT LatentAction;
-
-    FStateFrame(UObject *InObject);
-    virtual void Serialize(const TCHAR *Text, EName Event);
-};
 
 inline FFrame::FFrame(UObject *InObject)
     : Node(InObject ? (UStruct *)InObject->Class : 0), Object(InObject), Code(0), Locals(0)

@@ -9,6 +9,8 @@
 #include "../core/containers.h"
 #include "../actor/net_role.h"
 #include "../engine/url.h"
+#include "../net/net_connection.h"
+#include "../object/uclass.h"
 
 typedef unsigned int UINT;
 
@@ -46,18 +48,11 @@ struct FCheckResult
     }
 };
 
-class UClass;
 class UFunction;
-
-class UClass : public UObject
-{
-public:
-    UClass* SuperField;    // 0x28
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass* TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass* TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;
@@ -70,20 +65,6 @@ inline T* Cast(UObject* Src)
 }
 
 class APlayerController;
-
-class UPlayer : public UObject
-{
-public:
-    DWORD unk_28[2];           // 0x28..0x2f
-    APlayerController* Actor;  // 0x30
-};
-
-class UNetConnection : public UPlayer
-{
-public:
-    static UClass PrivateStaticClass;
-    static UClass* StaticClass() { return &PrivateStaticClass; }
-};
 
 class UViewport : public UPlayer
 {

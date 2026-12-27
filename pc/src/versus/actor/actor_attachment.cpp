@@ -8,8 +8,11 @@
 #include "../core/output_device.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "actor.h"
+#include "actor_child_events.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -20,15 +23,10 @@ extern "C" double __cdecl atan2(double, double);
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline FLOAT Square(FLOAT F) { return F * F; }
 
-class UClass;
 class UFunction;
 class UStruct;
-class AActor;
 class ULevel;
-struct FFrame;
-struct FStateFrame;
 
-#define RESULT_DECL void *const Result
 
 struct FCheckResult {
     FCheckResult *Next;
@@ -45,44 +43,16 @@ struct FCheckResult {
     FCheckResult(FLOAT InTime, FCheckResult *InNext = 0);
 };
 
-class UClass {
-public:
-    void *VTable;
-    DWORD unk_04[8];
-    UClass *Class;      // 0x24
-    UClass *SuperField; // 0x28
-};
-
 // UObject::IsA
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperField)
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass())
         if (TempClass == SomeBase)
             return 1;
     return 0;
 }
 
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 #pragma pack(push, 4)
-struct FStateFrame : public FFrame {
-    BYTE unk_14[0x08];
-    QWORD ProbeMask; // 0x1c
-};
 #pragma pack(pop)
 
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -104,95 +74,11 @@ public:
                     UBOOL bIgnoreBases = 0, UBOOL bNoFail = 0, INT Extra = 0);
 };
 
-class AActor : public UObject {
-public:
-    virtual void VSlot22();
-    virtual void VSlot23();
-    virtual void VSlot24();
-    virtual void VSlot25();
-    virtual void VSlot26();
-    virtual void VSlot27();
-    virtual void VSlot28();
-    virtual void VSlot29();
-    virtual void VSlot30();
-    virtual void VSlot31();
-    virtual void VSlot32();
-    virtual void VSlot33();
-    virtual void VSlot34();
-    virtual void VSlot35();
-    virtual void VSlot36();
-    virtual void VSlot37();
-    virtual void VSlot38();
-    virtual void VSlot39();
-    virtual void VSlot40();
-    virtual void VSlot41();
-    virtual void VSlot42();
-    virtual void VSlot43();
-    virtual void VSlot44();
-    virtual void VSlot45();
-    virtual void VSlot46();
-    virtual void SetBase(AActor *NewBase, FVector *NewFloor, UBOOL bNotifyActor);
-FMatrix HardRelMatrix;     // 0x28..0x67
-    BYTE unk_68[0x80 - 0x68];
-    FVector Location;          // 0x80..0x8b
-    BYTE unk_8c[0xe0 - 0x8c];
-    FRotator Rotation;         // 0xe0..0xeb
-    FRotator RelativeRotation; // 0xec..0xf7
-    BYTE unk_f8[0x104 - 0xf8];
-    AActor *Owner;             // 0x104
-    AActor *Base;              // 0x108
-    BYTE unk_10c[0x1a4 - 0x10c];
-    ULevel *XLevel;            // 0x1a4
-    BYTE unk_1a8[0x1bc - 0x1a8];
-    UObject *Mesh;             // 0x1bc
-    BYTE unk_1c0[0x2b8 - 0x1c0];
-    FName AttachmentBone;      // 0x2b8
-    BYTE unk_2bc[0x2ec - 0x2bc];
-    DWORD unk_2ec_0 : 2;
-    DWORD bNetDirty : 1;       // 0x2ec bit 2
-    DWORD unk_2ec_3 : 15;
-    DWORD bHardAttach : 1;     // 0x2ec bit 18 (0x40000)
-    DWORD unk_2ec_19 : 13;
-    DWORD unk_2f0_0 : 14;
-    DWORD bBlockActors : 1;    // 0x2f0 bit 14 (0x4000)
-    DWORD bBlockPlayers : 1;   // 0x2f0 bit 15 (0x8000)
-    DWORD unk_2f0_16 : 16;
-
-    void eventLostChild(AActor *Other)
-    {
-        if (IsProbing(NAME_LostChild)) {
-            struct { AActor *Other; } Parms;
-            Parms.Other = Other;
-            ProcessEvent(FindFunctionChecked(NAME_LostChild), &Parms);
-        }
-    }
-    void eventGainedChild(AActor *Other)
-    {
-        if (IsProbing(NAME_GainedChild)) {
-            struct { AActor *Other; } Parms;
-            Parms.Other = Other;
-            ProcessEvent(FindFunctionChecked(NAME_GainedChild), &Parms);
-        }
-    }
-
-    ULevel *GetLevel() const { return XLevel; }
-
-    UBOOL SetRotation(const FRotator &NewRotation)
-    {
-        FCheckResult Hit(1.f);
-        return GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit);
-    }
-
-    UBOOL CheckAttachable();
-    void SetOwner(AActor *NewOwner);
-    UBOOL AttachToBone(AActor *Attachment, FName BoneName);
-    UBOOL DetachFromBone(AActor *Attachment);
-
-    void execSetRelativeRotation(FFrame &Stack, RESULT_DECL);
-    void execAttachToBone(FFrame &Stack, RESULT_DECL);
-    void execDetachFromBone(FFrame &Stack, RESULT_DECL);
-    void execSetOwner(FFrame &Stack, RESULT_DECL);
-};
+inline UBOOL AActor::SetRotation(const FRotator &NewRotation)
+{
+    FCheckResult Hit(1.f);
+    return GetLevel()->MoveActor(this, GMath_Zero, NewRotation, Hit);
+}
 
 // RVA 0x1270e0
 void AActor::execSetRelativeRotation(FFrame &Stack, RESULT_DECL)
@@ -399,14 +285,13 @@ public:
     INT MatchRefBone(FName BoneName);
 };
 USkeletalMeshInstance *__stdcall GetMeshInstance_df4e0(AActor *Actor);
-extern FVector *GDefaultFloor_10ccacbc;
 
 __declspec(noinline) UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneName)
 {
-    if (Mesh && Mesh->IsA(&USkeletalMesh_StaticClass)) {
-        if (GetMeshInstance_df4e0(this)->MatchRefBone(BoneName) > -1 && Attachment && Attachment->CheckAttachable()) {
+    if (Mesh && ((UObject *)Mesh)->IsA(&USkeletalMesh_StaticClass)) {
+        if (GetMeshInstance_df4e0(this)->MatchRefBone(BoneName) > -1 && Attachment && IsValid(Attachment)) {
             Attachment->AttachmentBone = BoneName;
-            Attachment->SetBase(this, GDefaultFloor_10ccacbc, 1);
+            Attachment->SetBase(this, GMath_UnitZ, 1);
             return 1;
         }
     }
@@ -415,8 +300,8 @@ __declspec(noinline) UBOOL AActor::AttachToBone(AActor *Attachment, FName BoneNa
 
 __declspec(noinline) UBOOL AActor::DetachFromBone(AActor *Attachment)
 {
-    if (Mesh && Mesh->IsA(&USkeletalMesh_StaticClass)) {
-        Attachment->SetBase(0, GDefaultFloor_10ccacbc, 1);
+    if (Mesh && ((UObject *)Mesh)->IsA(&USkeletalMesh_StaticClass)) {
+        Attachment->SetBase(0, GMath_UnitZ, 1);
         Attachment->AttachmentBone.Index = 0;
         return 1;
     }
@@ -459,7 +344,7 @@ void Driver_1270e0(FMatrix *Out, const FMatrix *A, const FMatrix *B,
 void Driver_127330()
 {
     Escape(GNatives);
-    Escape(&GDefaultFloor_10ccacbc);
+    Escape(&GMath_UnitZ);
     ActorNative P = &AActor::execAttachToBone;
     Escape(&P);
 }
@@ -467,7 +352,7 @@ void Driver_127330()
 void Driver_1273b0()
 {
     Escape(GNatives);
-    Escape(&GDefaultFloor_10ccacbc);
+    Escape(&GMath_UnitZ);
     ActorNative P = &AActor::execDetachFromBone;
     Escape(&P);
 }

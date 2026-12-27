@@ -13,35 +13,26 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../materials/material.h"
+#include "render_streams.h"
+#include "../actor/actor.h"
+#include "../materials/solid_color_texture.h"
+#include "bsp_vertex_stream.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
 typedef unsigned short WORD;
-typedef unsigned __int64 QWORD;
 
 #define NULL 0
 enum { INDEX_NONE = -1 };
 
 // The low byte of a cache ID tells the kind of resource.
-enum { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1, CID_RenderIndices = 0xe2 };
 
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 
 class FOutputDevice;
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *SuperClass;           // 0x28
-    BYTE unk_2c[0xac - 0x2c];
-    TArray<BYTE> Defaults;        // 0xac
-    BYTE unk_b8[0x104 - 0xb8];
-    void (*ClassConstructor)(void *); // 0x104
-
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TestClass = Class; TestClass; TestClass = TestClass->SuperClass) {
+    for (UClass *TestClass = Class; TestClass; TestClass = TestClass->GetSuperClass()) {
         if (TestClass == SomeBase)
             return 1;
     }
@@ -65,7 +56,6 @@ template <class T> inline T *GetDefault()
     return CastCalled<T>(T::PrivateStaticClass.GetDefaultObject());
 }
 
-extern UObject *GObjTransientPkg;
 
 __forceinline UObject *ConstructObject(UClass *Class, UObject *Outer, FName Name = 0,
                                 DWORD Flags = 0, UObject *Template = NULL,
@@ -148,39 +138,23 @@ public:
     static UClass PrivateStaticClass;
 };
 
-class FTexture {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual FTexture *VirtualSlot2();
-    virtual void *VirtualSlot3();
-    virtual void *VirtualSlot4();
-    virtual void *VirtualSlot5();
-    virtual void *VirtualSlot6();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-    virtual INT VirtualSlot9();
-    virtual INT VirtualSlot10();
-    virtual BYTE GetFormat();
-    virtual BYTE GetUClamp();
-    virtual BYTE GetVClamp();
-};
-
 #pragma pack(push, 4)
-
-class FSolidColorTexture : public FTexture {
-public:
-    FColor Color;
-    INT Revision;
-    QWORD CacheId;
-
-    FSolidColorTexture(FColor InColor);
-    virtual QWORD GetCacheId();
-};
 
 // The square light map of a point light. Vtable 0x10c03348.
 class UnnamedLightMap_10c03348 : public FTexture {
 public:
+    virtual INT GetRevision();
+    virtual INT GetWidth();
+    virtual INT GetHeight();
+    virtual INT GetFirstMip();
+    virtual INT GetNumMips();
+    virtual ETextureFormat GetFormat();
+    virtual ETexClampMode GetUClamp();
+    virtual ETexClampMode GetVClamp();
+    virtual void *GetRawTextureData(INT MipIndex);
+    virtual void GetTextureData(INT MipIndex, void *Dest, INT Stride, ETextureFormat Format, UBOOL ColoredMips);
+    virtual void UnloadRawTextureData(INT MipIndex);
+    virtual UTexture *GetUTexture();
     QWORD CacheId;
     INT Size;
 
@@ -191,6 +165,18 @@ public:
 // The light map of a spot light. Vtable 0x10c033e0.
 class UnnamedLightMap_10c033e0 : public FTexture {
 public:
+    virtual INT GetRevision();
+    virtual INT GetWidth();
+    virtual INT GetHeight();
+    virtual INT GetFirstMip();
+    virtual INT GetNumMips();
+    virtual ETextureFormat GetFormat();
+    virtual ETexClampMode GetUClamp();
+    virtual ETexClampMode GetVClamp();
+    virtual void *GetRawTextureData(INT MipIndex);
+    virtual void GetTextureData(INT MipIndex, void *Dest, INT Stride, ETextureFormat Format, UBOOL ColoredMips);
+    virtual void UnloadRawTextureData(INT MipIndex);
+    virtual UTexture *GetUTexture();
     QWORD CacheId;
     INT Size;
 
@@ -222,12 +208,6 @@ enum ELightEffect {
     LE_PointAmbient = 21
 };
 
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x2d2 - 0x28];
-    BYTE LightEffect; // 0x2d2
-};
-
 class FDynamicLight {
 public:
     AActor *Actor;
@@ -235,16 +215,6 @@ public:
 
 enum EPrimitiveType { PT_TriangleList = 0 };
 enum EVertexShader { VS_FixedFunction = 0 };
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-};
-
-class FIndexBuffer {
-public:
-    virtual QWORD GetCacheId();
-};
 
 class FRenderInterface;
 
@@ -337,13 +307,9 @@ public:
     DWORD StencilRef; // 0x1d0
 };
 
-class FBspVertexStream : public FVertexStream {
-public:
-    BYTE unk_4[0x20 - 0x4];
-};
-
 struct FBspSection {
-    FBspVertexStream Vertices;
+    FBspVertexStream Vertices;  // 0x00
+    BYTE unk_1c[4];
     UMaterial *Material;       // 0x20
     BYTE unk_24[0x38 - 0x24];
 };
@@ -383,6 +349,14 @@ public:
 
 class FBspLightVertexStream : public FVertexStream {
 public:
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     FBspLightVertexStream(FBspProjectorDrawList *InSection, FDynamicLight *InLight);
     virtual QWORD GetCacheId();
 
@@ -393,6 +367,14 @@ public:
 
 class UnnamedBspSpotlightStream_14ff00 : public FVertexStream {
 public:
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     UnnamedBspSpotlightStream_14ff00(FBspProjectorDrawList *InSection, FDynamicLight *InLight);
     virtual QWORD GetCacheId();
 
@@ -404,6 +386,9 @@ public:
 // Vtable 0x10c03398.
 class FIndexBuffer_14f4a0 : public FIndexBuffer {
 public:
+    virtual INT GetRevision();
+    virtual INT GetSize();
+    virtual void GetContents(void *Dest);
     FIndexBuffer_14f4a0(void *InDrawList);
     virtual QWORD GetCacheId();
 

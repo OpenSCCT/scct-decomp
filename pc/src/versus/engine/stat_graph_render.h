@@ -12,6 +12,7 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcsstr(const TCHAR *Text, const TCHAR *Find);
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
@@ -19,16 +20,8 @@ INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);
 template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-class UClass;
 class FOutputDevice;
 
-extern UObject *GObjTransientPkg;
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x104 - 0x28];
-    void (*ClassConstructor)(void *);
-};
 
 __forceinline UObject *ConstructObject(UClass *Type, UObject *Outer, FName Name = NAME_None,
                                 DWORD Flags = 0, UObject *Template = 0,
@@ -69,6 +62,9 @@ public:
 class UFont;
 
 #include "../canvas/canvas.h"
+#include "../render/render_streams.h"
+#include "../materials/base_texture.h"
+#include "../canvas/canvas_util.h"
 
 // Starts a drawing area with the pen in its corner. The name is that of the script function.
 inline void UCanvas::SetClip(INT X, INT Y, INT XL, INT YL)
@@ -81,18 +77,7 @@ inline void UCanvas::SetClip(INT X, INT Y, INT XL, INT YL)
     ClipY = (FLOAT)YL;
 }
 
-class FRenderTarget {
-public:
-    virtual void unk_00();
-    virtual void unk_04();
-    virtual void unk_08();
-    virtual void unk_0c();
-    virtual void unk_10();
-    virtual void unk_14();
-    virtual void unk_18();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-};
+#include "../render/render_targets.h"
 
 class UViewport : public UObject {
 public:
@@ -101,45 +86,7 @@ public:
     BYTE unk_6c[0xa0 - 0x6c];
     INT SizeX, SizeY;
     BYTE unk_a8[0xe4 - 0xa8];
-    FRenderTarget RenderTarget;
-};
-
-struct FCanvasVertex {
-    FLOAT X, Y, Z;
-    DWORD Color;
-    FLOAT U, V;
-};
-
-class FVertexStream {
-public:
-    virtual unsigned __int64 GetCacheId();
-};
-
-class FCanvasUtil : public FVertexStream {
-public:
-    FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI);
-    ~FCanvasUtil();
-    void Init(FRenderInterface *InRI, FLOAT Width, FLOAT Height) throw();
-    void Flush();
-    void BeginPrimitive(INT InType, UMaterial *InMaterial, INT NumVertices)
-    {
-        if (PrimitiveType != InType || Material != InMaterial
-            || Vertices.Num() + NumVertices > 1362) {
-            Flush();
-            PrimitiveType = InType;
-            Material = InMaterial;
-        }
-    }
-    void DrawLine(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor Color);
-
-    INT PrimitiveType;
-    UMaterial *Material;
-    INT NumPrimitives;
-    FRenderInterface *RI;
-    FMatrix CanvasToScreen;
-    FMatrix ScreenToClip;
-    TArray<FCanvasVertex> Vertices;
-    unsigned __int64 CacheId;
+    FViewportRenderTarget RenderTarget;
 };
 
 #include "stats_data.h"

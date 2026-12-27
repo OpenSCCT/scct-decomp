@@ -11,9 +11,9 @@
 #include "../core/memory_allocator.h"
 #include "../object/cache_ids.h"
 #include "../render/render_globals.h"
+#include "../render/raw_streams.h"
 
 typedef unsigned int UINT;
-typedef unsigned __int64 QWORD;
 
 #define NULL 0
 #define MAXINT 0x7fffffff
@@ -31,39 +31,6 @@ inline void operator delete(void *Ptr)
 // ---- Vertex pool (0x146750, 0x146800) ----
 
 #pragma pack(push, 4)
-
-class FVertexStream
-{
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-    virtual INT GetStride() = 0;
-    virtual INT GetSize() = 0;
-};
-
-class FVertexPool : public FVertexStream
-{
-public:
-    QWORD CacheId;          // +0x04
-    INT Size;               // +0x0c
-    INT Revision;           // +0x10
-    INT unk_14;             // +0x14
-    FVertexStream *Stream;  // +0x18
-    FVertexPool *NextPool;  // +0x1c
-    INT UnusedFrames;       // +0x20
-
-    __declspec(noinline) FVertexPool(INT InSize, FVertexPool *InNextPool);
-    ~FVertexPool()
-    {
-        if (NextPool)
-            delete NextPool;
-    }
-
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-};
 
 #pragma pack(pop)
 
@@ -156,6 +123,12 @@ public:
 __declspec(noinline) void UpdateVertexPools(UViewport *Viewport);
 #include "../render/vertex_pool_update.inl"
 #include "../math/core_math.h"
+#include "../actor/actor.h"
+
+// FAKEMATCH: AActor::LocalToWorld, which returns the matrix; the constructor below has it written straight into its member
+struct FActorLocalToWorld : public AActor {
+    FMatrix &Write(FMatrix &Result) const;
+};
 
 // ---- Math and StaticMesh collision (0x146890, 0x146910, 0x146a50) ----
 
@@ -163,24 +136,6 @@ template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; 
 template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
 struct FCheckResult;
-
-class AActor
-{
-public:
-    FLOAT unk_00[16];           // +0x000
-    unsigned char unk_40[0x40]; // +0x040
-    FVector Location;           // +0x080
-    unsigned char unk_8c[0x24]; // +0x08c
-    FVector DrawScale3D;        // +0x0b0
-    FVector PrePivot;           // +0x0bc
-    unsigned char unk_c8[0x18]; // +0x0c8
-    FRotator Rotation;          // +0x0e0
-    unsigned char unk_ec[0x150];// +0x0ec
-    FLOAT DrawScale;            // +0x23c
-
-    FMatrix WorldToLocal() const;              // retail 0x9e3b0
-    FMatrix &LocalToWorld(FMatrix &Out) const; // retail 0x9e5b0
-};
 
 class UStaticMesh
 {
@@ -269,7 +224,7 @@ __declspec(noinline) FStaticMeshPointCheck::FStaticMeshPointCheck(
     FMatrix WorldToLocal = InOwner->WorldToLocal();
     LocalLocation = WorldToLocal.TransformFVector(InLocation);
     LocalExtent = FBox(-InExtent, InExtent).TransformBy(WorldToLocal).GetExtent();
-    InOwner->LocalToWorld(LocalToWorld);
+    ((const FActorLocalToWorld *)InOwner)->Write(LocalToWorld);
     BestDepth = 100000.0f;
 }
 
@@ -299,7 +254,7 @@ __declspec(noinline) FVertexPool::FVertexPool(INT InSize, FVertexPool *InNextPoo
 {
     CacheId = (GCacheIdCounter++ * 0x100) + 0xe1;
     Size = InSize;
-    unk_14 = 0;
+    LastRevision = 0;
     Stream = NULL;
     NextPool = InNextPool;
     UnusedFrames = 0;
@@ -373,17 +328,17 @@ FMatrix AActor::WorldToLocal() const
     FLOAT *Out;
     INT i;
     Out = &S.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = A->unk_00[i] / A->DrawScale3D.X + SinV;
+    for (i = 0; i < 16; i++) Out[i] = ((FLOAT *)A)[i] / A->DrawScale3D.X + SinV;
     Out = &T.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = A->unk_00[i] / A->DrawScale3D.Y + CosV;
+    for (i = 0; i < 16; i++) Out[i] = ((FLOAT *)A)[i] / A->DrawScale3D.Y + CosV;
     Out = &R.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = A->unk_00[i] / A->DrawScale3D.Z;
+    for (i = 0; i < 16; i++) Out[i] = ((FLOAT *)A)[i] / A->DrawScale3D.Z;
     Out = &P.M[0][0];
-    for (i = 0; i < 16; i++) Out[i] = -A->unk_00[i];
+    for (i = 0; i < 16; i++) Out[i] = -((FLOAT *)A)[i];
     return T * R * S * P;
 }
 
-FMatrix &AActor::LocalToWorld(FMatrix &Out) const
+FMatrix &FActorLocalToWorld::Write(FMatrix &Out) const
 {
     FLOAT SY, CY, SP, CP, SR, CR;
     GMath.SinCos(Rotation.Yaw, &SY, &CY);
@@ -474,7 +429,7 @@ void Driver_146910(
     FMatrix M2 = GetActor()->WorldToLocal();
     Escape(&M2);
     FMatrix M3;
-    O->LocalToWorld(M3);
+    ((const FActorLocalToWorld *)O)->Write(M3);
     Escape(&M3);
 }
 

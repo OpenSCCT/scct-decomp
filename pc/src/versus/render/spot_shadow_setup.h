@@ -10,6 +10,7 @@
 #include "../d3d/shadow_globals.h"
 #include "../math/core_math.h"
 #include "../math/core_view_frustum.h"
+#include "clip_to_texture_matrix.h"
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
@@ -17,10 +18,6 @@ extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 inline FLOAT Square(FLOAT X) { return X * X; }
 
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-extern const FCoords GMath_UnitCoords;                  // 0x10ccac44
-
-__declspec(dllimport) extern const FMatrix GMath_Identity; // through the pointer at 0x10ca7060
 
 inline void *appMalloc(DWORD Count, const TCHAR *Tag) { return GMalloc->Malloc(Count, Tag); }
 

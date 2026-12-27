@@ -2,7 +2,7 @@
 #ifndef VERSUS_SOUND_UNIAUDIO_SCENE_H
 #define VERSUS_SOUND_UNIAUDIO_SCENE_H
 
-#include "uniaudio_playback.h"
+#include "uniaudio_subsystem.h"
 
 class FRenderInterface;
 

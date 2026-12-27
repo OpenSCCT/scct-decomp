@@ -1,76 +1,71 @@
-// object_iterators.cpp -- iterators over all objects of one class
-#include "../build.h"
-#include "object_unmerged.h"
+// object_iterators.cpp -- TObjectIterator: the walk over all live objects of one class
+#include "objects.h"
 
-template<class T> class TObjectArray {
-public:
-    T *Data;
-    INT ArrayNum;
-    INT ArrayMax;
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT Index) { return Data[Index]; }
-};
-extern TObjectArray<UObject *> GObjObjects;
+class AActor;
+class UEngine;
+class UMaterial;
+class UPolys;
 
-class UFilterClass : public UObject {
-public:
-    UFilterClass *SuperField;
-};
+// The class object of T.
+template<class T> UClass *ClassOf();
 
-// The class objects the two iterators look for; not identified.
-extern UFilterClass FilterClass_10cc4d30;
-extern UFilterClass FilterClass_10cc52a8;
+extern UClass AActorClass;
+extern UClass UEngineClass;
+extern UClass UMaterialClass;
+extern UClass UPolysClass;
 
-inline UBOOL IsA(UObject *Object, UFilterClass *Base)
-{
-    for (UFilterClass *Class = (UFilterClass *)Object->Class; Class; Class = Class->SuperField)
-        if (Class == Base)
-            return 1;
-    return 0;
-}
+template<> inline UClass *ClassOf<AActor>() { return &AActorClass; }
+template<> inline UClass *ClassOf<UEngine>() { return &UEngineClass; }
+template<> inline UClass *ClassOf<UMaterial>() { return &UMaterialClass; }
+template<> inline UClass *ClassOf<UPolys>() { return &UPolysClass; }
 
-// Walks the object table and stops at each object of the class or of one derived from it.
 template<class T> class TObjectIterator {
 public:
-    __declspec(noinline) TObjectIterator() : Array(&GObjObjects), Index(-1) { ++*this; }
-    __declspec(noinline) TObjectIterator &operator++()
-    {
-        while (++Index < Array->Num() &&
-               (!(*Array)(Index) || !IsA((*Array)(Index), T::FilterClass())))
-            ;
-        return *this;
-    }
-    __declspec(noinline) operator UBOOL() { return Index < Array->Num(); }
-    UObject *operator*() { return (*Array)(Index); }
+    TObjectIterator();
+    TObjectIterator &operator++();
+    operator UBOOL();
+    T *operator*() { return (T *)(*Objects)(Index); }
 
-    TObjectArray<UObject *> *Array;
-    INT Index;
+    TArray<UObject *> *Objects;
+    INT                Index;
 };
 
-class UObject_10cc4d30 {
-public:
-    static UFilterClass *FilterClass() { return &FilterClass_10cc4d30; }
-};
-class UObject_10cc52a8 {
-public:
-    static UFilterClass *FilterClass() { return &FilterClass_10cc52a8; }
-};
+// TObjectIterator<T>::TObjectIterator
+template<class T> __declspec(noinline) TObjectIterator<T>::TObjectIterator()
+    : Objects(&UObject::GObjObjects), Index(-1)
+{
+    ++*this;
+}
+
+// TObjectIterator<T>::operator++: on to the next object of the class or of one derived from it.
+template<class T> __declspec(noinline) TObjectIterator<T> &TObjectIterator<T>::operator++()
+{
+    while (++Index < Objects->Num()
+           && (!(*Objects)(Index) || !(*Objects)(Index)->IsA(ClassOf<T>())))
+        ;
+    return *this;
+}
+
+// TObjectIterator<T>::operator UBOOL
+template<class T> __declspec(noinline) TObjectIterator<T>::operator UBOOL()
+{
+    return Index < Objects->Num();
+}
 
 // Scaffolding for the link, not part of the unit.
 void Escape(void *);
-void Driver_c730()
+template<class T> __forceinline void Walk()
 {
-    Escape(&FilterClass_10cc4d30);
-    Escape(&FilterClass_10cc52a8);
-    for (TObjectIterator<UObject_10cc4d30> A; A; ++A)
-        Escape(*A);
-    for (TObjectIterator<UObject_10cc52a8> B; B; ++B)
-        Escape(*B);
+    for (TObjectIterator<T> It; It; ++It)
+        Escape(*It);
+    TObjectIterator<T> Other;
+    ++Other;
+    Escape(*Other);
 }
-void Driver_c730_2()
+void Driver_ObjectIterators()
 {
-    for (TObjectIterator<UObject_10cc4d30> A; A; ++A)
-        Escape(*A);
-    for (TObjectIterator<UObject_10cc52a8> B; B; ++B)
-        Escape(*B);
+    Walk<AActor>();
+    Walk<UEngine>();
+    Walk<UMaterial>();
+    Walk<UPolys>();
 }

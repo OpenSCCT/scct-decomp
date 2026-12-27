@@ -12,6 +12,7 @@
 #include "ladder_info.h"
 #include "gameservice_result.h"
 #include "../object/object.h"
+#include "../object/uclass.h"
 
 struct FFrame;
 class AGameReplicationInfo;
@@ -20,18 +21,11 @@ class ASObjective;
 class USXBoxLiveRef;
 class UFunction;
 
-class UStruct : public UObject {
-public:
-    UStruct *SuperStruct;
-};
-class UClass : public UStruct {
-};
-
 // Object, if it is of class T or of a class made from it.
 template<class T> T *Cast(UObject *Object)
 {
     if (Object)
-        for (UStruct *C = Object->Class; C; C = C->SuperStruct)
+        for (UStruct *C = Object->Class; C; C = C->GetSuperStruct())
             if (C == &T::PrivateStaticClass)
                 return (T *)Object;
     return 0;

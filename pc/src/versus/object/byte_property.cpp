@@ -16,19 +16,8 @@ class UPackageMap;
 
 #include "../core/name_table.h"
 #include "field.h"
-
-class UStruct
-{
-public:
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();
-	virtual void PostLoad(); virtual void Destroy(); virtual void Serialize(); virtual void v11();
-	virtual void GotoState(); virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
-	virtual void PostEditChange(); virtual void v17(); virtual void ScriptConsoleExec(); virtual void Register();
-	virtual void LanguageChange(); virtual void v21(); virtual void AddCppProperty(); virtual void v23();
-	virtual void Bind(); virtual void v25();
-	virtual INT GetPropertiesSize();
-};
+#include "struct.h"
+#include "property_types.h"
 
 class UClass;
 
@@ -36,30 +25,6 @@ class UEnum : public UField
 {
 public:
 	TArray<FName> Names;   // +0x30
-};
-
-class UProperty : public UField
-{
-public:
-	short ArrayDim;
-	_WORD ElementSize;
-	DWORD PropertyFlags;
-	INT Category;
-	INT Offset;
-	INT unk_40[6];
-};
-
-class UByteProperty : public UProperty
-{
-public:
-	UEnum* Enum;   // +0x58
-
-	INT Link( FArchive& Ar, UProperty* Prev );
-	UBOOL Identical( const void* A, const void* B ) const;
-	UBOOL NetSerializeItem( FArchive& Ar, UPackageMap* Map, void* Data ) const;
-	void ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags ) const;
-	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;
-	void CopyCompleteValue( void* Dest, void* Src, UObject* Obj ) const;
 };
 
 BYTE appCeilLogTwo( DWORD Arg );                       // RVA 0x12050
@@ -75,7 +40,7 @@ INT UByteProperty::Link( FArchive& Ar, UProperty* Prev )
 }
 
 // RVA 0x543f0
-void UByteProperty::CopyCompleteValue( void* Dest, void* Src, UObject* Obj ) const
+void UByteProperty::CopyCompleteValue( void* Dest, void* Src, UObject* Obj )
 {
 	if( ArrayDim == 1 )
 		*(BYTE*)Dest = *(BYTE*)Src;
@@ -165,8 +130,6 @@ __declspec(noinline) BYTE appCeilLogTwo( DWORD Arg )
 void Escape( void* );
 void Driver_54470()
 {
-	UBOOL (UByteProperty::*F)( FArchive&, UPackageMap*, void* ) const = &UByteProperty::NetSerializeItem;
-	Escape( &F );
 }
 
 // Scaffolding for the LTCG link of ImportText, not part of the unit.
@@ -226,12 +189,11 @@ template<class T> __declspec(noinline) UBOOL TArray<T>::FindItem( const T& Item,
 			return 1;
 	return 0;
 }
-typedef const TCHAR* (UByteProperty::*ImportTextFn)( const TCHAR*, BYTE*, INT ) const;
+// Scaffolding for the link: an object, so that its functions are reached through the vtable.
+inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_54560( UByteProperty* P, const TCHAR* Buffer, BYTE* Data, INT PortFlags, TCHAR* S, INT N, UBOOL D )
 {
 	Escape( &FName::Names );
-	ImportTextFn F = &UByteProperty::ImportText;
-	Escape( &F );
-	(P->*F)( Buffer, Data, PortFlags );
+	Escape( ::new(P) UByteProperty );
 	Escape( (void*)ReadToken( Buffer, S, N, D ) );
 }

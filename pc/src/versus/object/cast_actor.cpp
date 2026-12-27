@@ -2,16 +2,9 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "object.h"
+#include "../actor/actor.h"
+#include "uclass.h"
 
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    UClass *GetSuperClass() const { return SuperField; }
-
-    UClass *SuperField;
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -20,12 +13,6 @@ inline UBOOL UObject::IsA(UClass *SomeBase) const
             return 1;
     return 0;
 }
-
-class AActor : public UObject {
-public:
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-    static UClass PrivateStaticClass;
-};
 
 // Cast<T>
 template <class T> __declspec(noinline) T *Cast(UObject *Src)

@@ -4,6 +4,8 @@
 #define VERSUS_GAME_PAWN_SBASE_PAWN_REPLICATION_H
 
 #include "sbase_pawn_moves.h"
+#include "../../net/net_driver.h"
+#include "../../net/channels.h"
 
 // Core.PackageMap; only the slot the comparisons use is named.
 class UPackageMap : public UObject {
@@ -12,37 +14,7 @@ public:
     virtual UBOOL CanSerializeObject(UObject *Object);
 };
 
-// Engine.NetDriver; only the member the replication list reads is named.
-class UNetDriver : public UObject {
-public:
-    BYTE unk_28[0xf8 - 0x28];
-    INT  MaxClientRate;             // name invented
-};
-
-// Engine.NetConnection; only the members the replication list reads are named.
-class UNetConnection : public UObject {
-public:
-    BYTE        unk_28[0x30 - 0x28];
-    ASPlayerController *Actor;      // name invented
-    BYTE        unk_34[0x68 - 0x34];
-    UNetDriver *Driver;
-    BYTE        unk_6c[0xb8 - 0x6c];
-    INT         QueuedBytes;        // name invented
-};
-
 #pragma pack(push, 4)
-// Engine.ActorChannel; only the members the replication list uses are named.
-class UActorChannel : public UObject {
-public:
-    UNetConnection *Connection;
-    BYTE            unk_2c[0x4c - 0x2c];
-    FLOAT           LastPositionTime;       // name invented
-    FLOAT           LastRotationTime;       // name invented
-    BYTE            unk_54[0x74 - 0x54];
-    DOUBLE          LastFullUpdateTime;     // name invented
-    BYTE            unk_7c[0x7e - 0x7c];
-    BYTE            bActorMustStayDirty;
-};
 #pragma pack(pop)
 
 template<class T> inline T *FindObjectFast(UObject *Outer, FName Package, FName Group, FName Name,

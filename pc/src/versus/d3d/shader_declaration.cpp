@@ -13,8 +13,7 @@
 #include "../core/containers.h"
 #include "../core/array_empty_all.h"
 #include "../lib/directx/d3d8_device.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
 
 struct D3DXMATRIX { FLOAT m[4][4]; };
 
@@ -84,18 +83,6 @@ void __stdcall SetWorldViewProjectionConstant(UnnamedRenderInterface *RI)
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Ptr, const TCHAR *Tag) { GMalloc->Free(Ptr); }
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();                         // +0x00
-    virtual INT GetRevision();                          // +0x04
-    virtual INT GetStride();                            // +0x08
-    virtual INT GetSize();                              // +0x0c
-    virtual INT HintDynamic();                          // +0x10
-    virtual INT UseNPatches();                          // +0x14
-    virtual INT GetComponents(FVertexComponent *Components); // +0x18
-    virtual void GetStreamData(void *Dest);             // +0x1c
-};
 
 inline FStreamDeclaration::FStreamDeclaration(FVertexStream *Stream)
     : NumComponents(Stream->GetComponents(Components)) {}

@@ -5,19 +5,13 @@
 #include "../script/core_natives.h"
 #include "../object/field_iterator.h"
 #include "anim_notify.h"
+#include "../object/ufunction.h"
+#include "../object/property_types.h"
 
 class UMeshInstance;
 class AActor;
 
 enum { FUNC_Delegate = 0x100000 };      // FunctionFlags bit
-
-// A function is a struct too, but the shared UStruct also holds what only states have.
-class UFunction : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-BYTE unk_30[0x38];
-    DWORD FunctionFlags;                // +0x68
-};
 
 // Finds a function in the actor's state, then in its class.
 inline UFunction *FindActorFunction(UObject *Actor, FName InName)
@@ -30,12 +24,6 @@ inline UFunction *FindActorFunction(UObject *Actor, FName InName)
         Found = FindFieldInHash(Actor->Class, &Actor->Class->FieldHash, InName);
     return Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction) ? (UFunction *)Found : 0;
 }
-
-class UDelegateProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 inline UBOOL IsA(const UObject *Object, const UStruct *Base)
 {

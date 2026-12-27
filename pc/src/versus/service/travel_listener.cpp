@@ -51,7 +51,7 @@ bool FTravelListener::ReceivedText(const TCHAR *ServerURL, UNetConnection *From,
                     }
                 }
                 if (!Text) {
-                    From->Out().Logf(L"INVALIDCDKEY");
+                    From->Logf(L"INVALIDCDKEY");
                     From->Destroy();
                     return true;
                 }
@@ -60,8 +60,8 @@ bool FTravelListener::ReceivedText(const TCHAR *ServerURL, UNetConnection *From,
             }
             if ((bLetIn || bAsked) && !bBanned) {
                 INT Index = Requests.FArray::Add(1, sizeof(FTravelRequest));
-                appStrncpy(Requests(Index).Host, *From->Host, 16);
-                Requests(Index).Port = From->Port;
+                appStrncpy(Requests(Index).Host, *From->URL.Host, 16);
+                Requests(Index).Port = From->URL.Port;
                 Requests(Index).Delay = Delay;
                 Requests(Index).Status = Status;
                 Requests(Index).AuthID[0] = 0;
@@ -79,12 +79,12 @@ bool FTravelListener::ReceivedText(const TCHAR *ServerURL, UNetConnection *From,
                     Accept(Index, From);
                 }
             } else if (bBanned) {
-                From->Out().Logf(L"%s %s", L"TRAVELLAUNCHER", L"BLACKLIST");
+                From->Logf(L"%s %s", L"TRAVELLAUNCHER", L"BLACKLIST");
                 From->FlushNet();
             }
             return true;
         } else if (ParseCommand(&Text, L"INFOREQUEST")) {
-            From->Out().Logf(L"%s %s roomid=%d lobbyid=%d parentlobbyid=%d pwd=%d version=%d pb=%d "
+            From->Logf(L"%s %s roomid=%d lobbyid=%d parentlobbyid=%d pwd=%d version=%d pb=%d "
                              L"mapname=%s servername=%s",
                              L"TRAVELLAUNCHER", L"INFOANSWER", GKnownMatch, GKnownLobby,
                              GKnownGroup, _server_locked, TRAVEL_VERSION, _server_punkbuster,
@@ -118,7 +118,7 @@ void FTravelListener::Accept(INT Index, UNetConnection *From)
         if (!From)
             return;
     }
-    From->Out().Logf(L"%s %s Key1=%d Key2=%d pandoraversion=%d", L"TRAVELLAUNCHER", L"ACCEPT",
+    From->Logf(L"%s %s Key1=%d Key2=%d pandoraversion=%d", L"TRAVELLAUNCHER", L"ACCEPT",
                      Requests(Index).Key1, Requests(Index).Key2, TRAVEL_VERSION);
     From->FlushNet();
 }

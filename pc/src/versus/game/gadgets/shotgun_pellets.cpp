@@ -15,7 +15,7 @@ extern "C" void *__cdecl memset(void *, int, unsigned int);
 #pragma intrinsic(sqrt, memset)
 inline FLOAT appFrand() { return rand() / 32768.0f; }
 
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 {
@@ -30,7 +30,7 @@ inline UObject *UObject::FindInStateOrClass(FName InName, INT Global)
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    return Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction)
+    return Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction)
         ? (UFunction *)Found : 0;
 }
 

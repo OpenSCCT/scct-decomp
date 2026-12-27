@@ -10,22 +10,9 @@
 #include "triangle.h"
 #include "../core/lazy_array.h"
 #include "../level/primitive.h"
+#include "../render/raw_streams.h"
 
 class FArchive;
-
-// One corner of a primitive's bounds.
-// FAKEMATCH: the original is FVector with a copy constructor that copies each component; the shared
-// FVector has none.
-struct FBoundsCorner {
-    FLOAT X, Y, Z;
-    FBoundsCorner(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-};
-
-// A primitive's bounding sphere: center and radius.
-struct FBoundsSphere {
-    FLOAT X, Y, Z, W;
-    FBoundsSphere() : X(0.f), Y(0.f), Z(0.f), W(0.f) {}
-};
 
 struct FElement_4 { BYTE unk_0[0x4]; };
 struct FElement_8 { BYTE unk_0[0x8]; };
@@ -38,7 +25,7 @@ struct FElement_18 { BYTE unk_0[0x18]; };
 
 // The next cache identifier; each cached resource takes one.
 
-inline unsigned __int64 MakeCacheId(DWORD Kind)
+inline unsigned __int64 MakeCacheID(DWORD Kind)
 {
     return GCacheIdCounter++ * 0x100 + Kind;
 }
@@ -53,30 +40,10 @@ public:
     INT Revision;
 };
 
-class FRawColorStream {
-public:
-    FRawColorStream();                                      // 0x1128d0
-    virtual void VirtualSlot0();
-
-    TArray<FElement_4> Colors;
-    unsigned __int64 CacheId;
-    INT Revision;
-};
-
 class FStaticMeshColorStream : public FRawColorStream {     // vtable 0x10c048e4
 public:
     FStaticMeshColorStream() {}
-    virtual void VirtualSlot0();
-};
-
-class FRawIndexBuffer {
-public:
-    FRawIndexBuffer();                                      // 0x1126e0
-    virtual void VirtualSlot0();
-
-    TArray<_WORD> Indices;
-    unsigned __int64 CacheId;
-    INT Revision;
+    virtual QWORD GetCacheId();
 };
 
 // Elements with a destructor of their own.

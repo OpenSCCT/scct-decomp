@@ -15,9 +15,10 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../materials/material.h"
+#include "canvas_util.h"
+#include "../core/array_new.h"
 
-extern FMatrix FMatrix_Identity;            // 0x10cc9560
-extern FVector *GUnnamedVector_ccacc0;      // 0x10ccacc0, neutral name
+extern FMatrix GIdentityMatrix;            // 0x10cc9560
 
 // Neutral: the static blend material built by 0x1122a0 (UFinalBlend-like).
 class UnnamedBlend_1122a0 : public UMaterial
@@ -47,7 +48,6 @@ struct FUnnamedRoots { BYTE unk_0[0x28]; FArray Roots; };
 extern FUnnamedRoots *GUnnamedRoots_c92540;  // 0x10c92540
 
 class FRenderInterface;
-class FCanvasUtil;
 class FRenderInterfaceSub
 {
 public:
@@ -80,12 +80,6 @@ public:
     FRenderInterfaceSub *Sub;   // 0x14
 };
 
-struct FCanvasVertex
-{
-    FLOAT X, Y, Z;
-    FColor Color;
-    FLOAT U, V;
-};
 struct FCanvasVertexArray
 {
     FCanvasVertex *Data;
@@ -94,59 +88,25 @@ struct FCanvasVertexArray
     INT Add(INT Count, INT ElementSize);
 };
 
-class FCanvasUtil
-{
-public:
-    void *VfTable;
-    INT CurrentType;              // 0x04
-    UMaterial *CurrentMaterial;   // 0x08
-    INT NumPrimitives;            // 0x0c
-    FRenderInterface *RI;         // 0x10
-    BYTE unk_14[0x40];
-    FMatrix Projection;           // 0x54
-    FCanvasVertexArray Vertices;  // 0x94
-
-    void PutVertex(FLOAT X, FLOAT Y, FLOAT Z, FColor C, FLOAT U, FLOAT V)
-    {
-        FCanvasVertex *P = &Vertices.Data[Vertices.Add(1, sizeof(FCanvasVertex))];
-        if (P) { P->X = X; P->Y = Y; P->Z = Z; P->Color = C; P->U = U; P->V = V; }
-    }
-    void PutVertex(const FVector &P, FColor C, FLOAT U, FLOAT V)
-    {
-        FCanvasVertex *Vtx = &Vertices.Data[Vertices.Add(1, sizeof(FCanvasVertex))];
-        if (Vtx) { *(FVector *)&Vtx->X = P; Vtx->Color = C; Vtx->U = U; Vtx->V = V; }
-    }
-    void Flush();                     // 0x111c60
-    void BeginBatch();                // 0x112180
-    void FlushBatch();                // 0x112240
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1,
-                  FLOAT U2, FLOAT V2, FLOAT Z, UMaterial *Material, FColor Color);  // 0x111f50
-    void DrawBlendTile(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT A4, FLOAT A5, UMaterial *Material,
-                       FColor A7, FColor A8, FColor A9, FColor A10, BYTE Blending,
-                       UBOOL ZWrite, UBOOL ZTest);   // 0x1122a0
-    void UnnamedDraw_112ab0(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT A4, FLOAT A5,
-                            FColor A7, FColor A8, FColor A9, FColor A10);
-};
-
 void FCanvasUtil::DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1,
-                           FLOAT U2, FLOAT V2, FLOAT Z, UMaterial *Material, FColor Color)
+                           FLOAT U2, FLOAT V2, FLOAT Z, UMaterial *InMaterial, FColor Color)
 {
-    if (CurrentType != 0 || CurrentMaterial != Material || Vertices.ArrayNum + 6 > 0x552)
+    if (PrimitiveType != 0 || Material != InMaterial || Vertices.ArrayNum + 6 > 0x552)
     {
         Flush();
-        CurrentType = 0;
-        CurrentMaterial = Material;
+        PrimitiveType = 0;
+        Material = InMaterial;
     }
     INT USize, VSize;
-    if (Material) { USize = Material->MaterialUSize(); VSize = Material->MaterialVSize(); }
+    if (InMaterial) { USize = InMaterial->MaterialUSize(); VSize = InMaterial->MaterialVSize(); }
     else { USize = 1; VSize = 1; }
     FLOAT UScale = 1.f / USize, VScale = 1.f / VSize;
-    PutVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
-    PutVertex(X2, Y1, Z, Color, U2 * UScale, V1 * VScale);
-    PutVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
-    PutVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
-    PutVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
-    PutVertex(X1, Y2, Z, Color, U1 * UScale, V2 * VScale);
+    new (Vertices) FCanvasVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
+    new (Vertices) FCanvasVertex(X2, Y1, Z, Color, U2 * UScale, V1 * VScale);
+    new (Vertices) FCanvasVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
+    new (Vertices) FCanvasVertex(X1, Y1, Z, Color, U1 * UScale, V1 * VScale);
+    new (Vertices) FCanvasVertex(X2, Y2, Z, Color, U2 * UScale, V2 * VScale);
+    new (Vertices) FCanvasVertex(X1, Y2, Z, Color, U1 * UScale, V2 * VScale);
     NumPrimitives += 2;
 }
 
@@ -154,10 +114,10 @@ void FCanvasUtil::BeginBatch()
 {
     RI->PushState();
     RI->Clear(0, 0, 0, FColor(0, 0, 0, 255));
-    RI->Sub->SetTransform(RI, 0, FMatrix_Identity);
-    RI->Sub->SetTransform(RI, 1, FMatrix_Identity);
-    RI->Sub->SetTransform(RI, 2, Projection);
-    const FVector &V = *GUnnamedVector_ccacc0;
+    RI->Sub->SetTransform(RI, 0, GIdentityMatrix);
+    RI->Sub->SetTransform(RI, 1, GIdentityMatrix);
+    RI->Sub->SetTransform(RI, 2, ScreenToClip);
+    const FVector &V = GMath_Zero;
     RI->Sub->SetLight(RI, 0, 1, 0, 0, FPlane(V.X, V.Y, V.Z, 0.f));
     RI->SetZBias(0, 0);
     RI->SetCullMode(2);
@@ -168,14 +128,14 @@ void FCanvasUtil::FlushBatch()
     if (NumPrimitives > 0)
     {
         INT BaseIndex = RI->Sub->SetDynamicStream(RI, 0, this);
-        RI->Sub->SetMaterial(RI, CurrentMaterial, 0);
-        RI->DrawPrimitive(CurrentType, BaseIndex, NumPrimitives, 0, Vertices.ArrayNum - 1);
+        RI->Sub->SetMaterial(RI, Material, 0);
+        RI->DrawPrimitive(PrimitiveType, BaseIndex, NumPrimitives, 0, Vertices.ArrayNum - 1);
         Vertices.ArrayNum = 0;
         NumPrimitives = 0;
     }
 }
 
-void FCanvasUtil::DrawBlendTile(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT A4, FLOAT A5, UMaterial *Material,
+void FCanvasUtil::DrawBlendedQuad(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT A4, FLOAT A5, UMaterial *Material,
                                 FColor A7, FColor A8, FColor A9, FColor A10, BYTE Blending,
                                 UBOOL ZWrite, UBOOL ZTest)
 {
@@ -191,7 +151,7 @@ void FCanvasUtil::DrawBlendTile(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT
         FCanvasUtil_BlendMaterial->TwoSided = 1;
         FCanvasUtil_BlendMaterial->AlphaRef = 0;
     }
-    if (CurrentMaterial == FCanvasUtil_BlendMaterial &&
+    if (Material == FCanvasUtil_BlendMaterial &&
         (FCanvasUtil_BlendMaterial->Material != Material ||
          FCanvasUtil_BlendMaterial->ZWrite != ZWrite ||
          FCanvasUtil_BlendMaterial->ZTest != ZTest ||
@@ -201,13 +161,13 @@ void FCanvasUtil::DrawBlendTile(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT
     FCanvasUtil_BlendMaterial->ZWrite = ZWrite;
     FCanvasUtil_BlendMaterial->ZTest = ZTest;
     FCanvasUtil_BlendMaterial->FrameBufferBlending = Blending;
-    if (CurrentType != 0 || CurrentMaterial != FCanvasUtil_BlendMaterial || Vertices.ArrayNum + 6 > 0x552)
+    if (PrimitiveType != 0 || Material != FCanvasUtil_BlendMaterial || Vertices.ArrayNum + 6 > 0x552)
     {
         FlushBatch();
-        CurrentType = 0;
-        CurrentMaterial = FCanvasUtil_BlendMaterial;
+        PrimitiveType = 0;
+        Material = FCanvasUtil_BlendMaterial;
     }
-    UnnamedDraw_112ab0(Points, A2, A3, A4, A5, A7, A8, A9, A10);
+    AddQuad(Points, A2, A3, A4, A5, A7, A8, A9, A10);
 }
 
 // Scaffolding for the link, not part of the unit: stand-in bodies for the
@@ -220,30 +180,30 @@ __declspec(noinline) void FCanvasUtil::Flush()
     {
         RI->PushState();
         RI->Clear(0, 0, 0, FColor(0, 0, 0, 255));
-        RI->Sub->SetTransform(RI, 0, FMatrix_Identity);
-        RI->Sub->SetTransform(RI, 1, FMatrix_Identity);
-        RI->Sub->SetTransform(RI, 2, Projection);
+        RI->Sub->SetTransform(RI, 0, GIdentityMatrix);
+        RI->Sub->SetTransform(RI, 1, GIdentityMatrix);
+        RI->Sub->SetTransform(RI, 2, ScreenToClip);
         INT BaseIndex = RI->Sub->SetDynamicStream(RI, 0, this);
-        const FVector &V = *GUnnamedVector_ccacc0;
+        const FVector &V = GMath_Zero;
         RI->Sub->SetLight(RI, 0, 1, 0, 0, FPlane(V.X, V.Y, V.Z, 0.f));
-        RI->Sub->SetMaterial(RI, CurrentMaterial, 0);
+        RI->Sub->SetMaterial(RI, Material, 0);
         RI->SetZBias(0, 0);
         RI->SetCullMode(2);
-        RI->DrawPrimitive(CurrentType, BaseIndex, NumPrimitives, 0, Vertices.ArrayNum - 1);
+        RI->DrawPrimitive(PrimitiveType, BaseIndex, NumPrimitives, 0, Vertices.ArrayNum - 1);
         RI->PopState();
         Vertices.ArrayNum = 0;
         NumPrimitives = 0;
     }
 }
-__declspec(noinline) void FCanvasUtil::UnnamedDraw_112ab0(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT A4, FLOAT A5,
+__declspec(noinline) void FCanvasUtil::AddQuad(const FVector *Points, FLOAT A2, FLOAT A3, FLOAT A4, FLOAT A5,
                                                          FColor A7, FColor A8, FColor A9, FColor A10)
 {
-    PutVertex(Points[0], A7, A2, A3);
-    PutVertex(Points[2], A8, A4, A3);
-    PutVertex(Points[1], A9, A4, A5);
-    PutVertex(Points[0], A7, A2, A3);
-    PutVertex(Points[1], A9, A4, A5);
-    PutVertex(Points[3], A10, A2, A5);
+    new (Vertices) FCanvasVertex(Points[0], A7, A2, A3);
+    new (Vertices) FCanvasVertex(Points[2], A8, A4, A3);
+    new (Vertices) FCanvasVertex(Points[1], A9, A4, A5);
+    new (Vertices) FCanvasVertex(Points[0], A7, A2, A3);
+    new (Vertices) FCanvasVertex(Points[1], A9, A4, A5);
+    new (Vertices) FCanvasVertex(Points[3], A10, A2, A5);
     NumPrimitives += 2;
 }
 void Escape(void *);
@@ -265,5 +225,5 @@ void Driver_112240(FCanvasUtil *C) { C->FlushBatch(); }
 void Driver_1122a0(const FVector *P, FLOAT *F, FColor *Col, UMaterial *M, BYTE B, UBOOL W, UBOOL T)
 {
     Escape(&FCanvasUtil_BlendMaterial); Escape(&GUnnamedRoots_c92540);
-    MakeCanvas()->DrawBlendTile(P, F[1], F[2], F[3], F[4], M, Col[0], Col[1], Col[2], Col[3], B, W, T);
+    MakeCanvas()->DrawBlendedQuad(P, F[1], F[2], F[3], F[4], M, Col[0], Col[1], Col[2], Col[3], B, W, T);
 }

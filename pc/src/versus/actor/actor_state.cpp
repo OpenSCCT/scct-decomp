@@ -7,7 +7,10 @@
 #include "../core/output_device.h"
 #include "../object/field.h"
 #include "net_role.h"
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "actor.h"
+#include "../script/frame.h"
+#include "../object/state.h"
 
 #define NULL 0
 
@@ -18,62 +21,7 @@ enum EStateFlags {
 };
 
 struct FGuid;
-class UStruct;
-class UState;
 class UFunction;
-struct FFrame;
-struct FStateFrame;
-
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE    *Code;
-    BYTE    *Locals;
-
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-struct FStateFrame : public FFrame {
-    FFrame *CurrentFrame;
-    UState *StateNode;
-    QWORD   ProbeMask;
-    INT     LatentAction;
-};
-
-class UStruct : public UField {
-public:
-    UField       *Children;
-    INT           PropertiesSize;
-    FName         FriendlyName;
-    TArray<BYTE>  Script;
-    BYTE          unk_48[0x20];
-};
-
-class UState : public UStruct {
-public:
-    QWORD ProbeMask;
-    QWORD IgnoreMask;
-    DWORD StateFlags;
-};
-
-class AActor : public UObject {
-public:
-    virtual void ProcessState(FLOAT DeltaSeconds);
-
-    BYTE     unk_28[0x2b6];
-    BYTE     Role;
-    BYTE     unk_2df[0x9];
-    BITFIELD unk_2e8_0 : 15;
-    BITFIELD bDeleteMe : 1;
-    BITFIELD unk_2e8_16 : 16;
-};
 
 #pragma pack(pop)
 

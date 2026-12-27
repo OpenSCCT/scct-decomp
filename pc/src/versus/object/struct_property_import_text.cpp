@@ -14,51 +14,8 @@ extern "C" __declspec(dllimport) int __cdecl _wtoi( const TCHAR* S );
 #include "../core/name_table.h"
 #include "../core/feedback_context.h"
 #include "field.h"
-
-class UClass;
-class UStruct;
-
-class UStruct : public UField
-{
-public:
-	UField* Children;   // +0x30
-	virtual UStruct* GetInheritanceSuper();   // slot 27, +0x6c
-};
-
-class UClass : public UStruct
-{
-public:
-	INT unk_34[21];
-	DWORD ClassCastFlags;   // +0x88
-};
-
-class UProperty : public UField
-{
-public:
-	short ArrayDim;       // +0x30
-	short ElementSize;    // +0x32
-	DWORD PropertyFlags;
-	INT Category;
-	INT Offset;           // +0x3c
-	INT GetSize() const { return ArrayDim * ElementSize; }
-
-	   virtual void PostLoad();
-	  virtual void Register(); 
-	   virtual void Bind();
-	  virtual void CleanupDestroyed(); virtual void Link();
-	virtual void v29(); virtual void v30(); virtual void v31(); virtual void ExportTextItem();
-	virtual const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;  // slot 33, +0x84
-	virtual void ExportText(); virtual void v35(); virtual void v36(); virtual void v37();
-	virtual UBOOL Port() const;   // slot 38, +0x98
-};
-
-class UStructProperty : public UProperty
-{
-public:
-	INT unk_40[6];
-	UStruct* Struct;   // +0x58
-	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;
-};
+#include "uclass.h"
+#include "property_types.h"
 
 template <class T, DWORD ClassFlag>
 __declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
@@ -67,7 +24,7 @@ __declspec(noinline) void TFieldIterator<T, ClassFlag>::IterateToNext()
 	{
 		while( Field )
 		{
-			if( Field->Class->ClassCastFlags & ClassFlag )
+			if( Field->Class->ClassFlags & ClassFlag )
 				return;
 			Field = Field->Next;
 		}
@@ -210,6 +167,6 @@ void Driver_570c0( UStructProperty* P, const TCHAR* Buffer, BYTE* Data, INT Port
 	Escape( &GWarn );
 	// Retail reaches ImportText only through the vtable: constructing the
 	// object here emits the vtable, which keeps the thiscall convention.
-	Escape( new( P ) UStructProperty );
+	Escape( ::new( P ) UStructProperty );
 	Escape( (void*)P->ImportText( Buffer, Data, PortFlags ) );
 }

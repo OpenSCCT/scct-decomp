@@ -1,6 +1,7 @@
 // pawn_net_relevant.cpp -- for which players a pawn is replicated
 #include "../game/pawn/pawn_net_relevant.h"
 #include "../sound/sound_radius.h"
+#include "actor_owned.h"
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 

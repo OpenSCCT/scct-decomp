@@ -28,4 +28,6 @@ public:
     UBOOL     Dead;             // could not be opened
 };
 
+extern UBOOL GInCriticalLog;        // set while a critical error is written to the log; name invented
+
 #endif

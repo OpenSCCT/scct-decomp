@@ -1,5 +1,4 @@
 // extent_line_triangle_check.cpp -- swept cylinder against one triangle of a static mesh
-// (Versus 0x148be0).
 
 #define VERSUS_MATRIX_TRANSFORM_NORMAL_CALLED   // retail calls the copy out of line
 #define VERSUS_PLANE_POINT_NORMAL_CALLED   // defined below, with PlaneCheck
@@ -26,8 +25,8 @@ inline FPlane::FPlane(const FVector &InBase, const FVector &InNormal)
     PlaneCheck(1);
 }
 
-// ExtentLineTriangleCheck -- separating-axis test of a moving cylinder against the triangle V0 V1 V2;
-// narrows T0..T1 and keeps the normal of the last plane entered. Name invented.
+// ExtentLineTriangleCheck -- separating-axis test of a moving cylinder against the triangle V0 V1
+// V2; narrows T0..T1 and keeps the normal of the last plane entered. Name invented.
 UBOOL ExtentLineTriangleCheck(
     const FVector &Start,
     const FVector &Extent,

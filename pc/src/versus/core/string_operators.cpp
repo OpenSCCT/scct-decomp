@@ -1,10 +1,11 @@
-// string_operators.cpp -- FString::operator=
+// string_operators.cpp -- FString: assignment and comparison, and the output device behind a string
 
 #include "../build.h"
 #include "memory_allocator.h"
 #include "containers.h"
+#include "string_output_device.h"
+#include "../../unreal_types.h"
 
-typedef struct HWND__ *HWND;
 extern "C" __declspec(dllimport) size_t __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -30,6 +31,34 @@ FString &FString::operator=(const TCHAR *Other)
         }
     }
     return *this;
+}
+
+// FString::operator+
+FString FString::operator+(const TCHAR* Str) const
+{
+    return FString(*this) += Str;
+}
+
+// FStringOutputDevice::FStringOutputDevice
+FStringOutputDevice::FStringOutputDevice(const TCHAR *InStr)
+    : FString(InStr)
+{
+}
+
+extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR*, const TCHAR*);
+
+inline INT appStricmp(const TCHAR* A, const TCHAR* B) { return _wcsicmp(A, B); }
+
+// FString::operator==: case-insensitive FString comparison.
+UBOOL FString::operator==(const FString& Other) const
+{
+    return appStricmp(**this, *Other) == 0;
+}
+
+// FString::operator!=, which ignores case as well
+UBOOL FString::operator!=(const FString &Other) const
+{
+    return appStricmp(**this, *Other) != 0;
 }
 
 // Scaffolding for the link, not part of the units.

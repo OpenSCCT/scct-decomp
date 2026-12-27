@@ -5,55 +5,10 @@
 
 #include "../d3d/d3d_render_device.h"
 #include "object_flags.h"
+#include "../net/net_driver.h"
 static const DWORD CPF_Config = 0x4000;
 #define STRUCT_OFFSET(type, member) ((INT)&((type *)0)->member)
 
-
-class UNetDriver : public USubsystem {
-public:
-    void StaticConstructor();
-
-    BYTE unk_28[0x24];
-    FLOAT ConnectionTimeout;
-    FLOAT InitialConnectTimeout;
-    FLOAT KeepAliveTime;
-    FLOAT RelevantTimeout;
-    FLOAT SpawnPrioritySeconds;
-    FLOAT ServerTravelPause;
-    INT MaxClientRate;
-    INT NetServerMaxTickRate;
-    INT LanServerMaxTickRate;
-    UBOOL AllowDownloads;
-    BYTE unk_74[0x14];
-    INT MaxDownloadSize;
-    BYTE unk_8c[0xc];
-    INT CONFClientNetSpeedStepUp;
-    INT CONFClientInternetMinNetSpeed;
-    INT CONFClientInternetMaxNetSpeed;
-    INT CONFClientLanMinNetSpeed;
-    INT CONFClientLanMaxNetSpeed;
-    FLOAT CONFClientLagToTakeAction;
-    FLOAT CONFClientMaxAllowedLag;
-    INT CONFListenServerNetSpeedStepUp;
-    INT CONFListenServerInternetMinNetSpeed;
-    INT CONFListenServerInternetMaxNetSpeed;
-    INT CONFListenServerLanMinNetSpeed;
-    INT CONFListenServerLanMaxNetSpeed;
-    FLOAT CONFListenServerLagToTakeAction;
-    FLOAT CONFListenServerMaxAllowedLag;
-    INT CONFDedicatedServerNetSpeedStepUp;
-    INT CONFDedicatedServerInternetMinNetSpeed;
-    INT CONFDedicatedServerInternetMaxNetSpeed;
-    INT CONFDedicatedServerLanMinNetSpeed;
-    INT CONFDedicatedServerLanMaxNetSpeed;
-    FLOAT CONFDedicatedServerLagToTakeAction;
-    FLOAT CONFDedicatedServerMaxAllowedLag;
-    BYTE unk_ec[0xc];
-    INT maxAcceptableUnAckBunch;
-    BYTE unk_fc[0x8];
-    INT unk_104;
-    INT unk_108;
-};
 
 void UNetDriver::StaticConstructor()
 {
@@ -125,8 +80,8 @@ void UNetDriver::StaticConstructor()
         STRUCT_OFFSET(UNetDriver, maxAcceptableUnAckBunch), NAME_Client, CPF_Config);
 
     MaxClientRate = 25000;
-    unk_104 = 0;
-    unk_108 = 0;
+    VoiceCount = 0;
+    VoiceHead = 0;
 }
 
 void URenderDevice::StaticConstructor()

@@ -7,12 +7,8 @@
 #include "../core/base.h"
 #include "../core/archive.h"
 #include "object.h"
+#include "uclass.h"
 
-
-class UClass;
-
-class UClass : public UObject {
-};
 
 // Adds up the memory an object holds.
 class FObjectSizeArchive : public FArchive {

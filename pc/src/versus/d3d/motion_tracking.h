@@ -14,6 +14,8 @@
 #include "../core/array_clear.h"
 #include "../lib/directx/d3d8_device.h"
 #include "screen_rect.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
@@ -52,26 +54,6 @@ public:
     virtual void VirtualSlot34();
     virtual FBaseTexture *GetRenderInterface();                                         // 0x8c
     virtual UBitmapMaterial *Get(DOUBLE Time, UViewport *Viewport);                     // 0x90
-};
-
-class ALevelInfo {
-public:
-    BYTE unk_000[0x340];
-    UBitmapMaterial *pNoise0Gauss;      // 0x340
-    BYTE unk_344[0x350 - 0x344];
-    UBitmapMaterial *pSoundVisionBackground;    // 0x350
-    BYTE unk_354[0x481 - 0x354];
-    BYTE MTVSlope;                      // 0x481
-    BYTE MTVOffset;                     // 0x482
-};
-
-class APlayerController {
-public:
-    BYTE unk_000[0x1a0];
-    ALevelInfo *Level;                  // 0x1a0
-    BYTE unk_1a4[0x51c - 0x1a4];
-    BYTE unk_51c[4];
-    FLOAT unk_520;                      // 0x520
 };
 
 class UViewport {

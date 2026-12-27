@@ -4,6 +4,7 @@
 // register conventions, and the linker expands two of them. Never a unit of its own.
 #include "stat_graph_render.h"
 #include "../object/cache_ids.h"
+#include "../materials/solid_color_texture.h"
 
 class FRenderState
 {
@@ -44,39 +45,8 @@ public:
 };
 
 extern FMatrix GIdentityMatrix;
-extern FVector *GAmbientLight;
-
-typedef unsigned __int64 QWORD;
-enum ECacheIDBase { CID_RenderTexture = 0xe0, CID_RenderVertices = 0xe1 };
-inline QWORD MakeCacheID(ECacheIDBase Base)
-{
-    return GCacheIdCounter++ * 256 + Base;
-}
-
-class FTexture
-{
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual void Slot08(); virtual void Slot0c(); virtual void Slot10(); virtual void Slot14();
-    virtual void Slot18();
-    virtual INT GetWidth();                                        // +0x1c
-    virtual INT GetHeight();                                       // +0x20
-    virtual void Slot24(); virtual void Slot28();
-    virtual BYTE GetFormat();                                      // +0x2c
-    virtual BYTE GetUClamp();                                      // +0x30
-    virtual BYTE GetVClamp();                                      // +0x34
-};
 
 // A one-texel texture of a solid colour (retail constructor 0x1129b0).
-class FSolidColorTexture : public FTexture
-{
-public:
-    FColor Color;                                                  // +0x04
-    INT Revision;                                                  // +0x08
-    QWORD CacheId;                                                 // +0x0c
-    FSolidColorTexture(FColor InColor);
-};
 
 BYTE FLogTwo(DWORD Value);                                         // 0x12050
 
@@ -129,7 +99,7 @@ FCanvasUtil::FCanvasUtil(FRenderTarget *RenderTarget, FRenderInterface *InRI)
     Material = 0;
     NumPrimitives = 0;
     Vertices.FArray::Empty(sizeof(FCanvasVertex), 1362);
-    Init(InRI, (FLOAT)RenderTarget->GetWidth(), (FLOAT)RenderTarget->GetHeight());
+    SetTransforms(InRI, (FLOAT)RenderTarget->GetWidth(), (FLOAT)RenderTarget->GetHeight());
 }
 
 // 0x111c00
@@ -148,7 +118,7 @@ void FCanvasUtil::Flush()
         RI->SetTransform(1, &GIdentityMatrix);
         RI->SetTransform(2, &ScreenToClip);
         INT FirstVertex = RI->SetDynamicStream(0, this);
-        RI->SetLight(0, 1, 0, 0, FPlane(*GAmbientLight, 0));
+        RI->SetLight(0, 1, 0, 0, FPlane(GMath_Zero, 0));
         RI->SetMaterial(Material, 0);
         RI->EnableLighting(0, 0);
         RI->SetCullMode(2);
@@ -169,13 +139,13 @@ void FCanvasUtil::DrawLine(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FColor Color)
     }
     if (!DrawLine_LineTexture) {
         DrawLine_LineTexture = static_cast<UProxyBitmapMaterial *>(
-            ConstructObject(&UProxyBitmapMaterial::PrivateStaticClass, GObjTransientPkg));
+            ConstructObject(&UProxyBitmapMaterial::PrivateStaticClass, UObject::GObjTransientPkg));
         GGlobalTempObjects->AddReference((UObject **)&DrawLine_LineTexture);
         DrawLine_LineTexture->SetTextureInterface(&DrawLine_WhiteTexture);
     }
     if (!DrawLine_LineMaterial) {
         DrawLine_LineMaterial = static_cast<UFinalBlend *>(
-            ConstructObject(&UFinalBlend::PrivateStaticClass, GObjTransientPkg));
+            ConstructObject(&UFinalBlend::PrivateStaticClass, UObject::GObjTransientPkg));
         GGlobalTempObjects->AddReference((UObject **)&DrawLine_LineMaterial);
         DrawLine_LineMaterial->Material = DrawLine_LineTexture;
     }
@@ -213,4 +183,3 @@ INT FString::InStr(const TCHAR *SubStr, UBOOL Right) const
         return -1;
     }
 }
-

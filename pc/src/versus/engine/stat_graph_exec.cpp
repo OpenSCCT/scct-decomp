@@ -1,230 +1,110 @@
-// Work item 0059: Versus RVA 0x134dc0-0x13504c (Engine, UnStatGraph.cpp).
-// FStatGraph::Exec: handles the "GRAPH" console command (SHOW, KEY, LOCKSCALE,
-// RESCALE, SHOWSTAT, XRANGE=, XSIZE=, YSIZE=, XPOS=, YPOS=, ALPHA=, FILTER=,
-// ADDSTAT=, REMSTAT=).
-//
-// Built with VC7.0 /GL and linked /LTCG. Callees from Core and Engine are
-// defined with their retail bodies so the linker assigns the same register
-// conventions.
+// stat_graph_exec.cpp -- the console command of the statistics graph
 
-#include "../build.h"
-#include "../../unreal_types.h"
-#include "../core/memory_allocator.h"
-#include "../core/output_device.h"
+#include "stat_graph.h"
 #include "engine_globals.h"
-#include "../core/containers.h"
-#include "../core/array_remove.h"
+#include "../core/output_device.h"
+
+__declspec(noinline) FPlane FGetHSV(BYTE H, BYTE S, BYTE V)
+{
+    FLOAT FH = H;
+    FLOAT FS = S;
+    FLOAT Brightness = V * (1.4f / 255.f);
+    Brightness = Brightness / (0.01f + appSqrt(Brightness)) * 0.7f;
+    Brightness = Clamp(Brightness, 0.f, 1.f);
+    FVector Hue = (FH < 86.f)
+        ? FVector((85.f - FH) * (1.f / 85.f), FH * (1.f / 85.f), 0.f)
+        : (FH < 171.f)
+        ? FVector(0.f, (170.f - FH) * (1.f / 85.f), (FH - 85.f) * (1.f / 85.f))
+        : FVector((FH - 170.f) * (1.f / 85.f), 0.f, (255.f - FH) * (1.f / 84.f));
+    return FPlane(Lerp(Hue, *GMath_One.Vector, FS * (1.f / 255.f)) * Brightness, 1.f);
+}
+
+__declspec(noinline) FColor::FColor(const FPlane &P)
+:   B((BYTE)Clamp(appFloor(P.Z * 256.f), 0, 255))
+,   G((BYTE)Clamp(appFloor(P.Y * 256.f), 0, 255))
+,   R((BYTE)Clamp(appFloor(P.X * 256.f), 0, 255))
+,   A((BYTE)Clamp(appFloor(P.W * 256.f), 0, 255))
+{
+}
+
+#include "../core/array_iterator.h"
+
+// FStatGraph::RemoveLine, 0x134800
+// Takes the named line out of the graph. The lines behind it move up by one, which gives every line
+// left a new number in the name map and the colour that goes with that number.
+void FStatGraph::RemoveLine(FString LineName)
+{
+    DWORD *LineIndex = LineNameMap.Find(LineName);
+    if (LineIndex) {
+        INT Index = *LineIndex;
+        LineNameMap.Remove(*LineName);
+        Lines.Remove(Index);
+
+        TArrayIterator<FStatGraphLine> It(Lines);
+        for (DWORD Number = 0; It; ++It, Number++) {
+            LineNameMap.Set(*It->LineName, Number);
+            BYTE Hue = (BYTE)(((INT)Number * 40) % 255);
+            FColor Color(FGetHSV(Hue, 128, 255));
+            Color.A = 255;
+            It->LineColor = Color;
+        }
+    }
+}
+
+UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value);
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FLOAT &Value);
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, BYTE &Value);
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);
 
 enum { INDEX_NONE = -1 };
 
-extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *S);
-extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *A, const TCHAR *B);
-extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCHAR *B, unsigned int Count);
-extern "C" __declspec(dllimport) double __cdecl atof(const char *S);
-extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *S);
-void *appMemcpy(void *Dest, const void *Src, INT Count);
-char *appToAnsi(const TCHAR *Str, char *Buffer);
+INT FindStatIndex(FString StatName);
 
-inline INT appStrlen(const TCHAR *S) { return (INT)wcslen(S); }
-inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
-inline INT appStrnicmp(const TCHAR *A, const TCHAR *B, INT Count) { return _wcsnicmp(A, B, Count); }
-inline INT appAtoi(const TCHAR *S) { return _wtoi(S); }
-inline UBOOL appIsDigit(TCHAR c) { return c >= '0' && c <= '9'; }
-inline UBOOL appIsAlnum(TCHAR c)
-{
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
-}
+template <class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
+template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
 
-template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)
+template <class T> INT TArray<T>::AddItem(const T &Item)
 {
     INT Index = Add(1);
     (*this)(Index) = Item;
     return Index;
 }
 
-template<class T> __declspec(noinline) INT TArray<T>::RemoveItem(const T &Item)
+template <class T> INT TArray<T>::FindItemIndex(const T &Item) const
+{
+    for (INT Index = 0; Index < ArrayNum; Index++)
+        if ((*this)(Index) == Item)
+            return Index;
+    return INDEX_NONE;
+}
+
+template <class T> INT TArray<T>::RemoveItem(const T &Item)
 {
     INT OriginalNum = ArrayNum;
     for (INT Index = 0; Index < ArrayNum; Index++)
-        if (((T *)Data)[Index] == Item)
-            Remove(Index--, 1);
+        if ((*this)(Index) == Item)
+            Remove(Index--);
     return OriginalNum - ArrayNum;
 }
 
-__declspec(noinline) UBOOL FString::operator==(const FString &Other) const
+// FStatGraph::AutoScale, 0x134b80: fits the range of every line that asks for it to its data
+void FStatGraph::AutoScale()
 {
-    return appStricmp(**this, *Other) == 0;
-}
-
-__declspec(noinline) FString &FString::operator=(const TCHAR *Other)
-{
-    if (Other != (const TCHAR *)Data)
-    {
-        if (*Other == 0)
-        {
-            if (Data)
-            {
-                ArrayNum = 0;
-                ArrayMax = 0;
-                GMalloc->Free(Data);
-                Data = 0;
-            }
-        }
-        else
-        {
-            if (Data == 0)
-            {
-                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = (TCHAR *)GMalloc->Malloc(ArrayMax * sizeof(TCHAR), L"FString::=");
-            }
-            else
-            {
-                ArrayMax = ArrayNum = (INT)wcslen(Other) + 1;
-                Data = (TCHAR *)GMalloc->Realloc(Data, ArrayMax * sizeof(TCHAR), L"FArray");
-            }
-            appMemcpy(Data, Other, ArrayNum * sizeof(TCHAR));
-        }
-    }
-    return *this;
-}
-
-// Core Parse helpers (from core/parse.cpp, 0074.cpp, engine/game_engine_destroy.cpp).
-const TCHAR *appStrfind(const TCHAR *Str, const TCHAR *Find)
-{
-    UBOOL Alnum = 0;
-    TCHAR f = (*Find < 'a' || *Find > 'z') ? (*Find) : (TCHAR)(*Find + 'A' - 'a');
-    INT Length = (INT)wcslen(Find++) - 1;
-    TCHAR c = *Str++;
-    while (c)
-    {
-        if (c >= 'a' && c <= 'z')
-            c += 'A' - 'a';
-        if (!Alnum && c == f && !_wcsnicmp(Str, Find, Length))
-            return Str - 1;
-        Alnum = (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9');
-        c = *Str++;
-    }
-    return 0;
-}
-
-__declspec(noinline) UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match)
-{
-    while ((**Stream == ' ') || (**Stream == 9))
-        (*Stream)++;
-    if (appStrnicmp(*Stream, Match, appStrlen(Match)) == 0)
-    {
-        *Stream += appStrlen(Match);
-        if (!appIsAlnum(**Stream))
-        {
-            while ((**Stream == ' ') || (**Stream == 9))
-                (*Stream)++;
-            return 1;
-        }
-        else
-        {
-            *Stream -= appStrlen(Match);
-            return 0;
-        }
-    }
-    else return 0;
-}
-
-__declspec(noinline) UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, INT &Value)
-{
-    const TCHAR *Temp = appStrfind(Stream, Match);
-    if (Temp == 0)
-        return 0;
-    Temp += wcslen(Match);
-    Value = _wtoi(Temp);
-    return 1;
-}
-
-__declspec(noinline) UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FLOAT &Value)
-{
-    const TCHAR *Temp = appStrfind(Stream, Match);
-    if (Temp == 0)
-        return 0;
-    Temp += wcslen(Match);
-    Value = (FLOAT)atof(appToAnsi(Temp, 0));
-    return 1;
-}
-
-__declspec(noinline) UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, BYTE &Value)
-{
-    const TCHAR *Temp = appStrfind(Stream, Match);
-    if (Temp == 0)
-        return 0;
-    Temp += appStrlen(Match);
-    Value = (BYTE)appAtoi(Temp);
-    return Value != 0 || appIsDigit(Temp[0]);
-}
-
-UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);
-
-INT FindStatIndex(FString StatName);
-
-struct FStatGraphLine
-{
-    INT unk_00;
-    FLOAT *DataHistory;
-    INT unk_08[7];
-    FLOAT YRangeMin;
-    FLOAT YRangeMax;
-    INT unk_2c;
-    UBOOL bAutoScale;
-};
-
-template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; }
-template<class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
-
-class FStatGraph
-{
-public:
-    UBOOL bHideGraph;               // 0x00
-    UBOOL bLockScale;               // 0x04
-    INT LineNameMap[5];             // 0x08 (TMap<FString, INT>)
-    TArray<FStatGraphLine> Lines;   // 0x1c
-    TArray<INT> GetData;            // 0x28
-    FLOAT XSize;                    // 0x34
-    FLOAT YSize;                    // 0x38
-    FLOAT XPos;                     // 0x3c
-    FLOAT YPos;                     // 0x40
-    INT XRange;                     // 0x44
-    UBOOL bHideKey;                 // 0x48
-    INT unk_4c;                     // 0x4c
-    BYTE BackgroundAlpha;           // 0x50
-    FString FilterString;           // 0x54
-
-    // RVA 0x134b80 (this in EBX)
-    __declspec(noinline) void AutoScale()
-    {
-        for (INT i = 0; i < Lines.Num(); i++)
-        {
-            FStatGraphLine &Line = Lines(i);
-            if (Line.bAutoScale)
-            {
-                Line.YRangeMin = 0.0f;
-                Line.YRangeMax = 0.0f;
-                for (INT j = 0; j < 256; j++)
-                {
-                    Line.YRangeMin = Min(Line.YRangeMin, Line.DataHistory[j]);
-                    Line.YRangeMax = Max(Line.YRangeMax, Line.DataHistory[j]);
-                }
+    for (INT i = 0; i < Lines.Num(); i++) {
+        FStatGraphLine &Line = Lines(i);
+        if (Line.bAutoScale) {
+            Line.YRange[0] = 0.0f;
+            Line.YRange[1] = 0.0f;
+            for (INT j = 0; j < 256; j++) {
+                Line.YRange[0] = Min(Line.YRange[0], Line.DataHistory(j));
+                Line.YRange[1] = Max(Line.YRange[1], Line.DataHistory(j));
             }
         }
     }
+}
 
-    // RVA 0x134800: link-time convention passes `this` on the stack (ret 0x10);
-    // declared __stdcall because its body is not part of this unit.
-    // FAKEMATCH: the original is an ordinary member function; the link passes its
-    // object on the stack, which __stdcall imitates here.
-    void __stdcall RemoveLine(FString LineName);
-
-    // RVA 0x134dc0
-    __declspec(noinline) UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);
-};
-
-// RVA 0x134dc0: FStatGraph::Exec
+// FStatGraph::Exec
 UBOOL FStatGraph::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 {
     if (ParseCommand(&Cmd, L"GRAPH"))
@@ -293,8 +173,16 @@ UBOOL FStatGraph::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         return 0;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Escape(void *);
+void Driver_134800(FStatGraph *Graph, FString Name)
+{
+    Escape(&GMalloc);
+    Escape(&GCRCTable);
+    Escape((void *)&GMath_One);
+    Graph->RemoveLine(Name);
+}
+
 UBOOL Driver_134dc0(const TCHAR *Cmd, FOutputDevice *Ar)
 {
     Escape(&GMalloc);

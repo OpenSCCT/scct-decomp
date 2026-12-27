@@ -12,6 +12,7 @@
 #include "../../menus/mgm_menu_system.h"
 #include "../../math/core_math.h"
 #include "../../object/object_unmerged.h"
+#include "../../canvas/canvas_util.h"
 
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
@@ -22,14 +23,6 @@ inline FLOAT appCos(FLOAT Value) { return (FLOAT)cos(Value); }
 
 class UMaterial;
 class FRenderInterface;
-
-// A batch of tiles, text and lines in canvas coordinates.
-class FCanvasUtil {
-public:
-    void DrawBlendedQuad(const FVector *Points, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                         UMaterial *InMaterial, FColor Color1, FColor Color2, FColor Color3,
-                         FColor Color4, BYTE Blending, UBOOL ZWrite, UBOOL AlphaTest);
-};
 
 #include "../../canvas/canvas.h"
 

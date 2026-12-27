@@ -83,9 +83,7 @@ public:
     BYTE unk_00[0xdc];
     TArray<FStaticMeshMaterial> Materials;      // +0xdc
 
-    // FAKEMATCH: the original is a plain inline member; retail's inliner expanded it in the point
-    // check, where this link would call it.
-    __forceinline UMaterial *GetSkin(AActor *Owner, INT Index)
+    UMaterial *GetSkin(AActor *Owner, INT Index)
     {
         UMaterial *Skin = Owner->GetSkin(Index);
         if (Skin)

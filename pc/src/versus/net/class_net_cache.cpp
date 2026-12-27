@@ -5,11 +5,9 @@
 #include "../core/integer_types.h"
 #include "../core/name.h"
 #include "../object/field.h"
+#include "../object/uclass.h"
 
 class UFunction;
-class UClass;
-
-class UClass : public UField {};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

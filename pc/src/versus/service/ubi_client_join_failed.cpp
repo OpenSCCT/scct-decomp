@@ -144,7 +144,7 @@ void Driver_JoinFailed(FUbiClient *Client, const _WORD *Reasons)
     Client[0].JoinFailed(Reasons[0]);
     Client[1].JoinFailed(Reasons[1]);
 }
-void Driver_TravelNotify(UTravelNotify **Notify, const BYTE *Events)
+void Driver_TravelNotify(ULANErrorHandler **Notify, const BYTE *Events)
 {
     Notify[0]->eventErrorEventLAN(Events[0]);
     Notify[1]->eventErrorEventLAN(Events[1]);

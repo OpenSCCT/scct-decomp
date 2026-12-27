@@ -62,6 +62,7 @@ void UnnamedListRemove_1d1c0(INT Item)
 
 #include "string_entry.h"
 #include "../object/object.h"
+#include "../object/uclass.h"
 
 FUnnamedEntry_14::~FUnnamedEntry_14() {}
 
@@ -155,8 +156,6 @@ FName::FName(const TCHAR *Name, EFindName FindType)
     if (FindType == FNAME_Intrinsic)
         FName::Names(Index)->Flags |= RF_Native;
 }
-
-class UClass : public UObject {};
 
 extern INT GUniqueNameCounter;                  // 0x10c92588
 INT appSprintf(TCHAR *Dest, const TCHAR *Fmt, ...);   // 0x1090f4f0

@@ -72,11 +72,6 @@ protected:
     INT Index;
 };
 
-class UClassObject : public UClass {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 void AssignAllPrimes();
 
 class AActor : public UObject {
@@ -170,8 +165,8 @@ void UEngine::Init()
     GGlobalTempObjects = new(TNewObject<UGlobalTempObjects>::Allocate()) UGlobalTempObjects;
 
     for (FObjectIterator It; It; ++It) {
-        if (!It->Linker && It->IsA(UClassObject::StaticClass()))
-            StaticLoadObject(UClassObject::StaticClass(), It->Outer, FName(NAME_None),
+        if (!It->Linker && It->IsA(UClass::StaticClass()))
+            StaticLoadObject(UClass::StaticClass(), It->Outer, FName(NAME_None),
                              FName(NAME_None), FName(It->Name), 0, 0x2002, 0);
     }
     GClassPrimeRoot = AActor::StaticClass();

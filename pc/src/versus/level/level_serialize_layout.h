@@ -15,6 +15,7 @@
 #include "../core/array_remove.h"
 #include "../core/app_stricmp.h"
 #include "../core/string_compare.h"
+#include "../object/system_object.h"
 
 template<class T> __forceinline TArray<T>::~TArray()
 {
@@ -77,15 +78,6 @@ template <> __declspec(noinline) inline TArray<FStringMap::TPair>::~TArray()
 {
     Remove(0, ArrayNum);
 }
-
-// Facts about the machine; the two members are named for what the level does with them.
-struct FPlatformInfo {
-    BYTE unk_0[0x68];
-    INT  bCooking;                  // +0x68, name invented
-    BYTE unk_6c[0x78 - 0x6c];
-    INT  TargetPlatform;            // +0x78, name invented
-};
-extern FPlatformInfo *GPlatformInfo;
 
 class UModel;
 class AActor;

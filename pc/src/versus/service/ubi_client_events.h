@@ -15,14 +15,14 @@
 #define UBI_ROOM_PASSWORD_FLAGS 0x80
 
 // Engine's object that shows travel errors; its class is not known beyond this event.
-struct UTravelNotify_eventErrorEventLAN_Parms {
+struct ULANErrorHandler_eventErrorEventLAN_Parms {
     BYTE EventType;
 };
-class UTravelNotify : public UObject {
+class ULANErrorHandler : public UObject {
 public:
     void eventErrorEventLAN(BYTE EventType)
     {
-        UTravelNotify_eventErrorEventLAN_Parms Parms;
+        ULANErrorHandler_eventErrorEventLAN_Parms Parms;
         Parms.EventType = EventType;
         ProcessEvent(FindFunctionChecked(NAME_ErrorEventLAN, 0), &Parms, 0);
     }

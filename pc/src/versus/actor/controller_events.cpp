@@ -5,45 +5,18 @@
 #include "../core/name.h"
 #include "../core/containers.h"
 #include "../object/goto_state.h"
+#include "../core/qword.h"
 
-typedef unsigned __int64 QWORD;
-
-class UState;
-class UClass;
 class UFunction;
 
 #include "../core/name_table.h"
 #include "../object/object.h"
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    inline void Step(UObject *Context, void *Result);
-};
+#include "controller.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    BYTE unk_0[0x18];
-    UState *StateNode;
-    QWORD ProbeMask;
-};
 #pragma pack(pop)
-
-class UState : public UObject {};
-class UClass : public UState {};
-
-typedef void (UObject::*Native)(FFrame &Stack, void *Result);
-extern Native GNatives[];   // 0x10c819d8
-
-inline void FFrame::Step(UObject *Context, void *Result)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
 
 void debugf(const TCHAR *Fmt, ...);   // 0x118d0
 
@@ -52,21 +25,6 @@ void debugf(const TCHAR *Fmt, ...);   // 0x118d0
 #define P_FINISH Stack.Code++;
 
 #define PROBE_BIT(N) ((QWORD)1 << ((N) - NAME_ProbeFirst))
-
-class AController : public UObject
-{
-public:
-    BYTE unk_28[0x2f8 - 0x28];
-    FName PreviousStateName;   // 0x2f8 (name not recovered; holds the state left behind)
-
-    void execGotoState(FFrame &Stack, void *Result);
-    UBOOL IsProbing(INT N) { return !StateFrame || (StateFrame->ProbeMask & PROBE_BIT(N)); }
-    void eventSeeMonster(INT A);
-    void eventSeePlayer(INT A);
-    void eventEnemyNotVisible();
-    void eventHearNoise(INT A, INT B);
-    void eventClientSetViewTarget(INT A);
-};
 
 // RVA 0xf1f20
 void AController::execGotoState(FFrame &Stack, void *Result)
@@ -83,7 +41,7 @@ void AController::execGotoState(FFrame &Stack, void *Result)
 
     if (Result2 == GOTOSTATE_Success) {
         if (!bKeepPrevious)
-            PreviousStateName = CurrentStateName;
+            PreviousState = CurrentStateName;
         if (!GotoLabel(L == NAME_None ? FName(NAME_Begin) : L) && L != NAME_None)
             debugf(L"GotoState (%s %s): Label not found", *S, *L);
     } else if (Result2 == GOTOSTATE_NotFound) {
@@ -92,22 +50,28 @@ void AController::execGotoState(FFrame &Stack, void *Result)
     }
 }
 
+// UObject::IsProbing
+inline UBOOL UObject::IsProbing(FName ProbeName) const
+{
+    return !StateFrame || (StateFrame->ProbeMask & PROBE_BIT(ProbeName.GetIndex()));
+}
+
 #pragma auto_inline(off)
 // RVA 0xf2070 (LTCG: this in ESI)
-void AController::eventSeeMonster(INT A)
+void AController::eventSeeMonster(APawn *A)
 {
     if (IsProbing(NAME_SeeMonster)) {
-        struct { INT A; } Parms;
+        struct { APawn *A; } Parms;
         Parms.A = A;
         ProcessEvent(FindFunctionChecked(NAME_SeeMonster), &Parms);
     }
 }
 
 // RVA 0xf20c0 (LTCG: this in ESI)
-void AController::eventSeePlayer(INT A)
+void AController::eventSeePlayer(APawn *A)
 {
     if (IsProbing(NAME_SeePlayer)) {
-        struct { INT A; } Parms;
+        struct { APawn *A; } Parms;
         Parms.A = A;
         ProcessEvent(FindFunctionChecked(NAME_SeePlayer), &Parms);
     }
@@ -121,10 +85,10 @@ void AController::eventEnemyNotVisible()
 }
 
 // RVA 0xf2150 (LTCG: this in ESI)
-void AController::eventHearNoise(INT A, INT B)
+void AController::eventHearNoise(FLOAT A, AActor *B)
 {
     if (IsProbing(NAME_HearNoise)) {
-        struct { INT A; INT B; } Parms;
+        struct { FLOAT A; AActor *B; } Parms;
         Parms.A = A;
         Parms.B = B;
         ProcessEvent(FindFunctionChecked(NAME_HearNoise), &Parms);
@@ -132,9 +96,9 @@ void AController::eventHearNoise(INT A, INT B)
 }
 
 // RVA 0xf21a0 (LTCG: this in ESI, A in EAX)
-void AController::eventClientSetViewTarget(INT A)
+void APlayerController::eventClientSetViewTarget(AActor *A)
 {
-    struct { INT A; } Parms;
+    struct { AActor *A; } Parms;
     Parms.A = A;
     ProcessEvent(FindFunctionChecked(NAME_ClientSetViewTarget), &Parms);
 }
@@ -142,10 +106,10 @@ void AController::eventClientSetViewTarget(INT A)
 #pragma auto_inline(on)
 
 // ---- Scaffolding for the LTCG link, not part of the unit ----
-void Driver_f2070(AController *C, INT A) { C->eventSeeMonster(A); }
-void Driver_f20c0(AController *C, INT A) { C->eventSeePlayer(A); }
+void Driver_f2070(AController *C, APawn *A) { C->eventSeeMonster(A); }
+void Driver_f20c0(AController *C, APawn *A) { C->eventSeePlayer(A); }
 void Driver_f2110(AController *C) { C->eventEnemyNotVisible(); }
-void Driver_f2150(AController *C, INT A, INT B) { C->eventHearNoise(A, B); }
-void Driver_f21a0(AController *C, INT A) { C->eventClientSetViewTarget(A); }
+void Driver_f2150(AController *C, FLOAT A, AActor *B) { C->eventHearNoise(A, B); }
+void Driver_f21a0(APlayerController *C, AActor *A) { C->eventClientSetViewTarget(A); }
 void Escape(void *);
 void Driver_f1f20() { Escape(&FName::Names); GNatives[0] = (Native)&AController::execGotoState; }

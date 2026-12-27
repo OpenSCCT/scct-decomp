@@ -8,84 +8,28 @@
 #include "../math/core_math.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "actor.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 #define NULL 0
 #define MAX_CONST_SIZE 32
 #define EX_IteratorPop 0x30
 #define EX_IteratorNext 0x31
-#define RESULT_DECL void *const Result
 
 struct FGuid;
-struct FFrame;
 class UProperty;
-class UStruct;
-class UClass;
-class AActor;
 
 template<class T> inline T Square(const T A)
 {
     return A * A;
 }
 
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-    INT ReadWord()
-    {
-        INT Res = *(_WORD *)Code;
-        Code += sizeof(_WORD);
-        return Res;
-    }
-};
-
-class UStruct : public UField {
-public:
-    virtual ~UStruct();
-    virtual void VirtualSlot27();
-    virtual void Link();
-    virtual void SerializeBin();
-    virtual void SerializeTaggedProperties();
-    virtual void CleanupDestroyed();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-
-    BYTE unk_30[0xc];
-    TArray<BYTE> Script;
-    BYTE unk_48[0x20];
-};
-
-class UState : public UStruct {
-public:
-    virtual ~UState();
-
-    BYTE unk_68[0x20];
-};
-
-class UClass : public UState {
-public:
-    virtual ~UClass();
-
-    BYTE unk_88[0x84];
-    DWORD ClassPrime;   // inferred name: divisor used by Versus fast IsA
-    DWORD ClassProduct; // inferred name: dividend used by Versus fast IsA
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     return (!SomeBase || Class == SomeBase)
         ? 1
-        : ((Class->ClassProduct % SomeBase->ClassPrime) == 0);
+        : ((Class->PrimeProduct % SomeBase->Prime) == 0);
 }
 
 class ULevelBase : public UObject {
@@ -98,22 +42,6 @@ public:
     TArray<AActor *> GamePlayObjects;
     BYTE unk_88[0x14];
     TArray<AActor *> Alarms;
-};
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x58];
-    FVector Location;
-    BYTE unk_8c[0x118];
-    ULevelBase *XLevel;
-    BYTE unk_1a8[0xc0];
-    FLOAT CollisionRadius;
-
-    void RadiusActorsHelper(TArray<AActor *> &ActorList, FFrame &Stack, RESULT_DECL);
-    void execRadiusActors(FFrame &Stack, RESULT_DECL);
-    void execRadiusPawns(FFrame &Stack, RESULT_DECL);
-    void execRadiusAlarms(FFrame &Stack, RESULT_DECL);
-    void execRadiusGamePlayObjects(FFrame &Stack, RESULT_DECL);
 };
 
 #define P_GET_FLOAT(Var) FLOAT Var = 0.0f; Stack.Step(Stack.Object, &Var)
@@ -201,19 +129,19 @@ void AActor::RadiusActorsHelper(TArray<AActor *> &ActorList, FFrame &Stack, RESU
 // Scaffolding for the link, not part of the unit.
 void AActor::execRadiusActors(FFrame &Stack, RESULT_DECL)
 {
-    RadiusActorsHelper(XLevel->Actors, Stack, Result);
+    RadiusActorsHelper(((ULevelBase *)XLevel)->Actors, Stack, Result);
 }
 void AActor::execRadiusPawns(FFrame &Stack, RESULT_DECL)
 {
-    RadiusActorsHelper(XLevel->Pawns, Stack, Result);
+    RadiusActorsHelper(((ULevelBase *)XLevel)->Pawns, Stack, Result);
 }
 void AActor::execRadiusAlarms(FFrame &Stack, RESULT_DECL)
 {
-    RadiusActorsHelper(XLevel->Alarms, Stack, Result);
+    RadiusActorsHelper(((ULevelBase *)XLevel)->Alarms, Stack, Result);
 }
 void AActor::execRadiusGamePlayObjects(FFrame &Stack, RESULT_DECL)
 {
-    RadiusActorsHelper(XLevel->GamePlayObjects, Stack, Result);
+    RadiusActorsHelper(((ULevelBase *)XLevel)->GamePlayObjects, Stack, Result);
 }
 
 void Escape(void *);

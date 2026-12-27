@@ -5,55 +5,10 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &TheStack, void *Result);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, void *Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-class ALevelInfo;
-class APawn;
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x104 - 0x28];
-    AActor *Owner;              // 0x104
-    BYTE unk_108[0x194 - 0x108];
-    APawn *Instigator;          // 0x194
-    BYTE unk_198[0x1a0 - 0x198];
-    ALevelInfo *Level;          // 0x1a0
-    void execMakeNoise(FFrame &Stack, void *Result);
-    void CheckNoiseHearing(FLOAT Loudness);
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    BYTE unk_1a4[0x4a8 - 0x1a4];
-    BYTE NetMode;               // 0x4a8
-};
-
-class APawn : public AActor
-{
-public:
-    BYTE unk_1a4[0x440 - 0x1a4];
-    FLOAT SoundDampening;       // 0x440
-    BYTE unk_444[0x4a2 - 0x444];
-    BYTE Posture_4a2;           // 0x4a2 (unidentified enum byte)
-};
+#include "info.h"
+#include "../game/pawn/spawns.h"
+#include "controller.h"
+#include "../script/frame.h"
 
 enum { NM_Client = 3 };
 
@@ -65,7 +20,7 @@ void AActor::execMakeNoise(FFrame &Stack, void *Result)
     if (Level->NetMode != NM_Client && Instigator) {
         if (Owner == (AActor *)Instigator || (AActor *)Instigator == this)
             Loudness *= Instigator->SoundDampening;
-        if (Instigator->Posture_4a2 < 2)
+        if (Instigator->Visibility < 2)
             Loudness *= 0.3f;
         CheckNoiseHearing(Loudness);
     }
@@ -106,38 +61,16 @@ public:
     DWORD bFlag0 : 1;           // 0x310 bit 0
 };
 
-class ASPawnAttaque
+FLOAT APawn::GetNetPriority(AActor *Sent, FLOAT Time, FLOAT Lag)
 {
-public:
-    BYTE unk_4[0x80 - 4];       // after the vtable pointer
-    FVector Location;           // 0x80
-    FVector Velocity;           // 0x8c
-    BYTE unk_98[0x190 - 0x98];
-    FLOAT Scale_190;            // 0x190
-    BYTE unk_194[0x2d8 - 0x194];
-    BYTE Mode_2d8;              // 0x2d8
-    BYTE unk_2d9[0x2e8 - 0x2d9];
-    DWORD Bits0 : 12;           // 0x2e8
-    DWORD bTeam_2e8 : 1;        // 0x2e8 bit 12
-    BYTE unk_2ec[0x2f4 - 0x2ec];
-    DWORD bExcluded_2f4 : 1;    // 0x2f4 bit 0
-    BYTE unk_2f8[0x38c - 0x2f8];
-    AController_b03c0 *Controller; // 0x38c
-    BYTE unk_390[0x3cc - 0x390];
-    FLOAT Speed_3cc;            // 0x3cc
-    virtual FLOAT Unnamed_b03c0(ASPawnAttaque *Other, FLOAT Delay, FLOAT Lead);
-};
-
-FLOAT ASPawnAttaque::Unnamed_b03c0(ASPawnAttaque *Other, FLOAT Delay, FLOAT Lead)
-{
-    if (Controller && Controller->bFlag0 && Other && !Other->bExcluded_2f4
-        && Other->bTeam_2e8 == bTeam_2e8 && Mode_2d8 == 1) {
-        double T = Lead * 0.5;
-        FLOAT Dist = ((Other->Location + (FLOAT)(Delay + T) * Other->Velocity)
+    if (Controller && Controller->bIsPlayer && Sent && !Sent->bNetOwner
+        && Sent->bHidden == bHidden && Physics == 1) {
+        double T = Lag * 0.5;
+        FLOAT Dist = ((Sent->Location + (FLOAT)(Time + T) * Sent->Velocity)
                       - (Location + (FLOAT)T * Velocity)).Size();
-        return (Dist / Speed_3cc * 2.f + Delay * 0.5f) * Scale_190;
+        return (Dist / GroundSpeed * 2.f + Time * 0.5f) * NetPriority;
     }
-    return Delay * Scale_190;
+    return Time * NetPriority;
 }
 
 // ---------------------------------------------------------------------------

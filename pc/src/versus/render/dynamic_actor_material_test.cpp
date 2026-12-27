@@ -11,20 +11,11 @@
 #include "../softbody/soft_body_records.h"
 #include "../actor/draw_type.h"
 #include "../materials/material.h"
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    virtual void unk_v58();
-    virtual void unk_v5c();
-    virtual void unk_v60();
-UClass *SuperField;         // 0x28
-};
+#include "../object/uclass.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *Test = Class; Test; Test = Test->SuperField)
+    for (UClass *Test = Class; Test; Test = Test->GetSuperClass())
         if (Test == SomeBase)
             return 1;
     return 0;

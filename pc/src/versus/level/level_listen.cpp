@@ -10,16 +10,11 @@
 #include "../core/array_free.h"
 #include "../engine/url.h"
 #include "../net/network_notify.h"
+#include "../net/net_driver.h"
+#include "../object/uclass.h"
 
-class UClass;
 class UPackageMap;
 
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0x104 - 0x28];
-    void (*ClassConstructor)(void *);                       // +0x104
-};
 
 template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer, FName Name = NAME_None,
                                              DWORD SetFlags = 0)
@@ -30,24 +25,8 @@ template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer, FNam
     return (T *)Result;
 }
 
-class UNetDriver;
-
 class ULevel;
 class UClient;
-
-// Engine.NetDriver.
-class UNetDriver : public UObject {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    virtual void VirtualSlot22(); virtual void LowLevelDestroy(); virtual void LowLevelGetNetworkNumber();
-    virtual UBOOL InitConnect(FNetworkNotify *InNotify, FURL &URL, FString &Error);     // +0x64
-    virtual UBOOL InitListen(FNetworkNotify *InNotify, FURL &URL, FString &Error);      // +0x68
-
-    BYTE  unk_28[0x60 - 0x28];
-    FLOAT ServerTravelPause;        // +0x60, copied to LevelInfo.NextSwitchCountdown
-};
 
 class UEngine : public UObject {
 public:

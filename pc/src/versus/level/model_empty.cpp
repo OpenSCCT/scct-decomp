@@ -241,8 +241,7 @@ void UModel::EmptyModel(INT EmptySurfInfo, INT EmptyPolys)
     unk_114.Empty();
 }
 
-// Scaffolding for the link, not part of the unit: the bodies below only give each call the
-// register convention retail has.
+// Scaffolding for the link, not part of the units.
 FStaticProjectorInfo::~FStaticProjectorInfo() {}
 FModelRecord_5c::~FModelRecord_5c() {}
 FModelRecord_38::~FModelRecord_38() {}

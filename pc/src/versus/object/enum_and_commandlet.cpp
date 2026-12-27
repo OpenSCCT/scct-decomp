@@ -18,6 +18,7 @@
 #include "../core/string_no_init.h"
 #include "../core/array_count.h"
 #include "../core/array_clear.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
 
@@ -42,25 +43,6 @@ template<class T> inline FArchive &operator<<(FArchive &Ar, TArray<T> &A)
     return Ar;
 }
 
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    class UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
 

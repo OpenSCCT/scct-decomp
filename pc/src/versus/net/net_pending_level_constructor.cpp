@@ -35,7 +35,7 @@ UNetPendingLevel::UNetPendingLevel(UEngine *InEngine, const FURL &InURL)
 
     UClass *DriverClass = StaticLoadClass(UNetDriver::StaticClass(), 0, NAME_IpDrv,
                                           NAME_None, NAME_TcpNetDriver, 0, 1, 0);
-    NetDriver = ConstructObject<UNetDriver>(DriverClass, GObjTransientPkg);
+    NetDriver = ConstructObject<UNetDriver>(DriverClass, UObject::GObjTransientPkg);
     if (NetDriver->InitConnect(this, URL, Error)) {
         NetDriver->ServerConnection->Logf(L"HELLO REVISION=0 MINVER=%i VER=%i REASON=%i",
                                           ENGINE_MIN_NET_VERSION, ENGINE_VERSION, 1);

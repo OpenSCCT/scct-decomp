@@ -1,5 +1,6 @@
 // windows_client.cpp -- UWindowsClient, the Windows driver's client
 #include "viewport.h"
+#include "../actor/controller.h"
 
 #define SPI_SETSCREENSAVEACTIVE 0x0011
 #define SPI_SETSTICKYKEYS 0x003b
@@ -38,7 +39,7 @@ void UWindowsClient::ShowViewportWindows(DWORD ShowFlags, INT DoShow)
 {
     for (INT i = 0; i < Viewports.Num(); i++) {
         UWindowsViewport *Viewport = Viewports(i);
-        if ((Viewport->Actor->ShowFlags & ShowFlags) == ShowFlags)
+        if ((((APlayerController *)Viewport->Actor)->ShowFlags & ShowFlags) == ShowFlags)
             Viewport->Window->Show(DoShow);
     }
 }
@@ -49,7 +50,7 @@ void UWindowsClient::EnableViewportWindows(DWORD ShowFlags, INT DoEnable)
 {
     for (INT i = 0; i < Viewports.Num(); i++) {
         UWindowsViewport *Viewport = Viewports(i);
-        if ((Viewport->Actor->ShowFlags & ShowFlags) == ShowFlags)
+        if ((((APlayerController *)Viewport->Actor)->ShowFlags & ShowFlags) == ShowFlags)
             EnableWindow(Viewport->Window->hWnd, DoEnable);
     }
 }

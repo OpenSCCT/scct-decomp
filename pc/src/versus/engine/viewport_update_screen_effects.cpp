@@ -16,6 +16,9 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../actor/actor_types.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
+#include "../materials/base_texture.h"
 
 #define NULL 0
 
@@ -66,23 +69,6 @@ public:
     BYTE EffectAlpha;                                              // +0x0c
 };
 
-class FRenderTarget { public: virtual void Slot00(); };
-
-class AActor
-{
-public:
-    virtual void Slot00();
-    BYTE unk_4[0x1a0 - 0x04];
-    void *Region;                                                  // +0x1a0
-};
-
-class ALevelInfo
-{
-public:
-    BYTE unk_0[0x344];
-    FLOAT Effect344;                                               // +0x344
-};
-
 class ULevel
 {
 public:
@@ -92,41 +78,7 @@ public:
     void *Model;                                                   // +0x13c
 };
 
-class APlayerController
-{
-public:
-    virtual void V000();     virtual void V004();     virtual void V008();     virtual void V00c();     virtual void V010();     virtual void V014();
-    virtual void V018();     virtual void V01c();     virtual void V020();     virtual void V024();     virtual void V028();     virtual void V02c();
-    virtual void V030();     virtual void V034();     virtual void V038();     virtual void V03c();     virtual void V040();     virtual void V044();
-    virtual void V048();     virtual void V04c();     virtual void V050();     virtual void V054();     virtual void V058();     virtual void V05c();
-    virtual void V060();     virtual void V064();     virtual void V068();     virtual void V06c();     virtual void V070();     virtual void V074();
-    virtual void V078();     virtual void V07c();     virtual void V080();     virtual void V084();     virtual void V088();     virtual void V08c();
-    virtual void V090();     virtual void V094();     virtual void V098();     virtual void V09c();     virtual void V0a0();     virtual void V0a4();
-    virtual void V0a8();     virtual void V0ac();     virtual void V0b0();     virtual void V0b4();     virtual void V0b8();     virtual void V0bc();
-    virtual void V0c0();     virtual void V0c4();     virtual void V0c8();     virtual void V0cc();     virtual void V0d0();     virtual void V0d4();
-    virtual void V0d8();     virtual void V0dc();     virtual void V0e0();     virtual void V0e4();     virtual void V0e8();     virtual void V0ec();
-    virtual void V0f0();     virtual void V0f4();     virtual void V0f8();     virtual void V0fc();     virtual void V100();     virtual void V104();
-    virtual void V108();     virtual void V10c();     virtual void V110();     virtual void V114();     virtual void V118();     virtual void V11c();
-    virtual void V120();     virtual void V124();     virtual void V128();     virtual void V12c();     virtual void V130();     virtual void V134();
-    virtual void V138();     virtual void V13c();     virtual void V140();     virtual void V144();     virtual void V148();
-    virtual void PlayerCalcView(AActor *&ViewActor, FVector &CameraLocation, FRotator &CameraRotation, UBOOL Flag); // +0x14c
-    BYTE unk_4[0x80 - 0x04];
-    FVector Location;                                              // +0x80
-    BYTE unk_8c[0xe0 - 0x8c];
-    FRotator Rotation;                                             // +0xe0
-    BYTE unk_ec[0x1a4 - 0xec];
-    ULevel *XLevel;                                                // +0x1a4
-    BYTE unk_1a8[0x308 - 0x1a8];
-    FLOAT FovAngle;                                                // +0x308
-    BYTE unk_30c[0x4fc - 0x30c];
-    INT ViewState;                                                 // +0x4fc
-    BYTE unk_500[0x518 - 0x500];
-    FLOAT EffectFade;                                              // +0x518
-    BYTE unk_51c[0x524 - 0x51c];
-    FLOAT EffectAmount;                                            // +0x524
-    BYTE unk_528[0x5f0 - 0x528];
-    DWORD ViewFlags;                                               // +0x5f0
-};
+#include "../render/render_targets.h"
 
 class UViewport
 {
@@ -139,8 +91,8 @@ public:
     INT SizeX;                                                     // +0xa0
     INT SizeY;                                                     // +0xa4
     BYTE unk_a8[0xe4 - 0xa8];
-    FRenderTarget RenderTarget;                                    // +0xe4
-    BYTE unk_e8[0x140 - 0xe8];
+    FViewportRenderTarget RenderTarget;                                    // +0xe4
+    BYTE unk_f4[0x140 - 0xf4];
     FRenderInterface *RI;                                          // +0x140
     BYTE unk_144[0x14c - 0x144];
     INT Precaching;                                                // +0x14c
@@ -161,19 +113,19 @@ void UViewport::UpdateScreenEffects()
     if (Suspended || Precaching)
         return;
     APlayerController *A = Actor;
-    INT S = A->ViewState;
+    INT S = A->RendMap;
     if (S == 0x22) {
-        A->ViewState = 5;
+        A->RendMap = 5;
         RI->Fading = 1;
         RI->EffectAlpha = 30;
         RI->UpdateEffects();
     } else if (S == 0x25) {
-        A->ViewState = 5;
+        A->RendMap = 5;
         RI->Flashing = 1;
         RI->UpdateEffects();
     } else if (S == 5) {
-        if (A->EffectFade != 0.0f)
-            RI->EffectAlpha = (BYTE)(INT)(A->EffectFade * 28.0f);
+        if (A->SquintingFactor != 0.0f)
+            RI->EffectAlpha = (BYTE)(INT)(A->SquintingFactor * 28.0f);
         RI->UpdateEffects();
     } else if (S == 0x24) {
         RI->UpdateEffects();
@@ -254,10 +206,10 @@ FCameraSceneNode::FCameraSceneNode(UViewport *InViewport, FRenderTarget *InRende
     : FSceneNode(InViewport, InRenderTarget)
 {
     FPointRegion Temp;
-    PointRegion(&CameraLocation, Model, &Temp, CameraActor->Region);
+    PointRegion(&CameraLocation, Model, &Temp, CameraActor->Level);
     ViewOrigin = CameraLocation;
     ViewActor = CameraActor;
-    ViewZone = Viewport->Precaching ? 0 : PointRegion(&ViewOrigin, Model, &Temp, CameraActor->Region)->ZoneNumber;
+    ViewZone = Viewport->Precaching ? 0 : PointRegion(&ViewOrigin, Model, &Temp, CameraActor->Level)->ZoneNumber;
     ViewRotation = CameraRotation;
     FovAngle = CameraFOV;
     SceneNode_Setup(this);
@@ -298,40 +250,40 @@ void __stdcall UViewport::DrawPendingView()
         PendingView = NULL;
     }
 
-    if (Actor->ViewFlags & 0x800) {
+    if (Actor->bCaptureRemanence) {
         RI->Effect80(SizeX, SizeY);
-        Actor->ViewFlags &= ~0x800;
+        Actor->bCaptureRemanence = 0;
     }
-    INT S = Actor->ViewState;
-    if (S != 0x24 && S != 0x26 && !RI->Flashing && Actor->EffectAmount > 0.0039f)
-        RI->Effect84(SizeX, SizeY, Actor->EffectAmount);
+    INT S = Actor->RendMap;
+    if (S != 0x24 && S != 0x26 && !RI->Flashing && Actor->RemanenceBlendFactor > 0.0039f)
+        RI->Effect84(SizeX, SizeY, Actor->RemanenceBlendFactor);
 
     if (RI->Fading) {
         RI->BeginFade(SizeX, SizeY);
         RI->EffectAlpha = 0;
         RI->Fading = 0;
-        Actor->ViewState = 0x22;
+        Actor->RendMap = 0x22;
     } else if (RI->Flashing) {
         RI->BeginFlash(SizeX, SizeY);
         RI->Flashing = 0;
-        Actor->ViewState = 0x25;
+        Actor->RendMap = 0x25;
     } else {
-        S = Actor->ViewState;
+        S = Actor->RendMap;
         if (S == 5) {
             RI->EffectAlpha = 0;
             RI->Effect98();
         } else if (S == 0x24) {
-            RI->Effect90(SizeX, SizeY, Actor->XLevel->Actors[0]->Effect344);
+            RI->Effect90(SizeX, SizeY, *(FLOAT *)&Actor->XLevel->Actors[0]->pThermalTexture_A);
         } else if (S == 0x26) {
-            RI->Effect94(SizeX, SizeY, Actor->XLevel->Actors[0]->Effect344);
+            RI->Effect94(SizeX, SizeY, *(FLOAT *)&Actor->XLevel->Actors[0]->pThermalTexture_A);
         }
     }
     RI->SetViewport(0, 0, SizeX, SizeY);
     Empty4(Entries);
 
-    S = Actor->ViewState;
-    if ((S == 0x24 || S == 0x26 || S == 0x25) && Actor->EffectAmount > 0.0039f)
-        RI->Effect84(SizeX, SizeY, Actor->EffectAmount);
+    S = Actor->RendMap;
+    if ((S == 0x24 || S == 0x26 || S == 0x25) && Actor->RemanenceBlendFactor > 0.0039f)
+        RI->Effect84(SizeX, SizeY, Actor->RemanenceBlendFactor);
 }
 
 // Scaffolding for the link, not part of the unit. Taking DrawPendingView's

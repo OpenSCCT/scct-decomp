@@ -130,7 +130,7 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, FString &Text)
     return Ar;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_Serialize(FArchive &Ar, FString &Text)
 {
     Ar << Text << (&Text)[1];

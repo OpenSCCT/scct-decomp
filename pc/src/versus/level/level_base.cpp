@@ -26,6 +26,8 @@
 #include "../core/array_clear.h"
 #include "../engine/url.h"
 #include "../net/network_notify.h"
+#include "../net/net_driver.h"
+#include "../object/uclass.h"
 
 template<class T> __declspec(noinline) INT TArray<T>::AddItem(const T &Item)         // RVA 0x1efa0
 {
@@ -46,25 +48,9 @@ template<class T> inline void TArray<T>::CountBytes(FArchive &Ar)
     Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T));
 }
 
-class UClass;
-
-// Versus class records carry a key; a class is a subclass of another when
-// its multiple is divisible by the other's key.
-class UClass : public UObject
-{
-public:
-    DWORD unk_28[(0x10c - 0x28) / 4];
-    DWORD ClassKey;                                         // +0x10c
-    DWORD ClassMultiple;                                    // +0x110
-    UBOOL IsChildOf(const UClass *Other) const;
-};
-UBOOL UClass::IsChildOf(const UClass *Other) const
-{
-    return ClassMultiple % Other->ClassKey == 0;
-}
 UBOOL UObject::IsA(UClass *Other) const
 {
-    return Class == Other || Class->IsChildOf(Other);
+    return Class == Other || Class->PrimeProduct % Other->Prime == 0;
 }
 
 class ULevelBase;
@@ -96,7 +82,6 @@ public:
     UBOOL Test_f8b90(ULevelBase *Level);
 };
 
-class UNetDriver : public UObject {};
 class UEngine;
 
 FArchive &operator<<(FArchive &Ar, FURL &U);                // RVA 0x133420

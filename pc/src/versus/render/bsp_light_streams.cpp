@@ -63,7 +63,7 @@ public:
 // Vtable 0x10c03398.
 class FIndexBuffer_14f4a0 : public FIndexBuffer {
 public:
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetSize();
     virtual void GetContents(void *Dest);
@@ -77,12 +77,28 @@ public:
 // Vtable 0x10c033a8.
 class FBspLightVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     virtual INT GetComponents(FVertexComponent *Components);
 };
 
 // Vtable 0x10c03430.
 class UnnamedBspSpotlightStream_14ff00 : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     virtual INT GetComponents(FVertexComponent *Components);
 };
 

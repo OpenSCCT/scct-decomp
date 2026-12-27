@@ -15,6 +15,8 @@
 #include "../core/array_add.h"
 #include "../lib/directx/d3d8_device.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -23,21 +25,9 @@ inline void *operator new(unsigned int Size, const TCHAR *Tag)
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
 
-class UClass;
-
-class UClass : public UObject {
-public:
-    virtual void VirtualSlot22();
-UClass *SuperClass;                 // 0x28
-    BYTE unk_2c[0xac - 0x2c];
-    BYTE *Defaults;                     // 0xac: the default object
-
-    UObject *GetDefaultObject() { return (UObject *)Defaults; }
-};
-
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
-    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->SuperClass) {
+    for (UClass *TempClass = Class; TempClass; TempClass = TempClass->GetSuperClass()) {
         if (TempClass == SomeBase) {
             return 1;
         }
@@ -52,7 +42,7 @@ template<class T> inline T *Cast(UObject *Src)
 
 template<class T> inline T *GetDefault()
 {
-    return Cast<T>(T::StaticClass()->GetDefaultObject());
+    return Cast<T>((UObject *)&T::StaticClass()->Defaults(0));
 }
 
 class UBitmapMaterial : public URenderedMaterial {

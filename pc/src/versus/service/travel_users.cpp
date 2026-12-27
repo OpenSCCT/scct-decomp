@@ -7,14 +7,14 @@
 
 class UFunction;
 
-class UTravelNotify {
+class ULANErrorHandler {
 public:
     UFunction *FindFunctionChecked(FName InName, unsigned long bGlobal);
 };
 
 void Escape(void *Pointer);
 
-void Driver_travel_users(UTravelNotify *Notify)
+void Driver_travel_users(ULANErrorHandler *Notify)
 {
     Escape(Notify->FindFunctionChecked(FName(NAME_ByteProperty), 0));
     Escape(Notify->FindFunctionChecked(FName(NAME_IntProperty), 1));

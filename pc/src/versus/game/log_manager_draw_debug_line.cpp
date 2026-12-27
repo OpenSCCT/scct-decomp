@@ -10,29 +10,13 @@
 enum { CPF_Config = 0x4000 };
 enum EFileWrite { FILEWRITE_EvenIfReadOnly = 0x04, FILEWRITE_Append = 0x10 };
 
-#define RESULT_DECL void *const Result
 
 #include "../core/archive.h"
 #include "../object/object.h"
+#include "../actor/placed_actors.h"
+#include "../script/frame.h"
 
-struct FFrame;
 class UClass;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
 
 #define P_GET_BYTE(Var) BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_STR(Var) FString Var; Stack.Step(Stack.Object, &Var)
@@ -41,29 +25,6 @@ struct FFrame : public FOutputDevice {
 
 // Retail global FString at 0x10cb785c (inferred name from execSetGlobalId / execGetGlobalId).
 extern FString GGlobalId;
-
-class AActor : public UObject {
-public:
-    BYTE unk_28[0x2f8 - 0x28];
-
-    void execDrawDebugLine(FFrame &Stack, RESULT_DECL);
-    void execSetGlobalId(FFrame &Stack, RESULT_DECL);
-    void execGetGlobalId(FFrame &Stack, RESULT_DECL);
-};
-
-// Field names inferred from execSaveTagLog, execLoadTagLog, execOpenEventLog and execCloseEventLog.
-class ASLogManager : public AActor {
-public:
-    FString TagLogFileName;     // +0x2f8
-    FString EventLogFileName;   // +0x304
-    FArchive *EventLogAr;       // +0x310
-    BITFIELD bLogging : 1;      // +0x314
-
-    void execSaveTagLog(FFrame &Stack, RESULT_DECL);
-    void execLoadTagLog(FFrame &Stack, RESULT_DECL);
-    void execOpenEventLog(FFrame &Stack, RESULT_DECL);
-    void execCloseEventLog(FFrame &Stack, RESULT_DECL);
-};
 
 // AActor::execDrawDebugLine (RVA 0x12a420)
 void AActor::execDrawDebugLine(FFrame &Stack, RESULT_DECL)
@@ -95,24 +56,24 @@ void AActor::execGetGlobalId(FFrame &Stack, RESULT_DECL)
 void ASLogManager::execSaveTagLog(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    if (bLogging)
-        SaveConfig(CPF_Config, *TagLogFileName, 1);
+    if (bLogEnabled)
+        SaveConfig(CPF_Config, *LogFileName, 1);
 }
 
 // ASLogManager::execLoadTagLog (RVA 0x12a5c0)
 void ASLogManager::execLoadTagLog(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    if (bLogging)
-        LoadConfig(0, GetClass(), *TagLogFileName);
+    if (bLogEnabled)
+        LoadConfig(0, GetClass(), *LogFileName);
 }
 
 // ASLogManager::execOpenEventLog (RVA 0x12a610)
 void ASLogManager::execOpenEventLog(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    if (bLogging)
-        EventLogAr = GFileManager->CreateFileWriter(*EventLogFileName,
+    if (bLogEnabled)
+        iEventPnt = GFileManager->CreateFileWriter(*EventFileName,
                                                     FILEWRITE_EvenIfReadOnly | FILEWRITE_Append,
                                                     GNull, 0);
 }
@@ -121,9 +82,9 @@ void ASLogManager::execOpenEventLog(FFrame &Stack, RESULT_DECL)
 void ASLogManager::execCloseEventLog(FFrame &Stack, RESULT_DECL)
 {
     P_FINISH;
-    if (bLogging) {
-        if (EventLogAr)
-            delete EventLogAr;
-        EventLogAr = 0;
+    if (bLogEnabled) {
+        if (iEventPnt)
+            delete iEventPnt;
+        iEventPnt = 0;
     }
 }

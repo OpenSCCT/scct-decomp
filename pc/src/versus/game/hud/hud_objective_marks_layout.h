@@ -24,12 +24,16 @@
 #include "../../core/array_remove.h"
 #include "../../core/array_find.h"
 #include "../../actor/actor_types.h"
+#include "../../materials/base_texture.h"
+#include "../../canvas/canvas_util.h"
+#include "../../engine/player.h"
+#include "../../script/frame.h"
+#include "../../object/uclass.h"
 
 extern "C" double __cdecl sqrt(double Value);
 
 struct FFieldHashEntry;
 class FCollisionHash;
-class UClass;
 class UFunction;
 class UProperty;
 class UPackageMap;
@@ -40,10 +44,6 @@ struct FFrame;
 struct FStateFrame;
 struct FPropertyRetirement;
 
-#define RESULT_DECL void *const Result
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];       // indexed by bytecode token
 
 // What the last variable expression addressed.
 
@@ -79,31 +79,7 @@ public:
     UObject *Owner;
 };
 
-class UStruct : public UField {
-public:
-    BYTE unk_30[0x68 - 0x30];
-
-    UStruct *GetSuperStruct() const { return (UStruct *)SuperField; }
-};
-
-class UState : public UStruct {
-public:
-    BYTE       unk_68[0x80 - 0x68];
-    FFieldHash FieldHash;
-};
-
 enum { CLASS_NativeReplication = 0x800 };  // second name invented
-
-class UClass : public UState {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0x10c - 0x8c];
-    DWORD Prime;                // name invented
-    DWORD PrimeProduct;           // name invented
-};
 
 // Object, if it is of class T or of a class made from it.
 template<class T> inline T *Cast(UObject *Object)
@@ -164,7 +140,6 @@ class UModel;
 class UNetConnection;
 class UObjectPool;
 class UParticleEmitter;
-class UPlayer;
 class UPlayerInput;
 class UPrimitive;
 class USound;
@@ -1618,22 +1593,12 @@ inline UBOOL UObject::IsKindOfClass(UClass *SomeBase) const
     return Class->PrimeProduct % SomeBase->Prime == 0;
 }
 
-class FRenderTarget {
-public:
-    virtual void VirtualSlot0();
-};
-
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-    BYTE               unk_34[0x68 - 0x34];
-};
+#include "../../render/render_targets.h"
 
 class UViewport : public UPlayer {
 public:
     BYTE          unk_68[0xe4 - 0x68];
-    FRenderTarget RenderTarget;
+    FViewportRenderTarget RenderTarget;
 };
 
 class FSceneNode {
@@ -1672,14 +1637,6 @@ class FActorSceneNode : public FSceneNode {
 public:
     FActorSceneNode(UViewport *InViewport, FRenderTarget *InRenderTarget, AActor *InViewActor,
                     AActor *InCameraActor, FLOAT InFovAngle);
-};
-
-class FCanvasUtil {
-public:
-    virtual void VirtualSlot0();
-
-    BYTE    unk_4[0x14 - 0x4];
-    FMatrix CanvasToScreen;
 };
 
 // SBase.SComputerObjectiveTrigger; none of its own members is used here.
@@ -1793,7 +1750,6 @@ class ASBasePawn;
 class ASBasicGamePlayObject;
 class ASObjectiveTrigger;
 class AScoreBoard;
-class UClass;
 class UMaterial;
 class USound;
 class UTexRotator;

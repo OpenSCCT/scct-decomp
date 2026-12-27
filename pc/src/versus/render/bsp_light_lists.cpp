@@ -3,17 +3,10 @@
 #include "../core/mem_stack_includes.h"
 #include "../collision/level_trace_vector.h"
 #include "../core/integer_types.h"
+#include "../math/core_math.h"
 
 template <class T> inline T Abs(const T A) { return (A < (T)0) ? -A : A; }
 template <class T> inline T Square(const T A) { return A * A; }
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(const FPlane &P) : FVector(P.X, P.Y, P.Z), W(P.W) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
 
 // Distance between two points, squared. The bytes add the terms in this order.
 inline FLOAT FDistSquared(const FVector &V1, const FVector &V2)

@@ -5,25 +5,7 @@
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
-
-typedef unsigned __int64 QWORD;
-
-class FRenderResource {
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-};
-
-class FVertexStream : public FRenderResource {
-public:
-    virtual INT GetStride() = 0;
-};
-
-// A stream of vertex colors.
-class FRawColorStream : public FVertexStream {
-public:
-    virtual INT GetStride();
-};
+#include "raw_streams.h"
 
 // 0x112940: slot 2 of FRawColorStream
 INT FRawColorStream::GetStride()

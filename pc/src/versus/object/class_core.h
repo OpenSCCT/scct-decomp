@@ -8,6 +8,8 @@
 #include "../core/base.h"
 #include "field_iterator.h"
 #include "field.h"
+#include "property_types.h"
+#include "uclass.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 
@@ -26,93 +28,8 @@ enum {
 
 };
 
-class UClass;
-class UStruct;
 class UFunction;
 class ULinkerLoad;
-
-class UProperty : public UField {
-public:
-    virtual void Virtual27();
-    virtual void Virtual28();
-    virtual void Virtual29();
-    virtual void Virtual30();
-    virtual void Virtual31();
-    virtual void ExportTextItem(TCHAR *Text, BYTE *Data, BYTE *Default, INT PortFlags);
-    virtual const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags);
-    virtual UBOOL ExportText(INT Index, TCHAR *Text, BYTE *Data, BYTE *Delta, INT PortFlags);
-    virtual void CopySingleValue(void *Dest, void *Src, UObject *SuperObject);
-    virtual void CopyCompleteValue(void *Dest, void *Src, UObject *SuperObject);
-    virtual void DestroyValue(void *Dest);
-
-    INT GetSize() const { return ArrayDim * ElementSize; }
-
-    short ArrayDim;
-    short ElementSize;
-    DWORD PropertyFlags;
-    INT unk_38;
-    INT Offset;
-    INT unk_40[2];
-    UProperty *ConstructorLinkNext;
-    INT unk_4c[3];
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UBoolProperty : public UProperty {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UObjectProperty : public UProperty {
-public:
-    UClass *PropertyClass;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UArrayProperty : public UProperty {
-public:
-    UProperty *Inner;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStructProperty : public UProperty {
-public:
-    UStruct *Struct;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStruct : public UField {
-public:
-    virtual UStruct *GetInheritanceSuper();
-
-    UField *Children;
-    INT unk_34[12];
-    UProperty *ConstructorLink;
-};
-
-class UClass : public UStruct {
-public:
-    UClass *GetSuperClass() const { return static_cast<UClass *>(SuperField); }
-
-    INT unk_68[8];
-    DWORD ClassFlags;
-    INT unk_8c;
-    FName ClassConfigName;
-    INT unk_94[6];
-    TArray<BYTE> Defaults;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
 
 inline UBOOL UObject::IsA(UClass *Base) const
 {

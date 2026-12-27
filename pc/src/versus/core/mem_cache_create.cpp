@@ -88,7 +88,7 @@ BYTE *FMemCache::Create(QWORD Id, FCacheItem *&Item, INT CreateSize, INT Alignme
     return Result;
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 BYTE *Driver_mem_cache_create(FMemCache *Cache, QWORD Id, FMemCache::FCacheItem *&Item, INT Size)
 {
     Cache->Create(Id + 5, Item, Size + 20, 16, 0);

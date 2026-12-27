@@ -3,99 +3,21 @@
 //
 // The interface is the one in materials/base_texture.h. Its last two slots, which FTexture adds,
 // carry the names d3d/normalization_cubemap.h gives them. The class names are invented.
+
 #include "../static_mesh/static_mesh_arrays.h"
 #include "base_texture.h"
+#include "texture_layout.h"
+#include "../core/app_memzero.h"
+#include "../render/render_targets.h"
+#include "static_textures.h"
+#include "../render/light_maps.h"
 
 #pragma pack(push, 4)
-
-// Engine.BitmapMaterial, from its first member on. The names are those of the script class.
-class UBitmapMaterial {
-public:
-    BYTE unk_0[0x4c];
-    INT USize, VSize;                   // +0x4c
-    INT UClamp, VClamp;
-    BYTE Format;                        // +0x5c
-    BYTE UClampMode, VClampMode;
-    BYTE UBits, VBits;                  // +0x5f
-    BYTE unk_61[0x64 - 0x61];
-};
-
-class UTexture : public UBitmapMaterial {
-};
 
 class UScriptedTexture : public UBitmapMaterial {
 public:
     BYTE unk_64[0x70 - 0x64];
     INT Revision;                       // +0x70
-};
-
-// The surface a texture drawn by script renders to (vtable 0x10c042cc).
-class FScriptedTextureTarget : public FRenderTarget {
-public:
-    virtual INT GetRevision();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-
-    UScriptedTexture *Texture;
-    unsigned __int64 CacheId;
-};
-
-// A texture with its own mips (vtable 0x10c04118).
-class FStaticTexture : public FTexture {
-public:
-    virtual INT GetWidthBits();
-    virtual INT GetHeightBits();
-
-    unsigned __int64 CacheId;
-    UTexture *Owner;                    // +0x0c
-    INT Revision;
-};
-
-// One surface's light map (vtable 0x10c03b80).
-class FLightMapTexture : public FTexture {
-public:
-    virtual INT GetRevision();
-    virtual INT GetHeight();
-
-    class ULevel *Level;
-    INT unk_8;
-    INT iSurf;
-    INT iZone;
-    INT OffsetX, OffsetY;
-    INT SizeX, SizeY;                   // +0x1c
-    INT Revision;                       // +0x24
-};
-
-// A page of samples the map file stores, in two mips of 0x18 bytes each (vtable 0x10c03ac8).
-class FStoredLightMapPage : public FTexture {
-public:
-    virtual unsigned __int64 GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetHeight();
-    virtual INT GetNumMips();
-    virtual ETextureFormat GetFormat();
-    virtual INT GetWidthBits();
-    virtual INT GetHeightBits();
-
-    BYTE Mips[2][0x18];
-    BYTE Format;                        // +0x34
-    INT USize, VSize;                   // +0x38
-    unsigned __int64 CacheId;           // +0x40
-    INT Revision;                       // +0x48
-    BYTE UBits, VBits;                  // +0x4c
-};
-
-// A page that gathers the light maps of many surfaces (vtable 0x10c03b18).
-class FLightMapPage : public FBaseTexture {
-public:
-    virtual unsigned __int64 GetCacheId();
-    virtual INT GetWidth();
-
-    class ULevel *Level;
-    TArray<INT> Children;               // +0x08, indices into the model's light maps
-    BYTE Stored[0x50];                  // +0x14, an FStoredLightMapPage
-    unsigned __int64 CacheId;           // +0x64
-    INT Revision;                       // +0x6c
 };
 
 #pragma pack(pop)
@@ -133,14 +55,14 @@ INT FStaticTexture::GetHeightBits()
     return Owner->VBits;
 }
 
-// FLightMapTexture::GetRevision
-INT FLightMapTexture::GetRevision()
+// FLightMap::GetRevision
+INT FLightMap::GetRevision()
 {
     return Revision;
 }
 
-// FLightMapTexture::GetHeight
-INT FLightMapTexture::GetHeight()
+// FLightMap::GetHeight
+INT FLightMap::GetHeight()
 {
     return SizeY;
 }
@@ -157,44 +79,110 @@ INT FLightMapPage::GetWidth()
     return LIGHTMAP_PAGE_SIZE;
 }
 
-// FStoredLightMapPage::GetCacheId
-unsigned __int64 FStoredLightMapPage::GetCacheId()
+// FStaticLightMapTexture::GetCacheId
+unsigned __int64 FStaticLightMapTexture::GetCacheId()
 {
     return CacheId;
 }
 
-// FStoredLightMapPage::GetRevision
-INT FStoredLightMapPage::GetRevision()
+// FStaticLightMapTexture::GetRevision
+INT FStaticLightMapTexture::GetRevision()
 {
     return Revision;
 }
 
-// FStoredLightMapPage::GetHeight
-INT FStoredLightMapPage::GetHeight()
+// FStaticLightMapTexture::GetHeight
+INT FStaticLightMapTexture::GetHeight()
 {
     return VSize;
 }
 
-// FStoredLightMapPage::GetNumMips: an RGBA8 page has no smaller mip.
-INT FStoredLightMapPage::GetNumMips()
+// FStaticLightMapTexture::GetNumMips: an RGBA8 page has no smaller mip.
+INT FStaticLightMapTexture::GetNumMips()
 {
     return Format == TEXF_RGBA8 ? 1 : 2;
 }
 
-// FStoredLightMapPage::GetFormat
-ETextureFormat FStoredLightMapPage::GetFormat()
+// FStaticLightMapTexture::GetFormat
+ETextureFormat FStaticLightMapTexture::GetFormat()
 {
     return (ETextureFormat)Format;
 }
 
-// FStoredLightMapPage::GetWidthBits
-INT FStoredLightMapPage::GetWidthBits()
+// FStaticLightMapTexture::GetWidthBits
+INT FStaticLightMapTexture::GetWidthBits()
 {
     return UBits;
 }
 
-// FStoredLightMapPage::GetHeightBits
-INT FStoredLightMapPage::GetHeightBits()
+// FStaticLightMapTexture::GetHeightBits
+INT FStaticLightMapTexture::GetHeightBits()
 {
     return VBits;
 }
+
+BYTE appCeilLogTwo(DWORD N);
+
+// UTexture::Init: texture sizes are powers of two; the mipmap holds zeroes.
+void UTexture::Init(INT InUSize, INT InVSize)
+{
+    USize = UClamp = InUSize;
+    VSize = VClamp = InVSize;
+    UBits = appCeilLogTwo(USize);
+    VBits = appCeilLogTwo(VSize);
+    Mips.Empty(0);
+    if (Format == TEXF_RGBA8)
+        new(Mips) FMipmap(UBits, VBits, USize * VSize * 4);
+    else if (Format == TEXF_G16)
+        new(Mips) FMipmap(UBits, VBits, USize * VSize * 2);
+    else
+        new(Mips) FMipmap(UBits, VBits);
+    appMemzero(Mips(0).DataArray.Data, Mips(0).DataArray.Num());
+}
+
+// Scaffolding for the link, not part of the unit.
+void Escape(void *);
+void Driver_UTexture_Init(UTexture *A, UTexture *B)
+{
+    Escape(&GMalloc);
+    A->UTexture::Init(256, 128);
+    B->UTexture::Init(64, 32);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// number of bits needed to hold values below N.
+extern const BYTE GLogs[256];
+__declspec(noinline) BYTE appCeilLogTwo(DWORD Arg)
+{
+    if (--Arg == (DWORD)-1)
+        return 0;
+    BYTE Shift = Arg <= 0x10000 ? (Arg > 0x100 ? 8 : 0) : (Arg > 0x1000000 ? 24 : 16);
+    return GLogs[Arg >> Shift] + Shift;
+}
+
+// FMipmap::FMipmap
+__declspec(noinline) FMipmap::FMipmap()
+{
+}
+
+// FMipmap::FMipmap
+__declspec(noinline) FMipmap::FMipmap(BYTE InUBits, BYTE InVBits)
+    : FMipmapBase(InUBits, InVBits), DataArray(USize * VSize)
+{
+}
+
+// FMipmap::FMipmap
+__declspec(noinline) FMipmap::FMipmap(BYTE InUBits, BYTE InVBits, INT InSize)
+    : FMipmapBase(InUBits, InVBits), DataArray(InSize)
+{
+}
+
+// TArray<T>::Empty
+template<class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~T();
+    FArray::Empty(sizeof(T), Slack);
+}
+template void TArray<FMipmap>::Empty(INT Slack);

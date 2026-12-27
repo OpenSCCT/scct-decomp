@@ -7,21 +7,9 @@
 #include "../core/member_array_types.h"
 #include "../core/memory_operators.h"
 #include "../object/object_destroy.h"
+#include "../net/channels.h"
 
 // The base of UActorChannel. Its destructor is at 0xe1de0.
-class UChannel : public UObject {
-public:
-    virtual ~UChannel();
-    BYTE unk_28[0x80 - 0x28];
-};
-
-class UActorChannel : public UChannel {
-public:
-    virtual ~UActorChannel();
-    TArray<FName> unk_80;
-    TArray<BYTE> unk_8c;
-    TArray<FElement_c> unk_98;
-};
 
 class UnnamedClass_e30b0 : public UObject {
 public:

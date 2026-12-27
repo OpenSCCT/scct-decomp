@@ -6,36 +6,13 @@
 #include "../../build.h"
 #include "../../../unreal_types.h"
 #include "../../actor/actor_types.h"
+#include "../../actor/info.h"
+#include "../objects/emitters.h"
 
 template<class T> inline T Max(const T A, const T B)
 {
     return A >= B ? A : B;
 }
-
-class ALevelInfo {
-public:
-    BYTE unk_0[0x3b0];
-    FLOAT TimeSeconds;                  // +0x3b0
-};
-
-class AEmitter {
-public:
-    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
-
-    BYTE unk_4[0xf8 - 0x4];
-    FLOAT LightBrightness;              // +0xf8
-    BYTE unk_fc[0x1a0 - 0xfc];
-    ALevelInfo *Level;                  // +0x1a0
-    BYTE unk_1a4[0x364 - 0x1a4];
-};
-
-class ASFlareEmitter : public AEmitter {
-public:
-    virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);
-
-    class USound *SoundEffect;
-    FLOAT fDateEmission;                // +0x368
-};
 
 // ASFlareEmitter::Tick: flickers for fifteen seconds, then fades out over five.
 UBOOL ASFlareEmitter::Tick(FLOAT DeltaTime, ELevelTick TickType)

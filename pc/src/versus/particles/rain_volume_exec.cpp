@@ -21,14 +21,18 @@
 #include "../core/array_clear.h"
 #include "../object/subsystem.h"
 #include "../object/system_object.h"
-
-typedef unsigned __int64 QWORD;
+#include "../object/object_unmerged.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
+#include "../actor/volume.h"
+#include "../actor/game_info.h"
+#include "../actor/hud.h"
+#include "../actor/pawn.h"
 
 #pragma pack(push, 4)
 
 class UClass;
 class FOutputDevice;
-class AActor;
 class ULevel;
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
@@ -74,7 +78,6 @@ struct FRainDrop
 class UEngine : public USubsystem, public FExec
 {
 };
-extern USystem *GSys;
 
 class ULevel : public UObject
 {
@@ -87,38 +90,8 @@ public:
     UBOOL __stdcall DestroyActor(AActor *Actor, UBOOL bNetForce);        // 0x11a790
 };
 
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x1a0 - 0x28];
-    class ALevelInfo *Level;            // +0x1a0
-    ULevel *XLevel;                     // +0x1a4
-    ULevel *GetLevel() const { return XLevel; }
-};
-
-class ALevelInfo : public AActor
-{
-public:
-    BYTE unk_1a8[0x4dc - 0x1a8];
-    UObject *Game;                      // +0x4dc
-};
-
-class APlayerController : public AActor
-{
-public:
-    BYTE unk_1a8[0x2fc - 0x1a8];
-    UObject *Pawn;                      // +0x2fc
-    BYTE unk_300[0x52c - 0x300];
-    UObject *ExecTarget52c;             // +0x52c
-    BYTE unk_530[0x5b0 - 0x530];
-    UObject *ExecTarget5b0;             // +0x5b0
-    BYTE unk_5b4[0x5b8 - 0x5b4];
-    UObject *ExecTarget5b8;             // +0x5b8
-};
-
 // Render-resource style members built by the rain object (0xa2f40, 0x1126e0):
 // a TArray, a cache id from the global counter and a revision.
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
 
 class FRainStreamA
 {
@@ -140,13 +113,11 @@ public:
 };
 // RVA 0xa2f40 and 0x1126e0 (defined so the link gives them their ESI
 // convention; retail does not inline them).
-__declspec(noinline) FRainStreamA::FRainStreamA() { CacheId = MakeCacheID(0xe1); Revision = 0; }
-__declspec(noinline) FRainStreamB::FRainStreamB() { CacheId = MakeCacheID(0xe2); Revision = 0; }
+__declspec(noinline) FRainStreamA::FRainStreamA() { CacheId = MakeCacheID(CID_RenderVertices); Revision = 0; }
+__declspec(noinline) FRainStreamB::FRainStreamB() { CacheId = MakeCacheID(CID_RenderIndices); Revision = 0; }
 
 extern FVector *GRainVecA;
 extern FVector *GRainVecB;
-
-class AERainVolume;
 
 // Base of the rain object (vtable 0x10c0bae8, neutral name).
 class URainBase : public UObject
@@ -175,19 +146,11 @@ public:
     }
 };
 
-class AERainVolume : public AActor
-{
-public:
-    BYTE unk_1a8[0x324 - 0x1a8];
-    URainObject *Rain;                  // +0x324
-    void CreateRain();                  // vtable 0x303c40 slot 44
-};
-
 // RVA 0x1060f0.
 void AERainVolume::CreateRain()
 {
-    if (Rain == 0)
-        Rain = new(this, NAME_None) URainObject(this);
+    if (m_pPrimitive == 0)
+        m_pPrimitive = (UERainPrimitive *)new(this, NAME_None) URainObject(this);
 }
 
 // RVA 0x106140.
@@ -261,18 +224,12 @@ public:
     void Destroy();
 };
 
-struct AActorWithField4a4 : public AActor
-{
-    BYTE unk_1a8[0x4a4 - 0x1a8];
-    INT Field4a4;
-};
-
 // RVA 0x1062e0.
 void UActorHolder::Destroy()
 {
     if (GIsRunning && SpawnedActor) {
         ULevel *Level = SpawnedActor->GetLevel();
-        ((AActorWithField4a4 *)SpawnedActor)->Field4a4 = 0;
+        ((APlayerController *)SpawnedActor)->Player = 0;
         Level->DestroyActor(SpawnedActor, 1);
         SpawnedActor = 0;
     }
@@ -301,13 +258,13 @@ UBOOL UExecPlayer::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
         return 1;
     if (Actor->Level && Actor->Level->Game && Actor->Level->Game->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
         return 1;
-    if (Actor->ExecTarget52c && Actor->ExecTarget52c->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
+    if (Actor->myHUD && Actor->myHUD->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
         return 1;
-    if (Actor->ExecTarget5b0 && Actor->ExecTarget5b0->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
+    if (Actor->CheatManager && ((UObject *)Actor->CheatManager)->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
         return 1;
     if (Actor->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
         return 1;
-    if (Actor->ExecTarget5b8 && Actor->ExecTarget5b8->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
+    if (Actor->PlayerInput && ((UObject *)Actor->PlayerInput)->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
         return 1;
     if (Actor->Pawn && Actor->Pawn->ScriptConsoleExec(Cmd, Ar, Actor->Pawn))
         return 1;

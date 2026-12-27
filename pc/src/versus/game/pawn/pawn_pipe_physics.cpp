@@ -1,4 +1,5 @@
 // pawn_pipe_physics.cpp -- moves a pawn that climbs an upright pipe
+
 #define VERSUS_ROTATOR_VECTOR_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_CROSS_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_DIVIDE_BY_CALLED   // retail calls the copy out of line
@@ -13,6 +14,7 @@
 #define VERSUS_VECTOR_SUBTRACT_FROM_CALLED   // retail calls the copy out of line
 #define VERSUS_VECTOR_TIMES_CALLED   // retail calls the copy out of line
 #include "pawn_pipe_climb_layout.h"
+#include "../../math/core_math.h"
 
 FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point, const FVector &Origin,
                       const FVector &LinePoint);
@@ -246,4 +248,468 @@ void Driver_PhysOnPipe(ASBasePawn *Pawn, FLOAT DeltaTime)
 {
     Escape((void *)&GMath_Zero);
     Pawn->physOnPipe(DeltaTime);
+}
+
+// Each body follows the recorded unit of that event (actor/actor_events_check_owner_updated.cpp,
+// script/event_parameter_thunks.cpp and game/pawn/pawn_events.cpp), which declare their
+// own classes. Never a unit.
+
+// The link reads the functions below as context. Other sources record them.
+
+// 0x927b0
+FCheckResult::FCheckResult(FLOAT InTime, FCheckResult *InNext)
+    : FIteratorActorList(InNext, 0), Location(GMath_Zero), Normal(GMath_Zero), Primitive(0),
+      Time(InTime), Item(-1), Material(0), bNonBlocking(0)
+{
+}
+
+struct AController_eventNotifyHitWall_Parms {
+    FVector HitNormal;
+    AActor *Wall;
+    UBOOL   ReturnValue;
+};
+
+UBOOL AController::eventNotifyHitWall(FVector HitNormal, AActor *Wall)
+{
+    AController_eventNotifyHitWall_Parms Parms;
+    Parms.ReturnValue = 0;
+    if (IsProbing(NAME_NotifyHitWall)) {
+        Parms.HitNormal = HitNormal;
+        Parms.Wall = Wall;
+        ProcessEvent(FindFunctionChecked(NAME_NotifyHitWall, 0), &Parms, 0);
+    }
+    return Parms.ReturnValue;
+}
+
+struct ASPlayerController_eventZipLine_Parms {
+    FVector  Position;
+    FRotator Facing;
+};
+
+void ASPlayerController::eventZipLine(FVector Position, FRotator Facing)
+{
+    ASPlayerController_eventZipLine_Parms Parms;
+    Parms.Position = Position;
+    Parms.Facing = Facing;
+    ProcessEvent(FindFunctionChecked(NAME_ZipLine, 0), &Parms, 0);
+}
+
+struct ASPlayerController_eventPipe_Parms {
+    FVector  Position;
+    FRotator Facing;
+};
+
+void ASPlayerController::eventPipe(FVector Position, FRotator Facing)
+{
+    ASPlayerController_eventPipe_Parms Parms;
+    Parms.Position = Position;
+    Parms.Facing = Facing;
+    ProcessEvent(FindFunctionChecked(NAME_Pipe, 0), &Parms, 0);
+}
+
+struct ASPlayerController_eventOrthoPipeH_Parms {
+    UBOOL bReverse;
+};
+
+void ASPlayerController::eventOrthoPipeH(UBOOL bReverse)
+{
+    ASPlayerController_eventOrthoPipeH_Parms Parms;
+    Parms.bReverse = bReverse;
+    ProcessEvent(FindFunctionChecked(NAME_OrthoPipeH, 0), &Parms, 0);
+}
+
+extern "C" void *__cdecl _alloca(unsigned int Size);
+#define appAlloca(Size) ((Size) == 0 ? 0 : _alloca(((Size) + 7) & ~7))
+
+// The element the pawn holds and the nearest one it can go on to. The body is that of the recorded
+// unit in game/pawn/pawn_climbables.cpp. Name invented.
+void ASBasePawn::FindClimbables(FGeometricElement *&Current,
+                                                     FGeometricElement *&Next)
+{
+    if (m_CurrentArmsRadius == 0.f)
+        return;
+
+    FVector Zone = m_CurrentArmsZone;
+    FCoords Coords = ToWorld();
+    FVector Center = Zone.TransformPointBy(Coords);
+    FLOAT Radius = m_CurrentArmsRadius;
+    FLOAT Best = Radius;
+    FLOAT BestNext = Radius;
+    FVector Max(Center.X + Radius, Center.Y + Radius, Center.Z + Radius);
+    FVector Min(Center.X - Radius, Center.Y - Radius, Center.Z - Radius);
+    TArray<FGeometricElement *> &Elements = GetLevel()->GetElements(Min, Max, 500.f);
+    if (Elements.Num() <= 0)
+        return;
+
+    FLOAT *Distances = (FLOAT *)appAlloca(Elements.Num() * sizeof(FLOAT));
+    INT i;
+    switch (Physics) {
+    default:
+        for (i = 0; i < Elements.Num(); i++)
+            Distances[i] = Elements(i)->Distance(Center);
+        break;
+    case PHYS_OnPipeH:
+        for (i = 0; i < Elements.Num(); i++) {
+            FGeometricElement *Element = Elements(i);
+            Distances[i] = Element->Distance(Center);
+            if (Element->GetKind() == GEO_PipeH && Distances[i] < Best) {
+                Best = Distances[i];
+                Current = Element;
+            }
+        }
+        break;
+    case PHYS_OnPipe:
+        for (i = 0; i < Elements.Num(); i++) {
+            FGeometricElement *Element = Elements(i);
+            Distances[i] = Element->Distance(Center);
+            if (Element->GetKind() == GEO_Pipe && Distances[i] < Best) {
+                Best = Distances[i];
+                Current = Element;
+            }
+        }
+        break;
+    }
+
+    if (!Current) {
+        for (i = 0; i < Elements.Num(); i++) {
+            if (Distances[i] < Best) {
+                Best = Distances[i];
+                Current = Elements(i);
+            }
+        }
+        if (!Current)
+            return;
+    }
+
+    for (i = 0; i < Elements.Num(); i++) {
+        FGeometricElement *Element = Elements(i);
+        INT Kind = Element->GetKind();
+        if (Element == Current)
+            continue;
+        if (Current->GetKind() == GEO_Pipe
+            && (Kind == GEO_PipeH || Kind == GEO_Fence || Kind == GEO_Ledge)
+            && Distances[i] < BestNext) {
+            BestNext = Distances[i];
+            Next = Element;
+        } else if (Current->GetKind() == GEO_PipeH && (Kind == GEO_Fence || Kind == GEO_Pipe)
+                   && Distances[i] < Radius) {
+            Next = Element;
+            return;
+        } else if (Current->GetKind() == GEO_Ledge && Kind == GEO_Pipe && Distances[i] < Radius) {
+            Next = Element;
+            return;
+        } else if (Current->GetKind() == Kind && Distances[i] < BestNext) {
+            if (Current->Touches(Element)) {
+                BestNext = Distances[i];
+                Next = Element;
+            } else if (Current->GetKind() == GEO_Pipe && Kind == GEO_Pipe) {
+                BestNext = Distances[i];
+                Next = Element;
+            }
+        }
+    }
+}
+
+// It tells the link what a caller of the retail function can rely on. Never a unit.
+
+void LineChecked(AActor *Actor, FVector End, const FVector *Start, const FVector *Extent);
+
+// FAKEMATCH: the original is ULevel::SingleLineCheck, 0x11d200
+__declspec(noinline) UBOOL ULevel::SingleLineCheck(FCheckResult &Hit, AActor *SourceActor,
+                                                   const FVector &End, const FVector &Start,
+                                                   DWORD TraceFlags, const FVector &Extent)
+{
+    LineChecked(SourceActor, End, &Start, &Extent);
+    Hit.Actor = SourceActor;
+    Hit.Location = End;
+    Hit.Normal = Extent;
+    Hit.Item = TraceFlags;
+    Hit.Time = Start.X;
+    return Hit.Time > 0.f;
+}
+
+// Each body follows the recorded unit of that function (script/script_event_thunks.cpp,
+// game/pawn/pawn_events.cpp, math/distance.cpp and game/pawn/sbase_pawn_pipe_top.cpp), which
+// declare their own classes. Never a unit.
+
+struct ASPlayerController_eventTopPipe_Parms {
+    UBOOL bLeft;
+};
+
+void ASPlayerController::eventTopPipe(UBOOL bLeft)
+{
+    ASPlayerController_eventTopPipe_Parms Parms;
+    Parms.bLeft = bLeft;
+    ProcessEvent(FindFunctionChecked(NAME_TopPipe, 0), &Parms, 0);
+}
+
+struct ASPlayerController_eventTopPipeCrouch_Parms {
+    UBOOL bLeft;
+};
+
+void ASPlayerController::eventTopPipeCrouch(UBOOL bLeft)
+{
+    ASPlayerController_eventTopPipeCrouch_Parms Parms;
+    Parms.bLeft = bLeft;
+    ProcessEvent(FindFunctionChecked(NAME_TopPipeCrouch, 0), &Parms, 0);
+}
+
+void ASPlayerController::eventLedge()
+{
+    ProcessEvent(FindFunctionChecked(NAME_Ledge, 0), 0, 0);
+}
+
+void ASPlayerController::eventHandOverHand()
+{
+    ProcessEvent(FindFunctionChecked(NAME_HandOverHand, 0), 0, 0);
+}
+
+void AController::eventTopSynchro()
+{
+    ProcessEvent(FindFunctionChecked(NAME_TopSynchro, 0), 0, 0);
+}
+
+// 0x52350
+FLOAT PointLineDist(const FVector &Point, const FVector &Start,
+                                         const FVector &End)
+{
+    FVector Delta = Point - Start;
+    FVector Dir = End - Start;
+    FLOAT T = (Dir | Delta) / Dir.SizeSquared();
+    Delta -= Dir * T;
+    return Delta.Size();
+}
+
+// 0x1e2f70
+BYTE ASBasePawn::CheckPipeTop(BYTE bLeft, FLOAT Up, BYTE bCrouched)
+{
+    FCheckResult Hit;
+    Hit.Time = 1.f;
+    FVector Start, End, Extent;
+    FLOAT Forward, Height;
+    Extent = FVector(35.f, 35.f, 87.5f);
+    if (bCrouched) {
+        Extent.Z = CrouchHeight;
+        Forward = 92.7f;
+        Height = 156.9f;
+    } else {
+        Forward = 79.4f;
+        Height = 191.5f;
+    }
+    Start = Location;
+    Start.Z += Up;
+    FCoords Coords = GMath.UnitCoords / Rotation;
+    BYTE Result = 0;
+    End = Start
+        + FVector(Coords.YAxis.X * 30.f, Coords.YAxis.Y * 30.f, Coords.YAxis.Z * 30.f);
+    XLevel->SingleLineCheck(Hit, this, End, Start, 0x2df, Extent);
+    if (Hit.Time == 1.f) {
+        Start = End;
+        Start.Z += Height;
+        XLevel->SingleLineCheck(Hit, this, Start, End, 0x2df, Extent);
+        if (Hit.Time == 1.f) {
+            End = Start + Coords.YAxis * 15.f;
+            XLevel->SingleLineCheck(Hit, this, End, Start, 0x2df, Extent);
+            if (Hit.Time == 1.f) {
+                Start = End + Coords.XAxis * Forward;
+                XLevel->SingleLineCheck(Hit, this, Start, End, 0x2df, Extent);
+                if (Hit.Time == 1.f)
+                    Result = 1;
+            }
+        }
+    }
+    return Result;
+}
+
+// The bodies are those of the recorded units of these addresses (math/vector_operators.cpp to
+// 0156.cpp, 0206.cpp, math/distance_closest_point_on_segment.cpp).
+// game/pawn/pawn_pipe_climb_math_users.cpp holds some of them to the ordinary member convention.
+// Never a unit.
+
+// 0x40540
+FVector operator^(const FVector &A, const FVector &B)
+{
+    return FVector(A.Y * B.Z - A.Z * B.Y, A.Z * B.X - A.X * B.Z, A.X * B.Y - A.Y * B.X);
+}
+
+// 0x405a0
+FVector FVector::operator+(const FVector &V) const
+{
+    return FVector(X + V.X, Y + V.Y, Z + V.Z);
+}
+
+// 0x405d0
+FVector FVector::operator-(const FVector &V) const
+{
+    return FVector(X - V.X, Y - V.Y, Z - V.Z);
+}
+
+// 0x40600
+FVector FVector::operator*(FLOAT Scale) const
+{
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
+
+// 0x40630
+FVector FVector::operator/(FLOAT Scale) const
+{
+    FLOAT RScale = 1.f / Scale;
+    return FVector(X * RScale, Y * RScale, Z * RScale);
+}
+
+// 0x40660
+FVector FVector::operator-() const
+{
+    return FVector(-X, -Y, -Z);
+}
+
+// 0x406b0
+FVector FVector::operator-=(const FVector &V)
+{
+    X -= V.X;
+    Y -= V.Y;
+    Z -= V.Z;
+    return *this;
+}
+
+// 0x406e0
+FVector FVector::operator*=(FLOAT Scale)
+{
+    X *= Scale;
+    Y *= Scale;
+    Z *= Scale;
+    return *this;
+}
+
+// FVector::operator/=
+FVector FVector::operator/=(FLOAT Scale)
+{
+    FLOAT RScale = 1.f / Scale;
+    X *= RScale;
+    Y *= RScale;
+    Z *= RScale;
+    return *this;
+}
+
+// 0x40750
+FLOAT FVector::Size() const
+{
+    return appSqrt(X * X + Y * Y + Z * Z);
+}
+
+// 0x40780
+FLOAT FVector::SizeSquared() const
+{
+    return X * X + Y * Y + Z * Z;
+}
+
+// 0x407a0
+UBOOL FVector::IsZero() const
+{
+    return X == 0.f && Y == 0.f && Z == 0.f;
+}
+
+// 0x40b20
+FVector FVector::TransformPointBy(const FCoords &Coords) const
+{
+    FVector Temp;
+    ASMTransformPoint(Coords, *this, Temp);
+    return Temp;
+}
+
+// FAKEMATCH: the original is FCoords::operator/, 0x411a0. This body only shows the link that the
+// rotation's address is not kept.
+__declspec(noinline) FCoords FCoords::operator/(const FRotator &R) const
+{
+    FCoords Coords = *this;
+    Coords.XAxis.X *= (FLOAT)R.Pitch;
+    Coords.YAxis.Y *= (FLOAT)R.Yaw;
+    Coords.ZAxis.Z *= (FLOAT)R.Roll;
+    return Coords;
+}
+
+// 0x41330
+FVector FRotator::Vector()
+{
+    return (GMath.UnitCoords / *this).XAxis;
+}
+
+// 0x500c0
+FRotator FVector::Rotation()
+{
+    FRotator R;
+    R.Yaw = (INT)(appAtan2(Y, X) * (65535.f / (2.f * 3.1415927f)));
+    R.Pitch = (INT)(appAtan2(Z, appSqrt(X * X + Y * Y)) * (65535.f / (2.f * 3.1415927f)));
+    R.Roll = 0;
+    return R;
+}
+
+// 0x50d30
+__declspec(noinline) FVector FVector::SafeNormal() const
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum < 1.e-8f)
+        return GMath_Zero;
+    FLOAT Scale = 1.f / appSqrt(SquareSum);
+    return FVector(X * Scale, Y * Scale, Z * Scale);
+}
+
+// 0x52c20. The last two parameters are the other way round in the recorded unit. The compiled body
+// is the same, but the callers here hand the origin of the line over first.
+__declspec(noinline) FLOAT PointDistToLine(FVector &OutClosest, const FVector &Point,
+                                           const FVector &Origin, const FVector &LinePoint)
+{
+    FVector Offset = Point - Origin;
+    FVector Line = LinePoint - Origin;
+    FVector Projected = Line * ((Line | Offset) / Line.SizeSquared());
+    OutClosest = Projected + Origin;
+    Offset -= Projected;
+    return Offset.Size();
+}
+
+// 0x53200
+__declspec(noinline) INT FixedTurnTo(INT Desired, FLOAT Rate, INT Current)
+{
+    Current &= 0xFFFF;
+    Desired &= 0xFFFF;
+    INT Result = 0;
+    if (Current == Desired)
+        Result = Current;
+    if (Current > Desired)
+    {
+        INT Delta = Current - Desired;
+        if (Delta < 0x8000)
+        {
+            if (Delta > Rate)
+                Result = (INT)(Current - Rate);
+            else
+                Result = Desired;
+        }
+        else
+        {
+            if (0x10000 - Delta > Rate)
+                Result = (INT)(Current + Rate);
+            else
+                Result = Desired;
+        }
+    }
+    else if (Desired > Current)
+    {
+        INT Delta = Desired - Current;
+        if (Delta < 0x8000)
+        {
+            if (Delta > Rate)
+                Result = (INT)(Current + Rate);
+            else
+                Result = Desired;
+        }
+        else
+        {
+            if (0x10000 - Delta > Rate)
+                Result = (INT)(Current - Rate);
+            else
+                Result = Desired;
+        }
+    }
+    return Result & 0xFFFF;
 }

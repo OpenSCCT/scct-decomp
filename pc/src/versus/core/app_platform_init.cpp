@@ -16,6 +16,7 @@
 #include "array_destroy.h"
 #include "string_free.h"
 #include "string_empty.h"
+#include "../object/system_object.h"
 
 // The destructors are inline, so the unoptimised function in this file still keeps a frame slot for
 // each of their locals at every call, the pointer of this element loop among them.
@@ -53,29 +54,12 @@ __declspec(dllimport) DOUBLE __cdecl floor(DOUBLE Value);
 
 class UObject;
 
-// Core.System: 0x84 bytes, the object that holds the settings of the engine core.
-class USystem {
-public:
-    USystem();
-    void *operator new(unsigned int Size, UObject *Outer, FName Name, DWORD Flags);
-
-    BYTE unk_0[0x58];
-    INT UsePerformanceCounter;
-    BYTE unk_5c[0x68 - 0x5c];
-    INT unk_68;
-    BYTE unk_6c[0x78 - 0x6c];
-    INT unk_78;
-    BYTE unk_7c[0x84 - 0x7c];
-};
-
 extern UObject *GObjTransientPkg;
 
 __forceinline UObject *GetTransientPackage()
 {
     return GObjTransientPkg;
 }
-
-extern USystem *GSys;
 
 void __stdcall UnnamedListAdd_1d1a0(INT Item);
 INT __stdcall ConsoleControlHandler(DWORD Type);
@@ -89,7 +73,7 @@ UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FLOAT &Value);
 const TCHAR *appCmdLine();
 TCHAR *appStrcat(TCHAR *Dest, const TCHAR *Src);
 
-// appRound, 0xf4d0. Its caller here keeps one word of locals for each call. The name is ours.
+// appRound. Its caller here keeps one word of locals for each call. The name is ours.
 inline INT appRound(FLOAT Value)
 {
     INT Result = (INT)floor(Value + 0.5f);
@@ -122,7 +106,7 @@ void NoLog();
 void appPlatformInit()
 {
     GSys = new (GetTransientPackage(), NAME_None, 0) USystem;
-    GSys->unk_78 = GSys->unk_68;
+    GSys->CurrentPlatform = GSys->Platform;
     UnnamedListAdd_1d1a0((INT)GSys);
 
     SetConsoleCtrlHandler(ConsoleControlHandler, 1);
@@ -214,7 +198,7 @@ void appPlatformInit()
         FLOAT CpuSpeed;
         try {
             LARGE_INTEGER Frequency;
-            if (GSys->UsePerformanceCounter) {
+            if (GSys->useAlternateTimer) {
                 if (QueryPerformanceFrequency(&Frequency)) {
                     GSecondsPerCycle = 1.f / Frequency.QuadPart;
                     GTimestamp = 1;
@@ -296,9 +280,9 @@ void appPlatformInit()
 
 #pragma optimize("", on)
 
-// Scaffolding for the link, not part of the unit. A driver that reaches several functions with
-// double locals keeps its own stack aligned to eight bytes. The link then aligns the 64-bit
-// temporaries of the function above, as it does in retail.
+// Scaffolding for the link, not part of the units.
+// A driver that reaches several functions with double locals keeps its own stack aligned to eight
+// bytes. The link then aligns the 64-bit temporaries of the function above, as it does in retail.
 void DoubleUser1();
 void DoubleUser2();
 void DoubleUser3();

@@ -10,16 +10,9 @@
 #include "../math/core_math.h"
 #include "../object/object.h"
 #include "../materials/material.h"
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    virtual void VirtualSlot22();
-UClass *SuperClass;                 // 0x28
-
-    UClass *GetSuperClass() const { return SuperClass; }
-};
+#include "../actor/info.h"
+#include "../actor/controller.h"
+#include "../object/uclass.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -272,20 +265,6 @@ struct FModifierInfo {
 
     FModifierInfo();
     void Scale(FLOAT Amount);
-};
-
-class ALevelInfo {
-public:
-    BYTE unk_0[0x348];
-    UBitmapMaterial *DefaultTexture;    // 0x348
-    BYTE unk_34c[0x3b0 - 0x34c];
-    FLOAT TimeSeconds;                  // 0x3b0
-};
-
-class APlayerController {
-public:
-    BYTE unk_0[0x1a0];
-    ALevelInfo *Level;                  // 0x1a0
 };
 
 class UViewport {

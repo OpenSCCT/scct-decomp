@@ -6,14 +6,12 @@
 #include "pawn_walking_step_layout.h"
 #include "../../render/render_globals.h"
 #include "../../math/core_math.h"
+#include "../../math/down_vector.h"
 
 // FAKEMATCH: the originals are the members of FVector in versus/math/core_math.h, which give retail's bytes
 // elsewhere. The calls of Square only bring the x87 products of this function into its order.
 inline FLOAT FVector::Size() const { return appSqrt(Square(X) + Square(Y) + Square(Z)); }
 inline FLOAT FVector::SizeSquared() const { return (Square(X) + Square(Y) + Square(Z)); }
-
-// How far a wall is felt for beyond the pawn and how much its sides are drawn in. Name invented.
-extern const FVector &GDownVector;
 
 // The distances a pawn keeps from the floor it walks on. Names invented.
 static const FLOAT MinFloorDistance = 1.39f;

@@ -6,6 +6,7 @@
 // published FCollisionOctree callers at 0x11a0a0-0x11a370.
 #include "octree_bounds.h"
 #include "../core/memory_allocator.h"
+#include "../actor/actor_joined.h"
 
 inline void *appMalloc(INT Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B; }
@@ -13,6 +14,7 @@ template <class T> inline T Max(const T A, const T B) { return (A >= B) ? A : B;
 #include "../core/mem_stack.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
+#include "../actor/actor.h"
 
 // RVA 0x577c0, defined here only so LTCG gives it its retail convention.
 __declspec(noinline) BYTE *FMemStack::AllocateNewChunk(INT MinSize)
@@ -51,8 +53,6 @@ inline void *operator new(unsigned int Size, FMemStack &Mem)
     return Mem.PushBytes(Size, 8);
 }
 
-class AActor;
-
 // 0x38 bytes.
 struct FCheckResult
 {
@@ -80,50 +80,6 @@ __declspec(noinline) FCheckResult::FCheckResult(const FCheckResult &O)
       Field2C(O.Field2C), Field30(O.Field30), Field34(O.Field34)
 {
 }
-
-class AActor
-{
-public:
-    virtual void Vf00(); virtual void Vf01(); virtual void Vf02(); virtual void Vf03();
-    virtual void Vf04(); virtual void Vf05(); virtual void Vf06(); virtual void Vf07();
-    virtual void Vf08(); virtual void Vf09(); virtual void Vf10(); virtual void Vf11();
-    virtual void Vf12(); virtual void Vf13(); virtual void Vf14(); virtual void Vf15();
-    virtual void Vf16(); virtual void Vf17(); virtual void Vf18(); virtual void Vf19();
-    virtual void Vf20(); virtual void Vf21(); virtual void Vf22(); virtual void Vf23();
-    virtual void Vf24(); virtual void Vf25(); virtual void Vf26(); virtual void Vf27();
-    virtual void Vf28(); virtual void Vf29(); virtual void Vf30(); virtual void Vf31();
-    virtual void Vf32(); virtual void Vf33(); virtual void Vf34(); virtual void Vf35();
-    virtual void Vf36(); virtual void Vf37(); virtual void Vf38(); virtual void Vf39();
-    virtual void Vf40(); virtual void Vf41(); virtual void Vf42();
-    virtual UBOOL ShouldTrace(AActor *SourceActor, DWORD TraceFlags);   // 0xac
-    virtual UPrimitive *GetPrimitive();                                 // 0xb0
-    virtual UBOOL IsOverlapping(AActor *Other, FCheckResult *Hit);      // 0xb4
-
-    BYTE unk_4[0xc8 - 4];
-    FBox OctreeBox;             // 0xc8
-    BYTE unk_e0[0x100 - 0xe0];
-    void *Field100;             // 0x100
-    BYTE unk_104[4];
-    AActor *Base;               // 0x108
-    BYTE unk_10c[0x1fc - 0x10c];
-    INT CollisionTag;           // 0x1fc
-    INT JoinedTag;              // 0x200
-    BYTE unk_204[0x268 - 0x204];
-    FLOAT CollisionRadius;      // 0x268
-    BYTE unk_26c[0x2eb - 0x26c];
-    BYTE Flags2EB;              // 0x2eb
-    BYTE unk_2ec[4];
-    DWORD Flags2F0;             // 0x2f0
-    DWORD Flags2F4;             // 0x2f4
-
-    UBOOL IsJoinedTo(const AActor *Other) const
-    {
-        for (const AActor *Test = this; Test != 0; Test = Test->Base)
-            if (Test == Other || (Test && Other && Test->JoinedTag == Other->JoinedTag && Test->JoinedTag))
-                return 1;
-        return 0;
-    }
-};
 
 enum { TRACE_StopAtFirstHit = 0x200 };
 
@@ -175,8 +131,8 @@ void FOctreeNode::ActorEncroachmentCheck(FCollisionOctree *o, const FOctreeNodeB
             !testActor->IsJoinedTo(o->ChkActor) &&
             testActor->ShouldTrace(o->ChkActor, o->ChkTraceFlags)) {
             AActor *ChkActor = o->ChkActor;
-            if ((ChkActor->Flags2F0 & 0x1000) && ChkActor->Field100 &&
-                (ChkActor->Flags2F4 & 0x4000) && (testActor->Flags2EB & 1))
+            if (ChkActor->bCollideActors && ChkActor->StaticMesh &&
+                ChkActor->bIsAMover && testActor->bWorldGeometry)
                 continue;
             testActor->CollisionTag = o->CollisionTag;
             if (Box1OverlapBox2(&testActor->OctreeBox, &o->ChkBox)) {
@@ -206,7 +162,7 @@ void FOctreeNode::ActorPointCheck(FCollisionOctree *o, const FOctreeNodeBounds *
 {
     for (INT i = 0; i < Actors.Num(); i++) {
         AActor *testActor = Actors(i);
-        if ((testActor->Flags2F0 & 0x80000) &&
+        if (testActor->bBlockNonZeroExtentTraces &&
             testActor->CollisionTag != o->CollisionTag &&
             testActor->ShouldTrace(0, o->ChkTraceFlags)) {
             testActor->CollisionTag = o->CollisionTag;

@@ -4,10 +4,10 @@
 // Class and member names of the client are ours.
 #include "../object/objects.h"
 #include "../engine/url.h"
+#include "../net/net_driver.h"
 
 // Guessed from the class they load: the package and the name of the configured driver.
 
-extern UObject *GObjTransientPkg;
 
 // The class record's constructor function lies past the members the shared header has.
 struct FClassConstructorView {
@@ -24,16 +24,6 @@ template<class T> inline T *ConstructObject(UClass *Class, UObject *Outer, FName
     return Result;
 }
 
-class UNetDriver : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual UBOOL InitListen(void *Notify, FURL &LocalURL, FString &Error);
-
-    static UClass PrivateStaticClass;
-};
-
 #include "ubi_client.h"
 
 // FUbiClient::OpenConnection: replaces the driver by one for this address.
@@ -47,8 +37,8 @@ BYTE FUbiClient::OpenConnection(const TCHAR *Address, _WORD Port)
         NAME_None, NAME_TcpNetDriver, 0, 1, 0);
     if (AddressDriver)
         delete AddressDriver;
-    AddressDriver = ConstructObject<UNetDriver>(Class, GObjTransientPkg);
-    if (!AddressDriver->InitListen(0, URL, Error))
+    AddressDriver = ConstructObject<UNetDriver>(Class, UObject::GObjTransientPkg);
+    if (!AddressDriver->InitConnect(0, URL, Error))
         AddressDriver = 0;
     return AddressDriver != 0;
 }

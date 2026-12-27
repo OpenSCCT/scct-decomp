@@ -3,6 +3,7 @@
 // Each dynamic light that reaches the node gets the node in a list of its own. The projectors on
 // the node become primitives of the projector batches: those cut in advance, then those of this
 // frame, whose frustum clips the node's polygon here.
+
 #include "bsp_lit_node_types.h"
 #include "../math/poly_init.inl"
 
@@ -189,4 +190,23 @@ void Driver_14e9f0(FBspDrawList *List, INT iNode, FDynamicLight **Lights, INT Nu
     List[1].AddLitNode(iNode + 1, Lights + 1, NumLights + 1, Projectors + 1, NumProjectors + 1,
                        SceneNode + 1);
     Projectors[1]->Render(CurrentTime);
+}
+
+// The link reads the functions below as context. Other sources record them.
+
+// FBspNodeList::FBspNodeList
+__declspec(noinline) FBspNodeList::FBspNodeList(UModel *InModel, INT InSection)
+{
+    Model = InModel;
+    iSection = InSection;
+    NumNodes = 0;
+    NumTriangles = 0;
+    Nodes = New<INT>(GSceneMem, Model->Sections(iSection).NumNodes);
+}
+
+// FBspLightDrawList::FBspLightDrawList
+__declspec(noinline) FBspLightDrawList::FBspLightDrawList(const FBspNodeList &DrawList,
+                                                          FDynamicLight *InLight)
+    : FBspNodeList(DrawList.Model, DrawList.iSection), Light(InLight)
+{
 }

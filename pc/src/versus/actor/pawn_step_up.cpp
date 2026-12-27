@@ -3,6 +3,7 @@
 // The step height is Engine.Actor.MAXSTEPHEIGHT of the script package.
 
 #include "../game/pawn/pawn_step_up.h"
+#include "controller.h"
 
 #define MAXSTEPHEIGHT 34.f
 

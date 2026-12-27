@@ -24,6 +24,11 @@
 
 typedef long LONG;
 
+#include "../render/render_targets.h"
+#include "../core/simple_array.h"
+#include "../core/simple_array_add.h"
+#include "../core/simple_array_remove.h"
+
 class UModel;
 class ULevel;
 class FOutputDevice;
@@ -36,68 +41,6 @@ struct FListenerProperties;
 
 extern "C" void *__cdecl memset(void *Dest, int Value, size_t Count);
 extern "C" __declspec(dllimport) void *__cdecl memmove(void *Dest, const void *Src, size_t Count);
-
-// An array without a capacity field; FSArray is the name its allocation tag gives.
-class FSArray {
-public:
-    void *Data;
-    INT ArrayNum;
-    FSArray() : Data(0), ArrayNum(0) {}
-    ~FSArray()
-    {
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-        ArrayNum = 0;
-    }
-    void Remove(INT Index, INT Count, INT ElementSize)      // RVA 0x11aa0
-    {
-        if (Count) {
-            memmove((BYTE *)Data + Index * ElementSize,
-                    (BYTE *)Data + (Index + Count) * ElementSize,
-                    (ArrayNum - (Index + Count)) * ElementSize);
-            ArrayNum -= Count;
-            if (ArrayNum == 0) {
-                GMalloc->Free(Data);
-                Data = 0;
-            } else {
-                Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-            }
-        }
-    }
-    INT Add(INT Count, INT ElementSize)                     // RVA 0x3b5e0
-    {
-        INT Index = ArrayNum;
-        ArrayNum += Count;
-        if (!Data)
-            Data = ArrayNum * ElementSize > 0
-                ? GMalloc->Malloc(ArrayNum * ElementSize, L"FSArray::Add") : 0;
-        else
-            Data = GMalloc->Realloc(Data, ArrayNum * ElementSize, L"FSArray");
-        return Index;
-    }
-    INT AddZeroed(INT ElementSize, INT Count);              // RVA 0x53e20
-    void Empty()
-    {
-        ArrayNum = 0;
-        if (Data) {
-            GMalloc->Free(Data);
-            Data = 0;
-        }
-    }
-};
-
-template<class T> class TSArray : public FSArray {
-public:
-    TSArray() {}
-    ~TSArray() { FSArray::Remove(0, ArrayNum, sizeof(T)); }
-    T &operator()(INT i) { return *(T *)((BYTE *)Data + i * sizeof(T)); }
-    INT Num() const { return ArrayNum; }
-    INT Add(INT Count = 1) { return FSArray::Add(Count, sizeof(T)); }
-    INT AddZeroed(INT Count = 1) { return FSArray::AddZeroed(sizeof(T), Count); }
-    void Remove(INT Index, INT Count = 1) { FSArray::Remove(Index, Count, sizeof(T)); }
-};
 
 // The actor, as far as the subsystem reads it.
 class AActor : public UObject {
@@ -200,11 +143,6 @@ public:
     FLOAT     FovAngle;                 // +0x308
 };
 
-class FRenderTarget {
-public:
-    BYTE unk_0[0x4c];
-};
-
 class UViewport : public UObject {
 public:
     virtual ~UViewport();
@@ -236,7 +174,8 @@ public:
     BYTE               unk_28[0x8];
     APlayerController *Actor;           // +0x30
     BYTE               unk_34[0xb0];
-    FRenderTarget      RenderTarget;    // +0xe4
+    FViewportRenderTarget RenderTarget; // +0xe4
+    BYTE               unk_f4[0x130 - 0xf4];
     DOUBLE             CurrentTime;     // +0x130, seconds, invented name
 };
 

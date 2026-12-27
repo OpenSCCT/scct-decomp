@@ -7,7 +7,6 @@
 #include "mgm_hud_context.h"
 #include "mgm_hud_pages.h"
 
-extern const FVector &GMath_Zero;
 
 // MgmScreen::PlaySound
 void MgmScreen::PlaySound(USound *Sound)

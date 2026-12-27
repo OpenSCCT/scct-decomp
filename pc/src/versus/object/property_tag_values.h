@@ -6,30 +6,7 @@
 
 #include "struct_linking.h"
 #include "../core/name.h"
-
-class UBoolProperty : public UProperty {
-public:
-    DWORD BitMask;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UArrayProperty : public UProperty {
-public:
-    UProperty *Inner;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-class UStructProperty : public UProperty {
-public:
-    UStruct *Struct;
-
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
+#include "property_types.h"
 
 #include "property_tag.h"
 

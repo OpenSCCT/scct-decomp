@@ -1,6 +1,8 @@
 // viewport_resize.cpp -- changes a viewport's size and its window or full screen
 #include "viewport.h"
 #include "../core/name_table.h"
+#include "../actor/controller.h"
+#include "../object/uclass.h"
 
 extern "C" {
 __declspec(dllimport) BOOL __stdcall AdjustWindowRect(RECT *Rect, DWORD Style, BOOL bMenu);
@@ -20,11 +22,6 @@ enum { MOD_ALT = 1, MOD_CONTROL = 2, VK_TAB = 9, VK_ESCAPE = 0x1b };
 enum { SHOW_ChildWindow = 0x200 };
 
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
-
-class UClass : public UObject {
-public:
-    const TCHAR *GetName() const { return *Name; }
-};
 
 // UWindowsViewport::ResizeViewport: takes the size asked for, or the configured one for -1, and
 // moves the window or changes between it and the full screen.
@@ -109,7 +106,7 @@ UBOOL UWindowsViewport::ResizeViewport(DWORD NewBlitFlags, INT NewX, INT NewY, U
         }
         FRect Area(0, 0, Width, Height);
         AdjustWindowRect(Area, GetWindowLongW(Window->hWnd, GWL_STYLE), 0);
-        if (!(Actor->ShowFlags & SHOW_ChildWindow)) {
+        if (!(((APlayerController *)Actor)->ShowFlags & SHOW_ChildWindow)) {
             HoldCount++;
             Window->MoveWindow(FRect(WindowRect.Min, WindowRect.Min + Area.Size()), 1);
             HoldCount--;

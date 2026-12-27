@@ -4,10 +4,8 @@
 #include "../script/script_frame.h"
 #include "../object/field.h"
 #include "../sound/audio_subsystem.h"
-
-class UStruct : public UField {};
-class UState : public UStruct {};
-class UClass : public UState {};
+#include "net_driver.h"
+#include "../object/uclass.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const {
     for (UClass *C = Class; C; C = (UClass *)C->SuperField)
@@ -36,33 +34,6 @@ inline APlayerController *CastPlayerController(UObject *Object) {
     return Object && Object->IsA(&APlayerController::PrivateStaticClass)
         ? (APlayerController *)Object : 0;
 }
-
-class UNetConnection
-{
-public:
-    BYTE unk_00[0x30];
-    APlayerController *Actor; // UPlayer::Actor at +0x30
-    BYTE unk_34[0x49c0 - 0x34];
-    APlayerController *VoiceRecipients[8]; // +0x49c0
-    // A muted recipient is removed from this connection's delivery list (RVA 0x10e9f0).
-    void UpdateMuteSlot(APlayerController *Player, UBOOL bMute);
-};
-
-class UNetDriver
-{
-public:
-    BYTE unk_00[0x2c];
-    TArray<UNetConnection *> ClientConnections; // +0x2c
-    UNetConnection *ServerConnection;           // +0x38
-    BYTE unk_3c[0x4fc - 0x3c];
-    APlayerController *VoiceRecipients[8];                  // +0x4fc
-    UNetConnection *GetClientConnection(INT Index) const {
-        return ((UNetConnection **)ClientConnections.Data)[Index];
-    }
-    void UpdateMuteSlot(APlayerController *Player, UBOOL bMute);
-    void MuteMeForVoiceChatter(APlayerController *Player, UObject *Actor, UBOOL bMute);
-    UBOOL IsVoiceRecipientMuted(UObject *Actor, APlayerController *Player);
-};
 
 class UEngine
 {
@@ -140,7 +111,7 @@ __declspec(noinline) void UNetDriver::MuteMeForVoiceChatter(APlayerController *P
 {
     for (INT i = 0; i < ClientConnections.ArrayNum; i++)
     {
-        UNetConnection *Conn = GetClientConnection(i);
+        UNetConnection *Conn = ClientConnections(i);
         if (Conn->Actor == Actor)
             Conn->UpdateMuteSlot(Player, bMute);
     }
@@ -153,7 +124,7 @@ __declspec(noinline) UBOOL UNetDriver::IsVoiceRecipientMuted(UObject *Actor, APl
 {
     for (INT i = 0; i < ClientConnections.ArrayNum; i++)
     {
-        UNetConnection *Conn = GetClientConnection(i);
+        UNetConnection *Conn = ClientConnections(i);
         if (Conn->Actor == Actor)
             for (INT j = 0; j < 8; j++)
                 if (Conn->VoiceRecipients[j] == Player)

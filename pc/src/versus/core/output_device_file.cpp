@@ -33,8 +33,6 @@ const TCHAR *appTimestamp();
 
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
-extern UBOOL GInCriticalLog;                // the function's own guard
-
 // Event 0x245 goes to the window's title, not to the file.
 enum { FILEWRITE_Flags = 0x28, FILEWRITE_Append = 0x10 };
 

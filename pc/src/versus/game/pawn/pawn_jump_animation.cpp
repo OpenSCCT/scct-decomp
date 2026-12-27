@@ -10,7 +10,8 @@ void ASBasePawn::PlayJumpAnimation(INT Action)
     UMeshInstance *Instance = MeshInstance;
     Instance->GetActiveAnimSequence(4);
     const FLOAT Frame = Instance->GetActiveAnimFrame(4);
-    const FVector JumpVelocity = Velocity;
+    FVector JumpVelocity;
+    JumpVelocity = Velocity;
     BlendChangeTime = .05f;
     if (sqrt(JumpVelocity.X * JumpVelocity.X + JumpVelocity.Y * JumpVelocity.Y) <= 10.0) {
         if (!bWantsToCrouch) {

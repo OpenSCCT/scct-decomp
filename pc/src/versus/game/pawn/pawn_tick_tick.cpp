@@ -21,7 +21,7 @@ public:
     FLOAT   m_RainFadeScale;
 };
 
-UObject *__stdcall FindFieldInHash(UStruct *Struct, FFieldHash *Hash, FName InName);
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName);
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -38,7 +38,7 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 
 inline UFunction *CastFunction(UObject *Found)
 {
-    if (Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUFunction))
+    if (Found && (Found->GetClass()->ClassFlags & CLASS_IsAUFunction))
         return (UFunction *)Found;
     return 0;
 }

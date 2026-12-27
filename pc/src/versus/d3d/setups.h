@@ -18,8 +18,11 @@
 #include "../core/array_empty_all.h"
 #include "../lib/directx/d3d8_device.h"
 #include "../materials/material.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/render_streams.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
+#include "../object/uclass.h"
+#include "../object/uclass_defaults.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
@@ -32,19 +35,6 @@ inline void operator delete(void *Ptr, const TCHAR *Tag)
 }
 
 void appMemcpy(void *Dest, const void *Src, INT Count);
-
-class UClass;
-
-class UClass : public UObject {
-public:
-    virtual void VirtualSlot22();
-UClass *SuperClass;                 // 0x28
-    BYTE unk_2c[0xac - 0x2c];
-    void *Defaults;                     // 0xac
-
-    UClass *GetSuperClass() const { return SuperClass; }
-    UObject *GetDefaultObject() { return (UObject *)Defaults; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -309,29 +299,6 @@ public:
     UBitmapMaterial *unk_50;            // 0x50
 };
 
-class ALevelInfo {
-public:
-    BYTE unk_0[0x348];
-    UBitmapMaterial *DefaultTexture;    // 0x348
-    UBitmapMaterial *pOmniAtten2D;      // 0x34c
-    BYTE unk_350[4];
-    UBitmapMaterial *unk_354;           // 0x354
-    class UEchelonLightingMaterial *DefaultEchelonLightMaterial; // 0x358
-    BYTE unk_35c[0x3a0 - 0x35c];
-    UBitmapMaterial *pLinearAttenuationTexture; // 0x3a0
-    UBitmapMaterial *pLateAttenuationTexture; // 0x3a4
-    BYTE unk_3a8[0x3b0 - 0x3a8];
-    FLOAT TimeSeconds;                  // 0x3b0
-    BYTE unk_3b4[0x494 - 0x3b4];
-    UBitmapMaterial *WhiteSquareTexture; // 0x494
-};
-
-class APlayerController {
-public:
-    BYTE unk_0[0x1a0];
-    ALevelInfo *Level;                  // 0x1a0
-};
-
 class UViewport {
 public:
     BYTE unk_0[0x30];
@@ -445,17 +412,6 @@ class UD3DRenderDevice;
 #pragma pack(push, 4)
 
 #include "shader_declaration.h"
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual INT GetStride();
-    virtual INT GetSize();
-    virtual INT HintDynamic();
-    virtual INT UseNPatches();
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-};
 
 inline FStreamDeclaration::FStreamDeclaration(FVertexStream *Stream)
     : NumComponents(Stream->GetComponents(Components)) {}

@@ -9,14 +9,12 @@
 #include "../core/containers.h"
 #include "../core/array_add_item.h"
 #include "../materials/material.h"
+#include "../object/uclass.h"
 
 inline void *operator new(unsigned int, void *P) { return P; }
 
 // 0xc52d0 (LTCG, object in EAX): resolve an object to its owning object.
 // Classes are unlabelled; names are neutral.
-class UClass;
-class UClass : public UField {
-};
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
     for (UClass *TempClass = Class; TempClass; TempClass = (UClass *)TempClass->SuperField)

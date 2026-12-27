@@ -14,14 +14,13 @@
 #include "../math/core_math.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
+#include "../math/identity_matrix.h"
 
 #define INDEX_NONE (-1)
 #define ARRAY_COUNT(Array) (sizeof(Array) / sizeof((Array)[0]))
 
 extern "C" DOUBLE __cdecl sqrt(DOUBLE X);
 #pragma intrinsic(sqrt)
-
-extern FMatrix GIdentityMatrix;
 
 inline FBox::FBox(const FVector &A, const FVector &B)
 {

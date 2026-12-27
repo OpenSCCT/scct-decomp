@@ -12,26 +12,16 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "actor_types.h"
+#include "../object/uclass.h"
 
 enum { INDEX_NONE = -1 };
 
 inline FLOAT Square(FLOAT Value) { return Value * Value; }
 
-class UClass;
 class AActor;
 class AZoneInfo;
 class ALevelInfo;
 struct FCheckResult;
-
-class UStruct : public UObject {
-public:
-    UStruct *SuperField;                    // +0x28
-
-    UStruct *GetSuperStruct() const { return SuperField; }
-};
-
-class UClass : public UStruct {
-};
 
 // Object, if it is of class T or of a class made from it.
 template <class T> inline T *Cast(UObject *Object)

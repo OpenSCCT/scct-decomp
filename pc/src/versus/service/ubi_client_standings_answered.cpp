@@ -1,10 +1,13 @@
 // ubi_client_standings_answered.cpp -- the service answers a query of a ladder
 //
 // Class, method and constant names are ours.
+
 #include "../ubi/ubi_arrays.h"
 #include "ubi_client_events.h"
 #include "ubi_ladder.h"
 #include "gameservice_subsystem.h"
+#include "../build.h"
+#include "ubi_client.h"
 
 // FUbiClient::OnAnswer
 void FUbiClient::OnAnswer(BYTE Result, INT Reason, INT Query)
@@ -68,4 +71,25 @@ FUbiClient *Driver_NewClient(UGameServiceSubsystem *Service)
 FMalloc **Driver_MallocAddress()
 {
     return &GMalloc;
+}
+
+// FLadderRows::Empty is TArray<FLadderRow>::Empty; its body follows the unit in
+// service/ubi_client_tick_requests.cpp. noinline stands for the callers this link does not have,
+// and FPlainArray::Empty for FArray::Empty, whose body retail's callers do not know. Never a unit
+// of
+// its own.
+
+// The link reads the functions below as context. Other sources record them.
+
+class FPlainArray {
+public:
+    void Empty(INT ElementSize, INT Slack);
+};
+
+// FLadderRows::Empty
+__declspec(noinline) void FLadderRows::Empty(INT Slack)
+{
+    for (INT i = 0; i < ArrayNum; i++)
+        (&(*this)(i))->~FLadderRow();
+    ((FPlainArray *)this)->Empty(sizeof(FLadderRow), Slack);
 }

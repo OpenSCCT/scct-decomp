@@ -13,19 +13,19 @@
 #include "../core/name.h"
 #include "../core/output_device.h"
 #include "../math/core_math.h"
+#include "../math/identity_matrix.h"
 #include "../object/field.h"
 #include "../materials/material.h"
+#include "../actor/info.h"
+#include "../actor/projectors.h"
+#include "../object/uclass.h"
+#include "../script/frame.h"
 
 #define NULL 0
 
 enum ENetMode { NM_Standalone = 0, NM_DedicatedServer = 1 };
 
 class FOutputDevice;
-class UClass;
-
-class UClass : public UField
-{
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -48,93 +48,11 @@ template <class T> inline T *Cast(UObject *Src)
     return Src && Src->IsA(T::StaticClass()) ? (T *)Src : NULL;
 }
 
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &Stack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 #define P_GET_OBJECT(cls, var) cls *var = NULL; Stack.Step(Stack.Object, &var);
 #define P_GET_UBOOL(var) DWORD var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
 
-class ALevelInfo
-{
-public:
-    BYTE unk_0[0x4a8];
-    BYTE NetMode;
-};
-
-class AProjector;
 class FProjectorRenderInfo;
-
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x1a0 - 0x28];
-    ALevelInfo *Level;
-    void AttachProjector(AProjector *Projector);
-};
-
-class AProjector : public AActor
-{
-public:
-    BYTE unk_1a4[0x2f8 - 0x1a4];
-    FPlane FrustumPlanes[6];          // 0x2f8
-    BYTE unk_358[0x3b8 - 0x358];
-    FMatrix WorldToTexture;           // 0x3b8
-    FMatrix Matrix;                   // 0x3f8
-    BYTE unk_438[0x444 - 0x438];
-    FBox Box;                         // 0x444
-    INT FOV;                          // 0x45c
-    BYTE unk_460[0x464 - 0x460];
-    FProjectorRenderInfo *RenderInfo; // 0x464
-    UMaterial *GradientTexture;       // 0x468
-    UMaterial *ProjTexture;           // 0x46c
-    BYTE unk_470[0x474 - 0x470];
-    BYTE FrameBufferBlendingOp;       // 0x474
-    BYTE MaterialBlendingOp;          // 0x475
-    BYTE unk_476[0x478 - 0x476];
-    DWORD ProjectorFlags;             // 0x478 (UBOOL bitfield word)
-
-    // vtable slots: 0x13c Detach, 0x144 CalcMatrix (names from UE2).
-      virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27();
-    virtual void Slot28(); virtual void Slot29(); virtual void Slot30(); virtual void Slot31();
-    virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35();
-    virtual void Slot36(); virtual void Slot37(); virtual void Slot38(); virtual void Slot39();
-    virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43();
-    virtual UObject *GetSingleton_c65b0();                                       // 44
-    virtual void Slot45(); virtual void Slot46(); virtual void Slot47();
-    virtual void Slot48(); virtual void Slot49(); virtual void Slot50(); virtual void Slot51();
-    virtual void Slot52(); virtual void Slot53(); virtual void Slot54(); virtual void Slot55();
-    virtual void Slot56(); virtual void Slot57(); virtual void Slot58(); virtual void Slot59();
-    virtual void Slot60(); virtual void Slot61(); virtual void Slot62(); virtual void Slot63();
-    virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67();
-    virtual void Slot68(); virtual void Slot69(); virtual void Slot70(); virtual void Slot71();
-    virtual void Slot72(); virtual void Slot73(); virtual void Slot74(); virtual void Slot75();
-    virtual void Slot76(); virtual void Slot77(); virtual void Attach();          // 0x138
-    virtual void Detach(UBOOL Force);                                            // 0x13c
-    virtual void Slot80();
-    virtual void CalcMatrix();                                                   // 0x144
-    virtual void FillSlot_c6600(struct FProjectorSlotTable *Out, INT Index);                           // 82
-
-    AProjector() {}
-    void AttachActor(AActor *A);
-    void execForceAttachProjectorOnActor(FFrame &Stack, void *const Result);
-    void execDetachProjector(FFrame &Stack, void *const Result);
-};
 
 class FProjectorRenderInfo
 {
@@ -175,20 +93,21 @@ public:
 };
 extern FUnknownGlobal_c9245c *GUnknown_c9245c;
 
+// FAKEMATCH: the original names the flags one by one; this reads their word as a whole.
 FProjectorRenderInfo::FProjectorRenderInfo(AProjector *InProjector, FLOAT InExpires)
     : Projector(InProjector), ReferenceCount(0), Unknown08(0), Unknown0C(0), Expires(InExpires),
       Material(InProjector->ProjTexture),
-      FrameBufferBlendingOp(InProjector->FrameBufferBlendingOp),
-      MaterialBlendingOp(InProjector->MaterialBlendingOp),
+      FrameBufferBlendingOp(InProjector->MaterialBlendingOp),
+      MaterialBlendingOp(InProjector->FrameBufferBlendingOp),
       Matrix(InProjector->Matrix)
 {
     InvMatrix = Matrix.Inverse();
     BoxCenter = InProjector->Box.GetCenter();
     BoxExtent = InProjector->Box.GetExtent();
     appMemcpy(FrustumPlanes, InProjector->FrustumPlanes, sizeof(FrustumPlanes));
-    GradientTexture = InProjector->GradientTexture;
-    WorldToTexture = InProjector->WorldToTexture;
-    DWORD F = InProjector->ProjectorFlags;
+    GradientTexture = (UMaterial *)InProjector->GradientTexture;
+    WorldToTexture = InProjector->GradientMatrix;
+    DWORD F = ((DWORD *)InProjector)[0x478 / 4];
     RenderFlags = ((((F >> 1 & 0x2000) | (F & 0x800)) >> 1 | (F & 0x100)) >> 1 | (F & 0x400)) >> 6
                 | (InProjector->FOV != 0)
                 | ((F & 0x200) && InProjector->GradientTexture ? 4 : 0);
@@ -213,14 +132,14 @@ template <class T> inline T *ConstructObject(UClass *Class, UObject *Outer = (UO
 // Near miss: same instructions as retail except register allocation of the
 // zero arguments (retail keeps 0 in EAX and loads GError/Outer into ECX/EDX) and
 // where `push esi` is scheduled.
-UObject *AProjector::GetSingleton_c65b0()
+UPrimitive *AProjector::GetPrimitive()
 {
     if (GetSingleton_c65b0_Result)
-        return GetSingleton_c65b0_Result;
+        return (UPrimitive *)GetSingleton_c65b0_Result;
     UObject *Obj = ConstructObject<UObject>(&Singleton_c65b0_Class);
     if (Obj)
         GSingletonInit_cc03d4(Obj);
-    return GetSingleton_c65b0_Result = Obj;
+    return (UPrimitive *)(GetSingleton_c65b0_Result = Obj);
 }
 
 struct FProjectorSlot
@@ -238,12 +157,12 @@ struct FProjectorSlotTable
     FProjectorSlot Slots[1];
 };
 
-void AProjector::FillSlot_c6600(FProjectorSlotTable *Out, INT Index)
+void AProjector::ProjectOnParticles(UParticleMaterial *Out, INT Index)
 {
-    Out->Slots[Index].Texture = Cast<UProjectedTexture>(ProjTexture);
-    Out->Slots[Index].Matrix = Matrix;
-    Out->Slots[Index].bPerspective = FOV != 0;
-    Out->Slots[Index].MaterialBlendingOp = MaterialBlendingOp;
+    ((FProjectorSlotTable *)Out)->Slots[Index].Texture = Cast<UProjectedTexture>(ProjTexture);
+    ((FProjectorSlotTable *)Out)->Slots[Index].Matrix = Matrix;
+    ((FProjectorSlotTable *)Out)->Slots[Index].bPerspective = FOV != 0;
+    ((FProjectorSlotTable *)Out)->Slots[Index].MaterialBlendingOp = FrameBufferBlendingOp;
 }
 
 void AProjector::execForceAttachProjectorOnActor(FFrame &Stack, void *const Result)
@@ -284,7 +203,7 @@ FMatrix FMatrix::Inverse() const
     FMatrix Result;
     FLOAT Det = Determinant();
     if (Det == 0.0f)
-        return FMatrix::Identity;
+        return GIdentityMatrix;
     FLOAT RDet = 1.0f / Det;
     for (INT i = 0; i < 4; i++)
         for (INT j = 0; j < 4; j++)
@@ -313,14 +232,30 @@ void Driver_c66b0(AProjector *P, FFrame &Stack, void *R)
     Escape(&D);
     (P->*D)(Stack, R);
 }
+#pragma inline_depth(0)
+void Keep_ProjectOnParticles(AProjector *Object, UParticleMaterial *Material, INT Index)
+{
+    Object->AProjector::ProjectOnParticles(Material, Index);
+}
+#pragma inline_depth()
+
+#pragma inline_depth(0)
+void Keep_GetPrimitive(AProjector *Object)
+{
+    Object->AProjector::GetPrimitive();
+}
+#pragma inline_depth()
+
 UObject *Driver_c65b0(AProjector *P)
 {
     Escape(&GetSingleton_c65b0_Result);
     Escape(&UObject::GObjTransientPkg);
     Escape(&GError);
-    AProjector *Q = new(FProjectorRenderInfo_Tag) AProjector;
+    Escape((void *)&Keep_GetPrimitive);
+    Escape((void *)&Keep_ProjectOnParticles);
+    AProjector *Q = (AProjector *)FProjectorRenderInfo_Tag;
     Escape(Q);
-    return P->GetSingleton_c65b0();
+    return (UObject *)P->GetPrimitive();
 }
 // Scaffolding: the other retail caller (0x1b8241) of AttachActor, which keeps
 // several values live in callee-saved registers across the call.
@@ -331,7 +266,7 @@ INT Driver_1b8241(FProjectorOwner_Driver *O, INT Mode)
     for (INT i = 0; i < O->Count; i++) {
         AActor *A = O->Actors[i];
         if (Mode) {
-            O->Projector->ProjectorFlags &= ~0x400;
+            O->Projector->bProjectOnBackfaces = 0;
             O->Projector->AttachActor(A);
         }
         Total += O->Count + i + Mode;

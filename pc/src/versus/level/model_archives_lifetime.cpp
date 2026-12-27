@@ -5,6 +5,8 @@
 #include "../core/containers.h"
 #include "../core/array_free.h"
 #include "../materials/material.h"
+#include "../object/cache_ids.h"
+#include "../render/bsp_vertex_stream.h"
 
 #pragma pack(push, 4)   /* Unreal builds use 4-byte packing (/Zp4) */
 
@@ -15,23 +17,14 @@ template <class T> TArray<T>::~TArray()
     FArray::Remove(0, ArrayNum, sizeof(T));
 }
 
-struct FBspVertex { BYTE unk_0[0x28]; };   /* its array's destructor is 0xc0e20 */
+// Recorded from another file. This copy is here for the link.
+__declspec(noinline) FBspVertexStream::FBspVertexStream()
+{
+    CacheId = GCacheIdCounter++ * 0x100 + 0xe1;
+    Revision = 0;
+}
 
 // 0x10a250: render-resource base constructor (vtable, cache id from a global counter).
-extern unsigned __int64 GCacheIdCounter;
-class FBspVertexStream
-{
-public:
-    virtual void V00();
-    TArray<FBspVertex> Items;  /* +0x04 */
-    unsigned __int64 CacheId;        /* +0x10 */
-    INT Revision;                    /* +0x18 */
-    __declspec(noinline) FBspVertexStream()
-    {
-        CacheId = GCacheIdCounter++ * 0x100 + 0xe1;
-        Revision = 0;
-    }
-};
 
 struct FSectionLightData
 {

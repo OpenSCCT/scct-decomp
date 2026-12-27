@@ -88,7 +88,7 @@ __declspec(noinline) UChannel *UNetConnection::CreateChannel(EChannelType Type,
 __declspec(noinline) void UActorChannel::SetChannelActor(AActor *InActor)
 {
     Actor = InActor;
-    appMemzero(unk_88, sizeof(unk_88));
+    appMemzero(&Dirty, sizeof(Dirty));
 }
 
 // FAKEMATCH: UActorChannel::ReplicateActor, 0xe1300. The original also keeps its argument on the
@@ -96,7 +96,7 @@ __declspec(noinline) void UActorChannel::SetChannelActor(AActor *InActor)
 __declspec(noinline) void UActorChannel::ReplicateActor()
 {
     bActorDirty = 0;
-    appMemzero(unk_7e, sizeof(unk_7e));
+    appMemzero(&Recent, sizeof(Recent));
 }
 
 // Scaffolding for the link, not part of the unit.

@@ -41,7 +41,7 @@ void FBspProjectorDrawList::Render(FLevelSceneNode *SceneNode, FRenderInterface 
 
         if (!Light_FinalBlend) {
             Light_FinalBlend = (UFinalBlend *)ConstructObject(&UFinalBlend::PrivateStaticClass,
-                GObjTransientPkg);
+                UObject::GObjTransientPkg);
             GGlobalTempObjects->AddReference((UObject **)&Light_FinalBlend);
             Light_FinalBlend->ZWrite = 0;
         }
@@ -103,7 +103,7 @@ void FBspProjectorDrawList::Render(FLevelSceneNode *SceneNode, FRenderInterface 
         if (Opacity && Opacity != Diffuse) {
             if (!Light_Combiner) {
                 Light_Combiner = (UCombiner *)ConstructObject(&UCombiner::PrivateStaticClass,
-                    GObjTransientPkg);
+                    UObject::GObjTransientPkg);
                 GGlobalTempObjects->AddReferenceCalled((UObject **)&Light_Combiner);
             }
             Light_Combiner->Material1 = Diffuse;
@@ -141,13 +141,13 @@ void FBspStencilDrawList::Render(FLevelSceneNode *SceneNode, FRenderInterface *R
         static FSolidColorTexture GreyTexture(FColor(128, 128, 128));
         if (!Stencil_Proxy) {
             Stencil_Proxy = (UProxyBitmapMaterial *)ConstructObject(
-                &UProxyBitmapMaterial::PrivateStaticClass, GObjTransientPkg);
+                &UProxyBitmapMaterial::PrivateStaticClass, UObject::GObjTransientPkg);
             GGlobalTempObjects->AddReference((UObject **)&Stencil_Proxy);
             Stencil_Proxy->Init(&GreyTexture);
         }
         if (!Stencil_FinalBlend) {
             Stencil_FinalBlend = (UFinalBlend *)ConstructObject(&UFinalBlend::PrivateStaticClass,
-                GObjTransientPkg);
+                UObject::GObjTransientPkg);
             GGlobalTempObjects->AddReference((UObject **)&Stencil_FinalBlend);
             Stencil_FinalBlend->Material = Stencil_Proxy;
             Stencil_FinalBlend->FrameBufferBlending = FB_Overwrite;
@@ -208,7 +208,7 @@ __declspec(noinline) void UProxyBitmapMaterial::Init(FTexture *Texture)
 }
 
 // FSolidColorTexture::FSolidColorTexture, 0x1129b0
-__declspec(noinline) FSolidColorTexture::FSolidColorTexture(FColor InColor) throw()
+__declspec(noinline) FSolidColorTexture::FSolidColorTexture(FColor InColor)
     : Color(InColor), Revision(1)
 {
     CacheId = MakeCacheID(CID_RenderTexture);

@@ -9,15 +9,8 @@
 #include "../core/empty_text.h"
 
 #include "../core/string_output_device_construct.h"
-
-class UPlayer : public UObject, public FOutputDevice, public FExec {
-};
-
-class APlayerController {
-public:
-    BYTE unk_0[0x4a4];
-    UPlayer *Player;
-};
+#include "../actor/controller.h"
+#include "../engine/player.h"
 
 APlayerController *GetMgmPlayerController();
 INT appSprintf(TCHAR *Dest, const TCHAR *Format, ...);

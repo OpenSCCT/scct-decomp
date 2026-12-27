@@ -1,11 +1,13 @@
 // ubi_client_tick_requests.cpp -- the queries of the ubi.com client that were not answered
 //
 // Class, method and constant names are ours.
+
 #include "../build.h"
 #include "../ubi/ubi_arrays.h"
 #include "ubi_ladder.h"
 #include "../ubi/ubi_globals.h"
 #include "gameservice_subsystem.h"
+#include "ubi_client.h"
 
 // Seconds until a request of each type is sent again.
 
@@ -83,4 +85,38 @@ void Driver_EmptyRows(TArray<FLadderRow> *Rows, INT *Values)
 {
     Rows[0].Empty(Values[0]);
     Rows[1].Empty(0);
+}
+
+// The unit is in service/game_service_groups.cpp, whose header brings an array class that cannot be
+// linked together with core/core_link.cpp. This copy only shows the link how the function takes
+// its arguments. Never a unit of its own.
+
+// The link reads the functions below as context. Other sources record them.
+
+INT UGameServiceSubsystem::SendGroup(const INT *Values, INT Count, INT Kind)
+{
+    ANSICHAR Text[0x20];
+    unsigned int Id;
+    AlgorithmValue *Items;
+    if (Values && Count)
+        Items = (AlgorithmValue *)GMalloc->Malloc(Count * sizeof(AlgorithmValue), L"new");
+    else
+        Items = 0;
+    for (INT i = 0; i < Count; i++) {
+        Items[i].Value = Values[i];
+        Items[i].Type = AlgorithmValue::Number;
+    }
+    Id = 0;
+    if (Client->CallAlgorithm(Kind, Items, Count, &OnGroupAnswer, this, &Id) < 0)
+        Id = 0;
+    if (Items)
+        GMalloc->Free(Items);
+    return Id;
+}
+
+// Scaffolding for the link, not part of the unit.
+void Driver_SendGroup(UGameServiceSubsystem *Service, INT *Values)
+{
+    Values[0] = Service->SendGroup(Values, Values[1], 1);
+    Values[1] = Service->SendGroup(Values + 1, Values[2], Values[3]);
 }

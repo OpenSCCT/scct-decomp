@@ -98,13 +98,13 @@ UBitmapMaterial *UShadowBitmapMaterial::Get(DOUBLE Time, UViewport *Viewport)
 
                 if (!ShadowMaterial) {
                     ShadowMaterial = ConstructObject<UProxyBitmapMaterial>(
-                        &UProxyBitmapMaterial::PrivateStaticClass, GObjTransientPkg);
+                        &UProxyBitmapMaterial::PrivateStaticClass, UObject::GObjTransientPkg);
                     GGlobalTempObjects->AddReference((UObject **)&ShadowMaterial);
                 }
                 ShadowMaterial->SetTextureInterface(TextureInterfaces[1]);
                 if (!FilterMaterial) {
                     FilterMaterial = ConstructObject<UFinalBlend>(&UFinalBlend::PrivateStaticClass,
-                                                                  GObjTransientPkg);
+                                                                  UObject::GObjTransientPkg);
                     GGlobalTempObjects->AddReference((UObject **)&FilterMaterial);
                     FilterMaterial->FrameBufferBlending = FB_Brighten;
                     FilterMaterial->Material = ShadowMaterial;

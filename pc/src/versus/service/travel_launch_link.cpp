@@ -4,6 +4,7 @@
 // They give the constructor retail's register conventions. Never a unit of its own.
 #include "travel_launch.h"
 #include "../engine/engine_globals.h"
+#include "../net/channels.h"
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *Text);
 extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const TCHAR *A, const TCHAR *B,
@@ -75,13 +76,6 @@ __declspec(noinline) UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter
     }
 }
 
-enum { MAX_CHANNELS = 0x1ff };
-
-class UChannel : public UObject {
-public:
-    virtual void Init(UNetConnection *InConnection, INT InChannelIndex, UBOOL InOpenedLocally);
-};
-
 // The class record's constructor function lies past the members the shared header has.
 struct FChannelClassView {
     BYTE unk_0[0x104];
@@ -89,11 +83,10 @@ struct FChannelClassView {
 };
 
 // UNetConnection::CreateChannel, 0x10e450
-__declspec(noinline) UChannel *UTcpipConnection::CreateChannel(EChannelType Type,
-                                                               UBOOL bOpenedLocally,
-                                                               INT ChannelIndex)
+__declspec(noinline) UChannel *UNetConnection::CreateChannel(EChannelType Type,
+                                                             UBOOL bOpenedLocally,
+                                                             INT ChannelIndex)
 {
-    UChannel **Channels = (UChannel **)&Channel;
     if (Type == CHTYPE_Control) {
         ChannelIndex = 0;
     } else if (ChannelIndex == -1) {
@@ -104,7 +97,7 @@ __declspec(noinline) UChannel *UTcpipConnection::CreateChannel(EChannelType Type
             return 0;
     }
     UClass *Class = ChannelClasses[Type];
-    UChannel *Result = (UChannel *)StaticAllocateObject(Class, GObjTransientPkg, NAME_None, 0, 0,
+    UChannel *Result = (UChannel *)StaticAllocateObject(Class, UObject::GObjTransientPkg, NAME_None, 0, 0,
                                                         GError, 0, 0);
     if (Result)
         ((FChannelClassView *)Class)->ClassConstructor(Result);

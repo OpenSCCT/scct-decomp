@@ -13,10 +13,12 @@
 #include "../core/array_construct.h"
 #include "../core/array_add.h"
 #include "../core/array_empty_all.h"
+#include "../core/array_new.h"
 #include "../core/array_copy.h"
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
 #include "mesh_animation_data.h"
+#include "../object/uclass.h"
 
 template<class T> inline INT TArray<T>::AddItem(const T &Item)
 {
@@ -46,14 +48,6 @@ template<class T> __forceinline INT AddCleared(TArray<T> &Array, INT Count)
 
 class AActor;
 class UMesh;
-
-class UClass : public UObject {
-public:
-    BYTE unk_28[0xac - 0x28];
-    UObject *DefaultObject;
-    BYTE unk_b0[0x104 - 0xb0];
-    void (*ClassConstructor)(void *);
-};
 
 UObject *StaticAllocateObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags,
                               UObject *Template, FOutputDevice *Error, UObject *Root,
@@ -117,8 +111,10 @@ public:
         UClass *Class = MeshGetInstanceClass();
         if (!Class)
             Class = &UMeshInstance::PrivateStaticClass;
+        // FAKEMATCH: the original passes *(UObject **)&Class->Defaults. Only this load of the pointer gives the
+        // operand order of one instruction at 0xb3d3f.
         *Instance = (UMeshInstance *)UObject::StaticConstructObject(Class, GetOuter(),
-            NAME_None, 0x84004, Class->DefaultObject, GError);
+            NAME_None, 0x84004, *(UObject **)&Class->Defaults, GError);
         (*Instance)->SetMesh(this);
         (*Instance)->SetActor(0);
         return *Instance;

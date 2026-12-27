@@ -65,7 +65,7 @@ __declspec(noinline) UBOOL AController::eventNotifyHitWall(FVector HitNormal, AA
 }
 
 // 0xafdf0
-__declspec(noinline) UBOOL APawn::IsHumanControlled() const
+__declspec(noinline) UBOOL APawn::IsHumanControlled()
 {
     return Controller && Controller->bIsAPlayerController;
 }

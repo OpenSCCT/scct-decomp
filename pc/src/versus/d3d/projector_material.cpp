@@ -3,24 +3,12 @@
 
 #include "material_stages.h"
 #include "../lib/directx/d3d8_device.h"
+#include "normalization_cubemap.h"
 
 extern "C" FMatrix *__stdcall D3DXMatrixInverse(FMatrix *Out, FLOAT *Determinant,
     const FMatrix *M);
 extern "C" FMatrix *__stdcall D3DXMatrixMultiply(FMatrix *Out, const FMatrix *A,
     const FMatrix *B);
-
-class FBaseTexture {
-public:
-    virtual void VirtualSlot0();
-};
-
-// The cube map of d3d/normalization_cubemap.h, which gives its members. The name is invented.
-class FNormalizationCubemap : public FBaseTexture {
-public:
-    FNormalizationCubemap(INT InSize);
-
-    BYTE unk_4[0x11c - 0x4];
-};
 
 // The combiner's color operations that take another material than the first.
 enum EColorOperation {

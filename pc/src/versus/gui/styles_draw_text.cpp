@@ -37,54 +37,17 @@ template<class T> inline T Min(const T A, const T B) { return (A <= B) ? A : B; 
 #include "../core/name_table.h"
 #include "../canvas/font.h"
 #include "../materials/material.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
-class UClass;
 class UPackageMap;
-struct FFrame;
 
-struct FScriptDelegate
-{
-    class UObject *Object;
-    FName FunctionName;
-};
-
-typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame
-{
-    virtual void Serialize(const TCHAR *Text, EName Event);
-    class UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_INT(var) INT var = 0; Stack.Step(Stack.Object, &var);
 #define P_GET_BYTE(var) BYTE var = 0; Stack.Step(Stack.Object, &var);
 #define P_GET_FLOAT(var) FLOAT var = 0.f; Stack.Step(Stack.Object, &var);
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_GET_OBJECT(cls, var) cls *var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
-
-class UStruct : public UField
-{
-public:
-    UField *Children;   // +0x30
-};
-
-class UClass : public UStruct
-{
-public:
-    UClass *GetSuperClass() const { return (UClass *)SuperField; }
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -100,56 +63,7 @@ template<class T> T *Cast(UObject *Src)
 }
 
 #include "../canvas/canvas.h"
-
-class UGUI : public UObject
-{
-public:
-    class UGUIController *Controller; // +0x28
-};
-
-class UGUIController : public UGUI
-{
-public:
-    void execGetDedicatedServerLobby(FFrame &Stack, RESULT_DECL);
-    void execUpdateDedicatedServerTitle(FFrame &Stack, RESULT_DECL);
-};
-
-class UGUIFont : public UGUI
-{
-public:
-    FString KeyName;                 // +0x2c
-    BITFIELD bFixedSize : 1;         // +0x38
-    TArray<FName> FontArrayNames;    // +0x3c
-    TArray<UFont *> FontArrayFonts;  // +0x48
-    FName FontPackageName;           // +0x54
-
-    UFont *GetFont(INT XRes);
-    void execGetFont(FFrame &Stack, RESULT_DECL);
-};
-
-struct UGUIStyles_eventOnDraw_Parms
-{
-    UCanvas *Canvas;
-    BYTE MenuState;
-    FLOAT Left;
-    FLOAT Top;
-    FLOAT Width;
-    FLOAT Height;
-    BITFIELD ReturnValue;
-};
-
-struct UGUIStyles_eventOnDrawText_Parms
-{
-    UCanvas *Canvas;
-    BYTE MenuState;
-    FLOAT Left;
-    FLOAT Top;
-    FLOAT Width;
-    FLOAT Height;
-    BYTE Align;
-    FString Text;
-    BITFIELD ReturnValue;
-};
+#include "gui_core.h"
 
 #include "style_types.h"
 
@@ -196,7 +110,7 @@ void UGUIFont::execGetFont(FFrame &Stack, RESULT_DECL)
     if (!FontArrayFonts(Index))
     {
         FontArrayFonts(Index) = Cast<UFont>(
-            UObject::StaticLoadObject(UFont::StaticClass(), 0, FontPackageName, NAME_None,
+            UObject::StaticLoadObject(UFont::StaticClass(), 0, FontPackage, NAME_None,
                                       FontArrayNames(Index), 0, LOAD_NoWarn, 0));
         if (!FontArrayFonts(Index))
             GWarn->Logf(L"Warning: %s could not load font %s", GetName(), *FontArrayNames(Index));

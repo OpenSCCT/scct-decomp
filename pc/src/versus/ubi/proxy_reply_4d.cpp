@@ -1,7 +1,7 @@
-// proxy_reply_4d.cpp -- CProxyHandler::OnLoginWaitModule: an answer passed on as a message
+// proxy_login_wait_reply.cpp -- CProxyHandler::OnLoginWaitModule: an answer passed on as a message
 //
 // CProxyHandler is named by the type information of the image. The names of its members are
-// invented: this one answers request 0x4d.
+// invented: this one takes the answer to MESSAGE_LOGIN_WAIT_MODULE.
 
 #include "clients.h"
 
@@ -13,7 +13,8 @@ AccountClient* MakeAccountClient()
     return new AccountClient;
 }
 
-// CProxyHandler::OnLoginWaitModule: passes the answer to request 0x4d on.
+// CProxyHandler::OnLoginWaitModule: hands the answer to MESSAGE_LOGIN_WAIT_MODULE to the client
+// as a service message.
 void CProxyHandler::OnLoginWaitModule( unsigned short ProxyId, unsigned short Result,
     clDataList* Data )
 {

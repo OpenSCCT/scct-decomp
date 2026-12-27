@@ -7,8 +7,7 @@
 #include "ubi_client.h"
 #include "../ubi/ubi_globals.h"
 #include "../core/windows_sockets.h"
-
-typedef unsigned int SOCKET;
+#include "../ipdrv/tcp_net_classes.h"
 
 // One entry of the interface list a socket gives.
 struct FInterfaceInfo {
@@ -38,13 +37,6 @@ __declspec(dllimport) int __stdcall WSAIoctl(SOCKET Socket, DWORD Code, void *In
     void *Out,
     DWORD OutSize, DWORD *Bytes, void *Overlapped, void *Completion);
 }
-
-// A connection of the network driver, as far as this file needs it.
-class UNetConnection {
-public:
-    BYTE unk_0[0x49e0];
-    sockaddr_in RemoteAddress;
-};
 
 // What the host sends a player to open the way through both routers. A player sends the tag alone.
 struct FUbiHolePacket {

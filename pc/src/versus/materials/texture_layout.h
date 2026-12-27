@@ -23,6 +23,7 @@
 #include "../core/lazy_array.h"
 #include "../core/lazy_array_unload.h"
 #include "material.h"
+#include "mipmap.h"
 
 inline void *operator new(unsigned int Size, const TCHAR *Tag) { return GMalloc->Malloc(Size, Tag); }
 inline void operator delete(void *Data, const TCHAR *) { GMalloc->Free(Data); }
@@ -34,31 +35,7 @@ template<class T> inline void *operator new(unsigned int, TArray<T> &Array)
 }
 
 FArchive &operator<<(FArchive &Ar, TLazyArray<BYTE> &Array);    // 0xe5b80
-
-struct FMipmapBase {
-    BYTE *DataPtr;
-    INT USize, VSize;
-    BYTE UBits, VBits;
-
-    FMipmapBase() {}
-    FMipmapBase(BYTE InUBits, BYTE InVBits)
-        : DataPtr(0), USize(1 << InUBits), VSize(1 << InVBits), UBits(InUBits), VBits(InVBits) {}
-};
-
-struct FMipmap : public FMipmapBase {
-    TLazyArray<BYTE> DataArray;
-
-    FMipmap();                                          // 0xf4d10
-    FMipmap(BYTE InUBits, BYTE InVBits);                // 0xf4c20
-    FMipmap(BYTE InUBits, BYTE InVBits, INT InSize);    // 0xf4ca0
-    ~FMipmap();                                         // 0xf49e0
-
-    friend FArchive &operator<<(FArchive &Ar, FMipmap &Mip)
-    {
-        Ar << Mip.DataArray;
-        return Ar << Mip.USize << Mip.VSize << Mip.UBits << Mip.VBits;
-    }
-};
+#include "mipmap_archive.h"
 
 struct FGuid;
 class UFunction;

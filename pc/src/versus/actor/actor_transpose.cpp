@@ -4,29 +4,13 @@
 #include "../../unreal_types.h"
 #include "../math/core_math.h"
 #include "../core/containers.h"
+#include "../object/uclass.h"
 
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const TCHAR *, const TCHAR *);
 inline INT appStricmp(const TCHAR *A, const TCHAR *B) { return _wcsicmp(A, B); }
 
-// Something that happens once every Prime ticks of a counter.
-struct UClass
-{
-    char unk_0[0x10c];
-    DWORD Prime;   // 0x10c
-    DWORD PrimeProduct;  // 0x110
-};
-
-// The object that knows which one is current.
-class UObject
-{
-public:
-    char unk_0[0x24];
-    UClass *Class; // 0x24
-    UBOOL IsA(UClass *Other);
-};
-
 // UObject::IsA
-UBOOL UObject::IsA(UClass *Other)
+inline UBOOL UObject::IsA(UClass *Other) const
 {
     if (Other && Class != Other)
         return Class->PrimeProduct % Other->Prime == 0;

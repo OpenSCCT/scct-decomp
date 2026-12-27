@@ -68,7 +68,7 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
         unk_2d = true;
         UClass *Class = StaticLoadClass(&UNetDriver_PrivateStaticClass, 0, NAME_IpDrv,
                                         NAME_None, NAME_TcpNetDriver, 0, 1, 0);
-        NetDriver = ConstructObject<UNetDriver>(Class, GObjTransientPkg);
+        NetDriver = ConstructObject<UNetDriver>(Class, UObject::GObjTransientPkg);
         FString Error;
         if (!NetDriver->InitConnect(this, Target, Error)) {
             bOwnNetDriver = false;
@@ -87,7 +87,7 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
             if (!NetDriver->InitConnect(!bOwnNetDriver ? NetDriver->Notify : this, Target, Error))
                 unk_2d = false;
         } else {
-            if (NetDriver->ServerConnection->Host != Target.Host) {
+            if (NetDriver->ServerConnection->URL.Host != Target.Host) {
                 sockaddr_in Addr;
                 Addr.sin_addr.S_un.S_un_b.s_b1 = 0;
                 Addr.sin_addr.S_un.S_un_b.s_b2 = 0;
@@ -96,11 +96,11 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
                 Addr.sin_family = AF_INET;
                 Addr.sin_port = htons(Target.Port);
                 if (((UTcpNetDriver *)NetDriver)->SpareSocket == -1)
-                    Connection = new (GObjTransientPkg) UTcpipConnection(
+                    Connection = new (UObject::GObjTransientPkg) UTcpipConnection(
                         ((UTcpNetDriver *)NetDriver)->Socket, NetDriver, Addr, USOCK_Pending, 1,
                         Target);
                 else
-                    Connection = new (GObjTransientPkg) UTcpipConnection(
+                    Connection = new (UObject::GObjTransientPkg) UTcpipConnection(
                         GSpareSockets[((UTcpNetDriver *)NetDriver)->SpareSocket], NetDriver, Addr,
                         USOCK_Pending, 1, Target);
                 ((UTcpipConnection *)Connection)->CreateChannel(CHTYPE_Control, 1, -1);
@@ -113,12 +113,12 @@ FTravelLauncher::FTravelLauncher(UPlayer *InPlayer, FString InURL, UBOOL bInItem
             if (!Conn)
                 Conn = NetDriver->ServerConnection;
             if (Target.HasOption(L"IdentifiedTravel"))
-                Conn->Out().Logf(L"%s %s %s %s", L"TRAVELLAUNCHER", L"REQUEST", L"ASKED", AuthID);
+                Conn->Logf(L"%s %s %s %s", L"TRAVELLAUNCHER", L"REQUEST", L"ASKED", AuthID);
             else if (Target.HasOption(L"INFOREQUEST"))
-                Conn->Out().Logf(L"%s %s", L"TRAVELLAUNCHER", L"INFOREQUEST");
+                Conn->Logf(L"%s %s", L"TRAVELLAUNCHER", L"INFOREQUEST");
             else {
                 FString Name = Target.GetOption(L"Name=", L"");
-                Conn->Out().Logf(L"%s %s %s %s", L"TRAVELLAUNCHER", L"REQUEST", *Name, AuthID);
+                Conn->Logf(L"%s %s %s %s", L"TRAVELLAUNCHER", L"REQUEST", *Name, AuthID);
             }
             Conn->FlushNet();
         }

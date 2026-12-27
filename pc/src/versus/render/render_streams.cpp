@@ -9,10 +9,12 @@
 #include "../core/stream_vertex.h"
 #include "../materials/texture_format.h"
 #include "../core/containers.h"
-
-typedef unsigned __int64 QWORD;
+#include "../materials/solid_color_texture.h"
+#include "raw_streams.h"
 
 #include "vertex_component.h"
+#include "../canvas/canvas_util.h"
+#include "sprite_vertex_stream.h"
 class UStaticMesh;
 struct FStaticMeshBatch;
 class FRenderInterface;
@@ -21,79 +23,32 @@ class UModel;
 
 #pragma pack(push, 4)
 
-class FRenderResource {
-public:
-    virtual QWORD GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-};
-
-class FVertexStream : public FRenderResource {
-public:
-    virtual INT GetStride() = 0;
-    virtual INT GetSize() = 0;
-    virtual INT HintDynamic() = 0;
-    virtual INT UseNPatches() = 0;
-    virtual INT GetComponents(FVertexComponent *Components) = 0;
-    virtual void GetStreamData(void *Dest) = 0;
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex) = 0;
-};
-
-class FIndexBuffer : public FRenderResource {
-public:
-    virtual INT GetSize() = 0;
-    virtual void GetContents(void *Data) = 0;
-};
-
-struct FCanvasVertex {
-    FVector Point;
-    FColor Color;
-    FLOAT U, V;
-};
-
-// Tiles and text collected for one draw call.
-class FCanvasUtil : public FVertexStream {
-public:
-    INT PrimitiveType;                          // 0x04
-    UMaterial *Material;                        // 0x08
-    INT NumPrimitives;                          // 0x0c
-    FRenderInterface *RI;                       // 0x10
-    FLOAT ScreenToCanvas[4][4];                 // 0x14
-    FLOAT CanvasToScreen[4][4];                 // 0x54
-    TArray<FCanvasVertex> Vertices;             // 0x94
-    QWORD CacheId;                              // 0xa0
-
-    virtual QWORD GetCacheId();
-    virtual INT GetSize();
-};
-
-// A stream of vertex colors.
-class FRawColorStream : public FVertexStream {
-public:
-    TArray<FColor> Colors;                      // 0x04
-
-    virtual INT GetSize();
-};
-
 class FStreamVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FStreamVertex> Vertices;             // 0x04
 
     virtual INT GetSize();
 };
 
-// A texture of one texel.
-class FSolidColorTexture {
-public:
-    virtual void *GetRawTextureData(INT MipIndex);
-    virtual void GetTextureData(INT MipIndex, void *Dest, INT Pitch, ETextureFormat Format,
-                                UBOOL ColoredMips);
-
-    FColor Color;                               // 0x04
-};
-
 // The vertices of a batch of static meshes.
 class FStaticMeshBatchVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     FStaticMeshBatch *Batch;                    // 0x04
     QWORD CacheId;                              // 0x08
     INT Size;                                   // 0x10
@@ -101,39 +56,12 @@ public:
     virtual INT GetSize();
 };
 
-struct FSpriteVertex {
-    FVector Point;
-    FColor Color;
-    FLOAT U, V;
-};
-
-// The four corners of a light's corona.
-class FCoronaVertexStream : public FVertexStream {
-public:
-    FSpriteVertex Vertices[4];                  // 0x04
-    QWORD CacheId;                              // 0x64
-
-    virtual INT GetSize();
-};
-
-// A dynamic vertex buffer that stands for the stream it was last given.
-class FVertexPool : public FVertexStream {
-public:
-    QWORD CacheId;                              // 0x04
-    INT Size;                                   // 0x0c
-    INT Revision;                               // 0x10
-    INT unk_14;                                 // 0x14
-    FVertexStream *Stream;                      // 0x18
-
-    virtual INT GetStride();
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
-
 // The triangles of a static mesh batch in the order of their distance.
 class FStaticMeshBatchSortedIndexBuffer : public FIndexBuffer {
 public:
+    virtual INT GetRevision();
+    virtual INT GetSize();
+    virtual void GetContents(void *Dest);
     FStaticMeshBatch *Batch;                    // 0x04
     INT *ElementIndices;                        // 0x08
     INT NumElements;                            // 0x0c
@@ -146,6 +74,9 @@ public:
 // The triangles of a static mesh section in the order of their distance.
 class FSortedIndexBuffer : public FIndexBuffer {
 public:
+    virtual INT GetRevision();
+    virtual INT GetSize();
+    virtual void GetContents(void *Dest);
     UStaticMesh *StaticMesh;                    // 0x04
     INT SectionIndex;                           // 0x08
     FVector ViewOrigin;                         // 0x0c
@@ -173,6 +104,9 @@ public:
 // The triangles of a list of surfaces.
 class FIndexBuffer_14f4a0 : public FIndexBuffer {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual void GetContents(void *Dest);
     FBspNodeList *List;                        // 0x04
 
     virtual INT GetSize();
@@ -187,6 +121,14 @@ struct FBspLightVertex {
 // The vertices of the surfaces a dynamic light reaches.
 class FBspLightVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     QWORD CacheId;                              // 0x04
     FBspNodeList *Section;                      // 0x0c
 

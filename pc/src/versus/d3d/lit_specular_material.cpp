@@ -111,7 +111,7 @@ UBOOL FD3DRenderInterface::SetLitSpecularMaterial(ULitSpecularMaterial *Material
         CheckMaterial<UBitmapMaterial>(this, Material->SpecularityMask, &MaskModifierInfo, 0);
     if (!Mask) {
         Mask = CheckMaterial<UBitmapMaterial>(this,
-            LockedViewport->Actor->Level->DefaultTexture, &MaskModifierInfo, 0);
+            LockedViewport->Actor->Level->pWhiteDotTexture, &MaskModifierInfo, 0);
     }
     Stage = &CurrentState->Passes[PassIndex]->Stages[StageIndex];
     SetStageTexture(Mask, Stage);

@@ -33,8 +33,9 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_find.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../script/frame.h"
+#include "../object/system_object.h"
 
 #define INDEX_NONE -1
 
@@ -142,11 +143,6 @@ template<class T> inline __declspec(noinline) FArchive &operator<<(FArchive &Ar,
 }
 
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    char unk_0[0x1c];
-    QWORD ProbeMask;        // 0x1c
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -187,18 +183,6 @@ struct FUnnamedLink_90b00
     FUnnamedRecord_90b00 *Record;   // 0x00
     UObject *Object;                // 0x04
 };
-
-// Global object read by Serialize (retail 0x10c946cc); type not recovered.
-struct FUnnamedSettings_90b00
-{
-    char unk_0[0x68];
-    INT Field68;                    // 0x68
-    char unk_6c[0x78 - 0x6c];
-    INT Field78;                    // 0x78
-    char unk_7c[0x80 - 0x7c];
-    INT Field80;                    // 0x80
-};
-extern FUnnamedSettings_90b00 *GUnnamedSettings_90b00;
 
 // Element serializers: a record is saved as its two object references, a
 // link as its record followed by its own object reference.
@@ -318,23 +302,23 @@ void AActor::Serialize(FArchive &Ar)
     UObject *OldSaved2 = Saved2;
     if (Ar.IsSaving())
     {
-        switch (GUnnamedSettings_90b00->Field80)
+        switch (GSys->PackagePlatform)
         {
         case 1:
-            if (GUnnamedSettings_90b00->Field68 > 0)
+            if (GSys->Platform > 0)
                 Current = OldSaved1;
             Saved2 = 0;
             Saved1 = 0;
             break;
         case 2:
         case 3:
-            if (GUnnamedSettings_90b00->Field68 > 0)
+            if (GSys->Platform > 0)
                 Current = OldSaved2;
             Saved2 = 0;
             Saved1 = 0;
             break;
         case 0:
-            if (GUnnamedSettings_90b00->Field68 <= 0)
+            if (GSys->Platform <= 0)
             {
                 Saved1 = OldCurrent;
                 Saved2 = 0;
@@ -354,9 +338,9 @@ void AActor::Serialize(FArchive &Ar)
     }
     else if (Ar.IsLoading() && Ar.Ver() > 150)
     {
-        if (GUnnamedSettings_90b00->Field80 == 0)
+        if (GSys->PackagePlatform == 0)
         {
-            switch (GUnnamedSettings_90b00->Field78)
+            switch (GSys->CurrentPlatform)
             {
             case 1:
                 Current = Saved1;
@@ -400,6 +384,6 @@ void Driver_90a40(AActor *A, AActor *B, AActor *C)
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 void Driver_90b00(void *Mem)
 {
-    Escape(&GUnnamedSettings_90b00);
+    Escape(&GSys);
     new (Mem) AActor;
 }

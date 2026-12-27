@@ -9,6 +9,8 @@
 #include "shader_declaration.h"
 #include "../core/arrays.h"
 #include "../lib/directx/d3d8_device.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
 
 // light_beam_setup.h -- the material setup that draws the beam of a spotlight
 //
@@ -63,23 +65,6 @@ public:
     UBitmapMaterial *ProjectedEffectTexture;    // 0x54
 };
 
-class AActor {
-public:
-    BYTE unk_0[0x144];
-    UEchelonLightingMaterial *EchelonLightMaterial;     // 0x144
-    FLOAT NearPlaneRatio;               // 0x148
-    FLOAT EchelonRange;                 // 0x14c
-    FLOAT SpotHeight;                   // 0x150
-    FLOAT SpotWidth;                    // 0x154
-    BYTE unk_158[0x168 - 0x158];
-    FLOAT LightBeamFalloffScale;        // 0x168
-    BYTE unk_16c[0x2d3 - 0x16c];
-    BYTE LightHue;                      // 0x2d3
-    BYTE LightSaturation;               // 0x2d4
-    BYTE unk_2d5[0x2dc - 0x2d5];
-    BYTE LightBeamInitialAlpha;         // 0x2dc
-};
-
 // The light that the interface draws for. The members are named by offset.
 class AEffectSource {
 public:
@@ -94,18 +79,6 @@ public:
     FMatrix unk_1a0;                    // 0x1a0
     BYTE unk_1e0[0x220 - 0x1e0];
     FMatrix unk_220;                    // 0x220
-};
-
-class ALevelInfo {
-public:
-    BYTE unk_0[0x348];
-    UBitmapMaterial *pWhiteDotTexture;  // 0x348
-};
-
-class APlayerController {
-public:
-    BYTE unk_0[0x1a0];
-    ALevelInfo *Level;                  // 0x1a0
 };
 
 class UViewport {

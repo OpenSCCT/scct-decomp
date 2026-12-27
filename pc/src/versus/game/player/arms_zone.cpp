@@ -1,6 +1,7 @@
 // arms_zone.cpp -- what the player's arms can take hold of
 #define VERSUS_VECTOR_IS_ZERO_CALLED   // retail calls the copy out of line
 #include "../gadgets/launchers_layout.h"
+#include "../../object/uclass_defaults.h"
 
 // SBase.SPlayerController.CheckArmsZone: finds the element in reach of the arms, gives its ends
 // to the pawn and tries the move that goes with its kind
@@ -29,7 +30,7 @@ void ASPlayerController::execCheckArmsZone(FFrame &Stack, RESULT_DECL)
 
             FLOAT Radius = SBPawn->m_CurrentArmsRadius;
             FVector Zone = SBPawn->m_CurrentArmsZone;
-            Zone += Pawn->PrePivot - Pawn->Class->DefaultActor->PrePivot;
+            Zone += Pawn->PrePivot - Pawn->Class->GetDefaultActor()->PrePivot;
             FCoords ToWorld = Pawn->LocalToWorld();
             FVector Center = Zone.TransformPointBy(ToWorld);
             switch (Current->GetKind()) {

@@ -15,6 +15,9 @@
 #include "../core/array_add_item.h"
 #include "../static_mesh/static_mesh_records.h"
 #include "../actor/actor_types.h"
+#include "../render/render_streams.h"
+#include "../actor/draw_type.h"
+#include "../actor/info.h"
 
 typedef unsigned int size_t;
 
@@ -29,7 +32,6 @@ template <class T> inline void *operator new(size_t Size, TArray<T> &Array)
 
 FPlane FGetHSV(BYTE H, BYTE S, BYTE V);
 
-class AActor;
 class UMaterial;
 struct FDynamicActor;
 struct FStaticMeshBatch;
@@ -44,86 +46,6 @@ public:
     UBOOL UseVertexColor;                     // 0x148
 
     UMaterial *GetSkin(AActor *Owner, INT Index);
-};
-
-enum { DT_StaticMesh = 8 };
-
-class AActor {
-public:
-    virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void ProcessEvent();
-    virtual void ProcessDelegate();
-    virtual void ProcessState();
-    virtual void ProcessRemoteFunction();
-    virtual void PostLoad();
-    virtual void Destroy();
-    virtual void Serialize();
-    virtual void VirtualSlot11();
-    virtual void GotoState();
-    virtual void GotoLabel();
-    virtual void InitExecution();
-    virtual void ShutdownAfterError();
-    virtual void PostEditChange();
-    virtual void VirtualSlot17();
-    virtual void ScriptConsoleExec();
-    virtual void Register();
-    virtual void LanguageChange();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void GetOptimizedRepList();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void Tick();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void PreRaytrace();
-    virtual void PostRaytrace();
-    virtual void VirtualSlot34();
-    virtual void PreNetReceive();
-    virtual void PostNetReceive();
-    virtual void VirtualSlot37();
-    virtual UMaterial *GetSkin(INT Index);    // slot 38
-
-    BYTE unk_04[0x100 - 0x04];
-    UStaticMesh *StaticMesh;                  // 0x100
-    BYTE unk_104[0x12c - 0x104];
-    FDynamicActor *ActorRenderData;           // 0x12c
-    BYTE LightRenderData[4];
-    INT RenderRevision;                       // 0x134
-    TArray<FBatchReference> StaticSectionBatches; // 0x138
-    BYTE unk_144[0x1c4 - 0x144];
-    TArray<INT> Leaves;                       // 0x1c4
-    BYTE unk_1d0[0x210 - 0x1d0];
-    TArray<void *> Projectors;                // 0x210
-    BYTE unk_21c[0x2d9 - 0x21c];
-    BYTE DrawType;                            // 0x2d9
-    BYTE unk_2da[0x2e7 - 0x2da];
-    BYTE GlassEffect;                         // 0x2e7
-    BITFIELD unk_2e8_b0 : 11;                 // 0x2e8
-    BITFIELD bStatic : 1;
-    BITFIELD bHidden : 1;
-    BITFIELD unk_2e8_b13 : 15;
-    BITFIELD bDisableSorting : 1;
-    BITFIELD unk_2e8_b29 : 3;
-    BYTE unk_2ec[0x2f8 - 0x2ec];
-
-    FDynamicActor *GetActorRenderData();
-    void RebuildRenderData();
-};
-
-class AZoneInfo : public AActor {
-public:
-    BYTE unk_2f8[0x314 - 0x2f8];
-    FColor m_RefAmbientColor;                 // 0x314
-    BYTE AmbientBrightness;                   // 0x318
-    BYTE AmbientHue;
-    BYTE AmbientSaturation;
 };
 
 class UEngine {
@@ -164,30 +86,7 @@ public:
 // The engine packs its structures to four bytes.
 #pragma pack(push, 4)
 
-class FRenderResource {
-public:
-    virtual unsigned __int64 GetCacheId() = 0;
-    virtual INT GetRevision() = 0;
-};
-
 struct FVertexComponent;
-
-class FVertexStream : public FRenderResource {
-public:
-    virtual INT GetStride() = 0;
-    virtual INT GetSize() = 0;
-    virtual INT HintDynamic() = 0;
-    virtual INT UseNPatches() = 0;
-    virtual INT GetComponents(FVertexComponent *Components) = 0;
-    virtual void GetStreamData(void *Dest) = 0;
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex) = 0;
-};
-
-class FIndexBuffer : public FRenderResource {
-public:
-    virtual INT GetSize() = 0;
-    virtual void GetContents(void *Dest) = 0;
-};
 
 class FStaticMeshBatchVertexStream : public FVertexStream {
 public:
@@ -200,7 +99,7 @@ public:
 
     FStaticMeshBatchVertexStream(UMaterial *InMaterial);
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetStride();
     virtual INT GetSize();
@@ -211,12 +110,7 @@ public:
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);
 };
 
-enum ECacheIDBase { CID_RenderData = 0xe1 };
 
-inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
-{
-    return GCacheIdCounter++ * 256 + Base;
-}
 
 class FStaticMeshBatchIndexBuffer : public FIndexBuffer {
 public:
@@ -226,11 +120,11 @@ public:
 
     FStaticMeshBatchIndexBuffer()
     {
-        CacheId = MakeCacheID(CID_RenderData);
+        CacheId = MakeCacheID(CID_RenderVertices);
         Size = 0;
     }
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetSize();
     virtual void GetContents(void *Data);

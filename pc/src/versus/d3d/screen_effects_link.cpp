@@ -7,7 +7,7 @@
 #include "../build.h"
 #include "screen_effects.h"
 
-extern FMatrix FMatrix_Identity;
+extern FMatrix GIdentityMatrix;
 
 /*
 ================
@@ -20,7 +20,7 @@ __declspec(noinline) FD3DMaterialState::FD3DMaterialState()
 {
     FD3DStageState *Stage = Stages;
     for (INT i = 8; i; i--, Stage++) {
-        appMemcpy(&Stage->Matrix, &FMatrix_Identity, sizeof(FMatrix));
+        appMemcpy(&Stage->Matrix, &GIdentityMatrix, sizeof(FMatrix));
         Stage->AddressU = 3;
         Stage->AddressV = 3;
         Stage->AddressW = 3;

@@ -11,9 +11,9 @@
 #include "../object/cache_ids.h"
 #include "../engine/engine_globals.h"
 #include "render_globals.h"
+#include "render_streams.h"
 
 typedef unsigned int size_t;
-typedef unsigned __int64 QWORD;
 
 enum { INDEX_NONE = -1 };
 
@@ -61,9 +61,13 @@ inline DWORD GetCycles()
 #include "../core/array_realloc.h"
 #include "../core/array_empty.h"
 #include "../core/array_free.h"
+#include "../object/uclass.h"
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
 #include "../core/array_add_item.h"
+#include "../math/core_math.h"
+#include "../materials/material.h"
+#include "../math/identity_matrix.h"
 
 inline INT FArray::Add(INT Count, INT ElementSize)
 {
@@ -104,27 +108,6 @@ template <class T> inline TList<T> *RemoveNext(TList<T> *Previous)
     return Entry;
 }
 
-class FVector {
-public:
-    FLOAT X, Y, Z;
-
-    FVector() {}
-    FVector(FLOAT InX, FLOAT InY, FLOAT InZ) : X(InX), Y(InY), Z(InZ) {}
-    FVector(const FVector &V) : X(V.X), Y(V.Y), Z(V.Z) {}
-    FVector operator-(const FVector &V) const { return FVector(X - V.X, Y - V.Y, Z - V.Z); }
-    FLOAT operator|(const FVector &V) const { return X * V.X + Y * V.Y + Z * V.Z; }
-    FLOAT SizeSquared() const { return X * X + Y * Y + Z * Z; }
-};
-
-struct FPlane : public FVector {
-    FLOAT W;
-
-    FPlane() {}
-    FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW) : FVector(InX, InY, InZ), W(InW) {}
-    FPlane(const FVector &V, FLOAT InW) : FVector(V), W(InW) {}
-    FLOAT PlaneDot(const FVector &P) const { return X * P.X + Y * P.Y + Z * P.Z - W; }
-};
-
 // The reach of a box from its centre along a plane's normal.
 inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)
 {
@@ -137,40 +120,20 @@ inline FLOAT FBoxPushOut(const FVector &Normal, const FVector &Size)
     return X + Y + Z;
 }
 
-struct FSphere : public FPlane {
-    FSphere() {}
-};
-
-class FBox {
-public:
-    FVector Min;
-    FVector Max;
-};
-
-struct FMatrix {
-    FLOAT M[4][4];
-
-    FMatrix() {}
-};
-
-extern FMatrix GIdentityMatrix;
-
-struct FColor {
-    BYTE R, G, B, A;
-
-    FColor() {}
-    FColor(BYTE InR, BYTE InG, BYTE InB, BYTE InA = 255) : R(InR), G(InG), B(InB), A(InA) {}
-};
-
 #include "../math/core_convex_volume.h"
 #include "../object/object.h"
 
 #include "../math/core_view_frustum.h"
-#include "../materials/material.h"
+#include "light_maps.h"
+#include "../materials/solid_color_texture.h"
+#include "../materials/solid_color_texture_construct.h"
+#include "../canvas/canvas_util.h"
+#include "../canvas/canvas_util_destroy.h"
 
 class FRenderInterface;
 class FSceneNode;
 class FLevelSceneNode;
+class UMaterial;
 class AActor;
 class ULevel;
 class UModel;
@@ -467,21 +430,6 @@ struct FZoneProperties {
     BYTE unk_04[0x10 - 0x04];
 };
 
-class FLightMap {
-public:
-    BYTE unk_00[0x08];
-    INT iTexture;                 // 0x08
-    BYTE unk_0c[0x24 - 0x0c];
-    INT Revision;                 // 0x24
-    BYTE unk_28[0x98 - 0x28];
-    TArray<BYTE> DynamicData;     // 0x98
-};
-
-struct FLightMapTexture {
-    BYTE unk_00[0x6c];
-    INT Revision;
-};
-
 class UModel {
 public:
     BYTE unk_00[0x54];
@@ -494,7 +442,7 @@ public:
     TArray<DWORD> Leaves;         // 0xbc
     BYTE unk_c8[0xd4 - 0xc8];
     TArray<DWORD> Sections;       // 0xd4
-    TArray<FLightMapTexture> LightMapTextures; // 0xe0
+    TArray<FLightMapPage> LightMapTextures; // 0xe0
     TArray<FLightMap> LightMaps;  // 0xec
     TArray<INT> DynamicLightMaps; // 0xf8
     UBOOL RootOutside;            // 0x104
@@ -534,18 +482,7 @@ public:
     UBOOL unk_5c;
 };
 
-class FRenderTarget {
-public:
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Slot08();
-    virtual void Slot0c();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-};
+#include "render_targets.h"
 
 class UViewport {
 public:
@@ -558,8 +495,8 @@ public:
     BYTE unk_74[0xa0 - 0x74];
     INT SizeX, SizeY;             // 0xa0
     BYTE unk_a8[0xe4 - 0xa8];
-    FRenderTarget RenderTarget;   // 0xe4
-    BYTE unk_e8[0x14c - 0xe8];
+    FViewportRenderTarget RenderTarget;   // 0xe4
+    BYTE unk_f4[0x14c - 0xf4];
     UBOOL Precaching;             // 0x14c
     BYTE unk_150[4];
     UBOOL bHitTesting;            // 0x154
@@ -778,13 +715,6 @@ extern INT unk_10ca777c;
 
 class FOutputDevice;
 
-class UClass {
-public:
-    BYTE unk_00[0x104];
-    void (*ClassConstructor)(void *);
-    UBOOL IsChildOf(const UClass *Base) const;
-};
-
 inline UObject *UObject::StaticConstructObject(UClass *Class, UObject *Outer, FName Name, DWORD Flags,
     UObject *Template, FOutputDevice *Error, UObject *SubobjectRoot)
 {
@@ -823,37 +753,7 @@ inline BYTE CeilLogTwo(DWORD Value)
     return Result;
 }
 
-class FTexture {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual void Slot08();
-    virtual void Slot0c();
-    virtual void Slot10();
-    virtual void Slot14();
-    virtual void Slot18();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-    virtual void Slot24();
-    virtual void Slot28();
-    virtual BYTE GetFormat();
-    virtual BYTE GetUClamp();
-    virtual BYTE GetVClamp();
-};
-
-inline QWORD MakeCacheID(INT Base) { return GCacheIdCounter++ * 256 + Base; }
-
 #pragma pack(push, 4)
-class FSolidColorTexture : public FTexture {
-public:
-    FColor Color;
-    INT Revision;
-    QWORD CacheId;
-
-    FSolidColorTexture(FColor InColor)
-        : Color(InColor), Revision(1), CacheId(MakeCacheID(0xe0)) {}
-    virtual QWORD GetCacheId();
-};
 #pragma pack(pop)
 
 class UProxyBitmapMaterial : public UMaterial {
@@ -896,37 +796,6 @@ public:
 
     static UClass PrivateStaticClass;
     static UClass *StaticClass() { return &PrivateStaticClass; }
-};
-
-struct FCanvasVertex {
-    FLOAT X, Y, Z;
-    FColor Color;
-    FLOAT U, V;
-};
-
-class FVertexStream {
-public:
-    virtual QWORD GetCacheId();
-};
-
-class FCanvasUtil : public FVertexStream {
-public:
-    INT PrimitiveType;
-    UMaterial *Material;
-    INT NumPrimitives;
-    FRenderInterface *RI;
-    FMatrix CanvasToScreen;
-    FMatrix ScreenToClip;
-    TArray<FCanvasVertex> Vertices; // 0x94
-    QWORD CacheId;                  // 0xa0
-
-    FCanvasUtil(FRenderTarget *Target, FRenderInterface *InRI);
-    ~FCanvasUtil() { Flush(); }
-    virtual QWORD GetCacheId();
-    void Init(FRenderInterface *InRI, FLOAT Width, FLOAT Height) throw();
-    void Flush();
-    void DrawTile(FLOAT X1, FLOAT Y1, FLOAT X2, FLOAT Y2, FLOAT U1, FLOAT V1, FLOAT U2, FLOAT V2,
-                  FLOAT Z, UMaterial *InMaterial, FColor Color);
 };
 
 #endif

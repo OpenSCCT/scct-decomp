@@ -1,127 +1,64 @@
-// mesh_lazy_arrays.cpp -- lazy arrays of the bone influences and of words
-
-#include "../build.h"
-#include "../../unreal_types.h"
-#include "../core/memory_allocator.h"
-#include "../core/archive.h"
-#include "../core/mesh_records.h"
-#include "../core/containers.h"
+// mesh_lazy_arrays.cpp -- the lazy arrays of a skinned mesh and of its levels of detail
+#include "skeletal_mesh.h"
+#include "../core/array_destroy.h"
 #include "../core/array_free.h"
 #include "../core/array_remove.h"
-#include "../core/lazy_array.h"
 #include "../core/lazy_array_load.h"
-#include "../core/lazy_array_destroy.h"
 
+template<class T> TLazyArray<T>::~TLazyArray()
+{
+    if (SavedAr)
+        SavedAr->DetachLazyLoader(this);
+}
+
+template<class T> FArchive &operator<<(FArchive &Ar, TArray<T> &Array);
+
+template TLazyArray<FVector>::~TLazyArray();
+template TLazyArray<DWORD>::~TLazyArray();
+template TLazyArray<FMeshWedge>::~TLazyArray();
+template TLazyArray<FMeshTriangle>::~TLazyArray();
+template TLazyArray<FSkeletalVertexInfluence>::~TLazyArray();
+template TLazyArray<_WORD>::~TLazyArray();
+template TLazyArray<FMeshFace>::~TLazyArray();
+
+template TArray<FVector>::~TArray();
+template TArray<FSkeletalVertexInfluence>::~TArray();
+
+template void TLazyArray<FVector>::Load();
+template void TLazyArray<DWORD>::Load();
+template void TLazyArray<FMeshWedge>::Load();
+template void TLazyArray<FMeshTriangle>::Load();
+template void TLazyArray<FSkeletalVertexInfluence>::Load();
+template void TLazyArray<_WORD>::Load();
+template void TLazyArray<FMeshFace>::Load();
+
+// Scaffolding for the link, not part of the units.
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
-FArchive &SerializeIndex(FArchive &Ar, INT &Value);   // 0x1ea40, Ar in ESI, value in EDI
-
-// The destructor of the word array belongs to another module, so it is only declared here.
-
-template<> TArray<FSkeletalVertexInfluence>::~TArray()
+FLazyLoader *Driver_MeshLazyLoad(void **Storage, INT Kind)
 {
-    Remove(0, ArrayNum);
-}
-inline FArchive &operator<<(FArchive &Ar, FSkeletalVertexInfluence &S)
-{
-    return Ar << S.Weight << S.VertexIndex << S.BoneIndex;
-}
-
-FArchive &operator<<(FArchive &Ar, TArray<FSkeletalVertexInfluence> &A)
-{
-    Ar.CountBytes(A.ArrayNum * sizeof(FSkeletalVertexInfluence), A.ArrayMax * sizeof(FSkeletalVertexInfluence));
-    if (Ar.ArIsLoading)
-    {
-        INT NewNum;
-        SerializeIndex(Ar, NewNum);
-        A.FArray::Empty(sizeof(FSkeletalVertexInfluence), NewNum);
-        for (INT i = 0; i < NewNum; i++)
-            Ar << *new(&A(A.FArray::Add(1, sizeof(FSkeletalVertexInfluence)))) FSkeletalVertexInfluence;
+    switch (Kind) {
+    case 0: return new (Storage[0]) TLazyArray<FVector>;
+    case 1: return new (Storage[1]) TLazyArray<DWORD>;
+    case 2: return new (Storage[2]) TLazyArray<FMeshWedge>;
+    case 3: return new (Storage[3]) TLazyArray<FMeshTriangle>;
+    case 4: return new (Storage[4]) TLazyArray<FSkeletalVertexInfluence>;
+    case 5: return new (Storage[5]) TLazyArray<_WORD>;
+    default: return new (Storage[6]) TLazyArray<FMeshFace>;
     }
-    else
-    {
-        SerializeIndex(Ar, A.ArrayNum);
-        for (INT i = 0; i < A.ArrayNum; i++)
-            Ar << A(i);
-    }
-    return Ar;
 }
 
-// An array of words, saved as one block.
-FArchive &operator<<(FArchive &Ar, TArray<_WORD> &A)
+void Driver_MeshLazyDestroy(FStaticLODModel *Model, USkeletalMesh *Mesh)
 {
-    Ar.CountBytes(A.ArrayNum * sizeof(_WORD), A.ArrayMax * sizeof(_WORD));
-    SerializeIndex(Ar, A.ArrayNum);
-    if (Ar.ArIsLoading) {
-        A.ArrayMax = A.ArrayNum;
-        if (!A.Data) {
-            if (!A.ArrayNum)
-                return Ar;
-            A.Data = GMalloc->Malloc(A.ArrayNum * sizeof(_WORD), L"operator<<(TArray)");
-        } else if (A.ArrayNum) {
-            A.FArray::Realloc(sizeof(_WORD));
-        } else {
-            A.ArrayNum = 0;
-            A.ArrayMax = 0;
-            GMalloc->Free(A.Data);
-            A.Data = 0;
-            return Ar;
-        }
+    for (INT i = 0; i < 2; i++) {
+        Mesh[i].Points.~TLazyArray();
+        Mesh[i].unk_10c.~TLazyArray();
+        Mesh[i].RawWedges.~TLazyArray();
+        Mesh[i].Triangles.~TLazyArray();
+        Mesh[i].Influences.~TLazyArray();
+        Mesh[i].CollapseMap.~TLazyArray();
+        Model[i].Faces.~TLazyArray();
+        ((TArray<FSkeletalVertexInfluence> &)Mesh[i].Influences).~TArray();
+        ((TArray<FVector> &)Mesh[i].Points).~TArray();
     }
-    Ar.Serialize(A.Data, A.ArrayNum * sizeof(_WORD));
-    return Ar;
-}
-
-template class TLazyArray<FSkeletalVertexInfluence>;
-template class TLazyArray<_WORD>;
-
-// Scaffolding for the link, not part of the unit.
-void Escape(void *);
-// SerializeIndex supplies the archive/index register convention.
-__declspec(noinline) FArchive &SerializeIndex(FArchive &Ar, INT &Value)
-{
-    if (!Ar.ArIsLoading && !Ar.ArIsSaving) {
-        Ar.Serialize(&Value, sizeof(INT));
-        return Ar;
-    }
-    DWORD V = Value >= 0 ? Value : -Value;
-    unsigned char B0 = (unsigned char)((Value >= 0 ? 0 : 0x80) + (V < 0x40 ? V : (V & 0x3f) + 0x40));
-    Value = 0;
-    Ar.Serialize(&B0, 1);
-    if (B0 & 0x40) {
-        V >>= 6;
-        unsigned char B1 = (unsigned char)(V < 0x80 ? V : (V & 0x7f) + 0x80);
-        Ar.Serialize(&B1, 1);
-        if (B1 & 0x80) {
-            V >>= 7;
-            unsigned char B2 = (unsigned char)(V < 0x80 ? V : (V & 0x7f) + 0x80);
-            Ar.Serialize(&B2, 1);
-            if (B2 & 0x80) {
-                V >>= 7;
-                unsigned char B3 = (unsigned char)(V < 0x80 ? V : (V & 0x7f) + 0x80);
-                Ar.Serialize(&B3, 1);
-                if (B3 & 0x80) {
-                    V >>= 7;
-                    unsigned char B4 = (unsigned char)V;
-                    Ar.Serialize(&B4, 1);
-                    Value = B4;
-                }
-                Value = (Value << 7) + (B3 & 0x7f);
-            }
-            Value = (Value << 7) + (B2 & 0x7f);
-        }
-        Value = (Value << 7) + (B1 & 0x7f);
-    }
-    Value = (Value << 6) + (B0 & 0x3f);
-    if (B0 & 0x80)
-        Value = -Value;
-    return Ar;
-}
-void Driver_a5da0(TLazyArray<FSkeletalVertexInfluence> *A, TLazyArray<_WORD> *W)
-{
-    Escape(&GMalloc);
-    A->Load();
-    W->Load();
-    A->~TLazyArray();
-    W->~TLazyArray();
 }

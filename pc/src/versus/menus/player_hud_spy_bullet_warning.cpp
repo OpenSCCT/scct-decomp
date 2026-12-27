@@ -3,23 +3,14 @@
 #include "hud_page_actors.h"
 #include "player_hud_classes.h"
 
-// The members of a class that its class test reads; the HUD headers declare UClass without them.
-// Names invented.
-class UClassPrimes : public UClass {
-public:
-    BYTE unk_2c[0x10c - 0x2c];
-    DWORD Prime;
-    DWORD PrimeProduct;
-};
-
 // UObject::IsA (0x92b40, recorded from versus_leaf_092b40.cpp): whether the object is of a class or
 // of one made from it. A class's product is divisible by the prime of each class it is made from.
 inline UBOOL UObject::IsA(UClass *Base) const
 {
     if (!Base || Class == Base)
         return 1;
-    return static_cast<const UClassPrimes *>(Class)->PrimeProduct
-        % static_cast<const UClassPrimes *>(Base)->Prime == 0;
+    return Class->PrimeProduct
+        % Base->Prime == 0;
 }
 
 // FCheckResult::FCheckResult: a trace that has hit nothing yet

@@ -1,4 +1,6 @@
-// remote_function_send.cpp -- sends the calls of script functions to other machines
+// remote_function_send.cpp -- AActor::ProcessRemoteFunction sends the calls of script functions to
+// the other machines
+
 #include "remote_function.h"
 
 // SendFunctionCall (name invented): writes the number of Function and its parameters into a
@@ -110,4 +112,52 @@ UBOOL AActor::ProcessRemoteFunction(UFunction *Function, void *Parms, FFrame *St
 UBOOL Driver_129830(AActor *Actor, UFunction *Function, void *Parms, FFrame *Stack)
 {
     return Actor->AActor::ProcessRemoteFunction(Function, Parms, Stack);
+}
+
+// The link derives the registers a function takes its arguments in from its body.
+
+// The link reads the functions below as context. Other sources record them.
+
+// FClassNetCache::GetFromField, 0xe1b50. The object's index is its hash.
+__declspec(noinline) FFieldNetCache *FClassNetCache::GetFromField(UObject *Field)
+{
+    FFieldNetCache *Result = 0;
+    for (FClassNetCache *Cache = this; Cache; Cache = Cache->Super) {
+        Result = Cache->FieldMap.FindRef(Field);
+        if (Result)
+            break;
+    }
+    return Result;
+}
+
+// The copy of an array of pointers, 0x1100b0
+__declspec(noinline) TArray<UNetConnection *> &TArray<UNetConnection *>::operator=(
+    const TArray<UNetConnection *> &Other)
+{
+    if (this != &Other) {
+        FArray::Empty(sizeof(UNetConnection *), Other.ArrayNum);
+        appMemcpy(Data, Other.Data, sizeof(UNetConnection *) * Other.ArrayNum);
+        ArrayNum = Other.ArrayNum;
+    }
+    return *this;
+}
+
+// TArray::~TArray for pointers, 0x17bf30
+__declspec(noinline) TArray<UNetConnection *>::~TArray()
+{
+    FArray::Remove(0, ArrayNum, sizeof(UNetConnection *));
+}
+
+// TArray::AddItem for pointers, 0x1efa0
+__declspec(noinline) INT TArray<UNetConnection *>::AddItem(UNetConnection *const &Item)
+{
+    INT Index = FArray::Add(1, sizeof(UNetConnection *));
+    (*this)(Index) = Item;
+    return Index;
+}
+
+// Scaffolding for the link, not part of the unit.
+void *Driver_remote_function_callees(FClassNetCache *Cache, UObject *Field)
+{
+    return Cache->GetFromField(Field);
 }

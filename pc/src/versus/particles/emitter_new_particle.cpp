@@ -1,6 +1,7 @@
 // emitter_new_particle.cpp -- bringing one particle of an emitter to life
 #include "emitter_new_particle_types.h"
 #include "../sound/audio_subsystem.h"
+#include "emitter.h"
 
 extern "C" double __cdecl fmod(double, double);
 #pragma intrinsic(fmod)
@@ -54,27 +55,6 @@ class ULevel : public UObject {
 public:
     BYTE unk_28[0xf0 - 0x28];
     UEngine *Engine;
-};
-
-class AActor : public UObject {
-public:
-    ULevel *GetLevel() const { return XLevel; }
-
-    BYTE unk_28[0x80 - 0x28];
-    FVector Location;
-    FVector Velocity;
-    BYTE unk_98[0xe0 - 0x98];
-    FRotator Rotation;
-    BYTE unk_ec[0x1a4 - 0xec];
-    ULevel *XLevel;
-    BYTE unk_1a8[0x274 - 0x1a8];
-    FLOAT TransientSoundVolume;
-    BYTE unk_278[0x2f8 - 0x278];
-};
-
-class AEmitter : public AActor {
-public:
-    TArray<UParticleEmitter *> Emitters;
 };
 
 // UParticleEmitter::SpawnParticle: resets the particle at Index from the emitter's ranges, offsets

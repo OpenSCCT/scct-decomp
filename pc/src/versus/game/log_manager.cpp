@@ -11,22 +11,16 @@
 #include "../lib/crt/kept_text.h"
 #include "../object/object.h"
 #include "../core/containers.h"
+#include "../core/qword.h"
+#include "../actor/placed_actors.h"
+#include "../actor/controller.h"
+#include "../script/frame.h"
 
-typedef unsigned __int64 QWORD;
-
-#define RESULT_DECL void *const Result
-#define DECLARE_NATIVE(Name) void Name(FFrame &Stack, RESULT_DECL);
 
 struct FGuid;
 class UFunction;
-struct FFrame;
 
 #pragma pack(push, 4)
-struct FStateFrame {
-    BYTE  unk_0[0x1c];
-    QWORD ProbeMask;
-    INT   LatentAction;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -38,99 +32,10 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 }
 #pragma pack(pop)
 
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice {
-    class UStruct *Node;
-    UObject       *Object;
-    BYTE          *Code;
-    BYTE          *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
 #define P_GET_BYTE(Var)  BYTE Var = 0; Stack.Step(Stack.Object, &Var)
 #define P_GET_FLOAT(Var) FLOAT Var = 0.0f; Stack.Step(Stack.Object, &Var)
 #define P_GET_STR(Var)   FString Var; Stack.Step(Stack.Object, &Var)
 #define P_FINISH         Stack.Code++
-
-class AActor : public UObject {
-public:
-    virtual ~AActor();
-    virtual void VirtualSlot22();
-    virtual void GetOptimizedRepList();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void Tick();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void PreRaytrace();
-    virtual void PostRaytrace();
-    virtual void VirtualSlot34();
-    virtual void PreNetReceive();
-    virtual void PostNetReceive();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void ShouldTickInEntry();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void PostScriptDestroyed();
-    virtual void ShouldTrace();
-    virtual void GetPrimitive();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void SetBase();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void VirtualSlot50();
-    virtual void VirtualSlot51();
-    virtual void VirtualSlot52();
-    virtual void VirtualSlot53();
-    virtual void VirtualSlot54();
-    virtual void VirtualSlot55();
-    virtual void VirtualSlot56();
-    virtual void IsNetRelevantFor();
-    virtual void VirtualSlot58();
-    virtual void SetZone();
-    virtual void SetVolumes();
-    virtual void VirtualSlot61();
-    virtual void PostBeginPlay();
-    virtual void setPhysics(BYTE NewPhysics, AActor *NewFloor, INT UnknownArg);
-    virtual void performPhysics(FLOAT DeltaSeconds);
-
-    BYTE    unk_28[0x70];
-    FVector Velocity;       // 0x98
-    BYTE    unk_a4[0x234];
-    BYTE    Physics;        // 0x2d8
-    BYTE    unk_2d9[0x1f];
-
-    void eventUnnamed_12a810(INT A, INT B, INT C, FVector V1, FVector V2, INT D, INT E);
-    void eventUnnamed_12a890(INT A, INT B, INT C, FVector V1, FVector V2, INT D);
-
-    DECLARE_NATIVE(execSetPhysics)
-    DECLARE_NATIVE(execAutonomousPhysics)
-};
-
-class ASLogManager : public AActor {
-public:
-    virtual ~ASLogManager();
-
-    FString   LogFileName;
-    FString   EventFileName;
-    FArchive *LogAr;        // 0x310
-    BITFIELD  bEnabled : 1; // 0x314
-
-    DECLARE_NATIVE(execLogEvent)
-    DECLARE_NATIVE(execGetAverageFPS)
-};
 
 extern INT         GSetPhysicsArg;    // retail global at 0x10ccacbc
 
@@ -140,7 +45,7 @@ void ASLogManager::execLogEvent(FFrame &Stack, RESULT_DECL)
     P_GET_STR(Event);
     P_FINISH;
 
-    if (bEnabled && LogAr) {
+    if (bLogEnabled && iEventPnt) {
         FString Line = Event + GLineTerminator;
         ANSICHAR Temp[1024];
         INT i;
@@ -149,7 +54,7 @@ void ASLogManager::execLogEvent(FFrame &Stack, RESULT_DECL)
             Temp[i] = (ANSICHAR)(Ch < 0x100 ? Ch : 0x7f);
         }
         Temp[i] = 0;
-        LogAr->Serialize(Temp, i);
+        iEventPnt->Serialize(Temp, i);
     }
 }
 
@@ -163,16 +68,16 @@ void ASLogManager::execGetAverageFPS(FFrame &Stack, RESULT_DECL)
 
 // RVA 0x12a810: Unnamed event wrapper (FName 0xf25; owning AActor subclass not recovered)
 struct Event_f25_Parms {
-    INT     A;
+    AActor *A;
     INT     B;
-    INT     C;
+    USound *C;
     FVector V1;
     FVector V2;
     INT     D;
     INT     E;
 };
 
-void AActor::eventUnnamed_12a810(INT A, INT B, INT C, FVector V1, FVector V2, INT D, INT E)
+void APlayerController::eventClientHearSound(AActor *A, INT B, USound *C, FVector V1, FVector V2, UBOOL D, INT E)
 {
     Event_f25_Parms Parms;
     Parms.A = A;
@@ -187,15 +92,15 @@ void AActor::eventUnnamed_12a810(INT A, INT B, INT C, FVector V1, FVector V2, IN
 
 // RVA 0x12a890: Unnamed event wrapper (probe FName 0x15e; owning AActor subclass not recovered)
 struct Event_15e_Parms {
-    INT     A;
-    INT     B;
-    INT     C;
+    AActor *A;
+    INT B;
+    USound *C;
     FVector V1;
     FVector V2;
-    INT     D;
+    UBOOL D;
 };
 
-void AActor::eventUnnamed_12a890(INT A, INT B, INT C, FVector V1, FVector V2, INT D)
+void AController::eventAIHearSound(AActor *A, INT B, USound *C, FVector V1, FVector V2, UBOOL D)
 {
     Event_15e_Parms Parms;
     if (IsProbing(NAME_AIHearSound)) {
@@ -215,7 +120,7 @@ void AActor::execSetPhysics(FFrame &Stack, RESULT_DECL)
     P_GET_BYTE(NewPhysics);
     P_FINISH;
 
-    setPhysics(NewPhysics, 0, GSetPhysicsArg);
+    setPhysics(NewPhysics, 0, GMath_UnitZ);
 }
 
 // RVA 0x12a970: AActor::execAutonomousPhysics
@@ -224,24 +129,24 @@ void AActor::execAutonomousPhysics(FFrame &Stack, RESULT_DECL)
     P_GET_FLOAT(DeltaSeconds);
     P_FINISH;
 
-    Velocity.X = (INT)(Velocity.X * 10.0f) * 0.1f;
-    Velocity.Y = (INT)(Velocity.Y * 10.0f) * 0.1f;
-    Velocity.Z = (INT)(Velocity.Z * 10.0f) * 0.1f;
+    Acceleration.X = (INT)(Acceleration.X * 10.0f) * 0.1f;
+    Acceleration.Y = (INT)(Acceleration.Y * 10.0f) * 0.1f;
+    Acceleration.Z = (INT)(Acceleration.Z * 10.0f) * 0.1f;
     if (Physics != 0)
         performPhysics(DeltaSeconds);
 }
 
 // Scaffolding for LTCG links, not part of the unit.
 #pragma inline_depth(0)
-void Driver_12a810(AActor *Self, INT A, INT B, INT C, FVector V1, FVector V2, INT D, INT E)
+void Driver_12a810(APlayerController *Self, AActor *A, INT B, USound *C, FVector V1, FVector V2, INT D, INT E)
 {
-    Self->eventUnnamed_12a810(A, B, C, V1, V2, D, E);
-    Self->eventUnnamed_12a810(B, C, A, V2, V1, E, D);
+    Self->eventClientHearSound(A, B, C, V1, V2, D, E);
+    Self->eventClientHearSound((AActor *)C, E, (USound *)A, V2, V1, B, D);
 }
 
-void Driver_12a890(AActor *Self, INT A, INT B, INT C, FVector V1, FVector V2, INT D)
+void Driver_12a890(AController *Self, AActor *A, INT B, USound *C, FVector V1, FVector V2, UBOOL D)
 {
-    Self->eventUnnamed_12a890(A, B, C, V1, V2, D);
-    Self->eventUnnamed_12a890(B, C, A, V2, V1, A);
+    Self->eventAIHearSound(A, B, C, V1, V2, D);
+    Self->eventAIHearSound((AActor *)C, D, (USound *)A, V2, V1, B);
 }
 #pragma inline_depth()

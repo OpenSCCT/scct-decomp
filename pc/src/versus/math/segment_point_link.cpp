@@ -3,7 +3,7 @@
 // Never a unit of its own. FVector::Normalize is an inline function that the compiler left out of
 // line, as in the units beside it. Callers then know its effects but not which registers it
 // spares. Its body follows the recorded unit in math/box.cpp.
-#include "distance_closest_point_on_segment.cpp"
+#include "distance.cpp"
 
 __declspec(noinline) inline UBOOL FVector::Normalize()
 {
@@ -18,8 +18,8 @@ __declspec(noinline) inline UBOOL FVector::Normalize()
     return 0;
 }
 
-// 0x52270: the distance from a point to a segment, after math/distance.cpp. The point comes
-// first here, which is the order this caller evaluates its arguments in.
+// PointSegmentDist: the distance from a point to a segment, after math/distance.cpp. The point
+// comes first here, which is the order this caller evaluates its arguments in.
 FLOAT PointSegmentDist(const FVector &Point, const FVector &Start, const FVector &End)
 {
     FVector Delta = Point - Start;

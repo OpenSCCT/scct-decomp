@@ -5,6 +5,7 @@
 
 #include "builder.h"
 #include "../core/array_remove.h"
+#include "../object/system_object.h"
 
 extern "C" __declspec(dllimport) void __cdecl qsort(void *Base, unsigned int Count,
     unsigned int Width, int (__cdecl *Compare)(const void *, const void *));
@@ -38,12 +39,6 @@ template<> inline INT TArray<INT>::AddItem(const INT &Item)
     (*this)(Index) = Item;
     return Index;
 }
-
-struct FPlatformInfo {
-    unsigned char unk_0[0x80];
-    INT Platform;
-};
-extern FPlatformInfo *GPlatformInfo;
 
 // FGeometricIndex::FGeometricIndex
 FGeometricIndex::FGeometricIndex()
@@ -132,11 +127,11 @@ void FGeometricIndex::SelectForPlatform(INT Platform)
             Elements.AddItem(Element);
             break;
         case 1:
-            if (GPlatformInfo->Platform == 1)
+            if (GSys->PackagePlatform == 1)
                 Elements.AddItem(Element);
             break;
         case 2:
-            if (GPlatformInfo->Platform == 2 || GPlatformInfo->Platform == 3)
+            if (GSys->PackagePlatform == 2 || GSys->PackagePlatform == 3)
                 Elements.AddItem(Element);
             break;
         }
@@ -251,7 +246,7 @@ FArchive &operator<<(FArchive &Ar, FGeometricIndex &Index)
             Index.DeleteTree();
         }
         if (Ar.ArIsSaving)
-            Index.SelectForPlatform(GPlatformInfo->Platform);
+            Index.SelectForPlatform(GSys->PackagePlatform);
         if (!Index.Root)
             Index.Build();
     }
@@ -365,7 +360,7 @@ void Driver_GeometricIndex(FArchive &Ar, FGeometricIndex *Indices)
     delete Indices;
     Escape((void *)&GMath_Zero);
     Escape(&GMalloc);
-    Escape(&GPlatformInfo);
+    Escape(&GSys);
 }
 
 void Driver_GeometricIndexBuild(FGeometricIndex *Indices)

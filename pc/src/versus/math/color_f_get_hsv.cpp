@@ -10,6 +10,8 @@
 #include "core_math.h"
 #include "../object/field.h"
 #include "../core/containers.h"
+#include "../script/frame.h"
+#include "../object/uclass.h"
 
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -20,7 +22,6 @@ template<class T> inline T Clamp(const T X, const T Min, const T Max)
 }
 
 class __single_inheritance UObject;
-class UClass;
 
 extern "C" __declspec(dllimport) unsigned int __cdecl wcslen(const TCHAR *);
 extern "C" void *__cdecl appMemcpy(void *Dest, const void *Src, INT Count);
@@ -50,28 +51,6 @@ FString &FString::operator=(const TCHAR *Other)
     }
     return *this;
 }
-
-struct FFrame
-{
-    void *VfTable;
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    inline void Step(UObject *Context, void *Result);
-};
-
-typedef void (UObject::*Native)(FFrame &Stack, void *Result);
-extern Native GNatives[];   // 0x10c819d8
-
-inline void FFrame::Step(UObject *Context, void *Result)
-{
-    INT B = *Code++;
-    (Context->*GNatives[B])(*this, Result);
-}
-
-class UClass : public UField
-{
-};
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {

@@ -10,27 +10,11 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../engine/url.h"
+#include "controller.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
 
-struct FFrame;
-typedef void (UObject::*Native)(FFrame &TheStack, void *const Result);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-    void Step(UObject *Context, void *const Result)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-#define RESULT_DECL void *const Result
 #define P_GET_STR(var) FString var; Stack.Step(Stack.Object, &var);
 #define P_GET_UBOOL(var) UBOOL var = 0; Stack.Step(Stack.Object, &var);
 #define P_FINISH Stack.Code++;
@@ -47,14 +31,6 @@ class ULevel
 public:
     BYTE unk_0[0xf0];
     UGameEngine *Engine;  // +0xf0 (ULevelBase::Engine)
-};
-
-class APlayerController : public UObject
-{
-public:
-    BYTE unk_28[0x1a4 - 0x28];
-    ULevel *XLevel;      // +0x1a4 (AActor::XLevel)
-    void execUpdateURL(FFrame &Stack, RESULT_DECL);
 };
 
 void APlayerController::execUpdateURL(FFrame &Stack, RESULT_DECL)

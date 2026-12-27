@@ -20,8 +20,8 @@
 #include "../core/array_remove.h"
 #include "soft_body_records.h"
 #include "../level/primitive.h"
-
-typedef unsigned __int64 QWORD;
+#include "../render/raw_streams.h"
+#include "../object/uclass.h"
 
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
@@ -33,10 +33,6 @@ inline FLOAT appFrand()
 }
 
 class FOutputDevice;
-class UClass {
-public:
-    BYTE unk_0;
-};
 
 template<class T> struct TList;
 struct FDynamicActor;
@@ -45,7 +41,6 @@ class FLevelSceneNode;
 class FProjectorRenderInfo;
 class FRenderInterface;
 class FRainVertexStream;
-class FRawIndexBuffer;
 
 UBOOL ParseCommand(const TCHAR **Stream, const TCHAR *Match);
 
@@ -256,28 +251,19 @@ public:
 };
 
 #include "../render/vertex_component.h"
-class FRenderResource {
-public:
-    virtual void VirtualSlot0();
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-};
-
-class FVertexStream : public FRenderResource {
-public:
-    virtual INT GetStride();
-    virtual INT GetSize();
-    virtual void VirtualSlot5();
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
-};
 
 #pragma pack(push, 4)
 // The vertices a soft body streams. particles/rain_volume_link.cpp has the body of the constructor,
 // under this name.
 class FRainVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual void GetStreamData(void *Dest);
     FRainVertexStream();                    // RVA 0x1fd4e0
     virtual INT GetComponents(FVertexComponent *Components);
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);
@@ -291,14 +277,6 @@ inline FArchive &operator<<(FArchive &Ar, FRainVertexStream &Stream)
     return Ar << Stream.Vertices << Stream.Revision;
 }
 
-class FRawIndexBuffer : public FRenderResource {
-public:
-    FRawIndexBuffer();                      // RVA 0x1126e0
-
-    TArray<_WORD> Indices;                  // +0x04
-    QWORD CacheId;                          // +0x10
-    INT Revision;                           // +0x18
-};
 inline FArchive &operator<<(FArchive &Ar, FRawIndexBuffer &Buffer)
 {
     return Ar << Buffer.Indices << Buffer.Revision;

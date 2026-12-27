@@ -1,6 +1,8 @@
-/* Work item 0059: TArray destructors and Min<DOUBLE> (Unreal Engine 2 UnTemplate.h shapes).
-   FArray::Remove is the published remove_array (0x119c0); the two-field array whose
-   Remove is remove_simple_array (0x11aa0) has no recovered name: FSimpleArray is neutral. */
+// array_instances.cpp -- array destructors and Min<DOUBLE> that the link kept as functions
+//
+// The shapes are those of Unreal Engine 2 UnTemplate.h. The array of two fields has no recovered
+// name; FSimpleArray is invented.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "memory_allocator.h"
@@ -9,7 +11,7 @@
 #include "array_destroy.h"
 #include "array_remove.h"
 
-/* Versus array without a capacity field (unnamed in the retail build). */
+/* Versus array without a capacity field. */
 class FSimpleArray
 {
 public:
@@ -41,7 +43,7 @@ public:
     }
 };
 
-struct FEightBytes { INT A, B; }; /* 8-byte element; real type unknown */
+struct FEightBytes { INT A, B; }; // an 8-byte element of unknown type
 
 template TArray<BYTE>::~TArray();
 template TSimpleArray<BYTE>::~TSimpleArray();
@@ -52,3 +54,17 @@ template<class T> inline T Min(const T A, const T B)
     return (A <= B) ? A : B;
 }
 template DOUBLE Min(const DOUBLE, const DOUBLE);
+
+// TArray::Empty
+template <class T> __declspec(noinline) void TArray<T>::Empty(INT Slack)
+{
+    FArray::Empty(sizeof(T), Slack);
+}
+template void TArray<FLOAT>::Empty(INT Slack);
+
+// Scaffolding for the link, not part of the units.
+void Driver_Empty(TArray<FLOAT> *First, TArray<FLOAT> *Second, INT Slack)
+{
+    First->Empty(Slack);
+    Second->Empty(0);
+}

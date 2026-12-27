@@ -13,13 +13,13 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../actor/draw_type.h"
+#include "../object/uclass.h"
 
 template<class T> inline INT TArray<T>::AddItem(const T &Item) { ((T *)Data)[FArray::Add(1, sizeof(T))] = Item;  return ArrayNum - 1; }
 
 template<class T> inline void TArray<T>::Remove(INT Index, INT Count) { FArray::Remove(Index, Count, sizeof(T)); }
 
 class AActor;
-class UClass;
 class FDynamicLight;
 class FProjectorRenderInfo;
 template <class T> struct TList;
@@ -29,14 +29,6 @@ typedef TList<FProjectorRenderInfo *> FProjectorList;
 struct FDynamicActor;
 class FSceneNode;
 class FLevelSceneNode;
-
-class UClass : public UObject {
-public:
-    UClass *SuperField;                                 // 0x28
-    BYTE unk_2c[0x10c - 0x2c];
-    DWORD Prime;                                        // 0x10c
-    DWORD PrimeProduct;                                 // 0x110
-};
 
 template <class T> T *Cast(UObject *Src);
 

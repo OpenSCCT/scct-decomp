@@ -3,6 +3,7 @@
 #define VERSUS_COORDS_SUBTRACT_POINT_CALLED   // retail calls the copy out of line
 #include "splayer_geometry.h"
 #include "../../math/core_math.h"
+#include "../../object/uclass_defaults.h"
 
 // SBase.SPlayerController.CheckFeetZone
 void ASPlayerController::execCheckFeetZone(FFrame &Stack, RESULT_DECL)

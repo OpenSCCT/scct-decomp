@@ -2,12 +2,7 @@
 #define VERSUS_MATRIX_TRANSFORM_VECTOR_CALLED   // retail calls the copy out of line
 #include "hud_drawing_layout.h"
 #include "../../sound/sound_globals.h"
-
-class UPlayer : public UObject {
-public:
-    BYTE               unk_28[0x30 - 0x28];
-    APlayerController *Actor;
-};
+#include "../../engine/player.h"
 
 class UViewport : public UPlayer {
 };

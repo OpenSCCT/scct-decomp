@@ -140,9 +140,9 @@ void FUbiClient::PacketReceived(const FUbiHolePacket *Packet, INT Size, UNetConn
         || State == UBISTATE_Joined) && State == UBISTATE_Joined
         && Size == sizeof(FUbiHolePacket) && Packet->LobbyId == Room.LobbyId
         && Packet->RoomId == Room.RoomId
-            && Connection->RemoteAddress.sin_addr.s_addr == Sender->sin_addr.s_addr
-        && Connection->RemoteAddress.sin_port != Sender->sin_port) {
-        Connection->RemoteAddress.sin_port = Sender->sin_port;
+            && ((UTcpipConnection *)Connection)->RemoteAddr.sin_addr.s_addr == Sender->sin_addr.s_addr
+        && ((UTcpipConnection *)Connection)->RemoteAddr.sin_port != Sender->sin_port) {
+        ((UTcpipConnection *)Connection)->RemoteAddr.sin_port = Sender->sin_port;
     }
 }
 

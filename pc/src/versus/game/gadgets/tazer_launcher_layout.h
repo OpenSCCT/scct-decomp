@@ -16,6 +16,8 @@
 #include "../../math/core_math.h"
 #include "../../object/object.h"
 #include "../../core/containers.h"
+#include "../../object/uclass.h"
+#include "../../script/frame.h"
 
 extern "C" double __cdecl sqrt(double Value);
 extern "C" double __cdecl cos(double Value);
@@ -24,7 +26,6 @@ extern "C" double __cdecl atan2(double Y, double X);
 inline FLOAT appAtan2(FLOAT Y, FLOAT X) { return (FLOAT)atan2(Y, X); }
 inline DOUBLE appCos(DOUBLE Value) { return cos(Value); }
 
-class UClass;
 class UFunction;
 class USound;
 class ULevel;
@@ -32,41 +33,6 @@ class ALevelInfo;
 class AActor;
 class APawn;
 class AController;
-
-struct FStateFrame;
-
-struct FFieldHashEntry {
-    UObject *Field;
-    INT      Next;
-};
-
-class UState : public UObject {
-public:
-    UState    *SuperField;
-    BYTE       unk_2c[0x80 - 0x2c];
-    FFieldHash FieldHash;
-};
-
-class UClass : public UState {
-public:
-    DWORD ClassCastFlags;
-    BYTE  unk_8c[0x114 - 0x8c];
-};
-
-// The state of one executing script function.
-struct FFrame {
-    void    *VTable;
-    UObject *Node;              // the function or state being executed
-    UObject *Object;            // the object it executes on
-    BYTE    *Code;              // next bytecode to read
-    BYTE    *Locals;
-};
-
-// The frame of an object that runs state code.
-struct FStateFrame : public FFrame {
-    BYTE    unk_14[0x4];
-    UState *StateNode;
-};
 
 class UMeshInstance : public UObject {
 };

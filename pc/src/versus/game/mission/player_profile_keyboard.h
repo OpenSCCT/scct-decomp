@@ -30,13 +30,6 @@ inline TCHAR *winToUNICODE(TCHAR *Dest, const ANSICHAR *Text, INT Count)
     winToUNICODE((TCHAR *)appAlloca(winGetSizeUNICODE(str) * sizeof(TCHAR)), str, \
                  winGetSizeUNICODE(str))
 
-// The class of an object that has a configuration file.
-class UInputClass : public UStruct {
-public:
-    BYTE  unk_88[0x8];
-    FName ConfigName;           // +0x90: the file the class reads its settings from, name inferred
-};
-
 extern TArray<UObject *> GObjObjects;       // every live object
 
 inline UBOOL UObject::IsA(UClass *Base) const

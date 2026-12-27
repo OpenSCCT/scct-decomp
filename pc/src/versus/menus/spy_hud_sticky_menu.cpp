@@ -2,6 +2,9 @@
 #include "../core/arrays.h"
 #include "player_hud_classes.h"
 #include "../core/global_context.h"
+#include "../game/gadgets/gadgets.h"
+#include "../game/pawn/spawns.h"
+#include "../game/player/splayer_controller.h"
 
 struct RuntimeClass {
     BYTE Unknown00[0x10c];
@@ -9,49 +12,23 @@ struct RuntimeClass {
     DWORD ClassPrimeProduct;
 };
 
-class ASGadget {
-public:
-    BYTE Unknown00[0x24];
-    RuntimeClass *Class;
-
-    UBOOL IsA(RuntimeClass *Base) const
-    {
-        return (!Base || Class == Base) ? 1 : Class->ClassPrimeProduct % Base->ClassPrime == 0;
-    }
-};
-
-class ASGadStickyCam : public ASGadget {
-public:
-    BYTE Unknown28[0x358 - sizeof(ASGadget)];
-    FString TextMenu[3];
-    INT iCurrentSelectedMenu;
-    INT iNbSmokeChargeForCurrentSticky;
-    INT iCanUse[2];
-};
-
-class ASBasePawn {
-public:
-    BYTE Unknown00[0x604];
-    class AActor *UsedObject;
-    BYTE Unknown608[0xa90 - 0x608];
-    ASGadget *SelectedGadget;
-};
-
-class ASPlayerController {
-public:
-    BYTE Unknown00[0x774];
-    ASBasePawn *SBPawn;
-};
-
 static inline TCHAR *MenuText(FString &String)
 {
     return String.Num() ? static_cast<TCHAR *>(String.Data) : const_cast<TCHAR *>(L"");
 }
 
+// UObject::IsA
+inline UBOOL UObject::IsA(UClass *SomeBase) const
+{
+    if (!SomeBase || Class == SomeBase)
+        return 1;
+    return ((RuntimeClass *)Class)->ClassPrimeProduct % ((RuntimeClass *)SomeBase)->ClassPrime == 0;
+}
+
 void SpyHud::UpdateStickyCameraMenu()
 {
     ASGadget *Selected = Controller->SBPawn->SelectedGadget;
-    if (Selected->IsA(&class_object_ASGadStickyCam)) {
+    if (Selected->IsA((UClass *)&class_object_ASGadStickyCam)) {
         ASGadStickyCam *Gadget = static_cast<ASGadStickyCam *>(Selected);
         for (INT i = 0; i < 3; ++i) {
             static_cast<MgmText *>(StickyCamText(i)->Content)->SetText(

@@ -15,13 +15,6 @@ extern "C" double __cdecl fabs(double);
 
 #define PI (3.1415926535897932)
 
-// FVector::Size
-inline FLOAT FVector::Size() const
-{
-    const FLOAT SizeSquared = X * X + (Y * Y + Z * Z);
-    return (FLOAT)sqrt(SizeSquared);
-}
-
 // Sign
 static inline FLOAT Sign(FLOAT V)
 {
@@ -51,7 +44,7 @@ void MercHud::UpdateRadar()
                 AnyIconVisible = true;
             }
         } else if ((Player->bSpyBulletOn && Player->iTeamSpying == 1.0f) ||
-                   (Player->CarriedFlag && Player->Velocity.Size() > 170.0f)) {
+                   (Player->CarriedFlag && appSqrt((Player->Velocity.X * Player->Velocity.X) + (Player->Velocity.Y * Player->Velocity.Y) + (Player->Velocity.Z * Player->Velocity.Z)) > 170.0f)) {
             if (UpdateRadarIcon(Player->Location, Sine, Cosine, 1, EnemyCount)) {
                 ++EnemyCount;
                 AnyIconVisible = true;

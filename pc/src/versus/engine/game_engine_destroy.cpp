@@ -1,15 +1,13 @@
-// Work item 0342: Versus RVA 0x96b30-0x96eb5, UGameEngine methods.
-// UGameEngine is identified by the reflected vtable (slots 27 and 30) and by
-// the "VER" / "FLUSH" console commands of UGameEngine::Exec. The global at
-// retail 0x10ca77f0 is GCache (FMemCache): Flush() calls it with the
-// FMemCache::Flush(Id=0, Mask=~0, IgnoreLocked=0) arguments and Exec() asks
-// it to handle console commands. Members whose role is not evident are named
-// after their offset.
+// game_engine_destroy.cpp -- UGameEngine::ReleaseField34, UGameEngine::Destroy, UGameEngine::Flush
+// and more
 //
-// The object was compiled with link-time code generation, so callees in it
-// take custom conventions. Functions marked "stand-in" below are only there so
-// the linker picks the same conventions as retail; their addresses are bound
-// to the retail functions and their bodies are not part of the unit.
+// Scaffolding for the link, not part of the units.
+// UGameEngine methods. UGameEngine is identified by the reflected vtable (slots 27 and 30) and by
+// the "VER" / "FLUSH" console commands of UGameEngine::Exec. The global is GCache (FMemCache):
+// Flush() calls it with the FMemCache::Flush(Id=0, Mask=~0, IgnoreLocked=0) arguments and Exec()
+// asks it to handle console commands. Members whose role is not evident are named after their
+// offset.
+
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/memory_allocator.h"
@@ -18,16 +16,18 @@
 #include "../core/core_globals.h"
 #include "../classes/object_globals.h"
 #include "../core/mem_cache.h"
+#include "../core/mem_stack.h"
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../object/subsystem.h"
 #include "interactions.h"
 #include "../object/system_object.h"
+#include "../object/object_unmerged.h"
 #include "../sound/audio_subsystem.h"
 #include "../service/matchmaking_subsystem.h"
 #include "../object/subsystem_construct.h"
+#include "../core/qword.h"
 
-typedef unsigned __int64 QWORD;
 extern "C" void* memset(void* Dest, int Value, unsigned int Count);
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) unsigned int wcslen(const TCHAR* S);
@@ -48,12 +48,12 @@ inline void appFree(void* Original) { GMalloc->Free(Original); }
 inline void operator delete(void* Ptr) { appFree(Ptr); }
 
 extern DWORD GLogGate;                             // stand-in use only
-struct FUnnamedLogSettings { DWORD Field0; DWORD Flags; };
-struct FUnnamedLogOwner { unsigned char unk_0[0x930]; FUnnamedLogSettings* Settings; };
-extern FUnnamedLogOwner* GLogOwner;                // stand-in use only
-extern const TCHAR GUnnamedLogParam[];             // stand-in use only
+struct FLogSettings { DWORD Field0; DWORD Flags; };
+struct FLogOwner { unsigned char unk_0[0x930]; FLogSettings* Settings; };
+extern FLogOwner* GLogOwner;                // stand-in use only
+extern const TCHAR LogParam[];             // stand-in use only
 const TCHAR* appStrfind(const TCHAR* Str, const TCHAR* Find);
-// RVA 0x121c0 (Stream in EDI, Param in ESI): stand-in body.
+// ParseParam: stand-in body.
 __declspec(noinline) UBOOL ParseParam(const TCHAR* Stream, const TCHAR* Param)
 {
     const TCHAR* Start = Stream;
@@ -68,7 +68,7 @@ __declspec(noinline) UBOOL ParseParam(const TCHAR* Stream, const TCHAR* Param)
     return 0;
 }
 
-// RVA 0x125e0 (Stream in ESI, Match in EBX).
+// ParseCommand
 __declspec(noinline) UBOOL ParseCommand(const TCHAR** Stream, const TCHAR* Match)
 {
     while ((**Stream == ' ') || (**Stream == 9))
@@ -111,7 +111,7 @@ virtual void Flush(UBOOL AllowPrecache);       // 0x5c
     virtual void VirtualSlot27();
     virtual void VirtualSlot28();
     virtual UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar); // 0x74
-    DWORD Field28;                                 // 0x28
+    DWORD unk_28;                                 // 0x28
     UViewport** Viewports;                         // 0x2c (TArray data)
     INT ViewportsNum;
     INT ViewportsMax;
@@ -119,23 +119,24 @@ virtual void Flush(UBOOL AllowPrecache);       // 0x5c
     class UInteractionMaster* InteractionMaster;   // 0xa4
 };
 
-// Client+0xa4. RVA 0x10fa00 (this in ESI, arguments on the stack).
-UBOOL UnnamedKeyHandler(INT Key, INT Unicode);
-void UnnamedKeyNotify(class UInteractionMaster* Master);
+// Client+0xa4.
+UBOOL HandleKey(INT Key, INT Unicode);
+void NotifyKey(class UInteractionMaster* Master);
 
 // UInteractionMaster::MasterProcessKeyType (versus-vd-10fa00): a body for the link alone
 __declspec(noinline) UBOOL UInteractionMaster::MasterProcessKeyType(EInputKey Key, TCHAR Unicode)
 {
-    UnnamedKeyNotify(this);
-    UBOOL Result = UnnamedKeyHandler(Key, Unicode);
-    UnnamedKeyNotify(this);
+    NotifyKey(this);
+    UBOOL Result = HandleKey(Key, Unicode);
+    NotifyKey(this);
     return Result;
 }
 
 void FArray_Remove(void* Array, INT Index, INT Count, INT ElementSize);
-extern const TCHAR GUnnamedCommand[];              // stand-in use only
+extern const TCHAR StatCommand[];              // stand-in use only
 
-// FMemCache::CheckState: the recorded unit is versus-mem-cache-check-state. Its body is here for the link alone.
+// FMemCache::CheckState: the recorded unit is versus-mem-cache-check-state. Its body is here for
+// the link alone.
 __declspec(noinline) void FMemCache::CheckState()
 {
     FCacheItem *Item;
@@ -156,15 +157,12 @@ __declspec(noinline) void FMemCache::CheckState()
     }
 }
 
-// RVA 0x21ffd0, FMemCache::Flush(QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
-// link-time code generation passes `this` on the stack, written as __stdcall.
+// FMemCache::Flush(QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 // FAKEMATCH: the original is an ordinary member function; the link passes its
 // object on the stack, which __stdcall imitates here.
 void __stdcall FMemCache_Flush(FMemCache* This, QWORD Id, DWORD Mask, UBOOL IgnoreLocked);
 
-extern USystem* GSys;        // retail 0x10c946cc
-
-// TArray<UObject*> (RVA 0x10bd60: RemoveItem, this in EDI).
+// TArray<UObject*>.
 struct FObjectArray
 {
     UObject** Data;
@@ -179,44 +177,38 @@ struct FObjectArray
         return OriginalNum - ArrayNum;
     }
 };
-extern FObjectArray GUnnamedEngineList;            // retail 0x10cc9ea4
+extern FObjectArray GRootObjects;
 
-void UnnamedShutdown_33390();                      // RVA 0x133390
+void ExitURLDefaults();
 
-// Global at retail 0x10c8bbe0 (RVA 0x57780 cleans it up, this on the stack).
-struct FUnnamedGlobal_c8bbe0
+extern FMemStack GEngineMem;
+__declspec(noinline) void FMemStack::Exit()     // stand-in body
 {
-    DWORD Fields[6];
-    __declspec(noinline) void Cleanup()            // stand-in body
-    {
-        UnnamedShutdown_33390();
-        FArray_Remove(this, 0, 1, 4);
-    }
-};
-extern FUnnamedGlobal_c8bbe0 GUnnamedGlobal_c8bbe0;
+    ExitURLDefaults();
+    FArray_Remove(this, 0, 1, 4);
+}
 
-// Object at retail 0x10c8bbf8 (destructor RVA 0x1346b0 and Exec RVA
-// 0x134dc0, both with this on the stack).
-class UnnamedSingleton_c8bbf8
+// Object.
+class FStatGraph
 {
 public:
     DWORD Field0;
-    __declspec(noinline) ~UnnamedSingleton_c8bbf8() // stand-in body
+    __declspec(noinline) ~FStatGraph() // stand-in body
     {
-        UnnamedShutdown_33390();
+        ExitURLDefaults();
         FArray_Remove(this, 0, 0, 4);
     }
     __declspec(noinline) UBOOL Exec(const TCHAR* Cmd, FOutputDevice& Ar) // stand-in body
     {
-        if (ParseCommand(&Cmd, GUnnamedCommand))
+        if (ParseCommand(&Cmd, StatCommand))
         {
-            Ar.Log(GUnnamedCommand);
+            Ar.Log(StatCommand);
             return 1;
         }
         return 0;
     }
 };
-extern UnnamedSingleton_c8bbf8* GUnnamedSingleton_c8bbf8;
+extern FStatGraph* GStatGraph;
 
 class UGameEngine : public USubsystem, public FExec
 {
@@ -224,8 +216,8 @@ public:
     UObject*    Cylinder;                          // 0x2c
     UClient*    Client;                            // 0x30
     UAudioSubsystem* Audio;                        // 0x34
-    UObject*    Field38;                           // 0x38
-    DWORD       Field3C;                           // 0x3c
+    UObject*    unk_38;                           // 0x38
+    DWORD       unk_3c;                           // 0x3c
     UMatchmakingSubsystem* Matchmaking;                       // 0x40
     UObject*    Field44;                           // 0x44
 
@@ -243,7 +235,7 @@ public:
     void Serialize(FArchive& Ar);
 };
 
-// RVA 0x96b30
+// UGameEngine::ReleaseField34
 void UGameEngine::ReleaseField34()
 {
     if (Audio)
@@ -253,24 +245,24 @@ void UGameEngine::ReleaseField34()
     }
 }
 
-// RVA 0x96b50
+// UGameEngine::Destroy
 void UGameEngine::Destroy()
 {
-    GUnnamedEngineList.RemoveItem(this);
+    GRootObjects.RemoveItem(this);
     Audio = 0;
     Client = 0;
-    UnnamedShutdown_33390();
-    GUnnamedGlobal_c8bbe0.Cleanup();
+    ExitURLDefaults();
+    GEngineMem.Exit();
     GCache.Exit();
-    if (GUnnamedSingleton_c8bbf8)
+    if (GStatGraph)
     {
-        delete GUnnamedSingleton_c8bbf8;
-        GUnnamedSingleton_c8bbf8 = 0;
+        delete GStatGraph;
+        GStatGraph = 0;
     }
     UObject::Destroy();
 }
 
-// RVA 0x96bf0
+// UGameEngine::Flush
 void UGameEngine::Flush(UBOOL AllowPrecache)
 {
     FMemCache_Flush(&GCache, 0, ~0ul, 0);
@@ -278,16 +270,14 @@ void UGameEngine::Flush(UBOOL AllowPrecache)
         Client->Flush(AllowPrecache);
 }
 
-// RVA 0x96c50
+// UGameEngine::Serialize
 void UGameEngine::Serialize(FArchive& Ar)
 {
     UObject::Serialize(Ar);
-    Ar << Cylinder << Client << Audio << Field38 << Matchmaking << Field44;
+    Ar << Cylinder << Client << Audio << unk_38 << Matchmaking << Field44;
 }
 
-// RVA 0x96cb0 (near match: retail materialises Valid with a branch,
-// "mov ecx,1 / jne / xor ecx,ecx", where this compiles to setne; every
-// other instruction matches, shifted by those 4 bytes).
+// UGameEngine::Exec
 UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
 {
     if (GSys && GSys->Exec(Cmd, Ar))
@@ -304,7 +294,7 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
         return 1;
     if (Matchmaking && Matchmaking->Exec(Cmd, Ar))
         return 1;
-    if (GUnnamedSingleton_c8bbf8 && GUnnamedSingleton_c8bbf8->Exec(Cmd, Ar))
+    if (GStatGraph && GStatGraph->Exec(Cmd, Ar))
         return 1;
     if (ParseCommand(&Cmd, L"VER"))
     {
@@ -326,7 +316,7 @@ UBOOL UGameEngine::Exec(const TCHAR* Cmd, FOutputDevice& Ar)
     return 0;
 }
 
-// RVA 0x96e80
+// UGameEngine::Key
 UBOOL UGameEngine::Key(UViewport* Viewport, INT Key, INT Unicode)
 {
     if (!GIsRunning)
@@ -337,18 +327,16 @@ UBOOL UGameEngine::Key(UViewport* Viewport, INT Key, INT Unicode)
     return 0;
 }
 
-// Scaffolding for the link, not part of the unit: calls each function the
-// way retail does and makes the retail globals address-taken.
 void Escape(void*);
 inline void* operator new(unsigned int, void* Where) { return Where; }
 INT Driver_96cb0(UGameEngine* E, const TCHAR* Cmd, FOutputDevice* Ar, UViewport* V, INT K, INT U, void* Mem)
 {
     Escape(new (Mem) UGameEngine);                 // emits the vtable
     Escape(&GMalloc);
-    Escape(&GUnnamedEngineList);
-    Escape(&GUnnamedGlobal_c8bbe0);
+    Escape(&GRootObjects);
+    Escape(&GEngineMem);
     Escape(&GCache);
-    Escape(&GUnnamedSingleton_c8bbf8);
+    Escape(&GStatGraph);
     Escape(&GIsRunning);
     Escape(&GExec);
     Escape(&GSys);

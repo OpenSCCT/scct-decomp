@@ -1,5 +1,6 @@
 // system.cpp -- the USystem destructor
 #include "system_object.h"
+#include "object_unmerged.h"
 #include "../core/memory_operators.h"
 #include "object_destroy.h"
 #include "../core/app_memzero.h"
@@ -10,8 +11,6 @@
 #include "../core/windows_system_types.h"
 #include "../core/file_manager.h"
 #include "subsystem_construct.h"
-
-#define SYSTEM_OBJECT_COPIES
 
 typedef struct HINSTANCE__ *HINSTANCE;
 typedef struct HWND__ *HWND;
@@ -48,6 +47,8 @@ int __cdecl CompareStrings(const void *A, const void *B);
 enum { SW_SHOWNORMAL = 1 };
 
 inline void *operator new(unsigned int, void *Storage) { return Storage; }
+
+inline USystem::USystem() {}
 
 // USystem::~USystem
 USystem::~USystem()
@@ -132,5 +133,5 @@ UBOOL USystem::Exec(const TCHAR *Cmd, FOutputDevice &Ar)
 // 0x3e430: PlaceSystem
 void PlaceSystem(void *Storage)
 {
-    new(Storage) USystem;
+    ::new(Storage) USystem;
 }

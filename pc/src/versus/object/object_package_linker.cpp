@@ -1,17 +1,12 @@
 // object_package_linker.cpp -- finding or creating the linker of a package
 
 #include "object_loading.h"
+#include "system_object.h"
 
 extern "C" __declspec(dllimport) TCHAR *__cdecl wcscat(TCHAR *Dest, const TCHAR *Src);
 extern "C" __declspec(dllimport) int __cdecl _wtoi(const TCHAR *Text);
 
 enum { PKG_NoLinker = 0x00010000 };     // guess: a package that is never loaded from a file
-
-struct FPlatformInfo {
-    BYTE unk_0[0x68];
-    INT Platform;
-};
-extern FPlatformInfo *GPlatformInfo;
 
 UBOOL appFindPackageFile(const TCHAR *Name, const FGuid *Guid, TCHAR *Filename);
 const TCHAR *GetLocalizedPackageName(FName Package);
@@ -90,10 +85,10 @@ ULinkerLoad *UObject::GetPackageLinker(UObject *InOuter, const TCHAR *InFilename
             TCHAR Suffix[10];
             appStrcpy(Upper, Temp);
             appStrupr(Upper);
-            if (GPlatformInfo->Platform != 1
+            if (GSys->Platform != 1
                 && (appStrstr(Upper, L"PSX2\\") || appStrstr(Upper, L"PSX2/")))
                 appStrcpy(Suffix, L"[PSX2]");
-            else if (GPlatformInfo->Platform != 3 && GPlatformInfo->Platform != 2
+            else if (GSys->Platform != 3 && GSys->Platform != 2
                      && (appStrstr(Upper, L"XBOX\\") || appStrstr(Upper, L"XBOX/")))
                 appStrcpy(Suffix, L"[XBOX]");
             else
@@ -140,4 +135,25 @@ void Driver_GetPackageLinker(UObject *Outer, const TCHAR *Filename, UPackageMap 
 {
     Escape(UObject::GetPackageLinker(Outer, Filename, 0, Sandbox, Guid, Mismatch, Filename));
     Escape(&UObject::GetPackageLinker);
+}
+
+// Never a unit of its own: it gives the caller the constructor's link-time convention, the file
+// name in ecx and everything else on the stack.
+
+// The link reads the functions below as context. Other sources record them.
+
+void __stdcall LinkerBaseConstruct(ULinkerLoad *Linker, UObject *InOuter, const TCHAR *Name);
+void LinkerLoadTables(ULinkerLoad *Linker, INT Index, INT Count);
+
+// ULinkerLoad::ULinkerLoad
+// FAKEMATCH: the original is the constructor at 0x583f0, recorded from
+// object/linker_load_constructor.cpp. This stand-in only uses the arguments in the same order.
+ULinkerLoad::ULinkerLoad(UObject *InOuter, const TCHAR *InFilename, DWORD InLoadFlags)
+{
+    LinkerBaseConstruct(this, InOuter, InFilename);
+    INT *Table = (INT *)unk_90;
+    Table[0] = InLoadFlags;
+    for (INT i = 0; i < 16; i++)
+        for (INT j = 0; j < 4; j++)
+            LinkerLoadTables(this, Table[i] + j, InFilename[i]);
 }

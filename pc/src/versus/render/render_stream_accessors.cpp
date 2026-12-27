@@ -7,6 +7,9 @@
 #include "render_streams.h"
 #include "../math/core_math.h"
 #include "../particles/particle_records.h"
+#include "sprite_vertex_stream.h"
+#include "bsp_vertex_stream.h"
+#include "line_batcher.h"
 
 #pragma pack(push, 4)
 
@@ -19,7 +22,13 @@ struct FMeshStreamVertex {
 // The vertices of a vertex mesh (vtable 0x10c0bd48).
 class FMeshVertexStream : public FVertexStream {
 public:
-    virtual unsigned __int64 GetCacheId();
+    virtual INT GetStride();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
+    virtual QWORD GetCacheId();
     virtual INT GetRevision();
     virtual INT GetSize();
     virtual INT GetNumVertices();       // slot 9
@@ -31,13 +40,6 @@ public:
 };
 
 // A stream that owns its sprite vertices (vtable 0x10c0bcf0).
-class FSpriteVertexStream : public FVertexStream {
-public:
-    virtual unsigned __int64 GetCacheId();
-
-    TArray<FSpriteParticleVertex> Vertices;
-    unsigned __int64 CacheId;           // +0x10
-};
 
 // The corners of one sprite emitter's particles (vtable 0x10c0bd14).
 class FSpriteParticleVertexStream : public FSpriteVertexStream {
@@ -52,6 +54,9 @@ public:
 // Two triangles for each particle (vtable 0x10c0bd38).
 class FSpriteParticleIndexBuffer : public FIndexBuffer {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual void GetContents(void *Dest);
     virtual INT GetSize();
 
     INT NumParticles;
@@ -61,6 +66,15 @@ public:
 // A stream that owns its trail vertices (vtable 0x10c04908).
 class FTrailVertexStreamBase : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     TArray<FTrailVertex> Vertices;
     unsigned __int64 CacheId;
 };
@@ -78,6 +92,9 @@ public:
 // The indices of one trail emitter (vtable 0x10c04950).
 class FTrailIndexBuffer : public FIndexBuffer {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual void GetContents(void *Dest);
     virtual INT GetSize();
 
     class UTrailEmitter *Emitter;
@@ -92,6 +109,13 @@ struct FStaticMeshUV {
 // One set of texture coordinates of a static mesh (vtable 0x10c048bc).
 class FStaticMeshUVStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     virtual INT GetStride();
     virtual INT GetSize();
 
@@ -104,42 +128,23 @@ public:
 // The rain's drops (vtable 0x10c03d78).
 class FRainVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     virtual INT GetSize();
 
     TArray<FTrailVertex> Vertices;
     unsigned __int64 CacheId;
 };
 
-struct FModelVertex {
-    FVector Position;
-    FVector Normal;
-    FLOAT U, V;
-    FLOAT U2, V2;
-};
-
 // The vertices of a model (vtable 0x10c03b58).
-class FModelVertexStream : public FVertexStream {
-public:
-    virtual INT GetSize();
-
-    TArray<FModelVertex> Vertices;
-    unsigned __int64 CacheId;
-    INT Revision;
-};
-
-struct FLineVertex {
-    FVector Point;
-    DWORD Color;
-};
 
 // Lines collected for one draw call (vtable 0x10c03788).
-class FLineBatcher : public FVertexStream {
-public:
-    virtual INT GetSize();
-
-    TArray<FLineVertex> Vertices;
-    unsigned __int64 CacheId;
-};
 
 #pragma pack(pop)
 
@@ -209,10 +214,10 @@ INT FRainVertexStream::GetSize()
     return Vertices.Num() * sizeof(FTrailVertex);
 }
 
-// FModelVertexStream::GetSize
-INT FModelVertexStream::GetSize()
+// FBspVertexStream::GetSize
+INT FBspVertexStream::GetSize()
 {
-    return Vertices.Num() * sizeof(FModelVertex);
+    return Vertices.Num() * sizeof(FBspVertex);
 }
 
 // FLineBatcher::GetSize

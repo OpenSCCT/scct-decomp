@@ -7,26 +7,20 @@
 #include "../core/name.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
-
-typedef unsigned __int64 QWORD;
-
-// Pointers next to GMath (0x10ccacb8..0x10ccacc4) to the shared unit axes and
-// the zero vector.
-extern FVector *GMath_XAxisVector;
-extern FVector *GMath_YAxisVector;
-extern FVector *GMath_ZAxisVector;
-extern FVector *UnnamedRecord_927b0_DefaultVector;   // the zero vector
+#include "../core/qword.h"
+#include "actor.h"
+#include "../script/frame.h"
 
 // RVA 0x40d90 (another unit; defined so LTCG gives it the same convention).
 inline FCoords &FCoords::operator*=(const FRotator &Rot)
 {
     FLOAT S, C;
     GMath.SinCos(Rot.Yaw, &S, &C);
-    *this *= FCoords(*UnnamedRecord_927b0_DefaultVector, FVector(C, S, 0.f), FVector(-S, C, 0.f), *GMath_ZAxisVector);
+    *this *= FCoords(GMath_Zero, FVector(C, S, 0.f), FVector(-S, C, 0.f), GMath_UnitZ);
     GMath.SinCos(Rot.Pitch, &S, &C);
-    *this *= FCoords(*UnnamedRecord_927b0_DefaultVector, FVector(C, 0.f, S), *GMath_YAxisVector, FVector(-S, 0.f, C));
+    *this *= FCoords(GMath_Zero, FVector(C, 0.f, S), GMath_UnitY, FVector(-S, 0.f, C));
     GMath.SinCos(Rot.Roll, &S, &C);
-    *this *= FCoords(*UnnamedRecord_927b0_DefaultVector, *GMath_XAxisVector, FVector(0.f, C, -S), FVector(0.f, S, C));
+    *this *= FCoords(GMath_Zero, GMath_UnitX, FVector(0.f, C, -S), FVector(0.f, S, C));
     return *this;
 }
 
@@ -41,11 +35,6 @@ inline FCoords FCoords::operator*(const FRotator &Rot) const { return FCoords(*t
 
 class UFunction;
 #pragma pack(push, 4)
-struct FStateFrame
-{
-    unsigned char unk_0[0x1c];
-    QWORD ProbeMask;        // 0x1c
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -56,20 +45,6 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
         || (StateFrame->ProbeMask & ((QWORD)1 << (ProbeName.GetIndex() - NAME_ProbeFirst)));
 }
 #pragma pack(pop)
-class AActor : public UObject
-{
-public:
-    BYTE unk_28[0x80 - 0x28];
-    FVector Location;          // 0x80
-    unsigned char unk_8c[0x54];
-    FRotator Rotation;         // 0xe0
-    unsigned char unk_ec[0x18];
-    AActor *Owner;             // 0x104
-
-    virtual FCoords ToLocal() const;   // vtable slot 40
-    virtual FCoords ToWorld() const;   // vtable slot 41
-    UBOOL IsOwnedBy(const AActor *TestOwner) const;
-};
 
 // RVA 0x92710 (vtable slot 40)
 FCoords AActor::ToLocal() const
@@ -114,8 +89,8 @@ UnnamedRecord_927b0::UnnamedRecord_927b0(DWORD InValue, DWORD InKey)
 {
     Key = InKey;
     Field04 = 0;
-    VectorA = *UnnamedRecord_927b0_DefaultVector;
-    VectorB = *UnnamedRecord_927b0_DefaultVector;
+    VectorA = GMath_Zero;
+    VectorB = GMath_Zero;
     Field20 = 0;
     Value = InValue;
     Field28 = -1;
@@ -175,7 +150,7 @@ inline void *operator new(unsigned int, void *Where) { return Where; }
 void Escape(void *);
 void Driver_927b0(void *Mem, DWORD A, DWORD B)
 {
-    Escape(&UnnamedRecord_927b0_DefaultVector);
+    Escape(&GMath_Zero);
     new (Mem) UnnamedRecord_927b0(A, B);
     Escape(Mem);
     new ((char *)Mem + 0x40) UnnamedRecord_927b0(B, A);
@@ -184,10 +159,26 @@ void Driver_927b0(void *Mem, DWORD A, DWORD B)
     Escape(Mem);
     new ((char *)Mem + 0xc0) UnnamedRecord_927b0(3, A);
 }
+#pragma inline_depth(0)
+void Keep_ToWorld(const AActor *Object)
+{
+    Object->AActor::ToWorld();
+}
+#pragma inline_depth()
+
+#pragma inline_depth(0)
+void Keep_ToLocal(const AActor *Object)
+{
+    Object->AActor::ToLocal();
+}
+#pragma inline_depth()
+
 void Driver_92710(const AActor *A, FCoords *Out)
 {
     Escape(&GMath);
-    Escape(new (Out) AActor);
+    Escape((void *)&Keep_ToLocal);
+    Escape((void *)&Keep_ToWorld);
+    Escape((AActor *)Out);
     Out[0] = A->AActor::ToLocal();
     Escape(Out);
     Out[1] = A->AActor::ToLocal();
@@ -195,7 +186,9 @@ void Driver_92710(const AActor *A, FCoords *Out)
 void Driver_92750(const AActor *A, FCoords *Out)
 {
     Escape(&GMath);
-    Escape(new (Out) AActor);
+    Escape((void *)&Keep_ToLocal);
+    Escape((void *)&Keep_ToWorld);
+    Escape((AActor *)Out);
     Out[0] = A->AActor::ToWorld();
     Escape(Out);
     Out[1] = A->AActor::ToWorld();

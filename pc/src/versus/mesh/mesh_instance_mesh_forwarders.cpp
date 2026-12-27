@@ -3,10 +3,9 @@
 #include "../object/object_unmerged.h"
 #include "../math/core_math.h"
 #include "../level/primitive.h"
+#include "../math/identity_matrix.h"
 
 class AActor;
-
-extern FMatrix GIdentityMatrix;
 
 class UMeshInstance : public UObject {
 public:

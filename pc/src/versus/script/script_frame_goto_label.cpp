@@ -16,8 +16,7 @@
 #include "../object/field.h"
 #include "../core/containers.h"
 #include "../object/goto_state.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
 
 #define NULL 0
 #pragma pack(push, 4)
@@ -27,6 +26,8 @@ enum EStateFlags { STATE_Auto = 0x00000002 };
 
 #include "../core/name_table.h"
 #include "../core/output_device.h"
+#include "frame.h"
+#include "../object/uclass.h"
 
 // UObject::eventEndState
 inline void UObject::eventEndState() { ProcessEvent(FindFunctionChecked(NAME_EndState), NULL); }
@@ -34,77 +35,12 @@ inline void UObject::eventEndState() { ProcessEvent(FindFunctionChecked(NAME_End
 // UObject::eventBeginState
 inline void UObject::eventBeginState() { ProcessEvent(FindFunctionChecked(NAME_BeginState), NULL); }
 
-class UStruct;
-class UState;
-class UClass;
 class UFunction;
-
-struct FFrame : public FOutputDevice
-{
-    UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-};
-
-struct FStateFrame : public FFrame
-{
-    FFrame *CurrentFrame;
-    UState *StateNode;
-    QWORD ProbeMask;
-    INT LatentAction;
-};
 
 struct FLabelEntry
 {
     FName Name;
     INT iCode;
-};
-
-class UStruct : public UField
-{
-public:
-    UField *Children;
-    INT PropertiesSize;
-    FName FriendlyName;
-    TArray<BYTE> Script;
-    BYTE StructPad[0x68 - 0x48];
-
-    // UObject and UStruct virtuals not used here (slots 5-26).
-    virtual UStruct *GetInheritanceSuper(); // slot 27
-};
-
-struct FFieldHashEntry
-{
-    UField *Field;
-    INT iNext;
-};
-
-// Name hash of the fields a state declares.
-class FFieldMap
-{
-public:
-    INT HashCount;
-    FFieldHashEntry *Hash;
-    inline UField *FindRef(FName Key);
-};
-
-class UState : public UStruct
-{
-public:
-    QWORD ProbeMask;
-    QWORD IgnoreMask;
-    DWORD StateFlags;
-    _WORD LabelTableOffset;
-    FFieldMap FuncMap;
-    UState *GetSuperState() { return (UState *)SuperField; }
-    UField *FindField(FFieldMap *Map, FName Name);
-};
-
-class UClass : public UState
-{
-public:
-    DWORD ClassCastFlags;
 };
 
 template <class T, DWORD ClassFlag>
@@ -114,7 +50,7 @@ void TFieldIterator<T, ClassFlag>::IterateToNext()
     {
         while (Field)
         {
-            if (Field->GetClass()->ClassCastFlags & ClassFlag)
+            if (Field->GetClass()->ClassFlags & ClassFlag)
                 return;
             Field = Field->Next;
         }
@@ -124,45 +60,32 @@ void TFieldIterator<T, ClassFlag>::IterateToNext()
     }
 }
 
-inline UField *FFieldMap::FindRef(FName Key)
+// FindFieldInHash, 0x158d0: looks a field up by name in a state's table, then in those of the states it extends.
+UObject *__stdcall FindFieldInHash(UState *Struct, FFieldHash *Hash, FName InName)
 {
-    if (HashCount)
-    {
-        FFieldHashEntry *Entry = &Hash[Key.Index & (HashCount - 1)];
-        for (UField *Field = Entry->Field; Field; Field = Entry->Field)
-        {
-            if (Field->Name == Key)
-                return Field;
-            if (!Entry->iNext)
-                break;
-            Entry = &Hash[Entry->iNext];
+    for (;;) {
+        if (Hash->HashCount) {
+            FFieldHashEntry *Entry = &Hash->Entries[(Hash->HashCount - 1) & InName.GetIndex()];
+            for (UObject *Field = Entry->Field; Field; Field = Entry->Field) {
+                if (Field->Name == InName)
+                    return Field;
+                if (!Entry->Next)
+                    break;
+                Entry = &Hash->Entries[Entry->Next];
+            }
         }
-    }
-    return NULL;
-}
-
-// Looks Name up in Map (this state's FuncMap), then in the maps of the
-// super states.
-UField *UState::FindField(FFieldMap *Map, FName Name)
-{
-    UState *State = this;
-    for (;;)
-    {
-        UField *Found = Map->FindRef(Name);
-        if (Found)
-            return Found;
-        UState *Super = State->GetSuperState();
+        UState *Super = Struct->GetSuperState();
         if (!Super)
-            return NULL;
-        State = Super;
-        Map = &Super->FuncMap;
+            return 0;
+        Struct = Super;
+        Hash = &Struct->FieldHash;
     }
 }
 
 inline UState *UObject::FindState(FName InName)
 {
-    UField *Found = GetClass()->FindField(&GetClass()->FuncMap, InName);
-    if (Found && (Found->GetClass()->ClassCastFlags & CLASS_IsAUState))
+    UObject *Found = FindFieldInHash(GetClass(), &GetClass()->FieldHash, InName);
+    if (Found && (Found->GetClass()->ClassFlags & CLASS_IsAUState))
         return (UState *)Found;
     return NULL;
 }

@@ -8,31 +8,17 @@
 #include "../object/object.h"
 #include "../core/containers.h"
 #include "../core/array_remove.h"
-
-typedef unsigned __int64 QWORD;
+#include "../core/qword.h"
+#include "../actor/info.h"
+#include "../actor/controller.h"
+#include "../engine/player.h"
+#include "../script/frame.h"
 
 struct FGuid;
 
 class UCanvas;
 class UClass;
 class UFunction;
-
-struct FStateFrame {
-    BYTE unk_00[0x1c];
-    QWORD ProbeMask;
-};
-
-class ALevelInfo : public UObject {
-public:
-    BYTE unk_28[0x384];
-    FLOAT TimeDilation;
-};
-
-class APlayerController : public UObject {
-public:
-    BYTE unk_28[0x178];
-    ALevelInfo *Level;
-};
 
 class UViewport : public UObject {
 public:
@@ -52,58 +38,7 @@ public:
 };
 
 #include "controller_types.h"
-
-class UInteractionMaster : public UInteractions {
-public:
-    virtual ~UInteractionMaster();
-
-    UClient *Client;
-};
-
-class UGUI : public UObject {
-public:
-    virtual ~UGUI();
-
-    BYTE Controller[0x04];
-};
-
-class UGUIComponent : public UGUI {
-public:
-    virtual ~UGUIComponent();
-    virtual UBOOL Draw(UCanvas *Canvas);
-
-    BYTE unk_2c[0x98];
-    INT TimerIndex;
-    UBOOL bTimerRepeat:1;
-    FLOAT TimerCountdown;
-    FLOAT TimerInterval;
-    BYTE unk_d4[0xbc];
-
-    void eventTimer()
-    {
-        if (!StateFrame || (StateFrame->ProbeMask & ((QWORD)1 << 8)))
-            ProcessEvent(FindFunctionChecked(FName(NAME_Timer)), 0);
-    }
-};
-
-class UGUIMultiComponent : public UGUIComponent {
-public:
-    virtual ~UGUIMultiComponent();
-
-    BYTE unk_190[0x10];
-};
-
-class UGUIPage : public UGUIMultiComponent {
-public:
-    virtual ~UGUIPage();
-
-    BYTE unk_1a0[0x58];
-    UGUIPage *ParentPage;
-    TArray<UGUIComponent *> Timers;
-
-    void UpdateTimers(FLOAT DeltaTime);
-    void eventOnTick(FLOAT DeltaTime);
-};
+#include "gui_core.h"
 
 /* Originally a static local/file BYTE initialized to IST_Hold (2). */
 
@@ -168,8 +103,8 @@ void UGUIController::NativePreRender(UCanvas *Canvas)
 
     if (ActivePage) {
         if (ActivePage->ParentPage)
-            ActivePage->ParentPage->Draw(Canvas);
-        ActivePage->Draw(Canvas);
+            ActivePage->ParentPage->PreDraw(Canvas);
+        ActivePage->PreDraw(Canvas);
     }
 }
 

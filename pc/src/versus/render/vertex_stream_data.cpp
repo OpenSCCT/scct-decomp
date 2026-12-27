@@ -7,6 +7,7 @@
 #include "render_streams.h"
 #include "../core/stream_vertex.h"
 #include "../particles/particle_records.h"
+#include "sprite_vertex_stream.h"
 
 void appMemcpy(void *Dest, const void *Src, INT Count);    // 0x40a0
 
@@ -19,6 +20,13 @@ enum { FVF_Position = 0, FVF_Diffuse = 2, FVF_TexCoord0 = 4, FVF_TexCoord1 = 5 }
 // The vertices of a vertex mesh. A caller may limit how many are sent.
 class FMeshVertexStream : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
     virtual void GetStreamData(void *Dest);
     virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     virtual INT GetNumVertices();
@@ -31,15 +39,6 @@ public:
     UBOOL bLimited;                     // +0x20
     INT unk_24;
     INT VertexLimit;                    // +0x28
-};
-
-class FSpriteVertexStream : public FVertexStream {
-public:
-    virtual INT GetComponents(FVertexComponent *Components);
-    virtual void GetStreamData(void *Dest);
-
-    TArray<FSpriteParticleVertex> Vertices;
-    unsigned __int64 CacheId;
 };
 
 class USpriteEmitter {
@@ -91,6 +90,9 @@ public:
 
 class FSpriteParticleIndexBuffer : public FIndexBuffer {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetSize();
     virtual void GetContents(void *Dest);
 
     INT NumParticles;

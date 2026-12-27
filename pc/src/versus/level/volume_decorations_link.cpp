@@ -7,6 +7,7 @@
 #include "volume_decorations.h"
 #include "../math/core_math.h"
 #include "../math/down_vector.h"
+#include "../actor/draw_type.h"
 
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl atan2(double, double);
@@ -48,7 +49,6 @@ __declspec(noinline) void AActor::SetDrawScale(FLOAT NewScale)
 
 
 enum { WORLD_MAX = 524288 };
-enum { DT_StaticMesh = 8 };
 enum { TRACE_World = 0x86 };
 
 class UMaterial;

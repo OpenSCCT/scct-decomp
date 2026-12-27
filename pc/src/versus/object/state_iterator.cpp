@@ -1,11 +1,6 @@
 // state_iterator.cpp -- the step of the iterator over a structure's states
 #include "property_classes.h"
-
-class UState : public UStruct {
-public:
-    static UClass PrivateStaticClass;
-    static UClass *StaticClass() { return &PrivateStaticClass; }
-};
+#include "state.h"
 
 // TFieldIterator<UState>::IterateToNext: moves on to the next state of the structure, or of the
 // ones it inherits from. noinline stands for the callers this link does not have.

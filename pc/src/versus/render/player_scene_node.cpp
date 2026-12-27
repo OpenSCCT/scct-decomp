@@ -1,5 +1,6 @@
 // player_scene_node.cpp -- the viewport pass of the player's scene node
 #include "../engine/stats_render_context.h"
+#include "../math/core_math_functions.h"
 #include "scene_level_types.h"
 #include "../canvas/canvas_constants.h"
 #include "../engine/viewport_types.h"
@@ -19,8 +20,6 @@
 #include "../core/core_globals.h"
 #include "../engine/engine_globals.h"
 #include "render_proxy_materials.h"
-extern const FVector &GMath_One;
-extern const FVector &GMath_Zero;
 void UpdateVertexPools(UViewport *Viewport);
 
 // Static pointers of Render in the original. They are named here because the build binds public
@@ -73,12 +72,12 @@ void FPlayerSceneNode::Render(FRenderInterface *RI, UBOOL Clear)
     UClient *Client = static_cast<UClient *>(Viewport->Outer);
     bool bFlash = Client->ScreenFlashes != 0;
     FVector One, Zero;
-    One.X = GMath_One.X;
-    One.Y = GMath_One.Y;
-    One.Z = GMath_One.Z;
-    Zero.X = GMath_Zero.X;
-    Zero.Y = GMath_Zero.Y;
-    Zero.Z = GMath_Zero.Z;
+    One.X = GMath_One.Vector->X;
+    One.Y = GMath_One.Vector->Y;
+    One.Z = GMath_One.Vector->Z;
+    Zero.X = GMath_Zero.Vector->X;
+    Zero.Y = GMath_Zero.Vector->Y;
+    Zero.Z = GMath_Zero.Vector->Z;
     FPlane FlashScale(bFlash ? Viewport->Actor->FlashScale : One, 0.f);
     FPlane FlashFog(bFlash ? Viewport->Actor->FlashFog : Zero, 0.f);
     FlashScale.X = Clamp(FlashScale.X, 0.f, 1.f);

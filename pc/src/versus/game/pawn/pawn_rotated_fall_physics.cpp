@@ -1,5 +1,6 @@
 // pawn_rotated_fall_physics.cpp -- falling of a pawn whose animation moves its root
 #include "pawn_fall_layout.h"
+#include "../../object/uclass_defaults.h"
 
 inline UBOOL UObject::IsA(UClass *SomeBase) const
 {
@@ -44,7 +45,7 @@ void ASBasePawn::physFallingRotated(FLOAT DeltaTime, INT Iterations, FRotator De
                 if ((Fallen < Fell_MinHeightForDmg
                      || Health > (Fallen - Fell_MinHeightForDmg)
                                      / (Fell_MaxHeightForDmg - Fell_MinHeightForDmg)
-                                     * ((ASBasePawn *)GetClass()->ClassDefaultObject)->Health)
+                                     * ((ASBasePawn *)GetClass()->GetDefaultObject())->Health)
                     && (Location - Other->Location).Size() < CollisionHeight * 2.1
                     && ((Other->Location - Location) | Rotation.Vector()) > 0.7) {
                     FLOAT Above = Location.Z - Other->Location.Z;

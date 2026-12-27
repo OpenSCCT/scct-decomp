@@ -5,12 +5,8 @@
 #include "../math/core_math.h"
 #include "../object/cache_ids.h"
 #include "static_mesh_records.h"
+#include "../actor/actor.h"
 
-enum ECacheIDBase { CID_RenderData = 0xe1 };
-inline unsigned __int64 MakeCacheID(ECacheIDBase Base)
-{
-    return GCacheIdCounter++ * 256 + Base;
-}
 
 #pragma pack(push, 4)
 
@@ -18,12 +14,6 @@ class UStaticMesh {
 public:
     BYTE unk_00[0x50];
     TArray<FStaticMeshSection> Sections;
-};
-
-class AActor {
-public:
-    BYTE unk_00[0x100];
-    UStaticMesh *StaticMesh;
 };
 
 struct FStaticMeshBatch;
@@ -39,7 +29,7 @@ public:
 
     FStaticMeshBatchVertexStream(UMaterial *InMaterial);
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT   GetRevision();
     virtual INT   GetStride();
     virtual INT   GetSize();
@@ -58,11 +48,11 @@ public:
 
     FStaticMeshBatchIndexBuffer()
     {
-        CacheId = MakeCacheID(CID_RenderData);
+        CacheId = MakeCacheID(CID_RenderVertices);
         Size = 0;
     }
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT   GetRevision();
     virtual INT   GetSize();
     virtual void  GetContents(void *Data);
@@ -94,7 +84,7 @@ public:
         INT InNumElements,
         FVector InSortDirection);
 
-    virtual unsigned __int64 GetCacheId();
+    virtual QWORD GetCacheId();
     virtual INT   GetRevision();
     virtual INT   GetSize();
     virtual void  GetContents(void *Data);
@@ -105,7 +95,7 @@ public:
 // FStaticMeshBatchVertexStream::FStaticMeshBatchVertexStream (RVA 0x14aba0, callee of 0x14b1f0)
 FStaticMeshBatchVertexStream::FStaticMeshBatchVertexStream(UMaterial *InMaterial)
 {
-    CacheId = MakeCacheID(CID_RenderData);
+    CacheId = MakeCacheID(CID_RenderVertices);
     Size = 0;
     BYTE RequiredUVs = InMaterial->RequiredUVStreams();
     BYTE Mask = 0xff;

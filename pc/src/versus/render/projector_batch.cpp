@@ -31,7 +31,6 @@ inline INT FRenderInterface::SetDynamicStream(INT Index, FVertexStream *Stream)
     return TransformTarget->SetDynamicStream(this, Index, Stream);
 }
 
-extern FVector *GZeroVector;
 // The Engine registrar initializes its class metadata later.
 UClass UProjectorMaterial::PrivateStaticClass(0);
 
@@ -95,7 +94,7 @@ void FProjectorRenderBatch::Render(FLevelSceneNode *SceneNode, FRenderInterface 
     Material->bTwoSided = bTwoSided;
 
     RI->PushState();
-    RI->EnableLighting(0, 1, 0, 0, FSphere(*GZeroVector, 0.0f));
+    RI->EnableLighting(0, 1, 0, 0, FSphere(GMath_Zero, 0.0f));
     RI->SetMaterial(Material, 0);
     RI->SetZBias(1);
 

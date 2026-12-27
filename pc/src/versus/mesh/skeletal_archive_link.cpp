@@ -75,9 +75,9 @@ __declspec(noinline) FArchive &operator<<(FArchive &Ar, MeshAnimChannel &Channel
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FSphere &Sphere)
 {
     if (Ar.Ver() <= 61)
-        return Ar << Sphere.Center;
+        return Ar << (FVector &)Sphere;
     else
-        return Ar << Sphere.Center << Sphere.Radius;
+        return Ar << (FVector &)Sphere << Sphere.W;
 }
 
 __declspec(noinline) FArchive &operator<<(FArchive &Ar, FBox &Bound)

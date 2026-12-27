@@ -1,9 +1,9 @@
-// Versus RVA 0xab7c0: UPolys::UPolys() (vtable 0x10c07700).
-// UPolys is a UObject (0x28 bytes) holding TTransArray<FPoly> Element at 0x28:
-// the TArray (Data, ArrayNum, ArrayMax) and the transaction Owner at 0x34,
-// which UPolys sets to itself. Its deleting destructor (0xab800) and member
-// destructor (0xab830) follow it in retail. LTCG gives it the this-on-the-stack
-// convention, as its InternalConstructor calls it.
+// polys_constructor.cpp -- UPolys::UPolys
+//
+// UPolys::UPolys(). UPolys is a UObject (0x28 bytes) holding TTransArray<FPoly> Element at 0x28:
+// the TArray (Data, ArrayNum, ArrayMax) and the transaction Owner at 0x34, which UPolys sets to
+// itself. Its deleting destructor and member destructor follow it in retail.
+
 #include "../math/core_math.h"
 #include "poly.h"
 #include "../object/object.h"
@@ -36,5 +36,5 @@ UPolys::UPolys()
 {
 }
 
-// Scaffolding for the link, not part of the unit.
+// Scaffolding for the link, not part of the units.
 void Driver_ab7c0(void *X) { UPolys::InternalConstructor(X); }

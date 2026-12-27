@@ -1,6 +1,7 @@
 // actor_channel_fade.cpp -- fading out a range of an actor's animation channels
 #include "../build.h"
 #include "../object/native_class_init.h"
+#include "../mesh/mesh_anim_channel.h"
 
 template<class T> T *Cast(UObject *Object)
 {
@@ -13,17 +14,6 @@ template<class T> T *Cast(UObject *Object)
 }
 
 inline FLOAT Abs(FLOAT A) { return A >= 0.f ? A : -A; }
-
-// The state of one animation channel. Members the code here does not touch are unknown.
-struct FMeshAnimChannel {
-    BYTE unk_0[0xc];
-    FLOAT AnimRate;
-    BYTE unk_10[0x10];
-    FLOAT unk_20;
-    BYTE unk_24[0x2c];
-    FLOAT BlendAlpha;
-    BYTE unk_54[0x3c];
-};
 
 template<class T> class TChannelArray {
 public:
@@ -116,7 +106,7 @@ void AActor::UnkFunc_109b04d0(INT First, INT Last, FLOAT Step)
         for (INT j = First; j < Last; j++) {
             if (Instance->IsValidChannel(j)) {
                 FMeshAnimChannel &Channel = Instance->Channels(j);
-                Channel.AnimRate = Channel.unk_20 * 0.f;
+                Channel.AnimRate = Channel.OrigRate * 0.f;
             }
             Instance->VirtualSlot62(j, 0, 0);
         }

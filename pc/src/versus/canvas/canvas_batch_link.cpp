@@ -3,6 +3,7 @@
 // Never a unit of its own. The bodies are those of the recorded functions.
 #include "canvas_batch.h"
 #include "../object/cache_ids.h"
+#include "../materials/base_texture.h"
 
 // 0x1129b0
 __declspec(noinline) FSolidColorTexture::FSolidColorTexture(FColor InColor)
@@ -19,7 +20,7 @@ __declspec(noinline) void FCanvasUtil::Flush()
         RI->EnableFog(0, 0, 0, FColor(0, 0, 0));
         RI->SetTransform(0, GIdentityMatrix);
         RI->SetTransform(1, GIdentityMatrix);
-        RI->SetTransform(2, CanvasToScreen);
+        RI->SetTransform(2, ScreenToClip);
         INT FirstVertex = RI->SetDynamicStream(0, this);
         RI->SetAmbientLight(0, 1, 0, 0, FPlane(GMath_Zero, 0.0f));
         RI->SetMaterial(Material, 0);
@@ -33,24 +34,6 @@ __declspec(noinline) void FCanvasUtil::Flush()
 }
 
 BYTE appCeilLogTwo(DWORD Value);
-
-class FBaseTexture {
-public:
-    virtual QWORD GetCacheId();
-    virtual INT GetRevision();
-    virtual void VirtualSlot2();
-    virtual void VirtualSlot3();
-    virtual void VirtualSlot4();
-    virtual void VirtualSlot5();
-    virtual void VirtualSlot6();
-    virtual INT GetWidth();
-    virtual INT GetHeight();
-    virtual void VirtualSlot9();
-    virtual void VirtualSlot10();
-    virtual BYTE GetFormat();
-    virtual BYTE GetUClamp();
-    virtual BYTE GetVClamp();
-};
 
 // The fields of UProxyBitmapMaterial that SetTexture fills in, from 0x4c on.
 struct FProxyBitmapFields {

@@ -9,6 +9,7 @@
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
 #include "../core/array_remove.h"
+#include "../actor/actor.h"
 
 #define FORCEINLINE __forceinline
 
@@ -55,24 +56,7 @@ __forceinline FMatrix::FMatrix(const FVector &Location, const FRotator &Rotation
     M[3][2] = LZ - ((TX * SP - TY * SRCP) + TZ * CRCP);
 }
 
-// Only the fields used here; offsets from the retail code.
-class AActor
-{
-public:
-    unsigned char unk_0[0x80];
-    FVector Location;           // 0x80
-    unsigned char unk_8c[0xb0 - 0x8c];
-    FVector DrawScale3D;        // 0xb0
-    FVector PrePivot;           // 0xbc
-    unsigned char unk_c8[0xe0 - 0xc8];
-    FRotator Rotation;          // 0xe0
-    unsigned char unk_ec[0x23c - 0xec];
-    FLOAT DrawScale;            // 0x23c
-
-    FMatrix LocalToWorld();
-};
-
-FMatrix AActor::LocalToWorld()
+FMatrix AActor::LocalToWorld() const
 {
     return FMatrix(Location, Rotation, DrawScale3D, DrawScale, PrePivot);
 }

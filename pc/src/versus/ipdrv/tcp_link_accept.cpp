@@ -6,6 +6,7 @@
 #include "../core/windows_sockets.h"
 #include "../math/core_math.h"
 #include "../object/object.h"
+#include "../object/uclass.h"
 
 typedef unsigned short WORD;
 typedef unsigned int SOCKET;
@@ -14,24 +15,12 @@ enum { INVALID_SOCKET = 0xffffffff, SOCKET_ERROR = -1 };
 
 struct sockaddr;
 
-class UStruct;
-class UClass;
 class APawn;
 class ATcpLink;
 
-class UStruct : public UObject {
-public:
-    UStruct *SuperField;            // +0x28
-
-    UBOOL IsChildOf(const UStruct *SomeBase) const;
-};
-
-class UClass : public UStruct {
-};
-
 inline UBOOL UObject::IsA(UClass *Base) const
 {
-    for (const UStruct *Type = Class; Type; Type = Type->SuperField)
+    for (const UStruct *Type = Class; Type; Type = Type->GetSuperStruct())
         if (Type == Base)
             return 1;
     return 0;

@@ -9,6 +9,8 @@
 #include "../lib/crt/kept_text.h"
 #include "field.h"
 #include "../core/containers.h"
+#include "struct.h"
+#include "property_types.h"
 
 #define PPF_Delimited 2
 #define CPF_Native    0x00001000
@@ -26,54 +28,6 @@ const TCHAR* ReadToken( const TCHAR* Buffer, TCHAR* String, INT MaxLen, UBOOL Do
 // Retail VC7.0 keeps these literals in writable .data.
 extern const TCHAR Text_FStringAssign[];  // L"FString::="
 extern const TCHAR Text_FArray[];         // L"FArray"
-
-class UStruct
-{
-public:
-	virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-	virtual void ProcessEvent(); virtual void ProcessDelegate(); virtual void ProcessState(); virtual void ProcessRemoteFunction();
-	virtual void PostLoad(); virtual void Destroy(); virtual void Serialize(); virtual void v11();
-	virtual void GotoState(); virtual void GotoLabel(); virtual void InitExecution(); virtual void ShutdownAfterError();
-	virtual void PostEditChange(); virtual void v17(); virtual void ScriptConsoleExec(); virtual void Register();
-	virtual void LanguageChange(); virtual void v21(); virtual void AddCppProperty(); virtual void v23();
-	virtual void Bind(); virtual void v25();
-	virtual INT GetPropertiesSize();           // 0x68
-};
-
-class UProperty : public UField
-{
-public:
-	SWORD ArrayDim;       // +0x30
-	SWORD ElementSize;    // +0x32
-	DWORD PropertyFlags;  // +0x34
-	INT Category;         // +0x38
-	INT Offset;           // +0x3c
-	INT unk_40[6];
-
-	virtual void PostLoad();   
-	   virtual void Register();
-	virtual void Bind();  
-	virtual void DestroyValue( void* Dest ) const;          // 0x6c
-	virtual INT Link( FArchive& Ar, UProperty* Prev );      // 0x70
-};
-
-class UStrProperty : public UProperty
-{
-public:
-	UBOOL Identical( const void* A, const void* B ) const;
-	void ExportTextItem( TCHAR* ValueStr, BYTE* PropertyValue, BYTE* DefaultValue, INT PortFlags ) const;
-	const TCHAR* ImportText( const TCHAR* Buffer, BYTE* Data, INT PortFlags ) const;
-	void DestroyValue( void* Dest ) const;
-};
-
-class UFixedArrayProperty : public UProperty
-{
-public:
-	UProperty* Inner;   // +0x58
-	INT Count;          // +0x5c
-	void DestroyValue( void* Dest ) const;
-	INT Link( FArchive& Ar, UProperty* Prev );
-};
 
 UBOOL UStrProperty::Identical( const void* A, const void* B ) const
 {
@@ -105,16 +59,16 @@ const TCHAR* UStrProperty::ImportText( const TCHAR* Buffer, BYTE* Data, INT Port
 	return Buffer;
 }
 
-void UStrProperty::DestroyValue( void* Dest ) const
+void UStrProperty::DestroyValue( void* Dest )
 {
 	for( INT i=0; i<ArrayDim; i++ )
 		((FString*)((BYTE*)Dest + i*ElementSize))->~FString();
 }
 
-void UFixedArrayProperty::DestroyValue( void* Dest ) const
+void UFixedArrayProperty::CleanupDestroyed( BYTE* Dest )
 {
 	for( INT i=0; i<Count; i++ )
-		Inner->DestroyValue( (BYTE*)Dest + i*ElementSize*ArrayDim );
+		Inner->CleanupDestroyed( (BYTE*)Dest + i*ElementSize*ArrayDim );
 }
 
 INT UFixedArrayProperty::Link( FArchive& Ar, UProperty* Prev )

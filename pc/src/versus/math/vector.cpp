@@ -1,12 +1,8 @@
 // vector.cpp -- FVector: products, lengths and axes
 //
-// The kept copies of the FVector arithmetic members (UE2 UnMath.h).
-//
-// The bodies are the inline ones of math/core_math.h. The link chose the registers to
+// The copies of the inline members of math/core_math.h (UE2 UnMath.h) that the link kept.
 
-#include "../build.h"
-#include "core_math.h"
-#include "../../unreal_types.h"
+#include "engine_math.h"
 
 #pragma auto_inline(off)
 
@@ -59,7 +55,7 @@ __declspec(noinline) void FVector::FindBestAxisVectors(FVector &Axis1, FVector &
 
 #pragma intrinsic(fabs)
 
-// FVector::UnkFunc_109885b0 -- the first unit axis after the one this unit vector leans to
+// FVector::GetLeastAxis -- the first unit axis after the one this unit vector leans to
 const FVector &FVector::OrthogonalAxis() const
 {
     if (Abs(X) > 0.57f)
@@ -69,7 +65,16 @@ const FVector &FVector::OrthogonalAxis() const
     return GMath_UnitX;
 }
 
+template void Exchange<FVector>(FVector &A, FVector &B);
+
 // Scaffolding for the link, not part of the units.
+void Driver_Exchange(FVector *V)
+{
+    Exchange(V[0], V[1]);
+    Exchange(V[2], V[3]);
+    Exchange(V[4], V[5]);
+}
+
 FLOAT Driver_40780(const FVector *V) { return V->SizeSquared(); }
 void Driver_407e0(const FVector *V, FVector *Out) { *Out = V->UnsafeNormal(); }
 

@@ -14,29 +14,16 @@ __declspec(dllimport) INT __stdcall PatBlt(HDC DC, INT X, INT Y, INT Width, INT 
     DWORD Operation);
 }
 
-// FAKEMATCH: the original is WWindow::GetCursorPos, 0x214910. The link expands it here and calls it in
-// other functions, so this copy has its body.
-inline FPoint CursorPosition(WWindow *Window)
-{
-    POINT Location;
-    ::GetCursorPos(&Location);
-    POINT Point;
-    Point.x = Location.x;
-    Point.y = Location.y;
-    ::ScreenToClient(Window->hWnd, &Point);
-    return FPoint(Point.x, Point.y);
-}
-
 // WDragInterceptor::VirtualSlot58: opens the window and keeps the mouse where the line may go.
 void WDragInterceptor::VirtualSlot58()
 {
     PerformCreateWindowEx(0, 0, WS_CHILD | WS_VISIBLE, 0, 0, 0, 0, *OwnerWindow, 0,
         (HINSTANCE)hInstance);
-    OldMouseLocation = CursorPosition(OwnerWindow);
+    OldMouseLocation = OwnerWindow->GetCursorPos();
     DragStart = DragPos;
     SetCapture(*this);
     SetFocus(*this);
-    ClipCursor(ClientToScreen(DragClamp - DragPos + CursorPosition(OwnerWindow)));
+    ClipCursor(ClientToScreen(DragClamp - DragPos + OwnerWindow->GetCursorPos()));
     VirtualSlot59(0);
 }
 

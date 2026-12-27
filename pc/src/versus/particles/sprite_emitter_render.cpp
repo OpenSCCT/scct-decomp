@@ -7,8 +7,16 @@
 // A vertex stream that owns its vertices.
 class FSpriteVertexStreamBase : public FVertexStream {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetStride();
+    virtual INT GetSize();
+    virtual INT HintDynamic();
+    virtual INT UseNPatches();
+    virtual INT GetComponents(FVertexComponent *Components);
+    virtual void GetStreamData(void *Dest);
+    virtual void GetRawStreamData(void **Dest, INT FirstVertex);
     FSpriteVertexStreamBase();
-    virtual void VirtualSlot0();
 
     TArray<FSpriteParticleVertex> Vertices;
     QWORD CacheId;
@@ -20,7 +28,7 @@ public:
     FSpriteParticleVertexStream(USpriteEmitter *InEmitter, INT InNumParticles,
                                 FSceneNode *InSceneNode)
         : Emitter(InEmitter), NumParticles(InNumParticles), SceneNode(InSceneNode) {}
-    virtual void VirtualSlot0();
+    virtual QWORD GetCacheId();
 
     USpriteEmitter *Emitter;
     INT NumParticles;
@@ -30,11 +38,14 @@ public:
 // Two triangles for each particle.
 class FSpriteParticleIndexBuffer : public FIndexBuffer {
 public:
+    virtual QWORD GetCacheId();
+    virtual INT GetRevision();
+    virtual INT GetSize();
+    virtual void GetContents(void *Dest);
     FSpriteParticleIndexBuffer(INT InNumParticles) : NumParticles(InNumParticles)
     {
         CacheId = GCacheIdCounter++ * 0x100 + 0xe2;
     }
-    virtual void VirtualSlot0();
 
     INT NumParticles;
     QWORD CacheId;
@@ -87,14 +98,14 @@ INT USpriteEmitter::RenderParticles(FDynamicActor *DynamicActor, FSceneNode *Sce
 
         RI->EnableLighting(0, 1, 0, 0, FSphere(GMath_Zero, 0));
         if (RI->CurrentPass == 3) {
-            RI->VirtualSlot15(Owner->unk_170);
+            RI->VirtualSlot15(Owner->HeatOpacity);
         } else if (RI->CurrentPass == 1) {
             RI->VirtualSlot8(0, 0, 1, 0);
-            RI->VirtualSlot14(2, Owner->unk_2e8_10, Owner->unk_178);
+            RI->VirtualSlot14(2, Owner->bSideFadeEffect, Owner->HeatIntensity);
         } else if (RI->CurrentPass == 13) {
-            RI->VirtualSlot18(Owner->unk_2ec_16, Owner->unk_17c, 0);
+            RI->VirtualSlot18(Owner->bEMFIsOn, Owner->EMFIntensity, 0);
         } else if (RI->CurrentPass == 14) {
-            RI->VirtualSlot19(Owner->unk_2ec_16, Owner->unk_180, 0);
+            RI->VirtualSlot19(Owner->bEMFIsOn, Owner->EMFOpacity, 0);
         }
 
         RI->SetMaterial(Owner->ParticleMaterial, 0);

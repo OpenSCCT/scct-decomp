@@ -7,29 +7,11 @@
 #include "../../menus/mgm_menu_system.h"
 #include "../../render/render_interface.h"
 #include "../../input/input_keys.h"
-
-class FCanvasUtil {
-public:
-    void BeginBatch();
-    void FlushBatch();
-
-    BYTE unk_0[0x10];
-    FRenderInterface *RI;                       // 0x10
-};
+#include "../../canvas/canvas_util.h"
 
 #include "../../canvas/canvas.h"
 
-// What the engine keeps at +0x44: it sees a key before the menus do. Its name is not known.
-class UEnginePart_44 : public UObject {
-public:
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual UBOOL InputEvent(INT Key, INT Action, FLOAT Delta);
-};
+#include "../../engine/engine_part_44.h"
 
 class UGameEngine : public UObject {
 public:

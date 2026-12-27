@@ -4,6 +4,7 @@
 // gives the call retail's register convention.
 
 #include "setup_classes.h"
+#include "../math/identity_matrix.h"
 
 /*
 ================
@@ -14,7 +15,7 @@ FD3DMaterialState::FD3DMaterialState()
 {
     FD3DStageState *Stage = Stages;
     for (INT i = 8; i; i--, Stage++) {
-        appMemcpy(&Stage->Matrix, &FMatrix::Identity, sizeof(FMatrix));
+        appMemcpy(&Stage->Matrix, &GIdentityMatrix, sizeof(FMatrix));
         Stage->AddressU = D3DTADDRESS_CLAMP;
         Stage->AddressV = D3DTADDRESS_CLAMP;
         Stage->AddressW = D3DTADDRESS_CLAMP;

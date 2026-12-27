@@ -10,6 +10,7 @@
 #include "../core/containers.h"
 #include "gui_controls.h"
 #include "list_elem_destroy.h"
+#include "../script/frame.h"
 
 extern "C" __declspec(dllimport) INT __cdecl _wcsicmp(const TCHAR *String1, const TCHAR *String2);
 extern "C" __declspec(dllimport) void __cdecl qsort(
@@ -19,13 +20,6 @@ extern "C" __declspec(dllimport) void __cdecl qsort(
     INT (__cdecl *Compare)(const void *, const void *));
 
 struct FGuid;
-
-struct FFrame : public FOutputDevice {
-    void *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-};
 
 // File-scope pointer holding the list currently being sorted by qsort (originally static).
 

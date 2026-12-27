@@ -1,9 +1,9 @@
 // Work item w4 0001: Versus RVA 0x123140-0x123435, 5 functions.
 //   0x123140 AActor::execFinishAnim
 //   0x123190 AActor::FinishAnim            (AActor vtable slot 50)
-//   0x123250 ASPlayerController::FinishAnim (ASPlayerController vtable slot 50)
+//   0x123250 AController::FinishAnim (ASPlayerController vtable slot 50)
 //   0x123340 AActor::AnimationFinished      (AActor vtable slot 51)
-//   0x1233b0 ASPlayerController::AnimationFinished (ASPlayerController vtable slot 51)
+//   0x1233b0 AController::AnimationFinished (ASPlayerController vtable slot 51)
 
 #include "../build.h"
 #include "../../unreal_types.h"
@@ -13,40 +13,15 @@
 #include "../object/object.h"
 #include "draw_type.h"
 #include "../level/primitive.h"
+#include "pawn.h"
+#include "../game/player/splayer_controller.h"
+#include "../script/frame.h"
 
-#define RESULT_DECL void *const Result
 #define EPOLL_FinishAnim 386
 
 struct FGuid;
-struct FFrame;
-struct FStateFrame;
-class AActor;
-class APawn;
 class UMesh;
 class UMeshInstance;
-
-typedef void (UObject::*Native)(FFrame &Stack, RESULT_DECL);
-extern Native GNatives[];
-
-struct FFrame : public FOutputDevice
-{
-    class UStruct *Node;
-    UObject *Object;
-    BYTE *Code;
-    BYTE *Locals;
-
-    void Step(UObject *Context, RESULT_DECL)
-    {
-        INT B = *Code++;
-        (Context->*GNatives[B])(*this, Result);
-    }
-};
-
-struct FStateFrame : public FFrame
-{
-    BYTE unk_14[0x10];
-    INT LatentAction; // 0x24
-};
 
 #define P_GET_INT_OPTX(Var, Def) INT Var = Def; Stack.Step(Stack.Object, &Var)
 #define P_FINISH Stack.Code++
@@ -99,96 +74,16 @@ public:
     virtual UBOOL AnimStopLooping(INT Channel);      // slot 58 (0xe8)
 };
 
-// Engine.Actor: 0x2f8 bytes, 78 virtual functions (Versus)
-class AActor : public UObject
+__forceinline UBOOL AActor::IsAnimating(INT Channel) const
 {
-public:
-    virtual ~AActor();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    virtual void VirtualSlot36();
-    virtual void VirtualSlot37();
-    virtual void VirtualSlot38();
-    virtual void VirtualSlot39();
-    virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
-    virtual void VirtualSlot42();
-    virtual void VirtualSlot43();
-    virtual void VirtualSlot44();
-    virtual void VirtualSlot45();
-    virtual void VirtualSlot46();
-    virtual void VirtualSlot47();
-    virtual void VirtualSlot48();
-    virtual void VirtualSlot49();
-    virtual void FinishAnim();                       // slot 50 (0xc8)
-    virtual UBOOL AnimationFinished(INT Channel);    // slot 51 (0xcc)
-
-    BYTE unk_28[0x194];
-    UMesh *Mesh;                                     // 0x1bc
-    BYTE unk_1c0[0x14];
-    UMeshInstance *MeshInstance;                     // 0x1d4
-    BYTE unk_1d8[0x20];
-    FLOAT LatentFloat;                               // 0x1f8
-    BYTE unk_1fc[0xdd];
-    BYTE DrawType;                                   // 0x2d9
-    BYTE unk_2da[0x1e];
-
-    __forceinline UBOOL IsAnimating(INT Channel = 0) const
+    if (DrawType == DT_Mesh && Mesh)
     {
-        if (DrawType == DT_Mesh && Mesh)
-        {
-            Mesh->MeshGetInstance(this);
-            if (MeshInstance->IsAnimating(Channel))
-                return 1;
-        }
-        return 0;
+        Mesh->MeshGetInstance(this);
+        if (MeshInstance->IsAnimating(Channel))
+            return 1;
     }
-
-    void execFinishAnim(FFrame &Stack, RESULT_DECL);
-};
-
-// Engine.Pawn: 0x4b0 bytes (Versus)
-class APawn : public AActor
-{
-public:
-    BYTE unk_2f8[0x1b8];
-};
-
-// Engine.Controller: 0x3c4 bytes (Versus)
-class AController : public AActor
-{
-public:
-    BYTE unk_2f8[0x4];
-    APawn *Pawn;                                     // 0x2fc
-    BYTE unk_300[0xc4];
-};
-
-// Engine.PlayerController: 0x604 bytes (Versus)
-class APlayerController : public AController
-{
-public:
-    BYTE unk_3c4[0x240];
-};
-
-// SBase.SPlayerController (Versus)
-class ASPlayerController : public APlayerController
-{
-public:
-    virtual void FinishAnim();                       // slot 50 (0xc8)
-    virtual UBOOL AnimationFinished(INT Channel);    // slot 51 (0xcc)
-};
+    return 0;
+}
 
 // AActor::execFinishAnim (RVA 0x123140)
 void AActor::execFinishAnim(FFrame &Stack, RESULT_DECL)
@@ -213,8 +108,8 @@ void AActor::FinishAnim()
     }
 }
 
-// ASPlayerController::FinishAnim (RVA 0x123250)
-void ASPlayerController::FinishAnim()
+// AController::FinishAnim (RVA 0x123250)
+void AController::FinishAnim()
 {
     if (Pawn && Pawn->Mesh)
     {
@@ -238,8 +133,8 @@ UBOOL AActor::AnimationFinished(INT Channel)
     return 1;
 }
 
-// ASPlayerController::AnimationFinished (RVA 0x1233b0)
-UBOOL ASPlayerController::AnimationFinished(INT Channel)
+// AController::AnimationFinished (RVA 0x1233b0)
+UBOOL AController::AnimationFinished(INT Channel)
 {
     if (!Pawn || !Pawn->Mesh)
         return 1;

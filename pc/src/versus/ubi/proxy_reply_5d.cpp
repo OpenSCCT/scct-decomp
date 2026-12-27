@@ -1,7 +1,7 @@
-// proxy_reply_5d.cpp -- CProxyHandler::OnJoinWaitModule: an answer passed on as a message
+// proxy_join_wait_reply.cpp -- CProxyHandler::OnJoinWaitModule: an answer passed on as a message
 //
 // CProxyHandler is named by the type information of the image. The names of its members are
-// invented: this one answers request 0x5d.
+// invented: this one takes the answer to MESSAGE_JOIN_WAIT_MODULE.
 
 #include "clients.h"
 
@@ -13,7 +13,8 @@ AccountClient* MakeAccountClient()
     return new AccountClient;
 }
 
-// CProxyHandler::OnJoinWaitModule: passes the answer to request 0x5d on.
+// CProxyHandler::OnJoinWaitModule: hands the answer to MESSAGE_JOIN_WAIT_MODULE to the client
+// as a service message.
 void CProxyHandler::OnJoinWaitModule( unsigned short ProxyId, unsigned short Result,
     clDataList* Data )
 {
@@ -25,7 +26,7 @@ void CProxyHandler::OnJoinWaitModule( unsigned short ProxyId, unsigned short Res
         return;
     }
     Data->Add( (int)ProxyId );
-    Request.Add( 0x5d );
+    Request.Add( MESSAGE_JOIN_WAIT_MODULE );
     Request.Add( *Data );
     Reply.Add( (int)Result );
     Reply.Add( Request );

@@ -8,15 +8,6 @@ extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 inline FLOAT appFrand() { return rand() / (FLOAT)32768; }
-inline FLOAT appSqrt(FLOAT Value) { return (FLOAT)sqrt(Value); }
-
-inline FPlane::FPlane(FLOAT InX, FLOAT InY, FLOAT InZ, FLOAT InW)
-{
-    X = InX;
-    Y = InY;
-    Z = InZ;
-    W = InW;
-}
 
 inline FLOAT SizeSquared(const FVector &V) { return V.X * V.X + V.Y * V.Y + V.Z * V.Z; }
 

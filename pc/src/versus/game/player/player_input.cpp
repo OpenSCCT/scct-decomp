@@ -2,12 +2,11 @@
 #define VERSUS_COORDS_SUBTRACT_POINT_CALLED   // retail calls the copy out of line
 #include "splayer_geometry.h"
 
-// The mouse travel the player holds, in the only members this native reads. Names invented.
-class UPlayer : public UObject {
+class UViewport : public UObject {
 public:
     BYTE unk_28[0xa0 - 0x28];
-    INT  MouseX;
-    INT  MouseY;
+    INT  SizeX;
+    INT  SizeY;
 };
 
 extern "C" int __cdecl abs(int);
@@ -36,8 +35,8 @@ void ASPlayerController::execNativePlayerInput(FFrame &Stack, RESULT_DECL)
 // Reads the axes of this frame. Name invented.
 void ASPlayerController::ReadAxes(FLOAT DeltaTime)
 {
-    aTurn = Player->MouseX * aMouseX * 0.0015625f;
-    aLookUp = Player->MouseY * aMouseY * (1.0f / 480.0f);
+    aTurn = ((UViewport *)Player)->SizeX * aMouseX * 0.0015625f;
+    aLookUp = ((UViewport *)Player)->SizeY * aMouseY * (1.0f / 480.0f);
     FLOAT Scale = eventGetSpeedMode();
     INT Forward = BT_Up - BT_Down;
     aForward = Forward * 6000 * Scale;

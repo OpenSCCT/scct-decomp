@@ -7,6 +7,8 @@
 #include "../object/object_destroy.h"
 #include "../core/containers.h"
 #include "../core/string_no_init.h"
+#include "../actor/game_info.h"
+#include "../actor/controller.h"
 
 // The second base of a level: one vtable pointer and no destructor. The name is invented.
 class FLevelNotify {
@@ -113,40 +115,6 @@ public:
     TArray<FElement_4> unk_4abc;
     TArray<FElement_4> unk_4ac8;
     TArray<FElement_4> unk_4ad4;
-};
-
-class AInfo : public UObject {
-public:
-    virtual ~AInfo();
-    BYTE unk_28[0x2f8 - 0x28];
-};
-
-class ASecurity : public AInfo {
-public:
-    virtual ~ASecurity();
-
-    INT LastType;
-    FStringNoInit LastParams[2];
-};
-
-class AController : public UObject {
-public:
-    virtual ~AController();
-    BYTE unk_28[0x54c - 0x28];
-};
-
-class APlayerController : public AController {
-public:
-    virtual ~APlayerController();
-
-    FStringNoInit ProgressMessage[4];
-    FLOAT ProgressTimeOut;
-    FStringNoInit ViewingFrom;
-    FStringNoInit OwnCamera;
-    BYTE unk_598[0x5d8 - 0x598];
-    TArrayNoInit<class AActor *> MutedPlayers;
-    BYTE unk_5e4[0x5f4 - 0x5e4];
-    FStringNoInit m_szGlobalID;
 };
 
 class UVertexStreamBase : public UObject {

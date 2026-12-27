@@ -23,6 +23,7 @@ enum { INDEX_NONE = -1 };
 #include "../core/array_clear.h"
 #include "../static_mesh/static_mesh_records.h"
 #include "../actor/actor_types.h"
+#include "../math/identity_matrix.h"
 
 // Retail expands this at every use in 0x137f70, also at the rarely reached ones.
 __forceinline void *operator new(unsigned int Size, FMemStack &Mem, INT Count = 1, INT Align = 8)
@@ -48,8 +49,6 @@ template<class T> __forceinline INT TArray<T>::AddItem(const T &Item)
     (*this)(Index) = Item;
     return Index;
 }
-
-extern FMatrix GIdentityMatrix;
 
 class AActor;
 class FRenderInterface;

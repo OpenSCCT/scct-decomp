@@ -7,10 +7,6 @@
 inline
 #include "../math/matrix_product.inl"
 
-struct FInverseRotationMatrix : public FMatrix {
-    FInverseRotationMatrix(const FRotator &Rot);            // RVA 0x50ed0
-};
-
 class AActor : public UObject {
 public:
     FMatrix WorldToLocal() const;

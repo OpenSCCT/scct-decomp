@@ -1,12 +1,11 @@
-// Work item 0317: Versus RVA 0x10a1b0-0x10a2a4.
-// Three link-time-optimised (/GL, /LTCG) helpers: an archive serializer for a
-// pair of 16-bit indices, and two constructors. Class names are neutral:
-// nothing in the binary names them.
+// model_archives_more.cpp -- operator<<, FBspSection::FBspSection
 
 #include "../build.h"
 #include "../../unreal_types.h"
 #include "../core/integer_types.h"
 #include "../core/archive.h"
+#include "../object/cache_ids.h"
+#include "../render/bsp_vertex_stream.h"
 
 class UObject;
 
@@ -14,8 +13,7 @@ class UObject;
 
 inline INT Abs(INT A) { return A >= 0 ? A : -A; }
 
-// RVA 0x1ea40 (not part of this item; defined so the linker gives it the
-// retail register convention: Ar in ESI, I in EDI).
+// Scaffolding for the link, not part of the units.
 FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
 {
     if (!Ar.ArIsLoading && !Ar.ArIsSaving)
@@ -61,15 +59,15 @@ FArchive &operator<<(FArchive &Ar, FCompactIndex &I)
     return Ar;
 }
 
-// Unnamed pair of 16-bit indices serialized at 0x10a1b0 (neutral name).
-struct UnnamedIndexPair_10a1b0
+// A leaf of the tree, saved as two compact indices.
+struct FLeaf
 {
     _WORD A;
     SWORD B;
 };
 
-// RVA 0x10a1b0. Ar in EAX, P in EBX.
-FArchive &operator<<(FArchive &Ar, UnnamedIndexPair_10a1b0 &P)
+// operator<<
+FArchive &operator<<(FArchive &Ar, FLeaf &P)
 {
     // One index temporary is reused; the third index is read and discarded.
     INT Index = P.A;
@@ -87,87 +85,54 @@ FArchive &operator<<(FArchive &Ar, UnnamedIndexPair_10a1b0 &P)
     return Ar;
 }
 
-// Unnamed class constructed at 0x10a250 (vtable 0x10c03b58; neutral name).
-// Near miss: the fields sit in a non-polymorphic base (vtable pointer first,
-// base fields after it); retail stores the vtable pointer earlier.
-extern unsigned __int64 UnnamedClass_10a250_NextId; // 0x10c96930
-
 #pragma pack(push, 4)
-#pragma pack(push, 4)
-struct UnnamedBase_10a250
+// Three zero-initialised values.
+struct FSectionMaterial
 {
-    UnnamedBase_10a250()
-    {
-        unsigned __int64 Next = UnnamedClass_10a250_NextId;
-        A = 0;
-        B = 0;
-        C = 0;
-        D = 0;
-        Id = Next * 256 + 0xe1;
-        UnnamedClass_10a250_NextId = Next + 1;
-    }
-    INT A;               // +04
-    INT B;               // +08
-    INT C;               // +0c
-    unsigned __int64 Id; // +10
-    INT D;               // +18
-};
-#pragma pack(pop)
-class UnnamedClass_10a250 : public UnnamedBase_10a250
-{
-public:
-    UnnamedClass_10a250();
-    virtual void Slot0();
-};
-
-// Three zero-initialised values (neutral name).
-struct UnnamedTriple_10a220
-{
-    UnnamedTriple_10a220() : X(0), Y(0), Z(0) {}
+    FSectionMaterial() : X(0), Y(0), Z(0) {}
     INT X;
     INT Y;
     INT Z;
 };
 
-// Pair of indices defaulting to INDEX_NONE (neutral name).
-struct UnnamedIndexRange_10a220
+// Pair of indices defaulting to INDEX_NONE.
+struct FSectionTextures
 {
-    UnnamedIndexRange_10a220() : First(-1), Last(-1) {}
+    FSectionTextures() : First(-1), Last(-1) {}
     INT First;
     INT Last;
 };
 
-// Unnamed struct constructed at 0x10a220 (neutral name); holds the class
-// above as its first member.
-struct UnnamedStruct_10a220
+// The nodes with one material and one light map texture.
+struct FBspSection
 {
-    UnnamedStruct_10a220();
+    FBspSection();
 
-    UnnamedClass_10a250 Inner; // +00
-    UnnamedTriple_10a220 Triple;    // +1c
-    UnnamedIndexRange_10a220 Range; // +28
+    FBspVertexStream Inner; // +00
+    FSectionMaterial Triple;    // +1c
+    FSectionTextures Range; // +28
     INT J;                     // +30
     INT K;                     // +34
 };
 #pragma pack(pop)
 
-// RVA 0x10a250. this in ESI.
-__declspec(noinline) UnnamedClass_10a250::UnnamedClass_10a250()
+// FBspVertexStream::FBspVertexStream
+__declspec(noinline) FBspVertexStream::FBspVertexStream()
 {
+    CacheId = MakeCacheID(CID_RenderVertices);
+    Revision = 0;
 }
 
-// RVA 0x10a220. this in EAX.
-__declspec(noinline) UnnamedStruct_10a220::UnnamedStruct_10a220()
+// FBspSection::FBspSection
+__declspec(noinline) FBspSection::FBspSection()
 {
     J = 0;
     K = 0;
 }
 
-// ---------------------------------------------------------------------------
-// Scaffolding for the LTCG link, not part of the unit.
 void Escape(void *);
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
-FArchive &Driver_10a1b0(FArchive *Ar, UnnamedIndexPair_10a1b0 *P)
+FArchive &Driver_10a1b0(FArchive *Ar, FLeaf *P)
 {
     *Ar << P[0];
     *Ar << P[1];
@@ -175,24 +140,24 @@ FArchive &Driver_10a1b0(FArchive *Ar, UnnamedIndexPair_10a1b0 *P)
 }
 void Driver_10a220(void **Mem)
 {
-    Escape(&UnnamedClass_10a250_NextId);
+    Escape(&GCacheIdCounter);
     for (INT i = 0; i < 16; i++)
-        Mem[i] = new (Mem[i]) UnnamedStruct_10a220;
-    new (Mem[20]) UnnamedStruct_10a220;
-    new (Mem[21]) UnnamedStruct_10a220;
-    new (Mem[22]) UnnamedStruct_10a220;
-    new (Mem[23]) UnnamedStruct_10a220;
-    new (Mem[24]) UnnamedStruct_10a220;
-    new (Mem[25]) UnnamedStruct_10a220;
+        Mem[i] = new (Mem[i]) FBspSection;
+    new (Mem[20]) FBspSection;
+    new (Mem[21]) FBspSection;
+    new (Mem[22]) FBspSection;
+    new (Mem[23]) FBspSection;
+    new (Mem[24]) FBspSection;
+    new (Mem[25]) FBspSection;
 }
 void Driver_10a250(void **Mem)
 {
-    new (Mem[0]) UnnamedClass_10a250;
-    new (Mem[1]) UnnamedClass_10a250;
-    new (Mem[2]) UnnamedClass_10a250;
-    new (Mem[3]) UnnamedClass_10a250;
-    new (Mem[4]) UnnamedClass_10a250;
-    new (Mem[5]) UnnamedClass_10a250;
-    new (Mem[6]) UnnamedClass_10a250;
-    new (Mem[7]) UnnamedClass_10a250;
+    new (Mem[0]) FBspVertexStream;
+    new (Mem[1]) FBspVertexStream;
+    new (Mem[2]) FBspVertexStream;
+    new (Mem[3]) FBspVertexStream;
+    new (Mem[4]) FBspVertexStream;
+    new (Mem[5]) FBspVertexStream;
+    new (Mem[6]) FBspVertexStream;
+    new (Mem[7]) FBspVertexStream;
 }

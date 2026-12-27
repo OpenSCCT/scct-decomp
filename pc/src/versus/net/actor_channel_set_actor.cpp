@@ -1,5 +1,6 @@
 // actor_channel_set_actor.cpp -- binding an actor to its network channel
 #include "actor_channel.h"
+#include "../object/property_types.h"
 #include "../core/app_memzero.h"
 
 // UActorChannel::SetChannelActor
@@ -15,14 +16,14 @@ void UActorChannel::SetChannelActor(AActor *InActor)
         INT Size = ActorClass->Defaults.Num();
         Recent.Add(Size);
         UObject::InitProperties(&Recent(0), Size, ActorClass, 0, 0, 0, 0);
-        for (UProperty *Property = ActorClass->PropertyLink; Property;
-             Property = Property->PropertyLinkNext) {
+        for (UProperty *Property = ActorClass->ConfigLink; Property;
+             Property = Property->ConfigLinkNext) {
             if (Property->PropertyFlags & CPF_NeedCtorLink)
                 Property->DestroyValue(&Recent(Property->Offset));
-            if (!(Property->GetClass()->ClassCastFlags & CASTCLASS_UBoolProperty))
+            if (!(Property->GetClass()->ClassFlags & CASTCLASS_UBoolProperty))
                 appMemzero(&Recent(Property->Offset), Property->GetSize());
             else
-                *(DWORD *)&Recent(Property->Offset) &= ~Property->BitMask;
+                *(DWORD *)&Recent(Property->Offset) &= ~((UBoolProperty *)Property)->BitMask;
         }
     }
 

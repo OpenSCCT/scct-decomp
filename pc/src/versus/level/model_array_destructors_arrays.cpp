@@ -1,4 +1,4 @@
-// model_array_destructors_arrays.cpp -- TArray<FBspSection>::~TArray<FBspSection>, TArray<FLightMapTexture>::~TArray<FLightMapTexture>
+// model_array_destructors_arrays.cpp -- TArray<FBspSection>::~TArray<FBspSection>, TArray<FLightMapPage>::~TArray<FLightMapPage>
 //
 // Earlier notes cite Unreal Engine 2, UnTemplate.h.
 #include "../build.h"
@@ -7,6 +7,7 @@
 #include "../core/containers.h"
 #include "../core/array_free.h"
 #include "../core/array_destroy.h"
+#include "../render/light_maps.h"
 
 class UObject;
 
@@ -46,17 +47,8 @@ struct FLightMapMip
     ~FLightMapMip();
 };
 
-struct FLightMapTexture
-{
-    INT Fields0[2];
-    TArray<UObject *> Objects;      /* +0x08 */
-    INT unk_14;
-    FLightMapMip Pairs[2];            /* +0x18 */
-    INT Fields48[10];
-};
-
 template class TArray<FBspSection>;
-template class TArray<FLightMapTexture>;
+template class TArray<FLightMapPage>;
 
 // Scaffolding for the link, not part of the units.
 void Escape(void *);
@@ -66,9 +58,9 @@ void Driver_a8bb0(TArray<FBspSection> *A, TArray<FBspSection> *B)
     A->~TArray<FBspSection>();
     B->~TArray<FBspSection>();
 }
-void Driver_a8cd0(TArray<FLightMapTexture> *A, TArray<FLightMapTexture> *B)
+void Driver_a8cd0(TArray<FLightMapPage> *A, TArray<FLightMapPage> *B)
 {
     Escape(&GMalloc);
-    A->~TArray<FLightMapTexture>();
-    B->~TArray<FLightMapTexture>();
+    A->~TArray<FLightMapPage>();
+    B->~TArray<FLightMapPage>();
 }

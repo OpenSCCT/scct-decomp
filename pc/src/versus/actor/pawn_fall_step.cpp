@@ -4,6 +4,20 @@
 #define MINFLOORZ 0.7f                  // names invented
 #define TERMINALSPEED 2500.f
 
+// APawn::eventModifyVelocity
+inline void APawn::eventModifyVelocity(FLOAT DeltaTime, FVector OldVelocity)
+{
+    struct FModifyVelocityParms {
+        FLOAT   DeltaTime;
+        FVector OldVelocity;
+    } Parms;
+    if (IsProbing(NAME_ModifyVelocity)) {
+        Parms.DeltaTime = DeltaTime;
+        Parms.OldVelocity = OldVelocity;
+        ProcessEvent(FindFunctionChecked(NAME_ModifyVelocity), &Parms);
+    }
+}
+
 // APawn::physFalling
 void APawn::physFalling(FLOAT DeltaTime, INT Iterations)
 {

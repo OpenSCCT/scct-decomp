@@ -20,6 +20,7 @@
 #include "../core/array_free.h"
 #include "../core/string_free.h"
 #include "../core/string_empty.h"
+#include "../actor/controller.h"
 
 // The three tests in TArray::Remove are the shipped editor's, in its order (UnTemplate.h, lines 835
 // to 837).
@@ -45,14 +46,9 @@ template<class T> __forceinline TArray<T>::~TArray()
 }
 class ULevel : public UObject {
 };
-class AActor {
-public:
-    virtual AActor *GetViewTarget();                        // slot 84 in the editor; name invented
-    ULevel *XLevel;
-};
 class UViewport {
 public:
-    AActor *Actor;
+    APlayerController *Actor;
 };
 class UClient {
 public:

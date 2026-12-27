@@ -28,7 +28,7 @@ void ULevel::WelcomePlayer(UNetConnection *Connection, const TCHAR *Optional)
 void ULevel::NotifyReceivedText(UNetConnection *Connection, const TCHAR *Text)
 {
     if (ParseCommand(&Text, L"INVALIDCDKEY")) {
-        UTravelNotify *Notify = GTravelNotifyObject;
+        ULANErrorHandler *Notify = GTravelNotifyObject;
         Notify->eventTravelError(TRAVELNOTICE_InvalidCDKey);
         return;
     }

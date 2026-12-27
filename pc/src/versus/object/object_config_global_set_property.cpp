@@ -5,34 +5,13 @@
 #include "../../unreal_types.h"
 #include "field.h"
 #include "../core/containers.h"
+#include "uclass.h"
+#include "uclass_defaults.h"
+#include "struct_is_child_of.h"
+#include "property_base.h"
 
 enum { CPF_Config = 0x00004000 };
 enum { PPF_Localized = 1 };
-
-class UClass;
-
-class UClass : public UField
-{
-public:
-    BYTE unk_30[0xac - 0x30];
-    TArray<BYTE> Defaults;               // +0xac
-    UBOOL IsChildOf(const UClass *SomeBase) const
-    {
-        for (const UClass *TempClass = this; TempClass; TempClass = (const UClass *)TempClass->SuperField)
-            if (TempClass == SomeBase)
-                return 1;
-        return 0;
-    }
-    UObject *GetDefaultObject() { return (UObject *)&Defaults(0); }
-};
-
-class UProperty : public UField
-{
-public:
-      virtual void P1a(); virtual void P1b();
-    virtual void P1c(); virtual void P1d(); virtual void P1e(); virtual void P1f();
-    virtual const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const; // +0x84
-};
 
 class FObjectIterator
 {

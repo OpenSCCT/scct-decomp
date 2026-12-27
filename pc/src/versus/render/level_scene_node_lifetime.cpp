@@ -1,6 +1,6 @@
 // level_scene_node_lifetime.cpp -- FLevelSceneNode: how the view of a level begins
-typedef unsigned long DWORD;
-typedef int INT;
+#include "../actor/controller.h"
+
 
 inline void *operator new(unsigned int, void *Mem) { return Mem; }
 
@@ -23,13 +23,6 @@ public:
 // FAKEMATCH: the original is an ordinary member function; the link passes its
 // object on the stack, which __stdcall imitates here.
 void __stdcall PrepareLevel(ULevel *Level);
-
-class APlayerController
-{
-public:
-    char unk_0[0x1a4];
-    ULevel *XLevel;             // +0x1a4
-};
 
 class UViewport
 {

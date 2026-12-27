@@ -11,15 +11,11 @@
 #include "../core/unknown.h"
 #include "../core/name.h"
 #include "../object/object.h"
+#include "../core/qword.h"
+#include "info.h"
+#include "../script/frame.h"
 
 #pragma pack(push, 4)
-
-typedef unsigned __int64 QWORD;
-
-struct FStateFrame {
-    BYTE  unk_0[0x1c];
-    QWORD ProbeMask;
-};
 
 // UObject::IsProbing
 inline UBOOL UObject::IsProbing(FName ProbeName) const
@@ -33,15 +29,8 @@ inline UBOOL UObject::IsProbing(FName ProbeName) const
 class UFunction;
 struct FGuid;
 
-class AZoneInfo;
-
 struct AActor_eventZoneChange_Parms {
     AZoneInfo *NewZone;
-};
-
-class AActor : public UObject {
-public:
-    void eventZoneChange(AZoneInfo *NewZone);
 };
 
 struct AZoneInfo_eventActorEntered_Parms {
@@ -50,12 +39,6 @@ struct AZoneInfo_eventActorEntered_Parms {
 
 struct AZoneInfo_eventActorLeaving_Parms {
     AActor *Other;
-};
-
-class AZoneInfo : public AActor {
-public:
-    void eventActorEntered(AActor *Other);
-    void eventActorLeaving(AActor *Other);
 };
 
 #pragma pack(pop)
