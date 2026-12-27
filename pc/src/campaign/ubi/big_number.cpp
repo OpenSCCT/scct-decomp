@@ -344,6 +344,16 @@ int UbiBigNumber::IsZero( const unsigned long* Input, unsigned int Digits )
     return 1;
 }
 
+// UbiBigNumber::CountBits: the bits up to the highest that is set.
+unsigned int UbiBigNumber::CountBits( const unsigned long* Input, unsigned int Digits )
+{
+    Digits = CountDigits( Input, Digits );
+    if ( Digits == 0 ) {
+        return 0;
+    }
+    return ( Digits - 1 ) * DIGIT_BITS + CountDigitBits( Input[Digits - 1] );
+}
+
 // UbiBigNumber::CountDigits: the digits up to the highest that is not zero.
 unsigned int UbiBigNumber::CountDigits( const unsigned long* Input, unsigned int Digits )
 {

@@ -58,6 +58,9 @@ public:
     PromotionReferee();
     virtual ~PromotionReferee();
 
+    // ForgetStation -- all referees drop a station that has gone. The name is invented.
+    static void ForgetStation(DOHandle station);                                        // 0x4a53a0
+
 private:
     unsigned int unk_44[3];
 };
@@ -71,7 +74,7 @@ public:
     virtual void Delete(DuplicatedObject *object);
     virtual bool unk_slot_5(DuplicatedObject *object);
     virtual bool unk_slot_6(DuplicatedObject *object, int value);
-    virtual int unk_slot_7(DuplicatedObject *object, int value);
+    virtual void Trace(DuplicatedObject *object, unsigned int flags);
     virtual bool IsA(unsigned int classId);
     virtual const wchar_t *GetName();
     virtual bool DescribeMember(DuplicatedObject *object, NameQuery *dataSet, NameQuery *member,

@@ -702,7 +702,7 @@ void UD3DRenderDevice::CreateRenderTargets(INT Width, INT Height)
         SetTargets(BackBuffer, DepthBuffer);
     }
     if (Device->CreateQuery(D3DQUERYTYPE_EVENT, 0) >= 0) {
-        DelagQueries = (IDirect3DQuery9 **)operator new(DelagQueryCount * sizeof(IDirect3DQuery9 *), L"new");
+        DelagQueries = (IDirect3DQuery9 **)::operator new(DelagQueryCount * sizeof(IDirect3DQuery9 *), L"new");
         for (UINT i = 0; i < DelagQueryCount; i++) {
             Device->CreateQuery(D3DQUERYTYPE_EVENT, &DelagQueries[i]);
             DelagQueries[i]->Issue(D3DISSUE_END);

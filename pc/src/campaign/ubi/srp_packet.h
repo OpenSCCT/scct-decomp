@@ -45,9 +45,9 @@ struct SrpHeader {
 };
 
 // guess: a datagram with the peer's address. The class and member names are invented.
-class SrpPacket : public virtual ExtAlloc::OverrideAllocOperators {
+class clSegment : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    SrpPacket( unsigned int InAddress, unsigned short InPort, unsigned char* InData,
+    clSegment( unsigned int InAddress, unsigned short InPort, unsigned char* InData,
         unsigned int InSize )
         : Address( InAddress )
         , Port( InPort )
@@ -57,14 +57,14 @@ public:
     {
     }
 
-    SrpPacket( unsigned int InSize )
+    clSegment( unsigned int InSize )
         : Size( InSize )
     {
         Data = (unsigned char*)UbiAllocate( InSize );
         Header = (SrpHeader*)Data;
     }
 
-    virtual ~SrpPacket()
+    virtual ~clSegment()
     {
         UbiRelease( Data );
     }

@@ -5,7 +5,10 @@
 #include "statics.h"
 #include <stdio.h>
 
+#include "empty_text.h"
 #include "host_address.h"
+
+extern "C" __declspec( dllimport ) void __stdcall Sleep( unsigned long Milliseconds );
 
 // The ranges no host on the public network has.
 static AddressRange ReservedRanges[] = {
@@ -53,6 +56,28 @@ bool __stdcall IsInRange( in_addr Address, AddressRange Range )
 }
 
 enum { LoopbackAddress = 0x100007f };           // 127.0.0.1 in network order
+
+// SleepMicroseconds
+bool __stdcall SleepMicroseconds( int Microseconds )
+{
+    Sleep( Microseconds / 1000 );
+    return true;
+}
+
+// IsLocalAddress: whether a text is the address of one of this host's interfaces.
+bool __stdcall IsLocalAddress( const char* Address )
+{
+    char Local[0x81];
+    char Netmask[0x81];
+    int i = 0;
+
+    while ( GetLocalAddress( Local, Netmask, 2, i++ ) ) {
+        if ( strcmp( Address, Local ) == 0 ) {
+            return true;
+        }
+    }
+    return false;
+}
 
 // GetLocalAddress: writes the address and the mask of one of this host's interfaces.
 // Kind picks interfaces with a reserved or a public address; Index counts the matching ones.
@@ -133,6 +158,13 @@ enum { INADDR_NONE = 0xffffffff };
 
 // The address of the host StartSockets was given, 0 when it was given none. The name is invented.
 
+// SetConnectTimeout: how many seconds a connection may take.
+bool __stdcall SetConnectTimeout( int Seconds )
+{
+    GConnectTimeout = Seconds;
+    return true;
+}
+
 // StartSockets: starts Windows sockets and looks up the address of this host.
 bool __stdcall StartSockets( const char* HostName )
 {
@@ -153,6 +185,13 @@ bool __stdcall StartSockets( const char* HostName )
         return true;
     }
     return false;
+}
+
+// StopSockets
+bool __stdcall StopSockets()
+{
+    WSACleanup();
+    return true;
 }
 
 // ParseAddress: the address a text spells, 0 when it spells none.
@@ -176,6 +215,56 @@ bool __stdcall MakeSocketAddress( unsigned int HostAddress, unsigned short Port,
 
 // The three functions share a file because the compiler uses what it knows of the first two in
 // the callers. The names of the functions are invented; those of Windows sockets are public.
+
+// MakeBroadcastAddress: the address that reaches every host of a network. A part of the mask that is
+// inverted to nothing keeps the part of the address.
+bool __stdcall MakeBroadcastAddress( const char* Address, const char* Mask, char* Broadcast )
+{
+    char AddressParts[4][4];
+    char Parts[4][4];
+    char MaskParts[4][4];
+    char MaskText[129];
+    char AddressText[129];
+    unsigned long Hosts;
+    unsigned char* HostBytes = (unsigned char*)&Hosts;
+    char* Part;
+    int i;
+
+    strncpy( AddressText, Address, sizeof( AddressText ) );
+    inet_addr( Address );
+    Hosts = inet_addr( Mask );
+    strcpy( Broadcast, GUbiEmptyText );
+    Hosts = ~Hosts;
+    sprintf( MaskText, "%d.%d.%d.%d", HostBytes[0], HostBytes[1], HostBytes[2],
+        HostBytes[3] );
+    Part = strtok( MaskText, "." );
+    strncpy( MaskParts[0], Part, 4 );
+    i = 1;
+    while ( Part != 0 ) {
+        strncpy( MaskParts[i++], Part, 4 );
+        Part = strtok( 0, "." );
+    }
+    Part = strtok( AddressText, "." );
+    strncpy( AddressParts[0], Part, 4 );
+    i = 1;
+    while ( Part != 0 ) {
+        strncpy( AddressParts[i++], Part, 4 );
+        Part = strtok( 0, "." );
+    }
+    for ( i = 0; i < 4; i++ ) {
+        if ( strcmp( MaskParts[i + 1], "0" ) == 0 ) {
+            strncpy( Parts[i + 1], AddressParts[i + 1], 4 );
+        } else {
+            strncpy( Parts[i + 1], MaskParts[i + 1], 4 );
+        }
+    }
+    for ( i = 1; i <= 3; i++ ) {
+        strncat( Broadcast, Parts[i], 4 );
+        strncat( Broadcast, ".", 1 );
+    }
+    strncat( Broadcast, "255", 3 );
+    return true;
+}
 
 // GetAddressFamily: the address family of a version of the internet protocol.
 // guess: both known versions use the family of version 4.
@@ -247,6 +336,26 @@ UbiSocket::UbiSocket()
 {
 }
 
+// UbiSocket::UbiSocket: takes over a socket that is open.
+UbiSocket::UbiSocket( SOCKET InHandle, char InKind )
+    : Handle( InHandle )
+    , Error( 0 )
+    , SocketKind( InKind )
+{
+}
+
+// UbiSocket::~UbiSocket: leaves the socket open.
+UbiSocket::~UbiSocket()
+{
+}
+
+// WriteAddress: writes an address as a text; never says that it did.
+bool __stdcall WriteAddress( in_addr Address, char* Text )
+{
+    strncpy( Text, inet_ntoa( Address ), 0x81 );
+    return false;
+}
+
 // ResolveAddress: looks up the address of a host, which may be written as an address.
 bool __stdcall ResolveAddress( const char* HostName, unsigned int* Address )
 {
@@ -295,6 +404,38 @@ bool UbiSocket::CreateDatagram()
     return true;
 }
 
+// UbiSocket::CreateLocal
+bool UbiSocket::CreateLocal()
+{
+    Handle = socket( AF_UNIX, SOCK_STREAM, 0 );
+    if ( Handle == INVALID_SOCKET ) {
+        Error = WSAGetLastError();
+        return false;
+    }
+    Error = 0;
+    SocketKind = Local;
+    return true;
+}
+
+// UbiSocket::Bind
+bool UbiSocket::Bind( const char* Name, unsigned short Port )
+{
+    sockaddr_in* Local;
+    int LocalSize;
+
+    if ( NewSocketAddress( SocketKind, Name, Port, &Local, &LocalSize ) ) {
+        if ( bind( Handle, (sockaddr*)Local, LocalSize ) == SOCKET_ERROR ) {
+            UbiRelease( Local );
+        } else {
+            UbiRelease( Local );
+            Error = 0;
+            return true;
+        }
+    }
+    Error = WSAGetLastError();
+    return false;
+}
+
 // UbiSocket::Bind
 bool UbiSocket::Bind( unsigned int Address, unsigned short Port )
 {
@@ -305,6 +446,80 @@ bool UbiSocket::Bind( unsigned int Address, unsigned short Port )
             Error = 0;
             return true;
         }
+    }
+    Error = WSAGetLastError();
+    return false;
+}
+
+// UbiSocket::Listen
+bool UbiSocket::Listen()
+{
+    if ( listen( Handle, SOMAXCONN ) == SOCKET_ERROR ) {
+        Error = WSAGetLastError();
+        return false;
+    }
+    Error = 0;
+    return true;
+}
+
+// UbiSocket::Accept: makes the socket of a new connection.
+bool UbiSocket::Accept( UbiSocket** Accepted )
+{
+    sockaddr_in Peer;
+    int PeerSize = sizeof( Peer );
+    SOCKET NewHandle = accept( Handle, (sockaddr*)&Peer, &PeerSize );
+
+    if ( NewHandle != INVALID_SOCKET ) {
+        *Accepted = new UbiSocket( NewHandle, SocketKind );
+        Error = 0;
+        return true;
+    }
+    Error = WSAGetLastError();
+    return false;
+}
+
+// UbiSocket::Connect: waits for a socket that does not block until the connection stands.
+bool UbiSocket::Connect( const char* Host, unsigned short Port )
+{
+    sockaddr_in* Peer = 0;
+    int PeerSize;
+
+    if ( NewSocketAddress( SocketKind, Host, Port, &Peer, &PeerSize ) ) {
+        if ( connect( Handle, (sockaddr*)Peer, PeerSize ) != 0 ) {
+            Error = WSAGetLastError();
+            if ( Error == WSAEWOULDBLOCK ) {
+                fd_set Writable;
+                timeval Timeout;
+
+                Writable.fd_count = 1;
+                Writable.fd_array[0] = Handle;
+                Timeout.tv_sec = GConnectTimeout;
+                Timeout.tv_usec = 0;
+                if ( select( 64, 0, &Writable, 0, &Timeout ) == 1
+                    && __WSAFDIsSet( Handle, &Writable ) ) {
+                    char bFailed;
+                    int Size = sizeof( int );
+
+                    getsockopt( Handle, SOL_SOCKET, SO_ERROR, &bFailed, &Size );
+                    if ( !bFailed ) {
+                        UbiRelease( Peer );
+                        Error = 0;
+                        return true;
+                    }
+                    UbiRelease( Peer );
+                    Error = WSAGetLastError();
+                    return false;
+                }
+                UbiRelease( Peer );
+                Error = WSAGetLastError();
+                return false;
+            }
+            UbiRelease( Peer );
+            return false;
+        }
+        UbiRelease( Peer );
+        Error = 0;
+        return true;
     }
     Error = WSAGetLastError();
     return false;
@@ -503,6 +718,76 @@ int UbiSocket::ReceiveFrom( char* Data, int Size, unsigned int* Address, unsigne
     return Received;
 }
 
+// UbiSocket::ReceiveFrom
+int UbiSocket::ReceiveFrom( char* Data, int Size, char* AddressText, unsigned short* Port,
+    bool bPeek )
+{
+    sockaddr_in Peer;
+    int PeerSize = sizeof( Peer );
+    int Received = recvfrom( Handle, Data, Size, bPeek ? MSG_PEEK : 0, (sockaddr*)&Peer,
+        &PeerSize );
+
+    if ( Received == SOCKET_ERROR ) {
+        if ( WSAGetLastError() == WSAEWOULDBLOCK ) {
+            Error = 0;
+            return 0;
+        }
+        return -1;
+    }
+    strncpy( AddressText, inet_ntoa( Peer.sin_addr ), 0x81 );
+    *Port = ntohs( Peer.sin_port );
+    Error = 0;
+    return Received;
+}
+
+// UbiSocket::GetPeerAddress
+bool UbiSocket::GetPeerAddress( char* AddressText, unsigned short* Port )
+{
+    sockaddr_in Peer;
+    int PeerSize = sizeof( Peer );
+
+    if ( getpeername( Handle, (sockaddr*)&Peer, &PeerSize ) == 0 ) {
+        strncpy( AddressText, inet_ntoa( Peer.sin_addr ), 0x81 );
+        *Port = ntohs( Peer.sin_port );
+        Error = 0;
+        return true;
+    }
+    Error = WSAGetLastError();
+    return false;
+}
+
+// UbiSocket::GetPeerAddress
+bool UbiSocket::GetPeerAddress( unsigned int* Address, unsigned short* Port )
+{
+    sockaddr_in Peer;
+    int PeerSize = sizeof( Peer );
+
+    if ( getpeername( Handle, (sockaddr*)&Peer, &PeerSize ) == 0 ) {
+        *Address = Peer.sin_addr.s_addr;
+        *Port = ntohs( Peer.sin_port );
+        Error = 0;
+        return true;
+    }
+    Error = WSAGetLastError();
+    return false;
+}
+
+// UbiSocket::GetLocalAddress
+bool UbiSocket::GetLocalAddress( char* AddressText, unsigned short* Port )
+{
+    sockaddr_in Peer;
+    int PeerSize = sizeof( Peer );
+
+    if ( getsockname( Handle, (sockaddr*)&Peer, &PeerSize ) == 0 ) {
+        strncpy( AddressText, inet_ntoa( Peer.sin_addr ), 0x81 );
+        *Port = ntohs( Peer.sin_port );
+        Error = 0;
+        return true;
+    }
+    Error = WSAGetLastError();
+    return false;
+}
+
 // UbiSocket::GetLocalAddress
 bool UbiSocket::GetLocalAddress( unsigned int* Address, unsigned short* Port )
 {
@@ -594,6 +879,20 @@ bool UbiSocket::SetSendBufferSize( int Size )
     return false;
 }
 
+// UbiSocket::GetSendBufferSize
+int UbiSocket::GetSendBufferSize()
+{
+    int Value;
+    int Size = sizeof( Value );
+
+    if ( getsockopt( Handle, SOL_SOCKET, SO_SNDBUF, (char*)&Value, &Size ) == 0 ) {
+        Error = 0;
+        return Value;
+    }
+    Error = WSAGetLastError();
+    return -1;
+}
+
 // UbiSocket::SetReceiveBufferSize
 bool UbiSocket::SetReceiveBufferSize( int Size )
 {
@@ -603,4 +902,18 @@ bool UbiSocket::SetReceiveBufferSize( int Size )
     }
     Error = WSAGetLastError();
     return false;
+}
+
+// UbiSocket::GetReceiveBufferSize
+int UbiSocket::GetReceiveBufferSize()
+{
+    int Value;
+    int Size = sizeof( Value );
+
+    if ( getsockopt( Handle, SOL_SOCKET, SO_RCVBUF, (char*)&Value, &Size ) == 0 ) {
+        Error = 0;
+        return Value;
+    }
+    Error = WSAGetLastError();
+    return -1;
 }

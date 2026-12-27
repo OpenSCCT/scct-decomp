@@ -15,6 +15,33 @@ HashModule_SHA1::HashModule_SHA1()
     memset( Digest, 0, sizeof( Digest ) );
 }
 
+// HashModule_SHA1::HashModule_SHA1: the digest of the rest of a file.
+HashModule_SHA1::HashModule_SHA1( FILE* File )
+    : HashAlgorithm( Sha1 )
+{
+    unsigned char Buffer[0x400];
+    unsigned int Length;
+
+    Hash = new SecureHashAlgorithm1;
+    memset( Digest, 0, sizeof( Digest ) );
+    while ( ( Length = fread( Buffer, 1, sizeof( Buffer ), File ) ) != 0 ) {
+        Hash->Update( Buffer, Length );
+    }
+    Hash->Final( Digest );
+    bFinal = true;
+}
+
+// HashModule_SHA1::HashModule_SHA1: the digest of some bytes.
+HashModule_SHA1::HashModule_SHA1( const unsigned char* Data, unsigned int Size )
+    : HashAlgorithm( Sha1 )
+{
+    Hash = new SecureHashAlgorithm1;
+    memset( Digest, 0, sizeof( Digest ) );
+    Hash->Update( Data, Size );
+    Hash->Final( Digest );
+    bFinal = true;
+}
+
 // HashModule_SHA1::~HashModule_SHA1
 HashModule_SHA1::~HashModule_SHA1()
 {
@@ -94,6 +121,33 @@ HashModule_MD5::HashModule_MD5()
     bFinal = false;
     Hash = new MD5;
     memset( Digest, 0, sizeof( Digest ) );
+}
+
+// HashModule_MD5::HashModule_MD5: the digest of the rest of a file.
+HashModule_MD5::HashModule_MD5( FILE* File )
+    : HashAlgorithm( Md5 )
+{
+    unsigned char Buffer[0x400];
+    unsigned int Length;
+
+    Hash = new MD5;
+    memset( Digest, 0, sizeof( Digest ) );
+    while ( ( Length = fread( Buffer, 1, sizeof( Buffer ), File ) ) != 0 ) {
+        Hash->Update( Buffer, Length );
+    }
+    Hash->Final( Digest );
+    bFinal = true;
+}
+
+// HashModule_MD5::HashModule_MD5: the digest of some bytes.
+HashModule_MD5::HashModule_MD5( const unsigned char* Data, unsigned int Size )
+    : HashAlgorithm( Md5 )
+{
+    Hash = new MD5;
+    memset( Digest, 0, sizeof( Digest ) );
+    Hash->Update( Data, Size );
+    Hash->Final( Digest );
+    bFinal = true;
 }
 
 // HashModule_MD5::~HashModule_MD5

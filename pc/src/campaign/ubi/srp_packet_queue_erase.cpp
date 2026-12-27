@@ -2,5 +2,5 @@
 
 #include "srp_packet.h"
 
-template class TUbiOwnedQueue<SrpPacket>;
-template class _STL::deque<SrpPacket*, ExtAlloc::Allocator<SrpPacket*> >;
+template class clPointerDeque<clSegment>;
+template class _STL::deque<clSegment*, ExtAlloc::Allocator<clSegment*> >;

@@ -78,6 +78,7 @@ public:
     void AddReference( clDataStr* Value );
     void AddReference( clDataBin* Value );
     void AddReference( clDataList* Value );
+    void Add( char Character );
     void Add( const clDataText& Text );
     void Add( const char* Bytes, unsigned Size );
     void Add( const clDataBin& Value );
@@ -314,6 +315,12 @@ public:
         return *this;
     }
 
+    clDataStr& operator=( char Character )
+    {
+        *(clDataText*)this = Character;
+        return *this;
+    }
+
     clDataStr& operator=( const clDataStr& Other )
     {
         if ( &Other != this ) {
@@ -351,6 +358,7 @@ public:
     }
 
     void Assign( const _STL::vector<char, ExtAlloc::Allocator<char> >& Bytes );
+    void Assign( const clDataText& Text );
 
     clDataBin& operator=( const clDataBin& Other )
     {

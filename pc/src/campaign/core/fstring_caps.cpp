@@ -2,14 +2,7 @@
 //
 // Both are compiled as the engine is, without exception frames. Caps shows that the constructor
 // stands in the same file: the compiler knows there that it keeps no pointer to the new text.
-#include "containers.h"
-
-// FString::FString: a copy of plain characters
-FString::FString(const TCHAR *In) : TArray<TCHAR>(*In ? (appStrlen(In) + 1) : 0)
-{
-    if (ArrayNum)
-        appMemcpy(Data, In, ArrayNum * sizeof(TCHAR));
-}
+#include "fstring_inline.h"
 
 // FString::Caps: a copy in capitals
 FString FString::Caps() const

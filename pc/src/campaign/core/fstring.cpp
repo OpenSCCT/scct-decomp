@@ -1,5 +1,5 @@
 // fstring.cpp -- FString: searching, copying in capitals and joining
-#include "containers.h"
+#include "fstring_inline.h"
 
 // FString::InStr: the position of the first or last copy of SubStr, or -1
 INT FString::InStr(const TCHAR *SubStr, UBOOL Right) const
@@ -17,32 +17,6 @@ INT FString::InStr(const TCHAR *SubStr, UBOOL Right) const
             return i;
     }
     return -1;
-}
-
-// FString::operator+=: adds a text at the end
-FString &FString::operator+=(const TCHAR *Str)
-{
-    if (ArrayNum) {
-        INT Index = ArrayNum - 1;
-        Add(appStrlen(Str));
-        appStrcpy(&(*this)(Index), Str);
-    } else if (*Str) {
-        Add(appStrlen(Str) + 1);
-        appStrcpy(&(*this)(0), Str);
-    }
-    return *this;
-}
-
-// FString::operator+: this text and another one behind it
-FString FString::operator+(const TCHAR *Str) const
-{
-    return FString(*this) += Str;
-}
-
-// FString::operator+: this text and another one behind it
-FString FString::operator+(const FString &Str) const
-{
-    return operator+(*Str);
 }
 
 // FString::Mid: Count characters from Start on

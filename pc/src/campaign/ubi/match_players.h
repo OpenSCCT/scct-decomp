@@ -25,6 +25,8 @@ public:
 
     void Set( const char* Player, unsigned int ValueId, int Value );
     clDataList* Store( clDataList* Output );
+    bool Load( const clDataList* Input );
+    void Print();
 
     void Clear()
     {

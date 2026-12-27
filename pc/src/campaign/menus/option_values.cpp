@@ -11,23 +11,23 @@
 #include "../sound/audio_subsystem.h"
 
 // COptionListener::OnValueChosen
-void COptionListener::OnValueChosen(INT Index, INT Option, const FString &Text)
+void COptionListener::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
 }
 
 // COptionListener::OnValueCanceled
-void COptionListener::OnValueCanceled(INT Option2, INT Option3, INT Option4)
+void COptionListener::OnValueCanceled(INT Index, INT LineNumber, const FString &Text)
 {
 }
 
-// COptionListener::OnValueKey
-void COptionListener::OnValueKey(INT Option2, INT Option3, INT Option4)
+// COptionListener::OnValueSelected
+void COptionListener::OnValueSelected(INT Index, INT LineNumber, const FString &Text)
 {
 }
 
 // COption::COption
 COption::COption(UBOOL bInAll)
-    : bAll(bInAll)
+    : COptionListener(bInAll)
 {
 }
 
@@ -53,7 +53,7 @@ bool COption::Store(FSessionOptions *Options)
 }
 
 // COption::OnValueCanceled
-void COption::OnValueCanceled(INT Option2, INT Option3, INT Option4)
+void COption::OnValueCanceled(INT Index, INT LineNumber, const FString &Text)
 {
 }
 
@@ -70,7 +70,7 @@ INT CSessionMapOption::GetIndex()
 }
 
 // COption::OnValueChosen
-void COption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void COption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     if (List)
         List->Refresh();
@@ -119,7 +119,7 @@ bool CSessionNameOption::Store(FSessionOptions *Options)
 }
 
 // CSessionNameOption::OnValueCanceled
-void CSessionNameOption::OnValueCanceled(INT Option2, INT Option3, INT Option4)
+void CSessionNameOption::OnValueCanceled(INT Index, INT LineNumber, const FString &Text)
 {
     List->GetManager()->SetTyping(false);
 }
@@ -138,7 +138,7 @@ void CSessionMapOption::SetMode(INT InMode)
 }
 
 // CSessionMapOption::OnValueChosen
-void CSessionMapOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CSessionMapOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     this->Index = Index;
     if (List)
@@ -204,7 +204,7 @@ bool CSessionDifficultyOption::Store(FSessionOptions *Options)
 }
 
 // CSessionDifficultyOption::OnValueChosen
-void CSessionDifficultyOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CSessionDifficultyOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     Difficulty = Index + (bAll ? 0 : 1);
     if (List)
@@ -259,7 +259,7 @@ void CSessionPrivateOption::LoadSettings(const FSessionSettings *Settings)
 }
 
 // CSessionPrivateOption::OnValueChosen
-void CSessionPrivateOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CSessionPrivateOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
 }
 
@@ -322,7 +322,7 @@ bool CSessionLanguageOption::Store(FSessionOptions *Options)
 }
 
 // CSessionLanguageOption::OnValueChosen
-void CSessionLanguageOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CSessionLanguageOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     Language = Index + (bAll ? 0 : 1);
     if (List)
@@ -451,7 +451,7 @@ bool CSessionModeOption::Store(FSessionOptions *Options)
 }
 
 // CSessionModeOption::OnValueChosen
-void CSessionModeOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CSessionModeOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     if (bAll) {
         if (Index == 0)
@@ -474,7 +474,7 @@ CNumberOption::CNumberOption(INT InMin, INT InMax, INT InStep, UBOOL bInAll)
 }
 
 // CNumberOption::OnValueCanceled
-void CNumberOption::OnValueCanceled(INT Option2, INT Option3, INT Option4)
+void CNumberOption::OnValueCanceled(INT Index, INT LineNumber, const FString &Text)
 {
 }
 
@@ -505,7 +505,7 @@ CYesNoOption::CYesNoOption(UBOOL bInAll)
 }
 
 // CYesNoOption::OnValueCanceled
-void CYesNoOption::OnValueCanceled(INT Option2, INT Option3, INT Option4)
+void CYesNoOption::OnValueCanceled(INT Index, INT LineNumber, const FString &Text)
 {
 }
 
@@ -536,7 +536,7 @@ void CYesNoOption::SelectPrevious()
 }
 
 // CYesNoOption::OnValueChosen
-void CYesNoOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CYesNoOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     Value = bAll ? Index - 1 : Index;
     if (List)
@@ -744,7 +744,7 @@ bool CSessionPasswordOption::Store(FSessionOptions *Options)
 }
 
 // CSessionPasswordOption::OnValueCanceled
-void CSessionPasswordOption::OnValueCanceled(INT Option2, INT Option3, INT Option4)
+void CSessionPasswordOption::OnValueCanceled(INT Index, INT LineNumber, const FString &Text)
 {
     List->GetManager()->SetTyping(false);
 }
@@ -762,7 +762,7 @@ void CSessionPasswordOption::SetPassword(const TCHAR *Text)
 }
 
 // CSessionNameOption::OnValueChosen
-void CSessionNameOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CSessionNameOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     List->GetManager()->SetTyping(false);
     SetName(*Text);
@@ -809,9 +809,10 @@ bool CSessionMapOption::Store(FSessionOptions *Options)
 }
 
 // CNumberOption::OnValueChosen
-void CNumberOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CNumberOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
-    if (bAll && appStricmp(*Text, Localize(L"OPTIONSVALUE", L"OptionAll", L"Localization\\PreGameMenus", 0, 0, 1)) == 0)
+    if (bAll
+        && appStricmp(*Text, Localize(L"OPTIONSVALUE", L"OptionAll", L"Localization\\PreGameMenus", 0, 0, 1)) == 0)
         Number = Min - 1;
     else
         Number = appAtoi(*Text);
@@ -823,7 +824,7 @@ void CNumberOption::OnValueChosen(INT Index, INT Option, const FString &Text)
 }
 
 // CSessionPasswordOption::OnValueChosen
-void CSessionPasswordOption::OnValueChosen(INT Index, INT Option, const FString &Text)
+void CSessionPasswordOption::OnValueChosen(INT Index, INT LineNumber, const FString &Text)
 {
     List->GetManager()->SetTyping(false);
     SetPassword(*Text);
@@ -869,7 +870,8 @@ void CSessionNameOption::FromProfile(CPlayerProfile *Profile)
 // CSessionNameOption::GetTitle
 FString CSessionNameOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionName", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionName", L"Localization\\PreGameMenus", 0, 0,
+                            1));
 }
 
 // CSessionNameOption::GetValue
@@ -889,7 +891,8 @@ CSessionMapOption::CSessionMapOption(UBOOL bInAll)
 // CSessionMapOption::GetTitle
 FString CSessionMapOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionMission", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionMission", L"Localization\\PreGameMenus", 0,
+                            0, 1));
 }
 
 // GetMapTitle
@@ -905,114 +908,136 @@ FString GetMapTitle(INT MapId, UBOOL bAll)
             Title = *Map->FileName;
         return FString(Title);
     }
-    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown",
+                            L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // CSessionDifficultyOption::GetTitle
 FString CSessionDifficultyOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionDifficulty", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionDifficulty", L"Localization\\PreGameMenus",
+                            0, 0, 1));
 }
 
 // GetDifficultyName
 FString GetDifficultyName(INT Difficulty, UBOOL bAll)
 {
     if (Difficulty > 0 && Difficulty < 4)
-        return FString(Localize(L"OPTIONSVALUE", *FString::Printf(L"Difficulty[%i]", Difficulty), L"Localization\\PreGameMenus", 0, 0, 1));
-    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSVALUE", *FString::Printf(L"Difficulty[%i]", Difficulty),
+                                L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown",
+                            L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // CSessionPrivateOption::GetTitle
 FString CSessionPrivateOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionPrivate", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionPrivate", L"Localization\\PreGameMenus", 0,
+                            0, 1));
 }
 
 // GetYesNoName
 FString GetYesNoName(UBOOL bYes)
 {
-    return FString(Localize(L"OPTIONSVALUE", bYes ? L"OptionYes" : L"OptionNo", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSVALUE", bYes ? L"OptionYes" : L"OptionNo",
+                            L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // CSessionLanguageOption::GetTitle
 FString CSessionLanguageOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionLanguage", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionLanguage", L"Localization\\PreGameMenus", 0,
+                            0, 1));
 }
 
 // GetLanguageName
 FString GetLanguageName(INT Language, UBOOL bAll)
 {
     if (Language > 0 && Language < 10)
-        return FString(Localize(L"OPTIONSVALUE", *FString::Printf(L"Language[%i]", Language), L"Localization\\PreGameMenus", 0, 0, 1));
-    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSVALUE", *FString::Printf(L"Language[%i]", Language),
+                                L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown",
+                            L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // CSessionVoiceOption::GetTitle
 FString CSessionVoiceOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionVoice", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionVoice", L"Localization\\PreGameMenus", 0, 0,
+                            1));
 }
 
 // CSessionFriendlyFireOption::GetTitle
 FString CSessionFriendlyFireOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionFriendlyFire", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionFriendlyFire", L"Localization\\PreGameMenus",
+                            0, 0, 1));
 }
 
 // CSessionModeOption::GetTitle
 FString CSessionModeOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"SessionMode", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"SessionMode", L"Localization\\PreGameMenus", 0, 0,
+                            1));
 }
 
 // GetModeName
 FString GetModeName(INT Mode, UBOOL bAll)
 {
     if (Mode > 0 && Mode < 4)
-        return FString(Localize(L"OPTIONSVALUE", *FString::Printf(L"Mode[%i]", Mode), L"Localization\\PreGameMenus", 0, 0, 1));
-    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSVALUE", *FString::Printf(L"Mode[%i]", Mode),
+                                L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : L"OptionUnknown",
+                            L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // GetNumberName
 FString GetNumberName(INT Number, UBOOL bAll)
 {
     if (bAll)
-        return FString(Localize(L"OPTIONSVALUE", L"OptionAll", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSVALUE", L"OptionAll", L"Localization\\PreGameMenus", 0, 0,
+                                1));
     return FString(*FString::Printf(L"%i", Number));
 }
 
 // GetYesNoAllName
 FString GetYesNoAllName(UBOOL bYes, UBOOL bAll)
 {
-    return FString(Localize(L"OPTIONSVALUE", bAll ? L"OptionAll" : bYes ? L"OptionYes" : L"OptionNo", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSVALUE",
+                            bAll ? L"OptionAll" : bYes ? L"OptionYes" : L"OptionNo",
+                                L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // CControllerVibrationOption::GetTitle
 FString CControllerVibrationOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"ControllerVibration", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"ControllerVibration", L"Localization\\PreGameMenus",
+                            0, 0, 1));
 }
 
 // CControllerInvertLookOption::GetTitle
 FString CControllerInvertLookOption::GetTitle()
 {
     if (bVertical)
-        return FString(Localize(L"OPTIONSTITLE", L"ControllerInvertLook", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSTITLE", L"ControllerInvertLook",
+                                L"Localization\\PreGameMenus", 0, 0, 1));
     return FString(
-        Localize(L"OPTIONSTITLE", L"ControllerInvertLookSide", L"Localization\\PreGameMenus", 0, 0, 1));
+        Localize(L"OPTIONSTITLE", L"ControllerInvertLookSide", L"Localization\\PreGameMenus", 0, 0,
+                 1));
 }
 
 // CControllerAimingSensitivityOption::GetTitle
 FString CControllerAimingSensitivityOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"ControllerAimingSensitivity", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"ControllerAimingSensitivity",
+                            L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // CBrightnessOption::GetTitle
 FString CBrightnessOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"Brightness", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"Brightness", L"Localization\\PreGameMenus", 0, 0,
+                            1));
 }
 
 // CContrastOption::GetTitle
@@ -1024,37 +1049,43 @@ FString CContrastOption::GetTitle()
 // CVoiceThroughSpeakersOption::GetTitle
 FString CVoiceThroughSpeakersOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"VoiceThroughSpeakers", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"VoiceThroughSpeakers",
+                            L"Localization\\PreGameMenus", 0, 0, 1));
 }
 
 // CVoiceMaskingOption::GetTitle
 FString CVoiceMaskingOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"VoiceMasking", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"VoiceMasking", L"Localization\\PreGameMenus", 0, 0,
+                            1));
 }
 
 // CAppearOfflineOption::GetTitle
 FString CAppearOfflineOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"AppearOffline", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"AppearOffline", L"Localization\\PreGameMenus", 0, 0,
+                            1));
 }
 
 // CQuickMatchVoiceOption::GetTitle
 FString CQuickMatchVoiceOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"QuickMatchVoice", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"QuickMatchVoice", L"Localization\\PreGameMenus", 0,
+                            0, 1));
 }
 
 // CQuickMatchModeOption::GetTitle
 FString CQuickMatchModeOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"QuickMatchMode", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"QuickMatchMode", L"Localization\\PreGameMenus", 0,
+                            0, 1));
 }
 
 // CVoiceDetectionOption::GetTitle
 FString CVoiceDetectionOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"VoiceDetection", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"VoiceDetection", L"Localization\\PreGameMenus", 0,
+                            0, 1));
 }
 
 // CVolumeOption::GetTitle
@@ -1062,27 +1093,34 @@ FString CVolumeOption::GetTitle()
 {
     switch (Volume) {
     case VOLUME_MUSIC:
-        return FString(Localize(L"OPTIONSTITLE", L"MusicVolume", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSTITLE", L"MusicVolume", L"Localization\\PreGameMenus", 0,
+                                0, 1));
     case VOLUME_AMBIENT:
-        return FString(Localize(L"OPTIONSTITLE", L"AmbientVolume", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSTITLE", L"AmbientVolume", L"Localization\\PreGameMenus",
+                                0, 0, 1));
     case VOLUME_SOUND_EFFECTS:
-        return FString(Localize(L"OPTIONSTITLE", L"SoundEffectsVolume", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSTITLE", L"SoundEffectsVolume",
+                                L"Localization\\PreGameMenus", 0, 0, 1));
     case VOLUME_VOICE:
-        return FString(Localize(L"OPTIONSTITLE", L"VoiceVolume", L"Localization\\PreGameMenus", 0, 0, 1));
+        return FString(Localize(L"OPTIONSTITLE", L"VoiceVolume", L"Localization\\PreGameMenus", 0,
+                                0, 1));
     }
-    return FString(Localize(L"OPTIONSTITLE", L"OptionUnknown", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"OptionUnknown", L"Localization\\PreGameMenus", 0, 0,
+                            1));
 }
 
 // CShowCommunicationsOption::GetTitle
 FString CShowCommunicationsOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"ShowCommunications", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"ShowCommunications", L"Localization\\PreGameMenus",
+                            0, 0, 1));
 }
 
 // CVoiceSensitivityOption::GetTitle
 FString CVoiceSensitivityOption::GetTitle()
 {
-    return FString(Localize(L"OPTIONSTITLE", L"VoiceSensitivity", L"Localization\\PreGameMenus", 0, 0, 1));
+    return FString(Localize(L"OPTIONSTITLE", L"VoiceSensitivity", L"Localization\\PreGameMenus", 0,
+                            0, 1));
 }
 
 // CSessionPasswordOption::Edit
@@ -1097,7 +1135,8 @@ void CSessionPasswordOption::Edit()
 // CSessionPasswordOption::GetTitle
 FString CSessionPasswordOption::GetTitle()
 {
-    return FString(Localize(L"AuthenticationMenu", L"PasswordCaption", L"Localization\\PreGame_PC", 0, 0, 1));
+    return FString(Localize(L"AuthenticationMenu", L"PasswordCaption", L"Localization\\PreGame_PC",
+                            0, 0, 1));
 }
 
 // CSessionPasswordOption::GetValue
@@ -1265,9 +1304,12 @@ void CYesNoOption::Edit()
 {
     if (bAll) {
         TArray<FString> Names;
-        new(Names) FString(Localize(L"OPTIONSVALUE", L"OptionAll", L"Localization\\PreGameMenus", 0, 0, 1));
-        new(Names) FString(Localize(L"OPTIONSVALUE", L"OptionNo", L"Localization\\PreGameMenus", 0, 0, 1));
-        new(Names) FString(Localize(L"OPTIONSVALUE", L"OptionYes", L"Localization\\PreGameMenus", 0, 0, 1));
+        new(Names) FString(Localize(L"OPTIONSVALUE", L"OptionAll", L"Localization\\PreGameMenus",
+                                    0, 0, 1));
+        new(Names) FString(Localize(L"OPTIONSVALUE", L"OptionNo", L"Localization\\PreGameMenus", 0,
+                                    0, 1));
+        new(Names) FString(Localize(L"OPTIONSVALUE", L"OptionYes", L"Localization\\PreGameMenus",
+                                    0, 0, 1));
         if (List)
             List->OfferValues(Names, bAll ? Value + 1 : Value, this);
     } else {
@@ -1279,7 +1321,8 @@ void CYesNoOption::Edit()
 // CVoiceThroughSpeakersOption::Edit: guess: nothing in the program calls it
 void CVoiceThroughSpeakersOption::Edit()
 {
-    if (List && List->GetManager() && List->GetManager()->GetEngine() && !List->GetManager()->GetEngine()->VirtualSlot69())
+    if (List && List->GetManager() && List->GetManager()->GetEngine()
+        && !List->GetManager()->GetEngine()->VirtualSlot69())
         return;
     CYesNoOption::Edit();
 }

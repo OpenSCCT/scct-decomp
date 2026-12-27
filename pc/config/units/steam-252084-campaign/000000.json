@@ -20869,13 +20869,19 @@
       "src/campaign/math/perlin_noise.h",
       "src/campaign/math/app_math.h",
       "src/campaign/level/check_result.h",
-      "src/campaign/materials/material.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
       "src/campaign/object/class.h",
       "src/campaign/core/guid.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/softbody/soft_body_actor.h",
       "src/campaign/sound/audio_subsystem.h",
       "src/campaign/game/objects/gameplay_object.h",
       "src/campaign/game/event_names.h",
-      "src/campaign/level/primitive.h",
       "src/campaign/game/ai/ai_manager.h",
       "src/campaign/game/mission/echelon_level_info.h",
       "src/campaign/game/interactions/interact_object.h",
@@ -20903,7 +20909,7 @@
     },
     "match": {
       "bytes_sha256": "ab59bdfaf0fe80061bb03d50b5f498529e33897f2de58336407934eb192185f2",
-      "inputs_sha256": "dadf8c282cfb059e930e3220203104f23b8ade0a351f46b28bf0b225c697075e"
+      "inputs_sha256": "194e85a9e1fa68fdea7109ac2fbbbe3ae98e796172ca2a7a13d31efa3b74e65c"
     }
   },
   {
@@ -20967,11 +20973,130 @@
     }
   },
   {
+    "id": "f-string-operator-assign-7a00",
+    "offset": 31232,
+    "size": 98,
+    "inputs": [
+      "src/campaign/menus/widget_access.cpp",
+      "src/campaign/menus/widget_access.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/magma/instances.h",
+      "src/campaign/magma/children.h",
+      "src/campaign/magma/areas.h",
+      "src/campaign/magma/block_pool.h",
+      "src/campaign/magma/allocator.h",
+      "src/campaign/magma/handlers.h",
+      "src/campaign/magma/geometry.h",
+      "src/campaign/magma/reference.h",
+      "src/campaign/magma/visitor.h",
+      "src/campaign/magma/contents.h",
+      "src/campaign/magma/keyframes.h",
+      "src/campaign/magma/interpolation.h",
+      "src/campaign/magma/list_content.h",
+      "src/campaign/magma/min_max.h",
+      "src/campaign/magma/text.h",
+      "src/campaign/magma/fonts.h",
+      "src/campaign/magma/slider_content.h",
+      "src/campaign/magma/package.h",
+      "src/campaign/core/app_text.h"
+    ],
+    "rebuilt_symbol": "??4FString@@QAEAAV0@PBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/widget_access_71g.obj src/campaign/menus/widget_access.cpp",
+    "identification": "FString::operator=: inline member of the library's headers. ",
+    "system_headers": {
+      "cerrno": "f31d56309ca456cc5c784446186e553c63249643871f5e9676263493038609d0",
+      "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "cstdio": "31e62e881a66ec2ad45f6a7fa0ebbe8df89a3f5e18c8ef5c03bf7890f0416b75",
+      "cstdlib": "80140a139d1a279498626bb058782143066aeda209c892a960852b077d43b3c8",
+      "cstring": "05a58843ee4f665647127b1d0adb5e89b46478e334cfe29b1c5c2a1ebcca9cc9",
+      "ctype.h": "a1a124f5911dba4756fdbd63fdeacab9b0f084ee7138fdee2d1847d5918a3ff5",
+      "cwchar": "5b27fd83016ca2b857f5b92257486ca83a736fa42d4c67b688986f42a40026e3",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "errno.h": "7cdfb7a4e660b02be86ccf432bc60fff0486d61622d5c38777d2d5a64cdf099e",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "functional": "754623cb690bd380fac9c97dec28881799070684ea663ffb481f25edd284fb1f",
+      "ios": "3e52d6288e20c451759bc4e9990e4e8e119f54e8e89578526010a649298a92d3",
+      "iosfwd": "37ef9af2fa1071a2d1d22c30a6ecac0041e8693d01709fbf3f919da5abf17d22",
+      "istream": "9ff57f9feef24f14c4fbb5bebbfdbe73d0ee0476f6a9f136b0d83300b2ec111c",
+      "iterator": "9a466a51cf2a9b0a294052d2023429b544f195b71e5a01732c973265a7e44fdb",
+      "limits.h": "0e47207ac6fa4b2de2db2c4b07a50fab3f9552a7857e665178a81e9158846ad5",
+      "list": "7bbe500adfa575aacefb650d126667b9de3da1076a067e6eed13258b2d61a7b1",
+      "locale.h": "5a18a184da1d68f80a538e7be1314ffd21c5f1bf03317f6e0c83861ad0c11f40",
+      "map": "86e81cf27165bfdcd9505c705d9e863f43d42a4ce6491146fd7e67e1766fbe12",
+      "memory": "c99b80d470c9c5dea11d67feaf813dd3d58b560671d22f4dc697374aaf0f9e0e",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "ostream": "cf6d5151b8abb2e0c324e70e3b217fde0e469fbe89bdfa53e2a59975a7039ccc",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdexcept": "685bf20b76a702666c9cd4add41b5ecf08a84257d910ff3fd00553fc9f48feda",
+      "stdexcpt.h": "2f05fe30cdb5e2e8bf5030b2f12e30f40eb3100f8aeef6b4bc8872fe1851443a",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "stdlib.h": "ae33cc3377ae49f5ca9f711a03ca09c4d53dc30002f4045ef3f025b2ed19d205",
+      "streambuf": "38d769f20faba96a8a0fa572a2cbf65435e4ceb791f41eae51939b8cf931a269",
+      "string": "b52f1dbe947edb4f483f81d3a11220bd3e47ca210f32f43bb9d44285d71f7f56",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "typeinfo": "2f5b9e632dc18015297e03cbc32d25fac9213dd638b0c823c124ba8d5f2a49af",
+      "typeinfo.h": "cf04503f8dbe52b96efaa053e091016f484ab34d9b5c336ae0a6ef06038e7db3",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "utility": "d73aa018b95139b2d2f46b4d7edb5d792d5c3a14826403636fe045fa7b78223c",
+      "vector": "8e406decc8af5b99e399f8105705b53263fb0c6398d7c6d4a0a75592fce12d73",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xdebug": "813ca79f8193569a9906cad40c40307f46dda46535b2848af8b42c6dd7e70731",
+      "xiosbase": "73a001f8dbee2c30030da2185c455cf0c488879d85c9556786645ab1d34c9705",
+      "xlocale": "fc262fc222e4fdd052a60c06e5336c81ad9b24b2c00f81b1bc1c8b659ae7640b",
+      "xlocinfo": "76f8a1d41a2be48051048e118537a037c05514cfaa65249dddd3e3534648435e",
+      "xlocinfo.h": "871585176ba13d9b92442fed0d8d666180a218150a7cc91ed43db826ed7faf74",
+      "xlocnum": "60dbf7280c2bd7e8a004fbfc891cd6b2cb898e6ea4698449c7d830f023fb3b49",
+      "xmemory": "7e6bc0966d20da9ce19f36290a82531a1500660ca58100ae2dcc3728606f9171",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
+      "xtree": "d25e3437c21108a5edfc5212386ab10e333b5f118c6550d46108dd4d3b6e2073",
+      "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "?appStrlen@@YAHPBG@Z": {
+        "va": 281849280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "66348b91272d4c83da7cefecced6c59ea805a6aeb97787982c08b22439172dec",
+      "inputs_sha256": "09951fc925fc01ccf435ace9f31ad5467680a4dda01f8b6b7d541e53e8330d1e"
+    }
+  },
+  {
     "id": "f-string-operator-multiply-7a70",
     "offset": 31344,
     "size": 16,
     "inputs": [
       "src/campaign/core/fstring.cpp",
+      "src/campaign/core/fstring_inline.h",
       "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/campaign/math/core_math.h",
@@ -21001,7 +21126,7 @@
     },
     "match": {
       "bytes_sha256": "51c5bc96ccaf2751bd5a1720bd9f4a9a3f577c8e978c2264f340993b3c2f5edb",
-      "inputs_sha256": "95f79c68cd9d98227a7b01e3ca3f125c42d811a99c9cbce9d7ccf138b85d619e"
+      "inputs_sha256": "e6ac3341865e3b167568cbec72793fe8e342ebf721f4c5d8f361ae87717f35fe"
     }
   },
   {
@@ -21131,6 +21256,7 @@
     "size": 167,
     "inputs": [
       "src/campaign/core/fstring.cpp",
+      "src/campaign/core/fstring_inline.h",
       "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/campaign/math/core_math.h",
@@ -21164,7 +21290,7 @@
     },
     "match": {
       "bytes_sha256": "16ef45ce27cc85c7fc306d19e5507c52b74df254eb81e33e3339ea158778b928",
-      "inputs_sha256": "fe9ccc13b174f9bc14a2614f322a996ec7fbaa766e86fe9dde14af8491803271"
+      "inputs_sha256": "b85ddf8d4e0b150d603146b4af4f5b5c146ede9b048bddc0073cd0cb32d5ba19"
     }
   },
   {
@@ -21796,6 +21922,7 @@
     "size": 48,
     "inputs": [
       "src/campaign/core/fstring.cpp",
+      "src/campaign/core/fstring_inline.h",
       "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/campaign/math/core_math.h",
@@ -21829,7 +21956,7 @@
     },
     "match": {
       "bytes_sha256": "8eeb74bd27d61021662163e2cd0e48c3b4e74d54f1af5ef7096d4846ad4eee38",
-      "inputs_sha256": "7c9e20a954966fdd11160eb214d7b745476815ce4983d17635d8025de8917199"
+      "inputs_sha256": "e9236b9c7857036e11e1f5e09e92325a618203f19163d199d1c575e0cedad696"
     }
   },
   {
@@ -22177,6 +22304,171 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "f-string-operator-assign-97e0",
+    "offset": 38880,
+    "size": 98,
+    "inputs": [
+      "src/campaign/menus/save_game_page.cpp",
+      "src/campaign/menus/save_game_page.h",
+      "src/campaign/menus/save_list_menu.h",
+      "src/campaign/menus/page.h",
+      "src/campaign/menus/menu_manager.h",
+      "src/campaign/menus/listeners.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/magma/handlers.h",
+      "src/campaign/magma/block_pool.h",
+      "src/campaign/magma/allocator.h",
+      "src/campaign/magma/geometry.h",
+      "src/campaign/magma/reference.h",
+      "src/campaign/magma/visitor.h",
+      "src/campaign/menus/magma_interaction.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/input/interactions.h",
+      "src/campaign/menus/player_profile.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/magma/page_stack.h",
+      "src/campaign/magma/package.h",
+      "src/campaign/magma/areas.h",
+      "src/campaign/magma/fonts.h",
+      "src/campaign/sound/audio_subsystem.h",
+      "src/campaign/magma/instances.h",
+      "src/campaign/magma/children.h",
+      "src/campaign/magma/contents.h",
+      "src/campaign/magma/keyframes.h",
+      "src/campaign/magma/interpolation.h",
+      "src/campaign/magma/list_content.h",
+      "src/campaign/magma/min_max.h",
+      "src/campaign/magma/text.h",
+      "src/campaign/magma/slider_content.h",
+      "src/campaign/magma/edit_box.h",
+      "src/campaign/magma/text_cursor.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/menus/widget_access.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/fstring_inline.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h"
+    ],
+    "rebuilt_symbol": "??4FString@@QAEAAV0@ABV0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/save_game_page_71g.obj src/campaign/menus/save_game_page.cpp",
+    "identification": "FString::operator=: inline member of the library's headers. ",
+    "system_headers": {
+      "cerrno": "f31d56309ca456cc5c784446186e553c63249643871f5e9676263493038609d0",
+      "climits": "e573a4ff5dfa556f6fc680e5eb1a31e470e4e954aa957430852b742da0232d67",
+      "cstddef": "14e5f8fe6b3f349772860d1bc8be558f2044dd3db74b84de4645f1b8e8a86e4a",
+      "cstdio": "31e62e881a66ec2ad45f6a7fa0ebbe8df89a3f5e18c8ef5c03bf7890f0416b75",
+      "cstdlib": "80140a139d1a279498626bb058782143066aeda209c892a960852b077d43b3c8",
+      "cstring": "05a58843ee4f665647127b1d0adb5e89b46478e334cfe29b1c5c2a1ebcca9cc9",
+      "ctype.h": "a1a124f5911dba4756fdbd63fdeacab9b0f084ee7138fdee2d1847d5918a3ff5",
+      "cwchar": "5b27fd83016ca2b857f5b92257486ca83a736fa42d4c67b688986f42a40026e3",
+      "eh.h": "dc5b6f47cce08ce844b623d838f4e0d90c42d810d623329d1b5ebb2c246f98df",
+      "errno.h": "7cdfb7a4e660b02be86ccf432bc60fff0486d61622d5c38777d2d5a64cdf099e",
+      "exception": "554a222bf7e60de7e2ee708b9b7dd77d318011530b6f6dc23b6e48bdd7666ecc",
+      "functional": "754623cb690bd380fac9c97dec28881799070684ea663ffb481f25edd284fb1f",
+      "ios": "3e52d6288e20c451759bc4e9990e4e8e119f54e8e89578526010a649298a92d3",
+      "iosfwd": "37ef9af2fa1071a2d1d22c30a6ecac0041e8693d01709fbf3f919da5abf17d22",
+      "istream": "9ff57f9feef24f14c4fbb5bebbfdbe73d0ee0476f6a9f136b0d83300b2ec111c",
+      "iterator": "9a466a51cf2a9b0a294052d2023429b544f195b71e5a01732c973265a7e44fdb",
+      "limits.h": "0e47207ac6fa4b2de2db2c4b07a50fab3f9552a7857e665178a81e9158846ad5",
+      "list": "7bbe500adfa575aacefb650d126667b9de3da1076a067e6eed13258b2d61a7b1",
+      "locale.h": "5a18a184da1d68f80a538e7be1314ffd21c5f1bf03317f6e0c83861ad0c11f40",
+      "map": "86e81cf27165bfdcd9505c705d9e863f43d42a4ce6491146fd7e67e1766fbe12",
+      "memory": "c99b80d470c9c5dea11d67feaf813dd3d58b560671d22f4dc697374aaf0f9e0e",
+      "new": "54945d4b40ee75baa253091f73ba27cba10c66adbc360b9dfabc5cf446e24a60",
+      "ostream": "cf6d5151b8abb2e0c324e70e3b217fde0e469fbe89bdfa53e2a59975a7039ccc",
+      "stddef.h": "d7b558f210a48ea34e92d9c218e9a2ca397f57bb2d55a25f52ed74ccc1e232d7",
+      "stdexcept": "685bf20b76a702666c9cd4add41b5ecf08a84257d910ff3fd00553fc9f48feda",
+      "stdexcpt.h": "2f05fe30cdb5e2e8bf5030b2f12e30f40eb3100f8aeef6b4bc8872fe1851443a",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "stdlib.h": "ae33cc3377ae49f5ca9f711a03ca09c4d53dc30002f4045ef3f025b2ed19d205",
+      "streambuf": "38d769f20faba96a8a0fa572a2cbf65435e4ceb791f41eae51939b8cf931a269",
+      "string": "b52f1dbe947edb4f483f81d3a11220bd3e47ca210f32f43bb9d44285d71f7f56",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8",
+      "typeinfo": "2f5b9e632dc18015297e03cbc32d25fac9213dd638b0c823c124ba8d5f2a49af",
+      "typeinfo.h": "cf04503f8dbe52b96efaa053e091016f484ab34d9b5c336ae0a6ef06038e7db3",
+      "use_ansi.h": "bfc5e6dbfb9bbfcc81dc2808654b316ba46823678b9c4bcc49437da7cc9e297c",
+      "utility": "d73aa018b95139b2d2f46b4d7edb5d792d5c3a14826403636fe045fa7b78223c",
+      "vector": "8e406decc8af5b99e399f8105705b53263fb0c6398d7c6d4a0a75592fce12d73",
+      "wchar.h": "f2d9440db1bea1d605c34dbd176f8267377a79ef7719730a2c8e511665f92a94",
+      "xdebug": "813ca79f8193569a9906cad40c40307f46dda46535b2848af8b42c6dd7e70731",
+      "xiosbase": "73a001f8dbee2c30030da2185c455cf0c488879d85c9556786645ab1d34c9705",
+      "xlocale": "fc262fc222e4fdd052a60c06e5336c81ad9b24b2c00f81b1bc1c8b659ae7640b",
+      "xlocinfo": "76f8a1d41a2be48051048e118537a037c05514cfaa65249dddd3e3534648435e",
+      "xlocinfo.h": "871585176ba13d9b92442fed0d8d666180a218150a7cc91ed43db826ed7faf74",
+      "xlocnum": "60dbf7280c2bd7e8a004fbfc891cd6b2cb898e6ea4698449c7d830f023fb3b49",
+      "xmemory": "7e6bc0966d20da9ce19f36290a82531a1500660ca58100ae2dcc3728606f9171",
+      "xstddef": "ad87b1aff13a7257a284e8e5674bca1d107eef85713f8f490b67edc7499f8452",
+      "xstring": "bd665998b999042dc6771736c928c50e484de29ffcd6c05bf9b1f1492602b28e",
+      "xtree": "d25e3437c21108a5edfc5212386ab10e333b5f118c6550d46108dd4d3b6e2073",
+      "xutility": "9d09818488b177bc21962c8f0838ad34a28e1d4989eb28a71039c92ade160bd8",
+      "yvals.h": "17ca5570565dc7040025b2b61cc638e05d419cb41ce3cefa292b7a9231ff4c0c"
+    },
+    "link_bindings": {
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "26f32afe345269b46a921e2b0d5c486ffcf57b7f6fc6075321e3ba514b72f436",
+      "inputs_sha256": "747d0edfd46e845580f8342bc41119fbf2590ef3df97945b9073fe73b0564aa4"
     }
   },
   {
@@ -23378,6 +23670,7 @@
     "size": 97,
     "inputs": [
       "src/campaign/core/fstring_caps.cpp",
+      "src/campaign/core/fstring_inline.h",
       "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/campaign/math/core_math.h",
@@ -23415,7 +23708,7 @@
     },
     "match": {
       "bytes_sha256": "af4da2979baafdbd20db751704123f538fbe331bdc164056ca60cbbf6dba5d85",
-      "inputs_sha256": "a472ed5ad4936f5bef92805a375964893236b70d4a9abcce348240504c9c6913"
+      "inputs_sha256": "8a7fbb814a339f9703fdd7904051c628f1b9a98dd551733e4d4a6756a4632823"
     }
   },
   {
@@ -23816,6 +24109,7 @@
     "size": 105,
     "inputs": [
       "src/campaign/core/fstring.cpp",
+      "src/campaign/core/fstring_inline.h",
       "src/campaign/core/containers.h",
       "src/unreal_types.h",
       "src/campaign/math/core_math.h",
@@ -23841,7 +24135,7 @@
     },
     "match": {
       "bytes_sha256": "c38bab5a9dbfd27ea4447360ddcdd27046ef8a28ce57f968af8fd2f6afe596dd",
-      "inputs_sha256": "51c50256f3c3f815d9ee387c150a9f4d0d95c0eb9674f2d5f9bfaeb64bf57150"
+      "inputs_sha256": "9da6e436d8a43e10c8e245e248b38e0c711307633109f37f07883bd24e17c5f2"
     }
   },
   {

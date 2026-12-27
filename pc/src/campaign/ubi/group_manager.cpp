@@ -31,6 +31,14 @@ ServiceProxy::~ServiceProxy()
     Clear();
 }
 
+// ServiceProxy::OnServerResult: a server that refuses fails.
+void ServiceProxy::OnServerResult( unsigned short Server, unsigned short Result, int Error )
+{
+    if ( Result == MESSAGE_FAILURE ) {
+        FailServer( Server, Error );
+    }
+}
+
 // ServiceProxy::SetReady: marks a server as connected
 void ServiceProxy::SetReady( unsigned short Server )
 {
@@ -568,6 +576,75 @@ bool ServiceProxy::RemoveAllServices( unsigned short Server, bool bNotify )
             Queue( 2, Server, MESSAGE_SERVICE, Data );
         }
         ( *Found ).second.Members.erase( Entry++ );
+    }
+    return true;
+}
+
+// ServiceProxy::RemoveService: forgets a service, found by its name, and queues a notice of it
+// when asked.
+bool ServiceProxy::RemoveService( unsigned short Server, const char* Name, unsigned short Kind,
+    unsigned short Group, bool bNotify )
+{
+    ServiceServerMap::iterator Found = Servers.find( Server );
+
+    if ( Found != Servers.end() ) {
+        ServiceMemberMap::iterator Member = ( *Found ).second.Members.begin();
+
+        while ( Member != ( *Found ).second.Members.end() ) {
+            if ( strcmp( ( *Member ).second.Name, Name ) == 0 && ( *Member ).second.Kind == Kind
+                && ( *Member ).second.Group == Group ) {
+                if ( bNotify == true && ( *Member ).second.bReady ) {
+                    clDataList Details;
+                    clDataList Data;
+
+                    Details.Add( ( *Member ).second.Name );
+                    Details.Add( ( *Member ).second.Kind );
+                    Details.Add( ( *Member ).second.Group );
+                    Data.Add( MESSAGE_SERVICE_LOST );
+                    Data.Add( Details );
+                    Queue( QueueIncoming, Server, MESSAGE_SERVICE, Data );
+                }
+                ( *Found ).second.Members.erase( Member );
+                return true;
+            }
+            ++Member;
+        }
+    }
+    return false;
+}
+
+// ServiceProxy::HasServer
+bool ServiceProxy::HasServer( unsigned short Server )
+{
+    ServiceServerMap::iterator Found = Servers.find( Server );
+
+    if ( Found != Servers.end() ) {
+        return true;
+    }
+    return false;
+}
+
+// ServiceProxy::Request: sends a request to one server; 0 when the server is not connected.
+int ServiceProxy::Request( unsigned short Server, unsigned short Type, clDataList* Data )
+{
+    ServiceServerMap::iterator Found = Servers.find( Server );
+
+    if ( Found == Servers.end() ) {
+        return 0;
+    }
+    if ( ( *Found ).second.State != 2 ) {
+        return 0;
+    }
+    return ( *Found ).second.Connection->Request( Type, Data );
+}
+
+// ServiceProxy::RequestFromAll: sends a request to every connected server.
+bool ServiceProxy::RequestFromAll( unsigned short Type, clDataList* Data )
+{
+    for ( ServiceServerMap::iterator It = Servers.begin(); It != Servers.end(); ++It ) {
+        if ( ( *It ).second.State == 2 && ( *It ).second.Connection != 0 ) {
+            ( *It ).second.Connection->Request( Type, Data );
+        }
     }
     return true;
 }

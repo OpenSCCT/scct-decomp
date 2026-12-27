@@ -5,7 +5,7 @@ namespace magma {
 
 // RectShape::RectShape
 RectShape::RectShape()
-    : Content(&key), hasFill(true), hasOutline(false)
+    : Content(&key), hasOutline(true), hasFill(false)
 {
 }
 

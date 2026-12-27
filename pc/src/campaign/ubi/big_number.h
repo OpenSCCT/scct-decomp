@@ -52,6 +52,7 @@ public:
         const unsigned long* B, unsigned int Digits );
     int Compare( const unsigned long* A, const unsigned long* B, unsigned int Digits );
     int IsZero( const unsigned long* Input, unsigned int Digits );
+    unsigned int CountBits( const unsigned long* Input, unsigned int Digits );
     unsigned int CountDigits( const unsigned long* Input, unsigned int Digits );
 
     // SetDigit: gives a number a value of one digit.

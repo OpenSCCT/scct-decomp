@@ -14,9 +14,6 @@
 #include "buffer.h"
 #include "shader_parser.h"
 
-// 0x697933
-HRESULT D3DXCreateBuffer(unsigned long size, ID3DXBuffer **buffer);
-
 // Prints a message, or names the token that the grammar does not allow. The name is invented.
 void SyntaxError(CShaderParser *parser, const char *format, ...)
 {
@@ -104,6 +101,23 @@ void FatalErrorAt(CShaderParser *parser, const ShaderToken *token, int number, c
     parser->Tokenizer->Errors.Error(token, number, "%s", message);
     parser->bError = 1;
     parser->bFatal = 1;
+}
+
+// Constructs a parser without a tree. Invented name.
+CShaderParser::CShaderParser()
+{
+    Tokenizer = NULL;
+    Stack = NULL;
+    Scope = NULL;
+    Usages = NULL;
+}
+
+// Deletes what a broken-off run has left. Invented name.
+CShaderParser::~CShaderParser()
+{
+    delete Stack;
+    delete Scope;
+    delete Usages;
 }
 
 // Hands a node on; a production without one ends the compilation.
@@ -854,8 +868,8 @@ CNode *CShaderParser::MakeLoop(CNode *first, CNodeExpression *condition, CNode *
     CNodeList *list;
     if ((first && !(statement->First = first->Copy()))
         || (condition && !(statement->Condition = condition->Copy()))
-        || (step && !(statement->Body = MakeStatement(step)))
-        || (body && !(statement->Otherwise = body->Copy()))
+        || (step && !(statement->Step = MakeStatement(step)))
+        || (body && !(statement->Body = body->Copy()))
         || !(list = new CNodeList(statement, NULL, "Stmts"))) {
         delete statement;
         return NULL;
@@ -2480,8 +2494,8 @@ CNode *CShaderParser::MakeTest(CNodeExpression *condition, CNode *positive, CNod
     statement->Statement = STATEMENT_IF;
     CNodeList *list;
     if (!(statement->Condition = condition->Copy())
-        || (positive && !(statement->Otherwise = positive->Copy()))
-        || (negative && !(statement->Scope = negative->Copy()))
+        || (positive && !(statement->Body = positive->Copy()))
+        || (negative && !(statement->Otherwise = negative->Copy()))
         || !(list = new CNodeList(statement, NULL, "Stmts"))) {
         delete statement;
         return NULL;

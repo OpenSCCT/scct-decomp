@@ -84,6 +84,41 @@ public:
     signed char GetColumnCount() const { return columns.size(); }
     bool IsEmpty() const { return lines.empty(); }
     bool IsFirstSelected() const { return selected == 0; }
+    AreaLink &GetLineLink() { return lineArea; }
+    AreaLink &GetUpLink() { return upArea; }
+    AreaLink &GetDownLink() { return downArea; }
+    const wchar_t *GetLineText(short line) const { return lines[line].text.c_str(); }
+    const wchar_t *GetCellText(short line,
+                               signed char cell) const { return lines[line].cells[cell].text.c_str(); }
+    bool IsLineDisabled(short line) const { return lines[line].disabled; }
+    // Nobody can choose the line until the list is filled again.
+    void DisableLine(short line)
+    {
+        lines[line].disabled = true;
+        SetLineState(line, STATE_Disabled);
+    }
+    void EnableLine(short line)
+    {
+        lines[line].disabled = false;
+        SetLineState(line, STATE_Enabled);
+    }
+    void SetLineDisabled(short line, bool value)
+    {
+        lines[line].disabled = value;
+        if (value)
+            SetLineState(line, STATE_Disabled);
+        else
+            SetLineState(line, STATE_Enabled);
+    }
+    void SetLineTimeOffset(short line, int value) { lines[line].timeOffset = value; }
+    void SetSpacing(signed char value) { layout.spacing = value; }
+    void SetLineLimit(unsigned char value)
+    {
+        lineLimit = value;
+        Layout();
+    }
+    void SetOrientation(int value) { orientation = value; }
+    void SetWraps(bool value) { wraps = value; }
     bool IsLastSelected() const { return selected == lines.size() - 1; }
     bool IsFirstColumn() const { return column == 0; }
     bool IsLastColumn() const { return column == columns.size() - 1; }

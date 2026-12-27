@@ -1,6 +1,6 @@
 // actions.cpp -- what the actions of a timeline or an event do
 #include "actions.h"
-#include "page_stack.h"
+#include "manager.h"
 
 namespace magma {
 

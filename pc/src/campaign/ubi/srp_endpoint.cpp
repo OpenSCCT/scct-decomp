@@ -13,6 +13,7 @@ enum {
     MaxId = 0xfffff,
     MaxConnections = 0x7fff,
     MaxReceived = 1000,
+    MaxSent = 1000,
     HeaderSize = 8
 };
 
@@ -20,7 +21,7 @@ enum {
 // connection its identifier there. A shared socket is looked up by its port. Otherwise the
 // first one that has room is taken.
 SrpEndpoint* SrpEndpoint::Open( unsigned int Address, unsigned short* InPort, unsigned short* Id,
-    SrpConnection* Connection, bool bShared )
+    clBasicProtocol* Connection, bool bShared )
 {
     SrpEndpoint* Endpoint = 0;
 
@@ -47,7 +48,7 @@ SrpEndpoint* SrpEndpoint::Open( unsigned int Address, unsigned short* InPort, un
         Endpoint = new SrpEndpoint;
         if ( Endpoint && Endpoint->Bind( Address, InPort, bShared ) && Endpoint->NewId( Id ) ) {
             Endpoint->Connections.insert(
-                _STL::pair<const unsigned short, SrpConnection*>( *Id, Connection ) );
+                _STL::pair<const unsigned short, clBasicProtocol*>( *Id, Connection ) );
             Endpoints->insert(
                 _STL::pair<const unsigned short, SrpEndpoint*>( *InPort, Endpoint ) );
             Endpoint->Port = *InPort;
@@ -68,7 +69,7 @@ SrpEndpoint* SrpEndpoint::Open( unsigned int Address, unsigned short* InPort, un
         goto Failed;
     }
     Position->second->Connections.insert(
-        _STL::pair<const unsigned short, SrpConnection*>( *Id, Connection ) );
+        _STL::pair<const unsigned short, clBasicProtocol*>( *Id, Connection ) );
     return Position->second;
 }
 
@@ -145,7 +146,7 @@ bool SrpEndpoint::Bind( unsigned int Address, unsigned short* InPort, bool bShar
                 *InPort = *InPort == LastPort ? FirstPort : *InPort + 1;
             } while ( *InPort != Stop );
         } else {
-            Socket.Bind( 0, *InPort );
+            Socket.Bind( INADDR_ANY, *InPort );
         }
     }
     Error = Socket.GetError();
@@ -153,8 +154,44 @@ bool SrpEndpoint::Bind( unsigned int Address, unsigned short* InPort, bool bShar
     return false;
 }
 
+// SrpEndpoint::Bind: opens the socket on the port asked for and no other.
+bool SrpEndpoint::Bind( unsigned int Address, unsigned short InPort )
+{
+    if ( !Socket.CreateDatagram() ) {
+        goto Failed;
+    }
+    if ( !Socket.SetNonBlocking( true ) ) {
+        goto Failed;
+    }
+    if ( !Socket.Bind( Address, InPort ) ) {
+Failed:
+        Error = Socket.GetError();
+        Socket.Close();
+        return false;
+    }
+    return true;
+}
+
+// SrpEndpoint::SendQueued: sends the packets that wait, until the socket takes no more.
+void SrpEndpoint::SendQueued()
+{
+    for ( int Count = 0; Count < MaxSent; ++Count ) {
+        if ( Packets.size() == 0 ) {
+            break;
+        }
+
+        clSegment* Packet = Packets.front();
+
+        if ( Socket.SendTo( (const char*)Packet->Data, Packet->Size, Packet->Address,
+                Packet->Port ) != Packet->Size ) {
+            break;
+        }
+        Packets.RemoveFirst();
+    }
+}
+
 // SrpEndpoint::Send: sends one packet to the address it carries.
-bool SrpEndpoint::Send( SrpPacket* Packet )
+bool SrpEndpoint::Send( clSegment* Packet )
 {
     if ( Socket.SendTo( (const char*)Packet->Data, Packet->Size, Packet->Address,
             Packet->Port ) != Packet->Size ) {
@@ -181,7 +218,7 @@ void SrpEndpoint::Receive()
             ConnectionMap::iterator Position = Connections.find( Id );
 
             if ( Position != Connections.end() ) {
-                SrpPacket* Packet = new SrpPacket( Address, FromPort, Buffer, Size );
+                clSegment* Packet = new clSegment( Address, FromPort, Buffer, Size );
 
                 Buffer = (unsigned char*)UbiAllocate( BufferSize );
                 Position->second->ReceivePacket( Packet );

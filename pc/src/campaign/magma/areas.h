@@ -35,9 +35,11 @@ public:
     virtual int GetType() const;
 
     Id GetId() const { return id; }
+    void SetId(Id value) { id = value; }
     int GetTime() const { return time; }
     int GetMillisecondsPerFrame() const { return millisecondsPerFrame; }
     void SetFramesPerSecond(int rate);
+    void SetMillisecondsPerFrame(int value) { millisecondsPerFrame = value; }
     bool IsPlaying() const { return playing; }
     int GetChildCount() const { return children.size(); }
     Child *GetChild(int index) const { return children[index]; }
@@ -45,12 +47,15 @@ public:
     void SetVisible(bool value, bool includeChildren);
     void SetPlaying(bool value);
     void SetTime(int milliseconds, bool update);
+    void SetFrame(int frame) { SetTime(frame * millisecondsPerFrame, false); }
     Child *FindChild(Id childId) const;
     int FindChildIndex(Child *child) const;
     Child *RemoveChild(Child *child);
     void ReserveChildren(int count);
     void InsertChild(Child *child, int index);
     void AddChild(Child *child);
+    // Takes the draw handlers of every child away.
+    inline void RemoveDrawHandlers();
 
     ChildVector children;
     Id id;
@@ -60,13 +65,16 @@ public:
     bool visible : 1;
 };
 
-// An area drawn at the mouse, moved so that its hot spot is under the pointer. Vtable at VA 0x1113a6ec.
+// An area drawn at the mouse, moved so that its hot spot is under the pointer. Vtable at VA
+// 0x1113a6ec.
 class Cursor : public Area {
 public:
     DECLARE_MAGMA_POOL(Cursor)
 
     virtual void Accept(Visitor &visitor) { visitor.VisitCursor(*this); }
     virtual int GetType() const { return AREA_Cursor; }
+
+    void SetHotSpot(const Point &position) { hotSpot = Point(-position.x, -position.y); }
 
     Point hotSpot;
 };
@@ -80,6 +88,7 @@ public:
     virtual void Accept(Visitor &visitor);
     virtual int GetType() const;
 
+    void SetStateFrame(int state, int frame) { stateFrames[state] = frame; }
     int GetStateTime(int state) const { return stateFrames[state] * millisecondsPerFrame; }
     void SetState(int state, bool update, bool play);
 
@@ -132,7 +141,18 @@ public:
     PageHandlerReference PopHandler();
     void ClearHandlers();
     void PushCursor(Cursor *cursor, bool play);
+    bool HasCursor() const;                 // 0x431710
     void PushHandler(PageHandlerReference handler);
+    // Take the handlers of the page and of every widget away.
+    void RemoveHandlers()
+    {
+        bool removed;
+        do {
+            PageHandlerReference handler = PopHandler();
+            removed = handler.IsValid();
+        } while (removed);
+    }
+    inline void RemoveWidgetHandlers();
 
     Widget *focused;
     Widget *hovered;
@@ -197,6 +217,8 @@ public:
 // One timing of each kind.
 class TimingTable {
 public:
+    DECLARE_MAGMA_ALLOCATION
+
     TimingTable();
     ~TimingTable();
     Timing *GetTiming(int type);
@@ -214,14 +236,17 @@ public:
 
     ResourceName();
 
-    // Finds what the names stand for, first in the package they were read in. False means that it is missing.
-    bool Resolve(Package **outPackage, Area **outArea, Package *package, const PackageList &packages) const;
+    // Finds what the names stand for, first in the package they were read in. False means that it
+    // is missing.
+    bool Resolve(Package **outPackage, Area **outArea, Package *package,
+                 const PackageList &packages) const;
 
     String packageName;
     Id areaId;
 };
 
-// A reference to an area of a package. The names are only kept until they are resolved. Vtable at VA 0x110de38c.
+// A reference to an area of a package. The names are only kept until they are resolved. Vtable at
+// VA 0x110de38c.
 class AreaLink : public Object {
 public:
     AreaLink();
@@ -230,6 +255,7 @@ public:
 
     Timing *GetTiming() const { return timing; }
     Area *GetArea() const { return area; }
+    ResourceName *GetNames() const { return names; }
     void SetTiming(int type);
     void SetArea(Package *inPackage, Area *inArea);
     void DeleteNames()

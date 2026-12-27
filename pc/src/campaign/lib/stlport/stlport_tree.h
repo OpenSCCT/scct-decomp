@@ -350,6 +350,26 @@ namespace _STL {
             clear();
         }
 
+        _Rb_tree& operator=( const _Rb_tree& Other )
+        {
+            if ( this != &Other ) {
+                clear();
+                _M_node_count = 0;
+                _M_key_compare = Other._M_key_compare;
+                if ( Other._M_root() == 0 ) {
+                    _M_root() = 0;
+                    _M_leftmost() = _M_header._M_data;
+                    _M_rightmost() = _M_header._M_data;
+                } else {
+                    _M_root() = _M_copy( Other._M_root(), _M_header._M_data );
+                    _M_leftmost() = _S_minimum( _M_root() );
+                    _M_rightmost() = _S_maximum( _M_root() );
+                    _M_node_count = Other._M_node_count;
+                }
+            }
+            return *this;
+        }
+
         // _M_copy: copies a subtree; only the right branches recurse.
         _Link_type _M_copy( _Link_type From, _Link_type Parent )
         {
@@ -815,6 +835,11 @@ namespace _STL {
             return _M_t.begin();
         }
 
+        const_iterator begin() const
+        {
+            return _M_t.begin();
+        }
+
         iterator end()
         {
             return _M_t.end();
@@ -890,6 +915,11 @@ namespace _STL {
             return _M_t.lower_bound( Key );
         }
 
+        iterator upper_bound( const K& Key )
+        {
+            return _M_t.upper_bound( Key );
+        }
+
     private:
         _Rep_type _M_t;
     };
@@ -927,7 +957,9 @@ namespace _STL {
 
         pair<iterator, bool> insert( const K& Value )
         {
-            return _M_t.insert_unique( Value );
+            pair<iterator, bool> Result = _M_t.insert_unique( Value );
+
+            return pair<iterator, bool>( Result.first, Result.second );
         }
 
         void erase( iterator Position )

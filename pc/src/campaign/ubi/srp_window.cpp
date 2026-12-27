@@ -4,45 +4,8 @@
 
 template class _STL::vector<SrpWindowSlot, ExtAlloc::Allocator<SrpWindowSlot> >;
 
-enum {
-    MaxWindowSize = 0x7ffe
-};
-
-// SrpWindow::SetSendSize: empties the window and gives it room for the packets asked for.
-bool SrpWindow::SetSendSize( unsigned short InSize )
-{
-    if ( InSize > MaxWindowSize ) {
-        return false;
-    }
-    Clear();
-    Capacity = InSize * 2;
-    Size = InSize;
-
-    SrpWindowSlot Empty;
-
-    Slots.insert( Slots.end(), Capacity, Empty );
-    return true;
-}
-
-// SrpWindow::SetReceiveSize: the same, and the last slot is a whole window past the first.
-bool SrpWindow::SetReceiveSize( unsigned short InSize )
-{
-    if ( InSize > MaxWindowSize ) {
-        return false;
-    }
-    Clear();
-    Capacity = InSize * 2;
-    Size = InSize;
-
-    SrpWindowSlot Empty;
-
-    Slots.insert( Slots.end(), Capacity, Empty );
-    Last = Wrapped( First + Size );
-    return true;
-}
-
 // SrpWindow::TakeFirst: gives up the first packet, if it has come, and moves on.
-bool SrpWindow::TakeFirst( SrpPacket*& Packet )
+bool SrpWindow::TakeFirst( clSegment*& Packet )
 {
     SrpWindowSlot& Slot = Slots[First];
 

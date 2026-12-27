@@ -26,6 +26,7 @@ class AEchelonGameInfo;
 class UEGoalList;
 class UENavMesh;
 class UEPatrolInfo;
+struct FSubPath;
 class UEGoal;
 class UESearchManager;
 class UETransitionController;
@@ -451,6 +452,35 @@ public:
     void execTestLadderOutLocation(FFrame &Stack, void *const Result);
 
     void ClearGoalActor();  // the name is invented
+    // Put in line everywhere; the names are invented.
+    void SetLastKnownEnemyLocation(INT Index, const FVector &Place) { EnemyInfo(Index).LastKnownEnemyLocation = Place; }
+    void SetLastKnownEnemyTime(INT Index, FLOAT Time) { EnemyInfo(Index).LastKnownEnemyTime = Time; }
+    INT GetEnemyIndex(AEPawn *EnemyPawn)  // put in line; the name is invented
+    {
+        for (INT i = 0; i < EnemyInfo.Num(); i++) {
+            if (EnemyInfo(i).EPawn == EnemyPawn)
+                return i;
+        }
+        return -1;
+    }
+    UBOOL IsEnemyUnconscious(INT EnemyIndex)  // put in line; the name is invented
+    {
+        FName State(L"s_Unconscious", FNAME_Add);
+        return ((UObject *)EnemyInfo(EnemyIndex).EPawn)->IsInState(State);
+    }
+    INT FindEnemyIndex(AEPawn *EnemyPawn)
+    {
+        INT Index = 0;
+        for (INT i = 0; i < EnemyInfo.Num(); i++) {
+            if (EnemyInfo(i).EPawn == EnemyPawn) {
+                Index = i;
+                break;
+            }
+        }
+        return Index;
+    }
+    // 0x29a640; it does nothing and its name is invented
+    void NoteEvent(INT EventType);
     // Names without a script native of the same name are invented.
     // 0x29a8f0
     void ReplaceIdleAnim(FName &Anim, UBOOL &bLookAround);
@@ -458,10 +488,70 @@ public:
     void GetThrowVelocity(FVector &Velocity, const FVector &From, const FVector &To, FLOAT Time);
     // 0x29bf40
     void SetMoveFlag(INT MoveFlag);
+    // 0x29a4f0; the name is invented
+    void StopScriptedPatterns(AEAIController *AI);
+    // 0x29a7d0; the name is invented
+    INT GetVisibilityLevel(FLOAT Visibility);
+    // 0x29a850; the name is invented
+    FLOAT GetDistanceFactor(FLOAT Light, FLOAT Distance, FLOAT MaxDistance);
+    // 0x29a8d0; the name is invented
+    FSubPath *GetCurrentSubPath();
+    // 0x29ba10; the name is invented
+    void GetBoundingBox(FBox &Box, AActor *Actor);
+    // 0x29ba90; the name is invented
+    FLOAT GetBoxRadius(const FBox &Box, AActor *Actor);
+    // 0x29bb70; the name is invented
+    void GetTangentPoints(AActor *From, AActor *Around, FVector &Left, FVector &Right);
+    // 0x29bcd0; the name is invented
+    FVector ChooseSide(const FVector &From, const FVector &To, const FVector &Left, const FVector &Right,
+        UBOOL bUseVelocity);
+    // 0x29c660; the name is invented
+    FName GetStressName();
+    // 0x29c710; the name is invented
+    UBOOL GetCommonEnd(const FVector *Lines, const INT &Count, FVector &Common);
+    // 0x29ec20; the name is invented
+    FLOAT GetSpeedFactor(AActor *Actor);
+    // 0x29eea0; the name is invented
+    INT GetVisibility(const FVector &From, const FVector &Place);
+    INT FindPatrol(FName PatrolID);  // put in line where it is used; the name is invented
+    // 0x29efe0; the name is invented
+    UBOOL GetNextPatrolIndex(FName PatrolID, INT &Index, UBOOL &bBackward, UBOOL bNext);
+    // 0x29f240; the name is invented
+    UEPatrolInfo *GetPatrolInfo(UEGoal *Goal, INT Index);
+    // 0x2a0cd0; the name is invented
+    void GetEyeFocus(FVector &Focus);
+    // 0x2a28e0; the name is invented
+    UBOOL IsDoorBlocked(AEBaseDoor *Door);
+    // 0x2a40f0; the name is invented
+    UBOOL CanStandHere();
+    // 0x29e120
+    void UpdateCurrentNavIndex();
+    // 0x29e380
+    void UnLockTriangle();
+    // 0x29e410; the name is invented
+    UBOOL HasTriangleFlags(INT TriangleIdx, INT Flags);
+    // 0x29e690; the name is invented
+    void UpdateEnemyInfo(INT EnemyIndex, UBOOL a, UBOOL b, UBOOL c, UBOOL d);
+    // 0x29fdf0; the name is invented
+    void NoteEnemyDead(UBOOL bUnused);
+    // 0x2a27a0
+    UBOOL IsWaitingForDoor();
+    // 0x2a60d0; the name is invented
+    void NoteEnemyLost(BYTE VisualEvent, INT EnemyIndex);
+    // 0x2a6380; the name is invented
+    INT ChooseSubPath(UEGoal *Goal);
+    // 0x2a71d0; the name is invented
+    void StopMoving(UBOOL bStopPawn);
+    // 0x2a9220; the name is invented
+    void UpdateFeetIK();
+    // 0x2af610; the name is invented
+    void RemoveCloseController(AEAIController *Other);
+    // 0x2b29a0; the name is invented
+    void CollectFocusPoints();
     // 0x29a650
     UBOOL WasJustRendered();
     // 0x29bff0
-    INT FindTriangle(FName AreaName, FVector &Place, FVector *Nearest);
+    INT FindTriangle(FName AreaName, const FVector &Place, FVector *Nearest);
     // 0x29c090
     void AimTorso(FLOAT Alpha, UBOOL bRight, UBOOL bSnap, FLOAT Time);
     // 0x29c2f0

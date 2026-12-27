@@ -831,6 +831,135 @@ bool LobbyClient::SendRequest6d( const char* Game )
 
 extern "C" void* __cdecl memset( void* To, int Value, unsigned int Size );
 
+// LobbyClient::SendNewMaster
+bool LobbyClient::SendNewMaster( int RoomId, int ServerId, const char* Name )
+{
+    if ( Connection == 0 ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Data.Add( RoomId );
+    Data.Add( Name );
+    return Connection->Send( RoomId, ServerId, LOBBY_NEW_MASTER, 2, Data );
+}
+
+// LobbyClient::SendSleep
+bool LobbyClient::SendSleep()
+{
+    if ( Connection != 0 ) {
+        clDataList Data;
+
+        if ( Connection->SendToAllServers( LOBBY_SLEEP, 2, Data ) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+}
+
+// LobbyClient::SendWakeUp
+bool LobbyClient::SendWakeUp()
+{
+    if ( Connection != 0 ) {
+        clDataList Data;
+
+        Data.Add( (int)LOBBY_WAKE_UP );
+        if ( Connection->SendToAllServers( LOBBY_WAKE_UP, 2, Data ) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+}
+
+// LobbyClient::SendGetParentGroupId
+bool LobbyClient::SendGetParentGroupId( int GroupId, int ServerId )
+{
+    if ( Connection != 0 ) {
+        clDataList Data;
+
+        Data.Add( GroupId );
+        if ( Connection->Send( GroupId, ServerId, LOBBY_GET_PARENT_GROUP_ID, 2, Data ) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+}
+
+// LobbyClient::SendUpdatePing
+bool LobbyClient::SendUpdatePing( int RoomId, int ServerId, unsigned short Ping )
+{
+    if ( Connection != 0 ) {
+        clDataList Data;
+
+        Data.Add( RoomId );
+        Data.Add( Ping );
+        if ( Connection->Send( RoomId, ServerId, LOBBY_UPDATE_PING, 2, Data ) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+}
+
+// LobbyClient::SendRequest2e
+bool LobbyClient::SendRequest2e( int RoomId, int ServerId )
+{
+    if ( Connection == 0 ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Data.Add( RoomId );
+    return Connection->Send( RoomId, ServerId, LOBBY_REQUEST_2E, 2, Data );
+}
+
+// LobbyClient::SendRequest25
+bool LobbyClient::SendRequest25( int RoomId, int ServerId )
+{
+    if ( Connection != 0 ) {
+        clDataList Data;
+
+        Data.Add( RoomId );
+        if ( Connection->Send( RoomId, ServerId, LOBBY_REQUEST_25, 2, Data ) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+}
+
+// LobbyClient::SendUpdateGameInfo
+bool LobbyClient::SendUpdateGameInfo( int RoomId, int ServerId, const char* Info, int InfoSize,
+    unsigned short Kind, const char* Text )
+{
+    if ( Connection != 0 ) {
+        clDataList Data;
+        clDataBin Block;
+
+        Block.Set( Info, InfoSize );
+        Data.Add( RoomId );
+        Data.Add( Block );
+        Data.Add( Kind );
+        Data.Add( Text );
+        if ( Connection->Send( RoomId, ServerId, LOBBY_UPDATE_GAME_INFO, 2, Data ) ) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+    return false;
+}
+
 // LobbyClient::OnGroupAdded: hands the description of a room to the game.
 bool LobbyClient::OnGroupAdded()
 {
@@ -876,7 +1005,7 @@ bool LobbyClient::OnGroupAdded()
         memset( GroupInfo, 0, GroupInfoSize + 1 );
     }
     if ( ReadLeft() == 0 ) {
-        if ( EnterRoom( &Values, &Kind, Name, &GroupId, &ServerId, &ParentId, &Flags, &unk_a6, Host,
+        if ( EnterAddedRoom( &Values, &Kind, Name, &GroupId, &ServerId, &ParentId, &Flags, &unk_a6, Host,
                 unk_a8, unk_a9, GroupInfo, GroupInfoSize, &LobbyMaxPlayers, &LobbyNumPlayers,
                 &Port ) ) {
             Callbacks->OnLobbyAdded( Kind, Name, GroupId, ServerId, ParentId, Flags, unk_a6,
@@ -884,7 +1013,7 @@ bool LobbyClient::OnGroupAdded()
                     Port );
         }
     } else {
-        if ( EnterRoom( &Values, &Kind, Name, &GroupId, &ServerId, &ParentId, &Flags, &unk_a6, Host,
+        if ( EnterAddedRoom( &Values, &Kind, Name, &GroupId, &ServerId, &ParentId, &Flags, &unk_a6, Host,
                 unk_a8, unk_a9, Version, Game, GroupInfo, GroupInfoSize, &MaxPlayers, &NumPlayers,
                 &MaxVisitors, &NumVisitors, Address, LocalAddress, &Port ) && HasName( unk_a9 ) ) {
             Callbacks->OnRoomAdded( Kind, Name, GroupId, ServerId, ParentId, Flags, unk_a6,

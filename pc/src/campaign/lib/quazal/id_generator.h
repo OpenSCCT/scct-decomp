@@ -14,7 +14,7 @@ public:
     ~IDRange();                                                                         // 0x4e99f0
 
     bool Describe(NameQuery *member, String *text);                                     // 0x4e9900
-    void Write(Message *message, Time time, bool complete);                             // 0x4e99a0
+    void Write(Message *message, unsigned __int64 time, bool complete);                             // 0x4e99a0
 
     unsigned int m_uiFirst;         // +0x00
     unsigned int m_uiLast;          // +0x04
@@ -38,7 +38,7 @@ public:
 
     void WriteDataSets(Message *message, void *context);                                // 0x4d3080
     void ReadDataSets(Message *message);                                                // 0x4d30e0
-    bool Update(DataSet *dataSet, const Time &time);                                    // 0x4d3140
+    bool Update(DataSet *dataSet, const unsigned __int64 &time);                                    // 0x4d3140
     bool Read(Message *message, unsigned char id);                                      // 0x4d31c0
     bool Forget(DataSet *dataSet, void *context);                                       // 0x4d2b60
 
@@ -57,6 +57,10 @@ public:
     IDGenerator();                                                                      // 0x4d3300
     virtual ~IDGenerator();                                                             // slot 0: 0x4d3360
 
+    static DOHandle GetHandleFor(InstanceNumber classId);                               // 0x49efd0: invented name
+    bool SetRange(unsigned int first, unsigned int last);                               // 0x4d34d0: invented name
+    bool GetID(unsigned int *id, unsigned int milliseconds);                            // 0x4d3670: invented name
+
 private:
     IDRange m_current;              // +0x4c
     IDRange m_next;                 // +0x54
@@ -74,7 +78,7 @@ public:
     virtual void Delete(DuplicatedObject *object);                                      // slot 4: 0x4d2930
     virtual bool unk_slot_5(DuplicatedObject *object);                                  // slot 5: 0x4d2960
     virtual bool unk_slot_6(DuplicatedObject *object, int value);                       // slot 6: 0x4d2970
-    virtual int unk_slot_7(DuplicatedObject *object, int value);                        // slot 7: 0x4d2990
+    virtual void Trace(DuplicatedObject *object, unsigned int flags);                        // slot 7: 0x4d2990
     virtual bool IsA(unsigned int classId);                                             // slot 15: 0x4d29b0
     virtual const wchar_t *GetName();                                                   // slot 16: 0x4d2950
     // slot 17: 0x4d29d0
@@ -91,6 +95,17 @@ public:
 private:
     unsigned short m_requestIDRangeFromMaster;          // +0x20: number of the method
 };
+
+typedef DORefOf<IDGenerator, IDGeneratorClass> IDGeneratorRef;
+
+// IDGenerator::GetHandleFor -- the number of the generator that serves a class.
+inline DOHandle IDGenerator::GetHandleFor(InstanceNumber classId)
+{
+    DOHandle handle;
+    handle.SetClass(IDGeneratorClass::s_id);
+    handle.SetInstance(classId);
+    return handle;
+}
 
 } // namespace Quazal
 

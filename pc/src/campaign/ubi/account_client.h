@@ -27,10 +27,13 @@ public:
     bool SetConnection( CConnection* InConnection, CMsgQueue* InMessages );
     bool ClearConnection();
     bool Open( const char* Address, unsigned short Port );
+    bool Close();
     bool OnRouterLost();
     bool SendLogin( const char* Name, const char* Password, const char* Version, bool bFourth );
     bool SendLoginWaitModule( const char* Name );
     bool SendJoinWaitModule();
+    bool SendSleep();
+    bool SendWakeUp();
     bool SendPlayerInfo( const char* Name );
     bool SendModifyUser( const char* Password, const char* First, const char* Second,
         const char* Third, const char* Fourth );
@@ -59,6 +62,17 @@ public:
     bool OnLogin();
     bool OnSystemPage();
     bool OnMessageOfTheDay();
+
+    // The game's own functions, one by one.
+    bool SetPlayerInfoCallback( clLoginCB::PlayerInfoProc Callback );
+    bool SetJoinWaitModuleCallback( clLoginCB::JoinWaitModuleProc Callback );
+    bool SetLoginCallback( clLoginCB::LoginProc Callback );
+    bool SetLoginWaitModuleCallback( clLoginCB::LoginWaitModuleProc Callback );
+    bool SetNewUserRequestCallback( clLoginCB::NewUserRequestProc Callback );
+    bool SetModifyUserCallback( clLoginCB::ModifyUserProc Callback );
+    bool SetMessageOfTheDayCallback( clLoginCB::MessageOfTheDayProc Callback );
+    bool SetSystemPageCallback( clLoginCB::SystemPageProc Callback );
+    bool SetRouterLostCallback( clLoginCB::RouterLostProc Callback );
 
 private:
     // TakeMessage: replaces the held message by the next one of a type.

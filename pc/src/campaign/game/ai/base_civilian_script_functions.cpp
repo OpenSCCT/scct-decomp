@@ -215,7 +215,7 @@ void ABaseCivilian::execIsBodyPokable(FFrame &Stack, void *const Result)
     Nav->FindTriangle(AI->CurrentSubNavMesh, FVector(body->Location.X, body->Location.Y, body->Location.Z + 35.0f),
         Triangle, Point, -1, 1, 0, 0, 0x1001);
     if (Triangle < 0) {
-        Nav->FindNearestTriangle(AI->CurrentSubNavMesh, body->Location, Triangle, Point, 0x1001, -1, 0, 0);
+        Nav->FindNearestTriangle(AI->CurrentSubNavMesh, body->Location, Triangle, &Point, 0x1001, -1, 0, 0);
         if (Point == GDefaultVector || !((Point - body->Location).Size() < 70.0f))
             bPokable = 0;
     }
@@ -824,7 +824,7 @@ void ABaseCivilian::execStopTeamAttack(FFrame &Stack, void *const Result)
 {
     P_FINISH;
 
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 0);
     for (INT i = 0; i < Members.Num(); i++) {
         AEAIController *Member = (AEAIController *)Members(i)->Controller;
@@ -842,7 +842,7 @@ void ABaseCivilian::execBroadcastEventToGroup(FFrame &Stack, void *const Result)
     P_GET_STRUCT(FEAIEvent, AIEvent);
     P_FINISH;
 
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 0);
     for (INT i = 0; i < Members.Num(); i++) {
         AEAIController *Member = (AEAIController *)Members(i)->Controller;

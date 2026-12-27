@@ -1,6 +1,7 @@
 // contents.h -- what the children of an area show
 //
-// The content types and the events have the names of the library's own name tables. Other names are invented.
+// The content types and the events have the names of the library's own name tables. Other names are
+// invented.
 #ifndef CAMPAIGN_MAGMA_CONTENTS_H
 #define CAMPAIGN_MAGMA_CONTENTS_H
 
@@ -66,6 +67,16 @@ public:
     virtual void Draw();
     virtual int GetType() const;
 
+    static const int DefaultAddressing;
+
+    void SetMaterial(Material *value) { material = value; }
+    void SetBlending(int value) { blending = value; }
+    void SetAddressing(int u, int v)
+    {
+        addressingU = u;
+        addressingV = v;
+    }
+
     ImageKeyframe key;
     Material *material;
     int blending : 8;
@@ -96,9 +107,12 @@ public:
     virtual void Draw();
     virtual int GetType() const;
 
+    void SetHasOutline(bool value) { hasOutline = value; }
+    void SetHasFill(bool value) { hasFill = value; }
+
     RectShapeKeyframe key;
-    bool hasFill : 1;
     bool hasOutline : 1;
+    bool hasFill : 1;
 };
 
 } // namespace magma

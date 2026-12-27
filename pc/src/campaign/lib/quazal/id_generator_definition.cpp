@@ -6,8 +6,11 @@ namespace Quazal {
 // Handles the data set m_rngMaster of IDGenerator. The name is invented.
 class RngMasterOperations : public DataSetOperations {
 public:
+    virtual bool IsBuffered() { return false; }
+    virtual bool MayUpdate(DuplicatedObject *, DataSet *, unsigned char) { return true; }
+
     // Write -- appends the data set to a message. The name is invented.
-    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, Time time, Message *message, bool complete)
+    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, unsigned __int64 time, Message *message, bool complete)
     {
         ((IDRange *)dataSet)->Write(message, time, complete);
     }
@@ -51,10 +54,10 @@ bool IDGeneratorClass::unk_slot_6(DuplicatedObject *object, int value)
     return object->unk_slot_3(value);
 }
 
-// IDGeneratorClass::unk_slot_7 -- passes the call on to the object.
-int IDGeneratorClass::unk_slot_7(DuplicatedObject *object, int value)
+// IDGeneratorClass::Trace -- has the object log its state. The name is invented.
+void IDGeneratorClass::Trace(DuplicatedObject *object, unsigned int flags)
 {
-    return object->unk_slot_11(value);
+    object->Trace(flags);
 }
 
 // IDGeneratorClass::IsA -- whether the class is or derives from another one. The name is invented.
@@ -150,13 +153,13 @@ bool IDGeneratorData::CallRequestIDRangeFromMaster(RMCContext *context, const un
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("RequestIDRangeFromMaster"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
+    Message *parameters = context->GetMessage();
     *parameters << count;
     if (context != 0) {
         context->AddResult(first);
         context->AddResult(last);
     }
-    return context->Send();
+    return context->Call();
 }
 
 // IDGeneratorData::DispatchRequestIDRangeFromMaster -- answers a call of the method. Its text gives the name.
@@ -257,7 +260,7 @@ void IDGeneratorData::ReadDataSets(Message *message)
 }
 
 // IDGeneratorData::Update -- sends one data set or all of them. The name is invented.
-bool IDGeneratorData::Update(DataSet *dataSet, const Time &time)
+bool IDGeneratorData::Update(DataSet *dataSet, const unsigned __int64 &time)
 {
     if (dataSet == 0 || dataSet == &m_rngMaster) {
         GetClass()->GetDataSet(1)->Update(this, &m_rngMaster, 1, time);

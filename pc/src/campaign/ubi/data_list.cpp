@@ -39,42 +39,6 @@ clDataList::clDataList( const clDataList& Other )
     }
 }
 
-// clDataList::Assign: copies every piece of data of another list, in place of what the list held.
-void clDataList::Assign( const clDataList& Other )
-{
-    clData* Item = 0;
-    const_iterator Position = Other.begin();
-
-    if ( &Other != this ) {
-        RemoveAll();
-        for ( ; Position != Other.end(); Position++, Item = 0 ) {
-            switch ( ( *Position )->GetKind() ) {
-            case String:
-                Item = new clDataStr( *(const clDataStr*)*Position );
-                break;
-            case Binary:
-                Item = new clDataBin( *(const clDataBin*)*Position );
-                break;
-            case List:
-                Item = new clDataList( *(const clDataList*)*Position );
-                break;
-            case Long:
-                Item = new clDataLong( *(const clDataLong*)*Position );
-                break;
-            case StringReference:
-                Item = new clDataStrRef( *(const clDataStrRef*)*Position );
-                break;
-            case Reference:
-                Item = new clDataRef( *(const clDataRef*)*Position );
-                break;
-            }
-            if ( Item ) {
-                push_back( Item );
-            }
-        }
-    }
-}
-
 // clDataList::FormatAll: writes the list and everything in it, one piece a line.
 void clDataList::FormatAll( clDataText& Output, unsigned Indent ) const
 {
@@ -710,8 +674,26 @@ void clDataList::Remove( unsigned Index )
     }
 }
 
+// clDataStr::FormatAll
+void clDataStr::FormatAll( clDataText& Output, unsigned Indent ) const
+{
+    Format( Output, Indent );
+}
+
+// clDataStr::ByteSize
+unsigned clDataStr::ByteSize() const
+{
+    return size();
+}
+
 // clDataLong::FormatAll
 void clDataLong::FormatAll( clDataText& Output, unsigned Indent ) const
+{
+    Format( Output, Indent );
+}
+
+// clDataStrRef::FormatAll
+void clDataStrRef::FormatAll( clDataText& Output, unsigned Indent ) const
 {
     Format( Output, Indent );
 }
@@ -726,6 +708,12 @@ void clDataStrRef::Print() const
 unsigned clDataStrRef::ByteSize() const
 {
     return strlen( Text );
+}
+
+// clDataLong::ByteSize
+unsigned clDataLong::ByteSize() const
+{
+    return sizeof( long );
 }
 
 // clDataLong::Print
@@ -824,6 +812,13 @@ void clDataBin::Assign( const _STL::vector<char, ExtAlloc::Allocator<char> >& By
     }
 }
 
+// clDataBin::Assign: takes over the characters of a text.
+void clDataBin::Assign( const clDataText& Text )
+{
+    clear();
+    insert( begin(), Text.begin(), Text.end() );
+}
+
 // clDataBin::AppendText: a block of one, two or four bytes as a number, a larger one by its size.
 void clDataBin::AppendText( clDataText& Output ) const
 {
@@ -848,6 +843,11 @@ void clDataBin::AppendText( clDataText& Output ) const
         Output << "... " << ByteSize() << " ...";
         break;
     }
+}
+
+// clDataBin::Format: writes nothing.
+void clDataBin::Format( clDataText& Output, unsigned Indent ) const
+{
 }
 
 // clDataBin::Print

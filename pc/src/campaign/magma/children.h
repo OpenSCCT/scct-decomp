@@ -24,6 +24,8 @@ public:
     bool RemoveAction(Action *action);
 
     int GetFrame() const { return frame; }
+    void SetFrame(int value) { frame = value; }
+    void SetInterpolation(int value) { interpolation = value; }
     InterpolationMode GetInterpolation() const { return (InterpolationMode)interpolation; }
     int GetActionCount() const { return actions ? actions->size() : 0; }
     Action *GetAction(int index) const { return (*actions)[index]; }
@@ -44,14 +46,23 @@ class Child : public Object {
 public:
     DECLARE_MAGMA_POOL(Child)
 
-    enum { NoKey = -1 };
+    enum { NoKey = -1, ConstantKey = -2 };
 
     Child(Content *inContent);
     virtual ~Child();
     virtual void Accept(Visitor &visitor);
 
     Id GetId() const { return id; }
+    void SetId(Id value) { id = value; }
+    void SetHidden(bool value) { visible = !value; }
+    void SetVisible(bool value) { visible = value; }
+    void SetMaskMode(int value) { maskMode = value; }
+    // Keeps the state of the only key.
+    void SetConstant();
+    TimedKey *GetKey(int index) const { return (*keys)[index]; }
     int GetKeyCount() const { return keys ? keys->size() : 0; }
+    // None gives 0.
+    TimedKey *GetCurrentKey() const { return currentKey < 0 ? 0 : (*keys)[currentKey]; }
     int FindKey(unsigned int milliseconds, int millisecondsPerFrame) const;
     TimedKey *GetKeyAtFrame(int frame) const;
     void EvaluateTime(int milliseconds, int millisecondsPerFrame, bool update);
@@ -111,6 +122,9 @@ public:
     virtual bool Press();
     virtual bool Cancel();
 
+    void SetNeighborId(int direction, Id value) { neighborIds[direction] = value; }
+    void SetNeighbor(int direction, Widget *widget) { neighbors[direction] = widget; }
+    void SetDefault(bool value) { isDefault = value; }
     void SetEnabled(bool value);
     void SetPressed(bool value);
     void SetFocused(bool value);
@@ -130,6 +144,8 @@ public:
     bool MouseMove(const MouseEvent &event);
     bool MouseEnter();
     bool MouseLeave();
+    int GetHandlerCount() const { return handlers.size(); }
+    WidgetHandlerReference GetHandler(int index) const { return handlers[index]; }
     WidgetHandlerReference PopHandler();
     void ClearHandlers();
     void PushHandler(WidgetHandlerReference handler);
@@ -183,6 +199,32 @@ bool IsRadioButton(const Child *child);
 inline void Page::SetCaptured(Widget *widget)
 {
     captured = widget->content->IsDragging() ? widget : 0;
+}
+
+// Area::RemoveDrawHandlers
+inline void Area::RemoveDrawHandlers()
+{
+    for (int i = 0; i < GetChildCount(); i++) {
+        bool removed;
+        do {
+            DrawHandlerReference handler = GetChild(i)->PopDrawHandler();
+            removed = handler.IsValid();
+        } while (removed);
+    }
+}
+
+// Page::RemoveWidgetHandlers
+inline void Page::RemoveWidgetHandlers()
+{
+    for (int i = 0; i < GetChildCount(); i++) {
+        if (IsWidget(GetChild(i))) {
+            bool removed;
+            do {
+                WidgetHandlerReference handler = static_cast<Widget *>(GetChild(i))->PopHandler();
+                removed = handler.IsValid();
+            } while (removed);
+        }
+    }
 }
 
 // Page::SetFocused

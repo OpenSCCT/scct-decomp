@@ -12,7 +12,8 @@ bool CMarkup::TokenPos::Match(const char *szDoc, const char *szName, bool bPrefi
     unsigned int nLen = nR - nL + 1;
     if (bPrefix && strlen(szName) < nLen)
         nLen = strlen(szName);
-    return strncmp(&szDoc[nL], szName, nLen) == 0 && (szName[nLen] == '\0' || strchr(" =/[", szName[nLen]));
+    return strncmp(&szDoc[nL], szName, nLen) == 0
+        && (szName[nLen] == '\0' || strchr(" =/[", szName[nLen]));
 }
 
 // CMarkup::x_FindChar: moves n to the next c in the document.
@@ -285,7 +286,8 @@ String CMarkup::x_GetToken(const TokenPos &token) const
 }
 
 // CMarkup::x_FindElem: the next element of the given name after iPos, or under iPosParent.
-unsigned int CMarkup::x_FindElem(unsigned int iPosParent, unsigned int iPos, const char *szName, bool bPrefix) const
+unsigned int CMarkup::x_FindElem(unsigned int iPosParent, unsigned int iPos, const char *szName,
+                                 bool bPrefix) const
 {
     if (iPos)
         iPos = m_aPos[iPos].iElemNext;
@@ -316,7 +318,8 @@ String CMarkup::x_GetTagName(unsigned int iPos) const
     return x_GetToken(token);
 }
 
-// CMarkup::x_FindAttrib: moves the token to the value of an attribute, or without a name to the next name.
+// CMarkup::x_FindAttrib: moves the token to the value of an attribute, or without a name to the
+// next name.
 bool CMarkup::x_FindAttrib(TokenPos &token, const char *szAttrib, bool bPrefix) const
 {
     int nFound = 0;
@@ -370,7 +373,8 @@ int CMarkup::x_SetAttrib(unsigned int iPos, const char *szAttrib, const char *sz
     return csInsert.size();
 }
 
-// CMarkup::x_SetData: changes the text of an element without children, as it is or in a CDATA section.
+// CMarkup::x_SetData: changes the text of an element without children, as it is or in a CDATA
+// section.
 bool CMarkup::x_SetData(unsigned int iPos, const char *szData, int nCDATA)
 {
     ElemPos &elem = m_aPos[iPos];
@@ -441,7 +445,8 @@ String CMarkup::x_TextFromDoc(unsigned int nLeft, unsigned int nRight) const
 }
 
 // CMarkup::x_AddElem: adds an element after another, or as the first of its parent.
-unsigned int CMarkup::x_AddElem(unsigned int iPosParent, unsigned int iPosBefore, const char *szName,
+unsigned int CMarkup::x_AddElem(unsigned int iPosParent, unsigned int iPosBefore,
+                                const char *szName,
     const char *szData)
 {
     unsigned int iPos = GetFreePos();
@@ -804,8 +809,10 @@ String CMarkup::x_GetData(unsigned int iPos) const
     return "";
 }
 
-// CMarkup::x_AddSubDoc: adds the root element of another document after an element, or as the first of its parent.
-unsigned int CMarkup::x_AddSubDoc(unsigned int iPosParent, unsigned int iPosBefore, const char *szSubDoc)
+// CMarkup::x_AddSubDoc: adds the root element of another document after an element, or as the first
+// of its parent.
+unsigned int CMarkup::x_AddSubDoc(unsigned int iPosParent, unsigned int iPosBefore,
+                                  const char *szSubDoc)
 {
     unsigned int nEndLBefore = m_aPos[iPosParent].nEndL;
     unsigned int iPosFreeBefore = m_iPosFree;
@@ -921,33 +928,8 @@ bool CMarkup::SetDoc(const char *szDoc)
     return bWellFormed;
 }
 
-// CMarkup::FindElemByAttrib: moves to the next element with an attribute, of the given value or of any.
-bool CMarkup::FindElemByAttrib(const char *szAttrib, const char *szValue, bool bPrefix)
-{
-    bool bFound = false;
-    bool bEnd = false;
-    unsigned int iPos = m_iPos;
-    if (m_aPos.size()) {
-        while (!bFound && !bEnd) {
-            iPos = x_FindElem(m_aPos[iPos].iElemParent, iPos, 0, false);
-            if (iPos) {
-                String csValue;
-                csValue = x_GetAttrib(iPos, szAttrib, bPrefix);
-                if (csValue.size() && (!szValue || csValue == szValue))
-                    bFound = true;
-            } else {
-                bEnd = true;
-            }
-        }
-        if (bFound) {
-            m_iPos = iPos;
-            m_iPosChild = 0;
-        }
-    }
-    return bFound;
-}
-
-// CMarkup::FindChildElemByAttrib: moves to the next child with an attribute, of the given value or of any.
+// CMarkup::FindChildElemByAttrib: moves to the next child with an attribute, of the given value or
+// of any.
 bool CMarkup::FindChildElemByAttrib(const char *szAttrib, const char *szValue, bool bPrefix)
 {
     unsigned int iPos = m_iPosChild;

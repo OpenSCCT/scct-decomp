@@ -32,15 +32,15 @@ public:
     virtual void Delete(DuplicatedObject *object) = 0;                                  // slot 4
     virtual bool unk_slot_5(DuplicatedObject *object) = 0;                              // slot 5
     virtual bool unk_slot_6(DuplicatedObject *object, int value) = 0;                   // slot 6
-    virtual int unk_slot_7(DuplicatedObject *object, int value) = 0;                    // slot 7
+    virtual void Trace(DuplicatedObject *object, unsigned int flags) = 0;                    // slot 7
     virtual int unk_slot_8(int, int);                                                   // slot 8: 0x49f090
     virtual void unk_slot_9(int, int, int);                                             // slot 9: 0x49f0a0
     virtual void WriteDataSets(DuplicatedObject *object, void *context, Message *message) = 0;  // slot 10
     virtual void ReadDataSets(DuplicatedObject *object, Message *message) = 0;          // slot 11
     virtual bool Read(DuplicatedObject *object, Message *message, unsigned char id) = 0;        // slot 12
-    virtual bool Update(DuplicatedObject *object, DataSet *dataSet, const Time &time) = 0;      // slot 13
+    virtual bool Update(DuplicatedObject *object, DataSet *dataSet, const unsigned __int64 &time) = 0;      // slot 13
     virtual bool Forget(DuplicatedObject *object, DataSet *dataSet, void *context) = 0; // slot 14
-    virtual bool IsA(unsigned int classId) { return classId == ROOT; }                  // slot 15: 0x19c910
+    virtual bool IsA(unsigned int classId) { return classId == ROOT ? true : false; }   // slot 15: 0x19c910
     virtual const wchar_t *GetName() = 0;                                               // slot 16
     // slot 17: 0x19c920
     virtual bool DescribeMember(DuplicatedObject *, NameQuery *, NameQuery *, String *) { return false; }
@@ -51,8 +51,17 @@ public:
     virtual bool HasId(unsigned int classId);                                           // slot 21: 0x4a0660
     virtual void unk_slot_22(int, int, int);                                            // slot 22: 0x49f0d0
 
+    unsigned int GetId() const { return m_id; }                                         // invented name
     void Register();                                                                    // 0x49f080
+    void RemoveDataSets();                                                              // 0x49f0b0: invented name
+    bool HasRemoteIDGenerator();                                                        // 0x49f850: invented name
     DOHandle GetNewHandle();                                                            // 0x49f130
+    bool CreateIDGenerator();                                                           // 0x49f170: invented name
+    bool GetNewInstance(unsigned int *instance, unsigned int milliseconds);             // 0x49f8e0: invented name
+    bool ReserveInstances(unsigned int first);                                          // 0x49f9e0: invented name
+
+    static int unk_10d9f030(unsigned int classId);                                      // 0x49f030
+    static DOClass *Find(unsigned int classId);                                         // 0x49f0e0: invented name
     void AddDataSet(unsigned char id);                                                  // 0x4a04c0
 
     // GetDataSet -- the entry for one of the data sets. The name is invented.
@@ -61,6 +70,8 @@ public:
         DataSetMap::iterator entry = m_dataSets.find(id);
         return (*entry).second;
     }
+
+    enum { NO_INSTANCE = 0xffffffff, LAST_INSTANCE = 0x3ffffe };
 
 protected:
     typedef std::map<unsigned char, DataSetEntry *, std::less<unsigned char>,
@@ -92,7 +103,7 @@ public:
         return ((Object *)object)->Read(message, id);
     }
 
-    virtual bool Update(DuplicatedObject *object, DataSet *dataSet, const Time &time)
+    virtual bool Update(DuplicatedObject *object, DataSet *dataSet, const unsigned __int64 &time)
     {
         return ((Object *)object)->Update(dataSet, time);
     }
@@ -102,7 +113,7 @@ public:
         return ((Object *)object)->Forget(dataSet, context);
     }
 
-    virtual bool HasId(unsigned int classId) { return classId == m_id; }
+    virtual bool HasId(unsigned int classId) { return classId == m_id ? true : false; }
 };
 
 } // namespace Quazal

@@ -5,19 +5,11 @@
 #define CAMPAIGN_MENUS_OPTION_LIST_H
 
 #include "menu_manager.h"
+#include "value_popup.h"
 
 class COption;
 struct FSessionOptions;
 struct FSessionSettings;
-
-// Hears what the player does with the window that offers the values of an option. Vtable at VA 0x110e6f20.
-class COptionListener {
-public:
-    // The number of the chosen value, or the text that was typed.
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
-    virtual void OnValueCanceled(INT Option2, INT Option3, INT Option4);
-    virtual void OnValueKey(INT Option2, INT Option3, INT Option4);
-};
 
 // Hears that a list of options shows new values.
 class COptionListListener {
@@ -45,7 +37,8 @@ public:
     static void SelectNext(magma::List *List);                                      // 0x276060
     static void SelectPrevious(magma::List *List);                                  // 0x2760c0
     // Opens the window that offers values, or the one that takes a text.
-    void OfferValues(const TArray<FString> &Values, INT Selected, COptionListener *InListener);     // 0x275a60
+    // 0x275a60
+    void OfferValues(const TArray<FString> &Values, INT Selected, COptionListener *InListener);
     void AskText(const FString &Text, INT MaxLength, COptionListener *InListener);  // 0x275a70
 
     CMenuManager *GetManager() const { return Manager; }

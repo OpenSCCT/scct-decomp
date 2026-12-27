@@ -1,13 +1,11 @@
 // list_content.cpp -- layout, selection, input, drawing and lines of the list content
 #include "list_content.h"
+#include "list_sorting.h"
 #include "lookups.h"
 #include "render_state.h"
 #include <algorithm>
 
 namespace magma {
-
-// The column that CompareCells compares.
-extern signed char sortColumn;
 
 // List::Accept
 void List::Accept(Visitor &visitor)
@@ -254,11 +252,13 @@ void List::Tick(int milliseconds, int elapsed)
     if (area) {
         for (unsigned int i = 0; i < lines.size(); ++i) {
             if (!lines[i].disabled)
-                lineArea.GetTiming()->Advance(&lines[i].time, &lines[i].playing, area, milliseconds, elapsed);
+                lineArea.GetTiming()->Advance(&lines[i].time, &lines[i].playing, area,
+                                              milliseconds, elapsed);
         }
     }
     if (downArea.GetArea())
-        downArea.GetTiming()->Advance(&downTime, &downPlaying, downArea.GetArea(), milliseconds, elapsed);
+        downArea.GetTiming()->Advance(&downTime, &downPlaying, downArea.GetArea(), milliseconds,
+                                      elapsed);
 }
 
 // List::GetBounds
@@ -285,13 +285,15 @@ short List::FindLine(const wchar_t *text) const
 void List::UpdateLine(short line)
 {
     if (line >= 0 && line <= GetLineCount() - 1) {
-        if (lineArea.GetArea()->GetType() == AREA_Button || lineArea.GetArea()->GetType() == AREA_CheckBox) {
+        if (lineArea.GetArea()->GetType() == AREA_Button
+            || lineArea.GetArea()->GetType() == AREA_CheckBox) {
             ButtonArea *button = static_cast<ButtonArea *>(lineArea.GetArea());
             int state;
             if (line == pressed) {
                 state = STATE_Pressed;
             } else if (line == hovered) {
-                if (!showsHoveredSelection && selected == line && showsSelection && (keepsSelection || focused))
+                if (!showsHoveredSelection && selected == line && showsSelection
+                    && (keepsSelection || focused))
                     state = STATE_Selected;
                 else
                     state = STATE_Over;
@@ -312,7 +314,8 @@ void List::UpdateLine(short line)
 // List::SetLineState
 void List::SetLineState(short line, int state)
 {
-    if (lineArea.GetArea()->GetType() == AREA_Button || lineArea.GetArea()->GetType() == AREA_CheckBox) {
+    if (lineArea.GetArea()->GetType() == AREA_Button
+        || lineArea.GetArea()->GetType() == AREA_CheckBox) {
         ButtonArea *button = static_cast<ButtonArea *>(lineArea.GetArea());
         button->SetState(state, true, lineArea.GetTiming()->GetsPlaying());
         lines[line].time = button->GetTime();
@@ -323,17 +326,20 @@ void List::SetLineState(short line, int state)
 // List::TickCell
 void List::TickCell(short line, signed char lineColumn, int childIndex)
 {
-    if (lineArea.GetArea()->GetType() == AREA_Button || lineArea.GetArea()->GetType() == AREA_CheckBox) {
+    if (lineArea.GetArea()->GetType() == AREA_Button
+        || lineArea.GetArea()->GetType() == AREA_CheckBox) {
         ButtonArea *button = static_cast<ButtonArea *>(lineArea.GetArea());
         if (button) {
             int state;
-            if (line == selected && lineColumn == column && showsSelection && (keepsSelection || focused))
+            if (line == selected && lineColumn == column && showsSelection
+                && (keepsSelection || focused))
                 state = STATE_Selected;
             else
                 state = STATE_Enabled;
             Child *child = button->children[childIndex];
             if (child)
-                child->Tick(button->GetStateTime(state), 0, button->GetMillisecondsPerFrame(), false);
+                child->Tick(button->GetStateTime(state), 0, button->GetMillisecondsPerFrame(),
+                            false);
         }
     }
 }
@@ -529,25 +535,6 @@ void List::SetPressedPart(short part)
     }
 }
 
-// List::SelectPrevious
-bool List::SelectPrevious()
-{
-    bool changed = false;
-    if (!lines.empty()) {
-        if (selected != 0) {
-            for (short line = selected - 1; line >= 0; --line) {
-                if (Select(line, false, true))
-                    return true;
-            }
-        }
-        if (wraps) {
-            SelectLast();
-            changed = true;
-        }
-    }
-    return changed;
-}
-
 // List::SelectNext
 bool List::SelectNext()
 {
@@ -709,7 +696,8 @@ bool List::OnMouseUp(Widget &widget, const MouseEvent &event)
         if (upArea.GetArea() && layout.up.Contains(event.position) && pressed == UpButton) {
             if (SelectPrevious())
                 widget.BeginFocus();
-        } else if (downArea.GetArea() && layout.down.Contains(event.position) && pressed == DownButton) {
+        } else if (downArea.GetArea() && layout.down.Contains(event.position)
+                   && pressed == DownButton) {
             if (SelectNext())
                 widget.BeginFocus();
         } else {
@@ -855,9 +843,12 @@ void List::Clear()
 
 // List::List
 List::List(bool inCentered, bool inShowsSelection, bool inKeepsSelection)
-    : Content(&key), upTime(0), downTime(0), upPlaying(true), downPlaying(true), slider(0), lineLimit(0),
-      selected(None), pressed(None), hovered(None), orientation(ORIENTATION_Horizontal), wraps(false),
-      enabled(true), showsSelection(inShowsSelection), keepsSelection(inKeepsSelection), centered(inCentered),
+    : Content(&key), upTime(0), downTime(0), upPlaying(true), downPlaying(true), slider(0),
+        lineLimit(0),
+      selected(None), pressed(None), hovered(None), orientation(ORIENTATION_Horizontal),
+          wraps(false),
+      enabled(true), showsSelection(inShowsSelection), keepsSelection(inKeepsSelection),
+          centered(inCentered),
       focused(false), needsUpdate(true), pressesOnDblClick(false), selectsHovered(false),
       showsHoveredSelection(false), wholeLine(true), column(-1), drawnLine(0), selectsFirst(true)
 {

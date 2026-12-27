@@ -65,11 +65,27 @@ clFriendsCB::~clFriendsCB()
 {
 }
 
+// clFriendsCB::OnLoginFriends
+void clFriendsCB::OnLoginFriends( unsigned char Result, int Error )
+{
+    if ( LoginFriendsCallback != 0 ) {
+        LoginFriendsCallback( Result, Error );
+    }
+}
+
 // clFriendsCB::OnAddFriend
 void clFriendsCB::OnAddFriend( unsigned char Result, int Error, const char* Name )
 {
     if ( AddFriendCallback != 0 ) {
         AddFriendCallback( Result, Error, Name );
+    }
+}
+
+// clFriendsCB::OnDelFriend
+void clFriendsCB::OnDelFriend( unsigned char Result, int Error, const char* Name )
+{
+    if ( DelFriendCallback != 0 ) {
+        DelFriendCallback( Result, Error, Name );
     }
 }
 
@@ -305,6 +321,14 @@ void clPersistentCB::OnLost()
 {
     if ( LostCallback != 0 ) {
         LostCallback();
+    }
+}
+
+// clPersistentCB::OnReady
+void clPersistentCB::OnReady( unsigned char Result, int Error )
+{
+    if ( ReadyCallback != 0 ) {
+        ReadyCallback( Result, Error );
     }
 }
 

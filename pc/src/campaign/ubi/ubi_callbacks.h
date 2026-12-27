@@ -37,6 +37,26 @@ public:
 // clFriendsCB: the friends callbacks as functions, each of which may be missing.
 class clFriendsCB : public clFriendsCallbacks, public virtual clExtalloc_Override_Baseclass {
 public:
+    typedef void ( __stdcall* LoginFriendsProc )( unsigned char, int );
+    typedef void ( __stdcall* AddFriendProc )( unsigned char, int, const char* );
+    typedef void ( __stdcall* DelFriendProc )( unsigned char, int, const char* );
+    typedef void ( __stdcall* AddIgnoreFriendProc )( int, const char* );
+    typedef void ( __stdcall* DelIgnoreFriendProc )( int, const char* );
+    typedef void ( __stdcall* IgnoreListProc )( int );
+    typedef void ( __stdcall* IgnoreFriendProc )( const char* );
+    typedef void ( __stdcall* PagerProc )( const char*, const char*, const char* );
+    typedef void ( __stdcall* PagePlayerProc )( unsigned char, int, const char* );
+    typedef void ( __stdcall* PeerMsgProc )( const char*, void*, unsigned int );
+    typedef void ( __stdcall* PeerPlayerProc )( unsigned char, int, const char* );
+    typedef void ( __stdcall* ChangeFriendProc )( unsigned char, int );
+    typedef void ( __stdcall* StatusChangeProc )( unsigned char, int );
+    typedef void ( __stdcall* UpdateFriendProc )( const char*, int, const char*, int, int,
+        const char* );
+    typedef void ( __stdcall* SearchPlayerProc )( unsigned char, int, const char*, int,
+        const char* );
+    typedef void ( __stdcall* Message98Proc )( unsigned char, int, const char*, const char*,
+        const char* );
+
     clFriendsCB();
     virtual ~clFriendsCB();
 
@@ -60,24 +80,39 @@ public:
     virtual void OnMessage98( unsigned char Result, int Error, const char* First,
         const char* Second, const char* Third );
 
-    void ( __stdcall* LoginFriendsCallback )( unsigned char, int );
-    void ( __stdcall* AddFriendCallback )( unsigned char, int, const char* );
-    void ( __stdcall* DelFriendCallback )( unsigned char, int, const char* );
-    void ( __stdcall* AddIgnoreFriendCallback )( int, const char* );
-    void ( __stdcall* DelIgnoreFriendCallback )( int, const char* );
-    void ( __stdcall* IgnoreListCallback )( int );
-    void ( __stdcall* IgnoreFriendCallback )( const char* );
-    void ( __stdcall* PagerCallback )( const char*, const char*, const char* );
-    void ( __stdcall* PagePlayerCallback )( unsigned char, int, const char* );
-    void ( __stdcall* PeerMsgCallback )( const char*, void*, unsigned int );
-    void ( __stdcall* PeerPlayerCallback )( unsigned char, int, const char* );
-    void ( __stdcall* ChangeFriendCallback )( unsigned char, int );
-    void ( __stdcall* StatusChangeCallback )( unsigned char, int );
-    void ( __stdcall* UpdateFriendCallback )( const char*, int, const char*, int, int,
-        const char* );
-    void ( __stdcall* SearchPlayerCallback )( unsigned char, int, const char*, int, const char* );
-    void ( __stdcall* Message98Callback )( unsigned char, int, const char*, const char*,
-        const char* );
+    void SetLoginFriendsCallback( LoginFriendsProc Callback );
+    void SetAddFriendCallback( AddFriendProc Callback );
+    void SetDelFriendCallback( DelFriendProc Callback );
+    void SetAddIgnoreFriendCallback( AddIgnoreFriendProc Callback );
+    void SetDelIgnoreFriendCallback( DelIgnoreFriendProc Callback );
+    void SetIgnoreListCallback( IgnoreListProc Callback );
+    void SetIgnoreFriendCallback( IgnoreFriendProc Callback );
+    void SetPagerCallback( PagerProc Callback );
+    void SetPagePlayerCallback( PagePlayerProc Callback );
+    void SetPeerMsgCallback( PeerMsgProc Callback );
+    void SetPeerPlayerCallback( PeerPlayerProc Callback );
+    void SetChangeFriendCallback( ChangeFriendProc Callback );
+    void SetStatusChangeCallback( StatusChangeProc Callback );
+    void SetUpdateFriendCallback( UpdateFriendProc Callback );
+    void SetSearchPlayerCallback( SearchPlayerProc Callback );
+    void SetMessage98Callback( Message98Proc Callback );
+
+    LoginFriendsProc LoginFriendsCallback;
+    AddFriendProc AddFriendCallback;
+    DelFriendProc DelFriendCallback;
+    AddIgnoreFriendProc AddIgnoreFriendCallback;
+    DelIgnoreFriendProc DelIgnoreFriendCallback;
+    IgnoreListProc IgnoreListCallback;
+    IgnoreFriendProc IgnoreFriendCallback;
+    PagerProc PagerCallback;
+    PagePlayerProc PagePlayerCallback;
+    PeerMsgProc PeerMsgCallback;
+    PeerPlayerProc PeerPlayerCallback;
+    ChangeFriendProc ChangeFriendCallback;
+    StatusChangeProc StatusChangeCallback;
+    UpdateFriendProc UpdateFriendCallback;
+    SearchPlayerProc SearchPlayerCallback;
+    Message98Proc Message98Callback;
 };
 
 // clLoginCallbacks: what the login service reports.
@@ -101,6 +136,18 @@ public:
 // clLoginCB: the login callbacks as functions, each of which may be missing.
 class clLoginCB : public clLoginCallbacks, public virtual clExtalloc_Override_Baseclass {
 public:
+    typedef void ( __stdcall* PlayerInfoProc )( unsigned char, const char*, const char*,
+        const char*, const char*, const char*, const char*, const char*, int );
+    typedef void ( __stdcall* JoinWaitModuleProc )( unsigned char, const char*, unsigned char,
+        int );
+    typedef void ( __stdcall* LoginProc )( unsigned char, int );
+    typedef void ( __stdcall* LoginWaitModuleProc )( unsigned char, int );
+    typedef void ( __stdcall* SystemPageProc )( int, const char* );
+    typedef void ( __stdcall* RouterLostProc )();
+    typedef void ( __stdcall* NewUserRequestProc )( unsigned char, int );
+    typedef void ( __stdcall* ModifyUserProc )( unsigned char, int );
+    typedef void ( __stdcall* MessageOfTheDayProc )( unsigned char, const char*, const char*, int );
+
     clLoginCB();
     virtual ~clLoginCB();
 
@@ -118,16 +165,25 @@ public:
     virtual void OnMessageOfTheDay( unsigned char Result, const char* UbiText,
         const char* GameText, int Error );
 
-    void ( __stdcall* PlayerInfoCallback )( unsigned char, const char*, const char*, const char*,
-        const char*, const char*, const char*, const char*, int );
-    void ( __stdcall* JoinWaitModuleCallback )( unsigned char, const char*, unsigned char, int );
-    void ( __stdcall* LoginCallback )( unsigned char, int );
-    void ( __stdcall* LoginWaitModuleCallback )( unsigned char, int );
-    void ( __stdcall* SystemPageCallback )( int, const char* );
-    void ( __stdcall* RouterLostCallback )();
-    void ( __stdcall* NewUserRequestCallback )( unsigned char, int );
-    void ( __stdcall* ModifyUserCallback )( unsigned char, int );
-    void ( __stdcall* MessageOfTheDayCallback )( unsigned char, const char*, const char*, int );
+    void SetPlayerInfoCallback( PlayerInfoProc Callback );
+    void SetJoinWaitModuleCallback( JoinWaitModuleProc Callback );
+    void SetLoginCallback( LoginProc Callback );
+    void SetLoginWaitModuleCallback( LoginWaitModuleProc Callback );
+    void SetSystemPageCallback( SystemPageProc Callback );
+    void SetRouterLostCallback( RouterLostProc Callback );
+    void SetNewUserRequestCallback( NewUserRequestProc Callback );
+    void SetModifyUserCallback( ModifyUserProc Callback );
+    void SetMessageOfTheDayCallback( MessageOfTheDayProc Callback );
+
+    PlayerInfoProc PlayerInfoCallback;
+    JoinWaitModuleProc JoinWaitModuleCallback;
+    LoginProc LoginCallback;
+    LoginWaitModuleProc LoginWaitModuleCallback;
+    SystemPageProc SystemPageCallback;
+    RouterLostProc RouterLostCallback;
+    NewUserRequestProc NewUserRequestCallback;
+    ModifyUserProc ModifyUserCallback;
+    MessageOfTheDayProc MessageOfTheDayCallback;
 };
 
 // clLadderQueryCallbacks: what the ladder service reports.
@@ -140,12 +196,16 @@ public:
 class clLadderQueryCB : public clLadderQueryCallbacks,
                  public virtual clExtalloc_Override_Baseclass {
 public:
+    typedef void ( __stdcall* AnswerProc )( unsigned char, int, int );
+
     clLadderQueryCB();
     virtual ~clLadderQueryCB();
 
     virtual void OnAnswer( unsigned char Result, int Error, int RequestId );
 
-    void ( __stdcall* AnswerCallback )( unsigned char, int, int );
+    void SetAnswerCallback( AnswerProc Callback );
+
+    AnswerProc AnswerCallback;
 };
 
 // clPersistentCallbacks: what the storage service reports.
@@ -161,6 +221,11 @@ public:
 class clPersistentCB : public clPersistentCallbacks,
                  public virtual clExtalloc_Override_Baseclass {
 public:
+    typedef void ( __stdcall* ReadyProc )( unsigned char, int );
+    typedef void ( __stdcall* LostProc )();
+    typedef void ( __stdcall* StoredProc )( unsigned char, int, int );
+    typedef void ( __stdcall* ReadProc )( unsigned char, int, int, char*, int );
+
     clPersistentCB();
     virtual ~clPersistentCB();
 
@@ -169,10 +234,15 @@ public:
     virtual void OnRead( unsigned char Result, int Error, int RequestId, char* Data, int Size );
     virtual void OnStored( unsigned char Result, int Error, int RequestId );
 
-    void ( __stdcall* ReadyCallback )( unsigned char, int );
-    void ( __stdcall* LostCallback )();
-    void ( __stdcall* StoredCallback )( unsigned char, int, int );
-    void ( __stdcall* ReadCallback )( unsigned char, int, int, char*, int );
+    void SetReadyCallback( ReadyProc Callback );
+    void SetLostCallback( LostProc Callback );
+    void SetStoredCallback( StoredProc Callback );
+    void SetReadCallback( ReadProc Callback );
+
+    ReadyProc ReadyCallback;
+    LostProc LostCallback;
+    StoredProc StoredCallback;
+    ReadProc ReadCallback;
 };
 
 // LobbyNumberList: the numbers a member is given with, in message 0x47.
@@ -265,6 +335,58 @@ public:
 class clLobbyCB : public clLobbyCallbacks,
                  public virtual clExtalloc_Override_Baseclass {
 public:
+    typedef void ( __stdcall* LobbyLoginProc )( unsigned char, int );
+    typedef void ( __stdcall* ServerLeftProc )( int );
+    typedef void ( __stdcall* DisconnectedProc )();
+    typedef void ( __stdcall* LobbyAddedProc )( unsigned short, const char*, int, int, int, int,
+        unsigned short, const char*, const char*, const char*, char*, int, int, int, int );
+    typedef void ( __stdcall* RoomAddedProc )( unsigned short, const char*, int, int, int, int,
+        unsigned short, const char*, const char*, const char*, const char*, const char*, char*, int, int, int, int, int, const char*, const char*, int );
+    typedef void ( __stdcall* LobbyInfoProc )( unsigned short, const char*, int, int, int, int,
+        unsigned short, const char*, const char*, const char*, char*, int, int, int, int );
+    typedef void ( __stdcall* RoomInfoProc )( unsigned short, const char*, int, int, int, int,
+        unsigned short, const char*, const char*, const char*, const char*, const char*, char*, int, int, int, int, int, const char*, const char*, int );
+    typedef void ( __stdcall* GetGroupInfoProc )( unsigned char, int, int );
+    typedef void ( __stdcall* CreateRoomProc )( unsigned char, int, const char*, int, int );
+    typedef void ( __stdcall* JoinLobbyProc )( unsigned char, int, const char*, int, int );
+    typedef void ( __stdcall* JoinRoomProc )( unsigned char, int, const char*, int, int );
+    typedef void ( __stdcall* PlayerJoinedProc )( const char*, bool, int*, unsigned short, int,
+        const char*, const char*, unsigned short, char*, int, bool, unsigned short );
+    typedef void ( __stdcall* PlayerLeftProc )( const char*, int, int );
+    typedef void ( __stdcall* GroupRemovedProc )( int, int );
+    typedef void ( __stdcall* StartMatchProc )( unsigned char, int, int, int );
+    typedef void ( __stdcall* MasterChangedProc )( int, int, const char*, const char*,
+        const char* );
+    typedef void ( __stdcall* NewMasterProc )( unsigned char, int, const char*, int, int );
+    typedef void ( __stdcall* FinishMatchProc )( unsigned short, int, int, int );
+    typedef void ( __stdcall* KickPlayerProc )( unsigned char, int, const char*, int, int );
+    typedef void ( __stdcall* KickedProc )( int, int, const char* );
+    typedef void ( __stdcall* GetParentGroupIdProc )( unsigned char, int, int, int, int );
+    typedef void ( __stdcall* Message2eProc )( unsigned short, int, char*, int, int, int );
+    typedef void ( __stdcall* LeaveGroupProc )( unsigned char, int, int, int );
+    typedef void ( __stdcall* GroupConfigUpdateProc )( int, int, int );
+    typedef void ( __stdcall* MatchStartedProc )( int, int, int );
+    typedef void ( __stdcall* UpdateGroupSettingsProc )( unsigned char, int, int, int );
+    typedef void ( __stdcall* SubmitMatchResultsProc )( unsigned char, int, int );
+    typedef void ( __stdcall* UpdatePingProc )( int, int, const char*, unsigned short );
+    typedef void ( __stdcall* StartGameProc )( unsigned char, int, int, int );
+    typedef void ( __stdcall* GameReadyProc )( unsigned char, int, int, int );
+    typedef void ( __stdcall* GameStartedProc )( int, int, char*, int, const char*, const char*,
+        unsigned short );
+    typedef void ( __stdcall* MemberListProc )( int, int, const char*, bool );
+    typedef void ( __stdcall* UpdateGameInfoProc )( unsigned char, int, int, int );
+    typedef void ( __stdcall* BanPlayerProc )( unsigned char, int, int, int, const char* );
+    typedef void ( __stdcall* UnbanPlayerProc )( unsigned char, int, int, int, const char* );
+    typedef void ( __stdcall* BannedPlayerListProc )( int, int, const char* );
+    typedef void ( __stdcall* RoomClosedProc )( int, int, const char* );
+    typedef void ( __stdcall* MatchReadyProc )( int, int );
+    typedef void ( __stdcall* WakeUpProc )( int );
+    typedef void ( __stdcall* ChangePlayerInfoProc )( unsigned char, int );
+    typedef void ( __stdcall* PlayerInfoChangedProc )( const char*, char*, int );
+    typedef void ( __stdcall* GetPlayerGroupProc )( const char*, int, int );
+    typedef void ( __stdcall* PlayerStatusChangedProc )( const char*, unsigned short );
+    typedef void ( __stdcall* MatchResultsProc )( int, unsigned char, int, LobbyNumberList*, int );
+
     clLobbyCB();
     virtual ~clLobbyCB();
 
@@ -340,58 +462,95 @@ public:
     virtual void OnMatchResults( int MatchId, unsigned char Result, int Error,
         LobbyNumberList* Results, int Count );
 
-    void ( __stdcall* LobbyLoginCallback )( unsigned char, int );
-    void ( __stdcall* ServerLeftCallback )( int );
-    void ( __stdcall* DisconnectedCallback )();
-    void ( __stdcall* LobbyAddedCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, char*, int, int, int, int );
-    void ( __stdcall* RoomAddedCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, const char*, const char*, char*, int,
-        int, int, int, int, const char*, const char*, int );
-    void ( __stdcall* LobbyInfoCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, char*, int, int, int, int );
-    void ( __stdcall* RoomInfoCallback )( unsigned short, const char*, int, int, int, int,
-        unsigned short, const char*, const char*, const char*, const char*, const char*, char*, int,
-        int, int, int, int, const char*, const char*, int );
-    void ( __stdcall* GetGroupInfoCallback )( unsigned char, int, int );
-    void ( __stdcall* CreateRoomCallback )( unsigned char, int, const char*, int, int );
-    void ( __stdcall* JoinLobbyCallback )( unsigned char, int, const char*, int, int );
-    void ( __stdcall* JoinRoomCallback )( unsigned char, int, const char*, int, int );
-    void ( __stdcall* PlayerJoinedCallback )( const char*, bool, int*, unsigned short, int,
-        const char*, const char*, unsigned short, char*, int, bool, unsigned short );
-    void ( __stdcall* PlayerLeftCallback )( const char*, int, int );
-    void ( __stdcall* GroupRemovedCallback )( int, int );
-    void ( __stdcall* StartMatchCallback )( unsigned char, int, int, int );
-    void ( __stdcall* MasterChangedCallback )( int, int, const char*, const char*, const char* );
-    void ( __stdcall* NewMasterCallback )( unsigned char, int, const char*, int, int );
-    void ( __stdcall* FinishMatchCallback )( unsigned short, int, int, int );
-    void ( __stdcall* KickPlayerCallback )( unsigned char, int, const char*, int, int );
-    void ( __stdcall* KickedCallback )( int, int, const char* );
-    void ( __stdcall* GetParentGroupIdCallback )( unsigned char, int, int, int, int );
-    void ( __stdcall* Message2eCallback )( unsigned short, int, char*, int, int, int );
-    void ( __stdcall* LeaveGroupCallback )( unsigned char, int, int, int );
-    void ( __stdcall* GroupConfigUpdateCallback )( int, int, int );
-    void ( __stdcall* MatchStartedCallback )( int, int, int );
-    void ( __stdcall* UpdateGroupSettingsCallback )( unsigned char, int, int, int );
-    void ( __stdcall* SubmitMatchResultsCallback )( unsigned char, int, int );
-    void ( __stdcall* UpdatePingCallback )( int, int, const char*, unsigned short );
-    void ( __stdcall* StartGameCallback )( unsigned char, int, int, int );
-    void ( __stdcall* GameReadyCallback )( unsigned char, int, int, int );
-    void ( __stdcall* GameStartedCallback )( int, int, char*, int, const char*, const char*,
-        unsigned short );
-    void ( __stdcall* MemberListCallback )( int, int, const char*, bool );
-    void ( __stdcall* UpdateGameInfoCallback )( unsigned char, int, int, int );
-    void ( __stdcall* BanPlayerCallback )( unsigned char, int, int, int, const char* );
-    void ( __stdcall* UnbanPlayerCallback )( unsigned char, int, int, int, const char* );
-    void ( __stdcall* BannedPlayerListCallback )( int, int, const char* );
-    void ( __stdcall* RoomClosedCallback )( int, int, const char* );
-    void ( __stdcall* MatchReadyCallback )( int, int );
-    void ( __stdcall* WakeUpCallback )( int );
-    void ( __stdcall* ChangePlayerInfoCallback )( unsigned char, int );
-    void ( __stdcall* PlayerInfoChangedCallback )( const char*, char*, int );
-    void ( __stdcall* GetPlayerGroupCallback )( const char*, int, int );
-    void ( __stdcall* PlayerStatusChangedCallback )( const char*, unsigned short );
-    void ( __stdcall* MatchResultsCallback )( int, unsigned char, int, LobbyNumberList*, int );
+    void SetLobbyLoginCallback( LobbyLoginProc Callback );
+    void SetServerLeftCallback( ServerLeftProc Callback );
+    void SetDisconnectedCallback( DisconnectedProc Callback );
+    void SetLobbyAddedCallback( LobbyAddedProc Callback );
+    void SetRoomAddedCallback( RoomAddedProc Callback );
+    void SetLobbyInfoCallback( LobbyInfoProc Callback );
+    void SetRoomInfoCallback( RoomInfoProc Callback );
+    void SetGetGroupInfoCallback( GetGroupInfoProc Callback );
+    void SetCreateRoomCallback( CreateRoomProc Callback );
+    void SetJoinLobbyCallback( JoinLobbyProc Callback );
+    void SetJoinRoomCallback( JoinRoomProc Callback );
+    void SetPlayerJoinedCallback( PlayerJoinedProc Callback );
+    void SetPlayerLeftCallback( PlayerLeftProc Callback );
+    void SetGroupRemovedCallback( GroupRemovedProc Callback );
+    void SetStartMatchCallback( StartMatchProc Callback );
+    void SetMasterChangedCallback( MasterChangedProc Callback );
+    void SetNewMasterCallback( NewMasterProc Callback );
+    void SetFinishMatchCallback( FinishMatchProc Callback );
+    void SetKickPlayerCallback( KickPlayerProc Callback );
+    void SetKickedCallback( KickedProc Callback );
+    void SetGetParentGroupIdCallback( GetParentGroupIdProc Callback );
+    void SetMessage2eCallback( Message2eProc Callback );
+    void SetLeaveGroupCallback( LeaveGroupProc Callback );
+    void SetGroupConfigUpdateCallback( GroupConfigUpdateProc Callback );
+    void SetMatchStartedCallback( MatchStartedProc Callback );
+    void SetUpdateGroupSettingsCallback( UpdateGroupSettingsProc Callback );
+    void SetSubmitMatchResultsCallback( SubmitMatchResultsProc Callback );
+    void SetUpdatePingCallback( UpdatePingProc Callback );
+    void SetStartGameCallback( StartGameProc Callback );
+    void SetGameReadyCallback( GameReadyProc Callback );
+    void SetGameStartedCallback( GameStartedProc Callback );
+    void SetMemberListCallback( MemberListProc Callback );
+    void SetUpdateGameInfoCallback( UpdateGameInfoProc Callback );
+    void SetBanPlayerCallback( BanPlayerProc Callback );
+    void SetUnbanPlayerCallback( UnbanPlayerProc Callback );
+    void SetBannedPlayerListCallback( BannedPlayerListProc Callback );
+    void SetRoomClosedCallback( RoomClosedProc Callback );
+    void SetMatchReadyCallback( MatchReadyProc Callback );
+    void SetWakeUpCallback( WakeUpProc Callback );
+    void SetChangePlayerInfoCallback( ChangePlayerInfoProc Callback );
+    void SetPlayerInfoChangedCallback( PlayerInfoChangedProc Callback );
+    void SetGetPlayerGroupCallback( GetPlayerGroupProc Callback );
+    void SetPlayerStatusChangedCallback( PlayerStatusChangedProc Callback );
+    void SetMatchResultsCallback( MatchResultsProc Callback );
+
+    LobbyLoginProc LobbyLoginCallback;
+    ServerLeftProc ServerLeftCallback;
+    DisconnectedProc DisconnectedCallback;
+    LobbyAddedProc LobbyAddedCallback;
+    RoomAddedProc RoomAddedCallback;
+    LobbyInfoProc LobbyInfoCallback;
+    RoomInfoProc RoomInfoCallback;
+    GetGroupInfoProc GetGroupInfoCallback;
+    CreateRoomProc CreateRoomCallback;
+    JoinLobbyProc JoinLobbyCallback;
+    JoinRoomProc JoinRoomCallback;
+    PlayerJoinedProc PlayerJoinedCallback;
+    PlayerLeftProc PlayerLeftCallback;
+    GroupRemovedProc GroupRemovedCallback;
+    StartMatchProc StartMatchCallback;
+    MasterChangedProc MasterChangedCallback;
+    NewMasterProc NewMasterCallback;
+    FinishMatchProc FinishMatchCallback;
+    KickPlayerProc KickPlayerCallback;
+    KickedProc KickedCallback;
+    GetParentGroupIdProc GetParentGroupIdCallback;
+    Message2eProc Message2eCallback;
+    LeaveGroupProc LeaveGroupCallback;
+    GroupConfigUpdateProc GroupConfigUpdateCallback;
+    MatchStartedProc MatchStartedCallback;
+    UpdateGroupSettingsProc UpdateGroupSettingsCallback;
+    SubmitMatchResultsProc SubmitMatchResultsCallback;
+    UpdatePingProc UpdatePingCallback;
+    StartGameProc StartGameCallback;
+    GameReadyProc GameReadyCallback;
+    GameStartedProc GameStartedCallback;
+    MemberListProc MemberListCallback;
+    UpdateGameInfoProc UpdateGameInfoCallback;
+    BanPlayerProc BanPlayerCallback;
+    UnbanPlayerProc UnbanPlayerCallback;
+    BannedPlayerListProc BannedPlayerListCallback;
+    RoomClosedProc RoomClosedCallback;
+    MatchReadyProc MatchReadyCallback;
+    WakeUpProc WakeUpCallback;
+    ChangePlayerInfoProc ChangePlayerInfoCallback;
+    PlayerInfoChangedProc PlayerInfoChangedCallback;
+    GetPlayerGroupProc GetPlayerGroupCallback;
+    PlayerStatusChangedProc PlayerStatusChangedCallback;
+    MatchResultsProc MatchResultsCallback;
 };
 
 #endif

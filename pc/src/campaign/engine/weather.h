@@ -90,7 +90,10 @@ public:
     void StartMaterTransit(AActor *Actor, BYTE Target, FLOAT Time, FLOAT Delay);    // 0x12ce10
     void StartMaterTransit(AActor *Actor);                                          // 0x12d270
     void RemoveAffectee(AActor *Actor);                                             // 0x12dbd0
+    void SetWeatherFromIdx(INT Index, FLOAT Time);                                  // 0x12dbf0, as its script native
     void AddAffectee(AActor *Actor);                                                // 0x12e210
+
+    DECLARE_LAZY_CLASS_IN(UWeather, L"Engine")
 };
 
 #endif // CAMPAIGN_ENGINE_WEATHER_H

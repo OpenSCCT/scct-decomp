@@ -10,11 +10,10 @@
 // due again. Copying a slot copies the pointer; assigning to one deletes the packet it held.
 // The names are invented.
 struct SrpWindowSlot {
-    SrpWindowSlot( SrpPacket* InPacket = 0, unsigned int InSendTime = 0,
-        unsigned int InResendTime = 0 )
-        : Packet( InPacket )
-        , SendTime( InSendTime )
-        , ResendTime( InResendTime )
+    SrpWindowSlot()
+        : Packet( 0 )
+        , SendTime( 0 )
+        , ResendTime( 0 )
     {
     }
 
@@ -32,7 +31,7 @@ struct SrpWindowSlot {
         return *this;
     }
 
-    void Set( SrpPacket* InPacket )
+    void Set( clSegment* InPacket )
     {
         delete Packet;
         Packet = InPacket;
@@ -40,7 +39,7 @@ struct SrpWindowSlot {
         ResendTime = 0;
     }
 
-    SrpPacket* Packet;
+    clSegment* Packet;
     unsigned int SendTime;
     unsigned int ResendTime;
 };
@@ -178,7 +177,7 @@ public:
     }
 
     // Add: numbers a packet and keeps it until it is acknowledged.
-    bool Add( SrpPacket* Packet )
+    bool Add( clSegment* Packet )
     {
         if ( Count < Size ) {
             Packet->Header->Sequence = Last;
@@ -191,7 +190,7 @@ public:
     }
 
     // Keep: keeps a packet in the slot its number names, if the window has it.
-    bool Keep( SrpPacket* Packet )
+    bool Keep( clSegment* Packet )
     {
         unsigned short Sequence = Packet->Header->Sequence;
 
@@ -203,12 +202,12 @@ public:
     }
 
     // Put: keeps a packet in the slot a number names.
-    void Put( unsigned short Sequence, SrpPacket* Packet )
+    void Put( unsigned short Sequence, clSegment* Packet )
     {
         Slots[Sequence].Set( Packet );
     }
 
-    bool TakeFirst( SrpPacket*& Packet );
+    bool TakeFirst( clSegment*& Packet );
 
     unsigned short Size;
     unsigned short Capacity;
@@ -217,5 +216,42 @@ public:
     unsigned short First;
     ExtAlloc::vector<SrpWindowSlot> Slots;
 };
+
+enum {
+    MaxWindowSize = 0x7ffe
+};
+
+// SrpWindow::SetSendSize: empties the window and gives it room for the packets asked for.
+inline bool SrpWindow::SetSendSize( unsigned short InSize )
+{
+    if ( InSize > MaxWindowSize ) {
+        return false;
+    }
+    Clear();
+    Capacity = InSize * 2;
+    Size = InSize;
+
+    SrpWindowSlot Empty;
+
+    Slots.insert( Slots.end(), Capacity, Empty );
+    return true;
+}
+
+// SrpWindow::SetReceiveSize: the same, and the last slot is a whole window past the first.
+inline bool SrpWindow::SetReceiveSize( unsigned short InSize )
+{
+    if ( InSize > MaxWindowSize ) {
+        return false;
+    }
+    Clear();
+    Capacity = InSize * 2;
+    Size = InSize;
+
+    SrpWindowSlot Empty;
+
+    Slots.insert( Slots.end(), Capacity, Empty );
+    Last = Wrapped( First + Size );
+    return true;
+}
 
 #endif

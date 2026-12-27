@@ -29,6 +29,8 @@ struct Blend {
 
 class Interpolator {
 public:
+    DECLARE_MAGMA_ALLOCATION
+
     Interpolator();
     ~Interpolator();
     void BuildTables(unsigned int count);

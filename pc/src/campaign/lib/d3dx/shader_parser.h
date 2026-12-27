@@ -249,6 +249,8 @@ int FindProfile(const char *name, unsigned int flags, ShaderProfile *profile);  
 
 class CShaderParser {
 public:
+    CShaderParser();                                                                // 0x6c290f
+    ~CShaderParser();                                                               // 0x6c2920
     CNode *CheckProduction(CNode *node);                                            // 0x6c2b6f
     int PushScope(int scope, int context);                                          // 0x6c2ba0
     int PopScope();                                                                 // 0x6c2c00

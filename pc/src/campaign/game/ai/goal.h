@@ -128,11 +128,6 @@ public:
     void execToStringLong(FFrame &Stack, void *const Result);
     void execToString(FFrame &Stack, void *const Result);
 
-private:
-    const UEGoal *GetDefaultGoal() const;
-    void DisplayGoalList();
-    void ResetAll();
-
     // Events that the scripts define.
     UEGoal *eventGetCurrent()
     {
@@ -144,6 +139,12 @@ private:
         return Parms.ReturnValue;
     }
 
+private:
+    const UEGoal *GetDefaultGoal() const;
+    void DisplayGoalList();
+    void ResetAll();
+
+public:
     DECLARE_LAZY_CLASS_IN(UEGoalList, L"Echelon")
 };
 

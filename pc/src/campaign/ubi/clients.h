@@ -137,6 +137,110 @@ public:
     void DropLadderResults( unsigned int RequestId );
     int OpenAlgorithms( const char* InName );
 
+    bool SendAccountSleep();
+    bool SendAccountWakeUp();
+    bool SendFriendList();
+    bool SendPagePlayer( const char* Name, const char* Text );
+    bool SendStatusChange( int First, int Second );
+    bool SendChangeFriend( const char* Name, const char* Text, int Number );
+    bool SendSearchPlayer( const char* Name, const char* First, const char* Second,
+        const char* Third, const char* Fourth, int SearchKind, const char* Language );
+    bool SendFriendsRequest98( const char* Name );
+    bool SendNewMaster( int RoomId, int ServerId, const char* Name );
+    bool SendGetParentGroupId( int GroupId, int ServerId );
+    bool SendUpdatePing( int RoomId, int ServerId, unsigned short Ping );
+    bool SendLobbyRequest2e( int RoomId, int ServerId );
+    bool SendUpdateGameInfo( int RoomId, int ServerId, const char* Info, int InfoSize,
+        unsigned short Kind, const char* Text );
+    bool SendLobbyRequest25( int RoomId, int ServerId );
+    bool AskLadderPlaces( int First, int Count );
+    bool SetLadderConditions( const CLadderCondition** Conditions, unsigned int Count );
+    bool GetLadderProperty( unsigned int RequestId, const char* Name, char* Value );
+    bool OpenPersistentData();
+    bool ClosePersistentData();
+    bool TickPersistentData( unsigned int Limit, unsigned int DispatchLimit );
+    int ReadPrivateData( const char* Group, int First, int Second );
+    int StorePrivateData( const char* Group, int First, int Second, const char* Data, int Size );
+    int ReadPublicData( const char* Group, int First, int Second, const char* PlayerName );
+    int StorePublicData( const char* Group, int First, int Second, const char* Data, int Size );
+    bool GetLocalAddressText( char* Text );
+
+    // The game's own functions, one by one.
+    bool SetPlayerInfoCallback( clLoginCB::PlayerInfoProc Callback );
+    bool SetJoinWaitModuleCallback( clLoginCB::JoinWaitModuleProc Callback );
+    bool SetLoginCallback( clLoginCB::LoginProc Callback );
+    bool SetLoginWaitModuleCallback( clLoginCB::LoginWaitModuleProc Callback );
+    bool SetSystemPageCallback( clLoginCB::SystemPageProc Callback );
+    bool SetRouterLostCallback( clLoginCB::RouterLostProc Callback );
+    bool SetNewUserRequestCallback( clLoginCB::NewUserRequestProc Callback );
+    bool SetModifyUserCallback( clLoginCB::ModifyUserProc Callback );
+    bool SetMessageOfTheDayCallback( clLoginCB::MessageOfTheDayProc Callback );
+    bool SetLoginFriendsCallback( clFriendsCB::LoginFriendsProc Callback );
+    bool SetAddFriendCallback( clFriendsCB::AddFriendProc Callback );
+    bool SetDelFriendCallback( clFriendsCB::DelFriendProc Callback );
+    void SetAddIgnoreFriendCallback( clFriendsCB::AddIgnoreFriendProc Callback );
+    void SetDelIgnoreFriendCallback( clFriendsCB::DelIgnoreFriendProc Callback );
+    void SetIgnoreListCallback( clFriendsCB::IgnoreListProc Callback );
+    void SetIgnoreFriendCallback( clFriendsCB::IgnoreFriendProc Callback );
+    bool SetPagerCallback( clFriendsCB::PagerProc Callback );
+    bool SetPagePlayerCallback( clFriendsCB::PagePlayerProc Callback );
+    bool SetPeerMsgCallback( clFriendsCB::PeerMsgProc Callback );
+    bool SetPeerPlayerCallback( clFriendsCB::PeerPlayerProc Callback );
+    bool SetStatusChangeCallback( clFriendsCB::StatusChangeProc Callback );
+    bool SetChangeFriendCallback( clFriendsCB::ChangeFriendProc Callback );
+    bool SetUpdateFriendCallback( clFriendsCB::UpdateFriendProc Callback );
+    bool SetSearchPlayerCallback( clFriendsCB::SearchPlayerProc Callback );
+    bool SetMessage98Callback( clFriendsCB::Message98Proc Callback );
+    bool SetLobbyLoginCallback( clLobbyCB::LobbyLoginProc Callback );
+    bool SetServerLeftCallback( clLobbyCB::ServerLeftProc Callback );
+    bool SetDisconnectedCallback( clLobbyCB::DisconnectedProc Callback );
+    bool SetLobbyAddedCallback( clLobbyCB::LobbyAddedProc Callback );
+    bool SetRoomAddedCallback( clLobbyCB::RoomAddedProc Callback );
+    bool SetLobbyInfoCallback( clLobbyCB::LobbyInfoProc Callback );
+    bool SetRoomInfoCallback( clLobbyCB::RoomInfoProc Callback );
+    bool SetGetGroupInfoCallback( clLobbyCB::GetGroupInfoProc Callback );
+    bool SetCreateRoomCallback( clLobbyCB::CreateRoomProc Callback );
+    bool SetJoinLobbyCallback( clLobbyCB::JoinLobbyProc Callback );
+    bool SetJoinRoomCallback( clLobbyCB::JoinRoomProc Callback );
+    bool SetPlayerJoinedCallback( clLobbyCB::PlayerJoinedProc Callback );
+    bool SetPlayerLeftCallback( clLobbyCB::PlayerLeftProc Callback );
+    bool SetGroupRemovedCallback( clLobbyCB::GroupRemovedProc Callback );
+    bool SetStartMatchCallback( clLobbyCB::StartMatchProc Callback );
+    bool SetNewMasterCallback( clLobbyCB::NewMasterProc Callback );
+    bool SetMasterChangedCallback( clLobbyCB::MasterChangedProc Callback );
+    bool SetFinishMatchCallback( clLobbyCB::FinishMatchProc Callback );
+    bool SetKickPlayerCallback( clLobbyCB::KickPlayerProc Callback );
+    bool SetKickedCallback( clLobbyCB::KickedProc Callback );
+    bool SetGetParentGroupIdCallback( clLobbyCB::GetParentGroupIdProc Callback );
+    bool SetMessage2eCallback( clLobbyCB::Message2eProc Callback );
+    bool SetLeaveGroupCallback( clLobbyCB::LeaveGroupProc Callback );
+    bool SetGroupConfigUpdateCallback( clLobbyCB::GroupConfigUpdateProc Callback );
+    bool SetMatchStartedCallback( clLobbyCB::MatchStartedProc Callback );
+    bool SetUpdateGroupSettingsCallback( clLobbyCB::UpdateGroupSettingsProc Callback );
+    bool SetSubmitMatchResultsCallback( clLobbyCB::SubmitMatchResultsProc Callback );
+    bool SetUpdatePingCallback( clLobbyCB::UpdatePingProc Callback );
+    bool SetStartGameCallback( clLobbyCB::StartGameProc Callback );
+    bool SetGameReadyCallback( clLobbyCB::GameReadyProc Callback );
+    bool SetGameStartedCallback( clLobbyCB::GameStartedProc Callback );
+    bool SetMemberListCallback( clLobbyCB::MemberListProc Callback );
+    bool SetUpdateGameInfoCallback( clLobbyCB::UpdateGameInfoProc Callback );
+    bool SetBanPlayerCallback( clLobbyCB::BanPlayerProc Callback );
+    bool SetUnbanPlayerCallback( clLobbyCB::UnbanPlayerProc Callback );
+    bool SetBannedPlayerListCallback( clLobbyCB::BannedPlayerListProc Callback );
+    bool SetRoomClosedCallback( clLobbyCB::RoomClosedProc Callback );
+    bool SetMatchReadyCallback( clLobbyCB::MatchReadyProc Callback );
+    bool SetWakeUpCallback( clLobbyCB::WakeUpProc Callback );
+    bool SetChangePlayerInfoCallback( clLobbyCB::ChangePlayerInfoProc Callback );
+    bool SetPlayerInfoChangedCallback( clLobbyCB::PlayerInfoChangedProc Callback );
+    bool SetGetPlayerGroupCallback( clLobbyCB::GetPlayerGroupProc Callback );
+    bool SetPlayerStatusChangedCallback( clLobbyCB::PlayerStatusChangedProc Callback );
+    bool SetMatchResultsCallback( clLobbyCB::MatchResultsProc Callback );
+    bool SetPersistentReadyCallback( clPersistentCB::ReadyProc Callback );
+    bool SetPersistentLostCallback( clPersistentCB::LostProc Callback );
+    bool SetPersistentStoredCallback( clPersistentCB::StoredProc Callback );
+    bool SetPersistentReadCallback( clPersistentCB::ReadProc Callback );
+    bool SetLadderAnswerCallback( clLadderQueryCB::AnswerProc Callback );
+
     char Name[0x10];
     char Password[0x11];
     char Version[0x21];
@@ -162,5 +266,8 @@ public:
 
 // The clients of the program: the last ones made.
 extern UbiClients* Clients;
+
+bool OpenClients();
+bool CloseClients();
 
 #endif

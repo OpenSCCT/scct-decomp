@@ -128,5 +128,8 @@ HRESULT __stdcall D3DXGetShaderOutputSemantics(const DWORD *function, D3DXSEMANT
     UINT *count);                                                                   // 0x67ca27
 HRESULT __stdcall D3DXGetShaderSamplers(const DWORD *function, const char **samplers,
     UINT *count);                                                                   // 0x67cd4b
+HRESULT __stdcall D3DXGetShaderConstantTable(const DWORD *function,
+    ID3DXConstantTable **table);                                                    // 0x67ce00
+HRESULT __stdcall GetShaderDebugInfo(const DWORD *function, ID3DXBuffer **buffer);  // 0x67ce9b
 
 #endif // CAMPAIGN_LIB_D3DX_SHADER_TOKENS_H

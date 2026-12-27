@@ -22,6 +22,8 @@ public:
         unsigned short Port );
     char* Receive( char* Host, unsigned short* Port, int* Size );
     unsigned char* Receive( unsigned int* Address, unsigned short* Port, int* Size );
+    bool Receive( char* Data, int Capacity, int* Size, unsigned int* Address,
+        unsigned short* Port );
 
     int SendBufferSize;                         // the system's own size when zero
     int ReceiveBufferSize;

@@ -56,6 +56,7 @@ public:
     State GetState() const { return m_state; }
     unsigned int GetContext() const { return m_context; }
     unsigned int GetDelay() const { return m_delay; }
+    unsigned int GetRunCount() const { return m_runCount; }
     void SetDelay(unsigned int milliseconds) { m_delay = milliseconds; }
 
 private:

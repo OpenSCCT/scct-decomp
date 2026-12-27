@@ -6,9 +6,10 @@
 
 #include <stddef.h>
 
-// The library is built without C++ exceptions. Its containers catch nothing and do nothing where the standard
-// ones would throw.
+// The library is built without C++ exceptions. Its containers catch nothing and do nothing where
+// the standard ones would throw. The program's own files are built with them and say so.
 #include <xstddef>
+#ifndef MAGMA_WITH_EXCEPTIONS
 #undef _TRY_BEGIN
 #undef _CATCH_ALL
 #undef _CATCH_END
@@ -19,7 +20,37 @@
 #define _CATCH_END }}
 #define _RERAISE
 #define _THROW(type, text)
+#endif
+#include <xmemory>
+
+// FAKEMATCH: the library has its own copy of the string class. That copy tests what the allocator
+// gives it and never reports an error. The two macros and the two functions make the standard class
+// do the same.
+#pragma push_macro("_TRY_BEGIN")
+#pragma push_macro("_CATCH_ALL")
+#pragma push_macro("_CATCH_END")
+#pragma push_macro("_RERAISE")
+#undef _TRY_BEGIN
+#undef _CATCH_ALL
+#undef _CATCH_END
+#undef _RERAISE
+#define _TRY_BEGIN {{
+#define _CATCH_ALL } if (_Ptr == 0) {
+#define _CATCH_END }}
+#define _RERAISE
+#include <xstring>
+#pragma pop_macro("_TRY_BEGIN")
+#pragma pop_macro("_CATCH_ALL")
+#pragma pop_macro("_CATCH_END")
+#pragma pop_macro("_RERAISE")
 #include <string>
+
+namespace std {
+
+inline void _String_base::_Xlen() const {}
+inline void _String_base::_Xran() const {}
+
+} // namespace std
 
 namespace magma {
 

@@ -85,3 +85,16 @@ void AEchelonLevelInfo::execLockLadder(FFrame &Stack, void *const Result)
     else if (bAtBottom)
         LockLadder(LadderID, LockingPawn, 8);
 }
+
+// AEchelonLevelInfo::IncrementHackingLevel: makes the next hack of a device harder.
+void AEchelonLevelInfo::IncrementHackingLevel(AEGameplayObject *device)
+{
+    FstHackedDevice *Found = 0;
+    for (INT i = 0; i < HackedDevices.Num(); i++) {
+        if (HackedDevices(i).device == device) {
+            Found = &HackedDevices(i);
+            break;
+        }
+    }
+    Found->increment++;
+}

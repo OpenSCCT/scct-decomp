@@ -1,9 +1,13 @@
 // diagnostic_log.cpp -- the log file of the ubi.com online library
 
+#include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 #include "cl_message.h"
 #include "diagnostic_log.h"
+#include "tree_rebalance.h"
+#include "empty_text.h"
 #include "event_name.h"
 #include <stdio.h>
 #include "diagnostic_text.h"
@@ -20,6 +24,74 @@ enum {
     MessageFail = 39,
     MessageLobby = 209
 };
+
+// The senders of a message to the services.
+enum {
+    SenderRouter = 1,
+    SenderArena,
+    SenderWaitModule,
+    SenderPlayer,
+    SenderAllPlayers,
+    SenderDatabase,
+    SenderPlayerList,
+    SenderGame = 9,
+    SenderAdmin,
+    SenderLobby = 12
+};
+
+// DiagnosticLog::DiagnosticLog: a log in a file. A level that is not above zero asks for the
+// console as well.
+DiagnosticLog::DiagnosticLog( const char* InFileName, int InLevel, unsigned char InMode )
+{
+    NextRotation = time( 0 ) + RotationSeconds;
+    strcpy( FileName, InFileName ? InFileName : GUbiEmptyText );
+    Mode = InMode;
+    File = 0;
+    if ( InFileName != 0 ) {
+        Open( InMode );
+    }
+    if ( InLevel <= 0 ) {
+        InLevel = -InLevel;
+        bPrint = true;
+    } else {
+        bPrint = false;
+    }
+    Level = InLevel;
+}
+
+// DiagnosticLog::DiagnosticLog: the same for the categories in a list with commas.
+DiagnosticLog::DiagnosticLog( const char* InFileName, int InLevel, unsigned char InMode,
+    const char* CategoryList )
+{
+    char Categories[1024];
+    char* Category;
+
+    NextRotation = time( 0 ) + RotationSeconds;
+    strcpy( FileName, InFileName ? InFileName : GUbiEmptyText );
+    Mode = InMode;
+    File = 0;
+    Open( InMode );
+    if ( InLevel <= 0 ) {
+        InLevel = -InLevel;
+        bPrint = true;
+    } else {
+        bPrint = false;
+    }
+    Level = InLevel;
+    strcpy( Categories, CategoryList );
+    for ( Category = strtok( Categories, "," ); Category != 0; Category = strtok( 0, "," ) ) {
+        this->Categories.insert( atol( Category ) );
+    }
+}
+
+// DiagnosticLog::~DiagnosticLog
+DiagnosticLog::~DiagnosticLog()
+{
+    if ( File != 0 ) {
+        fclose( File );
+        File = 0;
+    }
+}
 
 // DiagnosticLog::WriteMessage: writes a message, if its level and its category are logged.
 bool DiagnosticLog::WriteMessage( int InLevel, const char* Module, const char* DefaultModule,
@@ -181,14 +253,6 @@ void DiagnosticLog::Rotate()
         Open( AppendToFile );
         NextRotation = time( 0 ) + RotationSeconds;
     }
-}
-
-// FAKEMATCH: another function of the original file that the linker dropped. The compiler numbers
-// the next function's exception states as it does only after it has compiled the destructor of a
-// clDataList.
-void EmptyList()
-{
-    clDataList Unused;
 }
 
 // DiagnosticLog::AppendMessage: writes a message's kind and content. An answer names the kind it

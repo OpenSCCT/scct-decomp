@@ -28,6 +28,8 @@ public:
     virtual void GetPosition(Point &out) const = 0;
     virtual void SetPosition(const Point &in) = 0;
 
+    void SetStateColor(Color value) { stateColor = value; }
+
     Color stateColor;
 };
 
@@ -83,6 +85,11 @@ public:
     short GetScrollOffset() const { return scrollOffset; }
     short GetLeading() const { return leading; }
     short GetTracking() const { return tracking; }
+    void SetLeading(short value) { leading = value; }
+    void SetTracking(short value) { tracking = value; }
+    void SetHeight(unsigned short value) { height = value; }
+    void SetOffsetY(float value) { offsetY = value; }
+    void SetScrollOffset(short value) { scrollOffset = value; }
 
     short leading;
     short tracking;
@@ -105,6 +112,12 @@ public:
     virtual void Interpolate(const Blend &blend);
     virtual void CopyFrom(const Keyframe &other);
 
+    void SetRotation(float value) { rotation = value; }
+    void SetTilingX(float value) { tiling.x = value; }
+    void SetTilingY(float value) { tiling.y = value; }
+    void SetOffsetX(float value) { offset.x = value; }
+    void SetOffsetY(float value) { offset.y = value; }
+
     float rotation;
     AxisPair tiling;
     AxisPair offset;
@@ -119,6 +132,10 @@ public:
     virtual void Accept(Visitor &visitor);
     virtual void Interpolate(const Blend &blend);
     virtual void CopyFrom(const Keyframe &other);
+
+    void SetRotation(float value) { rotation = value; }
+    void SetOutlineWeight(unsigned char value) { outlineWeight = value; }
+    void SetFillColor(Color value) { fillColor = value; }
 
     float rotation;
     unsigned char outlineWeight;

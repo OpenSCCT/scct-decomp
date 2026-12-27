@@ -138,12 +138,6 @@ void Area::ReserveChildren(int count)
         children.reserve(count);
 }
 
-// Area::InsertChild
-void Area::InsertChild(Child *child, int index)
-{
-    children.insert(children.begin() + index, 1, child);
-}
-
 // Area::AddChild
 void Area::AddChild(Child *child)
 {

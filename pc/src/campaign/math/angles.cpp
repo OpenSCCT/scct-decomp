@@ -16,3 +16,9 @@ FLOAT DegreesToRadians(FLOAT Degrees)
 {
     return Degrees * 0.017453f;
 }
+
+// RadiansToDegrees: the way back. The name is invented.
+FLOAT RadiansToDegrees(FLOAT Radians)
+{
+    return Radians * 57.29578f;
+}

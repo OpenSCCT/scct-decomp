@@ -13,10 +13,10 @@ namespace magma {
 const char *GetName(int table, int value);
 int FindName(int table, const char *name);
 
-// The checksum that stands for a name.
-Id HashName(const char *name);
-
 // By the type of a child's content: whether it is drawn by itself.
+void LinkNeighbors(Area *area);
+void LinkSliders(Area *area);
+
 bool IsShape(const Child *child);
 
 // Whether a type of content has only a position, or a rectangle of its own.

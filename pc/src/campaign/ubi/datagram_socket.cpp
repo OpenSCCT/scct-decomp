@@ -119,3 +119,13 @@ unsigned char* UbiDatagramSocket::Receive( unsigned int* Address, unsigned short
     }
     return 0;
 }
+
+// UbiDatagramSocket::Receive: takes one datagram into a buffer of the caller.
+bool UbiDatagramSocket::Receive( char* Data, int Capacity, int* Size, unsigned int* Address,
+    unsigned short* Port )
+{
+    int Received = Socket.ReceiveFrom( Data, Capacity, Address, Port, false );
+
+    *Size = Received;
+    return Received > 0 ? true : false;
+}

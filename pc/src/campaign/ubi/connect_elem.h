@@ -12,22 +12,31 @@
 
 #include "cl_message_queue.h"
 #include "datagram_socket.h"
+#include "debug_print.h"
 #include "message_keys.h"
 #include "tcp_protocol.h"
 
-void __cdecl UbiDebugPrint( const char* Format, ... );
 bool __stdcall ResolveAddress( const char* Name, unsigned int* Address );
 
 // The kind of message a header announces, and whether a number of bytes can be such a message.
 unsigned char __stdcall GetMessageKind( const unsigned char* Bytes );
 bool __stdcall IsMessageSizeValid( const unsigned char* Bytes, int Size );
 
-// clTCPClient: a stream this program opens itself.
-class clTCPClient : public clTCPProtocol {
-public:
-    clTCPClient()
-    {
-    }
+// DecodeDatagram: makes a message of a datagram and takes its bytes.
+clMessage* __stdcall DecodeDatagram( unsigned char* Bytes, int Size, int* ConnectId,
+    UbiMessageKeys* Keys );
+
+enum {
+    MESSAGE_CONNECT_ID = 6,
+    EVENT_UDPCONNECT = 0xed
+};
+
+// The steps of the exchange of keys, and the seconds it may take.
+enum {
+    SECURE_TIMEOUT = 5,
+    KEYS_PUBLIC_KEY = 1,
+    KEYS_SESSION_KEY = 2,
+    KEYS_CLEAR = 3
 };
 
 extern bool GRandomSeeded;                  // true once the random numbers were seeded
@@ -35,6 +44,8 @@ extern bool GRandomSeeded;                  // true once the random numbers were
 // clConnectElem: a connection to a service or to another player. Service messages go over a
 // stream, the messages of a game as datagrams.
 class clConnectElem : public virtual ExtAlloc::OverrideAllocOperators {
+    friend class clConnectList;
+
 public:
     enum Links { Stream = 2, Datagrams = 8 };
 
@@ -59,6 +70,7 @@ public:
         const unsigned char* Bytes, unsigned Size );
     bool InitializeSecureTransmission();
     clMessage* TakeServiceMessage();
+    bool GetLocalAddress( char* Address );
 
     // TakeMessage: the next message, and where it came from.
     clMessage* TakeMessage( unsigned char* Source );
@@ -91,6 +103,7 @@ protected:
     void HandlePublicKey( const clDataList* Data );
     void HandleSessionKey( const clDataList* Data );
     void ClearSecure();
+    void SendClearKeys();
     void SendSessionKey( unsigned int Step, const char* Bytes, unsigned int Size );
     void SendKeys( unsigned int Step, const char* Bytes, unsigned int Size );
 

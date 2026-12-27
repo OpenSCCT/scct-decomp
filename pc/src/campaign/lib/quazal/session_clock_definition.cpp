@@ -33,10 +33,10 @@ bool SessionClockClass::unk_slot_6(DuplicatedObject *object, int value)
     return object->unk_slot_3(value);
 }
 
-// SessionClockClass::unk_slot_7 -- passes the call on to the object.
-int SessionClockClass::unk_slot_7(DuplicatedObject *object, int value)
+// SessionClockClass::Trace -- has the object log its state. The name is invented.
+void SessionClockClass::Trace(DuplicatedObject *object, unsigned int flags)
 {
-    return object->unk_slot_11(value);
+    object->Trace(flags);
 }
 
 // SessionClockClass::IsA -- whether the class is or derives from another one. The name is invented.
@@ -121,9 +121,9 @@ bool SessionClockData::CallAdjustTime(RMCContext *context, const __int64 &adjust
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("AdjustTime"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
+    Message *parameters = context->GetMessage();
     *parameters << adjustment;
-    return context->Send();
+    return context->Call();
 }
 
 // SessionClockData::DispatchAdjustTime -- answers a call of the method. Its text gives the name.
@@ -148,9 +148,9 @@ bool SessionClockData::CallSyncRequest(RMCContext *context, const unsigned __int
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("SyncRequest"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
+    Message *parameters = context->GetMessage();
     *parameters << sendTime;
-    return context->Send();
+    return context->Call();
 }
 
 // SessionClockData::DispatchSyncRequest -- answers a call of the method. Its text gives the name.
@@ -176,11 +176,11 @@ bool SessionClockData::CallSyncResponse(RMCContext *context, const unsigned __in
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("SyncResponse"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
+    Message *parameters = context->GetMessage();
     *parameters << sendTime;
     *parameters << receiveTime;
     *parameters << offset;
-    return context->Send();
+    return context->Call();
 }
 
 // SessionClockData::DispatchSyncResponse -- answers a call of the method. Its text gives the name.
@@ -283,7 +283,7 @@ void SessionClockData::ReadDataSets(Message *message)
 }
 
 // SessionClockData::Update -- sends one data set or all of them. The name is invented.
-bool SessionClockData::Update(DataSet *dataSet, const Time &time)
+bool SessionClockData::Update(DataSet *dataSet, const unsigned __int64 &time)
 {
     return RootDO::Update(dataSet, time);
 }

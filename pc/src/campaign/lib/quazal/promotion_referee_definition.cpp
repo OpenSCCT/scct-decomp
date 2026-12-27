@@ -34,10 +34,10 @@ bool PromotionRefereeClass::unk_slot_6(DuplicatedObject *object, int value)
     return object->unk_slot_3(value);
 }
 
-// PromotionRefereeClass::unk_slot_7 -- passes the call on to the object.
-int PromotionRefereeClass::unk_slot_7(DuplicatedObject *object, int value)
+// PromotionRefereeClass::Trace -- has the object log its state. The name is invented.
+void PromotionRefereeClass::Trace(DuplicatedObject *object, unsigned int flags)
 {
-    return object->unk_slot_11(value);
+    object->Trace(flags);
 }
 
 // PromotionRefereeClass::IsA -- whether the class is or derives from another one. The name is
@@ -127,11 +127,11 @@ bool PromotionRefereeData::CallConfirmElection(RMCContext *context, const DOHand
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("ConfirmElection"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
-    *parameters << group;
-    *parameters << candidate;
-    *parameters << elector;
-    return context->Send();
+    Message *parameters = context->GetMessage();
+    *parameters << group.GetValue();
+    *parameters << candidate.GetValue();
+    *parameters << elector.GetValue();
+    return context->Call();
 }
 
 // PromotionRefereeData::DispatchConfirmElection -- answers a call of the method. Its text gives
@@ -164,10 +164,10 @@ bool PromotionRefereeData::CallDeclinePromotion(RMCContext *context, const DOHan
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("DeclinePromotion"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
-    *parameters << group;
-    *parameters << candidate;
-    return context->Send();
+    Message *parameters = context->GetMessage();
+    *parameters << group.GetValue();
+    *parameters << candidate.GetValue();
+    return context->Call();
 }
 
 // PromotionRefereeData::DispatchDeclinePromotion -- answers a call of the method. Its text gives
@@ -199,18 +199,18 @@ bool PromotionRefereeData::CallElectNewMaster(RMCContext *context, const DOHandl
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("ElectNewMaster"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
-    *parameters << group;
-    *parameters << candidate;
+    Message *parameters = context->GetMessage();
+    *parameters << group.GetValue();
+    *parameters << candidate.GetValue();
     *parameters << reason;
-    *parameters << elector;
+    *parameters << elector.GetValue();
     *parameters << round;
     *parameters << load;
     if (context != 0) {
         context->AddResult(master);
         context->AddResult(answer);
     }
-    return context->Send();
+    return context->Call();
 }
 
 // PromotionRefereeData::DispatchElectNewMaster -- answers a call of the method. Its text gives the
@@ -234,7 +234,7 @@ void PromotionRefereeData::DispatchElectNewMaster(CallMethodOperation *operation
     unsigned char answer;
     ElectNewMaster(group, candidate, reason, elector, round, load, &master, &answer);
     Message *reply = operation->MakeReply();
-    *reply << master;
+    *reply << master.GetValue();
     *reply << answer;
 }
 

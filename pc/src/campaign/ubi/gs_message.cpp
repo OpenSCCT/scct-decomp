@@ -203,6 +203,16 @@ void clGSMessage::GetTypeName( unsigned char OfType, char* Name )
 
 #undef MESSAGE_NAME
 
+// clMessage::Print: writes nothing.
+void clMessage::Print()
+{
+}
+
+// clMessage::Format: writes nothing.
+void clMessage::Format( clDataText& Output )
+{
+}
+
 // clGSMessage::Print: writes the type of the message and its data to the console.
 void clGSMessage::Print()
 {

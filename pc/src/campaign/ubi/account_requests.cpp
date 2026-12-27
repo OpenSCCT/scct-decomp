@@ -73,6 +73,24 @@ bool AccountClient::SetConnection( CConnection* InConnection, CMsgQueue* InMessa
     return true;
 }
 
+// AccountClient::ClearConnection
+bool AccountClient::ClearConnection()
+{
+    Connection = 0;
+    Messages = 0;
+    return true;
+}
+
+// AccountClient::SetCallbacks: the game's callbacks replace the ones the library made.
+void AccountClient::SetCallbacks( clLoginCB* InCallbacks )
+{
+    if ( !bUserCallbacks ) {
+        delete Callbacks;
+    }
+    bUserCallbacks = true;
+    Callbacks = InCallbacks;
+}
+
 // AccountClient::Open: connects and starts the secure transmission
 bool AccountClient::Open( const char* Address, unsigned short Port )
 {
@@ -82,8 +100,8 @@ bool AccountClient::Open( const char* Address, unsigned short Port )
     return false;
 }
 
-// AccountClient::ClearConnection
-bool AccountClient::ClearConnection()
+// AccountClient::Close
+bool AccountClient::Close()
 {
     if ( !Connection ) {
         return false;
@@ -131,6 +149,32 @@ bool AccountClient::SendJoinWaitModule()
     clDataList Data;
 
     Connection->Send( MESSAGE_JOIN_WAIT_MODULE, 1, &Data );
+    return true;
+}
+
+// AccountClient::SendSleep
+bool AccountClient::SendSleep()
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Connection->Send( MESSAGE_SLEEP, 1, &Data );
+    return true;
+}
+
+// AccountClient::SendWakeUp
+bool AccountClient::SendWakeUp()
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Connection->Send( MESSAGE_WAKE_UP, 1, &Data );
     return true;
 }
 

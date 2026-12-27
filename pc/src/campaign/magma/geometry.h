@@ -1,9 +1,9 @@
 // geometry.h -- the small types of the Magma menu library
 //
-// The program exports magma::PixmapFontUnreal::Load( const char *, const char *, magma::Package * ), so the
-// library lives in the namespace magma, names its classes plainly and takes the built-in types. Names of
-// contents, actions and attributes come from the library's own name tables and from the attributes of its
-// files. Every other class and member name in this folder is invented.
+// The program exports magma::PixmapFontUnreal::Load( const char *, const char *, magma::Package *
+// ), so the library lives in the namespace magma, names its classes plainly and takes the built-in
+// types. Names of contents, actions and attributes come from the library's own name tables and from
+// the attributes of its files. Every other class and member name in this folder is invented.
 #ifndef CAMPAIGN_MAGMA_GEOMETRY_H
 #define CAMPAIGN_MAGMA_GEOMETRY_H
 
@@ -21,6 +21,9 @@ public:
 
     unsigned int value;
 };
+
+// The checksum that stands for a name.
+Id HashName(const char *name);
 
 struct Point {
     Point() : x(0), y(0) {}
@@ -81,6 +84,8 @@ struct Region {
 struct Color {
     Color() : packed(0xffffffff) {}
     Color(unsigned int inPacked) : packed(inPacked) {}
+    Color(unsigned char inBlue, unsigned char inGreen, unsigned char inRed, unsigned char inAlpha)
+        : blue(inBlue), green(inGreen), red(inRed), alpha(inAlpha) {}
 
     union {
         unsigned int packed;

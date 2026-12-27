@@ -14,6 +14,7 @@
 
 class ABrush;
 class FPoly;
+class AZoneInfo;
 class UMaterial;
 
 // A set of up to 128 zones, one bit each. The name is invented.
@@ -21,7 +22,23 @@ struct FZoneSet {
     DWORD Bits[4];
 
     FZoneSet() { Clear(); }
+    FZoneSet(INT Zone)
+    {
+        Clear();
+        Set(Zone);
+    }
+    FZoneSet(const FZoneSet &Other)
+    {
+        for (INT i = 0; i < 4; i++)
+            Bits[i] = Other.Bits[i];
+    }
     void operator=(QWORD Old);                   // 0x7f900, from the sets of older files
+    FZoneSet &operator=(const FZoneSet &Other)
+    {
+        for (INT i = 0; i < 4; i++)
+            Bits[i] = Other.Bits[i];
+        return *this;
+    }
 
     void Clear()
     {
@@ -30,6 +47,11 @@ struct FZoneSet {
     }
     void  Set(INT Zone) { Bits[Zone >> 5] |= 1 << (Zone & 31); }
     UBOOL Test(INT Zone) const { return Bits[Zone >> 5] & (1 << (Zone & 31)); }
+    void operator|=(const FZoneSet &Other)
+    {
+        for (INT i = 0; i < 4; i++)
+            Bits[i] |= Other.Bits[i];
+    }
 };
 
 FArchive &operator<<(FArchive &Ar, FZoneSet &Zones);        // 0x7f960
@@ -136,7 +158,7 @@ struct FLeaf {
 
 // A zone of the level, 0x80 bytes (0x824a0, constructor 0x83d00).
 struct FZoneProperties {
-    AActor      *ZoneActor;         // 0x00, an object; its class is unproved
+    AZoneInfo   *ZoneActor;         // 0x00
     FLOAT        LastRenderTime;    // 0x04, unproved
     FZoneSet     Connectivity;      // 0x08, unproved
     FZoneSet     Visibility;        // 0x18, unproved
@@ -194,8 +216,8 @@ public:
     FVector    unk_24;
     FVector    Vertex[MAX_VERTICES];    // 0x030
     DWORD      PolyFlags;               // 0x0f0, bit 28 is cleared when a file is read
-    UObject   *unk_f4;                  // saved as objects
-    UObject   *unk_f8;
+    UObject   *unk_f4;                  // saved as an object
+    UMaterial *Material;                // 0x0f8
     FName      unk_fc;
     INT        NumVertices;             // 0x100
     INT        unk_104;                 // two compact indices

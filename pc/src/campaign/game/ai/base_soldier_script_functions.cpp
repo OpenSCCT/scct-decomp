@@ -32,7 +32,7 @@ void ABaseSoldier::execClosestDistanceFromLocation(FFrame &Stack, void *const Re
     UENavMesh *NavMesh = AI->CurrentNavMesh;
     NavMesh->FindTriangle(AI->CurrentSubNavMesh, TestLoc, Triangle, Point, -1, 1, 0, 0, 0x1001);
     if (Triangle < 0) {
-        NavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, TestLoc, Triangle, Point, 0, -1, 1, 0);
+        NavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, TestLoc, Triangle, &Point, 0, -1, 1, 0);
         if (Triangle >= 0)
             Distance = (TestLoc - Point).Size();
     } else {
@@ -257,7 +257,7 @@ void ABaseSoldier::execGetRelocatePos(FFrame &Stack, void *const Result)
         Place = FVector(Hit.Location.X, Hit.Location.Y, Hit.Location.Z + 10.0f);
     AI->CurrentNavMesh->FindTriangle(AI->CurrentSubNavMesh, Place, Triangle, Point, -1, 0, 0, 0, 0x1019);
     if (Triangle < 0) {
-        AI->CurrentNavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, Place, Triangle, Point, 0x1019, -1, 1, 0);
+        AI->CurrentNavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, Place, Triangle, &Point, 0x1019, -1, 1, 0);
         if (Triangle < 0)
             Found = AI->EPawn->Location;
         else
@@ -435,7 +435,7 @@ void ABaseSoldier::execCheckIfLeaderShouldTalk(FFrame &Stack, void *const Result
     P_FINISH;
 
     *(DWORD *)Result = 1;
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     INT Count = 0;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 1);
     for (INT i = 0; i < Members.Num(); i++) {
@@ -459,7 +459,7 @@ void ABaseSoldier::execCheckIfTeamIsInAttack(FFrame &Stack, void *const Result)
     P_FINISH;
 
     UBOOL bInAttack = 0;
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     AI->AIManager->GetGroupMembers(TestNPC, Members, 0, 1);
     Members.AddItem((AEAIPawn *)TestNPC);
     for (INT i = 0; i < Members.Num(); i++) {
@@ -476,7 +476,7 @@ void ABaseSoldier::execStopFinalApproach(FFrame &Stack, void *const Result)
 {
     P_FINISH;
 
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 1);
     for (INT i = 0; i < Members.Num(); i++) {
         AEAIController *Member = (AEAIController *)Members(i)->Controller;
@@ -493,7 +493,7 @@ void ABaseSoldier::execTeamSeeEnemy(FFrame &Stack, void *const Result)
 {
     P_FINISH;
 
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     *(DWORD *)Result = 0;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 0);
     Members.AddItem((AEAIPawn *)AI->EPawn);
@@ -514,7 +514,7 @@ void ABaseSoldier::execCheckFurthestMemberDist(FFrame &Stack, void *const Result
 
     *(DWORD *)Result = 0;
     AEAIController *Furthest = 0;
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 1);
     Members.AddItem((AEAIPawn *)AI->EPawn);
     for (INT i = 0; i < Members.Num(); i++) {
@@ -541,7 +541,7 @@ void ABaseSoldier::execCheckTeamTimeTargetView(FFrame &Stack, void *const Result
 {
     P_FINISH;
 
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     DWORD bInView = 0;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 1);
     for (INT i = 0; i < Members.Num(); i++) {
@@ -561,7 +561,7 @@ void ABaseSoldier::execTeamIsAlreadyFighting(FFrame &Stack, void *const Result)
 {
     P_FINISH;
 
-    TArray<AEAIPawn *> Members;
+    TArray<AEPawn *> Members;
     *(DWORD *)Result = 0;
     AI->AIManager->GetGroupMembers(AI->EPawn, Members, 0, 0);
     for (INT i = 0; i < Members.Num(); i++) {

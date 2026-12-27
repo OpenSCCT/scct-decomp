@@ -3,6 +3,22 @@
 
 extern "C" int __cdecl sprintf( char* Text, const char* Format, ... );
 
+// clGSMessage::clGSMessage: a copy that is enciphered with other keys.
+clGSMessage::clGSMessage( UbiMessageKeys* InKeys, const clGSMessage& Other )
+    : clMessage( InKeys )
+{
+    MessageKind = Service;
+    Type = Other.Type;
+    Priority = Other.Priority;
+    Sender = Other.Sender;
+    Receiver = Other.Receiver;
+    if ( Other.Data != 0 ) {
+        Data = new clDataList( *Other.Data );
+    } else {
+        Data = new clDataList;
+    }
+}
+
 // clGSMessage::GetServiceTypeName: a lobby message's type, which has no name, as a number.
 void clGSMessage::GetServiceTypeName( unsigned short OfType, char* Name )
 {

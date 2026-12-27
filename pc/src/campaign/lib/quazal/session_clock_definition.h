@@ -25,7 +25,7 @@ public:
 
     void WriteDataSets(Message *message, void *context);
     void ReadDataSets(Message *message);
-    bool Update(DataSet *dataSet, const Time &time);
+    bool Update(DataSet *dataSet, const unsigned __int64 &time);
     bool Read(Message *message, unsigned char id);
     bool Forget(DataSet *dataSet, void *context);
 
@@ -66,7 +66,7 @@ public:
     virtual void Delete(DuplicatedObject *object);
     virtual bool unk_slot_5(DuplicatedObject *object);
     virtual bool unk_slot_6(DuplicatedObject *object, int value);
-    virtual int unk_slot_7(DuplicatedObject *object, int value);
+    virtual void Trace(DuplicatedObject *object, unsigned int flags);
     virtual bool IsA(unsigned int classId);
     virtual const wchar_t *GetName();
     virtual bool DescribeMember(DuplicatedObject *object, NameQuery *dataSet, NameQuery *member,

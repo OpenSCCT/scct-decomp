@@ -6,6 +6,32 @@
 
 #include "crypto_calls.h"
 
+// UbiCrypto::HashData: the digest of some bytes.
+bool __stdcall UbiCrypto::HashData( HashAlgorithm::Kind Kind, const unsigned char* Data,
+    unsigned int Size, unsigned char* Digest, unsigned int Count )
+{
+    HashAlgorithm* Hash = CreateHash( Kind );
+
+    if ( Hash != 0 && UpdateHash( Hash, Data, Size, Count ) && FinishHash( Hash, Digest ) ) {
+        DestroyHash( Hash );
+        return true;
+    }
+    return false;
+}
+
+// UbiCrypto::HashDataText: the digest of some bytes as a text.
+bool __stdcall UbiCrypto::HashDataText( HashAlgorithm::Kind Kind, const unsigned char* Data,
+    unsigned int Size, char* Text, unsigned int Count )
+{
+    HashAlgorithm* Hash = CreateHash( Kind );
+
+    if ( Hash != 0 && UpdateHash( Hash, Data, Size, Count ) && FinishHashText( Hash, Text ) ) {
+        DestroyHash( Hash );
+        return true;
+    }
+    return false;
+}
+
 // UbiCrypto::CreateHash
 HashAlgorithm* __stdcall UbiCrypto::CreateHash( HashAlgorithm::Kind Kind )
 {
@@ -23,6 +49,12 @@ bool __stdcall UbiCrypto::UpdateHash( HashAlgorithm* Hash, const unsigned char* 
 bool __stdcall UbiCrypto::FinishHash( HashAlgorithm* Hash, unsigned char* Digest )
 {
     return UbiFinishHash( Hash, Digest );
+}
+
+// UbiCrypto::FinishHashText
+bool __stdcall UbiCrypto::FinishHashText( HashAlgorithm* Hash, char* Text )
+{
+    return UbiFinishHashText( Hash, Text );
 }
 
 // UbiCrypto::ResetHash
@@ -58,6 +90,25 @@ void __stdcall UbiCrypto::DestroyRandom( PRNGAlgorithm* Random )
     UbiReleaseRandom( Random );
 }
 
+// UbiCrypto::GetRandomBit
+unsigned char __stdcall UbiCrypto::GetRandomBit( PRNGAlgorithm* Random )
+{
+    return UbiGetRandomBit( Random );
+}
+
+// UbiCrypto::GetRandomByte
+unsigned char __stdcall UbiCrypto::GetRandomByte( PRNGAlgorithm* Random )
+{
+    return UbiGetRandomByte( Random );
+}
+
+// UbiCrypto::GetRandomInRange
+unsigned __int64 __stdcall UbiCrypto::GetRandomInRange( PRNGAlgorithm* Random,
+    unsigned __int64 High, unsigned __int64 Low )
+{
+    return UbiGetRandomInRange( Random, High, Low );
+}
+
 // UbiCrypto::GetRandomBytes
 void __stdcall UbiCrypto::GetRandomBytes( PRNGAlgorithm* Random, unsigned char* Output,
     unsigned int Size )
@@ -80,6 +131,13 @@ void __stdcall UbiCrypto::DestroyCipher( CryptoAlgorithm* Cipher )
         return;
     }
     UbiReleaseCipher( Cipher );
+}
+
+// UbiCrypto::SetCipherKey
+bool __stdcall UbiCrypto::SetCipherKey( CryptoAlgorithm* Cipher, const unsigned char* Key,
+    unsigned int KeySize )
+{
+    return UbiSetCipherKey( Cipher, Key, KeySize );
 }
 
 // UbiCrypto::Encrypt
@@ -125,6 +183,20 @@ bool __stdcall UbiCrypto::PublicEncrypt( PKCAlgorithm* Cipher, const unsigned ch
     UbiRandomState* Random )
 {
     return UbiPublicEncrypt( Cipher, Data, Size, Output, OutputSize, Key, Random );
+}
+
+// UbiCrypto::PrivateEncrypt
+bool __stdcall UbiCrypto::PrivateEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
+    unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPrivateKey* Key )
+{
+    return UbiPrivateEncrypt( Cipher, Data, Size, Output, OutputSize, Key );
+}
+
+// UbiCrypto::PublicDecrypt
+bool __stdcall UbiCrypto::PublicDecrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
+    unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPublicKey* Key )
+{
+    return UbiPublicDecrypt( Cipher, Data, Size, Output, OutputSize, Key );
 }
 
 // UbiCrypto::PrivateDecrypt

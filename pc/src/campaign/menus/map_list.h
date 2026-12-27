@@ -28,6 +28,7 @@ public:
 class CMapList {
 public:
     CMapInfo *Find(INT Id);                         // 0x1759d0
+    CMapInfo *Find(const TCHAR *FileName);          // 0x1ea040
     CMapInfo *GetCurrent() { return Current < Maps.Num() ? Maps(Current) : 0; }
     void GetCoopMaps(TArray<CMapInfo *> &Result)    // 0x258300
     {

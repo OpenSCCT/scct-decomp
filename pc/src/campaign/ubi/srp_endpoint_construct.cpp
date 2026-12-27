@@ -32,19 +32,19 @@ protected:
     }
 };
 
-// FAKEMATCH: TSrpMap<SrpConnection*>.
-class SrpStandInMap : public _STL::hash_map<unsigned short, SrpConnection*>,
+// FAKEMATCH: TSrpMap<clBasicProtocol*>.
+class SrpStandInMap : public _STL::hash_map<unsigned short, clBasicProtocol*>,
                       public virtual SrpStandInOperators {
 public:
 };
 
-// FAKEMATCH: ExtAlloc::deque<SrpPacket*>.
-class SrpStandInQueue : public _STL::deque<SrpPacket*, ExtAlloc::Allocator<SrpPacket*> >,
+// FAKEMATCH: ExtAlloc::deque<clSegment*>.
+class SrpStandInQueue : public _STL::deque<clSegment*, ExtAlloc::Allocator<clSegment*> >,
                         public virtual SrpStandInOperators {
 public:
 };
 
-// FAKEMATCH: TUbiOwnedQueue<SrpPacket>.
+// FAKEMATCH: clPointerDeque<clSegment>.
 class SrpStandInOwnedQueue : public SrpStandInQueue {
 public:
     virtual ~SrpStandInOwnedQueue();

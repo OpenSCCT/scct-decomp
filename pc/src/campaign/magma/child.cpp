@@ -18,20 +18,6 @@ void Child::Accept(Visitor &visitor)
     visitor.VisitChild(*this);
 }
 
-// Child::FindKey gives the last key that is not later than a time.
-int Child::FindKey(unsigned int milliseconds, int millisecondsPerFrame) const
-{
-    if (!keys)
-        return NoKey;
-    int found = NoKey;
-    for (unsigned int i = 0; i < keys->size(); ++i) {
-        if ((unsigned int)((*keys)[i]->GetFrame() * millisecondsPerFrame) > milliseconds)
-            return i - 1;
-        found = i;
-    }
-    return found;
-}
-
 // Child::GetKeyAtFrame
 TimedKey *Child::GetKeyAtFrame(int frame) const
 {
@@ -41,35 +27,6 @@ TimedKey *Child::GetKeyAtFrame(int frame) const
             return key;
     }
     return 0;
-}
-
-// Child::EvaluateTime brings the content's keyframe to a time and runs the actions of a key that was reached.
-void Child::EvaluateTime(int milliseconds, int millisecondsPerFrame, bool update)
-{
-    if (keys) {
-        const int previousKey = currentKey;
-        currentKey = FindKey(milliseconds, millisecondsPerFrame);
-        if (currentKey != NoKey) {
-            if (currentKey != keys->size() - 1 && (*keys)[currentKey + 1]->GetInterpolation()) {
-                Blend blend;
-                int fromTime = (*keys)[currentKey]->GetFrame() * millisecondsPerFrame;
-                int toTime = (*keys)[currentKey + 1]->GetFrame() * millisecondsPerFrame;
-                blend.from = (*keys)[currentKey]->value;
-                blend.to = (*keys)[currentKey + 1]->value;
-                blend.duration = toTime - fromTime;
-                blend.elapsed = milliseconds - fromTime;
-                blend.mode = (*keys)[currentKey + 1]->GetInterpolation();
-                content->keyframe->Interpolate(blend);
-            } else {
-                content->keyframe->CopyFrom(*(*keys)[currentKey]->value);
-            }
-            if (previousKey != currentKey && update) {
-                TimedKey *key = (*keys)[currentKey];
-                for (int i = 0; i < key->GetActionCount(); ++i)
-                    key->GetAction(i)->Execute();
-            }
-        }
-    }
 }
 
 // Child::SetTime

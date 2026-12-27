@@ -23,10 +23,37 @@ public:
     virtual ~CD3DXBuffer();
     virtual HRESULT Init(unsigned long size);
 
-private:
+protected:
     unsigned long ReferenceCount;
     unsigned long BufferSize;
     unsigned char *Buffer;
 };
+
+// A buffer whose block starts at a multiple of 16. The byte in front of the block says by how much
+// it was moved. The name is invented.
+class CD3DXAlignedBuffer : public CD3DXBuffer {
+public:
+    CD3DXAlignedBuffer() {}
+    virtual ~CD3DXAlignedBuffer();                                                  // 0x69771f
+    virtual HRESULT Init(unsigned long size);                                       // 0x697756
+};
+
+// A buffer that holds pointers to strings at its start and the strings at its end. The names of
+// its members are invented.
+class CD3DXStringBuffer : public CD3DXBuffer {
+public:
+    CD3DXStringBuffer();                                                            // 0x69799f
+    virtual HRESULT Init(unsigned long size);                                       // 0x697787
+    virtual HRESULT Add(const char *string);                                        // 0x6977ab
+
+private:
+    char **NextPointer;
+    char *Strings;
+};
+
+HRESULT D3DXCreateBuffer(unsigned long size, ID3DXBuffer **buffer);                 // 0x697933
+HRESULT CreateBuffer(unsigned long size, ID3DXBuffer **buffer);                     // 0x697a2f
+HRESULT CreateStringBuffer(unsigned long size, CD3DXStringBuffer **buffer);         // 0x6979d1
+HRESULT CreateAlignedBuffer(unsigned long size, ID3DXBuffer **buffer);              // 0x697a34
 
 #endif

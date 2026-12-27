@@ -5,9 +5,9 @@
 #ifndef CAMPAIGN_LIB_D3DX_SHADER_TARGET_H
 #define CAMPAIGN_LIB_D3DX_SHADER_TARGET_H
 
+#include "shader_comment.h"
+#include "d3dx_error.h"
 #include "shader_program.h"
-
-#define E_NOTIMPL 0x80004001
 
 // What a target says when a register number is too large for it.
 #define E_INVALID_REGISTER 0x88760b59
@@ -39,7 +39,9 @@ enum RegisterType {
 // The high byte of a version token tells pixel shaders from vertex shaders.
 enum ShaderVersion {
     VERSION_NUMBER = 0x0000ffff,
-    VERSION_KIND = 0xffff0000
+    VERSION_KIND = 0xffff0000,
+    VERSION_TEXTURE = 0x54580100,   // "tx_1_0"
+    VERSION_EFFECT = 0x46580200     // "fx_2_0"
 };
 
 // The four components of a register, as a source takes them.
@@ -122,8 +124,10 @@ public:
     // 0x6e634c
     virtual int GetInputRegister(CCodeValue *value, unsigned int *reg, unsigned int *type);
     virtual int GetConstantCount();                                                 // 0x6e5d26
-    virtual int unk_7c_method(int unk4, int unk8, int unkC);                        // 0x6e5d2e
-    virtual int unk_80_method(int unk4, int unk8);                                  // 0x6e5d29
+    virtual int AddRegisters(CShaderComment *comment, ShaderConstantInfo *constants,
+        unsigned int first);                                                        // 0x6e5d2e
+    // 0x6e5d29
+    virtual int FindRegister(const CNodeVariable *variable, ShaderConstantInfo *constant);
 
     int MergeUses();                                                                // 0x6e4b93
     int IsTextureOperand(unsigned int index);                                       // 0x6e5358

@@ -316,3 +316,57 @@ void AEBaseDoor::performPhysics(FLOAT DeltaSeconds)
         break;
     }
 }
+
+// The direction in the world of a direction of the actor.
+static inline FVector GetWorldDir(const AActor *Actor, const FVector &Local)
+{
+    return Local.TransformVectorBy(GMath.UnitCoords * Actor->Rotation);
+}
+
+static inline FVector AddTo(const FVector &Start, const FVector &Offset)
+{
+    return Offset + Start;
+}
+
+static inline FVector GetTargetPos(AEBaseDoor *Door, const FVector &Local)
+{
+    FVector Offset = GetWorldDir(Door, Local);
+    return Offset + Door->GetClosedPos();
+}
+static inline FVector GetOpenedPos(const FVector &Start, const FVector &Old, const FVector &Offset, FLOAT Glide)
+{
+    return Old + (Offset + Start - Old) * Glide;
+}
+
+// AEBaseDoor::physMovingBrush: moves the door between the closed and the open place, evenly or with a soft start and
+// end. When something is in the way its sound stops.
+void AEBaseDoor::physMovingBrush(FLOAT DeltaTime)
+{
+    FVector OldLocation = Location;
+    FLOAT StartTime = DeltaTime;
+    while (bInterpolating && DeltaTime > 0) {
+        FLOAT NewAlpha = DeltaTime * PhysRate + PhysAlpha;
+        if (NewAlpha > 1.0f) {
+            DeltaTime *= (NewAlpha - 1.0f) / (NewAlpha - PhysAlpha);
+            NewAlpha = 1.0f;
+        } else
+            DeltaTime = 0;
+        FLOAT Glide = GlideType == 0 ? 3.0f * NewAlpha * NewAlpha - 2.0f * NewAlpha * NewAlpha * NewAlpha : NewAlpha;
+        FCheckResult Hit(1.0f);
+        FRotator NewRotation = InterpolateRotator(Glide, ClosedRotation + TargetRotation, OldRot);
+        if (GetLevel()->MoveActor(this, GetOpenedPos(GetClosedPos(), OldPos, GetWorldDir(this, TargetPosition), Glide) - Location,
+                NewRotation, Hit, 0, 0, 0, 0)) {
+            PhysAlpha = NewAlpha;
+            if (NewAlpha == 1.0f) {
+                bInterpolating = 0;
+                PhysAlpha = 0;
+            }
+        } else if (GetLevel()->Engine->Audio) {
+            if (GetLevel()->Engine->Audio->IsPlaying(this, OpeningSound))
+                XLevel->Engine->Audio->StopSound(this, OpeningSound, 0.1f, 7);
+            else if (XLevel->Engine->Audio->IsPlaying(this, ClosingSound))
+                XLevel->Engine->Audio->StopSound(this, ClosingSound, 0.1f, 7);
+        }
+    }
+    Velocity = (Location - OldLocation) / StartTime;
+}

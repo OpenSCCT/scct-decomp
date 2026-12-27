@@ -99,13 +99,6 @@ enum ResultModifier {
     RESULT_HALF = 0xf000000
 };
 
-// The kind of texture that a sampler is declared for.
-enum TextureKind {
-    TEXTURE_2D = 0x10000000,
-    TEXTURE_CUBE = 0x18000000,
-    TEXTURE_VOLUME = 0x20000000
-};
-
 // The comparison of an instruction such as "if_gt".
 enum ShaderComparison {
     COMPARE_GREATER = 1,

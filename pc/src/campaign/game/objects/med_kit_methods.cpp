@@ -2,6 +2,7 @@
 #include "../../core/compiled_out_check.h"
 #include "../../level/level.h"
 #include "../../object/class.h"
+#include "../../engine/rotation_component.h"
 #include "med_kit.h"
 
 // AEMedKit::PostBeginPlay: overrides the function of AEGameplayObject. Puts a medicament in the
@@ -32,4 +33,18 @@ void AEMedKit::PostBeginPlay()
     MyDoor->SetStaticMesh(DoorMesh);
     MyDoor->bDamageable = 0;
     memcpy(MyDoor->PerPixelLightsList, PerPixelLightsList, sizeof(PerPixelLightsList));
+}
+
+// AEMedKit::TriggerDoor: lets the door turn until it is open or closed.
+void AEMedKit::TriggerDoor(bool bOpen)
+{
+    if (!MyDoor->RotationComponent)
+        MyDoor->RotationComponent =
+            ConstructObject<URotationComponent>(URotationComponent::StaticClass(), GetOuter());
+    MyDoor->RotationComponent->bRotateToDesired = 1;
+    MyDoor->RotationComponent->RotationRate = FRotator(0, 50000, 0);
+    MyDoor->RotationComponent->DesiredRotation = Rotation;
+    if (bOpen)
+        MyDoor->RotationComponent->DesiredRotation.Yaw -= 24575;
+    MyDoor->SetPhysics(PHYS_Rotating, 0, FVector(0, 0, 1), 0);
 }

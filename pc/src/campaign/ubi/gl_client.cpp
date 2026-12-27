@@ -464,3 +464,151 @@ int clGLClient::CallAlgorithm( unsigned int Function, const AlgorithmValue* Valu
 {
     return Clients->CallAlgorithm( Function, Values, Count, Callback, UserData, CallId );
 }
+
+// clGLClient::SendAccountSleep
+bool clGLClient::SendAccountSleep()
+{
+    return Clients->SendAccountSleep();
+}
+
+// clGLClient::SendAccountWakeUp
+bool clGLClient::SendAccountWakeUp()
+{
+    return Clients->SendAccountWakeUp();
+}
+
+// clGLClient::SendFriendList
+bool clGLClient::SendFriendList()
+{
+    return Clients->SendFriendList();
+}
+
+// clGLClient::SendPagePlayer
+bool clGLClient::SendPagePlayer( const char* Name, const char* Text )
+{
+    return Clients->SendPagePlayer( Name, Text );
+}
+
+// clGLClient::SendStatusChange
+bool clGLClient::SendStatusChange( int First, int Second )
+{
+    return Clients->SendStatusChange( First, Second );
+}
+
+// clGLClient::SendChangeFriend
+bool clGLClient::SendChangeFriend( const char* Name, const char* Text, int Number )
+{
+    return Clients->SendChangeFriend( Name, Text, Number );
+}
+
+// clGLClient::SendSearchPlayer
+bool clGLClient::SendSearchPlayer( const char* Name, const char* First, const char* Second,
+    const char* Third, const char* Fourth, int SearchKind, const char* Language )
+{
+    return Clients->SendSearchPlayer( Name, First, Second, Third, Fourth, SearchKind, Language );
+}
+
+// clGLClient::SendFriendsRequest98
+bool clGLClient::SendFriendsRequest98( const char* Name )
+{
+    return Clients->SendFriendsRequest98( Name );
+}
+
+// clGLClient::SendNewMaster
+bool clGLClient::SendNewMaster( int RoomId, int ServerId, const char* Name )
+{
+    return Clients->SendNewMaster( RoomId, ServerId, Name );
+}
+
+// clGLClient::SendGetParentGroupId
+bool clGLClient::SendGetParentGroupId( int GroupId, int ServerId )
+{
+    return Clients->SendGetParentGroupId( GroupId, ServerId );
+}
+
+// clGLClient::SendLobbyRequest2e
+bool clGLClient::SendLobbyRequest2e( int RoomId, int ServerId )
+{
+    return Clients->SendLobbyRequest2e( RoomId, ServerId );
+}
+
+// clGLClient::SendUpdateGameInfo
+bool clGLClient::SendUpdateGameInfo( int RoomId, int ServerId, const char* Info, int InfoSize,
+    unsigned short Kind, const char* Text )
+{
+    return Clients->SendUpdateGameInfo( RoomId, ServerId, Info, InfoSize, Kind, Text );
+}
+
+// clGLClient::SendLobbyRequest25
+bool clGLClient::SendLobbyRequest25( int RoomId, int ServerId )
+{
+    return Clients->SendLobbyRequest25( RoomId, ServerId );
+}
+
+// clGLClient::AskLadderPlaces
+bool clGLClient::AskLadderPlaces( int First, int Count )
+{
+    return Clients->AskLadderPlaces( First, Count );
+}
+
+// clGLClient::SetLadderConditions
+bool clGLClient::SetLadderConditions( const CLadderCondition** Conditions, unsigned int Count )
+{
+    return Clients->SetLadderConditions( Conditions, Count );
+}
+
+// clGLClient::GetLadderProperty
+bool clGLClient::GetLadderProperty( unsigned int RequestId, const char* Name, char* Value )
+{
+    return Clients->GetLadderProperty( RequestId, Name, Value );
+}
+
+// clGLClient::OpenPersistentData
+bool clGLClient::OpenPersistentData()
+{
+    return Clients->OpenPersistentData();
+}
+
+// clGLClient::ClosePersistentData
+bool clGLClient::ClosePersistentData()
+{
+    return Clients->ClosePersistentData();
+}
+
+// clGLClient::TickPersistentData
+bool clGLClient::TickPersistentData( unsigned int Limit, unsigned int DispatchLimit )
+{
+    return Clients->TickPersistentData( Limit, DispatchLimit );
+}
+
+// clGLClient::ReadPrivateData
+int clGLClient::ReadPrivateData( const char* Group, int First, int Second )
+{
+    return Clients->ReadPrivateData( Group, First, Second );
+}
+
+// clGLClient::StorePrivateData
+int clGLClient::StorePrivateData( const char* Group, int First, int Second, const char* Data,
+    int Size )
+{
+    return Clients->StorePrivateData( Group, First, Second, Data, Size );
+}
+
+// clGLClient::ReadPublicData
+int clGLClient::ReadPublicData( const char* Group, int First, int Second, const char* PlayerName )
+{
+    return Clients->ReadPublicData( Group, First, Second, PlayerName );
+}
+
+// clGLClient::StorePublicData
+int clGLClient::StorePublicData( const char* Group, int First, int Second, const char* Data,
+    int Size )
+{
+    return Clients->StorePublicData( Group, First, Second, Data, Size );
+}
+
+// clGLClient::GetLocalAddressText
+bool clGLClient::GetLocalAddressText( char* Text )
+{
+    return Clients->GetLocalAddressText( Text );
+}

@@ -26,6 +26,9 @@ public:
 
     void Set( unsigned int ValueId, int Value );
     clDataList* Store( clDataList* Output );
+    bool Load( const clDataList* Input );
+    int Compare( const clPlayerResults* Other ) const;
+    void Print();
 
     ValueMap Values;
     char Name[16];

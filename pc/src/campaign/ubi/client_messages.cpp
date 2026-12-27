@@ -914,3 +914,78 @@ int UbiClients::CallAlgorithm( unsigned int Function, const AlgorithmValue* Valu
         Version );
     return Services->CallAlgorithm( Function, Values, Count, Callback, UserData, CallId );
 }
+
+// UbiClients::GetLocalAddressText: the address of this machine; looked up when it is not known yet.
+bool UbiClients::GetLocalAddressText( char* Text )
+{
+    if ( strcmp( LocalAddress, "" ) == 0 ) {
+        if ( !GetLocalAddress( LocalAddress, LocalNetmask, 2, 0 ) ) {
+            return false;
+        }
+    }
+    strncpy( Text, LocalAddress, sizeof( LocalAddress ) );
+    return true;
+}
+
+// UbiClients::TickPersistentData
+bool UbiClients::TickPersistentData( unsigned int Limit, unsigned int DispatchLimit )
+{
+    Services->TickPersistentData( Limit );
+    return TickServices( Limit, DispatchLimit );
+}
+
+// UbiClients::OpenPersistentData: asks for the service that keeps data for the players.
+bool UbiClients::OpenPersistentData()
+{
+    if ( !bRouterConnected || Router == 0 ) {
+        return false;
+    }
+    bServicesConnected = Services->Open( Router, &ServiceMessages, Handler, Name,
+        Version );
+    return Services->AskPersistentService();
+}
+
+// UbiClients::ClosePersistentData
+bool UbiClients::ClosePersistentData()
+{
+    Services->DisconnectPersistent();
+    if ( !Services->IsProxyReady() ) {
+        Services->Close();
+    }
+    return true;
+}
+
+// UbiClients::ReadPrivateData
+int UbiClients::ReadPrivateData( const char* Group, int First, int Second )
+{
+    return Services->ReadPrivateData( Name, Group, First, Second );
+}
+
+// UbiClients::StorePrivateData
+int UbiClients::StorePrivateData( const char* Group, int First, int Second, const char* Data,
+    int Size )
+{
+    return Services->StorePrivateData( Name, Group, First, Second, Data, Size );
+}
+
+// UbiClients::ReadPublicData: of the player named, or of this one.
+int UbiClients::ReadPublicData( const char* Group, int First, int Second, const char* PlayerName )
+{
+    if ( PlayerName == 0 ) {
+        return Services->ReadPublicData( Name, Group, First, Second );
+    }
+    return Services->ReadPublicData( PlayerName, Group, First, Second );
+}
+
+// UbiClients::StorePublicData
+int UbiClients::StorePublicData( const char* Group, int First, int Second, const char* Data,
+    int Size )
+{
+    return Services->StorePublicData( Name, Group, First, Second, Data, Size );
+}
+
+// GetUbiLocalAddress: the address of this machine as the clients know it.
+bool __stdcall GetUbiLocalAddress( char* Text )
+{
+    return Clients->GetLocalAddressText( Text );
+}

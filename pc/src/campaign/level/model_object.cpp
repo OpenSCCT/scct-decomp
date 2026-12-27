@@ -123,7 +123,7 @@ FArchive &operator<<(FArchive &Ar, FPoly &Poly)
     for (INT i = 0; i < Poly.NumVertices; i++)
         Ar << Poly.Vertex[i];
     Ar << Poly.PolyFlags;
-    Ar << Poly.unk_f4 << Poly.unk_f8 << Poly.unk_fc;
+    Ar << Poly.unk_f4 << *(UObject **)&Poly.Material << Poly.unk_fc;
     Ar << AR_INDEX(Poly.unk_104) << AR_INDEX(Poly.unk_108);
     if (Ar.IsLoading())
         Poly.PolyFlags &= ~0x10000000;

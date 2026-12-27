@@ -12,12 +12,14 @@ class SrpEndpoint;
 
 // guess: what every connection of the protocol has: the peer, its packets waiting to be read
 // and the endpoint it shares. The names are invented.
-class SrpConnection : public virtual ExtAlloc::OverrideAllocOperators {
+class clBasicProtocol : public virtual ExtAlloc::OverrideAllocOperators {
 public:
-    SrpConnection();
-    virtual ~SrpConnection();
-    virtual void ReceivePacket( SrpPacket* Packet );
+    clBasicProtocol();
+    virtual ~clBasicProtocol();
+    virtual void ReceivePacket( clSegment* Packet );
     bool Close();
+    void SetLocalAddress( const char* Text );
+    void SetLocalAddress( unsigned int Address );
     void SetPeerAddress( unsigned int Address );
 
     unsigned int PeerAddress;
@@ -29,8 +31,8 @@ public:
     unsigned short LocalPort;
     unsigned short Id;
     SrpEndpoint* Endpoint;
-    ExtAlloc::list<SrpPacket*> Received;
-    ExtAlloc::list<SrpPacket*> Waiting;   // guess: nothing in the program adds to it
+    ExtAlloc::list<clSegment*> Received;
+    ExtAlloc::list<clSegment*> Waiting;   // guess: nothing in the program adds to it
 };
 
 template <class T>
@@ -88,7 +90,11 @@ public:
 class SrpEndpoint : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     static SrpEndpoint* Open( unsigned int Address, unsigned short* InPort, unsigned short* Id,
-        SrpConnection* Connection, bool bShared );
+        clBasicProtocol* Connection, bool bShared );
+
+    // Listen: the socket on which a server gets the packets that name no connection.
+    static SrpEndpoint* Listen( unsigned int Address, unsigned short InPort, unsigned short* Id,
+        clBasicProtocol* Connection );
 
     SrpEndpoint();
     ~SrpEndpoint();
@@ -96,11 +102,13 @@ public:
     void Release( unsigned short Id );
     bool SetBufferSize( unsigned short Size );
     bool Bind( unsigned int Address, unsigned short* InPort, bool bShared );
-    bool Send( SrpPacket* Packet );
+    bool Bind( unsigned int Address, unsigned short InPort );
+    bool Send( clSegment* Packet );
+    void SendQueued();
     void Receive();
 
     typedef TSrpMap<SrpEndpoint*> EndpointMap;
-    typedef TSrpMap<SrpConnection*> ConnectionMap;
+    typedef TSrpMap<clBasicProtocol*> ConnectionMap;
 
     static EndpointMap* Endpoints;
 
@@ -109,7 +117,7 @@ public:
     int Error;
     unsigned int BufferSize;
     ConnectionMap Connections;
-    TUbiOwnedQueue<SrpPacket> Packets;
+    clPointerDeque<clSegment> Packets;
     TSrpFifo<unsigned short> FreeIds;
     unsigned char* Buffer;
 };

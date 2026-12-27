@@ -190,8 +190,6 @@ void SessionDescription::Trace(unsigned int) const
 {
     AttributeMap::const_iterator i = m_attributes.begin();
     while (i != m_attributes.end()) {
-        const wchar_t *name = i->first.GetText();
-        const wchar_t *value = i->second.GetText();
         ++i;
     }
 }

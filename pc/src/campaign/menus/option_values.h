@@ -48,8 +48,8 @@ FString GetYesNoAllName(UBOOL bYes, UBOOL bAll);    // 0x273bf0
 class COption : public COptionListener {
 public:
     COption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
-    virtual void OnValueCanceled(INT Option2, INT Option3, INT Option4);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
+    virtual void OnValueCanceled(INT Index, INT LineNumber, const FString &Text);
     virtual ~COption();
     virtual void SelectNext() = 0;
     virtual void SelectPrevious() = 0;
@@ -65,7 +65,6 @@ public:
     void SetList(COptionList *InList) { List = InList; }
 
 protected:
-    UBOOL bAll;                                     // 0x04, the value that stands for all others comes first
     COptionList *List;                              // 0x08
 };
 
@@ -73,12 +72,12 @@ protected:
 class CSessionNameOption : public COption {
 public:
     CSessionNameOption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
     virtual FString GetValue();
-    virtual void OnValueCanceled(INT Option2, INT Option3, INT Option4);
+    virtual void OnValueCanceled(INT Index, INT LineNumber, const FString &Text);
     virtual void LoadOptions(const FSessionOptions *Options);
     virtual void LoadSettings(const FSessionSettings *Settings);
     virtual bool Store(FSessionOptions *Options);
@@ -95,7 +94,7 @@ private:
 class CSessionMapOption : public COption {
 public:
     CSessionMapOption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
@@ -119,7 +118,7 @@ private:
 class CSessionDifficultyOption : public COption {
 public:
     CSessionDifficultyOption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
@@ -139,7 +138,7 @@ private:
 class CSessionPrivateOption : public COption {
 public:
     CSessionPrivateOption();
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
@@ -159,7 +158,7 @@ private:
 class CSessionLanguageOption : public COption {
 public:
     CSessionLanguageOption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
@@ -179,7 +178,7 @@ private:
 class CSessionModeOption : public COption {
 public:
     CSessionModeOption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
@@ -207,12 +206,12 @@ private:
 class CNumberOption : public COption {
 public:
     CNumberOption(INT InMin, INT InMax, INT InStep, UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
     virtual FString GetValue();
-    virtual void OnValueCanceled(INT Option2, INT Option3, INT Option4);
+    virtual void OnValueCanceled(INT Index, INT LineNumber, const FString &Text);
 
 protected:
     INT Min;                                        // 0x0c
@@ -225,12 +224,12 @@ protected:
 class CYesNoOption : public COption {
 public:
     CYesNoOption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
     virtual FString GetValue();
-    virtual void OnValueCanceled(INT Option2, INT Option3, INT Option4);
+    virtual void OnValueCanceled(INT Index, INT LineNumber, const FString &Text);
 
 protected:
     INT Value;                                      // 0x0c, -1 stands for both
@@ -368,12 +367,12 @@ class CSessionPasswordOption : public COption {
 public:
     // InAll is not used.
     CSessionPasswordOption(UBOOL bInAll);
-    virtual void OnValueChosen(INT Index, INT Option, const FString &Text);
+    virtual void OnValueChosen(INT Index, INT LineNumber, const FString &Text);
     virtual void SelectNext();
     virtual void SelectPrevious();
     virtual void Edit();
     virtual FString GetValue();
-    virtual void OnValueCanceled(INT Option2, INT Option3, INT Option4);
+    virtual void OnValueCanceled(INT Index, INT LineNumber, const FString &Text);
     virtual void LoadOptions(const FSessionOptions *Options);
     virtual void LoadSettings(const FSessionSettings *Settings);
     virtual bool Store(FSessionOptions *Options);

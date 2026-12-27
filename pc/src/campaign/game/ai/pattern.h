@@ -176,7 +176,7 @@ public:
     // New virtual functions, with their slots.
     virtual UBOOL IsStressed();  // 166: 0x28e1a0
     virtual void VirtualSlot167();  // 167: 0x28c800
-    virtual void VirtualSlot168();  // 168: 0x28cfa0
+    virtual UBOOL VirtualSlot168();  // 168: 0x28cfa0
     virtual void ResetPattern();  // 169: 0x28de40
     virtual void StopPolling();  // 170: 0x28f950
     virtual BYTE GetOpenDoorType(INT iOutroZone);  // 171: 0x28df60
@@ -326,6 +326,8 @@ public:
     UBOOL HasBehaviorFor(AActor *Target);
     // 0x293070
     void RaiseStress();
+    // 0x293be0; the name is invented
+    void StartConversation(BYTE Type, INT Priority);
     // 0x293370
     void Teleport(INT MemberIndex, FName TeleportToActorTag, UBOOL bDisableIt, UBOOL bGhostIt, FName
         EAIZoneActorTag);

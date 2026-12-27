@@ -11,8 +11,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-HRESULT D3DXCreateBuffer(unsigned long size, ID3DXBuffer **buffer);
-
 // Constructs an empty memory. Invented name.
 CShaderMemory::CShaderMemory()
 {

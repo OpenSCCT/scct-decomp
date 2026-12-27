@@ -28,10 +28,17 @@ struct FSubNavMesh {
 // Engine.ENavMesh: 0x29c bytes, 24 virtual functions (table at 0x110d7838)
 class UENavMesh : public UObject {
 public:
-    BYTE unk_28[0x40];
+    BYTE unk_28[0x28];
+    TArrayNoInit<FVector> Vertices;          // 0x50; the name is invented
+    BYTE unk_5c[0xc];
     TArrayNoInit<FNavTriangle> Triangles;    // 0x68
     TArrayNoInit<FNavTriangle> Triangles74;  // 0x74
-    BYTE unk_80[0xa0];
+    BYTE unk_80[0x58];
+    // The sides without a neighbour, three numbers for each: two vertices and flags. The names are invented.
+    TArrayNoInit<INT> Borders;               // 0xd8
+    BYTE unk_e4[0xc];
+    TArrayNoInit<INT> SoldierBorders;        // 0xf0, for soldiers
+    BYTE unk_fc[0x24];
     TArrayNoInit<FSubNavMesh> SubNavMeshes;  // 0x120
     BYTE unk_12c[0x170];
 
@@ -39,7 +46,7 @@ public:
     void FindTriangle(FName SubNavMesh, const FVector &Location, INT &Triangle, FVector &Point, INT Guess,
         UBOOL bUnknown6, UBOOL bUnknown7, UBOOL bUnknown8, DWORD Flags);
     // Finds the triangle nearest to a location and the point on it.  0x15c380
-    void FindNearestTriangle(FName SubNavMesh, const FVector &Location, INT &Triangle, FVector &Point,
+    void FindNearestTriangle(FName SubNavMesh, const FVector &Location, INT &Triangle, FVector *Point,
         DWORD Flags, INT Guess, UBOOL bUnknown6, UBOOL bUnknown7);
     // The index of a named part, or -1. The name is invented.  0x157fd0
     INT FindSubNavMesh(FName Name);

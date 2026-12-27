@@ -1,7 +1,7 @@
 // text.h -- the text content of an area
 //
-// The content types and the alignments have the names of the library's own name tables. Other names are
-// invented.
+// The content types and the alignments have the names of the library's own name tables. Other names
+// are invented.
 #ifndef CAMPAIGN_MAGMA_TEXT_H
 #define CAMPAIGN_MAGMA_TEXT_H
 
@@ -59,6 +59,27 @@ public:
 
     int GetAlignment() const { return alignment; }
     Font *GetFont() const { return font; }
+    void SetFont(Font *value) { font = value; }
+    void SetAlignment(int value) { alignment = value; }
+    void SetBold(bool value) { bold = value; }
+    void SetUnderlined(bool value) { underlined = value; }
+    void SetItalics(bool value) { italics = value; }
+    void SetWrapping(bool value) { wrapping = value; }
+    void SetClipping(bool value) { clipping = value; }
+    void SetEllipsis(bool value) { ellipsis = value; }
+    void SetAutoSized(bool value) { autoSized = value; }
+    void SetText(const WideString &value)
+    {
+        text = value;
+        if (slider)
+            ResetScrollRange();
+    }
+    void SetText(const wchar_t *value)
+    {
+        text = value;
+        if (slider)
+            ResetScrollRange();
+    }
     void SetObserver(TextObserver *value);
     void ClearObserver();
     TextKeyframe *GetKeyframe() const { return static_cast<TextKeyframe *>(keyframe); }

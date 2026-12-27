@@ -193,6 +193,20 @@ clGameMessage::~clGameMessage()
     }
 }
 
+// clGameMessage::Assign: takes over another message. Its keys and its kind stay.
+void clGameMessage::Assign( const clGameMessage& Other )
+{
+    Type = Other.Type;
+    Priority = Other.Priority;
+    Player = Other.Player;
+    Size = Other.Size;
+    if ( Bytes != 0 ) {
+        UbiRelease( Bytes );
+    }
+    Bytes = (unsigned char*)UbiAllocate( Size );
+    memcpy( Bytes, Other.Bytes, Size );
+}
+
 // clGameMessage::Encode: the whole message as bytes; the caller releases them.
 unsigned char* clGameMessage::Encode( unsigned* OutputSize )
 {
@@ -222,6 +236,19 @@ unsigned char* clGameMessage::Encode( unsigned* OutputSize )
 
 // clGameMessage::Encipher: a game's messages are not enciphered.
 void clGameMessage::Encipher( const unsigned char* InBytes, unsigned InSize,
+    unsigned char* Output, unsigned* OutputSize )
+{
+    if ( Output == 0 ) {
+        *OutputSize = InSize;
+        return;
+    }
+    if ( *OutputSize == InSize ) {
+        memcpy( Output, InBytes, *OutputSize );
+    }
+}
+
+// clGameMessage::Decipher
+void clGameMessage::Decipher( const unsigned char* InBytes, unsigned InSize,
     unsigned char* Output, unsigned* OutputSize )
 {
     if ( Output == 0 ) {
@@ -348,11 +375,34 @@ void clGameMessage::Format( clDataText& Output )
     Output << "\n";
 }
 
+// clGameMessage::PrintHeader: writes the sender and the type to the console.
+void clGameMessage::PrintHeader()
+{
+    printf( "------- Game Message --------\n" );
+    printf( "Sender= %d\n", (short)Player );
+    printf( "Type:%d\n", Type );
+    printf( "Message: " );
+}
+
 // clGSEncryptMessage::clGSEncryptMessage
 clGSEncryptMessage::clGSEncryptMessage( UbiMessageKeys* InKeys, unsigned char InType,
     unsigned char InPriority, unsigned char InSender, unsigned char InReceiver,
     const clDataList* InData )
     : clGSMessage( InKeys, InType, InPriority, InSender, InReceiver, InData )
+{
+    MessageKind = EncryptedService;
+}
+
+// clGSEncryptMessage::clGSEncryptMessage: a copy of a message with other keys.
+clGSEncryptMessage::clGSEncryptMessage( UbiMessageKeys* InKeys, const clGSMessage& Other )
+    : clGSMessage( InKeys, Other )
+{
+    MessageKind = EncryptedService;
+}
+
+// clGSEncryptMessage::clGSEncryptMessage: a copy of a message.
+clGSEncryptMessage::clGSEncryptMessage( const clGSMessage& Other )
+    : clGSMessage( Other )
 {
     MessageKind = EncryptedService;
 }
@@ -379,6 +429,37 @@ clRcvElement::clRcvElement( unsigned char InKind, unsigned char InPriority, shor
     Priority = InPriority;
     Id = InId;
     Message = InMessage;
+}
+
+// clRcvElement::~clRcvElement
+clRcvElement::~clRcvElement()
+{
+    delete Message;
+}
+
+// clRcvElement::Print: writes what is known of the message to the console.
+void clRcvElement::Print()
+{
+    clGSMessage* Service;
+
+    printf( "------------ Message ---------\n" );
+    switch ( Kind ) {
+    case clMessage::Service:
+        printf( "Type:  GAMESERVICE\n" );
+        Service = (clGSMessage*)Message;
+        Service->Data->Print();
+        break;
+    case clMessage::Game:
+        printf( "Type:  GAME\n" );
+        break;
+    }
+    printf( "Priorite: %d", Priority & UBI_PRIORITY_MASK );
+    if ( Priority & UBI_PRIORITY_REPLACE ) {
+        printf( "    Ecrasement:  OUI\n" );
+    } else {
+        printf( "   Ecrasement:  NON\n" );
+    }
+    printf( "Identificateur: %d\n", Id );
 }
 
 // clRcvMsgQueue::clRcvMsgQueue
@@ -472,6 +553,16 @@ clMessage* clRcvMsgQueue::Take()
     return 0;
 }
 
+// clRcvMsgQueue::Print
+void clRcvMsgQueue::Print()
+{
+    printf( "************ Contenu de RcvMsgQueue ***********\n" );
+    for ( iterator Position = begin(); Position != end(); ++Position ) {
+        ( *Position )->Print();
+    }
+    printf( "Nombre d'elements: %d\n", (unsigned short)Total );
+}
+
 // clSendElement::clSendElement
 clSendElement::clSendElement( unsigned char InKind, unsigned char InPriority, short InId,
     unsigned char* InBytes, int InSize )
@@ -481,6 +572,29 @@ clSendElement::clSendElement( unsigned char InKind, unsigned char InPriority, sh
     Id = InId;
     Bytes = InBytes;
     Size = InSize;
+}
+
+// clSendElement::Print: writes what is known of the message to the console.
+void clSendElement::Print()
+{
+    printf( "------------ Message ---------\n" );
+    switch ( Kind ) {
+    case clMessage::Service:
+        printf( "Type:  GAMESERVICE\n" );
+        PrintData( Bytes + UBI_SERVICE_HEADER_SIZE, Size - UBI_SERVICE_HEADER_SIZE );
+        break;
+    case clMessage::Game:
+        printf( "Type:  GAME\n" );
+        break;
+    }
+    printf( "Priorite: %d", Priority & UBI_PRIORITY_MASK );
+    if ( Priority & UBI_PRIORITY_REPLACE ) {
+        printf( "    Ecrasement:  OUI\n" );
+    } else {
+        printf( "   Ecrasement:  NON\n" );
+    }
+    printf( "Identificateur: %d\n", Id );
+    printf( "Taille du message: %d\n", Size );
 }
 
 // clSendMsgQueue::clSendMsgQueue
@@ -575,6 +689,24 @@ bool clSendMsgQueue::RemoveSent( int SentSize )
         }
     }
     return true;
+}
+
+// clSendMsgQueue::Print
+void clSendMsgQueue::Print()
+{
+    printf( "************ Contenu de SendMsgQueue ***********\n" );
+    for ( iterator Position = begin(); Position != end(); ++Position ) {
+        ( *Position )->Print();
+    }
+}
+
+// PrintBytes: writes bytes to the console as numbers.
+void __stdcall PrintBytes( const unsigned char* Bytes, int Size )
+{
+    for ( int i = 0; i < Size; i++ ) {
+        printf( "%d-", Bytes[i] );
+    }
+    printf( "\n" );
 }
 
 // UbiMessageHeader::SetPlayer: a game's message has the player's number in place of the addresses.

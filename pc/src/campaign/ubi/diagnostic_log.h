@@ -11,7 +11,7 @@
 #include "../lib/stlport/stlport_tree.h"
 
 // The categories of message to be logged.
-typedef _STL::set<int, _STL::less<int>, ExtAlloc::Allocator<int> > LogCategories;
+typedef ExtAlloc::set<int> LogCategories;
 
 class clDataList;
 class clMessage;
@@ -23,8 +23,16 @@ enum {
 };
 
 // The log and its file, which is renamed and begun anew every twelve hours.
-class DiagnosticLog {
+class DiagnosticLog : public virtual ExtAlloc::OverrideAllocOperators {
 public:
+    DiagnosticLog();
+    DiagnosticLog( const char* InFileName, int InLevel, unsigned char InMode );
+    DiagnosticLog( const char* InFileName, int InLevel, unsigned char InMode,
+        const char* CategoryList );
+    ~DiagnosticLog();
+    bool WriteMessage( int InLevel, const char* Module, const char* DefaultModule,
+        const char* Source, unsigned char Message, unsigned char Sender,
+        unsigned char Receiver, clDataList* Data );
     bool WriteMessage( int InLevel, const char* Module, const char* DefaultModule,
         const char* Source, clMessage* Message );
     void AppendMessage( DiagnosticText& Text, unsigned char Message, clDataList* Data );
@@ -43,13 +51,11 @@ public:
         return bPrint;
     }
 
-    int unk_0;
     char FileName[256];
     unsigned int NextRotation;
     LogCategories Categories;
-    int unk_114;
     int Level;
-    int unk_11c;
+    unsigned char Mode;                     // how the file was opened first
     FILE* File;
     bool bPrint;
 };

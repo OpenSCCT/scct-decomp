@@ -1,7 +1,8 @@
 // import_log.cpp -- the messages that the reader of Havok 1 .hke files collects
 #include "import_log.h"
 
-// Makes a copy of a text that is moved to the right by the depth of the section. The name is invented.
+// Makes a copy of a text that is moved to the right by the depth of the section. The name is
+// invented.
 char* hkImportLog::makeLine(const char* text)
 {
     int indent = m_depth * INDENT;

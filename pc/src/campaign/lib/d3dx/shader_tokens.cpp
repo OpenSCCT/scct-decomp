@@ -5,6 +5,8 @@
 #include <string.h>
 
 #include "d3dx_error.h"
+#include "constant_table.h"
+#include "shader_assembler.h"
 #include "shader_tokens.h"
 
 // D3DXFindShaderComment: finds the comment of a shader that starts with a tag.
@@ -489,4 +491,77 @@ HRESULT __stdcall D3DXGetShaderSamplers(const DWORD *function, const char **samp
     result = S_OK;
 done:
     return result;
+}
+
+// D3DXGetShaderConstantTable: gives a copy of the table of constants of a shader. A shader without
+// one gets an empty table.
+HRESULT __stdcall D3DXGetShaderConstantTable(const DWORD *function, ID3DXConstantTable **table)
+{
+    if (table) {
+        *table = NULL;
+    }
+    if (!function) {
+        return D3DERR_INVALIDCALL;
+    }
+    if (!table) {
+        return D3DERR_INVALIDCALL;
+    }
+    const void *data;
+    UINT size;
+    HRESULT result = D3DXFindShaderComment(function, COMMENT_CONSTANTS, &data, &size);
+    if (FAILED(result)) {
+        return result;
+    }
+    ConstantTableHeader empty;
+    if (result == S_FALSE) {
+        memset(&empty, 0, sizeof(empty));
+        empty.Size = sizeof(empty);
+        empty.Version = *function;
+        data = &empty;
+        size = sizeof(empty);
+    }
+    ID3DXConstantTable *copy;
+    result = D3DXCreateConstantTable(size, &copy);
+    if (FAILED(result)) {
+        return result;
+    }
+    memcpy(copy->GetBufferPointer(), data, size);
+    *table = copy;
+    return S_OK;
+}
+
+// Gives a copy of the places in the source that a shader keeps for a debugger. A shader without
+// them gets an empty one. Invented name.
+HRESULT __stdcall GetShaderDebugInfo(const DWORD *function, ID3DXBuffer **buffer)
+{
+    if (buffer) {
+        *buffer = NULL;
+    }
+    if (!function) {
+        return D3DERR_INVALIDCALL;
+    }
+    if (!buffer) {
+        return D3DERR_INVALIDCALL;
+    }
+    const void *data;
+    UINT size;
+    HRESULT result = D3DXFindShaderComment(function, COMMENT_DEBUG, &data, &size);
+    if (FAILED(result)) {
+        return result;
+    }
+    DebugInfo empty;
+    if (result == S_FALSE) {
+        memset(&empty, 0, sizeof(empty));
+        empty.Size = sizeof(empty);
+        data = &empty;
+        size = sizeof(empty);
+    }
+    ID3DXBuffer *copy;
+    result = D3DXCreateBuffer(size, &copy);
+    if (FAILED(result)) {
+        return result;
+    }
+    memcpy(copy->GetBufferPointer(), data, size);
+    *buffer = copy;
+    return S_OK;
 }

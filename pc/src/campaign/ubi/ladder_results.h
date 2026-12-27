@@ -36,7 +36,9 @@ public:
         ExtAlloc::map<clDataText, clDataText> Properties;
     };
 
-    CLadderResults( int In8, int InC );
+    CLadderResults( int In8, int InId );
+    CLadderResults( const CLadderResults& Other );
+    CLadderResults& operator=( const CLadderResults& Other );
 
     static int Create( clDataList& Message, CLadderResults** Results );
 
@@ -47,11 +49,12 @@ public:
     int Seek( unsigned int Index );
     int Next();
     bool IsAtEnd();
+    int GetProperty( const clDataText& Name, clDataText& Value );
     int GetNumber( const clDataText& Name, int* Value );
     int GetText( const clDataText& Name, clDataText& Value );
 
     int unk_8;
-    int unk_c;
+    int Id;
     ExtAlloc::map<clDataText, clDataText> Properties;
     ExtAlloc::vector<CLadderEntry> Entries;
     ExtAlloc::vector<clDataText> Names;

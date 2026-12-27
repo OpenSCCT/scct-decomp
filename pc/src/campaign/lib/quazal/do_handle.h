@@ -3,33 +3,62 @@
 #define CAMPAIGN_QUAZAL_DO_HANDLE_H
 
 #include "last_error.h"
+#include "message.h"
 
 namespace Quazal {
 
-// The strings of the library speak of a DOHandle. The members' names are invented.
-class DOHandle {
+// The number of an object within its class. The names are invented.
+class InstanceNumber {
 public:
-    enum { CLASS_SHIFT = 22, INSTANCE_MASK = 0x3fffff };
+    InstanceNumber(unsigned int value) : m_value(value) {}
+    InstanceNumber(const InstanceNumber &other) : m_value(other.m_value) {}
 
-    DOHandle() : m_value(0) {}                                                          // 0x49d3e0
-    DOHandle(unsigned int value) : m_value(value) {}                                    // 0x49d510
-    DOHandle(const DOHandle &other) : m_value(other.m_value) {}                         // 0x19c7f0
-
-    void SetInstance(unsigned int instance);                                            // 0x49d3a0
-    void SetClass(unsigned int classId);                                                // 0x49d3c0
-    bool IsWellKnown() const;                                                           // 0x49d400
-    bool IsOfClass(unsigned int classId) const;                                         // 0x49d4f0
-
-    unsigned int GetInstance() const { return m_value & INSTANCE_MASK; }
-    unsigned int GetClassId() const { return m_value >> CLASS_SHIFT; }                  // 0x19c810
     unsigned int GetValue() const { return m_value; }
 
 private:
     unsigned int m_value;           // +0x00
 };
 
-class Message;
+// The strings of the library speak of a DOHandle. The members' names are invented.
+class DOHandle {
+public:
+    enum { CLASS_SHIFT = 22, INSTANCE_MASK = 0x3fffff };
 
+    DOHandle() : m_value(0) {}
+    DOHandle(unsigned int value) : m_value(value) {}                                    // 0x49d510
+    DOHandle(const DOHandle &other) : m_value(other.m_value) {}                         // 0x19c7f0
+
+    DOHandle &operator=(const DOHandle &other)
+    {
+        m_value = other.m_value;
+        return *this;
+    }
+
+    void SetInstance(InstanceNumber instance);                                          // 0x49d3a0
+    void SetClass(unsigned int classId);                                                // 0x49d3c0
+    void Write(Message *message, int unread) const;                                     // 0x49d3e0
+    const wchar_t *GetClassName() const;                                                // 0x49d450
+    bool IsWellKnown() const;                                                           // 0x49d400
+    bool IsOfKind(unsigned int classId) const;                                          // 0x49d4a0: invented name
+    bool IsOfClass(unsigned int classId) const;                                         // 0x49d4f0
+
+    unsigned int GetInstance() const { return m_value & INSTANCE_MASK; }
+    unsigned int GetClassId() const { return m_value >> CLASS_SHIFT; }                  // 0x19c810
+    unsigned int GetValue() const { return m_value; }
+
+    bool operator==(const DOHandle &other) const { return m_value == other.m_value; }
+    bool operator<(const DOHandle &other) const { return m_value < other.m_value; }
+    bool operator>(const DOHandle &other) const { return m_value > other.m_value; }
+    bool operator!=(DOHandle other) const { return m_value != other.m_value; }
+
+private:
+    unsigned int m_value;           // +0x00
+};
+
+// AppendHandle -- appends the number of an object without a call. The name is invented.
+inline void AppendHandle(Message *message, DOHandle handle) { *message << handle.GetValue(); }
+
+Message &operator<<(Message &message, const DOHandle &handle);                          // 0x49d520
 Message &operator>>(Message &message, DOHandle &handle);                                // 0x49d540
 
 } // namespace Quazal

@@ -9,6 +9,7 @@
 #define CAMPAIGN_LIB_D3DX_SHADER_NODES_H
 
 struct ID3DXBuffer;
+struct ShaderValue;
 
 enum NodeKind {
     NODE_NONE,
@@ -119,7 +120,7 @@ public:
 
     int Techniques;
     int unk_14;
-    int unk_18;
+    unsigned int NumberCount;       // of all variables together
     CNode *Declarations;
 };
 
@@ -184,6 +185,7 @@ enum UsageFlags {
     USAGE_IN = 0x10,
     USAGE_OUT = 0x20,
     USAGE_UNIFORM = 0x40,
+    USAGE_REPLACED = 0x80,          // its default stands for the variable
     USAGE_INLINE = 0x100
 };
 
@@ -300,7 +302,7 @@ public:
     CNode *Result;
     CNode *SemanticName;
     CNode *Semantic;
-    int unk_38;
+    int bBuilding;              // while the builder is inside of it
     int bBody;
 };
 
@@ -324,7 +326,7 @@ public:
     CNode *Semantic;
     CNode *Semantics;
     unsigned int RegisterCount;
-    int *Registers;
+    ShaderValue **Registers;
 };
 
 enum StatementKind {
@@ -337,8 +339,8 @@ enum StatementKind {
 class CNodeStatement : public CNode {
 public:
     CNodeStatement();
-    CNodeStatement(int statement, CNode *first, CNode *condition, CNode *body, CNode *otherwise,
-        CNode *scope);
+    CNodeStatement(int statement, CNode *first, CNode *condition, CNode *step, CNode *body,
+        CNode *otherwise);
     virtual ~CNodeStatement();
     virtual int IsEqual(CNode *node);
     virtual CNode *Copy();
@@ -347,9 +349,9 @@ public:
     int Statement;
     CNode *First;
     CNode *Condition;
+    CNode *Step;
     CNode *Body;
     CNode *Otherwise;
-    CNode *Scope;
 };
 
 // What an expression does with its two sides.

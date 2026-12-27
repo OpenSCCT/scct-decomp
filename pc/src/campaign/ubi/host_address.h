@@ -26,6 +26,7 @@ enum { SIO_GET_INTERFACE_LIST = 0x4004747f };
 
 extern "C" {
 __declspec(dllimport) int __stdcall WSAStartup( unsigned short Version, WSADATA* Data );
+__declspec(dllimport) int __stdcall WSACleanup();
 __declspec(dllimport) int __stdcall WSAIoctl( SOCKET Socket, unsigned long Code, void* In,
     unsigned long InSize, void* Out, unsigned long OutSize, unsigned long* Bytes,
     void* Overlapped, void* Completion );
@@ -54,7 +55,12 @@ enum LocalAddressKind {
     PublicAddress = 1
 };
 
+bool __stdcall SetConnectTimeout( int Seconds );
 bool __stdcall StartSockets( const char* HostName );
+bool __stdcall StopSockets();
+bool __stdcall SleepMicroseconds( int Microseconds );
+bool __stdcall IsLocalAddress( const char* Address );
+bool __stdcall WriteAddress( in_addr Address, char* Text );
 bool __stdcall IsInRange( in_addr Address, AddressRange Range );
 bool __stdcall GetLocalAddress( char* Address, char* Netmask, int Kind, int Index );
 void __stdcall GetAddressFamily( char Version, char* Family );

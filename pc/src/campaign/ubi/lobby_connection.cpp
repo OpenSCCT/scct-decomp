@@ -161,6 +161,20 @@ bool HasData( clDataList Data )
     return Message.Count() != 0;
 }
 
+// CLobbySrvConnectionList::SendTo: the same for the one server with a number, when it is known.
+bool CLobbySrvConnectionList::SendTo( int ServerId, int Type, int Priority, clDataList Data )
+{
+    clDataList Message;
+    UbiAddressMap::iterator Server = Addresses.find( ServerId );
+
+    if ( Server == Addresses.end() ) {
+        return false;
+    }
+    Message.Add( Type );
+    Message.Add( Data );
+    return CConnectionList::Send( ServerId, MESSAGE_LOBBY, Priority, &Message );
+}
+
 // CLobbySrvConnectionList::SendToAllServers: wraps a message in one of the lobby servers' type and sends it
 // to every one of them.
 bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataList Data )
@@ -170,4 +184,22 @@ bool CLobbySrvConnectionList::SendToAllServers( int Type, int Priority, clDataLi
     Message.Add( Type );
     Message.Add( Data );
     return SendToAll( MESSAGE_LOBBY, Priority, &Message );
+}
+
+// CLobbySrvConnectionList::DisconnectAll
+void CLobbySrvConnectionList::DisconnectAll()
+{
+    for ( UbiAddressMap::iterator It = Addresses.begin(); It != Addresses.end(); ++It ) {
+        Disconnect( ( *It ).first );
+    }
+}
+
+// CLobbySrvConnectionList::Clear: closes the connections and forgets the servers and the messages
+// to them.
+void CLobbySrvConnectionList::Clear()
+{
+    DisconnectAll();
+    Addresses.clear();
+    EmptyTime = 0;
+    ClearSent();
 }

@@ -57,6 +57,14 @@ public:
     virtual bool IsDragging();
     virtual Point GetAnchor();
 
+    AreaLink &GetHeader() { return header; }
+    AreaLink &GetFooter() { return footer; }
+    AreaLink &GetKnob() { return knob; }
+    AreaLink &GetHandle() { return handle; }
+    void SetMargin(int value) { margin = value; }
+    void SetOrientation(int value) { orientation = value; }
+    void SetOrder(int value) { order = value; }
+    void SetSnapping(bool value) { snapping = value; }
     int GetNearestValue() const { return int(value + 0.5f); }
     __forceinline bool IsReversed() const
     {
@@ -73,6 +81,9 @@ public:
     void UpdateHandle();
     void UpdatePart(int part);
     void Layout();
+    static const int DefaultRangeMin;
+    static const int DefaultRangeMax;
+
     void SetRange(int inMin, int inMax);
     void SetValue(float newValue);
     void SetWholeValue(int newValue);

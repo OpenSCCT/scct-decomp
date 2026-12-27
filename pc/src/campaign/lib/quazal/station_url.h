@@ -12,6 +12,7 @@ namespace Quazal {
 class StationURL : public RootObject {
 public:
     StationURL();                                                                       // 0x492680
+    StationURL(const wchar_t *text);                                                    // 0x4914e0
     ~StationURL();                                                                      // 0x491520
 
     const wchar_t *GetText();                                                           // 0x490e60

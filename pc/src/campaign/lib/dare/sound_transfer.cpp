@@ -137,3 +137,19 @@ unsigned long ReadFileToBlock(SndFile file, unsigned long size, void *target, lo
     }
     return 0;
 }
+
+// IsDefaultBlock: whether the kind of block is allocated by the platform
+int IsDefaultBlock(long block)
+{
+    switch (block) {
+    case BLOCK_DEFAULT:
+        return 0;
+    case BLOCK_MAIN:
+        return 0;
+    case BLOCK_SOUND:
+        return 1;
+    default:
+        SND_fn_vDisplayError(E_uwSndFatalErr, "ERROR: Invalid SubBlock Id.");
+        return 0;
+    }
+}

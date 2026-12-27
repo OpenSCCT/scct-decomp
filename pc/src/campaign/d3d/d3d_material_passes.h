@@ -3,6 +3,7 @@
 #define CAMPAIGN_D3D_D3D_MATERIAL_PASSES_H
 
 #include "../materials/shader_materials.h"
+#include "../render/dynamic_light.h"
 #include "d3d_render_device.h"
 #include "d3d_resources.h"
 
@@ -23,6 +24,7 @@ struct FD3DDepthPassOptions {
     {
     }
 
+    // The bias of the light that casts the shadow
     void SetBias(FLOAT InDepthBias, FLOAT InSlopeScale)
     {
         DepthBias = InDepthBias;

@@ -123,12 +123,12 @@ void CLadderRequest::Clear()
         FreePlayers();
         Players = 0;
     }
-    if ( Texts != 0 ) {
-        for ( i = 0; i < TextCount; i++ ) {
-            UbiRelease( Texts[i] );
+    if ( Conditions != 0 ) {
+        for ( i = 0; i < ConditionCount; i++ ) {
+            UbiRelease( Conditions[i] );
         }
-        UbiRelease( Texts );
-        Texts = 0;
+        UbiRelease( Conditions );
+        Conditions = 0;
     }
     if ( Fields != 0 ) {
         for ( i = 0; i < FieldCount; i++ ) {
@@ -138,4 +138,32 @@ void CLadderRequest::Clear()
         Fields = 0;
     }
     Init();
+}
+
+// CLadderRequest::AskPlaces: asks for a number of places from one on.
+bool CLadderRequest::AskPlaces( int InFirst, int InCount )
+{
+    if ( InCount == 0 ) {
+        return false;
+    }
+    Kind = FromPlace;
+    First = InFirst;
+    Count = InCount;
+    return true;
+}
+
+// CLadderRequest::SetConditions: names what the entries must meet.
+bool CLadderRequest::SetConditions( const CLadderCondition** NewConditions, unsigned int InCount )
+{
+    if ( InCount == 0 ) {
+        return false;
+    }
+    Flags |= HasConditions;
+    Conditions = (CLadderCondition**)UbiAllocate( InCount * sizeof( CLadderCondition ) );
+    for ( unsigned int i = 0; i < InCount; i++ ) {
+        Conditions[i] = (CLadderCondition*)UbiAllocate( sizeof( CLadderCondition ) );
+        *Conditions[i] = *NewConditions[i];
+    }
+    ConditionCount = InCount;
+    return true;
 }

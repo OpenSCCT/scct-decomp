@@ -378,6 +378,75 @@ int CVertexShader::WriteConstant(unsigned int reg, const float *numbers)
     return S_OK;
 }
 
+// Adds the registers of a preshader to the table of constants, in the order of their names.
+// Invented name.
+int CVertexShader::AddRegisters(CShaderComment *comment, ShaderConstantInfo *constants,
+    unsigned int first)
+{
+    int result = S_OK;
+    NameEntry **entries = NULL;
+    if (!bPreshader) {
+        return S_OK;
+    }
+    unsigned int count = RegisterCount + InputCount + ConstantCount;
+    if (count) {
+        entries = new NameEntry *[count];
+        if (!entries) {
+            result = E_OUTOFMEMORY;
+            goto done;
+        }
+        for (unsigned int i = 0; i < unk_70; i++) {
+            char name[32];
+            sprintf(name, "r_$Int%d", i);
+            result = Registers.Add(name, i, 1);
+            if (FAILED(result)) {
+                goto done;
+            }
+        }
+        Registers.GetEntries(entries);
+        count = RegisterCount + ConstantCount;
+        Inputs.GetEntries(entries + count);
+        count += InputCount;
+        qsort(entries, count, sizeof(NameEntry *), CompareEntries);
+        ShaderTypeInfo type;
+        type.Class = 1;
+        type.Type = 3;
+        type.Rows = 1;
+        type.Columns = 4;
+        type.Elements = 1;
+        type.MemberCount = 0;
+        type.Members = 0;
+        ShaderConstantInfo *constant = constants + first;
+        for (unsigned int index = 0; index < count; index++, constant++) {
+            result = comment->Add(entries[index]->Name, -1,
+                COMMENT_BORROWED | COMMENT_SHARED | COMMENT_PACKED, &constant->Name);
+            if (FAILED(result)) {
+                goto done;
+            }
+            result = comment->Add(&type, sizeof(type), COMMENT_SHARED | COMMENT_PACKED,
+                &constant->Type);
+            if (FAILED(result)) {
+                goto done;
+            }
+            if (entries[index]->bSet) {
+                constant->Flags |= 1;
+                result = comment->Add(entries[index]->Numbers, sizeof(entries[index]->Numbers),
+                    COMMENT_BORROWED | COMMENT_SHARED | COMMENT_PACKED, &constant->Default);
+                if (FAILED(result)) {
+                    goto done;
+                }
+            }
+            constant->RegisterSet = 2;
+            constant->RegisterIndex = entries[index]->Register;
+            constant->RegisterCount = 1;
+        }
+        result = S_OK;
+    }
+done:
+    delete entries;
+    return result;
+}
+
 // Starts with empty tables. Invented name.
 CVertexShader::CVertexShader(int bPreshader)
 {
@@ -496,7 +565,7 @@ int CVertexShader::RewriteInstructions()
     for (i = 0; i < InstructionCount; i++) {
         InstructionIndex = i;
         Instruction = Instructions[i];
-        if (!unk_6db863()) {
+        if (!JoinDistance()) {
             BeginTokens();
         }
     }
@@ -848,154 +917,4 @@ int CVertexShader::ParseSemantic(CCodeValue *value, int bDeclared)
     }
     value->Place = (number << 16) | (usage & 0xffff);
     return bInvalid ? E_FAIL : S_OK;
-}
-
-// Writes the declaration of an input. A preshader keeps its names instead. Invented name.
-int CVertexShader::DeclareInput(CCodeValue *value, unsigned int *reg)
-{
-    unsigned int usage = value->Place & 0xffff;
-    unsigned int number = (value->Place >> 16) & 0xffff;
-    int result;
-    if (bPreshader) {
-        if (value->Place != -1) {
-            if (usage != 0xffff) {
-                char name[32];
-                _snprintf(name, 32, "v_%s%d", VertexUsages[usage], number);
-                name[31] = 0;
-                result = Inputs.Add(name, value->Register, 1);
-                if (FAILED(result)) {
-                    return result;
-                }
-                InputCount++;
-                if ((CompileFlags & COMPILE_DEBUG) && value->Node
-                    && value->Node->Kind == NODE_DECLARATION) {
-                    CNode *declared = ((CNodeDeclaration *)value->Node)->Name;
-                    if (declared->Kind == NODE_TOKEN) {
-                        const char *text = ((CNodeToken *)declared)->Token.Name;
-                        char *longer = new char[strlen(text) + 3];
-                        if (!longer) {
-                            return E_OUTOFMEMORY;
-                        }
-                        sprintf(longer, "n_%s", ((CNodeToken *)declared)->Token.Name);
-                        result = Inputs.Add(longer, value->Register, 1);
-                        delete longer;
-                        if (FAILED(result)) {
-                            return result;
-                        }
-                        InputCount++;
-                    }
-                }
-            }
-            if (reg) {
-                *reg = value->Place;
-            }
-        }
-    } else {
-        unsigned int token;
-        switch (usage) {
-        case 1:
-            token = 0;
-            break;
-        case 2:
-            token = 1;
-            break;
-        case 3:
-            token = 2;
-            break;
-        case 4:
-            token = 3;
-            break;
-        case 5:
-            token = 4;
-            break;
-        case 6:
-            token = 5;
-            break;
-        case 7:
-            token = 6;
-            break;
-        case 8:
-            token = 7;
-            break;
-        case 9:
-            if (number) {
-                return E_FAIL;
-            }
-            token = 8;
-            break;
-        case 10:
-            token = 9;
-            break;
-        case 11:
-            token = 10;
-            break;
-        case 12:
-            token = 11;
-            break;
-        case 13:
-            token = 12;
-            break;
-        case 14:
-            token = 13;
-            break;
-        default:
-            return E_FAIL;
-        }
-        if (number > 15) {
-            return E_FAIL;
-        }
-        token |= 0x80000000 | (number << 16);
-        result = BeginInstruction(0x1f);
-        if (FAILED(result)) {
-            return result;
-        }
-        result = WriteToken(token);
-        if (FAILED(result)) {
-            return result;
-        }
-        if (CompileFlags & COMPILE_DEBUG) {
-            int values[4];
-            unsigned int written;
-            unsigned int count = 0;
-            memset(values, 0xff, sizeof(values));
-            for (unsigned int i = 0; i < ValueCount; i++) {
-                CCodeValue *other = Values[i];
-                if (value->Variable == other->Variable && value->Address == other->Address
-                    && value->Register == other->Register) {
-                    values[other->Component] = i;
-                }
-            }
-            for (i = 0; i < 4; i++) {
-                if (values[i] != -1) {
-                    values[count++] = values[i];
-                }
-            }
-            result = GetWriteMask(values, count, &written, 1);
-            if (FAILED(result)) {
-                return result;
-            }
-        }
-        unsigned int index;
-        unsigned int type;
-        result = GetInputRegister(value, &index, &type);
-        if (FAILED(result)) {
-            return result;
-        }
-        result = WriteOutput(RegisterToken(type, index), 0xf0000);
-        if (FAILED(result)) {
-            return result;
-        }
-        result = FinishTokens();
-        if (FAILED(result)) {
-            return result;
-        }
-        result = EndInstruction();
-        if (FAILED(result)) {
-            return result;
-        }
-        if (reg) {
-            *reg = token;
-        }
-    }
-    return S_OK;
 }

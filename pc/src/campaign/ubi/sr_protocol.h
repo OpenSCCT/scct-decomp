@@ -7,6 +7,7 @@
 #include "fifo.h"
 #include "srp_endpoint.h"
 #include "srp_window.h"
+#include "../lib/stlport/stlport_tree.h"
 
 extern "C" long __cdecl time( long* Result );
 
@@ -35,37 +36,49 @@ struct SrpSetup {
 };
 
 // guess: a packet the protocol makes itself.
-class SrpOwnPacket : public SrpPacket {
+class clSRPSegment : public clSegment {
 public:
-    SrpOwnPacket( unsigned int InSize )
-        : SrpPacket( InSize )
+    clSRPSegment( unsigned int InSize )
+        : clSegment( InSize )
     {
     }
 };
 
-class __virtual_inheritance SRProtocol;
+class __virtual_inheritance clSRProtocol;
 
-typedef int ( SRProtocol::*SrpWriteHandler )( const void* Data, int Count );
-typedef void ( SRProtocol::*SrpActionHandler )();
-typedef bool ( SRProtocol::*SrpUpdateHandler )();
+typedef int ( clSRProtocol::*SrpWriteHandler )( const void* Data, int Count );
+typedef void ( clSRProtocol::*SrpActionHandler )();
+typedef bool ( clSRProtocol::*SrpUpdateHandler )();
 
-// SRProtocol: the class name is the one its destructor prints. The member names are invented.
+// clSRProtocol: the class name is the one its destructor prints. The member names are invented.
 // The library was built with members packed to four bytes: its handlers lie 12 bytes apart.
-class SRProtocol : public SrpConnection {
+class clSRProtocol : public clBasicProtocol {
 public:
     enum State {
         Closed = 0,
+        Listening = 1,
         Connecting = 2,
+        Accepting = 3,
         Connected = 4,
         Closing = 5
     };
 
-    SRProtocol();
-    virtual ~SRProtocol();
-    // Connect: opens a local port and asks the peer for a connection.
+    clSRProtocol();
+    virtual ~clSRProtocol();
+
+    // guess: what a client or a server does; the protocol alone refuses each.
     virtual bool Connect( unsigned int Address, unsigned short InPeerPort,
         unsigned short InLocalPort, bool bShared );
+    virtual bool Listen( const char* Address, unsigned short InPort );
+    virtual bool Listen( unsigned short InPort );
+    virtual clSRProtocol* Accept();
+
     bool Read( void* Data, int Count, bool bPeek );
+
+    bool SetMaxResendDelay( unsigned int Delay );
+    bool SetMinResendDelay( unsigned int Delay );
+    void SetWaitingLimit( int Size );
+    void SetReceivedLimit( int Size );
 
     int WriteClosed( const void* Data, int Count );
     int WriteConnected( const void* Data, int Count );
@@ -75,6 +88,7 @@ public:
     void AbortConnected();
     bool UpdateClosed();
     bool UpdateConnecting();
+    bool UpdateAccepting();
     bool UpdateConnected();
     bool UpdateClosing();
 
@@ -83,20 +97,31 @@ public:
     void SendAcknowledgements();
     bool ReceiveConnected();
     bool ReceiveConnecting();
+    bool ReceiveAccepting();
     bool ReceiveClosing();
-    bool AcceptSetup( SrpPacket* Packet );
+    bool AcceptSetup( clSegment* Packet );
     void KeepAlive();
-    void ReceiveClose( SrpPacket* Packet );
+    void ReceiveClose( clSegment* Packet );
     void SendClose();
     void EnterClosing();
     void Reset();
     void EnterConnected();
     bool EnterConnecting();
+    bool EnterAccepting();
+    void EnterListening();
+    bool IsIdle();
+    bool AnswerSetup( clSegment* Packet, SrpSetup* Setup );
 
     // BreakOff: ends the connection the way its state says.
     void BreakOff()
     {
         ( this->*Abort )();
+    }
+
+    // ChooseSeed: gives the sums of the packets another start in every connection.
+    void ChooseSeed()
+    {
+        LocalSeed = (unsigned short)( time( 0 ) + (unsigned int)&LocalSeed );
     }
 
     // UpdateMaxPayload: what a packet holds beside its header.
@@ -106,23 +131,23 @@ public:
     }
 
     // Prepare: fills in what every packet to the peer carries.
-    void Prepare( SrpPacket* Packet, unsigned short Flags, unsigned short Length )
+    void Prepare( clSegment* Packet, unsigned short Flags, unsigned short Length )
     {
         Packet->SetPeer( PeerAddress, PeerPort, PeerId, Flags );
         Packet->Header->Length = Length;
     }
 
     // IsValid: whether a packet that came is one of this protocol, whole and unchanged.
-    bool IsValid( SrpPacket* Packet )
+    bool IsValid( clSegment* Packet )
     {
         return ( Packet->Header->Flags & SrpVersionMask ) == SrpVersion
             && Packet->Size >= SrpHeaderSize && Packet->IsGood( LocalSeed );
     }
 
     // NextReceived: takes the first packet out of the list of those that came.
-    SrpPacket* NextReceived()
+    clSegment* NextReceived()
     {
-        SrpPacket* Packet = Received.front();
+        clSegment* Packet = Received.front();
 
         Received.pop_front();
         return Packet;
@@ -142,7 +167,7 @@ public:
 
     // TakeAcknowledgement: drops the packet that one of the other side acknowledges. Returns
     // whether the packet carries more than that.
-    bool TakeAcknowledgement( SrpPacket* Packet )
+    bool TakeAcknowledgement( clSegment* Packet )
     {
         if ( Packet->Header->Flags & SrpFlagAcknowledge ) {
             unsigned int SendTime;
@@ -161,7 +186,7 @@ public:
     void TakeReceived()
     {
         while ( ReceivedData.HasRoom() ) {
-            SrpPacket* Packet;
+            clSegment* Packet;
 
             if ( !Early.TakeFirst( Packet ) ) {
                 break;
@@ -209,6 +234,41 @@ public:
     SrpWindow Early;
     TSrpFifo<unsigned short> Acknowledgements;
     int unk_244;
+};
+
+// clSRPClient: the side that asks for a connection.
+class clSRPClient : public clSRProtocol {
+public:
+    clSRPClient()
+    {
+    }
+
+    virtual ~clSRPClient();
+
+    // Connect: opens a local port and asks the peer for a connection.
+    virtual bool Connect( unsigned int Address, unsigned short InPeerPort,
+        unsigned short InLocalPort, bool bShared );
+};
+
+// clSRPServer: waits on a port and makes a protocol object for everyone who asks.
+class clSRPServer : public clSRProtocol {
+public:
+    clSRPServer()
+    {
+    }
+
+    virtual ~clSRPServer();
+    virtual bool Listen( unsigned short InPort );
+    virtual bool Listen( const char* Address, unsigned short InPort );
+    virtual clSRProtocol* Accept();
+
+    clSRProtocol* TakeConnected();
+    bool ReceiveRequests();
+    bool TakeRequest( clSegment* Packet );
+
+    typedef ExtAlloc::map<unsigned short, clSRProtocol*> ProtocolMap;
+
+    ProtocolMap Pending;                    // by their numbers, until the setup is over
 };
 
 #endif

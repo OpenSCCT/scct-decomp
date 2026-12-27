@@ -7,6 +7,13 @@
 #include <math.h>
 
 // CipherModule_Blowfish::CipherModule_Blowfish
+CipherModule_Blowfish::CipherModule_Blowfish()
+    : CryptoAlgorithm( Blowfish )
+{
+    Cipher = new CBlowFish;
+}
+
+// CipherModule_Blowfish::CipherModule_Blowfish: with a key.
 CipherModule_Blowfish::CipherModule_Blowfish( const unsigned char* Key, unsigned int Length )
     : CryptoAlgorithm( Blowfish )
 {
@@ -110,6 +117,19 @@ bool CipherModule_Blowfish::Decrypt( const unsigned char* Data, unsigned int Siz
     return false;
 }
 
+// CipherModule_Blowfish::Test
+bool CipherModule_Blowfish::Test()
+{
+    return Cipher->Test();
+}
+
+// CipherModule_GSXor::CipherModule_GSXor
+CipherModule_GSXor::CipherModule_GSXor()
+    : CryptoAlgorithm( GSXor )
+{
+    Cipher = new CGSXor;
+}
+
 // CipherModule_GSXor::CipherModule_GSXor: this cipher has no key.
 CipherModule_GSXor::CipherModule_GSXor( const unsigned char* Key, unsigned int Length )
     : CryptoAlgorithm( GSXor )
@@ -130,6 +150,11 @@ CipherModule_GSXor::~CipherModule_GSXor()
 bool CipherModule_GSXor::SetKey( const unsigned char* Key, unsigned int Length )
 {
     return true;
+}
+
+// CipherModule_GSXor::Reset
+void CipherModule_GSXor::Reset()
+{
 }
 
 // CipherModule_GSXor::Encrypt: the output has to have exactly the size of the data.
@@ -156,6 +181,12 @@ bool CipherModule_GSXor::Decrypt( const unsigned char* Data, unsigned int Size,
     memcpy( Output, Data, *OutputSize );
     Cipher->Decrypt( Output, *OutputSize );
     return true;
+}
+
+// CipherModule_GSXor::Test
+bool CipherModule_GSXor::Test()
+{
+    return Cipher->Test();
 }
 
 // The digits of pi the cipher starts from.
@@ -251,6 +282,24 @@ void CBlowFish::DecryptBlock( unsigned long* Left, unsigned long* Right )
     L = L ^ P[0];
     *Left = L;
     *Right = R;
+}
+
+// CBlowFish::Test: enciphers and deciphers one block with a known key and compares the results.
+bool CBlowFish::Test()
+{
+    unsigned long Left = 1;
+    unsigned long Right = 2;
+
+    SetKey( (const unsigned char*)"TESTKEY", 7 );
+    EncryptBlock( &Left, &Right );
+    if ( Left != 0xdf333fd2 || Right != 0x30a71bb4 ) {
+        return false;
+    }
+    DecryptBlock( &Left, &Right );
+    if ( Left == 1 && Right == 2 ) {
+        return true;
+    }
+    return false;
 }
 
 // CBlowFish::SetKey: expands a key into the subkeys and the boxes.
@@ -404,6 +453,12 @@ void CGSXor::Decrypt( unsigned char* Data, int Size )
     }
     Invert( Data, Size );
     UbiRelease( Grid );
+}
+
+// CGSXor::Test: always good.
+bool CGSXor::Test()
+{
+    return true;
 }
 
 // CGSXor::Invert: exclusive-ors every byte with a number that goes up from byte to byte.

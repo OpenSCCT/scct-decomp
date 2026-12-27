@@ -5,4 +5,4 @@
 
 // The table is instantiated through the map that holds it. The compiler then compiles resize
 // before the fill function it calls, as the original's exception states require.
-template class _STL::hash_map<unsigned short, SrpConnection*>;
+template class _STL::hash_map<unsigned short, clBasicProtocol*>;

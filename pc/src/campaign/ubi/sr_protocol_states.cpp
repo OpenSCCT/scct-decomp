@@ -3,8 +3,8 @@
 
 #include "sr_protocol.h"
 
-// SRProtocol::SRProtocol: sets the times, in seconds, and the sizes the protocol begins with.
-SRProtocol::SRProtocol()
+// clSRProtocol::clSRProtocol: sets the times, in seconds, and the sizes the protocol begins with.
+clSRProtocol::clSRProtocol()
     : ClosingTime( 60 )
     , SilenceTime( 300 )
     , KeepAliveTime( 55 )
@@ -18,13 +18,13 @@ SRProtocol::SRProtocol()
 {
     UpdateMaxPayload();
     ResendDelay = MaxResendDelay;
-    LocalSeed = (unsigned short)( time( 0 ) + (unsigned int)&LocalSeed );
+    ChooseSeed();
     Reset();
     WaitingData.Limit = 500;
 }
 
-// SRProtocol::Read: gives out received bytes, if that many are there.
-bool SRProtocol::Read( void* Data, int Count, bool bPeek )
+// clSRProtocol::Read: gives out received bytes, if that many are there.
+bool clSRProtocol::Read( void* Data, int Count, bool bPeek )
 {
     if ( Count > ReceivedData.Used ) {
         return false;
@@ -35,22 +35,72 @@ bool SRProtocol::Read( void* Data, int Count, bool bPeek )
     return ReceivedData.Read( Count, (char*)Data );
 }
 
-// SRProtocol::WriteConnected: keeps data to be sent, all of it or nothing.
-int SRProtocol::WriteConnected( const void* Data, int Count )
+// clSRProtocol::SetMaxResendDelay: false when the shortest delay is longer.
+bool clSRProtocol::SetMaxResendDelay( unsigned int Delay )
+{
+    if ( Delay < MinResendDelay ) {
+        return false;
+    }
+    MaxResendDelay = Delay;
+    return true;
+}
+
+// clSRProtocol::SetMinResendDelay: false when the longest delay is shorter.
+bool clSRProtocol::SetMinResendDelay( unsigned int Delay )
+{
+    if ( Delay > MaxResendDelay ) {
+        return false;
+    }
+    MinResendDelay = Delay;
+    return true;
+}
+
+// clSRProtocol::SetWaitingLimit
+void clSRProtocol::SetWaitingLimit( int Size )
+{
+    WaitingData.Limit = Size;
+}
+
+// clSRProtocol::SetReceivedLimit
+void clSRProtocol::SetReceivedLimit( int Size )
+{
+    ReceivedData.Limit = Size;
+}
+
+// clSRProtocol::WriteConnected: keeps data to be sent, all of it or nothing.
+int clSRProtocol::WriteConnected( const void* Data, int Count )
 {
     return WaitingData.Write( (const char*)Data, Count ) ? Count : 0;
 }
 
-// SRProtocol::UpdateConnected
-bool SRProtocol::UpdateConnected()
+// clSRProtocol::WriteClosed: a closed protocol takes no data.
+int clSRProtocol::WriteClosed( const void* Data, int Count )
+{
+    return 0;
+}
+
+// clSRProtocol::Accept: a protocol that is no server accepts nobody.
+clSRProtocol* clSRProtocol::Accept()
+{
+    return 0;
+}
+
+// clSRProtocol::UpdateConnected
+bool clSRProtocol::UpdateConnected()
 {
     ReceiveConnected();
     SendWaiting();
     return true;
 }
 
-// SRProtocol::UpdateConnecting: gives up when no answer came in time.
-bool SRProtocol::UpdateConnecting()
+// clSRProtocol::UpdateClosed
+bool clSRProtocol::UpdateClosed()
+{
+    return false;
+}
+
+// clSRProtocol::UpdateConnecting: gives up when no answer came in time.
+bool clSRProtocol::UpdateConnecting()
 {
     if ( (unsigned int)time( 0 ) > ConnectEnd ) {
         ( this->*Abort )();
@@ -60,8 +110,20 @@ bool SRProtocol::UpdateConnecting()
     return true;
 }
 
-// SRProtocol::UpdateClosing: sends and receives until the time to close is over.
-bool SRProtocol::UpdateClosing()
+// clSRProtocol::UpdateAccepting: sends the answer until the other side knows it.
+bool clSRProtocol::UpdateAccepting()
+{
+    if ( (unsigned int)time( 0 ) > ConnectEnd ) {
+        ( this->*Abort )();
+        return false;
+    }
+    SendWaiting();
+    ReceiveAccepting();
+    return true;
+}
+
+// clSRProtocol::UpdateClosing: sends and receives until the time to close is over.
+bool clSRProtocol::UpdateClosing()
 {
     if ( (unsigned int)time( 0 ) > ClosingEnd ) {
         Reset();
@@ -73,8 +135,8 @@ bool SRProtocol::UpdateClosing()
     return true;
 }
 
-// SRProtocol::SendWaiting: packs waiting data while the window has room, then sends.
-bool SRProtocol::SendWaiting()
+// clSRProtocol::SendWaiting: packs waiting data while the window has room, then sends.
+bool clSRProtocol::SendWaiting()
 {
     while ( true ) {
         int Length = WaitingData.Used;
@@ -89,7 +151,7 @@ bool SRProtocol::SendWaiting()
             Length = PeerMaxPayload;
         }
 
-        SrpOwnPacket* Packet = new SrpOwnPacket( PeerPacketSize );
+        clSRPSegment* Packet = new clSRPSegment( PeerPacketSize );
 
         if ( Packet == 0 ) {
             break;
@@ -103,11 +165,11 @@ bool SRProtocol::SendWaiting()
     return true;
 }
 
-// SRProtocol::SendAcknowledgements: sends what no other packet carried.
-void SRProtocol::SendAcknowledgements()
+// clSRProtocol::SendAcknowledgements: sends what no other packet carried.
+void clSRProtocol::SendAcknowledgements()
 {
     while ( Acknowledgements.size() != 0 ) {
-        SrpOwnPacket* Packet = new SrpOwnPacket( SrpHeaderSize );
+        clSRPSegment* Packet = new clSRPSegment( SrpHeaderSize );
 
         if ( Packet == 0 ) {
             break;
@@ -126,13 +188,13 @@ void SRProtocol::SendAcknowledgements()
     }
 }
 
-// SRProtocol::ReceiveConnected: takes every packet that came, then the data now in order.
-bool SRProtocol::ReceiveConnected()
+// clSRProtocol::ReceiveConnected: takes every packet that came, then the data now in order.
+bool clSRProtocol::ReceiveConnected()
 {
     Endpoint->Receive();
     KeepAlive();
     while ( !Received.empty() ) {
-        SrpPacket* Packet = NextReceived();
+        clSegment* Packet = NextReceived();
 
         if ( IsValid( Packet ) ) {
             if ( Packet->Header->Flags & SrpFlagAcknowledge ) {
@@ -160,12 +222,12 @@ Drop:
     return true;
 }
 
-// SRProtocol::ReceiveConnecting: the same while the answer to the first packet is awaited.
-bool SRProtocol::ReceiveConnecting()
+// clSRProtocol::ReceiveConnecting: the same while the answer to the first packet is awaited.
+bool clSRProtocol::ReceiveConnecting()
 {
     Endpoint->Receive();
     while ( !Received.empty() ) {
-        SrpPacket* Packet = NextReceived();
+        clSegment* Packet = NextReceived();
 
         if ( IsValid( Packet ) ) {
             if ( Packet->Header->Flags & SrpFlagSetup ) {
@@ -199,12 +261,12 @@ Drop:
     return true;
 }
 
-// SRProtocol::ReceiveClosing: the same while the last packets are under way.
-bool SRProtocol::ReceiveClosing()
+// clSRProtocol::ReceiveClosing: the same while the last packets are under way.
+bool clSRProtocol::ReceiveClosing()
 {
     Endpoint->Receive();
     while ( !Received.empty() ) {
-        SrpPacket* Packet = NextReceived();
+        clSegment* Packet = NextReceived();
 
         if ( IsValid( Packet ) ) {
             if ( Packet->Header->Flags & SrpFlagAcknowledge ) {
@@ -237,8 +299,8 @@ bool SRProtocol::ReceiveClosing()
     return true;
 }
 
-// SRProtocol::AcceptSetup: takes the other side's settings from its answer.
-bool SRProtocol::AcceptSetup( SrpPacket* Packet )
+// clSRProtocol::AcceptSetup: takes the other side's settings from its answer.
+bool clSRProtocol::AcceptSetup( clSegment* Packet )
 {
     if ( !( Packet->Header->Flags & SrpFlagAcknowledge ) ) {
         return false;
@@ -261,8 +323,8 @@ bool SRProtocol::AcceptSetup( SrpPacket* Packet )
     return true;
 }
 
-// SRProtocol::KeepAlive: gives up a silent connection, or sends an empty packet to keep it.
-void SRProtocol::KeepAlive()
+// clSRProtocol::KeepAlive: gives up a silent connection, or sends an empty packet to keep it.
+void clSRProtocol::KeepAlive()
 {
     unsigned int Now = time( 0 );
 
@@ -278,7 +340,7 @@ void SRProtocol::KeepAlive()
         }
         KeepAliveEnd = Now + KeepAliveTime;
         if ( Sent.Count == 0 ) {
-            SrpOwnPacket* Packet = new SrpOwnPacket( SrpHeaderSize );
+            clSRPSegment* Packet = new clSRPSegment( SrpHeaderSize );
 
             if ( Packet ) {
                 Prepare( Packet, SrpFlagBase | SrpVersion, 0 );
@@ -288,18 +350,23 @@ void SRProtocol::KeepAlive()
     }
 }
 
-// SRProtocol::ShutdownConnected: begins to close, still sending what waits.
-void SRProtocol::ShutdownConnected()
+// clSRProtocol::ShutdownClosed
+void clSRProtocol::ShutdownClosed()
+{
+}
+
+// clSRProtocol::ShutdownConnected: begins to close, still sending what waits.
+void clSRProtocol::ShutdownConnected()
 {
     EnterClosing();
     bCloseSent = true;
     SendClose();
 }
 
-// SRProtocol::AbortConnected: tells the other side three times and does not wait.
-void SRProtocol::AbortConnected()
+// clSRProtocol::AbortConnected: tells the other side three times and does not wait.
+void clSRProtocol::AbortConnected()
 {
-    SrpOwnPacket* Packet = new SrpOwnPacket( SrpHeaderSize );
+    clSRPSegment* Packet = new clSRPSegment( SrpHeaderSize );
 
     if ( Packet ) {
         Prepare( Packet, SrpFlagBase | SrpVersion | SrpFlagAbort | SrpFlagClose, 0 );
@@ -314,8 +381,8 @@ void SRProtocol::AbortConnected()
     }
 }
 
-// SRProtocol::ReceiveClose: the other side closes; one that answers ends the wait.
-void SRProtocol::ReceiveClose( SrpPacket* Packet )
+// clSRProtocol::ReceiveClose: the other side closes; one that answers ends the wait.
+void clSRProtocol::ReceiveClose( clSegment* Packet )
 {
     if ( Packet->Header->Flags & SrpFlagAbort ) {
         EnterClosing();
@@ -326,10 +393,10 @@ void SRProtocol::ReceiveClose( SrpPacket* Packet )
     }
 }
 
-// SRProtocol::SendClose: tells the other side that this one closes.
-void SRProtocol::SendClose()
+// clSRProtocol::SendClose: tells the other side that this one closes.
+void clSRProtocol::SendClose()
 {
-    SrpOwnPacket* Packet = new SrpOwnPacket( SrpHeaderSize );
+    clSRPSegment* Packet = new clSRPSegment( SrpHeaderSize );
 
     if ( Packet ) {
         Prepare( Packet, SrpFlagBase | SrpVersion | SrpFlagClose, 0 );
@@ -337,19 +404,19 @@ void SRProtocol::SendClose()
     }
 }
 
-// SRProtocol::EnterClosing
-void SRProtocol::EnterClosing()
+// clSRProtocol::EnterClosing
+void clSRProtocol::EnterClosing()
 {
     ClosingEnd = time( 0 ) + ClosingTime;
     CurrentState = Closing;
-    Write = &SRProtocol::WriteClosed;
-    Shutdown = &SRProtocol::ShutdownClosed;
-    Abort = &SRProtocol::AbortConnected;
-    Update = &SRProtocol::UpdateClosing;
+    Write = &clSRProtocol::WriteClosed;
+    Shutdown = &clSRProtocol::ShutdownClosed;
+    Abort = &clSRProtocol::AbortConnected;
+    Update = &clSRProtocol::UpdateClosing;
 }
 
-// SRProtocol::Reset: forgets the connection and its data.
-void SRProtocol::Reset()
+// clSRProtocol::Reset: forgets the connection and its data.
+void clSRProtocol::Reset()
 {
     CurrentState = Closed;
     WaitingData.Clear();
@@ -362,42 +429,191 @@ void SRProtocol::Reset()
     PeerSeed = 0;
     ResendDelay = MaxResendDelay;
     Close();
-    Write = &SRProtocol::WriteClosed;
-    Shutdown = &SRProtocol::ShutdownClosed;
-    Abort = &SRProtocol::AbortClosed;
-    Update = &SRProtocol::UpdateClosed;
+    Write = &clSRProtocol::WriteClosed;
+    Shutdown = &clSRProtocol::ShutdownClosed;
+    Abort = &clSRProtocol::AbortClosed;
+    Update = &clSRProtocol::UpdateClosed;
 }
 
-// SRProtocol::EnterConnected
-void SRProtocol::EnterConnected()
+// clSRProtocol::EnterConnected
+void clSRProtocol::EnterConnected()
 {
     CurrentState = Connected;
     ClosingEnd = 0;
     KeepAliveEnd = time( 0 ) + KeepAliveTime;
     SilenceEnd = time( 0 ) + SilenceTime;
-    Write = &SRProtocol::WriteConnected;
-    Shutdown = &SRProtocol::ShutdownConnected;
-    Abort = &SRProtocol::AbortConnected;
-    Update = &SRProtocol::UpdateConnected;
+    Write = &clSRProtocol::WriteConnected;
+    Shutdown = &clSRProtocol::ShutdownConnected;
+    Abort = &clSRProtocol::AbortConnected;
+    Update = &clSRProtocol::UpdateConnected;
 }
 
-// SRProtocol::EnterConnecting
-bool SRProtocol::EnterConnecting()
+// clSRProtocol::EnterConnecting
+bool clSRProtocol::EnterConnecting()
 {
     if ( CurrentState != Closed ) {
         return false;
     }
     CurrentState = Connecting;
     ConnectEnd = time( 0 ) + ConnectTime;
-    Write = &SRProtocol::WriteClosed;
-    Shutdown = &SRProtocol::ShutdownConnected;
-    Abort = &SRProtocol::AbortConnected;
-    Update = &SRProtocol::UpdateConnecting;
+    Write = &clSRProtocol::WriteClosed;
+    Shutdown = &clSRProtocol::ShutdownConnected;
+    Abort = &clSRProtocol::AbortConnected;
+    Update = &clSRProtocol::UpdateConnecting;
     return true;
 }
 
-// SRProtocol::Connect: opens the socket and asks the other side for a connection.
-bool SRProtocol::Connect( unsigned int Address, unsigned short InPeerPort,
+// clSRProtocol::EnterAccepting: takes a number on the server's port and waits for the other side.
+bool clSRProtocol::EnterAccepting()
+{
+    Endpoint = SrpEndpoint::Open( LocalAddress, &LocalPort, &Id, this, false );
+    if ( Endpoint == 0 ) {
+        return false;
+    }
+    CurrentState = Accepting;
+    ConnectEnd = time( 0 ) + ConnectTime;
+    Write = &clSRProtocol::WriteClosed;
+    Shutdown = &clSRProtocol::ShutdownClosed;
+    Abort = &clSRProtocol::AbortConnected;
+    Update = &clSRProtocol::UpdateAccepting;
+    return true;
+}
+
+// clSRProtocol::EnterListening
+void clSRProtocol::EnterListening()
+{
+    CurrentState = Listening;
+    Write = &clSRProtocol::WriteClosed;
+    Shutdown = &clSRProtocol::ShutdownClosed;
+    Abort = &clSRProtocol::AbortClosed;
+    Update = &clSRProtocol::UpdateClosed;
+}
+
+// clSRProtocol::IsIdle: whether nothing waits, in either direction.
+bool clSRProtocol::IsIdle()
+{
+    if ( Early.Count == 0 && Sent.Count == 0 && ReceivedData.Used == 0
+        && WaitingData.Used == 0 ) {
+        return true;
+    }
+    return false;
+}
+
+// clSRPServer::Listen: waits on a port of every address.
+bool clSRPServer::Listen( unsigned short InPort )
+{
+    Endpoint = SrpEndpoint::Listen( LocalAddress, InPort, &Id, this );
+    if ( Endpoint == 0 ) {
+        return false;
+    }
+    Endpoint->SetBufferSize( LocalPacketSize );
+    EnterListening();
+    LocalPort = InPort;
+    return true;
+}
+
+// clSRPServer::Listen: waits on a port of one address.
+bool clSRPServer::Listen( const char* Address, unsigned short InPort )
+{
+    SetLocalAddress( Address );
+    Endpoint = SrpEndpoint::Listen( LocalAddress, InPort, &Id, this );
+    if ( Endpoint == 0 ) {
+        return false;
+    }
+    Endpoint->SetBufferSize( LocalPacketSize );
+    EnterListening();
+    LocalPort = InPort;
+    return true;
+}
+
+// clSRPServer::Accept: answers who asks and gives out a connection that is ready.
+clSRProtocol* clSRPServer::Accept()
+{
+    if ( CurrentState != Listening ) {
+        return 0;
+    }
+    ReceiveRequests();
+    return TakeConnected();
+}
+
+// clSRPServer::TakeConnected: runs the connections that are not ready and gives out the first
+// that has become so. The caller owns it.
+clSRProtocol* clSRPServer::TakeConnected()
+{
+    ProtocolMap::iterator Position = Pending.begin();
+
+    while ( Position != Pending.end() ) {
+        clSRProtocol* Protocol = ( *Position ).second;
+
+        if ( !( Protocol->*Protocol->Update )() ) {
+            delete ( *Position ).second;
+            Pending.erase( Position++ );
+        } else if ( ( *Position ).second->CurrentState == Connected ) {
+            ProtocolMap::iterator Found = Position;
+
+            Protocol = ( *Position ).second;
+            ++Position;
+            Pending.erase( Found );
+            return Protocol;
+        } else {
+            ++Position;
+        }
+    }
+    return 0;
+}
+
+// clSRPServer::ReceiveRequests: takes every packet that names no connection.
+bool clSRPServer::ReceiveRequests()
+{
+    Endpoint->Receive();
+    while ( !Received.empty() ) {
+        clSegment* Packet = Received.front();
+
+        TakeRequest( Packet );
+        delete Packet;
+        Received.pop_front();
+    }
+    return true;
+}
+
+// clSRProtocol::AnswerSetup: takes the settings of who asked and sends the own ones back.
+bool clSRProtocol::AnswerSetup( clSegment* Packet, SrpSetup* Setup )
+{
+    PeerId = Setup->ConnectionId;
+    PeerSeed = Setup->ChecksumSeed;
+    PeerWindow = Setup->WindowSize;
+    SetPeerAddress( Packet->Address );
+    PeerPort = Packet->Port;
+    PeerMaxPayload = Setup->MaxPayload;
+    PeerPacketSize = PeerMaxPayload + SrpHeaderSize;
+    if ( !Endpoint->SetBufferSize( PeerPacketSize ) ) {
+        return false;
+    }
+    Sent.SetSendSize( LocalWindow );
+    Early.SetReceiveSize( PeerWindow );
+
+    clSRPSegment* Answer = new clSRPSegment( SrpHeaderSize + sizeof( SrpSetup ) );
+
+    if ( Answer == 0 ) {
+        return false;
+    }
+
+    SrpSetup* OwnSetup = (SrpSetup*)( Answer->Data + SrpHeaderSize );
+
+    OwnSetup->ConnectionId = Id;
+    OwnSetup->ChecksumSeed = LocalSeed;
+    OwnSetup->WindowSize = LocalWindow;
+    OwnSetup->MaxPayload = LocalMaxPayload;
+    Answer->SetPeer( PeerAddress, PeerPort, PeerId, SrpFlagBase | SrpVersion | SrpFlagSetup );
+    Answer->Header->SetLength( sizeof( SrpSetup ) );
+    Answer->Header->Acknowledge( 0 );
+    Answer->Seal( PeerSeed );
+    Sent.Add( Answer );
+    return true;
+}
+
+// clSRPClient::Connect: opens the socket and asks the other side for a connection.
+bool clSRPClient::Connect( unsigned int Address, unsigned short InPeerPort,
     unsigned short InLocalPort, bool bShared )
 {
     PeerAddress = Address;
@@ -412,7 +628,7 @@ bool SRProtocol::Connect( unsigned int Address, unsigned short InPeerPort,
     }
     SetPeerAddress( PeerAddress );
 
-    SrpOwnPacket* Packet = new SrpOwnPacket( SrpHeaderSize + sizeof( SrpSetup ) );
+    clSRPSegment* Packet = new clSRPSegment( SrpHeaderSize + sizeof( SrpSetup ) );
 
     if ( Packet == 0 ) {
         return false;
@@ -437,8 +653,8 @@ bool SRProtocol::Connect( unsigned int Address, unsigned short InPeerPort,
     return true;
 }
 
-// SRProtocol::~SRProtocol: breaks off a connection that is still open.
-SRProtocol::~SRProtocol()
+// clSRProtocol::~clSRProtocol: breaks off a connection that is still open.
+clSRProtocol::~clSRProtocol()
 {
     if ( CurrentState >= Connecting && CurrentState <= Closing ) {
         BreakOff();
@@ -446,9 +662,9 @@ SRProtocol::~SRProtocol()
     UbiTrace( "Delete SRProtocol\n" );
 }
 
-// SRProtocol::SendDue: sends every packet whose time has come, each with an acknowledgement if
+// clSRProtocol::SendDue: sends every packet whose time has come, each with an acknowledgement if
 // one waits.
-void SRProtocol::SendDue()
+void clSRProtocol::SendDue()
 {
     unsigned int Now = time( 0 );
     unsigned short Index = Sent.First;
@@ -460,7 +676,7 @@ void SRProtocol::SendDue()
         }
         Slot->Packet->Seal( PeerSeed );
 
-        SrpPacket* Packet = Slot->Packet;
+        clSegment* Packet = Slot->Packet;
 
         if ( !Endpoint->Send( Packet ) ) {
             break;
@@ -473,8 +689,8 @@ void SRProtocol::SendDue()
     }
 }
 
-// SRProtocol::AbortClosed: the handler Reset installs. The name is invented.
-void SRProtocol::AbortClosed()
+// clSRProtocol::AbortClosed: the handler Reset installs. The name is invented.
+void clSRProtocol::AbortClosed()
 {
     Reset();
 }

@@ -3,25 +3,16 @@
 // The class names come from the type information of the image, the names of the messages from
 // the texts the connection prints. The other names are invented.
 
+#include <stdlib.h>
+#include "connect_list.h"
+#include "empty_text.h"
+#include "host_address.h"
 #include <string.h>
 
 #include "connect_elem.h"
 
 enum {
-    MESSAGE_CONNECT_ID = 6,
-    EVENT_UDPCONNECT = 0xed
-};
-
-// The steps of the exchange of keys.
-enum {
-    KEYS_PUBLIC_KEY = 1,
-    KEYS_SESSION_KEY = 2,
-    KEYS_CLEAR = 3
-};
-
-enum {
-    MAX_SEND_SIZE = 1000,
-    SECURE_TIMEOUT = 5
+    MAX_SEND_SIZE = 1000
 };
 
 static int GNextInstance = 1;
@@ -132,7 +123,7 @@ clConnectElem::clConnectElem( clTCPClient* InStream, UbiDatagramSocket* InShared
     SeedRandom();
     if ( InStream != 0 ) {
 
-        InStream->GetAddress( &Address, &RemotePort );
+        InStream->GetPeerAddress( &Address, &RemotePort );
         InStream->SetTimeout( InTimeout );
     }
     Port = 0;
@@ -753,4 +744,383 @@ clMessage* clConnectElem::GetMessage()
     unsigned char Source;
 
     return TakeMessage( &Source );
+}
+
+// clConnectElem::SendClearKeys: tells the other end to stop enciphering.
+void clConnectElem::SendClearKeys()
+{
+    clDataList Data;
+
+    Data.Add( KEYS_CLEAR );
+    Send( MESSAGE_KEYS, 8, 2, &Data );
+}
+
+// clConnectElem::GetLocalAddress: the address of this computer on the stream.
+bool clConnectElem::GetLocalAddress( char* Address )
+{
+    unsigned short Port;
+
+    if ( Tcp != 0 ) {
+        return Tcp->GetLocalAddress( Address, &Port );
+    }
+    return false;
+}
+
+// clConnectList::clConnectList
+clConnectList::clConnectList( int LinkFlags, unsigned InKeepAliveTime, unsigned char InSender,
+    unsigned char InReceiver, int InTimeout, int SendBufferSize, int ReceiveBufferSize )
+{
+    KeepAliveTime = InKeepAliveTime;
+    Sender = InSender;
+    Receiver = InReceiver;
+    Timeout = InTimeout;
+    Keys = new UbiMessageKeys( UbiMessageKeys::OwnKey );
+    clConnectElem::SeedRandom();
+    if ( LinkFlags & clConnectElem::Stream ) {
+        Server = new clTCPServer;
+    } else {
+        Server = 0;
+    }
+    if ( LinkFlags & clConnectElem::Datagrams ) {
+        Udp = new UbiDatagramSocket( SendBufferSize, ReceiveBufferSize );
+    } else {
+        Udp = 0;
+    }
+}
+
+// clConnectList::~clConnectList
+clConnectList::~clConnectList()
+{
+    delete Server;
+    delete Udp;
+    delete Keys;
+}
+
+// clConnectList::Open: waits for connections at a port and for datagrams at the one behind it.
+// Returns the port, or -1.
+int clConnectList::Open( unsigned short Port, int Mode )
+{
+    if ( Server == 0 ) {
+        return -1;
+    }
+
+    unsigned short StreamPort = Port;
+    unsigned short DatagramPort = Port + 1;
+
+    for ( ;; ) {
+        switch ( Mode ) {
+        case NextFreePort:
+            while ( !Server->Open( StreamPort ) ) {
+                if ( StreamPort >= LastPort ) {
+                    StreamPort = FirstUserPort;
+                } else {
+                    StreamPort++;
+                }
+            }
+            DatagramPort = StreamPort + 1;
+            break;
+        case ThisPortOnly:
+            if ( !Server->Open( Port ) ) {
+                return -1;
+            }
+            break;
+        }
+        if ( Udp == 0 || Udp->Open( 0, DatagramPort, false, true ) ) {
+            break;
+        }
+        switch ( Mode ) {
+        case NextFreePort:
+            Server->Close();
+            StreamPort = DatagramPort + 1;
+            continue;
+        case ThisPortOnly:
+            return -1;
+        }
+        break;
+    }
+    return StreamPort;
+}
+
+// clConnectList::NewLocalId: a random number no connection has yet.
+int clConnectList::NewLocalId()
+{
+    int Id;
+
+    do {
+        Id = rand();
+        while ( Id == 0 ) {
+            Id = rand();
+        }
+
+        ExtAlloc::map<int, int, _STL::less<int> >::iterator Found = LocalIds.find( Id );
+
+        if ( Found == LocalIds.end() ) {
+            return Id;
+        }
+    } while ( true );
+}
+
+// clConnectList::SendConnectId: tells the other end the number its datagrams have to carry.
+void clConnectList::SendConnectId( int Id, int LocalId )
+{
+    clDataList Data;
+
+    Data.Add( LocalId );
+    Send( Id, MESSAGE_CONNECT_ID, 2, 8, &Data );
+}
+
+// clConnectList::Update: sends and receives for every connection. Removes the first one that is
+// broken and returns its number.
+int clConnectList::Update()
+{
+    for ( iterator Position = begin(); Position != end(); Position++ ) {
+        if ( !( *Position ).second->Update() ) {
+            int Id = ( *Position ).first;
+
+            LocalIds.erase( Id );
+            Erase( Position );
+            return Id;
+        }
+    }
+    return 0;
+}
+
+// clConnectList::Update: the same for the connections behind a number.
+bool clConnectList::Update( int* Id )
+{
+    iterator Position = upper_bound( *Id );
+
+    while ( Position != end() ) {
+        if ( ( *Position ).second->Update() ) {
+            Position++;
+        } else {
+            *Id = ( *Position ).first;
+            LocalIds.erase( *Id );
+            Erase( Position );
+            return true;
+        }
+    }
+    return false;
+}
+
+// clConnectList::Remove: closes a connection.
+bool clConnectList::Remove( int Id )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        Erase( Found );
+        LocalIds.erase( Id );
+        return true;
+    }
+    return false;
+}
+
+// clConnectList::GetAddress: the address of the other end as a text.
+bool clConnectList::GetAddress( int Id, char* Text )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        if ( Server != 0 ) {
+            WriteAddress( *(in_addr*)&( *Found ).second->Address, Text );
+        } else {
+            strcpy( Text, GUbiEmptyText );
+        }
+        return true;
+    }
+    return false;
+}
+
+// clConnectList::TakeServiceMessage: the next message of a service, and whose it is.
+clMessage* clConnectList::TakeServiceMessage( int* Id )
+{
+    for ( iterator Position = begin(); Position != end(); ++Position ) {
+        clMessage* Message = ( *Position ).second->TakeServiceMessage();
+
+        if ( Message != 0 ) {
+            *Id = ( *Position ).second->Instance;
+            return Message;
+        }
+    }
+    return 0;
+}
+
+// clConnectList::ReceiveDatagram: the next message that came as a datagram, and whose it is.
+clMessage* clConnectList::ReceiveDatagram( int* Id )
+{
+    unsigned short Port = 0;
+
+    if ( Udp != 0 ) {
+        unsigned int Address;
+        int Size;
+        unsigned char* Bytes = Udp->Receive( &Address, &Port, &Size );
+
+        if ( Bytes != 0 ) {
+            int LocalId;
+            clMessage* Message = DecodeDatagram( Bytes, Size, &LocalId, 0 );
+
+            if ( Message != 0 ) {
+                clConnectElem* Element = FindByLocalId( LocalId );
+
+                if ( Element != 0 ) {
+                    Element->Port = Port;
+                    if ( Message->MessageKind == clMessage::Game && Message->Type == EVENT_UDPCONNECT ) {
+                        delete Message;
+                        return 0;
+                    }
+                    *Id = Element->Instance;
+                    return Message;
+                }
+                delete Message;
+            }
+        }
+    }
+    for ( iterator Position = begin(); Position != end(); ++Position ) {
+        clMessage* Message = ( *Position ).second->ReceiveDatagram();
+
+        if ( Message != 0 ) {
+            *Id = ( *Position ).second->Instance;
+            return Message;
+        }
+    }
+    return 0;
+}
+
+// clConnectList::SendConnectEvent: sends a first datagram, which shows the other end the port.
+void clConnectList::SendConnectEvent( int Id )
+{
+    unsigned char Empty = 0;
+
+    SendToGame( Id, EVENT_UDPCONNECT, 0, UBI_PRIORITY_REPLACE, &Empty, sizeof( Empty ) );
+}
+
+// clConnectList::GetMessage: the next message, whose it is and which link brought it.
+clMessage* clConnectList::GetMessage( int* Id, unsigned char* Link )
+{
+    clMessage* Message = TakeServiceMessage( Id );
+
+    *Link = clConnectElem::Stream;
+    if ( Message == 0 ) {
+        *Link = clConnectElem::Datagrams;
+        Message = ReceiveDatagram( Id );
+    }
+    return Message;
+}
+
+// clConnectList::Send: sends a message to one connection.
+bool clConnectList::Send( int Id, unsigned char Type, unsigned char InSender,
+    unsigned char InReceiver, const clDataList* Data )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        ( *Found ).second->Send( Type, InSender, InReceiver, Data );
+        return true;
+    }
+    return false;
+}
+
+// clConnectList::SendSecure: the same, enciphered.
+bool clConnectList::SendSecure( int Id, unsigned char Type, unsigned char InSender,
+    unsigned char InReceiver, const clDataList* Data )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        return ( *Found ).second->SendSecure( Type, InSender, InReceiver, Data );
+    }
+    return false;
+}
+
+// clConnectList::Queue: queues a message for one connection.
+bool clConnectList::Queue( int Id, clMessage* Message )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        ( *Found ).second->Queue( Message );
+        return true;
+    }
+    return false;
+}
+
+// clConnectList::SendToAll: sends a message to every connection.
+bool clConnectList::SendToAll( unsigned char Type, unsigned char InSender,
+    unsigned char InReceiver, const clDataList* Data )
+{
+    for ( iterator Position = begin(); Position != end(); ++Position ) {
+        ( *Position ).second->Send( Type, InSender, InReceiver, Data );
+    }
+    return true;
+}
+
+// clConnectList::QueueForAll: queues a message for every connection.
+bool clConnectList::QueueForAll( clMessage* Message )
+{
+    for ( iterator Position = begin(); Position != end(); ++Position ) {
+        ( *Position ).second->Queue( Message );
+    }
+    return true;
+}
+
+// clConnectList::SendToGame: sends bytes of the game to one connection.
+bool clConnectList::SendToGame( int Id, unsigned char Type, unsigned short Player,
+    unsigned char Priority, const unsigned char* Bytes, unsigned Size )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        return ( *Found ).second->SendToGame( Type, Player, Priority, Bytes, Size );
+    }
+    return false;
+}
+
+// clConnectList::QueueGameMessage: queues a message of the game for one connection.
+bool clConnectList::QueueGameMessage( int Id, clGameMessage* Message )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        ( *Found ).second->QueueGameMessage( Message );
+        return true;
+    }
+    return false;
+}
+
+// clConnectList::FindByLocalId: the connection a number of a datagram belongs to.
+clConnectElem* clConnectList::FindByLocalId( int LocalId )
+{
+    ExtAlloc::map<int, int, _STL::less<int> >::iterator Entry = LocalIds.find( LocalId );
+
+    if ( Entry != LocalIds.end() ) {
+        iterator Found = find( ( *Entry ).second );
+
+        if ( Found != end() ) {
+            return ( *Found ).second;
+        }
+    }
+    return 0;
+}
+
+// clConnectList::IsDatagramLinkReady
+bool clConnectList::IsDatagramLinkReady( int Id )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        return ( *Found ).second->IsDatagramLinkReady();
+    }
+    return false;
+}
+
+// clConnectList::IsSecure
+bool clConnectList::IsSecure( int Id )
+{
+    iterator Found = find( Id );
+
+    if ( Found != end() ) {
+        return ( *Found ).second->IsSecure();
+    }
+    return false;
 }

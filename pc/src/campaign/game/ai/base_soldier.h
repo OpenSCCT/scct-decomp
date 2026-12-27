@@ -251,7 +251,7 @@ public:
     // Replaced functions of the base classes.
     virtual UBOOL Tick(FLOAT DeltaTime, ELevelTick TickType);  // 44: 0x551f0
     virtual void VirtualSlot167();  // 167: 0x494c0
-    virtual void VirtualSlot168();  // 168: 0x430a0
+    virtual UBOOL VirtualSlot168();  // 168: 0x430a0
     virtual void ResetPattern();  // 169: 0x44300
     virtual void StopPolling();  // 170: 0x43040
     virtual UBOOL CheckConeOfVision(FVector &Point, INT EnemyIndex);  // 172: 0x443e0

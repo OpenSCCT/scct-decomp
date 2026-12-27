@@ -80,6 +80,8 @@ class clGSMessage : public clMessage {
 public:
     clGSMessage( UbiMessageKeys* InKeys, unsigned char InType, unsigned char InPriority,
         unsigned char InSender, unsigned char InReceiver, const clDataList* InData );
+    clGSMessage( const clGSMessage& Other );
+    clGSMessage( UbiMessageKeys* InKeys, const clGSMessage& Other );
     clGSMessage( UbiMessageKeys* InKeys );
     virtual ~clGSMessage();
 
@@ -109,6 +111,7 @@ public:
     clGameMessage( const clGameMessage& Other );
     clGameMessage( UbiMessageKeys* InKeys );
     virtual ~clGameMessage();
+    void Assign( const clGameMessage& Other );
 
     virtual unsigned char* Encode( unsigned* Size );
     virtual void Format( clDataText& Output );
@@ -122,6 +125,7 @@ public:
     // The names of a kind of receiver and of the event the message carries.
     void GetReceiverName( unsigned char Kind, char* Name );
     void GetEventName( char* Name );
+    void PrintHeader();
 
     unsigned char* Bytes;
     unsigned Size;
@@ -133,6 +137,8 @@ class clGSEncryptMessage : public clGSMessage {
 public:
     clGSEncryptMessage( UbiMessageKeys* InKeys, unsigned char InType, unsigned char InPriority,
         unsigned char InSender, unsigned char InReceiver, const clDataList* InData );
+    clGSEncryptMessage( UbiMessageKeys* InKeys, const clGSMessage& Other );
+    clGSEncryptMessage( const clGSMessage& Other );
     clGSEncryptMessage( UbiMessageKeys* InKeys );
 
     virtual void Encipher( const unsigned char* Bytes, unsigned Size, unsigned char* Output,

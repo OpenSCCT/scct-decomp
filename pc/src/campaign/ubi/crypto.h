@@ -25,6 +25,7 @@ public:
     void EncryptBlock( unsigned long* Left, unsigned long* Right );
     void DecryptBlock( unsigned long* Left, unsigned long* Right );
     void SetKey( const unsigned char* Key, unsigned int Length );
+    bool Test();
 
 private:
     unsigned long P[Rounds + 2];
@@ -42,6 +43,7 @@ public:
 
     void Encrypt( unsigned char* Data, int Size );
     void Decrypt( unsigned char* Data, int Size );
+    bool Test();
     void Invert( unsigned char* Data, int Size );
 };
 
@@ -61,12 +63,14 @@ public:
         unsigned int* OutputSize ) = 0;
     virtual bool Decrypt( const unsigned char* Data, unsigned int Size, unsigned char* Output,
         unsigned int* OutputSize ) = 0;
+    virtual bool Test() = 0;
 
     Kind Type;
 };
 
 class CipherModule_Blowfish : public CryptoAlgorithm {
 public:
+    CipherModule_Blowfish();
     CipherModule_Blowfish( const unsigned char* Key, unsigned int Length );
     virtual ~CipherModule_Blowfish();
     virtual bool SetKey( const unsigned char* Key, unsigned int Length );
@@ -75,6 +79,7 @@ public:
         unsigned int* OutputSize );
     virtual bool Decrypt( const unsigned char* Data, unsigned int Size, unsigned char* Output,
         unsigned int* OutputSize );
+    virtual bool Test();
 
 private:
     enum { BlockSize = 8, MaxSize = 0xffff };
@@ -84,6 +89,7 @@ private:
 
 class CipherModule_GSXor : public CryptoAlgorithm {
 public:
+    CipherModule_GSXor();
     CipherModule_GSXor( const unsigned char* Key, unsigned int Length );
     virtual ~CipherModule_GSXor();
     virtual bool SetKey( const unsigned char* Key, unsigned int Length );
@@ -92,6 +98,7 @@ public:
         unsigned int* OutputSize );
     virtual bool Decrypt( const unsigned char* Data, unsigned int Size, unsigned char* Output,
         unsigned int* OutputSize );
+    virtual bool Test();
 
 private:
     CGSXor* Cipher;
@@ -123,6 +130,8 @@ public:
 class HashModule_SHA1 : public HashAlgorithm {
 public:
     HashModule_SHA1();
+    HashModule_SHA1( FILE* File );
+    HashModule_SHA1( const unsigned char* Data, unsigned int Size );
     virtual ~HashModule_SHA1();
     virtual void Reset();
     virtual bool UpdateFromFile( FILE* File );
@@ -141,6 +150,8 @@ private:
 class HashModule_MD5 : public HashAlgorithm {
 public:
     HashModule_MD5();
+    HashModule_MD5( FILE* File );
+    HashModule_MD5( const unsigned char* Data, unsigned int Size );
     virtual ~HashModule_MD5();
     virtual void Reset();
     virtual bool UpdateFromFile( FILE* File );
@@ -177,6 +188,7 @@ public:
 // PRNGModule_MGF1: random bytes from the mask generation function MGF1 over a digest.
 class PRNGModule_MGF1 : public PRNGAlgorithm {
 public:
+    PRNGModule_MGF1( HashAlgorithm::Kind HashKind );
     PRNGModule_MGF1( HashAlgorithm::Kind HashKind, const unsigned char* Seed,
         unsigned int SeedSize );
     virtual ~PRNGModule_MGF1();

@@ -114,6 +114,95 @@ void AEPattern::StopPolling()
     bPolling = 0;
 }
 
+// AEPattern::CheckNPCState (0x28fd20) -- goes on at a label when a member is in a state.
+void AEPattern::CheckNPCState(INT MemberIndex, FName JumpLabel, eNPCState NPCState)
+{
+    AEAIController *Member = (AEAIController *)Members[MemberIndex];
+    if (Member && Member->EPawn && Member->EPawn->bDisableAI && Member->EPawn->IsReallyDisable())
+        return;
+    static FName s_Unconscious(L"s_Unconscious", FNAME_Intrinsic);
+    static FName s_Grabbed(L"s_Grabbed", FNAME_Intrinsic);
+    static FName s_Default(L"s_Default", FNAME_Intrinsic);
+    static FName s_Electrocuted(L"s_Electrocuted", FNAME_Intrinsic);
+    static FName s_Stunned(L"s_Stunned", FNAME_Intrinsic);
+    static FName s_Carried(L"s_Carried", FNAME_Intrinsic);
+    if (Member && Member->EPawn && !Member->bPendingDelete) {
+        switch (NPCState) {
+        case NPCState_Dead:
+            if (Member->EPawn->Health <= 0) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_Alive:
+            if (Member->EPawn->Health > 0) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_Unconscious:
+            if (Member->EPawn->IsInState(s_Unconscious) || Member->IsInState(s_Unconscious)
+                || Member->EPawn->bPreUnconscious
+                || Member->EPawn->IsInState(s_Carried) && Member->EPawn->Health > 0) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_Grabbed:
+            if (Member->EPawn->IsInState(s_Grabbed)) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_InAttack:
+            if (Member->Pattern->bInAttack) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_InSearch:
+            if (Member->Pattern->bInSearch) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_InChair:
+            if (Member->bSitting) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_InBed:
+            if (Member->bSleeping) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_Stressed:
+            if (Member->Pattern->IsStressed()) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_Moving:
+            if (Member->EPawn->Velocity != GDefaultVector) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        case NPCState_Default:
+            if (Member->EPawn->IsInState(s_Default)) {
+                if (GotoLabel(JumpLabel, 1, 1))
+                    ProcessState(0);
+            }
+            break;
+        }
+    } else if (NPCState == NPCState_Dead) {
+        if (GotoLabel(JumpLabel, 1, 1))
+            ProcessState(0);
+    }
+}
+
 // AEPattern::ResetGoals (0x2913d0)
 void AEPattern::ResetGoals(INT CharacterIndex, UBOOL bKeepReactions, FName GoalID, UBOOL bKeepLowerPriority,
                            INT MinPriority)

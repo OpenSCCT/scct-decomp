@@ -23,8 +23,6 @@ __declspec(dllimport) HMODULE __stdcall LoadLibraryA(LPCSTR name);
 __declspec(dllimport) void *__stdcall GetProcAddress(HMODULE module, LPCSTR name);
 }
 
-HRESULT D3DXCreateBuffer(unsigned long size, ID3DXBuffer **buffer);                 // 0x697933
-
 // The word of a register that an instruction reads.
 #define SOURCE_WORD(source) (0x80000000 | (((source)->RegisterType << 28) & 0x70000000) \
     | (((source)->RegisterType << 8) & 0x1800) | ((source)->Modifier & 0xf000000) \

@@ -9,12 +9,12 @@
 // guess: the queue counterpart of the library's list of owned objects. The class and
 // member names are descriptive and invented.
 template <class T>
-class TUbiOwnedQueue : public ExtAlloc::deque<T*> {
+class clPointerDeque : public ExtAlloc::deque<T*> {
 public:
     typedef _STL::deque_iterator<T*> iterator;
 
     // Deletes every queued object; the base frees the blocks.
-    virtual ~TUbiOwnedQueue()
+    virtual ~clPointerDeque()
     {
         RemoveAll();
     }
@@ -24,12 +24,21 @@ public:
         Erase( begin(), end() );
     }
 
+    // RemoveFirst: deletes the first object.
+    void RemoveFirst()
+    {
+        if ( !empty() ) {
+            delete *begin();
+            pop_front();
+        }
+    }
+
     iterator Erase( iterator First, iterator Last );
 };
 
-// TUbiOwnedQueue::Erase: deletes the objects of a range and removes the range.
+// clPointerDeque::Erase: deletes the objects of a range and removes the range.
 template <class T>
-_STL::deque_iterator<T*> TUbiOwnedQueue<T>::Erase( iterator First, iterator Last )
+_STL::deque_iterator<T*> clPointerDeque<T>::Erase( iterator First, iterator Last )
 {
     iterator Position = First;
 

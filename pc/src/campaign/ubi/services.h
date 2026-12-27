@@ -119,6 +119,15 @@ public:
     bool SetPersistentCallbacks( clPersistentCB* InCallbacks );
     bool HandlePersistentStored();
     bool HandlePersistentRead();
+    bool TickPersistentData( int Milliseconds );
+    bool AskPersistentService();
+    bool DisconnectPersistent();
+    int ReadPrivateData( const char* PlayerName, const char* Group, int First, int Second );
+    int StorePrivateData( const char* PlayerName, const char* Group, int First, int Second,
+        const char* Data, int Size );
+    int ReadPublicData( const char* PlayerName, const char* Group, int First, int Second );
+    int StorePublicData( const char* PlayerName, const char* Group, int First, int Second,
+        const char* Data, int Size );
 
     // OpenLadders: accepts any language and does nothing.
     bool OpenLadders( const char* Language );
@@ -132,11 +141,14 @@ public:
     bool HandleLadderAnswer();
     bool ReadLadderAnswer( unsigned char* Result, int* Error, int* RequestId );
     bool AskLadder( const char* Name, int In2c, int In30 );
+    bool AskLadderPlaces( int First, int Count );
     bool AskLadderPlayer( const char* PlayerName, int Count );
     bool AskLadderPlayers( const char** PlayerNames, unsigned int Count, bool bExact );
     bool AskLadderRange( int First, int Count );
     bool SetLadderGroup( const char* Group, bool InC9 );
     bool SetLadderFields( const char** FieldNames, unsigned int Count );
+    bool SetLadderConditions( const CLadderCondition** Conditions, unsigned int Count );
+    bool GetLadderProperty( unsigned int RequestId, const char* Name, char* Value );
     bool GetLadderSize( unsigned int RequestId, int* Size );
     bool GetResultCount( unsigned int RequestId, int* Count );
     bool SeekResult( unsigned int RequestId, unsigned int Index );
@@ -170,6 +182,13 @@ public:
     {
         return LadderState == InState;
     }
+
+    // The game's own functions, one by one.
+    bool SetPersistentReadyCallback( clPersistentCB::ReadyProc Callback );
+    bool SetPersistentLostCallback( clPersistentCB::LostProc Callback );
+    bool SetPersistentStoredCallback( clPersistentCB::StoredProc Callback );
+    bool SetPersistentReadCallback( clPersistentCB::ReadProc Callback );
+    bool SetLadderAnswerCallback( clLadderQueryCB::AnswerProc Callback );
 
     CConnection* Router;
     ServiceProxy* Proxy;

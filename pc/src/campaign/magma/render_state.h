@@ -44,8 +44,8 @@ enum MaskMode {
     MASK_Use
 };
 
-// Stacks of positions, colors and depth values, and what a link draws in place of a child's own text and
-// material.
+// Stacks of positions, colors and depth values, and what a link draws in place of a child's own
+// text and material.
 class RenderState {
 public:
     enum { Depth = 10 };
@@ -77,6 +77,11 @@ public:
     void SetColor(const LinearColor &color) { colors[colorCount] = color; }
 
     short GetCanvasHeight() const { return canvasHeight; }
+    void SetCanvasSize(short width, short height)
+    {
+        canvasWidth = width;
+        canvasHeight = height;
+    }
     const wchar_t *GetTextOverride() const { return textOverride; }
     void SetTextOverride(const wchar_t *text) { textOverride = text; }
     void SetMaterialOverride(Material *material) { materialOverride = material; }

@@ -95,7 +95,11 @@ public:
     bool OpenService( const char* Name, unsigned short Kind, unsigned short Group );
     bool OpenServer( unsigned short Server );
     bool FailServer( unsigned short Id, int Error );
+    void OnServerResult( unsigned short Server, unsigned short Result, int Error );
     bool FailService( const char* Name, unsigned short Kind, unsigned short Group );
+    bool RemoveService( unsigned short Server, const char* Name, unsigned short Kind,
+        unsigned short Group, bool bNotify );
+    bool FailRequests( const char* Name, unsigned short Kind, unsigned short Group, int Error );
     void ClearOutgoing();
     void ClearIncoming();
     void Queue( int Flags, unsigned short Server, unsigned short Type, const clDataList& Data );
@@ -105,6 +109,9 @@ public:
     void CloseService( const char* Name, unsigned short Kind, unsigned short Group );
     void Close( unsigned short Server );
     void CloseAll();
+    bool HasServer( unsigned short Server );
+    int Request( unsigned short Server, unsigned short Type, clDataList* Data );
+    bool RequestFromAll( unsigned short Type, clDataList* Data );
     void Clear();
 
     // Send and Receive for a service whose two numbers are zero.

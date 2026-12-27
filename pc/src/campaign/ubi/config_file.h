@@ -3,6 +3,8 @@
 #ifndef CAMPAIGN_UBI_CONFIG_FILE_H
 #define CAMPAIGN_UBI_CONFIG_FILE_H
 
+#include <stdio.h>
+
 #include "config_stl.h"
 #include "empty_text.h"
 #include "pointer_map.h"
@@ -20,7 +22,9 @@ public:
         Index = InIndex;
     }
 
-    ~clElement();
+    ~clElement()
+    {
+    }
 
     clDataText Value;
     int Index;
@@ -31,9 +35,18 @@ class clSection : public clPointerMap<clDataText, clElement*> {
 public:
     clSection( const char* InName, int InIndex );
 
+    virtual ~clSection()
+    {
+    }
+
     bool GetText( const char* Key, const char* Default, char* Text, int Size );
+    const char* GetText( const char* Key, const char* Default );
     int GetNumber( const char* Key, int Default );
     void Set( const char* Key, const char* Value );
+    void Set( const char* Key, int Value );
+    void Remove( const char* Key );
+    bool Contains( const char* Key );
+    void Write( FILE* File );
 
     int Index;
     int Count;
@@ -43,13 +56,27 @@ public:
 // clConfigFile: the sections of a file, read from its text.
 class clConfigFile : public clPointerMap<clDataText, clSection*> {
 public:
+    clConfigFile();
     clConfigFile( const char** Text );
+    clConfigFile( const char* FileName );
+
+    virtual ~clConfigFile()
+    {
+    }
 
     bool GetText( const char* Section, const char* Key, const char* Default, char* Text, int Size );
+    const char* GetText( const char* Section, const char* Key, const char* Default );
     int GetNumber( const char* Section, const char* Key, int Default );
+    void Set( const char* Section, const char* Key, int Value );
+    void Remove( const char* Section );
+    void Remove( const char* Section, const char* Key );
+    bool Contains( const char* Section );
+    bool Contains( const char* Section, const char* Key );
+    void Write( const char* FileName );
 
 private:
     char* ReadLine( char** Line, const char* Text );
+    char* ReadLine( char** Line, FILE* File );
     bool ParseSection( const char* Line, char* Name );
     bool ParseEntry( const char* Line, char* Key, char* Value );
     void Set( const char* Section, const char* Key, const char* Value );

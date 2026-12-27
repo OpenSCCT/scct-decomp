@@ -19,6 +19,8 @@ struct PageStackEntry {
 // The open pages, last one on top. A top-level page hides the ones under it.
 class PageStack {
 public:
+    DECLARE_MAGMA_ALLOCATION
+
     PageStack(bool inPlayOnShow, bool inActive);
 
     Page *FindPage(bool top, char maxPriority) const;
@@ -43,20 +45,7 @@ public:
     Point mousePosition;
 };
 
-// The list of loaded packages and the page stack. Vtable at VA 0x1113a96c.
-class Manager {
-public:
-    Manager();
-    virtual ~Manager();
-    virtual Package *LoadPackage(const char *directory, const char *name);
-    virtual void UnloadPackage(Package *&package);
-    virtual void OnPageShown(int, int) {}
-    virtual int OnPageHidden(int) { return 0; }
-
-    PackageList packages;
-    PageStack pages;
-};
-
+class Manager;
 extern Manager *menuSystem;
 
 // Focuses the page's default widget, or the first enabled one.

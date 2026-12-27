@@ -67,6 +67,8 @@ public:
     virtual void OnMessage( unsigned short ProxyId, unsigned short MessageType, unsigned int RequestId,
         clDataList* Values );
 
+    void SetServer( const char* InAddress, unsigned short InPort, DiagnosticLog* InLog,
+        clProxyHandler* InHandler );
     unsigned int Request( unsigned short MessageType, clDataList* Values );
     bool Login( const char* User, const char* Password );
     bool Tick( unsigned int Limit );
@@ -96,6 +98,9 @@ private:
         const char* Text );
     void WriteMessageLog( int Level, const char* Module, const char* DefaultModule,
         const char* Source, clGSMessage* Message );
+    void WriteMessageLog( int Level, const char* Module, const char* DefaultModule,
+        const char* Source, unsigned char Message, unsigned char Sender, unsigned char Receiver,
+        clDataList* Data );
 
     clDataText Address;
     unsigned short Port;

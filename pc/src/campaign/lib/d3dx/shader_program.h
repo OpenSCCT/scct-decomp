@@ -72,7 +72,13 @@ enum ValueFlags {
     VALUE_NOT_NEGATIVE = 0x04,
     VALUE_NOT_POSITIVE = 0x08,
     VALUE_UP_TO_ONE = 0x10,
-    VALUE_LITERAL = 0x20
+    VALUE_LITERAL = 0x20,
+    VALUE_KEPT = 0x40,              // the simpler instructions that stand for one keep this bit
+    VALUE_COMPUTED = 0x80,          // Number holds what the instruction gives
+    VALUE_HALF = 0x02000000,        // the type is half or an integer of 8 bits
+    VALUE_SINGLE = 0x04000000,
+    VALUE_DOUBLE = 0x08000000,
+    VALUE_TRUTH = VALUE_HALF | VALUE_UP_TO_ONE | VALUE_NOT_NEGATIVE | VALUE_WHOLE | VALUE_ZERO_OR_ONE
 };
 
 // What a variable is for. The letters are the names that the compiler gives its own variables.
@@ -196,6 +202,7 @@ class CCodeTables {
 public:
     CCodeTables();                                                                  // 0x6b5411
     virtual ~CCodeTables();                                                         // 0x6b5998
+    unsigned int GetValueCount();                                                   // 0x6b548f
     int AddVariable(CCodeVariable *variable);                                       // 0x6b5497
     int AddValue(CCodeValue *value);                                                // 0x6b554f
     int AddInstruction(CCodeInstruction *instruction);                              // 0x6b56b5

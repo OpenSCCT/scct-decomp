@@ -17,6 +17,7 @@
 #define INPUT_EXCLUSIVE 1
 #define INPUT_NONEXCLUSIVE 2
 #define INPUT_FOREGROUND 4
+#define INPUT_NO_WINDOWS_KEY 0x10
 
 // Properties of a device are named by small numbers in the place of an identifier.
 #define INPUT_PROPERTY(Number) (*(const GUID *)(Number))
@@ -132,8 +133,10 @@ extern "C" {
 HRESULT __stdcall DirectInput8Create(HINSTANCE Instance, DWORD Version, const GUID &Id, FInputInterface **Result,
                                      IUnknown *Outer);
 extern const GUID IID_IDirectInput8W;           // 0x1115c660
-extern const GUID GUID_SysMouse;
-extern const FInputDataFormat c_dfDIMouse2;
+extern const GUID GUID_SysMouse;                // 0x1115c510
+extern const GUID GUID_SysKeyboard;             // 0x1115c500
+extern const FInputDataFormat c_dfDIMouse2;     // 0x1116fa5c
+extern const FInputDataFormat c_dfDIKeyboard;   // 0x1116f854
 extern const FInputDataFormat c_dfDIJoystick2;  // 0x1116fc64
 }
 

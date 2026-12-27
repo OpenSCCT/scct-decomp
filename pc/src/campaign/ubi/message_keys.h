@@ -47,6 +47,7 @@ public:
     bool MakeKey( unsigned int Size );
     unsigned char GenerateKeys();
     void FeedRandom();
+    void PrintKey( const UbiSessionKey* InKey );
 
     // SelectCipher: the cipher a caller asks for, or the one that goes with the mode.
     CryptoAlgorithm* SelectCipher( int Choice )

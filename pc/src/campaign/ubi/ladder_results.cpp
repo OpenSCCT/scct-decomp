@@ -48,9 +48,9 @@ int CLadderResults::CLadderEntry::GetText( const clDataText& Name, clDataText& V
 }
 
 // CLadderResults::CLadderResults
-CLadderResults::CLadderResults( int In8, int InC )
+CLadderResults::CLadderResults( int In8, int InId )
     : unk_8( In8 )
-    , unk_c( InC )
+    , Id( InId )
 {
     Current = Entries.end();
 }
@@ -85,6 +85,12 @@ int CLadderResults::AddEntry( const ExtAlloc::vector<clDataText>& Values )
     Entries.push_back( Entry );
     Current = Entries.end();
     return Done;
+}
+
+// CLadderResults::GetId
+int CLadderResults::GetId() const
+{
+    return Id;
 }
 
 // CLadderResults::Count: the number of entries.
@@ -216,4 +222,16 @@ clDataList* clMatchResults::Store( clDataList* Output )
         Output->Add( Row );
     }
     return Output;
+}
+
+// CLadderResults::GetProperty: a property of the whole ladder, by its name.
+int CLadderResults::GetProperty( const clDataText& Name, clDataText& Value )
+{
+    ExtAlloc::map<clDataText, clDataText>::iterator Found = Properties.find( Name );
+
+    if ( Properties.end() == Found ) {
+        return NoSuchName;
+    }
+    Value = ( *Found ).second;
+    return Done;
 }

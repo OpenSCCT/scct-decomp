@@ -58,6 +58,15 @@ namespace _STL {
             _M_finish = uninitialized_fill_n( _M_start, Count, Value );
         }
 
+        vector( const vector<T, A>& Other )
+            : _Vector_base<T, A>( Other.size(), Other.get_allocator() )
+        {
+            typedef typename __type_traits<T>::is_POD_type _Trivial_copy;
+
+            _M_finish = __uninitialized_copy(
+                Other._M_start, Other._M_finish, _M_start, _Trivial_copy() );
+        }
+
         // The body is in lib/stlport/vector_members.h.
         ~vector();
 
@@ -317,22 +326,24 @@ namespace _STL {
     template <class T, class A>
     vector<T, A>& vector<T, A>::operator=( const vector<T, A>& Other )
     {
+        typedef typename __type_traits<T>::is_POD_type _Trivial_copy;
+
         if ( &Other != this ) {
             const size_t Count = Other.size();
 
             if ( Count > capacity() ) {
-                T* Copied = _M_allocate_and_copy( Count, Other.begin(), Other.end() );
+                T* Copied = _M_allocate_and_copy( Count, (T*)Other._M_start, (T*)Other._M_finish );
 
                 _M_clear();
                 _M_start = Copied;
                 _M_end_of_storage._M_data = _M_start + Count;
             } else if ( size() >= Count ) {
-                T* Copied = __copy_ptrs( Other.begin(), Other.end(), begin(), __true_type() );
+                T* Copied = __copy_ptrs( (T*)Other._M_start, (T*)Other._M_finish, begin(), _Trivial_copy() );
 
                 _Destroy( Copied, _M_finish );
             } else {
-                __copy_ptrs( Other.begin(), Other.begin() + size(), _M_start, __true_type() );
-                uninitialized_copy( Other.begin() + size(), Other.end(), _M_finish );
+                __copy_ptrs( (T*)Other._M_start, (T*)Other._M_start + size(), _M_start, _Trivial_copy() );
+                __uninitialized_copy( (T*)Other._M_start + size(), (T*)Other._M_finish, _M_finish, _Trivial_copy() );
             }
             _M_finish = _M_start + Count;
         }

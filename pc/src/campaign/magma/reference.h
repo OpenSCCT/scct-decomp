@@ -54,6 +54,8 @@ public:
 
     T *operator->() const { return object; }
     T &operator*() const { return *object; }
+    bool IsValid() const { return object != 0; }
+    bool operator==(const T *other) const { return object == other; }
 
     T *object;
 

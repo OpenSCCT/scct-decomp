@@ -122,17 +122,38 @@ bool clTCPProtocol::Close()
     return true;
 }
 
-// clTCPProtocol::GetAddress: the local address and port of the connection.
-bool clTCPProtocol::GetAddress( unsigned int* Address, unsigned short* Port )
+// clTCPProtocol::GetLocalAddress: the address and port at this end, as a text.
+bool clTCPProtocol::GetLocalAddress( char* Address, unsigned short* Port )
 {
     Socket.GetLocalAddress( Address, Port );
+    return true;
+}
+
+// clTCPProtocol::GetLocalAddress
+bool clTCPProtocol::GetLocalAddress( unsigned int* Address, unsigned short* Port )
+{
+    Socket.GetLocalAddress( Address, Port );
+    return true;
+}
+
+// clTCPProtocol::GetPeerAddress: the address and port at the other end, as a text.
+bool clTCPProtocol::GetPeerAddress( char* Address, unsigned short* Port )
+{
+    Socket.GetPeerAddress( Address, Port );
+    return true;
+}
+
+// clTCPProtocol::GetPeerAddress
+bool clTCPProtocol::GetPeerAddress( unsigned int* Address, unsigned short* Port )
+{
+    Socket.GetPeerAddress( Address, Port );
     return true;
 }
 
 // clTCPProtocol::Connect
 bool clTCPProtocol::Connect( unsigned int Address, unsigned short Port )
 {
-    bool bOpen = Socket.CreateStream() && Socket.Bind( 0, 0 ) && Socket.SetNonBlocking( true )
+    bool bOpen = Socket.CreateStream() && Socket.Bind( INADDR_ANY, 0 ) && Socket.SetNonBlocking( true )
         && Socket.Connect( Address, Port ) && Socket.SetNoDelay( true );
 
     if ( !bOpen ) {
@@ -145,6 +166,52 @@ bool clTCPProtocol::Connect( unsigned int Address, unsigned short Port )
         const unsigned char* Bytes = (const unsigned char*)&HostAddress;
 
         _snprintf( AddressText, 16, "%d.%d.%d.%d", Bytes[3], Bytes[2], Bytes[1], Bytes[0] );
+        return false;
+    }
+    Error = 0;
+    LastSendTime = time( 0 );
+    LastReceiveTime = time( 0 );
+    bConnected = true;
+    return true;
+}
+
+// clTCPProtocol::SendNow: sends without waiting for what is queued.
+int clTCPProtocol::SendNow( const char* Data, int Size )
+{
+    int Count = Socket.Send( Data, Size );
+
+    if ( Socket.GetError() != 0 ) {
+        Error = Socket.GetError();
+    }
+    return Count;
+}
+
+// clTCPProtocol::ReceiveNow: takes in bytes without queuing them.
+int clTCPProtocol::ReceiveNow( char* Data, int Size )
+{
+    int Count = Socket.Receive( Data, Size );
+
+    if ( Socket.GetError() != 0 ) {
+        Error = Socket.GetError();
+    }
+    return Count;
+}
+
+// clTCPProtocol::PrintState
+void clTCPProtocol::PrintState()
+{
+    printf( "Connection=%d\n", bConnected );
+}
+
+// clTCPProtocol::Connect
+bool clTCPProtocol::Connect( const char* Host, unsigned short Port )
+{
+    bool bOpen = Socket.CreateStream() && Socket.Bind( INADDR_ANY, 0 ) && Socket.SetNonBlocking( true )
+        && Socket.Connect( Host, Port ) && Socket.SetNoDelay( true );
+
+    if ( !bOpen ) {
+        Error = Socket.GetError();
+        Close();
         return false;
     }
     Error = 0;

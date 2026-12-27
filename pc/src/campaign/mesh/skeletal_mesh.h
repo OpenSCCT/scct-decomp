@@ -172,7 +172,9 @@ public:
     virtual void VirtualSlot38();
     virtual void VirtualSlot39();
     virtual void VirtualSlot40();
-    virtual void VirtualSlot41();
+    // 41: AActor::PlayAnim hands its own parameters on.
+    virtual UBOOL PlayAnim(INT Channel, FName Sequence, FLOAT Rate, FLOAT TweenTime, UBOOL bLoop, UBOOL bBackward,
+                           UBOOL bContinueAtFrame, UBOOL bForceMatchFrame, UBOOL bSkipTweenTarget);
     virtual void VirtualSlot42();
     virtual void *GetAnimIndexed(INT Index);                                                // 43
     // The names of 44, 47, 50 and 51 are invented after what their callers do with the results.

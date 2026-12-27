@@ -1,4 +1,5 @@
 // byte_queue.cpp -- the ubi.com library's queue of bytes, kept in blocks of 2 KB
+#include <stdio.h>
 #include "fifo.h"
 
 extern "C" void* __cdecl memcpy( void* Target, const void* Source, size_t Size );
@@ -102,4 +103,48 @@ bool clFifo::Peek( int Size, char* Target ) const
         Left -= Count;
     }
     return Left == 0;
+}
+
+// clFifo::Save: writes the bytes to a file and leaves them in the queue.
+bool clFifo::Save( const char* FileName )
+{
+    char Buffer[clMemoryElement::Capacity];
+    FILE* File = fopen( FileName, "wb" );
+
+    if ( File ) {
+        for ( iterator Position = begin(); Position != end(); ++Position ) {
+            clMemoryElement* Block = *Position;
+            int Count = Block->WritePosition - Block->ReadPosition;
+
+            if ( Count > clMemoryElement::Capacity ) {
+                Count = clMemoryElement::Capacity;
+            }
+            memcpy( Buffer, Block->Data + Block->ReadPosition, Count );
+            fwrite( Buffer, Count, 1, File );
+        }
+        fclose( File );
+        return true;
+    }
+    return false;
+}
+
+// clFifo::Load: adds the bytes of a file.
+bool clFifo::Load( const char* FileName )
+{
+    char Buffer[clMemoryElement::Capacity];
+    FILE* File = fopen( FileName, "rb" );
+
+    if ( File ) {
+        while ( true ) {
+            int Count = fread( Buffer, sizeof( Buffer ), 1, File );
+
+            if ( Count != 0 ) {
+                Write( Buffer, Count );
+            } else {
+                fclose( File );
+                return true;
+            }
+        }
+    }
+    return false;
 }

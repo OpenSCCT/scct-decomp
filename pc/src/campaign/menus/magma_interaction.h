@@ -5,9 +5,6 @@
 #define CAMPAIGN_MENUS_MAGMA_INTERACTION_H
 
 #include "../core/containers.h"
-#ifndef __PLACEMENT_NEW_INLINE
-#define __PLACEMENT_NEW_INLINE
-#endif
 #include "../engine/engine.h"
 #include "../engine/viewport.h"
 #include "../input/interactions.h"

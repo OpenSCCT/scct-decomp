@@ -6,8 +6,6 @@
 #define CAMPAIGN_MENUS_LISTENERS_H
 
 #include "../core/containers.h"
-// containers.h has the placement operator new already.
-#define __PLACEMENT_NEW_INLINE
 #include "../magma/handlers.h"
 
 class CPageListener;

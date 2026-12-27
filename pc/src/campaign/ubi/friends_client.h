@@ -34,6 +34,13 @@ public:
     int SendIgnoreList();
     bool SendPeerPlayer( const char* Name, const void* Info, int InfoSize );
     bool SendDisconnectFriends();
+    bool SendFriendList();
+    bool SendPagePlayer( const char* Name, const char* Text );
+    bool SendStatusChange( int First, int Second );
+    bool SendChangeFriend( const char* Name, const char* Text, int Number );
+    bool SendRequest98( const char* Name );
+    bool SendSearchPlayer( const char* Name, const char* First, const char* Second,
+        const char* Third, const char* Fourth, int SearchKind, const char* Language );
 
     // ReadReply<number>: reads the reply to a request, ReadMessage<number> a message that comes
     // on its own.
@@ -74,6 +81,24 @@ public:
     bool OnPager();
     bool OnChangeFriend();
     bool OnMessage98();
+
+    // The game's own functions, one by one.
+    bool SetLoginFriendsCallback( clFriendsCB::LoginFriendsProc Callback );
+    bool SetAddFriendCallback( clFriendsCB::AddFriendProc Callback );
+    bool SetDelFriendCallback( clFriendsCB::DelFriendProc Callback );
+    bool SetPagerCallback( clFriendsCB::PagerProc Callback );
+    bool SetPagePlayerCallback( clFriendsCB::PagePlayerProc Callback );
+    bool SetPeerMsgCallback( clFriendsCB::PeerMsgProc Callback );
+    bool SetPeerPlayerCallback( clFriendsCB::PeerPlayerProc Callback );
+    bool SetChangeFriendCallback( clFriendsCB::ChangeFriendProc Callback );
+    bool SetStatusChangeCallback( clFriendsCB::StatusChangeProc Callback );
+    bool SetUpdateFriendCallback( clFriendsCB::UpdateFriendProc Callback );
+    bool SetSearchPlayerCallback( clFriendsCB::SearchPlayerProc Callback );
+    bool SetMessage98Callback( clFriendsCB::Message98Proc Callback );
+    void SetAddIgnoreFriendCallback( clFriendsCB::AddIgnoreFriendProc Callback );
+    void SetDelIgnoreFriendCallback( clFriendsCB::DelIgnoreFriendProc Callback );
+    void SetIgnoreListCallback( clFriendsCB::IgnoreListProc Callback );
+    void SetIgnoreFriendCallback( clFriendsCB::IgnoreFriendProc Callback );
 
 private:
     // TakeMessage: replaces the held message by the next one of a type.

@@ -175,6 +175,8 @@ public:
     void execSetEnemy(FFrame &Stack, void *const Result);
     void execGetFinalApproachNPC(FFrame &Stack, void *const Result);
     void execGetNPCLastKnownLoc(FFrame &Stack, void *const Result);
+    // 0x2d8970
+    FLOAT GetNPCLastKnownTimeUpdate(APawn *EnemyPawn);
     void execGetNPCLastKnownTimeUpdate(FFrame &Stack, void *const Result);
     void execGetNPCLastZone(FFrame &Stack, void *const Result);
     void execDoSomethingIfAnotherNPCIsOnTheSameEvent(FFrame &Stack, void *const Result);
@@ -187,9 +189,11 @@ public:
     // 0x2d8890
     FVector GetNPCLastKnownLoc(APawn *Enemy);
     // 0x2dd080
-    void GetGroupMembers(AEPawn *EPawn, TArray<AEAIPawn *> &Members, UBOOL a, UBOOL b);
+    void GetGroupMembers(AEPawn *EPawn, TArray<AEPawn *> &Members, UBOOL a, UBOOL b);
     // 0x2dd1b0
     void GetTeamMembers(AEPawn *EPawn, TArray<AEAIPawn *> &Members);
+    // 0x2dd540; the name is invented
+    void RemoveCoverUser(AEPattern *Pattern, AActor *CoverActor);
     // 0x2dd590
     void AIEventCallBack(AEAIController *Instigator, const FEAIEvent &Event);
     // 0x2ddaf0
@@ -202,10 +206,67 @@ public:
     UBOOL AmIBestNPCToAdvance(AEAIController *AI);
     // 0x2de380
     UBOOL IsTeamInAttackMode(AEAIController *AI);
+    // 0x2de4d0; the name is invented
+    UBOOL IsMyTurn(AEAIController *AI, TArray<FsAICtrlAndGTicks> &List, UBOOL bUpdate);
+    // 0x2de590; the name is invented
+    UBOOL IsMyTurnOrAdd(AEAIController *AI, TArray<FsAICtrlAndGTicks> &List, UBOOL bAdd);
     // 0x2de950
     UBOOL FindPartner(AEAIController *AI, FEAIEvent Event, INT *Role);
     // 0x2df590
     void AddToGroupAcknowledgeLists(AEPawn *EPawn, AActor *ChangedActor);
+    // 0x2d9440; the name is invented
+    UBOOL KnowsNoInertNPC(AEAIController *AI);
+    // 0x2d9f10; the name is invented
+    UBOOL IsBroadCastEvent(INT EventType);
+    // 0x2d9f50; the name is invented
+    AEPawn *FindFinalApproachNPC(AEPawn *Enemy);
+    // 0x2de6d0; the name is invented
+    void ChooseFinalApproachNPCs();
+    // 0x2dee40
+    void DoSomethingIfAnotherNPCIsOnTheSameEvent(AEAIController *AI);
+    // 0x2d9490; the name is invented
+    void NoteGoalEnd(AEAIController *AI, INT Status);
+    // 0x2d89c0; the name is invented
+    void SetNPCLastKnown(AEPawn *Enemy, FVector Place, FLOAT Time, AEAIZone *Zone);
+    INT FindEnemySlot(AEPawn *EnemyPawn)  // put in line; the name is invented
+    {
+        for (INT i = 0; i < 2; i++) {
+            if (Enemies[i].EnemyPawn == EnemyPawn)
+                return i;
+        }
+        return 0;
+    }
+    // 0x2d9340; the name is invented
+    INT FindZone(UENavMesh *Nav, FVector Place);
+    // 0x2d9830; the name is invented
+    void SetZoneNormals(FCoverZone &Zone, UENavMesh *Nav, UBOOL bUseNormals);
+    // 0x2d9ba0; the name is invented
+    void FindNextVertex(UENavMesh *Nav, INT Vertex, UBOOL bUnused, const TArray<INT> &Edges, const INT &Previous,
+        INT &Next, UBOOL &bEnd, INT &Kind, const TArray<INT> &Borders);
+    // 0x2db7b0; the name is invented
+    void GetVisibleTriangles(UENavMesh *Nav, FName SubNavMesh, AEPawn *Enemy, FVector Place, FLOAT Radius,
+        INT Unused, TArray<INT> &Triangles);
+    // 0x2db900; the name is invented
+    void GetUsedCover(TArray<INT> &Indexes);
+    // 0x2e03b0; the name is invented
+    void FindCover(INT SetIndex, FCoverInfo &Info, const TArray<INT> &Borders);
+    // 0x2e33b0; the name is invented
+    void ProcessCoverInfos();
+    // 0x2d9e40; the name is invented
+    UBOOL FindInfoSet(AEAIController *AI, UENavMesh *Nav, AActor *CoverActor, UBOOL bSoldiers, FInfoSet *&Set);
+    // 0x2db960; the name is invented
+    void GetOtherLocations(AEAIController *AI, TArray<FVector> &Locations);
+    // 0x2db9f0; the name is invented
+    void GetDestinations(AEAIController *AI, TArray<FVector> &Locations);
+    // 0x2e26a0; the name is invented
+    UBOOL IsMyTurnForPath(AEAIController *AI, INT Kind);
+    // 0x2e30f0; the name is invented
+    void AddCoverUser(AEPattern *Pattern, UENavMesh *Nav, FName SubNavMesh, AActor *CoverActor, FLOAT Radius,
+        FLOAT FOV, UBOOL bOnlyCoverZones, UBOOL bSoldiers);
+    // 0x2dba90; the name is invented
+    void GetCoverLocations(AEAIController *AI, TArray<FVector> &Locations);
+    // 0x2dd810; the name is invented
+    void ShareEnemy(AEPawn *Enemy, AEAIController *AI, UBOOL a, UBOOL b, UBOOL c);
     // 0x2e0150
     void MergeAttackingGroups(AEPawn *EPawn);
 

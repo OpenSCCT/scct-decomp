@@ -1,7 +1,8 @@
 // block_pool.h -- blocks of memory that a package reserves for its objects
 //
-// The reader of a package knows from the file how many objects of each class follow. It reserves one block for
-// all of them, and new takes the objects from it one after the other. The names are invented.
+// The reader of a package knows from the file how many objects of each class follow. It reserves
+// one block for all of them, and new takes the objects from it one after the other. The names are
+// invented.
 #ifndef CAMPAIGN_MAGMA_BLOCK_POOL_H
 #define CAMPAIGN_MAGMA_BLOCK_POOL_H
 
@@ -10,7 +11,8 @@
 
 namespace magma {
 
-// The blocks of one class. An object goes back to the last block, which is freed with its last object.
+// The blocks of one class. An object goes back to the last block, which is freed with its last
+// object.
 template <class T>
 class BlockPool {
 public:
@@ -21,11 +23,12 @@ public:
 
     BlockPool() : enabled(false) {}
 
-    void Reserve(unsigned int count)
+    void SetEnabled(bool value) { enabled = value; }
+    void Reserve(unsigned int count, const wchar_t *tag)
     {
         if (count > 0) {
             Block block;
-            block.first = (char *)Malloc(count * sizeof(T), 0);
+            block.first = (char *)Malloc(count * sizeof(T), tag);
             block.next = block.first;
             block.count = 0;
             block.capacity = count;

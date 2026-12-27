@@ -173,7 +173,8 @@ hkImportStream& hkImportStream::operator>>(hkQuaternion& value)
     hkReal angle;
     hkVector4 axis;
     *this >> angle >> axis.x >> axis.y >> axis.z;
-    if (fabs(angle) < 1e-5f || (hkReal)sqrt(axis.x * axis.x + axis.z * axis.z + axis.y * axis.y) < 0.01f) {
+    if (fabs(angle) < 1e-5f || (hkReal)sqrt(axis.x * axis.x + axis.z * axis.z
+        + axis.y * axis.y) < 0.01f) {
         angle = 0.0f;
         axis.set(1.0f, 0.0f, 0.0f);
     }
@@ -219,7 +220,8 @@ void hkImportStream::expect(const hkImportToken& token)
     if (found != token) {
         char message[500];
         if (token.getText() && found.getText()) {
-            hkString::sprintf(message, "UNEXPECTED TOKEN. Token \"%s\" was expected, but \"%s\" was found",
+            hkString::sprintf(message, "UNEXPECTED TOKEN. Token \"%s\" was expected, "
+                                       "but \"%s\" was found",
                 token.getText(), found.getText());
         } else {
             hkString::sprintf(message, "UNEXPECTED TOKEN");
@@ -248,7 +250,8 @@ hkImportStream& hkImportStream::operator>>(hkBool& value)
     return *this;
 }
 
-// Reads on until a marker is behind the reading position. Returns how much was passed over, or -1 at the end.
+// Reads on until a marker is behind the reading position. Returns how much was passed over, or -1
+// at the end.
 int hkImportStream::skipPast(const hkImportToken& token)
 {
     int count = 0;
@@ -291,8 +294,8 @@ int hkImportStream::skipPast(const hkImportToken& token)
     return -1;
 }
 
-// Reads on until a word that is not a marker is behind the reading position. Returns how much was passed over, or
-// -1 at the end.
+// Reads on until a word that is not a marker is behind the reading position. Returns how much was
+// passed over, or -1 at the end.
 int hkImportStream::skipPastPlain(const hkImportToken& token)
 {
     int count = 0;

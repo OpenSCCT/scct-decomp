@@ -30,6 +30,16 @@ clProxyConnection::~clProxyConnection()
 {
 }
 
+// clProxyConnection::SetServer: the server to log in to, with who hears about it.
+void clProxyConnection::SetServer( const char* InAddress, unsigned short InPort,
+    DiagnosticLog* InLog, clProxyHandler* InHandler )
+{
+    Address = InAddress;
+    Port = InPort;
+    Log = InLog;
+    Handler = InHandler;
+}
+
 // clProxyConnection::Request: keeps a request to be sent; gives the number of the answer.
 unsigned int clProxyConnection::Request( unsigned short MessageType, clDataList* Values )
 {
@@ -116,7 +126,7 @@ bool clProxyConnection::Tick( unsigned int Limit )
     while ( Message != 0 ) {
         WriteMessageLog( 5, GUbiEmptyText, "PROXY", "RCV", Message );
 
-        int RequestId = 0;
+        unsigned int RequestId = 0;
         unsigned short MessageType = 0;
         clDataList* Data = Message->Data;
         clDataList* Values = 0;
@@ -252,6 +262,16 @@ void clProxyConnection::WriteMessageLog( int Level, const char* Module,
 {
     if ( Log != 0 ) {
         Log->WriteMessage( Level, Module, DefaultModule, Source, Message );
+    }
+}
+
+// clProxyConnection::WriteMessageLog: the same for a message in parts.
+void clProxyConnection::WriteMessageLog( int Level, const char* Module,
+    const char* DefaultModule, const char* Source, unsigned char Message, unsigned char Sender,
+    unsigned char Receiver, clDataList* Data )
+{
+    if ( Log != 0 ) {
+        Log->WriteMessage( Level, Module, DefaultModule, Source, Message, Sender, Receiver, Data );
     }
 }
 

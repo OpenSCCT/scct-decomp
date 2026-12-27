@@ -2,70 +2,10 @@
 
 #include "services.h"
 #include "pointer_map_range.h"
+#include "ladder_results.h"
 
 template class clPointerMap<unsigned int, CLadderResults*>;
 template class clPointerMap<unsigned int, clDataList*>;
-
-// The values of a request.
-inline int GetKind( const CLadderRequest* Request )
-{
-    return Request->Kind;
-}
-
-inline unsigned int GetFlags( const CLadderRequest* Request )
-{
-    return Request->Flags;
-}
-
-inline unsigned int GetCount( const CLadderRequest* Request )
-{
-    return Request->Count;
-}
-
-inline unsigned int GetFirst( const CLadderRequest* Request )
-{
-    return Request->First;
-}
-
-inline char** GetPlayers( const CLadderRequest* Request )
-{
-    return Request->Players;
-}
-
-inline char** GetTexts( const CLadderRequest* Request )
-{
-    return Request->Texts;
-}
-
-inline unsigned int GetTextCount( const CLadderRequest* Request )
-{
-    return Request->TextCount;
-}
-
-inline char** GetFields( const CLadderRequest* Request )
-{
-    return Request->Fields;
-}
-
-inline unsigned int GetFieldCount( const CLadderRequest* Request )
-{
-    return Request->FieldCount;
-}
-
-inline unsigned int GetUnk2c( const CLadderRequest* Request )
-{
-    return Request->unk_2c;
-}
-
-inline unsigned int GetUnk30( const CLadderRequest* Request )
-{
-    return Request->unk_30;
-}
-
-inline bool GetUnkC9( const CLadderRequest* Request )
-{
-    return Request->unk_c9;
-}
 
 // ServiceClient::AskLadderService: asks the router for the ladder service unless it is already connected.
 bool ServiceClient::AskLadderService()
@@ -141,6 +81,12 @@ void ServiceClient::OnLadderServiceLost()
     }
 }
 
+// ServiceClient::OpenLadders
+bool ServiceClient::OpenLadders( const char* Language )
+{
+    return true;
+}
+
 // ServiceClient::CloseLadders: forgets the request, what waits and the results, and leaves the
 // service.
 bool ServiceClient::CloseLadders()
@@ -153,101 +99,6 @@ bool ServiceClient::CloseLadders()
     Results.RemoveAll();
     DisconnectLadders();
     return true;
-}
-
-// ServiceClient::SendLadderRequest: sends the request, or keeps it until the service is there; the number
-// of the request, 0 when it cannot be kept.
-int ServiceClient::SendLadderRequest()
-{
-    ++LastRequestId;
-    LastSendTime = time( 0 );
-
-    clDataList Message;
-    clDataList Query;
-    clDataList Range;
-    clDataList Filters;
-    clDataList Fields;
-    clDataList Group;
-    clDataList Texts;
-    char Name[CLadderRequest::NameSize + 1];
-    char GroupName[CLadderRequest::TextSize + 1];
-    unsigned int i;
-
-    Request->GetName( Name );
-    if ( GetFlags( Request ) & CLadderRequest::HasFields ) {
-        char** FieldNames = GetFields( Request );
-
-        for ( i = 0; i < GetFieldCount( Request ); i++ ) {
-            Fields.Add( FieldNames[i] );
-        }
-    }
-    if ( GetFlags( Request ) & CLadderRequest::HasGroup ) {
-        Request->GetGroup( GroupName );
-        Group.Add( GroupName );
-        Group.Add( GetUnkC9( Request ) );
-    }
-    if ( GetFlags( Request ) & CLadderRequest::HasTexts ) {
-        char** Blocks = GetTexts( Request );
-
-        for ( i = 0; i < GetTextCount( Request ); i++ ) {
-            Texts.Add( Blocks[i], 0x8c );
-        }
-    }
-    Filters.Add( Fields );
-    Filters.Add( Group );
-    Filters.Add( Texts );
-    Query.Add( GetKind( Request ) );
-    switch ( GetKind( Request ) ) {
-    case 0:
-        Range.Add( GetFirst( Request ) );
-        Range.Add( GetCount( Request ) );
-        break;
-    case CLadderRequest::AroundPlayer:
-        Range.Add( GetPlayers( Request )[0] );
-        Range.Add( GetCount( Request ) );
-        break;
-    case CLadderRequest::OfPlayers:
-    case CLadderRequest::OfExactPlayers: {
-        char** Players = GetPlayers( Request );
-
-        for ( i = 0; i < GetCount( Request ); i++ ) {
-            Range.Add( Players[i] );
-        }
-        break;
-    }
-    case 3:
-        Range.Add( GetFirst( Request ) );
-        Range.Add( GetCount( Request ) );
-        break;
-    }
-    Query.Add( Range );
-    Message.Add( LastRequestId );
-    Message.Add( Name );
-    Message.Add( GetUnk2c( Request ) );
-    Message.Add( GetUnk30( Request ) );
-    Message.Add( Query );
-    Message.Add( Filters );
-
-    clDataList* Data = new clDataList;
-
-    Data->Add( 1 );
-    Data->Add( Message );
-    if ( !IsLadderState( StateReady ) ) {
-        if ( IsLadderState( StateStart ) ) {
-            LadderState = StateAsked;
-            AskLadderService();
-        }
-        if ( !Waiting.insert( _STL::pair<const unsigned int, clDataList*>( LastRequestId,
-                Data ) ) .second ) {
-            return 0;
-        }
-    } else {
-        unsigned int Id = Proxy->Send( "ladderquery", MessageLadderAnswer, Data );
-
-        Sent.insert( _STL::pair<const unsigned int, unsigned int>( Id, LastRequestId ) );
-        delete Data;
-    }
-    return LastRequestId;
 }
 
 // ServiceClient::HandleLadderAnswer: takes an answer and passes it to the callbacks.
@@ -535,4 +386,67 @@ bool ServiceClient::TickLadders( int Milliseconds )
 void ServiceClient::DropResults( unsigned int RequestId )
 {
     Results.Erase( RequestId );
+}
+
+// ServiceClient::AskLadderPlaces: makes the request one for a number of places from one on.
+bool ServiceClient::AskLadderPlaces( int First, int Count )
+{
+    if ( Request == 0 ) {
+        return false;
+    }
+    return Request->AskPlaces( First, Count );
+}
+
+// ServiceClient::SetLadderConditions: names what the entries must meet.
+bool ServiceClient::SetLadderConditions( const CLadderCondition** Conditions, unsigned int Count )
+{
+    if ( Request == 0 ) {
+        return false;
+    }
+    return Request->SetConditions( Conditions, Count );
+}
+
+// ServiceClient::GetLadderProperty: a property of the whole answer, by its name.
+bool ServiceClient::GetLadderProperty( unsigned int RequestId, const char* Name, char* Value )
+{
+    clPointerMap<unsigned int, CLadderResults*>::iterator Found = Results.find( RequestId );
+
+    if ( Results.end() == Found ) {
+        return false;
+    }
+
+    clDataText Text;
+
+    switch ( ( *Found ).second->GetProperty( clDataText( Name ), Text ) ) {
+    case CLadderResults::Done:
+        strncpy( Value, Text.c_str(), CLadderRequest::NameSize + 1 );
+        Value[CLadderRequest::NameSize] = 0;
+        break;
+    case CLadderResults::NoSuchName:
+        return false;
+    }
+    return true;
+}
+
+// CLadderResults::CLadderResults: a copy that is read from the same entry on.
+CLadderResults::CLadderResults( const CLadderResults& Other )
+    : unk_8( Other.unk_8 )
+    , Id( Other.Id )
+    , Properties( Other.Properties )
+    , Entries( Other.Entries )
+    , Names( Other.Names )
+    , Current( Entries.begin() + ( Other.Current - Other.Entries.begin() ) )
+{
+}
+
+// CLadderResults::operator=
+CLadderResults& CLadderResults::operator=( const CLadderResults& Other )
+{
+    unk_8 = Other.unk_8;
+    Id = Other.Id;
+    Properties = Other.Properties;
+    Entries = Other.Entries;
+    Names = Other.Names;
+    Current = Entries.begin() + ( Other.Current - Other.Entries.begin() );
+    return *this;
 }

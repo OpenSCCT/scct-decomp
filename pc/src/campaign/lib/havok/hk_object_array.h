@@ -126,6 +126,13 @@ public:
         }
         m_size = numElements;
     }
+    // Some more elements; returns the first of them.
+    __forceinline T* expandBy(int numElements)
+    {
+        int oldSize = m_size;
+        setSize(oldSize + numElements);
+        return m_data + oldSize;
+    }
     // The new elements are copies of value.
     __forceinline void setSize(int numElements, const T& value)
     {

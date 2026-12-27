@@ -2,10 +2,9 @@
 //
 // The names in this file are invented.
 #include "../hk_math.h"
+#include "random_seed.h"
 
 #define HK_PI 3.14159265f
-
-extern unsigned int hkRandomSeed; // 0x111cf4a0
 
 // hkRandom: a number from 0 up to 1.
 hkReal hkRandom()

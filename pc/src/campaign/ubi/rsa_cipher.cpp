@@ -8,6 +8,29 @@
 #include "crypto.h"
 
 // PRNGModule_MGF1::PRNGModule_MGF1
+PRNGModule_MGF1::PRNGModule_MGF1( HashAlgorithm::Kind HashKind )
+    : PRNGAlgorithm( Mgf1 )
+    , Counter( 0 )
+    , Seed( 0 )
+    , SeedSize( 0 )
+    , Output( 0 )
+    , OutputSize( 0 )
+    , Next( 0 )
+    , Left( 0 )
+{
+    switch ( HashKind ) {
+    case HashAlgorithm::Md5:
+        Hash = new HashModule_MD5;
+        break;
+    case HashAlgorithm::Sha1:
+        Hash = new HashModule_SHA1;
+        break;
+    }
+    OutputSize = Hash->GetDigestSize() * DigestsPerFill;
+    Output = (unsigned char*)UbiAllocate( OutputSize );
+}
+
+// PRNGModule_MGF1::PRNGModule_MGF1: with a seed.
 PRNGModule_MGF1::PRNGModule_MGF1( HashAlgorithm::Kind HashKind, const unsigned char* InSeed,
     unsigned int InSeedSize )
     : PRNGAlgorithm( Mgf1 )

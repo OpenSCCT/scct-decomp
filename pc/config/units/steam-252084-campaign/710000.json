@@ -3678,6 +3678,12 @@
     "size": 433,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -3686,11 +3692,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -3702,15 +3703,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?DecodeDatagram@@YGPAVclMessage@@PAEHPAHPAVUbiMessageKeys@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "DecodeDatagram: makes a message of a datagram and takes its bytes. A game's message starts with the number the other end gave the connection. The same code as Versus 0x25ce10 (versus-cl-connect-elem-decode-datagram). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "DecodeDatagram: makes a message of a datagram and takes its bytes. A game's message starts with the number the other end gave the connection.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -3730,7 +3735,7 @@
         "va": 0,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "$L9255": {
+      "$L11577": {
         "va": 285868878,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3771,9 +3776,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "e80d659be5021fbf25e4dff1122a9ed88b30449eaf76e8583b561476d846a3d5",
-      "inputs_sha256": "60d585b4c60c9e565ff395be7e03d6cbd747c26eb98c001c18744f99e82b23eb"
+      "inputs_sha256": "404fd567440c0e21720e7477dab34daf9d9d9dc544d5524fbabe40d361ca7cc0"
     }
   },
   {
@@ -3782,6 +3796,12 @@
     "size": 476,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -3790,11 +3810,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -3806,15 +3821,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "??0clConnectElem@@QAE@HIEEHHH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::clConnectElem: makes the links the flags ask for. The same code as Versus 0x25cfd0 (versus-cl-connect-elem-construct). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "clConnectElem::clConnectElem: makes the links the flags ask for.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -3830,7 +3849,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9368": {
+      "$L11690": {
         "va": 285869045,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -3911,9 +3930,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "8c528e55227e0d0a67ac855bc783b64e429fce60b243e59af217e39f2efc21fe",
-      "inputs_sha256": "18ca8698e582e12916444a5da857a7d43a71a08852345d9c4d1af3728fd8e755"
+      "inputs_sha256": "70c4939bfd5ad0fea25e4c94ed6822276482205e208ce76027cbf990dc119350"
     }
   },
   {
@@ -4002,9 +4030,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "ed95a9c35b8578850ae800a4ae0ea0a23a9eb066244d391d0ddf2b31e66feb8f",
-      "inputs_sha256": "de12c3cabe2c020b7bd412a0b7399cd34aff5b15c9e1c0e68072350c60b1ad8d"
+      "inputs_sha256": "48aa41c0ba984dd0ff073af88fe9adf1baad1efd7138e2fc295f97e798e4d83f"
     }
   },
   {
@@ -4013,6 +4049,12 @@
     "size": 5,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4021,11 +4063,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4037,10 +4074,14 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "??_DclSendMsgQueue@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -4066,9 +4107,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "3b2d42dddf3b12a32a65281d3022d45c1c258d5bfbf44dc524512df43ea92147",
-      "inputs_sha256": "c96dc9c25f16c995e36c1309de28ca4fdc81a805c6f814492122a7978622d7df"
+      "inputs_sha256": "0a90895d4cfdb350289f64da9483158a0b568cc419ed25c2e49da63f6ced16b9"
     }
   },
   {
@@ -4077,6 +4127,12 @@
     "size": 5,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4085,11 +4141,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4101,10 +4152,14 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "??_DclRcvMsgQueue@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
@@ -4130,9 +4185,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "d1bfbd69bdc6037791543016f1e7962bfa2d43190af15ee49ce3ca56841ad5b9",
-      "inputs_sha256": "c5037a6702b157196328def4e43257cb2a4e2d329405761d9322945dbbc41758"
+      "inputs_sha256": "538b4ab7adf26bc1e1a4cc44585fdccaf2202b92a0b9a1a4f8f3d1598406302d"
     }
   },
   {
@@ -4201,7 +4265,7 @@
     "rebuilt_symbol": "??1clSendMsgQueue@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/message_6x.obj src/campaign/ubi/message.cpp",
-    "identification": "clSendMsgQueue::~clSendMsgQueue: Destructor of clSendMsgQueue as the compiler generates it from the members and bases. The same code as Versus 0x25ee80 (versus-ubi-owned-list-destructor-25ee80). Class and function names are invented unless the type information of the program has them.",
+    "identification": "Destructor of clSendMsgQueue as the compiler generates it from the members and bases.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4216,7 +4280,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11129": {
+      "$L11571": {
         "va": 285869095,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4237,9 +4301,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "9a965008d91613dd0da4403c7aa91ebea6eef10a078e257ef056a0c0978d70b5",
-      "inputs_sha256": "009d36844e6533787adba06fd54a05682f4ca8f74b8575f208823d303088d072"
+      "inputs_sha256": "761fd88ae913a424c338b0be80a14a157d2a23cf8a8b35496e5a8eb28038c070"
     }
   },
   {
@@ -4248,6 +4320,12 @@
     "size": 136,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4256,11 +4334,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4272,15 +4345,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "??1clRcvMsgQueue@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clRcvMsgQueue::~clRcvMsgQueue: Destructor of clRcvMsgQueue as the compiler generates it from the members and bases. The same code as Versus 0x25ef10 (versus-ubi-owned-list-destructor-25ef10). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "Destructor of clRcvMsgQueue as the compiler generates it from the members and bases.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4296,7 +4373,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9893": {
+      "$L12215": {
         "va": 285869159,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4317,9 +4394,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "f34cd6b35f30cf24d2ed04f68302968bf26390ce601796537dabb42763212885",
-      "inputs_sha256": "da95fecd520357b9676c50f67be7f23316fd234e7b8899f550abe88045b77a0a"
+      "inputs_sha256": "141023bada4ff067a31efca830ca298c90a68030061ad43c7d252da561877ab4"
     }
   },
   {
@@ -4328,6 +4414,12 @@
     "size": 333,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4336,11 +4428,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4352,15 +4439,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "??0clConnectElem@@QAE@PAVclTCPClient@@PAVUbiDatagramSocket@@IEEH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::clConnectElem: takes links that are open already. The same code as Versus 0x25d220 (versus-cl-connect-elem-construct-with-links). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "clConnectElem::clConnectElem: takes links that are open already.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4376,7 +4467,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L9976": {
+      "$L12298": {
         "va": 285869235,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4436,7 +4527,7 @@
         "va": 284367700,
         "basis": "Retail operand at the same position of the complete function."
       },
-      "?GetAddress@clTCPProtocol@@QAE_NPAIPAG@Z": {
+      "?GetPeerAddress@clTCPProtocol@@QAE_NPAIPAG@Z": {
         "va": 284152608,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4445,9 +4536,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "13754e36f44aa09f933336226df5ed8621a3eaf0dd712a15c2a20d4361dd5090",
-      "inputs_sha256": "206940e4a60a2e65efb0f0c4e5ed05fd3c449e8b0947ae57d2de62a98cc56e62"
+      "inputs_sha256": "edd4e4918299647532ab03275fd7b4e325de9ee2e5c8d8c485f3cdb033aaf0e5"
     }
   },
   {
@@ -4456,6 +4556,12 @@
     "size": 327,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4464,11 +4570,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4480,15 +4581,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "??1clConnectElem@@UAE@XZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::~clConnectElem. The same code as Versus 0x25d370 (versus-cl-connect-elem-destruct). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "clConnectElem::~clConnectElem",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4504,7 +4609,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L10402": {
+      "$L12724": {
         "va": 285869414,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4577,9 +4682,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "d2f75adc05ae4b5d0e36344ec6143b7e2eeecbcd3f90e3c36e61e2cd2c32e4fc",
-      "inputs_sha256": "406957fbdfa8ce553b28f58bc762abb69bcafa7161af36b56a75ae997a48d941"
+      "inputs_sha256": "2dc7561f55a58f07c2cc92bfe133822df1f9e9113b47015a0b1f1c3a107fc4e8"
     }
   },
   {
@@ -4618,6 +4732,12 @@
     "size": 265,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4626,11 +4746,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4642,15 +4757,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?SendConnectId@clConnectElem@@IAEXH@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::SendConnectId: tells the other end the number its datagrams must start with. The same code as Versus 0x25d4c0 (versus-cl-connect-elem-send-connect-id). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "clConnectElem::SendConnectId: tells the other end the number its datagrams must start with.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4666,7 +4785,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L10631": {
+      "$L12953": {
         "va": 285869503,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -4731,9 +4850,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "e0d736122bdcbd64af9742d0f8388884bc5dd6effa9d7ffa39b010f685c4dc9d",
-      "inputs_sha256": "3dde0b59b7d7b79041aa53c967075b5300794e83f2aea7454c24d8ec8cbf8224"
+      "inputs_sha256": "2e8788f95855d439922ba0a8a4890173b876a24b4fd1e4427e822ecf7ae94353"
     }
   },
   {
@@ -4742,6 +4870,12 @@
     "size": 47,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4750,11 +4884,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4766,15 +4895,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?ReadConnectId@clConnectElem@@IAEXPBVclDataList@@@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::ReadConnectId: takes the number the other end wants to see. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clConnectElem::ReadConnectId: takes the number the other end wants to see.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4807,9 +4940,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "a4066d815d7eee5dd88bf0b274c78b3726f6eb0e38d5b74e3af8880907e9905b",
-      "inputs_sha256": "0d240da59732e813880a11af454d2a75501267286d62182842717a94c4c62fdf"
+      "inputs_sha256": "7a0e5c195d51298046b8548387e0df4c2bd8da7a5b1a06892213a619928f029a"
     }
   },
   {
@@ -4818,6 +4960,12 @@
     "size": 48,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4826,11 +4974,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4842,15 +4985,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?SendConnectEvent@clConnectElem@@IAEXXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::SendConnectEvent: sends a first datagram, which shows the other end the port. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clConnectElem::SendConnectEvent: sends a first datagram, which shows the other end the port.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4878,9 +5025,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "c7761bfc4e1f5b2414cbdc8fe16d100ea9eb0bd18a186f427926326d3741a621",
-      "inputs_sha256": "875a12ef259b08ccdfc6c0f213b3ffaa7f5e3f33a7fdf02dffac8f197f360a6f"
+      "inputs_sha256": "cae9ab6153f4ee341da6c68c4aa7072240e45df1e2956c157c1faa78989f8630"
     }
   },
   {
@@ -4889,6 +5045,12 @@
     "size": 137,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4897,11 +5059,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4913,15 +5070,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?Connect@clConnectElem@@UAE_NPBDGG@Z",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::Connect: opens the links; datagrams go to the port after the stream's. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clConnectElem::Connect: opens the links; datagrams go to the port after the stream's.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -4962,9 +5123,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "bc58d9bf0a8cae2b3aad771693953b38018e9a521e226b8433f5ea11faaec942",
-      "inputs_sha256": "68ea54227ad3913a9ccde99c54fda9093f98717c73df5537f9430f93bd653f32"
+      "inputs_sha256": "59c2bfe209ee00108cec8ffd32b1d03f08001c9a5831c0dc6adb563f21389d09"
     }
   },
   {
@@ -4973,6 +5143,12 @@
     "size": 62,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -4981,11 +5157,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -4997,15 +5168,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?Disconnect@clConnectElem@@UAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
     "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::Disconnect. Class and function names are invented unless the type information of the program has them.",
+    "identification": "clConnectElem::Disconnect",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -5034,9 +5209,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "94b897db0ee8af54a3ff6cc772cfdd8d6da42168e2bb20ab01ee660d235699ba",
-      "inputs_sha256": "333a013454b1ae96712a858e5cafec623a7d489bcdd54e177e88d2ca36ce4544"
+      "inputs_sha256": "16217310189eacf3a64b6f1e23bed813706015a17c0ed83d9369be934c79e413"
     }
   },
   {
@@ -5045,6 +5229,12 @@
     "size": 783,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -5053,11 +5243,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -5069,15 +5254,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?Update@clConnectElem@@QAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::Update: moves what arrived and what waits, and keeps the stream alive. The same code as Versus 0x25d700 (versus-cl-connect-elem-update). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "clConnectElem::Update: moves what arrived and what waits, and keeps the stream alive.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -5093,7 +5282,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L11103": {
+      "$L13425": {
         "va": 285869564,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -5174,9 +5363,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "657fc2e5d59a48561a28308edb4efbad7fa30152f4e2d27368864636708762b0",
-      "inputs_sha256": "57f7871504227a926ac080b6882a7cc246d260b265ed02065a926f0c41b5ebc9"
+      "inputs_sha256": "f014943dd01600e3b7471d750e1e2b6952862006cfb755d1d32a4b01bc0ef833"
     }
   },
   {
@@ -5185,6 +5383,12 @@
     "size": 647,
     "inputs": [
       "src/campaign/ubi/connect_element.cpp",
+      "src/campaign/ubi/connect_list.h",
+      "src/campaign/lib/stlport/stlport_tree.h",
+      "src/campaign/lib/stlport/stlport_memory.h",
+      "src/campaign/lib/stlport/node_alloc.h",
+      "src/campaign/lib/stlport/lock.h",
+      "src/campaign/ubi/allocation.h",
       "src/campaign/ubi/connect_elem.h",
       "src/campaign/ubi/cl_message_queue.h",
       "src/campaign/ubi/cl_message.h",
@@ -5193,11 +5397,6 @@
       "src/campaign/ubi/ubi_string.h",
       "src/campaign/ubi/stl.h",
       "src/campaign/lib/stlport/stlport_list.h",
-      "src/campaign/lib/stlport/stlport_memory.h",
-      "src/campaign/lib/stlport/node_alloc.h",
-      "src/campaign/lib/stlport/lock.h",
-      "src/campaign/ubi/allocation.h",
-      "src/campaign/lib/stlport/stlport_tree.h",
       "src/campaign/lib/stlport/stlport_string.h",
       "src/campaign/lib/stlport/stlport_vector.h",
       "src/campaign/ubi/pointer_list.h",
@@ -5209,15 +5408,19 @@
       "src/campaign/ubi/socket.h",
       "src/campaign/core/windows_sockets.h",
       "src/campaign/ubi/network_order.h",
+      "src/campaign/ubi/debug_print.h",
       "src/campaign/ubi/message_keys.h",
       "src/campaign/ubi/rsa_keys.h",
       "src/campaign/ubi/tcp_protocol.h",
-      "src/campaign/ubi/fifo.h"
+      "src/campaign/ubi/fifo.h",
+      "src/campaign/ubi/pointer_map.h",
+      "src/campaign/ubi/empty_text.h",
+      "src/campaign/ubi/host_address.h"
     ],
     "rebuilt_symbol": "?ReceiveMessages@clConnectElem@@IAE_NXZ",
     "toolchain": "Microsoft C/C++ 12.00.8804 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6xgz.obj src/campaign/ubi/connect_element.cpp",
-    "identification": "clConnectElem::ReceiveMessages: decodes every whole message the stream brought. Returns false for bytes that are not a message, an unknown kind or a failed decode. The same code as Versus 0x25da10 (versus-cl-connect-elem-receive-messages). Class and function names are invented unless the type information of the program has them.",
+    "build_command": "cl /nologo /O2 /Gy /GX /Gz /c /Folocal/connect_element_6gxgz.obj src/campaign/ubi/connect_element.cpp",
+    "identification": "clConnectElem::ReceiveMessages: decodes every whole message the stream brought. Returns false for bytes that are not a message, an unknown kind or a failed decode.",
     "system_headers": {
       "cstddef": "ba918875771e92f742a5474094124b435b31632a744768e7d56f0fd9697aab95",
       "eh.h": "5c9f5b2c4d9554a7a3243c4d9c78e8ef0ff859e355a1ec0ccb725e6d1b79208f",
@@ -5233,7 +5436,7 @@
     },
     "coff_alignment": 16,
     "link_bindings": {
-      "$L12086": {
+      "$L14408": {
         "va": 285869614,
         "basis": "Retail operand at the same position of the complete function."
       },
@@ -5306,9 +5509,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 12.00.8804 for x86",
+      "flags": [
+        "/O2",
+        "/GX",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc6.md"
+    },
     "match": {
       "bytes_sha256": "b5f1deda37c496c1eaec75bf23b26a1784d7f6c43cb6ca6f391e5db5698602b7",
-      "inputs_sha256": "82ede9398b09dc8f2317b265340dab074a89ee9abcdcb469fa5d333ecb839709"
+      "inputs_sha256": "8660644ee226442873a6de8647ef95bec5c5e3fd990bbf3a165e79def75b33e6"
     }
   }
 ]

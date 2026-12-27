@@ -6,8 +6,11 @@ namespace Quazal {
 // Handles the data set m_dsSessionDiscoveryDescription of Session. The name is invented.
 class SessionDiscoveryDescriptionOperations : public DataSetOperations {
 public:
+    virtual bool IsBuffered() { return false; }
+    virtual bool MayUpdate(DuplicatedObject *, DataSet *, unsigned char) { return true; }
+
     // Write -- appends the data set to a message. The name is invented.
-    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, Time time,
+    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, unsigned __int64 time,
         Message *message, bool complete)
     {
         ((SessionDiscoveryDescription *)dataSet)->Write(message, time, complete);
@@ -23,8 +26,11 @@ public:
 // Handles the data set m_dsSessionInfo of Session. The name is invented.
 class SessionInfoOperations : public DataSetOperations {
 public:
+    virtual bool IsBuffered() { return false; }
+    virtual bool MayUpdate(DuplicatedObject *, DataSet *, unsigned char) { return true; }
+
     // Write -- appends the data set to a message. The name is invented.
-    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, Time time,
+    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, unsigned __int64 time,
         Message *message, bool complete)
     {
         ((SessionInfo *)dataSet)->Write(message, time, complete);
@@ -40,8 +46,11 @@ public:
 // Handles the data set m_dsSessionState of Session. The name is invented.
 class SessionStateOperations : public DataSetOperations {
 public:
+    virtual bool IsBuffered() { return false; }
+    virtual bool MayUpdate(DuplicatedObject *, DataSet *, unsigned char) { return true; }
+
     // Write -- appends the data set to a message. The name is invented.
-    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, Time time,
+    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, unsigned __int64 time,
         Message *message, bool complete)
     {
         ((SessionState *)dataSet)->Write(message, time, complete);
@@ -57,8 +66,11 @@ public:
 // Handles the data set m_dsUserDefinedState of Session. The name is invented.
 class UserDefinedStateOperations : public DataSetOperations {
 public:
+    virtual bool IsBuffered() { return false; }
+    virtual bool MayUpdate(DuplicatedObject *, DataSet *, unsigned char) { return true; }
+
     // Write -- appends the data set to a message. The name is invented.
-    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, Time time,
+    virtual void Write(DuplicatedObject *, DataSet *dataSet, unsigned char, unsigned __int64 time,
         Message *message, bool complete)
     {
         ((UserDefinedState *)dataSet)->Write(message, time, complete);
@@ -101,10 +113,10 @@ bool SessionClass::unk_slot_6(DuplicatedObject *object, int value)
     return object->unk_slot_3(value);
 }
 
-// SessionClass::unk_slot_7 -- passes the call on to the object.
-int SessionClass::unk_slot_7(DuplicatedObject *object, int value)
+// SessionClass::Trace -- has the object log its state. The name is invented.
+void SessionClass::Trace(DuplicatedObject *object, unsigned int flags)
 {
-    return object->unk_slot_11(value);
+    object->Trace(flags);
 }
 
 // SessionClass::IsA -- whether the class is or derives from another one. The name is invented.
@@ -260,12 +272,12 @@ bool SessionData::CallRetrieveURLs(RMCContext *context, const DOHandle &station,
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("RetrieveURLs"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
-    *parameters << station;
+    Message *parameters = context->GetMessage();
+    *parameters << station.GetValue();
     if (context != 0) {
         context->AddResult(urls);
     }
-    return context->Send();
+    return context->Call();
 }
 
 // SessionData::DispatchRetrieveURLs -- answers a call of the method. Its text gives the name.
@@ -307,12 +319,12 @@ bool SessionData::CallSynchronizeTermination(RMCContext *context, bool *allowed,
     if (!context->Begin(GetHandle(), MethodIDGenerator::GetID("SynchronizeTermination"))) {
         return false;
     }
-    Message *parameters = context->GetParameters();
+    Message *parameters = context->GetMessage();
     if (context != 0) {
         context->AddResult(allowed);
     }
-    *parameters << station;
-    return context->Send();
+    *parameters << station.GetValue();
+    return context->Call();
 }
 
 // SessionData::DispatchSynchronizeTermination -- answers a call of the method. Its text gives the
@@ -430,7 +442,7 @@ void SessionData::ReadDataSets(Message *message)
 }
 
 // SessionData::Update -- sends one data set or all of them. The name is invented.
-bool SessionData::Update(DataSet *dataSet, const Time &time)
+bool SessionData::Update(DataSet *dataSet, const unsigned __int64 &time)
 {
     if (dataSet == 0 || dataSet == &m_dsSessionDiscoveryDescription) {
         GetClass()->GetDataSet(1)->Update(this, &m_dsSessionDiscoveryDescription, 1, time);

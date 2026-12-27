@@ -1,6 +1,6 @@
 // cd_key_process.cpp -- CCDKeyProcess: the CD key requests and their answers
 
-#include "cd_key_process.h"
+#include "cd_key_api.h"
 #include "crypto_calls.h"
 #include "statics.h"
 #include "cd_key_processes.h"
@@ -9,18 +9,31 @@
 // Each hands its arguments on to the function of the same task in ubi/cd_key_api.cpp. The
 // names are invented.
 
-unsigned __stdcall UbiRequestCdKeyValidation( CCDKeyProcess* Process, const UbiAddress* To,
-    const unsigned char* AuthorizationId, const char* Name, unsigned short Timeout );
-unsigned __stdcall UbiRequestCdKeyActivation( CCDKeyProcess* Process, const UbiAddress* To,
-    const CdKeyText* Key, unsigned short Timeout );
-unsigned __stdcall UbiRequestCdKeyAuthorization( CCDKeyProcess* Process, const UbiAddress* To,
-    const CdKeyActivation* Activation, unsigned short Timeout );
+// UbiCdKeyTick
+bool __stdcall UbiCdKeyTick( CCDKeyProcess* Process, unsigned long Budget )
+{
+    return UbiTickCdKeyProcess( Process, Budget );
+}
 
 // UbiCdKeyValidate
 unsigned __stdcall UbiCdKeyValidate( CCDKeyProcess* Process, const UbiAddress* To,
     const unsigned char* AuthorizationId, const char* Name, unsigned short Timeout )
 {
     return UbiRequestCdKeyValidation( Process, To, AuthorizationId, Name, Timeout );
+}
+
+// UbiCdKeyDisconnect
+unsigned __stdcall UbiCdKeyDisconnect( CCDKeyProcess* Process, const UbiAddress* To,
+    const unsigned char* AuthorizationId )
+{
+    return UbiRequestCdKeyDisconnection( Process, To, AuthorizationId );
+}
+
+// UbiCdKeyAnswerStatus
+unsigned __stdcall UbiCdKeyAnswerStatus( CCDKeyProcess* Process, const UbiAddress* To,
+    unsigned char* AuthorizationId, unsigned long Status )
+{
+    return UbiAnswerCdKeyStatus( Process, To, AuthorizationId, Status );
 }
 
 // UbiCdKeyActivate
@@ -112,7 +125,7 @@ bool CCDKeyProcess::HandleMessage( const char* Host, unsigned short InPort, clDa
     clDataList Fields;
     unsigned char Step = 0;
 
-    if ( !Message.GetNumber( (int*)&Request, 0 ) || !Message.GetNumber( &Kind, 1 )
+    if ( !Message.GetNumber( &Request, 0 ) || !Message.GetNumber( &Kind, 1 )
         || !Message.GetNumber( &Step, 2 ) || !Message.GetList( &Fields, 3 ) ) {
         return false;
     }
@@ -606,77 +619,7 @@ void CCDKeyProcess::OnStatusQuestion( const UbiAddress* From, const unsigned cha
     }
 }
 
-namespace _STL {
-    // FAKEMATCH: the original is _Rb_global::_Rotate_right itself. The program expands it at one
-    // place of _Rb_tree::_M_insert for this map where the compiler calls it.
-    __forceinline void __cdecl RotateRight(
-        _Rb_tree_node_base* Node, _Rb_tree_node_base*& Root )
-    {
-        _Rb_tree_node_base* Child = Node->_M_left;
-
-        Node->_M_left = Child->_M_right;
-        if ( Child->_M_right != 0 ) {
-            Child->_M_right->_M_parent = Node;
-        }
-        Child->_M_parent = Node->_M_parent;
-        if ( Node == Root ) {
-            Root = Child;
-        } else if ( Node == Node->_M_parent->_M_right ) {
-            Node->_M_parent->_M_right = Child;
-        } else {
-            Node->_M_parent->_M_left = Child;
-        }
-        Child->_M_right = Node;
-        Node->_M_parent = Child;
-    }
-
-    // FAKEMATCH: the original is the header's _Rb_global::_Rebalance; only the call of RotateRight
-    // differs.
-    template <>
-    inline void __cdecl _Rb_global<bool>::_Rebalance(
-        _Rb_tree_node_base* Node, _Rb_tree_node_base*& Root )
-    {
-        Node->_M_color = _S_rb_tree_red;
-        while ( Node != Root && Node->_M_parent->_M_color == _S_rb_tree_red ) {
-            if ( Node->_M_parent == Node->_M_parent->_M_parent->_M_left ) {
-                _Rb_tree_node_base* Uncle = Node->_M_parent->_M_parent->_M_right;
-
-                if ( Uncle && Uncle->_M_color == _S_rb_tree_red ) {
-                    Node->_M_parent->_M_color = _S_rb_tree_black;
-                    Uncle->_M_color = _S_rb_tree_black;
-                    Node->_M_parent->_M_parent->_M_color = _S_rb_tree_red;
-                    Node = Node->_M_parent->_M_parent;
-                } else {
-                    if ( Node == Node->_M_parent->_M_right ) {
-                        Node = Node->_M_parent;
-                        _Rotate_left( Node, Root );
-                    }
-                    Node->_M_parent->_M_color = _S_rb_tree_black;
-                    Node->_M_parent->_M_parent->_M_color = _S_rb_tree_red;
-                    RotateRight( Node->_M_parent->_M_parent, Root );
-                }
-            } else {
-                _Rb_tree_node_base* Uncle = Node->_M_parent->_M_parent->_M_left;
-
-                if ( Uncle && Uncle->_M_color == _S_rb_tree_red ) {
-                    Node->_M_parent->_M_color = _S_rb_tree_black;
-                    Uncle->_M_color = _S_rb_tree_black;
-                    Node->_M_parent->_M_parent->_M_color = _S_rb_tree_red;
-                    Node = Node->_M_parent->_M_parent;
-                } else {
-                    if ( Node == Node->_M_parent->_M_left ) {
-                        Node = Node->_M_parent;
-                        _Rotate_right( Node, Root );
-                    }
-                    Node->_M_parent->_M_color = _S_rb_tree_black;
-                    Node->_M_parent->_M_parent->_M_color = _S_rb_tree_red;
-                    _Rotate_left( Node->_M_parent->_M_parent, Root );
-                }
-            }
-        }
-        Root->_M_color = _S_rb_tree_black;
-    }
-}
+#include "tree_rebalance.h"
 
 typedef ExtAlloc::map<unsigned, unsigned short, _STL::less<unsigned> > ChallengeKindMap;
 typedef ExtAlloc::map<unsigned char*, unsigned, AuthorizationIdLess> StatusRequestMap;
@@ -684,4 +627,9 @@ typedef ExtAlloc::map<unsigned char*, unsigned, AuthorizationIdLess> StatusReque
 bool AddStatusRequest( StatusRequestMap& Requests, const StatusRequestMap::value_type& Request )
 {
     return Requests.insert( Request ).second;
+}
+
+// CCDKeyProcess::OnSent
+void CCDKeyProcess::OnSent( unsigned Request )
+{
 }

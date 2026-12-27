@@ -20,6 +20,11 @@ namespace _STL {
             To = From;
         }
 
+        static char* __cdecl assign( char* To, size_t Count, char Value )
+        {
+            return (char*)memset( To, Value, Count );
+        }
+
         static int __cdecl compare( const char* First, const char* Second, size_t Count )
         {
             return memcmp( First, Second, Count );
@@ -125,6 +130,16 @@ namespace _STL {
             _M_terminate_string();
         }
 
+        // _Reserve_t: asks for an empty string with room for a number of characters.
+        struct _Reserve_t {};
+
+        basic_string(
+            _Reserve_t, size_t Count, const allocator_type& Allocator = allocator_type() )
+            : _String_base<T, A>( Allocator, Count + 1 )
+        {
+            _M_terminate_string();
+        }
+
         basic_string( const _Self& Other );
 
         basic_string( const T* Text, const allocator_type& Allocator = allocator_type() )
@@ -194,6 +209,48 @@ namespace _STL {
         }
 
         void reserve( size_t Count );
+
+        // operator=: makes the text one character.
+        _Self& operator=( T Value )
+        {
+            return assign( (size_t)1, Value );
+        }
+
+        // assign: makes the text one character, repeated.
+        _Self& assign( size_t Count, T Value )
+        {
+            if ( Count <= size() ) {
+                Traits::assign( _M_start, Count, Value );
+                erase( _M_start + Count, _M_finish );
+            } else {
+                Traits::assign( _M_start, size(), Value );
+                append( Count - size(), Value );
+            }
+            return *this;
+        }
+
+        // append: adds one character, repeated.
+        _Self& append( size_t Count, T Value )
+        {
+            if ( Count > max_size() || size() > max_size() - Count ) {
+                _M_throw_length_error();
+            }
+            if ( size() + Count > capacity() ) {
+                reserve( size() + max( size(), Count ) );
+            }
+            if ( Count > 0 ) {
+                uninitialized_fill_n( _M_finish + 1, Count - 1, Value );
+                try {
+                    _M_construct_null( _M_finish + Count );
+                } catch ( ... ) {
+                    _Destroy( _M_finish + 1, _M_finish + Count );
+                    throw;
+                }
+                Traits::assign( *_M_finish, Value );
+                _M_finish += Count;
+            }
+            return *this;
+        }
 
         // _M_append: adds a range, with more storage when it does not fit.
         template <class I>
@@ -354,6 +411,31 @@ namespace _STL {
             _M_range_initialize( First, Last, iterator_category( First ) );
         }
     };
+
+    // operator+: a new string with room for both parts.
+    template <class T, class Traits, class A>
+    inline basic_string<T, Traits, A> __cdecl operator+(
+        const basic_string<T, Traits, A>& Left, const basic_string<T, Traits, A>& Right )
+    {
+        typedef basic_string<T, Traits, A> _Str;
+        _Str Result( _Str::_Reserve_t(), Left.size() + Right.size() );
+
+        Result.append( Left );
+        Result.append( Right );
+        return Result;
+    }
+
+    template <class T, class Traits, class A>
+    inline basic_string<T, Traits, A> __cdecl operator+(
+        const basic_string<T, Traits, A>& Left, T Right )
+    {
+        typedef basic_string<T, Traits, A> _Str;
+        _Str Result( _Str::_Reserve_t(), Left.size() + 1, Left.get_allocator() );
+
+        Result.append( Left );
+        Result.push_back( Right );
+        return Result;
+    }
 
     // basic_string::reserve: moves the text to a larger block.
     template <class T, class Traits, class A>

@@ -15,7 +15,7 @@ public:
     SessionDiscoveryDescription();
 
     bool Describe(NameQuery *member, String *text);
-    void Write(Message *message, Time time, bool complete);
+    void Write(Message *message, unsigned __int64 time, bool complete);
     void AfterOperation(Operation *operation);
 
     // Read -- takes the members from a message. The name is invented.
@@ -37,7 +37,7 @@ public:
     SessionInfo();
 
     bool Describe(NameQuery *member, String *text);
-    void Write(Message *message, Time time, bool complete);
+    void Write(Message *message, unsigned __int64 time, bool complete);
 
     // Read -- takes the members from a message. The name is invented.
     void Read(Message *message)
@@ -58,7 +58,7 @@ public:
     SessionState();
 
     bool Describe(NameQuery *member, String *text);
-    void Write(Message *message, Time time, bool complete);
+    void Write(Message *message, unsigned __int64 time, bool complete);
     void AfterOperation(Operation *operation);
 
     // Read -- takes the members from a message. The name is invented.
@@ -76,7 +76,7 @@ public:
     UserDefinedState();
 
     bool Describe(NameQuery *member, String *text);
-    void Write(Message *message, Time time, bool complete);
+    void Write(Message *message, unsigned __int64 time, bool complete);
 
     // Read -- takes the members from a message. The name is invented.
     void Read(Message *message)
@@ -105,7 +105,7 @@ public:
 
     void WriteDataSets(Message *message, void *context);
     void ReadDataSets(Message *message);
-    bool Update(DataSet *dataSet, const Time &time);
+    bool Update(DataSet *dataSet, const unsigned __int64 &time);
     bool Read(Message *message, unsigned char id);
     bool Forget(DataSet *dataSet, void *context);
 
@@ -131,6 +131,16 @@ public:
     Session();
     virtual ~Session();
 
+    enum Role { ROLE_NONE = 0, ROLE_MASTER = 1, ROLE_DUPLICA = 2 };
+
+    unsigned char GetState();                                                           // 0x4800b0: invented name
+    static bool IsOpen();                                                               // 0x4818b0: invented name
+    static DOHandle GetCurrent();                                                       // 0x47ff70: invented name
+    void OnStationJoined(DOHandle station);                                             // 0x4808f0: guess
+    static unsigned char GetRole();                                                     // 0x4810c0: invented name
+
+    static DOHandle s_handle;       // 0x1131b1a0
+
 private:
     unsigned int unk_b54[9];
 };
@@ -144,7 +154,7 @@ public:
     virtual void Delete(DuplicatedObject *object);
     virtual bool unk_slot_5(DuplicatedObject *object);
     virtual bool unk_slot_6(DuplicatedObject *object, int value);
-    virtual int unk_slot_7(DuplicatedObject *object, int value);
+    virtual void Trace(DuplicatedObject *object, unsigned int flags);
     virtual bool IsA(unsigned int classId);
     virtual const wchar_t *GetName();
     virtual bool DescribeMember(DuplicatedObject *object, NameQuery *dataSet, NameQuery *member,
@@ -162,6 +172,8 @@ private:
     unsigned short m_retrieveURLs;                  // number of the method
     unsigned short m_synchronizeTermination;        // number of the method
 };
+
+typedef DORefOf<Session, SessionClass> SessionRef;
 
 } // namespace Quazal
 

@@ -152,7 +152,7 @@ void AEPattern::AddCurrentBehaviorToTop(FName StateName, FName Label, FEAIEvent 
             0x1001);
         if (Triangle < 0)
             AI->CurrentNavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, AIEvent.EventLocation, Triangle,
-                *(FVector *)0, 0x1001, -1, 0, 0);
+                0, 0x1001, -1, 0, 0);
         AIEvent.Zone = AI->CurrentNavMesh->FindZoneOfTriangle(Triangle, -1);
     } else {
         AIEvent.Zone = -1;

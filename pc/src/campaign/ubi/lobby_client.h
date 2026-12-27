@@ -73,6 +73,15 @@ public:
     bool SendChangePlayerInfo( const void* Info, int InfoSize );
     bool SendGetPlayerGroup( const char* Name );
     bool SendRequest6d( const char* Game );
+    bool SendNewMaster( int RoomId, int ServerId, const char* Name );
+    bool SendSleep();
+    bool SendWakeUp();
+    bool SendGetParentGroupId( int GroupId, int ServerId );
+    bool SendUpdatePing( int RoomId, int ServerId, unsigned short Ping );
+    bool SendRequest2e( int RoomId, int ServerId );
+    bool SendRequest25( int RoomId, int ServerId );
+    bool SendUpdateGameInfo( int RoomId, int ServerId, const char* Info, int InfoSize,
+        unsigned short Kind, const char* Text );
     // EnterRoom: reads the description of a room and makes its server the room server.
     bool EnterRoom( const clDataList* Data, short* Kind, char* Name, int* GroupId,
         int* ServerId, int* ParentId, int* Flags, short* unk_a6, char* Host, char* unk_a8,
@@ -82,6 +91,17 @@ public:
         char* unk_a9, char* Version, char* Game, void* Info, int InfoSize, unsigned int* MaxPlayers,
         unsigned int* NumPlayers, unsigned int* MaxVisitors, unsigned int* NumVisitors, char* Address, char* LocalAddress,
         int* Port );
+
+    // EnterAddedRoom: the same for a room that was added.
+    bool EnterAddedRoom( const clDataList* Data, short* Kind, char* Name, int* GroupId,
+        int* ServerId, int* ParentId, int* Flags, short* unk_a6, char* Host, char* unk_a8,
+        char* unk_a9, void* Info, int InfoSize, unsigned int* MaxPlayers, unsigned int* NumPlayers, int* Port );
+    bool EnterAddedRoom( const clDataList* Data, short* Kind, char* Name, int* RoomId,
+        int* ServerId, int* GroupId, int* Flags, short* unk_a6, char* Host, char* unk_a8,
+        char* unk_a9, char* Version, char* Game, void* Info, int InfoSize, unsigned int* MaxPlayers,
+        unsigned int* NumPlayers, unsigned int* MaxVisitors, unsigned int* NumVisitors, char* Address, char* LocalAddress,
+        int* Port );
+
     bool ReadGetGroupInfo( unsigned char* Result, int* Error, int* GroupId );
     bool ReadBinary( int* RoomId, int* ServerId, char* Info, const int* InfoSize, char* First,
         char* Second, unsigned short* Kind );
@@ -97,6 +117,7 @@ public:
     bool ReadJoinRoom( unsigned char* Result, int* Error, char* Name, int* RoomId, int* ServerId );
     bool ReadJoinLobbyServer( unsigned char* Result, int* Error );
     bool ReadGroupRemoved( int* GroupId, int* ServerId );
+    bool ReadPlayerLeft( char* Name, int* GroupId, int* ServerId );
     bool ReadCreateRoom( unsigned char* Result, int* Error, char* Name, int* RoomId,
         int* ServerId );
     bool ReadStartMatch( unsigned char* Result, int* Error, int* RoomId, int* ServerId );
@@ -105,11 +126,11 @@ public:
     bool ReadKickPlayer( unsigned char* Result, int* Error, char* Name, int* RoomId,
         int* ServerId );
     bool ReadKicked( int* RoomId, int* ServerId, char* Reason );
-    bool ReadGroupConfigUpdate( int* RoomId, int* ServerId, unsigned int* Flags );
+    bool ReadGroupConfigUpdate( int* RoomId, int* ServerId, int* Flags );
     bool ReadGetParentGroupId( unsigned char* Result, int* Error, int* GroupId, int* ServerId,
         int* ParentId );
     bool ReadLeaveGroup( unsigned char* Result, int* Error, int* GroupId, int* ServerId );
-    bool ReadMatchStarted( int* RoomId, int* ServerId, int* MatchId );
+    bool ReadMatchStarted( int* RoomId, int* ServerId, unsigned int* MatchId );
     bool ReadUpdateGroupSettings( unsigned char* Result, int* Error, int* RoomId, int* ServerId );
     bool ReadSubmitMatchResults( unsigned char* Result, int* Error, int* MatchId );
     bool ReadUpdatePing();
@@ -173,6 +194,52 @@ public:
     bool OnMatchResults();
     bool OnGetPlayerGroup();
     bool OnMemberList();
+
+    // The game's own functions, one by one.
+    bool SetLobbyLoginCallback( clLobbyCB::LobbyLoginProc Callback );
+    bool SetServerLeftCallback( clLobbyCB::ServerLeftProc Callback );
+    bool SetDisconnectedCallback( clLobbyCB::DisconnectedProc Callback );
+    bool SetLobbyAddedCallback( clLobbyCB::LobbyAddedProc Callback );
+    bool SetRoomAddedCallback( clLobbyCB::RoomAddedProc Callback );
+    bool SetLobbyInfoCallback( clLobbyCB::LobbyInfoProc Callback );
+    bool SetRoomInfoCallback( clLobbyCB::RoomInfoProc Callback );
+    bool SetGetGroupInfoCallback( clLobbyCB::GetGroupInfoProc Callback );
+    bool SetCreateRoomCallback( clLobbyCB::CreateRoomProc Callback );
+    bool SetJoinRoomCallback( clLobbyCB::JoinRoomProc Callback );
+    bool SetJoinLobbyCallback( clLobbyCB::JoinLobbyProc Callback );
+    bool SetPlayerJoinedCallback( clLobbyCB::PlayerJoinedProc Callback );
+    bool SetPlayerLeftCallback( clLobbyCB::PlayerLeftProc Callback );
+    bool SetStartMatchCallback( clLobbyCB::StartMatchProc Callback );
+    bool SetGroupRemovedCallback( clLobbyCB::GroupRemovedProc Callback );
+    bool SetNewMasterCallback( clLobbyCB::NewMasterProc Callback );
+    bool SetMasterChangedCallback( clLobbyCB::MasterChangedProc Callback );
+    bool SetFinishMatchCallback( clLobbyCB::FinishMatchProc Callback );
+    bool SetKickPlayerCallback( clLobbyCB::KickPlayerProc Callback );
+    bool SetKickedCallback( clLobbyCB::KickedProc Callback );
+    bool SetGetParentGroupIdCallback( clLobbyCB::GetParentGroupIdProc Callback );
+    bool SetMessage2eCallback( clLobbyCB::Message2eProc Callback );
+    bool SetLeaveGroupCallback( clLobbyCB::LeaveGroupProc Callback );
+    bool SetGroupConfigUpdateCallback( clLobbyCB::GroupConfigUpdateProc Callback );
+    bool SetMatchStartedCallback( clLobbyCB::MatchStartedProc Callback );
+    bool SetUpdateGroupSettingsCallback( clLobbyCB::UpdateGroupSettingsProc Callback );
+    bool SetSubmitMatchResultsCallback( clLobbyCB::SubmitMatchResultsProc Callback );
+    bool SetUpdatePingCallback( clLobbyCB::UpdatePingProc Callback );
+    bool SetStartGameCallback( clLobbyCB::StartGameProc Callback );
+    bool SetGameReadyCallback( clLobbyCB::GameReadyProc Callback );
+    bool SetGameStartedCallback( clLobbyCB::GameStartedProc Callback );
+    bool SetMemberListCallback( clLobbyCB::MemberListProc Callback );
+    bool SetUpdateGameInfoCallback( clLobbyCB::UpdateGameInfoProc Callback );
+    bool SetBanPlayerCallback( clLobbyCB::BanPlayerProc Callback );
+    bool SetUnbanPlayerCallback( clLobbyCB::UnbanPlayerProc Callback );
+    bool SetBannedPlayerListCallback( clLobbyCB::BannedPlayerListProc Callback );
+    bool SetRoomClosedCallback( clLobbyCB::RoomClosedProc Callback );
+    bool SetMatchReadyCallback( clLobbyCB::MatchReadyProc Callback );
+    bool SetWakeUpCallback( clLobbyCB::WakeUpProc Callback );
+    bool SetChangePlayerInfoCallback( clLobbyCB::ChangePlayerInfoProc Callback );
+    bool SetPlayerInfoChangedCallback( clLobbyCB::PlayerInfoChangedProc Callback );
+    bool SetGetPlayerGroupCallback( clLobbyCB::GetPlayerGroupProc Callback );
+    bool SetPlayerStatusChangedCallback( clLobbyCB::PlayerStatusChangedProc Callback );
+    bool SetMatchResultsCallback( clLobbyCB::MatchResultsProc Callback );
 
     unsigned char unk_04[4];
     CCurMessage* Message;

@@ -319,3 +319,35 @@ bool clSRPGSConnect::ReceiveMessages()
     } while ( Count <= MaxMessagesPerRead );
     return true;
 }
+
+// CConnection::GetLocalAddress
+bool CConnection::GetLocalAddress( char* Text )
+{
+    return Element->GetLocalAddress( Text );
+}
+
+// CConnectionList::RemoveAllConnections: closes and deletes every connection.
+bool CConnectionList::RemoveAllConnections()
+{
+    iterator It = begin();
+
+    while ( It != end() ) {
+        ( *It )->Close();
+        It = Erase( It );
+    }
+    return true;
+}
+
+// CConnectionList::GetLocalAddress: the address of this computer. The first connection tells it
+// when the text is empty.
+void CConnectionList::GetLocalAddress( char* Text )
+{
+    if ( strcmp( Text, GUbiEmptyText ) == 0 ) {
+        iterator First = begin();
+
+        if ( First != end() ) {
+            ( *First )->GetLocalAddress( Address );
+        }
+    }
+    UbiCopyText( Text, Address );
+}

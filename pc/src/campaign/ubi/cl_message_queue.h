@@ -8,12 +8,16 @@
 
 #include "cl_message.h"
 
+// PrintData: writes the list that a block of bytes holds to the console.
+void __stdcall PrintData( const void* Bytes, unsigned Size );
+
 // clRcvElement: a message that was received.
 class clRcvElement : public virtual ExtAlloc::OverrideAllocOperators {
 public:
     clRcvElement( unsigned char InKind, unsigned char InPriority, short InId,
         clMessage* InMessage );
     ~clRcvElement();
+    void Print();
 
     unsigned char Kind;
     unsigned char Priority;                 // as in clMessage
@@ -27,6 +31,7 @@ public:
     clSendElement( unsigned char InKind, unsigned char InPriority, short InId,
         unsigned char* InBytes, int InSize );
     ~clSendElement();
+    void Print();
 
     unsigned char Kind;
     unsigned char Priority;                 // as in clMessage
@@ -44,6 +49,7 @@ public:
     bool Insert( short Id, clMessage* Message );
     bool Append( clMessage* Message );
     clMessage* Take();
+    void Print();
 
     short Total;
 };
@@ -57,6 +63,7 @@ public:
     bool Append( clMessage* Message );
     unsigned char* Gather( int MaxSize, int* GatheredSize );
     bool RemoveSent( int SentSize );
+    void Print();
 
     short Total;
 };

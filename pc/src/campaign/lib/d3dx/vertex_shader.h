@@ -7,6 +7,8 @@
 #include "name_table.h"
 #include "shader_target.h"
 
+int __cdecl CompareEntries(const void *first, const void *second);                  // 0x687a77
+
 class CVertexShader : public CShaderTarget {
 public:
     CVertexShader(int bPreshader);                                                  // 0x6db7f6
@@ -30,9 +32,13 @@ public:
     // 0x6d97e8
     virtual int GetInputRegister(CCodeValue *value, unsigned int *reg, unsigned int *type);
     virtual int GetConstantCount();                                                 // 0x6db462
+    virtual int AddRegisters(CShaderComment *comment, ShaderConstantInfo *constants,
+        unsigned int first);                                                        // 0x6db4f9
+    // 0x6db6b1
+    virtual int FindRegister(const CNodeVariable *variable, ShaderConstantInfo *constant);
 
     int unk_6d9869();                                                               // 0x6d9869
-    int unk_6db863();                                                               // 0x6db863
+    int JoinDistance();                                                             // 0x6db863
     int WriteVertexFraction();                                                      // 0x6dadcf
     int WriteVertexExponent();                                                      // 0x6db08f
     int WriteVertexLogarithm();                                                     // 0x6db293

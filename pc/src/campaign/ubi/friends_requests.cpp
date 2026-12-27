@@ -28,6 +28,12 @@ void FriendsClient::SetCallbacks( clFriendsCB* InCallbacks )
     Callbacks = InCallbacks;
 }
 
+// FriendsClient::CopyText
+void FriendsClient::CopyText( char* Target, const char* Source )
+{
+    strcpy( Target, Source );
+}
+
 // FriendsClient::ReadResult: reads the result of a reply to a request; a refusal carries an error
 // number.
 bool FriendsClient::ReadResult( unsigned char Type, unsigned char* Result, int* Error )
@@ -53,6 +59,17 @@ bool FriendsClient::ReadResult( unsigned char Type, unsigned char* Result, int* 
         }
     }
     return false;
+}
+
+// FriendsClient::SetConnection: false when the client has a connection already.
+bool FriendsClient::SetConnection( CConnection* InConnection, CMsgQueue* InMessages )
+{
+    if ( Connection != 0 ) {
+        return false;
+    }
+    Connection = InConnection;
+    Messages = InMessages;
+    return true;
 }
 
 // FriendsClient::ClearConnection
@@ -88,6 +105,117 @@ bool FriendsClient::SendLoginFriends( int First, int Second )
     Data.Add( (const char*)&First, 4 );
     Data.Add( (const char*)&Second, 4 );
     Connection->Send( MESSAGE_LOGIN_FRIENDS, 1, &Data );
+    return true;
+}
+
+// FriendsClient::SendFriendList
+bool FriendsClient::SendFriendList()
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Connection->Send( MESSAGE_FRIEND_LIST, 1, &Data );
+    return true;
+}
+
+// FriendsClient::SendPagePlayer
+bool FriendsClient::SendPagePlayer( const char* Name, const char* Text )
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+    clDataList Names;
+
+    Names.Add( Name );
+    Data.Add( Names );
+    Data.Add( Text );
+    Connection->Send( MESSAGE_PAGE_PLAYER, 1, &Data );
+    return true;
+}
+
+// FriendsClient::SendStatusChange
+bool FriendsClient::SendStatusChange( int First, int Second )
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Data.Add( (const char*)&First, 4 );
+    Data.Add( (const char*)&Second, 4 );
+    Connection->Send( MESSAGE_STATUS_CHANGE, 1, &Data );
+    return true;
+}
+
+// FriendsClient::SendChangeFriend
+bool FriendsClient::SendChangeFriend( const char* Name, const char* Text, int Number )
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Data.Add( Name );
+    Data.Add( Text );
+    Data.Add( (const char*)&Number, 4 );
+    Connection->Send( MESSAGE_CHANGE_FRIEND, 1, &Data );
+    return true;
+}
+
+// FriendsClient::SendRequest98
+bool FriendsClient::SendRequest98( const char* Name )
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+
+    Data.Add( Name );
+    Connection->Send( MESSAGE_REQUEST_98, 1, &Data );
+    return true;
+}
+
+// FriendsClient::SendSearchPlayer: the kind of search is sent as a digit.
+bool FriendsClient::SendSearchPlayer( const char* Name, const char* First, const char* Second,
+    const char* Third, const char* Fourth, int SearchKind, const char* Language )
+{
+    if ( !Connection ) {
+        return false;
+    }
+
+    clDataList Data;
+    char Digit;
+
+    Data.Add( Name );
+    Data.Add( First );
+    Data.Add( Second );
+    Data.Add( Third );
+    Data.Add( Fourth );
+    switch ( SearchKind ) {
+    case 2:
+        Digit = '2';
+        break;
+    case 1:
+        Digit = '1';
+        break;
+    case 0:
+        Digit = '0';
+        break;
+    default:
+        Digit = '0';
+        break;
+    }
+    Data.Add( Digit );
+    Data.Add( Language );
+    Connection->Send( MESSAGE_SEARCH_PLAYER, 1, &Data );
     return true;
 }
 

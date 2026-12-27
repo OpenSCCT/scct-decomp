@@ -22,6 +22,7 @@ PKCAlgorithm* __stdcall UbiCreatePublicKeyCipher( PKCAlgorithm::Kind Kind );
 void __stdcall UbiReleasePublicKeyCipher( PKCAlgorithm* Cipher );
 void UbiReleasePublicKeyCiphers();
 bool __stdcall UbiFinishHash( HashAlgorithm* Hash, unsigned char* Digest );
+bool __stdcall UbiFinishHashText( HashAlgorithm* Hash, char* Text );
 bool __stdcall UbiResetHash( HashAlgorithm* Hash );
 unsigned char __stdcall UbiInitRandom( PKCAlgorithm* Cipher, UbiRandomState* Random );
 unsigned char __stdcall UbiAddRandom( PKCAlgorithm* Cipher, UbiRandomState* Random,
@@ -31,6 +32,12 @@ bool __stdcall UbiUpdateHash( HashAlgorithm* Hash, const unsigned char* Data, un
     unsigned int Count );
 void __stdcall UbiGetRandomBytes( PRNGAlgorithm* Random, unsigned char* Output,
     unsigned int Size );
+unsigned char __stdcall UbiGetRandomBit( PRNGAlgorithm* Random );
+unsigned char __stdcall UbiGetRandomByte( PRNGAlgorithm* Random );
+unsigned __int64 __stdcall UbiGetRandomInRange( PRNGAlgorithm* Random, unsigned __int64 High,
+    unsigned __int64 Low );
+bool __stdcall UbiSetCipherKey( CryptoAlgorithm* Cipher, const unsigned char* Key,
+    unsigned int KeySize );
 bool __stdcall UbiEncrypt( CryptoAlgorithm* Cipher, const unsigned char* Data, unsigned int Size,
     unsigned char* Output, unsigned int* OutputSize );
 bool __stdcall UbiDecrypt( CryptoAlgorithm* Cipher, const unsigned char* Data, unsigned int Size,
@@ -40,6 +47,10 @@ unsigned char __stdcall UbiGenerateKeys( PKCAlgorithm* Cipher, UbiRsaPublicKey* 
 bool __stdcall UbiPublicEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
     unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPublicKey* Key,
     UbiRandomState* Random );
+bool __stdcall UbiPrivateEncrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
+    unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPrivateKey* Key );
+bool __stdcall UbiPublicDecrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
+    unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPublicKey* Key );
 bool __stdcall UbiPrivateDecrypt( PKCAlgorithm* Cipher, const unsigned char* Data,
     unsigned int Size, unsigned char* Output, unsigned int* OutputSize, UbiRsaPrivateKey* Key );
 unsigned char __stdcall UbiGetRandomBytesNeeded( PKCAlgorithm* Cipher, unsigned int* BytesNeeded,

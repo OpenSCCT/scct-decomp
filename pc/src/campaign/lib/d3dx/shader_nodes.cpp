@@ -241,7 +241,7 @@ CNodeProgram::CNodeProgram()
 {
     Techniques = 0;
     unk_14 = 0;
-    unk_18 = 0;
+    NumberCount = 0;
     Declarations = NULL;
 }
 
@@ -251,7 +251,7 @@ CNodeProgram::CNodeProgram(int techniques, int unk54, int unk58, CNode *declarat
 {
     Techniques = techniques;
     unk_14 = unk54;
-    unk_18 = unk58;
+    NumberCount = unk58;
     Declarations = declarations;
 }
 
@@ -268,7 +268,7 @@ int CNodeProgram::IsEqual(CNode *node)
     if (!CNode::IsEqual(node)
         || Techniques != other->Techniques
         || unk_14 != other->unk_14
-        || unk_18 != other->unk_18) {
+        || NumberCount != other->NumberCount) {
         return 0;
     }
     return NodesEqual(Declarations, other->Declarations) != 0;
@@ -283,7 +283,7 @@ CNode *CNodeProgram::Copy()
     }
     node->Techniques = Techniques;
     node->unk_14 = unk_14;
-    node->unk_18 = unk_18;
+    node->NumberCount = NumberCount;
     CNode *child;
     if (((child = Declarations) && !(node->Declarations = child->Copy()))) {
         delete node;
@@ -637,7 +637,7 @@ CNodeFunction::CNodeFunction()
     Result = NULL;
     SemanticName = NULL;
     Semantic = NULL;
-    unk_38 = 0;
+    bBuilding = 0;
     bBody = 0;
 }
 
@@ -656,7 +656,7 @@ CNodeFunction::CNodeFunction(int id, unsigned int size, int usage, CNode *profil
     Result = result;
     SemanticName = semanticName;
     Semantic = semantic;
-    unk_38 = 0;
+    bBuilding = 0;
     bBody = 0;
 }
 
@@ -680,7 +680,7 @@ int CNodeFunction::IsEqual(CNode *node)
         || Id != other->Id
         || Size != other->Size
         || Usage != other->Usage
-        || unk_38 != other->unk_38
+        || bBuilding != other->bBuilding
         || bBody != other->bBody
         || !NodesEqual(Profile, other->Profile)
         || !NodesEqual(Type, other->Type)
@@ -704,7 +704,7 @@ CNode *CNodeFunction::Copy()
     node->Id = Id;
     node->Size = Size;
     node->Usage = Usage;
-    node->unk_38 = unk_38;
+    node->bBuilding = bBuilding;
     node->bBody = bBody;
     CNode *child;
     if (((child = Profile) && !(node->Profile = child->Copy()))
@@ -788,7 +788,7 @@ int CNodeVariable::IsEqual(CNode *node)
         || !NodesEqual(Semantics, other->Semantics)) {
         return 0;
     }
-    return memcmp(Registers, other->Registers, RegisterCount * sizeof(int)) == 0;
+    return memcmp(Registers, other->Registers, RegisterCount * sizeof(ShaderValue *)) == 0;
 }
 
 // slot 2
@@ -813,12 +813,12 @@ CNode *CNodeVariable::Copy()
         return NULL;
     }
     if (RegisterCount) {
-        node->Registers = new int[RegisterCount];
+        node->Registers = new ShaderValue *[RegisterCount];
         if (!node->Registers) {
             delete node;
             return NULL;
         }
-        memcpy(node->Registers, Registers, RegisterCount * sizeof(int));
+        memcpy(node->Registers, Registers, RegisterCount * sizeof(ShaderValue *));
     }
     return node;
 }
@@ -835,22 +835,22 @@ CNodeStatement::CNodeStatement()
     Statement = 0;
     First = NULL;
     Condition = NULL;
+    Step = NULL;
     Body = NULL;
     Otherwise = NULL;
-    Scope = NULL;
 }
 
 // The parser's constructor.
-CNodeStatement::CNodeStatement(int statement, CNode *first, CNode *condition, CNode *body,
-    CNode *otherwise, CNode *scope)
+CNodeStatement::CNodeStatement(int statement, CNode *first, CNode *condition, CNode *step,
+    CNode *body, CNode *otherwise)
     : CNode(NODE_STATEMENT)
 {
     Statement = statement;
     First = first;
     Condition = condition;
+    Step = step;
     Body = body;
     Otherwise = otherwise;
-    Scope = scope;
 }
 
 // slot 0
@@ -858,9 +858,9 @@ CNodeStatement::~CNodeStatement()
 {
     delete First;
     delete Condition;
+    delete Step;
     delete Body;
     delete Otherwise;
-    delete Scope;
 }
 
 // slot 1
@@ -871,9 +871,9 @@ int CNodeStatement::IsEqual(CNode *node)
         || Statement != other->Statement
         || !NodesEqual(First, other->First)
         || !NodesEqual(Condition, other->Condition)
+        || !NodesEqual(Step, other->Step)
         || !NodesEqual(Body, other->Body)
-        || !NodesEqual(Otherwise, other->Otherwise)
-        || !NodesEqual(Scope, other->Scope)) {
+        || !NodesEqual(Otherwise, other->Otherwise)) {
         return 0;
     }
     return 1;
@@ -890,9 +890,9 @@ CNode *CNodeStatement::Copy()
     CNode *child;
     if (((child = First) && !(node->First = child->Copy()))
         || ((child = Condition) && !(node->Condition = child->Copy()))
+        || ((child = Step) && !(node->Step = child->Copy()))
         || ((child = Body) && !(node->Body = child->Copy()))
-        || ((child = Otherwise) && !(node->Otherwise = child->Copy()))
-        || ((child = Scope) && !(node->Scope = child->Copy()))) {
+        || ((child = Otherwise) && !(node->Otherwise = child->Copy()))) {
         delete node;
         return NULL;
     }

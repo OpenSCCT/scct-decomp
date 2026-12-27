@@ -75,6 +75,7 @@ public:
     bool Update();
     bool Send( unsigned char Type, unsigned char Priority, const clDataList* Data );
     bool SendSecure( unsigned char Type, unsigned char Priority, const clDataList* Data );
+    bool GetLocalAddress( char* Text );
     CCurMessage* GetMessage();
 
     bool InitializeSecureTransmission()
@@ -109,6 +110,8 @@ public:
     bool SendToAll( unsigned char Type, unsigned char Priority, const clDataList* Data );
     CCurMessage* GetMessage();
     CConnection* FindConnection( int Id );
+    bool RemoveAllConnections();
+    void GetLocalAddress( char* Text );
 
 protected:
     clPointerList<CCurMessage*> Messages;

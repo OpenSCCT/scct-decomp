@@ -4,6 +4,7 @@
 
 #include "../../actor/level_infos.h"
 #include "../../actor/volumes.h"
+#include "../../core/app_text.h"
 #include "../../engine/engine.h"
 #include "../../engine/game_info_class.h"
 #include "../../level/level.h"
@@ -43,6 +44,28 @@ void AEPattern::GotoPatternState(FName State, FName JumpLabel, UBOOL bSafe, UBOO
         GotoState(State, bUnknown);
     if (JumpLabel != NAME_None && GotoLabel(JumpLabel, 1, 1))
         ProcessState(0);
+}
+
+// AEPattern::execLatentPlaySound (0x28d0c0) -- script native 1334.
+void AEPattern::execLatentPlaySound(FFrame &Stack, void *const Result)
+{
+    P_GET_INT(iActor);
+    P_GET_OBJECT(USound, Sound);
+    P_GET_BYTE_OPTX(Slot, 0);
+    P_GET_FLOAT_OPTX(Fade, 0.0f);
+    P_GET_BYTE_OPTX(FadeType, 0);
+    P_GET_FLOAT_OPTX(dbValue, 0.0f);
+    P_GET_UBOOL_OPTX(Mask, 0);
+    P_FINISH;
+
+    static FName s_Malfunctioning(L"s_Malfunctioning", FNAME_Intrinsic);
+    if (SoundActors[iActor]->bIsGamePlayObject && (((AEGameplayObject *)SoundActors[iActor])->HitPoints <= 0
+        || SoundActors[iActor]->IsInState(s_Malfunctioning)))
+        return;
+    SoundActors[iActor]->PlayActorSound(Sound, Slot, Fade, FadeType, dbValue, Mask);
+    GetStateFrame()->LatentAction = EPATTERN_PollWaitForSound;
+    CurrentSpeech = Sound;
+    CurrentCharacter = iActor;
 }
 
 // AEPattern::execProcessAI (0x28d2b0) -- script native 1416.
@@ -208,7 +231,7 @@ UBOOL AEPattern::IsBodyReachableForRevive(AActor *body, FVector &GoToLocation)
     FVector Point;
     NavMesh->FindTriangle(AI->CurrentSubNavMesh, Location, Triangle, Point, -1, 1, 0, 0, 0x1001);
     if (Triangle < 0) {
-        NavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, body->Location, Triangle, Point, 0x1001, -1, 0, 0);
+        NavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, body->Location, Triangle, &Point, 0x1001, -1, 0, 0);
         if (Point != GDefaultVector && (Point - body->Location).Size() < 70.0f) {
             GoToLocation = Point;
             GoToLocation.Z = Point.Z + 10.0f;
@@ -1140,6 +1163,28 @@ void AEPattern::execTeleport(FFrame &Stack, void *const Result)
     Teleport(MemberIndex, TeleportToActorTag, bDisableIt, bGhostIt, EAIZoneActorTag);
 }
 
+// AEPattern::execAddObjectiveToMission (0x295c00) -- script native 3333.
+void AEPattern::execAddObjectiveToMission(FFrame &Stack, void *const Result)
+{
+    P_GET_STR(Package);
+    P_GET_STR(section);
+    P_GET_STR(Key);
+    P_GET_STR(ID);
+    P_GET_BYTE(Type);
+    P_GET_INT(ratingpt);
+    P_GET_BYTE_OPTX(rule, 0);
+    P_GET_FLOAT_OPTX(TimeLimit, 0.0f);
+    P_GET_INT_OPTX(ObjectivePriority, 0);
+    P_GET_STR_OPTX(detailkey, L"");
+    P_FINISH;
+
+    AEPlayerController *Player = (AEPlayerController *)Members[0];
+    if (Player->bIsPlayer) {
+        Player->MISSION->ObjectiveAdd(Package, section, Key, ID, (ePSObjectiveType)Type, ratingpt,
+            (ePSObjectiveRule)rule, TimeLimit, ObjectivePriority, detailkey);
+    }
+}
+
 // AEPattern::EventJump (0x296070) -- goes to a label at once, or after the current conversation.
 void AEPattern::EventJump(FName JumpLabel)
 {
@@ -1183,6 +1228,50 @@ void AEPattern::execGOAL_Throw(FFrame &Stack, void *const Result)
     Goal->bFlagD = bAlreadyExists;
     Goal->Target = Object;
     AI->AddGoal(Goal, 0);
+}
+
+// AEPattern::execPopUpMessage (0x2964f0) -- script native 3472.
+void AEPattern::execPopUpMessage(FFrame &Stack, void *const Result)
+{
+    P_GET_STR(Package);
+    P_GET_STR(section);
+    P_GET_STR(Key);
+    P_GET_UBOOL_OPTX(bTraining, 1);
+    P_GET_UBOOL_OPTX(bPropagate, 0);
+    P_FINISH;
+
+    const TCHAR *Message = Localize(*section, *Key, *Package, 0, 0, 1);
+    AEPlayerController *Player = (AEPlayerController *)Members[0];
+    if (Player->bIsPlayer) {
+        if (Level->bMultiplayerMap) {
+            if (bTraining) {
+                UBOOL bHighRes = 0;
+                for (INT i = 0; i < Level->Game->pPlayerList.Num(); i++) {
+                    if (((AEPlayerController *)Level->Game->pPlayerList(i))->IsUsingHighResObject())
+                        bHighRes = 1;
+                }
+                for (INT j = 0; j < Level->Game->pPlayerList.Num(); j++)
+                    Level->Game->pPlayerList(j)->VirtualSlot184(21, (INT)Message, bHighRes);
+            } else {
+                for (INT i = 0; i < Level->Game->pPlayerList.Num(); i++) {
+                    if (bPropagate) {
+                        Player = (AEPlayerController *)Level->Game->pPlayerList(i);
+                        Player->MISSION->SetMessage(Message);
+                        Player->VirtualSlot184(23, (INT)Message, 0);
+                    } else if (Player == Level->Game->pPlayerList(i)) {
+                        Player->MISSION->SetMessage(Message);
+                        Player->VirtualSlot184(23, (INT)Message, 0);
+                        break;
+                    }
+                }
+            }
+        } else if (bTraining) {
+            Player->VirtualSlot184(21, (INT)Message, 0);
+        } else {
+            Player->MISSION->SetMessage(Message);
+            Player->VirtualSlot184(23, (INT)Message, 0);
+        }
+    }
 }
 
 // AEPattern::execEnd (0x296bc0) -- script native 1433.
@@ -1255,6 +1344,73 @@ void AEPattern::execSpeech(FFrame &Stack, void *const Result)
     Speak(Text, SoundData, CharacterIndex, Event, progression, bGameOver);
 }
 
+// AEPattern::AddBehavior (0x299180) -- puts an event with its state and label on the list of behaviours. The help for
+// another character comes first.
+void AEPattern::AddBehavior(FName StateName, FName Label, FEAIEvent AIEvent, INT OwnerID, UBOOL bInsertAfterCurrent)
+{
+    static FName StartSecondBranch(L"StartSecondBranch", FNAME_Intrinsic);
+    static FName Begin(L"Begin", FNAME_Intrinsic);
+
+    if (!AI)
+        return;
+    AIEvent.bFinished = 0;
+    if (AI->CurrentNavMesh) {
+        INT Triangle;
+        FVector Point;
+        AI->CurrentNavMesh->FindTriangle(AI->CurrentSubNavMesh, AIEvent.EventLocation, Triangle, Point, -1, 1, 0, 0,
+            0x1001);
+        if (Triangle < 0)
+            AI->CurrentNavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, AIEvent.EventLocation, Triangle,
+                0, 0x1001, -1, 0, 0);
+        AIEvent.Zone = AI->CurrentNavMesh->FindZoneOfTriangle(Triangle, -1);
+    } else {
+        AIEvent.Zone = -1;
+    }
+
+    INT i;
+    if (Label == StartSecondBranch && BehaviorList.Num() > 1) {
+        for (i = 0; i < BehaviorList.Num(); i++) {
+            if (AIEvent.Zone == BehaviorList(i).Zone)
+                return;
+        }
+    }
+
+    AI->AIManager->BehaviorID++;
+    AIEvent.BehaviorID = AI->AIManager->BehaviorID;
+    AIEvent.StateName = StateName;
+    AIEvent.Label = Label;
+    AIEvent.OwnerID = OwnerID;
+    if (StateName != StateDoor && StateName != StateLadder) {
+        RemoveOldBehaviors(1, 0);
+    } else {
+        for (i = 0; i < BehaviorList.Num(); i++) {
+            FEAIEvent &Behavior = BehaviorList(i);
+            Behavior.bFinished = 0;
+        }
+    }
+
+    if (AIEvent.EventType == AI_HELP_REQUEST)
+        InsertHelpBehavior(AIEvent, bInsertAfterCurrent);
+    else if (AIEvent.StateName == Search)
+        InsertSearchBehavior(AIEvent, bInsertAfterCurrent);
+    else if (AIEvent.StateName == Revive)
+        InsertReviveBehavior(AIEvent, bInsertAfterCurrent);
+    else
+        InsertBehavior(AIEvent, bInsertAfterCurrent);
+
+    INT Index = 0;
+    while (Index < BehaviorList.Num()) {
+        if (BehaviorList(Index).StateName == StateProvideHelp) {
+            FEAIEvent Event = BehaviorList(Index);
+            BehaviorList.Remove(Index);
+            BehaviorList.Insert(0);
+            BehaviorList(0) = Event;
+            return;
+        }
+        Index++;
+    }
+}
+
 // AEPattern::execAddBehavior (0x299510) -- script native 2247.
 void AEPattern::execAddBehavior(FFrame &Stack, void *const Result)
 {
@@ -1321,71 +1477,4 @@ void AEPattern::execCleanUpAndGoToNextBehavior(FFrame &Stack, void *const Result
     StateEvent.bFinished = 1;
     StateEvent.bFinishedBecauseCleanUp = 1;
     AddAndGoToNextBehavior(StateName, Label, AIEvent, -1);
-}
-
-// AEPattern::AddBehavior (0x299180) -- puts an event with its state and label on the list of behaviours. The help for
-// another character comes first.
-void AEPattern::AddBehavior(FName StateName, FName Label, FEAIEvent AIEvent, INT OwnerID, UBOOL bInsertAfterCurrent)
-{
-    static FName StartSecondBranch(L"StartSecondBranch", FNAME_Intrinsic);
-    static FName Begin(L"Begin", FNAME_Intrinsic);
-
-    if (!AI)
-        return;
-    AIEvent.bFinished = 0;
-    if (AI->CurrentNavMesh) {
-        INT Triangle;
-        FVector Point;
-        AI->CurrentNavMesh->FindTriangle(AI->CurrentSubNavMesh, AIEvent.EventLocation, Triangle, Point, -1, 1, 0, 0,
-            0x1001);
-        if (Triangle < 0)
-            AI->CurrentNavMesh->FindNearestTriangle(AI->CurrentSubNavMesh, AIEvent.EventLocation, Triangle,
-                *(FVector *)0, 0x1001, -1, 0, 0);
-        AIEvent.Zone = AI->CurrentNavMesh->FindZoneOfTriangle(Triangle, -1);
-    } else {
-        AIEvent.Zone = -1;
-    }
-
-    INT i;
-    if (Label == StartSecondBranch && BehaviorList.Num() > 1) {
-        for (i = 0; i < BehaviorList.Num(); i++) {
-            if (AIEvent.Zone == BehaviorList(i).Zone)
-                return;
-        }
-    }
-
-    AI->AIManager->BehaviorID++;
-    AIEvent.BehaviorID = AI->AIManager->BehaviorID;
-    AIEvent.StateName = StateName;
-    AIEvent.Label = Label;
-    AIEvent.OwnerID = OwnerID;
-    if (StateName != StateDoor && StateName != StateLadder) {
-        RemoveOldBehaviors(1, 0);
-    } else {
-        for (i = 0; i < BehaviorList.Num(); i++) {
-            FEAIEvent &Behavior = BehaviorList(i);
-            Behavior.bFinished = 0;
-        }
-    }
-
-    if (AIEvent.EventType == AI_HELP_REQUEST)
-        InsertHelpBehavior(AIEvent, bInsertAfterCurrent);
-    else if (AIEvent.StateName == Search)
-        InsertSearchBehavior(AIEvent, bInsertAfterCurrent);
-    else if (AIEvent.StateName == Revive)
-        InsertReviveBehavior(AIEvent, bInsertAfterCurrent);
-    else
-        InsertBehavior(AIEvent, bInsertAfterCurrent);
-
-    INT Index = 0;
-    while (Index < BehaviorList.Num()) {
-        if (BehaviorList(Index).StateName == StateProvideHelp) {
-            FEAIEvent Event = BehaviorList(Index);
-            BehaviorList.Remove(Index);
-            BehaviorList.Insert(0);
-            BehaviorList(0) = Event;
-            return;
-        }
-        Index++;
-    }
 }

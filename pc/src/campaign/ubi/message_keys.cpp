@@ -3,17 +3,18 @@
 //
 // The names are invented.
 
+#include "debug_print.h"
 #include "empty_text.h"
 #include "message_keys.h"
 #include "crypto_calls.h"
 
+#include <stdio.h>
 #include <string.h>
 #include <time.h>
 #include "connect_elem.h"
 
 extern "C" int __cdecl _snprintf( char* Text, size_t Size, const char* Format, ... );
 
-void __cdecl UbiDebugPrint( const char* Format, ... );
 __int64 __cdecl UbiGetMilliseconds();
 
 // UbiMessageKeys::UbiMessageKeys: the first object also makes what all of them share.
@@ -218,10 +219,21 @@ void UbiMessageKeys::FeedRandom()
     UbiGetMilliseconds();
 }
 
-// The steps of the exchange of keys.
-enum {
-    KEYS_PUBLIC_KEY = 1,
-    KEYS_SESSION_KEY = 2,
-    KEYS_CLEAR = 3
-};
+// UbiMessageKeys::PrintKey: writes a key, or the own one, to the console.
+void UbiMessageKeys::PrintKey( const UbiSessionKey* InKey )
+{
+    unsigned int i;
+
+    if ( InKey == 0 ) {
+        if ( SessionKey.Bytes != 0 ) {
+            for ( i = 0; i < SessionKey.Size; i++ ) {
+                printf( "%02x", SessionKey.Bytes[i] );
+            }
+        }
+    } else {
+        for ( i = 0; i < InKey->Size; i++ ) {
+            printf( "%02x", InKey->Bytes[i] );
+        }
+    }
+}
 

@@ -54,6 +54,8 @@ public:
         unsigned short LocalPort );
     bool AskAddress( int ServerId );
     bool Disconnect( int ServerId );
+    void DisconnectAll();
+    void Clear();
     void ClearSent();
     void ClearReceived();
     bool HasServer( int ServerId );
@@ -66,6 +68,7 @@ public:
     bool Send( int RoomId, int ServerId, int Type, int Priority, clDataList Data );
     void AddMessage( int Where, int RoomId, int ServerId, unsigned char Type,
         unsigned char Priority, clDataList Data );
+    bool SendTo( int ServerId, int Type, int Priority, clDataList Data );
     bool SendToAllServers( int Type, int Priority, clDataList Data );
     bool AddServer( int ServerId, const char* InAddress, unsigned short InPort );
     bool SetAddress( int ServerId, const char* InAddress, unsigned short InPort );

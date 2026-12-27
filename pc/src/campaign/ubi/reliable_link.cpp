@@ -2,14 +2,30 @@
 
 #include "link.h"
 
+enum {
+    SecureTimeout = 10                      // seconds
+};
+
 // clSRPGSClient::~clSRPGSClient
 clSRPGSClient::~clSRPGSClient()
 {
 }
 
-// clSRProtocol::Connect: a protocol that does not say how cannot connect.
-bool clSRProtocol::Connect( unsigned int Address, unsigned short Port, unsigned short LocalPort,
-    int unk_arg4 )
+// clSRProtocol::Connect: a protocol that is no client cannot connect.
+bool clSRProtocol::Connect( unsigned int Address, unsigned short InPeerPort,
+    unsigned short InLocalPort, bool bShared )
+{
+    return false;
+}
+
+// clSRProtocol::Listen: a protocol that is no server cannot listen.
+bool clSRProtocol::Listen( unsigned short InPort )
+{
+    return false;
+}
+
+// clSRProtocol::Listen
+bool clSRProtocol::Listen( const char* Address, unsigned short InPort )
 {
     return false;
 }
@@ -21,13 +37,13 @@ clSRPGSConnect::clSRPGSConnect( clSRProtocol* InLink, unsigned InKeepAliveTime,
 {
     Link = InLink;
     Link->KeepAliveTime = InKeepAliveTime;
-    Link->Timeout = InTimeout;
+    Link->SilenceTime = InTimeout;
 }
 
 // clSRPGSConnect::~clSRPGSConnect
 clSRPGSConnect::~clSRPGSConnect()
 {
-    ( Link->*Link->Close )();
+    ( Link->*Link->Abort )();
     delete Link;
 }
 
@@ -39,22 +55,28 @@ bool clSRPGSConnect::Tick()
         return false;
     }
     SendMessages();
-    return ( Link->*Link->Tick )();
+    return ( Link->*Link->Update )();
 }
 
 // clSRPGSConnect::Disconnect
 bool clSRPGSConnect::Disconnect()
 {
-    ( Link->*Link->Disconnect )();
+    ( Link->*Link->Shutdown )();
     return true;
 }
 
 // clSRPGSConnect::IsConnected
 bool clSRPGSConnect::IsConnected()
 {
-    if ( Link->State == clSRProtocol::Connected ) {
+    if ( Link->CurrentState == clSRProtocol::Connected ) {
         return true;
     }
+    return false;
+}
+
+// clSRPGSConnect::Connect: a link that is no client cannot connect.
+bool clSRPGSConnect::Connect( const char* Name, unsigned short InPort, unsigned short LocalPort )
+{
     return false;
 }
 
@@ -87,6 +109,37 @@ bool clSRPGSConnect::SendMessages()
     return true;
 }
 
+// clSRPGSConnect::InitializeSecureTransmission: sends the public key and waits for the other
+// side's answer.
+bool clSRPGSConnect::InitializeSecureTransmission()
+{
+    if ( bSecure ) {
+        return true;
+    }
+    if ( Link->CurrentState != clSRProtocol::Connected ) {
+        return false;
+    }
+
+    UbiRsaPublicKey PublicKey;
+
+    Keys->GetPublicKey( &PublicKey );
+    SendKeys( KEYS_PUBLIC_KEY, (const char*)&PublicKey, sizeof( PublicKey ) );
+
+    unsigned Start = time( 0 );
+
+    while ( time( 0 ) - Start < SecureTimeout ) {
+        if ( !Tick() ) {
+            return false;
+        }
+        delete GetMessage();
+        if ( bSecure ) {
+            return true;
+        }
+    }
+    bSecure = false;
+    return true;
+}
+
 // clSRPGSClient::clSRPGSClient
 clSRPGSClient::clSRPGSClient( unsigned KeepAliveTime, unsigned char Sender,
     unsigned char Receiver, int Timeout )
@@ -111,5 +164,34 @@ bool clSRPGSClient::Connect( const char* Name, unsigned short InPort, unsigned s
 
 // clSRPClient::~clSRPClient
 clSRPClient::~clSRPClient()
+{
+}
+
+// clSRPGSServer::clSRPGSServer
+clSRPGSServer::clSRPGSServer( unsigned KeepAliveTime, unsigned char Sender,
+    unsigned char Receiver, int Timeout )
+    : clSRPGSConnect( new clSRPServer, KeepAliveTime, Sender, Receiver, Timeout )
+{
+}
+
+// clSRPGSServer::~clSRPGSServer
+clSRPGSServer::~clSRPGSServer()
+{
+}
+
+// clSRPGSServer::Accept: the next connection that is ready, or none.
+clSRProtocol* clSRPGSServer::Accept()
+{
+    return Link->Accept();
+}
+
+// clSRPGSServer::Listen
+bool clSRPGSServer::Listen( const char* InAddress, unsigned short InPort )
+{
+    return Link->Listen( InAddress, InPort );
+}
+
+// clSRPServer::~clSRPServer
+clSRPServer::~clSRPServer()
 {
 }

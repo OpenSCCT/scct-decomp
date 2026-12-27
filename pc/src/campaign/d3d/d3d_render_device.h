@@ -241,6 +241,7 @@ public:
 
     FD3DResource *GetCachedResource(QWORD CacheId);         // 0x37f770
     void FlushCachedResource(QWORD CacheId);                // 0x37f7b0
+    void SetQuadStreams();                                      // 0x381870, the name is invented
     void CommitStates();                                    // 0x382910
     void ResetStates();
     void Unk_386c20();
@@ -291,6 +292,17 @@ public:
     {
         States.SamplerStates[Stage][State].Set(Value, States.ChangedSamplerStates);
     }
+    // The filters that the user chose, and the usual ones. The names are invented.
+    __forceinline void SetChosenFilters(INT Stage)
+    {
+        SetSamplerState(Stage, D3DSI_MinFilter, MinFilter);
+        SetSamplerState(Stage, D3DSI_MagFilter, MagFilter);
+    }
+    __forceinline void ResetFilters(INT Stage)
+    {
+        SetSamplerState(Stage, D3DSI_MinFilter, D3DTEXF_LINEAR);
+        SetSamplerState(Stage, D3DSI_MagFilter, D3DTEXF_LINEAR);
+    }
     __forceinline void SetStageState(INT Stage, INT State, DWORD Value)
     {
         States.StageStates[Stage][State].Set(Value, States.ChangedStageStates);
@@ -325,6 +337,16 @@ public:
         States.VertexShader = VertexShaders[Index][Declaration];
         States.VertexDeclaration = VertexDeclarations[Declaration];
     }
+    __forceinline void SetVertexShader2(INT Index, INT Declaration)
+    {
+        States.VertexShader = VertexShaders2[Index][Declaration];
+        States.VertexDeclaration = VertexDeclarations[Declaration];
+    }
+    __forceinline void SetVertexShader3(INT Index, INT Declaration)
+    {
+        States.VertexShader = VertexShaders3[Index][Declaration];
+        States.VertexDeclaration = VertexDeclarations[Declaration];
+    }
     __forceinline void SetPixelShader(IDirect3DPixelShader9 *Shader)
     {
         if (Shader != States.DevicePixelShader) {
@@ -341,6 +363,43 @@ public:
             States.DevicePixelShader = Shader;
             PixelShaders = 0;
             Device->SetPixelShader(Shader);
+        }
+    }
+
+    __forceinline void SetPlainPixelShader3(INT Index)
+    {
+        IDirect3DPixelShader9 *Shader = PlainPixelShaders3[Index];
+        if (Shader != States.DevicePixelShader) {
+            States.DevicePixelShader = Shader;
+            PixelShaders = 0;
+            Device->SetPixelShader(Shader);
+        }
+    }
+
+    // Switches a part of the pixel shader on or off. Models 2 and 3 have a shader for each choice. The name is invented.
+    __forceinline void SetPixelShaderOption(INT Index, const UBOOL &Value)
+    {
+        if (ShaderLevel != 2 && ShaderLevel != 3) {
+            Device->SetPixelShaderConstantB(Index, &Value, 1);
+        } else {
+            PixelShaderOptions[Index] = Value;
+            PixelShaderChanged = 1;
+        }
+    }
+
+    // Chooses a pixel shader of model 2, or the shaders with the options where the device has some. The name is invented.
+    __forceinline void SetPixelShaderFamily(INT Index)
+    {
+        IDirect3DPixelShader9 *Shader = PlainPixelShaders2[Index];
+        if (Shader != States.DevicePixelShader) {
+            States.DevicePixelShader = Shader;
+            if (PixelShaderFamilies[Index]) {
+                PixelShaders = PixelShaderFamilies[Index];
+            } else {
+                PixelShaders = 0;
+                Device->SetPixelShader(Shader);
+            }
+            PixelShaderChanged = 1;
         }
     }
 

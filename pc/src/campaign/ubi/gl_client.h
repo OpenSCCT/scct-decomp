@@ -102,6 +102,33 @@ public:
     int CallAlgorithm( unsigned int Function, const AlgorithmValue* Values, int Count, AlgorithmCallback
         Callback, void* UserData, unsigned int* CallId );
 
+    bool SendAccountSleep();
+    bool SendAccountWakeUp();
+    bool SendFriendList();
+    bool SendPagePlayer( const char* Name, const char* Text );
+    bool SendStatusChange( int First, int Second );
+    bool SendChangeFriend( const char* Name, const char* Text, int Number );
+    bool SendSearchPlayer( const char* Name, const char* First, const char* Second,
+        const char* Third, const char* Fourth, int SearchKind, const char* Language );
+    bool SendFriendsRequest98( const char* Name );
+    bool SendNewMaster( int RoomId, int ServerId, const char* Name );
+    bool SendGetParentGroupId( int GroupId, int ServerId );
+    bool SendLobbyRequest2e( int RoomId, int ServerId );
+    bool SendUpdateGameInfo( int RoomId, int ServerId, const char* Info, int InfoSize,
+        unsigned short Kind, const char* Text );
+    bool SendLobbyRequest25( int RoomId, int ServerId );
+    bool AskLadderPlaces( int First, int Count );
+    bool SetLadderConditions( const CLadderCondition** Conditions, unsigned int Count );
+    bool GetLadderProperty( unsigned int RequestId, const char* Name, char* Value );
+    bool OpenPersistentData();
+    bool ClosePersistentData();
+    bool TickPersistentData( unsigned int Limit, unsigned int DispatchLimit );
+    int ReadPrivateData( const char* Group, int First, int Second );
+    int StorePrivateData( const char* Group, int First, int Second, const char* Data, int Size );
+    int ReadPublicData( const char* Group, int First, int Second, const char* PlayerName );
+    int StorePublicData( const char* Group, int First, int Second, const char* Data, int Size );
+    bool GetLocalAddressText( char* Text );
+
     UbiClients* Clients;
 };
 

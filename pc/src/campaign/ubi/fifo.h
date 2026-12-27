@@ -31,6 +31,8 @@ public:
     bool Read( int Size, char* Target );
     bool Peek( int Size, char* Target ) const;
     bool Clear();
+    bool Save( const char* FileName );
+    bool Load( const char* FileName );
 
     // HasRoom: whether the queue holds no more than it should.
     bool HasRoom() const

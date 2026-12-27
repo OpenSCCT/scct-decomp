@@ -52,6 +52,42 @@ bool LobbyClient::ReadLobbyLogin( unsigned char* Result, int* Error )
     return CheckReply( LOBBY_LOGIN, Result, Error ) ? true : false;
 }
 
+// LobbyClient::EnterAddedRoom
+bool LobbyClient::EnterAddedRoom( const clDataList* Data, short* Kind, char* Name, int* GroupId,
+    int* ServerId, int* ParentId, int* Flags, short* unk_a6, char* Host,
+    char* unk_a8, char* unk_a9, void* Info, int InfoSize, unsigned int* MaxPlayers, unsigned int* NumPlayers,
+    int* Port )
+{
+    if ( Connection == 0 ) {
+        return false;
+    }
+    if ( !ReadRoom( Data, Kind, Name, GroupId, ServerId, ParentId, Flags, unk_a6, Host, unk_a8,
+            unk_a9, Info, InfoSize, MaxPlayers, NumPlayers, Port ) ) {
+        return false;
+    }
+    Connection->AddRoom( *GroupId, *ServerId );
+    return true;
+}
+
+// LobbyClient::EnterAddedRoom
+bool LobbyClient::EnterAddedRoom( const clDataList* Data, short* Kind, char* Name, int* RoomId,
+    int* ServerId, int* GroupId, int* Flags, short* unk_a6, char* Host, char* unk_a8,
+    char* unk_a9, char* Version, char* Game, void* Info, int InfoSize, unsigned int* MaxPlayers,
+    unsigned int* NumPlayers, unsigned int* MaxVisitors, unsigned int* NumVisitors, char* Address, char* LocalAddress,
+    int* Port )
+{
+    if ( Connection == 0 ) {
+        return false;
+    }
+    if ( !ReadRoom( Data, Kind, Name, RoomId, ServerId, GroupId, Flags, unk_a6, Host, unk_a8,
+            unk_a9, Version, Game, Info, InfoSize, MaxPlayers, NumPlayers, MaxVisitors, NumVisitors,
+            Address, LocalAddress, Port ) ) {
+        return false;
+    }
+    Connection->AddRoom( *RoomId, *ServerId );
+    return true;
+}
+
 // LobbyClient::EnterRoom
 bool LobbyClient::EnterRoom( const clDataList* Data, short* Kind, char* Name, int* GroupId,
     int* ServerId, int* ParentId, int* Flags, short* unk_a6, char* Host,
@@ -271,6 +307,29 @@ bool LobbyClient::ReadGroupRemoved( int* GroupId, int* ServerId )
     return true;
 }
 
+// LobbyClient::ReadPlayerLeft
+bool LobbyClient::ReadPlayerLeft( char* Name, int* GroupId, int* ServerId )
+{
+    clDataList Values;
+    clDataList Answer;
+
+    WaitFor( LOBBY_PLAYER_LEFT );
+    if ( Message == 0 ) {
+        return false;
+    }
+    *ServerId = Message->ServerId;
+    if ( !Message->Data->GetList( &Values, 1 ) ) {
+        return false;
+    }
+    if ( !Values.GetText( Name, 0, 0x21 ) ) {
+        return false;
+    }
+    if ( !Values.GetNumber( GroupId, 1 ) ) {
+        return false;
+    }
+    return true;
+}
+
 // LobbyClient::ReadCreateRoom
 bool LobbyClient::ReadCreateRoom( unsigned char* Result, int* Error, char* Name, int* RoomId,
     int* ServerId )
@@ -453,7 +512,7 @@ bool LobbyClient::ReadKicked( int* RoomId, int* ServerId, char* Reason )
 }
 
 // LobbyClient::ReadGroupConfigUpdate
-bool LobbyClient::ReadGroupConfigUpdate( int* RoomId, int* ServerId, unsigned int* Flags )
+bool LobbyClient::ReadGroupConfigUpdate( int* RoomId, int* ServerId, int* Flags )
 {
     clDataList Values;
 
@@ -541,7 +600,7 @@ bool LobbyClient::ReadLeaveGroup( unsigned char* Result, int* Error, int* GroupI
 }
 
 // LobbyClient::ReadMatchStarted
-bool LobbyClient::ReadMatchStarted( int* RoomId, int* ServerId, int* MatchId )
+bool LobbyClient::ReadMatchStarted( int* RoomId, int* ServerId, unsigned int* MatchId )
 {
     clDataList Values;
 
@@ -1119,7 +1178,7 @@ bool LobbyClient::OnGroupConfigUpdate()
 {
     int RoomId;
     int ServerId;
-    unsigned int Flags;
+    int Flags;
 
     if ( ReadGroupConfigUpdate( &RoomId, &ServerId, &Flags ) ) {
         Callbacks->OnGroupConfigUpdate( RoomId, ServerId, Flags );
@@ -1133,7 +1192,7 @@ bool LobbyClient::OnMatchStarted()
 {
     int RoomId;
     int ServerId;
-    int MatchId = 0;
+    unsigned int MatchId = 0;
 
     if ( ReadMatchStarted( &RoomId, &ServerId, &MatchId ) ) {
         Callbacks->OnMatchStarted( RoomId, ServerId, MatchId );

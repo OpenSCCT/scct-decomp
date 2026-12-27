@@ -251,3 +251,107 @@ int UbiClients::OpenAlgorithms( const char* InName )
 {
     return Services->OpenAlgorithms( InName );
 }
+
+// UbiClients::SendAccountSleep
+bool UbiClients::SendAccountSleep()
+{
+    return Accounts->SendSleep();
+}
+
+// UbiClients::SendAccountWakeUp
+bool UbiClients::SendAccountWakeUp()
+{
+    return Accounts->SendWakeUp();
+}
+
+// UbiClients::SendFriendList
+bool UbiClients::SendFriendList()
+{
+    return Friends->SendFriendList();
+}
+
+// UbiClients::SendPagePlayer
+bool UbiClients::SendPagePlayer( const char* Name, const char* Text )
+{
+    return Friends->SendPagePlayer( Name, Text );
+}
+
+// UbiClients::SendStatusChange
+bool UbiClients::SendStatusChange( int First, int Second )
+{
+    return Friends->SendStatusChange( First, Second );
+}
+
+// UbiClients::SendChangeFriend
+bool UbiClients::SendChangeFriend( const char* Name, const char* Text, int Number )
+{
+    return Friends->SendChangeFriend( Name, Text, Number );
+}
+
+// UbiClients::SendSearchPlayer
+bool UbiClients::SendSearchPlayer( const char* Name, const char* First, const char* Second,
+    const char* Third, const char* Fourth, int SearchKind, const char* Language )
+{
+    return Friends->SendSearchPlayer( Name, First, Second, Third, Fourth, SearchKind, Language );
+}
+
+// UbiClients::SendFriendsRequest98
+bool UbiClients::SendFriendsRequest98( const char* Name )
+{
+    return Friends->SendRequest98( Name );
+}
+
+// UbiClients::SendNewMaster
+bool UbiClients::SendNewMaster( int RoomId, int ServerId, const char* Name )
+{
+    return Lobby->SendNewMaster( RoomId, ServerId, Name );
+}
+
+// UbiClients::SendGetParentGroupId
+bool UbiClients::SendGetParentGroupId( int GroupId, int ServerId )
+{
+    return Lobby->SendGetParentGroupId( GroupId, ServerId );
+}
+
+// UbiClients::SendUpdatePing
+bool UbiClients::SendUpdatePing( int RoomId, int ServerId, unsigned short Ping )
+{
+    return Lobby->SendUpdatePing( RoomId, ServerId, Ping );
+}
+
+// UbiClients::SendLobbyRequest2e
+bool UbiClients::SendLobbyRequest2e( int RoomId, int ServerId )
+{
+    return Lobby->SendRequest2e( RoomId, ServerId );
+}
+
+// UbiClients::SendUpdateGameInfo
+bool UbiClients::SendUpdateGameInfo( int RoomId, int ServerId, const char* Info, int InfoSize,
+    unsigned short Kind, const char* Text )
+{
+    return Lobby->SendUpdateGameInfo( RoomId, ServerId, Info, InfoSize, Kind, Text );
+}
+
+// UbiClients::SendLobbyRequest25
+bool UbiClients::SendLobbyRequest25( int RoomId, int ServerId )
+{
+    return Lobby->SendRequest25( RoomId, ServerId );
+}
+
+// UbiClients::AskLadderPlaces
+bool UbiClients::AskLadderPlaces( int First, int Count )
+{
+    return Services->AskLadderPlaces( First, Count );
+}
+
+// UbiClients::SetLadderConditions
+bool UbiClients::SetLadderConditions( const CLadderCondition** Conditions, unsigned int Count )
+{
+    return Services->SetLadderConditions( Conditions, Count );
+}
+
+// UbiClients::GetLadderProperty
+bool UbiClients::GetLadderProperty( unsigned int RequestId, const char* Name, char* Value )
+{
+    return Services->GetLadderProperty( RequestId, Name, Value );
+}
