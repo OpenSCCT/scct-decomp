@@ -391,6 +391,31 @@ def report(root):
     return dict(schema_version=1, editions=editions)
 
 
+def badge(label, text, color):
+    """A small picture with one figure for the README, drawn here so that it needs no outside service."""
+    width = 20 + 8 * len(text)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="24" role="img" aria-label="{label}: {text}">'
+            f'<title>{label}: {text}</title><rect width="{width}" height="24" rx="4" fill="{color}"/>'
+            f'<text x="{width // 2}" y="16.5" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold" '
+            f'font-family="Verdana,DejaVu Sans,Geneva,sans-serif" textLength="{width - 20}">{text}</text></svg>\n')
+
+
+def badges(root):
+    """The README's badges as {file name: SVG text}, from the two committed reports."""
+    reports = root / "reports"
+    feed = json.loads((reports / "progress.json").read_text(encoding="utf-8"))
+    rules = json.loads((reports / "rules.json").read_text(encoding="utf-8"))
+    figures = {t["id"]: t for edition in feed["editions"] for t in edition["targets"]}
+    clean = {t["id"]: t["verified_under_rules"]["bytes"] for t in rules["targets"]}
+    made = {}
+    for name, target in (("versus", "steam-252084-versus"), ("campaign", "steam-252084-campaign")):
+        total = figures[target]["total_bytes"]
+        made[f"{name}-matched.svg"] = badge(f"{name.title()} matched", f"{int(figures[target]['percent'] * 100) / 100:g}%", "#238636")
+        made[f"{name}-cleaned-up.svg"] = badge(
+            f"{name.title()} cleaned up", f"{clean[target] // 1000:,} KB of {total // 1000:,} KB", "#1f6feb")
+    return made
+
+
 def verify(target, original):
     data = original.read_bytes()
     if inspect(data) != target["image"]:
@@ -551,6 +576,8 @@ def main():
             cmd.add_argument("rebuilt", type=Path)
     generate = commands.add_parser("report", help="regenerate the public progress feed")
     generate.add_argument("--check", action="store_true", help="fail when the committed feed is stale")
+    pictures = commands.add_parser("badges", help="redraw the README's badges from both reports")
+    pictures.add_argument("--check", action="store_true", help="fail when a committed badge is stale")
     args = parser.parse_args()
     if args.command == "identify":
         print(encoded(inspect(args.file.read_bytes())), end="")
@@ -564,6 +591,15 @@ def main():
             match(folder, target, args.unit, args.retail, args.rebuilt)
             save_receipt(path, next(u for u in target["units"] if u["id"] == args.unit), write)
         print(f"Verified {target['label']}")
+    elif args.command == "badges":
+        folder = ROOT / "reports" / "badges"
+        for name, text in badges(ROOT).items():
+            if not args.check:
+                folder.mkdir(exist_ok=True)
+                (folder / name).write_text(text, encoding="utf-8", newline="\n")
+            elif not (folder / name).is_file() or (folder / name).read_text(encoding="utf-8") != text:
+                raise ValueError(f"stale badge {name}; run the badges command")
+        print("Badges are current.")
     else:
         feed = report(ROOT)
         path = ROOT / "reports" / "progress.json"

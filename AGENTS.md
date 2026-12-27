@@ -178,7 +178,7 @@ Set `$game` to the Steam folder and `$cl` to the Toolkit 2003 `cl.exe`
 | `rules`: every finding | `local/bin/rules --findings` |
 | `rules`: why one unit is pending | `local/bin/rules --explain <unit id>` |
 | `rules`: functions that reach an original assembly helper | `local/bin/rules --helpers` |
-| regenerate the reports | `python tools/progress.py report` and `local/bin/rules --json reports/rules.json` |
+| regenerate the reports | `python tools/progress.py report`, `local/bin/rules --json reports/rules.json`, then `python tools/progress.py badges` |
 | tests | `python -m unittest discover -s tools`, `sh tools/rules/test_rules.sh`, `sh tools/evidence/test_symindex.sh`, `sh tools/evidence/test_libsections.sh` |
 
 ### Receipts

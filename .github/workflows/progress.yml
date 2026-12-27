@@ -36,6 +36,8 @@ jobs:
         run: |
           cc -std=c99 -O2 -Wall -Wextra -o "$RUNNER_TEMP/rules" tools/rules/rules.c
           "$RUNNER_TEMP/rules" --check
+      - name: Check the README's badges
+        run: python -I tools/progress.py badges --check
 
   bytematch:
     needs: progress
