@@ -15,6 +15,8 @@ public:
     virtual ReferenceCounted *AddReference();   // 0x4a46a0
     virtual void ReleaseReference();            // 0x4a46e0
 
+    unsigned short GetRefCount() const;         // 0x4a4730: a text names it
+
 private:
     unsigned short m_references;                // +0x04
 

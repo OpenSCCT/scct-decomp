@@ -120,33 +120,46 @@ public:
     void setData(int first, int count, const hkVector4* data); // 0x71a840
     // Obeys the commands (0x71b800).
     void runScheme(
-        hkGenericConstraintScheme& scheme, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintScheme& scheme, const hkConstraintInput& input,
+            hkConstraintOutput& output);
 
     // One command each. They take the numbers that follow the command from both lists.
     void constrainAllLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void constrainLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void constrainToAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void constrainAllAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void limitTwist(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void rubAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void rubLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void limitLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void limitAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void limitCone(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void driveAngular(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
     void driveLinear(int*& command, hkVector4*& data, hkGenericConstraintScheme& scheme,
-        hkGenericConstraintState& state, const hkConstraintInput& input, hkConstraintOutput& output);
+        hkGenericConstraintState& state, const hkConstraintInput& input,
+            hkConstraintOutput& output);
 
     hkGenericConstraintScheme m_scheme;
 };
@@ -170,7 +183,8 @@ public:
     int setLinearLimit(unsigned char axis, hkReal minimum, hkReal maximum);
     int setAngularLimit(unsigned char axis, hkReal minimum, hkReal maximum);
     int setConeLimit(unsigned char axis, hkReal angle);
-    int setTwistLimit(unsigned char twistAxis, unsigned char planeAxis, hkReal minimum, hkReal maximum);
+    int setTwistLimit(unsigned char twistAxis, unsigned char planeAxis, hkReal minimum,
+        hkReal maximum);
     int setAngularMotor(unsigned char axis, hkMotorController* motor);
     int setLinearMotor(unsigned char axis, hkMotorController* motor);
     int setAngularFriction(unsigned char axis, hkReal friction);

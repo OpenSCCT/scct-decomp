@@ -1,6 +1,7 @@
 // import_object.h -- the base of everything that a Havok 1 .hke file holds
 //
-// The names in this file are invented; "World", "Subspace" and the like are what the file reader calls the objects.
+// The names in this file are invented; "World", "Subspace" and the like are what the file reader
+// calls the objects.
 #ifndef CAMPAIGN_LIB_HAVOK_IMPORT_IMPORT_OBJECT_H
 #define CAMPAIGN_LIB_HAVOK_IMPORT_IMPORT_OBJECT_H
 
@@ -21,7 +22,8 @@ public:
     void makeName();
     void setName(const char* name);
     void skipSection(
-        const char* reason, hkImportStream& stream, const char* endToken, hkImportLog& log, hkBool isMarker);
+        const char* reason, hkImportStream& stream, const char* endToken, hkImportLog& log,
+            hkBool isMarker);
 
     char* m_name;
     char m_text[200];

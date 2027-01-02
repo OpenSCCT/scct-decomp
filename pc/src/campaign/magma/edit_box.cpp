@@ -50,7 +50,8 @@ bool EditBox::OnMouseLeave(Widget &widget)
 void EditBox::Tick(int milliseconds, int elapsed)
 {
     if (background.GetArea())
-        background.GetTiming()->Advance(&time, &playing, background.GetArea(), milliseconds, elapsed);
+        background.GetTiming()->Advance(&time, &playing, background.GetArea(), milliseconds,
+                                        elapsed);
     if (caret.GetArea())
         caret.GetTiming()->Start(caret.GetArea(), caret.GetArea()->GetTime(), elapsed);
 }
@@ -84,35 +85,6 @@ void EditBox::UpdateCursor()
     }
 }
 
-// EditBox::PlaceCaret
-void EditBox::PlaceCaret(Widget &widget, const Point &point)
-{
-    Child *child = FindLabel();
-    if (child) {
-        Text *label = static_cast<Text *>(child->content);
-        float scale = label->GetScale();
-        WideString shown;
-        cursor.GetShownText(shown);
-        unsigned short count = shown.length();
-        const TextKeyframe *labelOrigin = label->GetKeyframe();
-        const PositionKeyframe *origin = static_cast<const PositionKeyframe *>(keyframe);
-        int x = point.x - origin->position.x - labelOrigin->region.left - label->GetIndent(shown.c_str());
-        int width = 0;
-        int first = -label->GetFont()->GetCharacterWidth(' ') * scale * 0.5f;
-        if (x >= first) {
-            for (unsigned short i = 0; i < count; ++i) {
-                int characterWidth = label->GetFont()->GetCharacterWidth(shown[i]);
-                if (label->GetSpacing() * i + (characterWidth * 0.5f + width) * scale > x) {
-                    count = i;
-                    break;
-                }
-                width += characterWidth;
-            }
-        }
-        cursor.SetOffset(count);
-    }
-}
-
 // EditBox::OnMouseDown
 bool EditBox::OnMouseDown(Widget &widget, const MouseEvent &event)
 {
@@ -143,7 +115,8 @@ void EditBox::SetMask(wchar_t character)
 
 // EditBox::EditBox
 EditBox::EditBox()
-    : Content(&key), time(0), playing(true), limit(0), maskCharacter(0), editing(false), uppercase(false),
+    : Content(&key), time(0), playing(true), limit(0), maskCharacter(0), editing(false),
+        uppercase(false),
       endsWhenFull(false), filter(0)
 {
     shownText = &text;
@@ -160,51 +133,6 @@ void EditBox::SetText(const WideString &value)
     if (maskCharacter)
         UpdateMask();
     cursor.TextChanged();
-}
-
-// EditBox::Draw
-void EditBox::Draw()
-{
-    if (background.GetArea()) {
-        UpdateCursor();
-        background.GetArea()->SetTime(time, false);
-        const PositionKeyframe *origin = static_cast<const PositionKeyframe *>(keyframe);
-        renderState->PushPosition(*origin);
-        renderState->PushDepth();
-        renderState->PushColor();
-        renderState->MultiplyColor(LinearColor(origin->stateColor));
-        WideString shown;
-        cursor.GetShownText(shown);
-        unsigned short offset = cursor.GetOffset();
-        renderState->SetTextOverride(shown.c_str());
-        background.GetArea()->Draw();
-        renderState->SetTextOverride(0);
-        renderState->PopColor();
-        renderState->PopDepth();
-        renderState->PopPosition();
-        if (caret.GetArea()) {
-            PositionKeyframe position(*origin);
-            Child *child = FindLabel();
-            if (child) {
-                Text *label = static_cast<Text *>(child->content);
-                float scale = label->GetScale();
-                float spacing = label->GetSpacing();
-                WideString before = shown.substr(0, offset);
-                position.position.x += int(
-                    label->GetFont()->GetLineWidth(before.c_str()) * scale + label->GetIndent(shown.c_str()));
-                if (before.length())
-                    position.position.x += int((before.length() - 1) * spacing);
-            }
-            renderState->PushPosition(position);
-            renderState->PushDepth();
-            renderState->PushColor();
-            renderState->MultiplyColor(LinearColor(position.stateColor));
-            caret.GetArea()->Draw();
-            renderState->PopColor();
-            renderState->PopDepth();
-            renderState->PopPosition();
-        }
-    }
 }
 
 // EditBox::BeginEdit
@@ -274,7 +202,8 @@ bool EditBox::OnKeyDown(Widget &widget, const KeyEvent &event)
                     maskedText.erase(position - 1, 1);
                 cursor.CharacterErased();
             }
-        } else if (text.length() < 0xffff && (limit == 0 || text.length() < limit) && event.character >= ' ') {
+        } else if (text.length() < 0xffff && (limit == 0 || text.length() < limit)
+                   && event.character >= ' ') {
             if (filter) {
                 if (filter(event)) {
                     unsigned short index = cursor.GetPosition();
@@ -298,7 +227,8 @@ bool EditBox::OnKeyDown(Widget &widget, const KeyEvent &event)
                     maskedText.insert(index, 1, maskCharacter);
                 cursor.CharacterInserted();
                 if (endsWhenFull && limit > 0 && text.length() == limit) {
-                    if (widget.MoveFocus(DIRECTION_Right) != &widget || widget.MoveFocus(DIRECTION_Down) != &widget)
+                    if (widget.MoveFocus(DIRECTION_Right) != &widget
+                        || widget.MoveFocus(DIRECTION_Down) != &widget)
                         EndEdit(false);
                 }
             }
@@ -323,7 +253,8 @@ bool EditBox::OnKeyDown(Widget &widget, const KeyEvent &event)
         cursor.MoveEnd();
         return true;
     case KEY_Tab:
-        if (widget.MoveFocus(DIRECTION_Right) != &widget || widget.MoveFocus(DIRECTION_Down) != &widget)
+        if (widget.MoveFocus(DIRECTION_Right) != &widget
+            || widget.MoveFocus(DIRECTION_Down) != &widget)
             EndEdit(false);
         return true;
     case KEY_Down:

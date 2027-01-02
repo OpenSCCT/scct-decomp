@@ -6,13 +6,18 @@
 
 #include "hk_math.h"
 #include "hk_serializable.h"
-#include "hk_array.h"
+#include "hk_inline_array.h"
 
+class hkCollisionBody;
+class hkCollisionInput;
+struct hkMoppCode;
 struct hkAabb;
 
 // The type names getType and castRay follow the texts of the library. The other names of functions are invented.
 class hkShape : public hkSerializable {
 public:
+    HK_COUNTED_ALLOCATION(HK_USE_SHAPE)
+
     virtual int getType() const;
     virtual void getAabb(const hkTransform& transform, hkReal tolerance, hkAabb& box) const = 0;
     virtual hkReal unk_1c(const void* argument) const;
@@ -45,12 +50,35 @@ public:
         int m_filterInfo;
     };
 
-    hkArray<Child> m_children;
+    hkListShape(const hkShape* const* shapes, int numShapes); // 0x50dd90
+
+    virtual const hkClass* getClass() const;
+    virtual int getType() const;
+    virtual void getAabb(const hkTransform& transform, hkReal tolerance, hkAabb& aabb) const;
+    virtual hkBool castRay(const void* input, void* output) const;
+    virtual void castRayWithCollector(const void* input, const void* body, void* collector) const;
+    virtual int getNumChildShapes() const;
+    virtual int getFirstKey() const;
+    virtual int getNextKey(int key) const;
+    virtual const hkShape* getChildShape(int key, hkShapeBuffer& buffer) const;
+    virtual int getFilterInfo(int key) const;
+
+    hkInlineArray<Child, 4> m_children;
 };
 
 // A shape in another place.
 class hkTransformShape : public hkShape {
 public:
+    HK_SIZED_ALLOCATION(hkTransformShape, HK_USE_SHAPE)
+
+    hkTransformShape(const hkShape* childShape); // 0x50d300
+
+    virtual const hkClass* getClass() const;
+    virtual int getType() const;
+    virtual void getAabb(const hkTransform& transform, hkReal tolerance, hkAabb& aabb) const;
+    virtual hkBool castRay(const void* input, void* output) const;
+    virtual void castRayWithCollector(const void* input, const void* body, void* collector) const;
+
     const hkShape* m_childShape;
     hkTransform m_transform;
 };
@@ -65,13 +93,37 @@ public:
 // A tree of boxes over the shapes of a collection.
 class hkBvTreeShape : public hkShape {
 public:
+    virtual void unk_28() const = 0;
+    virtual void unk_2c() const = 0;
+    // The numbers of the shapes whose boxes meet a box. The name is invented.
+    virtual void getKeysInBox(const hkAabb& box, hkArray<unsigned int>& keys) const = 0;
+
     const hkShapeCollection* m_collection;
 };
 
 // The same with the tree in the library's own code.
 class hkMoppBvTreeShape : public hkBvTreeShape {
 public:
-    const struct hkMoppCode* m_code;
+    hkMoppBvTreeShape(const hkShapeCollection* collection, const hkMoppCode* code); // 0x507930
+
+    virtual const hkClass* getClass() const;
+    virtual int getType() const;
+    virtual void getAabb(const hkTransform& transform, hkReal tolerance, hkAabb& aabb) const;
+    virtual hkBool castRay(const void* input, void* output) const;
+    virtual void castRayWithCollector(const void* input, const void* body, void* collector) const;
+    virtual void unk_28() const;
+    virtual void unk_2c() const;
+    virtual void getKeysInBox(const hkAabb& box, hkArray<unsigned int>& keys) const;
+
+    const hkMoppCode* m_code;
+};
+
+// A shape without contacts that is told what touches it. The names of its functions are invented.
+class hkPhantomCallbackShape : public hkShape {
+public:
+    virtual void bodyEntered(const hkCollisionBody* body, const hkCollisionBody* other,
+                             const hkCollisionInput& input) const = 0;
+    virtual void bodyLeft(const hkCollisionBody* body, const hkCollisionBody* other) const = 0;
 };
 
 // A shape that can give spheres in its place.
@@ -97,6 +149,9 @@ public:
     virtual int getNumVertices() const = 0;
 
     hkReal m_radius;
+
+    // 0x111cf3fc: the radius of a shape whose maker does not say one.
+    static hkReal s_defaultRadius;
 };
 
 class hkSphereShape : public hkConvexShape {
@@ -119,13 +174,57 @@ public:
 // Two points and a radius.
 class hkCapsuleShape : public hkConvexShape {
 public:
+    // What the shape is made of.
+    struct Data {
+        Data(); // 0x53c1a0
+
+        void* unk_00;
+        hkReal m_radius;
+        hkVector4 m_vertexA;
+        hkVector4 m_vertexB;
+    };
+
+    hkCapsuleShape(const hkVector4& a, const hkVector4& b, hkReal radius); // 0x50c380
+
+    virtual const hkClass* getClass() const;
+    virtual int getType() const;
+    virtual void getAabb(const hkTransform& transform, hkReal tolerance, hkAabb& aabb) const;
+    virtual hkBool castRay(const void* input, void* output) const;
+    virtual void castRayWithCollector(const void* input, const void* body, void* collector) const;
+    virtual void getSpheresInfo(SpheresInfo& info) const;
+    virtual const hkVector4* getSpheres(hkVector4* buffer) const;
+    virtual void getSupportingVertex(const hkVector4& direction, hkVector4& vertex) const;
+    virtual void getVertices(const int* ids, int numIds, hkVector4* vertices) const;
+    virtual void getFirstVertex(hkVector4& vertex) const;
+    virtual int getNumVertices() const;
+
+    void getData(Data& data) const; // 0x50bb10
+    void setData(const Data& data); // 0x50bb60
+
     hkVector4 m_vertexA;
     hkVector4 m_vertexB;
 };
 
+// 0x1131b6d8: the description of the class.
+extern const hkClass hkCapsuleShapeClass;
+
 // A box around the origin.
 class hkBoxShape : public hkConvexShape {
 public:
+    hkBoxShape(const hkVector4& halfExtents, hkReal radius); // 0x509e40
+
+    virtual const hkClass* getClass() const;
+    virtual int getType() const;
+    virtual void getAabb(const hkTransform& transform, hkReal tolerance, hkAabb& aabb) const;
+    virtual hkBool castRay(const void* input, void* output) const;
+    virtual void castRayWithCollector(const void* input, const void* body, void* collector) const;
+    virtual void getSpheresInfo(SpheresInfo& info) const;
+    virtual const hkVector4* getSpheres(hkVector4* buffer) const;
+    virtual void getSupportingVertex(const hkVector4& direction, hkVector4& vertex) const;
+    virtual void getVertices(const int* ids, int numIds, hkVector4* vertices) const;
+    virtual void getFirstVertex(hkVector4& vertex) const;
+    virtual int getNumVertices() const;
+
     hkVector4 m_halfExtents;
 };
 
@@ -133,6 +232,14 @@ public:
 class hkConvexWelderShape : public hkShape {
 public:
     const hkShape* m_compoundShape;
+};
+
+// A convex shape along a way. The name of the member is invented.
+class hkConvexSweepShape : public hkConvexShape {
+public:
+    hkVector4 unk_10;
+    hkVector4 unk_20;
+    const hkShape* m_childShape;
 };
 
 // A bundle of rays.

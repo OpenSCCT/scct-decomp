@@ -17,7 +17,9 @@ public:
 // Keeps the closest point.
 class hkClosestPointCollector : public hkPointCollector {
 public:
-    hkClosestPointCollector()
+    hkClosestPointCollector() { reset(); }
+
+    void reset()
     {
         m_hasHit = false;
         m_contact.m_position.w = FLT_MAX;

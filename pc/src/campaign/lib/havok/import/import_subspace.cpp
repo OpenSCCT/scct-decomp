@@ -86,7 +86,8 @@ hkImportConstraint* hkImportSubspace::getConstraint(int index) const
 {
     hkImportConstraint* found = 0;
     int remaining = index;
-    for (hkImportAction* const* it = m_actions.begin(); it < m_actions.end() && remaining >= 0; it++) {
+    for (hkImportAction* const* it = m_actions.begin(); it < m_actions.end()
+        && remaining >= 0; it++) {
         if (hkString::compare((*it)->getTypeName(), "FastConstraintSolver") == 0) {
             hkImportConstraintSolver* solver = static_cast<hkImportConstraintSolver*>(*it);
             int numConstraints = solver->getNumConstraints();
@@ -168,21 +169,25 @@ void hkImportSubspace::read(hkImportStream& stream, hkImportLog& log)
     stream.expect("TOLERANCE");
     stream >> m_tolerance;
     m_world->m_world->setGravity(m_gravity);
-    hkVector4 gravity = m_gravity;
+    const hkVector4& vector = m_gravity;
+    hkVector4 gravity;
+    gravity.z = vector.z;
+    gravity.y = vector.y;
+    gravity.x = vector.x;
     hkReal strength = gravity.length3();
     if (strength < 4.0f) {
-        log.addMessage("Gravity strength seems too low-at least for real world");
+        log.addMessage("Gravity strength seems too low - at least for real world");
     }
     if (strength > 20.0f) {
         log.addMessage("Gravity strength seems too high -at least for real world");
     }
+    hkBool hasDeactivator;
+    hkReal shortFrequency;
+    hkReal longFrequency;
     if (stream.getVersion() >= 1340) {
-        hkBool hasDeactivator;
         stream.expect("HAS_DEACTIVATOR");
         stream >> hasDeactivator;
         if (hasDeactivator) {
-            hkReal shortFrequency;
-            hkReal longFrequency;
             stream.expect("DEACTIVATOR_SHORT_FREQUENCY");
             stream >> shortFrequency;
             stream.expect("DEACTIVATOR_LONG_FREQUENCY");
@@ -193,14 +198,15 @@ void hkImportSubspace::read(hkImportStream& stream, hkImportLog& log)
     stream >> m_token;
     stream >> m_token;
     while (m_token != "END_SUBSPACE") {
-        bool isKnown = false;
+        hkBool isKnown = false;
         if (m_token == "BEGIN_COLLECTION") {
             stream >> m_token;
             hkImportRigidBodyCollection* collection =
                 hkRigidBodyCollectionImporter::getInstance()->create(m_token, this);
             if (!collection) {
                 char message[200];
-                hkString::sprintf(message, "Entity Collection type: %s,unrecognised and ignored on import.",
+                hkString::sprintf(message, "Entity Collection type: %s, "
+                                           "unrecognised and ignored on import.",
                     m_token.getText());
                 skipSection(message, stream, "END_COLLECTION", log, true);
             } else {
@@ -227,7 +233,8 @@ void hkImportSubspace::read(hkImportStream& stream, hkImportLog& log)
         }
         if (m_token == "BEGIN_ACTION") {
             stream >> m_token;
-            hkImportAction* action = hkActionImporterList::getInstance()->create(m_token, this, log);
+            hkImportAction* action = hkActionImporterList::getInstance()->create(m_token, this,
+                log);
             if (!action) {
                 char message[200];
                 hkString::sprintf(message, "ACTION not imported: %s", m_token.getText());
@@ -236,13 +243,15 @@ void hkImportSubspace::read(hkImportStream& stream, hkImportLog& log)
                 action->read(stream, log);
                 m_actions.pushBack(action);
                 if (action->getAction()) {
-                    m_world->m_world->addAction(action->getAction());
+                    hkWorld* havokWorld = m_world->m_world;
+                    havokWorld->addAction(action->getAction());
                 }
             }
             isKnown = true;
         }
         if (m_token == "BEGIN_DEFLECTOR") {
-            skipSection("Fast Deformable import not supported and ignored.", stream, "END_DEFLECTOR", log, true);
+            skipSection("Fast Deformable import not supported and ignored.", stream,
+                "END_DEFLECTOR", log, true);
         } else if (!isKnown) {
             hkImportError("Unexpected token importing subspace");
         }

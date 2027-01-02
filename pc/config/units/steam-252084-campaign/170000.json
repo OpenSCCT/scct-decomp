@@ -3201,6 +3201,82 @@
     }
   },
   {
+    "id": "f-game-flow-base-exit-1754c0",
+    "offset": 1529024,
+    "size": 31,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?Exit@FGameFlowBase@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::Exit: tells the flow that the program ends. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?GFileManager@@3PAVFFileManager@@A": {
+        "va": 287082660,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5faf0e2c14b0c3b6f1af877d23475767e0c123b722a8b8923b05f894fae18ce4",
+      "inputs_sha256": "14158cc5f92effba75cd5637bf47a37b599fa806f13c767092ea45a27ab10b4c"
+    }
+  },
+  {
     "id": "read-word-1754e0",
     "offset": 1529056,
     "size": 7,
@@ -3222,6 +3298,664 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "f-game-flow-base-reset-1754f0",
+    "offset": 1529072,
+    "size": 98,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?Reset@FGameFlowBase@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::Reset: back to the state before the first map; with bAll the engine is forgotten too. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "__real@0000000000000000": {
+        "va": 285965208,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "167dced83c522f1e9c0a15672110cdeeee9834bd5e0ea4893c117be9a91ec446",
+      "inputs_sha256": "9c70f285e3ee5e912c1385ca874820f90b445334a9fe87743ba9f7fb757882ec"
+    }
+  },
+  {
+    "id": "f-game-flow-base-set-clock-175560",
+    "offset": 1529184,
+    "size": 105,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?SetClock@FGameFlowBase@@QAEXN@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::SetClock: notes when something began, now when no time is given. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "__real@0000000000000000": {
+        "va": 285965208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41f0000000000000": {
+        "va": 285964376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSecondsPerCycle@@3NA": {
+        "va": 287083312,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1ebec36b8ebd1ee91185521a1715ac8140d7b1cf2b16ae7eab5bb2908a8fe3ae",
+      "inputs_sha256": "b2fa0a89dc18abec574563b1cbcca6f388672ca4274131c01592aaefacce3dec"
+    }
+  },
+  {
+    "id": "f-game-flow-reset-1755d0",
+    "offset": 1529296,
+    "size": 45,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?Reset@FGameFlow@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlow::Reset: the same, and no key has been seen. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?Reset@FGameFlowBase@@UAEXH@Z": {
+        "va": 279401712,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e8a3911162fc9d95f5b40f980fc74fff2e6dbf91406c77e156ac8738ab454c32",
+      "inputs_sha256": "147c744afd829c8d56c2a2c94259c284de4e81ec947c84c6057239ad900a754b"
+    }
+  },
+  {
+    "id": "f-game-flow-clear-keys-175600",
+    "offset": 1529344,
+    "size": 33,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?ClearKeys@FGameFlow@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlow::ClearKeys: no key that ends a film has been seen yet. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "73193a805c07a40e46d68e92bf44f86b43ffe548da92c079370c7303b206778b",
+      "inputs_sha256": "6d5a53c9d76c241c0d443bc58018bc5f1a8dd57e4175f144029602cd4ca7a83f"
+    }
+  },
+  {
+    "id": "f-game-flow-is-skip-key-down-175630",
+    "offset": 1529392,
+    "size": 249,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?IsSkipKeyDown@FGameFlow@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlow::IsSkipKeyDown: whether the player presses Enter, Escape, Space or Alt to end a film. A key that was down when the film began counts after it has come up. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b6212edbd5599430c6af7c44aac773127fc260cb51ddf05916fbef3eb90e1873",
+      "inputs_sha256": "01f0ff04215d3da63e8b47fae6a49a6df5ef41350ee352a43bf8963c549594b6"
+    }
+  },
+  {
+    "id": "f-game-flow-play-full-video-175730",
+    "offset": 1529648,
+    "size": 29,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?PlayFullVideo@FGameFlow@@UAEHPBGHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlow::PlayFullVideo: plays a film that the player can end. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "71b8e7a563b5fdbb3d56dd12c1db04e7a5ef11b6ba06f110b3017751fe7db354",
+      "inputs_sha256": "1a995aa38ab9f5427b2b96f8c5fe244f0246b8ec469601695cd06f795ce28e67"
+    }
+  },
+  {
+    "id": "f-game-flow-show-load-stage-175770",
+    "offset": 1529712,
+    "size": 240,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?ShowLoadStage@FGameFlow@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlow::ShowLoadStage: moves the bar on while a map is loaded. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "__real@3f4ccccd": {
+        "va": 286055808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawProgressBar@UFlowEngine@@QAEXMH@Z": {
+        "va": 279173328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2bc8b59f5e247abac33d9952bd3601373fe01ea6b3b9e4721035eaceccf2b443",
+      "inputs_sha256": "0166629e568c22399638c7f53328cf77d22dfdcde09aa945808ef60fee793e68"
+    }
+  },
+  {
+    "id": "f-game-flow-show-start-stage-175860",
+    "offset": 1529952,
+    "size": 224,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?ShowStartStage@FGameFlow@@UAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlow::ShowStartStage: moves the bar on while a loaded map starts. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3e99999a": {
+        "va": 285985568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ea3d70a": {
+        "va": 286099104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3eb33333": {
+        "va": 286099100,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ec28f5c": {
+        "va": 286099096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f0ccccd": {
+        "va": 286017300,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f147ae1": {
+        "va": 286099092,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f333333": {
+        "va": 285985452,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f59999a": {
+        "va": 285986768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f666666": {
+        "va": 285985424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f79999a": {
+        "va": 286099088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3e4ccccd": {
+        "va": 285985448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f4ccccd": {
+        "va": 286055808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawProgressBar@UFlowEngine@@QAEXMH@Z": {
+        "va": 279173328,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "822a1019d2008ca3b006d9682c318c6d895c80f309e2e0a5e8604db36e0849d6",
+      "inputs_sha256": "799a1e74bc7b2ec06e030c905bf8db670fef94a2b86521bf6227feac435267ba"
     }
   },
   {
@@ -3281,6 +4015,400 @@
     }
   },
   {
+    "id": "f-game-flow-base-set-engine-175a70",
+    "offset": 1530480,
+    "size": 48,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?SetEngine@FGameFlowBase@@UAEXPAVUGameEngine@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::SetEngine: the engine, its render device and its first viewport. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b342b58ed2d7e8073702965ce2e0b8b7f8bc0f9d2eba0aeb59f516b9c815b83e",
+      "inputs_sha256": "ce893bf1e5444c57dede5e978e2a3390b76b58a9ddeba63dc1bebba2579d01d2"
+    }
+  },
+  {
+    "id": "f-game-flow-base-travel-175aa0",
+    "offset": 1530528,
+    "size": 72,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?Travel@FGameFlowBase@@QAEXPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::Travel: has the viewport carry out the command with the address of the next map. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??4FString@@QAEAAV0@PBG@Z": {
+        "va": 277903872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLog@@3PAVFOutputDevice@@A": {
+        "va": 287082640,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b2dbf752fdbcd0bc4dfc1caac423e1bedb56ce05568c48b69578b61cd150976b",
+      "inputs_sha256": "2f0536df2c59d3043b0630e5e9b46f414d6f74dae642c44387dbd20e06b05c11"
+    }
+  },
+  {
+    "id": "f-game-flow-base-get-next-map-175af0",
+    "offset": 1530608,
+    "size": 49,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?GetNextMap@FGameFlowBase@@QAEHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::GetNextMap: the number behind Id when there is a map for both, otherwise -1. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?GMapList@@3VCMapList@@A": {
+        "va": 287285984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Find@CMapList@@QAEPAVCMapInfo@@H@Z": {
+        "va": 279402960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9f97aa19a4a4d6598548392f407c9859379948d58c53005107e1147e1c7d34be",
+      "inputs_sha256": "6643572dd47a5a1319e37cd9e276459ec1be16d001ae10395a6d1662ab77184c"
+    }
+  },
+  {
+    "id": "f-game-flow-base-block-player-175c10",
+    "offset": 1530896,
+    "size": 74,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?BlockPlayer@FGameFlowBase@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::BlockPlayer: the player gets no input and no picture of the world; the game can be paused too. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?StopRenderWorld@AFlowController@@QAEXH@Z": {
+        "va": 278935552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?eventGameFlowSetPause@APlayerController@@QAEHH@Z": {
+        "va": 279170224,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "62618b2315dc12e49c30b4c753b901f2fca9c6c987e3082d905f3d4c4f3031fa",
+      "inputs_sha256": "dc6389bb6d97cfebdc7cff73e7c0f4c5fcbbe5687a31ddf7343bde16898d5f32"
+    }
+  },
+  {
+    "id": "f-game-flow-base-set-url-175c70",
+    "offset": 1530992,
+    "size": 40,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?SetURL@FGameFlowBase@@QAEXPBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "FGameFlowBase::SetURL: the command that Travel carries out, or an addition to it. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "??YFString@@QAEAAV0@PBG@Z": {
+        "va": 277911632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4FString@@QAEAAV0@PBG@Z": {
+        "va": 277903872,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b9e2bc1605ab01fbcd1053609b8c830630599a9b7ee8c98b7f34beb1150155d6",
+      "inputs_sha256": "88dc5a4d0fe77259e9821328acac13ffc43bb2cae8410ac9b703e9e992103f9a"
+    }
+  },
+  {
     "id": "aligned-array-growth-175ca0",
     "size": 75,
     "offset": 1531040,
@@ -3315,6 +4443,194 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "get-screen-folder-175cf0",
+    "offset": 1531120,
+    "size": 57,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?GetScreenFolder@@YA?AVFString@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "GetScreenFolder: the folder of the pictures in the player's language. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?appBaseDir@@YAPBGXZ": {
+        "va": 281878416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLanguage@UObject@@SAPBGXZ": {
+        "va": 281899600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@LDPHCGOF@?$AAS?$AAc?$AAr?$AAe?$AAe?$AAn?$AAs?$AA?2?$AA?$AA@": {
+        "va": 286099124,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@MIDLLFGL@?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?2?$AA?$AA@": {
+        "va": 286099108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 281864480,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4bf86228eb653053cb6f4509ee67abd3dbdcdf8c5b922afbb762f17b195d6e9e",
+      "inputs_sha256": "915bc0d2d8e927ccb2cea1822825680d86fe243f58a68260066d6ebf540c40f7"
+    }
+  },
+  {
+    "id": "get-video-folder-175d30",
+    "offset": 1531184,
+    "size": 49,
+    "inputs": [
+      "src/campaign/engine/game_flow_screens.cpp",
+      "src/campaign/engine/game_flow_screens.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/menus/map_list.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?GetVideoFolder@@YA?AVFString@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/game_flow_screens_71.obj src/campaign/engine/game_flow_screens.cpp",
+    "identification": "GetVideoFolder: the folder of the films. The name is invented.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?appBaseDir@@YAPBGXZ": {
+        "va": 281878416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@LDDLIAGC@?$AAV?$AAi?$AAd?$AAe?$AAo?$AAs?$AA?2?$AA?$AA@": {
+        "va": 286099156,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19LJDFFCJJ@?$AA?$CF?$AAs?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 286099144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 281864480,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f1bf112e988cf68d330998f71a166b727559107ac364911dedf5d5deabefefea",
+      "inputs_sha256": "4fb88bde08a3c036d27d9f3fa166587d1d18a7135ea5f473e2fe3cfd13778458"
     }
   },
   {
@@ -4681,7 +5997,7 @@
     },
     "match": {
       "bytes_sha256": "d3c1c0db913d1b2b2c44538f82836c203e4b7f94427f70da3edf6b4bb3a40ac4",
-      "inputs_sha256": "fd523847957dfe0cd3ab3c648f4925043f2ba1a4a99b29330e0b664a101405ea"
+      "inputs_sha256": "f2de6583880ac81c8b1372f5a6d4bbfdac081dc448ca622c63cea943c7e25404"
     }
   },
   {
@@ -5502,7 +6818,7 @@
     },
     "match": {
       "bytes_sha256": "212a5b5d7532c295c4e4be770e40ed46b3122748a0946b68df7c0a0e697e46ac",
-      "inputs_sha256": "30d4c60f7b555331b6e1558c461d706ead59de30c864f0a9d486352d47dfd329"
+      "inputs_sha256": "0995f7ee4f249ea4f2a9057f7a59d326fc6152c32853cbc78749433fe6ddbd9f"
     }
   },
   {
@@ -5595,7 +6911,7 @@
     },
     "match": {
       "bytes_sha256": "7a86ea8e3ca073e46d68884c6482581b9ddc1d45883fab8481a7618f3873e4e5",
-      "inputs_sha256": "2dc248a12021c2a48c69554df62798d1a5aec9b81c1e3461f39355caf2e4ad2e"
+      "inputs_sha256": "9d292f2df1a3ab44bd3547e9533df7c6309c45a07c4f84dde49c8c5ca0a4b9b3"
     }
   },
   {
@@ -5767,7 +7083,7 @@
     },
     "match": {
       "bytes_sha256": "19aa30e3f1c2a3b6628b6726cbd1007324d84aed674db48f25e174fd8bd9ffc9",
-      "inputs_sha256": "373c7a2272d491f01479292e4a835b2592658e1388341a6f102ca67ab8077b8e"
+      "inputs_sha256": "78d71e878d182aae5dc3d7a078b047d39533330effc21cddab25eb37ea0c3d80"
     }
   },
   {
@@ -6159,7 +7475,7 @@
     },
     "match": {
       "bytes_sha256": "7f5b23ee429e14b16c5449d3cf3e41c2bb8b48a1b3d7d451a5bccb0a54ba8831",
-      "inputs_sha256": "d42e6973b38ee1f0a78d0ea76e68ddbd0b260197a9fa43ba6bcc7d664825230a"
+      "inputs_sha256": "269ad55eecd00075fc0ec8de189caf3eb27fd236a1ef1a5da20cf97d55660050"
     }
   },
   {
@@ -6248,7 +7564,7 @@
     },
     "match": {
       "bytes_sha256": "5f2356df1f19c9a15d3ba6543bde2e0e58cc6f50459d7da79863fdfe973a6a85",
-      "inputs_sha256": "e7a63c97f15516d8956e696b85be29f7df742fa81bc22c1af681497a5e098847"
+      "inputs_sha256": "53454e0f2fe3575ab1c0e852fe1e14277442ae8ee5fc05458eeee675f88eda54"
     }
   },
   {
@@ -6337,7 +7653,7 @@
     },
     "match": {
       "bytes_sha256": "646396cc8ec38ab44dfb0ac97960bb4743e0991ee85ec79cadbe581bc6578c69",
-      "inputs_sha256": "5f53e94a03cabf604e42d23a9f8e95d21d115756b12cfe32460b5230e052d21f"
+      "inputs_sha256": "e1845e0e2960f21cb546faa3e48e1432f97c3e55c6bca3aed9a22c391a63579c"
     }
   },
   {
@@ -6511,7 +7827,7 @@
     },
     "match": {
       "bytes_sha256": "591f77b11ea1a66501ceb3645d59c4fea099a55158775ad71d1c23868e2a8139",
-      "inputs_sha256": "70a1868afef7c5eec4e3ec9f97f1808f8177a27d7941de754ed123009c790199"
+      "inputs_sha256": "5fc4643fbd3a0ef63c55ccd9ef35e09b90b4887488e2f6b60555eed4082846d1"
     }
   },
   {
@@ -6590,7 +7906,7 @@
     },
     "match": {
       "bytes_sha256": "aa328dbe56bf9cda49cb2427db8a08f35960ff1c68b646f73d6692c00b1e63c9",
-      "inputs_sha256": "3609c6abf32780b62027e19080c0fb066d061827d0cce25c929e7cf6001f8e57"
+      "inputs_sha256": "e8506fdfe53d3b4588945fa9d5766b40bc355d1839603cd5d0adfdb574d75115"
     }
   },
   {
@@ -7225,7 +8541,7 @@
     },
     "match": {
       "bytes_sha256": "7cccea111efdaf03afd23f56ae8e9f94ea685998b180c8a97e7ace29a7634062",
-      "inputs_sha256": "8efc842d9d127bac9e36ceaf1fad8ba11c8f77bbf442991913f785d4a0adda80"
+      "inputs_sha256": "f8d1962bbdbdbf56048f61d007e5faf9e86e112652d37865594bf1184ac2a096"
     }
   },
   {
@@ -7726,7 +9042,7 @@
     },
     "match": {
       "bytes_sha256": "f8d1efaff70b397c241edaada86d81e85fe2cbf4ad73b31318acf8bdee95901b",
-      "inputs_sha256": "c4f4591b8c64e8ee7abe19f7e395642cf1b261f4b2b7e000bf3c14a0e6af6237"
+      "inputs_sha256": "05e6c0d09acfed52ab464448642b003a4e22a3977e8f234bab23d61e736415f0"
     }
   },
   {
@@ -8150,7 +9466,7 @@
     },
     "match": {
       "bytes_sha256": "3a21c8c95cd536ec0e3aa9bc331bc5a2eb0d53a76b13633ff4ebb07cfb055987",
-      "inputs_sha256": "c10c3c10805617e6465befed926305f5c9d23515d35f86c2da3554ab5e95b433"
+      "inputs_sha256": "538980cb5dbd8a67b2a022df8f126cebd04c6d45a1bd912b884a578fe9857d60"
     }
   },
   {
@@ -11463,7 +12779,7 @@
     },
     "match": {
       "bytes_sha256": "85b5749fe3c5f1182f37a2074936c73cff68c201b4c89e1855504ed34c1ecb71",
-      "inputs_sha256": "bae3514900888764277af59ced504b1199c56010df65880b1b81a70287483e63"
+      "inputs_sha256": "c920eb184389645045fb7b2ee8186e49219d06b578ba44660ffc453181e4219b"
     }
   }
 ]

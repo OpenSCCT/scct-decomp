@@ -19,7 +19,10 @@ public:
     String &operator=(const char *text);            // 0x47cf60
     String &operator=(const wchar_t *text);         // 0x47cfa0
     String &operator=(const String &other);         // 0x47cfe0
+    // operator== -- compares with a text of the program. The name comes from the operator the callers need.
+    bool operator==(const wchar_t *text) const { return *this == String(text); }        // 0x19c7b0
     bool operator==(const String &other) const;     // 0x47d020
+    bool operator!=(const wchar_t *text) const { return (*this == String(text)) == false; } // 0x4dc8b0
     bool operator!=(const String &other) const { return !(*this == other); }
     bool operator<(const String &other) const;      // 0x47d0c0
     String operator+(const wchar_t *text) const;    // 0x47d2b0
@@ -41,6 +44,10 @@ public:
 
     wchar_t *m_szContent;
 };
+
+class Message;
+
+Message &operator>>(Message &message, String &text);                                    // 0x4a4570
 
 } // namespace Quazal
 

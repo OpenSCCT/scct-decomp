@@ -89,7 +89,8 @@ hkImportRigidBody* hkImportWorld::getRigidBody(int index) const
 {
     hkImportRigidBody* found = 0;
     int remaining = index;
-    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end() && remaining >= 0; it++) {
+    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end()
+        && remaining >= 0; it++) {
         int count = (*it)->getNumRigidBodies();
         if (remaining < count) {
             found = (*it)->getRigidBody(remaining);
@@ -154,7 +155,8 @@ hkImportConstraint* hkImportWorld::getConstraint(int index) const
 {
     hkImportConstraint* found = 0;
     int remaining = index;
-    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end() && remaining >= 0; it++) {
+    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end()
+        && remaining >= 0; it++) {
         int count = (*it)->getNumConstraints();
         if (remaining < count) {
             found = (*it)->getConstraint(remaining);
@@ -200,7 +202,8 @@ hkImportRigidBodyCollection* hkImportWorld::getCollection(int index) const
 {
     hkImportRigidBodyCollection* found = 0;
     int remaining = index;
-    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end() && remaining >= 0; it++) {
+    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end()
+        && remaining >= 0; it++) {
         int count = (*it)->getNumCollections();
         if (remaining < count) {
             found = (*it)->getCollection(remaining);
@@ -226,7 +229,8 @@ hkImportAction* hkImportWorld::getAction(int index) const
 {
     hkImportAction* found = 0;
     int remaining = index;
-    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end() && remaining >= 0; it++) {
+    for (hkImportSubspace* const* it = m_subspaces.begin(); it < m_subspaces.end()
+        && remaining >= 0; it++) {
         int count = (*it)->getNumActions();
         if (remaining < count) {
             found = (*it)->getAction(remaining);
@@ -283,7 +287,8 @@ void hkImportWorld::addCollisionFilter(hkCollisionFilter* filter)
     hkCollisionFilter* oldFilter = m_world->getCollisionFilter();
     if (hkString::compare(oldFilter->getClass()->getClassName(), "hkNullCollisionFilter") == 0) {
         m_world->setCollisionFilter(filter, true);
-    } else if (hkString::compare(oldFilter->getClass()->getClassName(), "hkCollisionFilterList") == 0) {
+    } else if (hkString::compare(oldFilter->getClass()->getClassName(),
+        "hkCollisionFilterList") == 0) {
         static_cast<hkCollisionFilterList*>(oldFilter)->addFilter(filter);
     } else {
         hkCollisionFilterList* list = new hkCollisionFilterList;
@@ -351,13 +356,13 @@ void hkImportWorld::read(hkImportStream& stream, hkImportLog& log)
     if (m_token == "BEGIN_DISPLAY_WORLD") {
         log.addMessage("Havok 2 hke import does not support display worlds. Display world ignored.");
         hkImportToken end("END_DISPLAY_WORLD", hkImportToken::PLAIN);
-        while (true) {
+        stream.skipPastPlain(end);
+        stream >> m_token;
+        while (!(m_token == "BEGIN_MARKER_LIST" || m_token == "END_WORLD"
+            || m_token == "FAST_SUBSPACE"
+                || m_token == "BEGIN_SUBSPACE" || m_token == "BEGIN_GEOMETRY")) {
             stream.skipPastPlain(end);
             stream >> m_token;
-            if (m_token == "BEGIN_MARKER_LIST" || m_token == "END_WORLD" || m_token == "FAST_SUBSPACE"
-                || m_token == "BEGIN_SUBSPACE" || m_token == "BEGIN_GEOMETRY") {
-                break;
-            }
         }
     }
     while (m_token != "END_WORLD") {
@@ -369,7 +374,8 @@ void hkImportWorld::read(hkImportStream& stream, hkImportLog& log)
         }
         if (m_token == "BEGIN_SUBSPACE") {
             if (m_subspaces.getSize() > 0) {
-                skipSection("Havok 2 does not support multiple subspaces,extra subspaces ignored.", stream,
+                skipSection("Havok 2 does not support multiple subspaces, "
+                            "extra subspaces ignored.", stream,
                     "END_SUBSPACE", log, false);
             } else {
                 hkImportSubspace* subspace = new hkImportSubspace(this);
@@ -380,7 +386,8 @@ void hkImportWorld::read(hkImportStream& stream, hkImportLog& log)
         }
         if (m_token == "BEGIN_GEOMETRY") {
             stream >> m_token;
-            hkImportGeometry* geometry = hkGeometryImporterList::getInstance()->create(m_token, this);
+            hkImportGeometry* geometry = hkGeometryImporterList::getInstance()->create(m_token,
+                this);
             if (!geometry) {
                 char message[200];
                 hkString::sprintf(message, "Geometry type: %s unknown or unsupported in Havok 2.",

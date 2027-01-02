@@ -5,10 +5,12 @@
 #include "../../actor/pawns.h"
 #include "../../level/level.h"
 #include "../objects/inventory_item.h"
+#include "../ai/ai_controller.h"
 #include "../player/echelon_player_controller.h"
 #include "inventory.h"
 
-// UEInventory::GetSelectedItem: the item in one hand or the other. The C++ block of the script class declares it.
+// UEInventory::GetSelectedItem: the item in one hand or the other. The C++ block of the script
+// class declares it.
 AEInventoryItem *UEInventory::GetSelectedItem(const UBOOL &bPrimary) const
 {
     if (!bPrimary)
@@ -16,7 +18,8 @@ AEInventoryItem *UEInventory::GetSelectedItem(const UBOOL &bPrimary) const
     return BackPackSecSelectedItem;
 }
 
-// IsOfClass: whether an object belongs to a class with a name or to a child of it. The name is invented.
+// IsOfClass: whether an object belongs to a class with a name or to a child of it. The name is
+// invented.
 static inline UBOOL IsOfClass(UObject *Object, FName ClassName)
 {
     for (UClass *Class = Object->GetClass(); Class; Class = (UClass *)Class->SuperField)
@@ -25,7 +28,8 @@ static inline UBOOL IsOfClass(UObject *Object, FName ClassName)
     return 0;
 }
 
-// UEInventory::GetItemInfoByClass: the list with the items of a kind. The C++ block of the script class declares it.
+// UEInventory::GetItemInfoByClass: the list with the items of a kind. The C++ block of the script
+// class declares it.
 FInvItemInfo *UEInventory::GetItemInfoByClass(FName ClassName)
 {
     if (ClassName == NAME_None)
@@ -37,7 +41,8 @@ FInvItemInfo *UEInventory::GetItemInfoByClass(FName ClassName)
     return 0;
 }
 
-// UEInventory::GetItemByClass: the last item of a kind. The C++ block of the script class declares it.
+// UEInventory::GetItemByClass: the last item of a kind. The C++ block of the script class declares
+// it.
 AEInventoryItem *UEInventory::GetItemByClass(FName ClassName)
 {
     AEInventoryItem *Item = 0;
@@ -60,8 +65,10 @@ UBOOL UEInventory::Possesses(AEInventoryItem *item)
     return 0;
 }
 
-// UEInventory::UnEquipItem: puts an item away and remembers it. The C++ block of the script class declares it.
-void UEInventory::UnEquipItem(AEInventoryItem *item, const UBOOL &bNoUpdate, AEInventoryItem *newItem)
+// UEInventory::UnEquipItem: puts an item away and remembers it. The C++ block of the script class
+// declares it.
+void UEInventory::UnEquipItem(AEInventoryItem *item, const UBOOL &bNoUpdate,
+    AEInventoryItem *newItem)
 {
     if (!item)
         return;
@@ -86,15 +93,28 @@ void UEInventory::UnEquipItem(AEInventoryItem *item, const UBOOL &bNoUpdate, AEI
     }
 }
 
-// UEInventory::AddOneItem: adds an item to one of the lists. The C++ block of the script class declares it.
+// UEInventory::AddOneItem: adds an item to one of the lists. The C++ block of the script class
+// declares it.
 void UEInventory::AddOneItem(AEInventoryItem *Item, INT ListIndex)
 {
     Item->Quantity = InventoryList(ListIndex).Items.AddItem(Item) + 1;
     Item->eventAddedToInventory();
 }
 
-// UEInventory::RemoveAllItems: takes everything away and destroys it. The C++ block of the script class declares it.
+// UEInventory::RemoveAllItems: takes everything away and destroys the last item of each kind. The
+// C++ block of the script class declares it.
 void UEInventory::RemoveAllItems()
+{
+    while (InventoryList.Num()) {
+        AEInventoryItem *Item = InventoryList(0).Items(InventoryList(0).Items.Num() - 1);
+        RemoveItem(Item, 0, 1);
+        Item->XLevel->DestroyActor(Item);
+    }
+}
+
+// UEInventory::EmptyInventory: takes everything away and destroys it. The C++ block of the script
+// class declares it.
+void UEInventory::EmptyInventory()
 {
     TArray<AEInventoryItem *> Removed;
     for (INT i = 0; i < InventoryList.Num(); i++) {

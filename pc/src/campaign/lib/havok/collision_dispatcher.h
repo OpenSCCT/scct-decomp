@@ -50,8 +50,22 @@ struct hkAgentFunctions {
     hkCastFunction m_findCastContacts;
 };
 
+// Makes the contact managers for pairs of bodies of certain qualities.
+class hkContactManagerFactory : public hkCountedObject {
+public:
+    virtual hkContactManager* create(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
+                                     const hkCollisionInput& input) = 0;
+};
+
 class hkCollisionDispatcher : public hkCountedObject {
 public:
+    HK_COUNTED_ALLOCATION(HK_USE_FILTER)
+
+    // The first function and the factory serve every pair that has no others.
+    hkCollisionDispatcher(hkCreateAgentFunction create, hkContactManagerFactory* factory); // 0x538c10
+
+    // Gives a factory to all pairs with a body of a quality.
+    void registerContactManagerFactory(hkContactManagerFactory* factory, int quality); // 0x538360
     void registerAgent(const hkAgentFunctions& functions, int typeA, int typeB); // 0x538960
 
     // Makes the agent for two bodies.
@@ -63,6 +77,7 @@ public:
         hkCreateAgentFunction create = m_createFunctions[typeA][typeB];
         return create(bodyA, bodyB, input, manager);
     }
+    hkCreateAgentFunction getCreateFunction(int typeA, int typeB) const { return m_createFunctions[typeA][typeB]; }
     hkPenetrationFunction getPenetrationFunction(int typeA, int typeB) const
     {
         return m_penetrationFunctions[typeA][typeB];
@@ -73,7 +88,10 @@ public:
     }
     hkCastFunction getCastFunction(int typeA, int typeB) const { return m_castFunctions[typeA][typeB]; }
 
-    int unk_08[97];
+    int unk_08;
+    // By the qualities of the two bodies.
+    hkContactManagerFactory* m_contactManagerFactories[8][8];
+    int unk_10c[32];
     // 0x18c: for each pair of types.
     hkCreateAgentFunction m_createFunctions[32][32];
     // 0x118c
@@ -82,6 +100,13 @@ public:
     hkClosestPointFunction m_closestPointFunctions[32][32];
     // 0x318c
     hkCastFunction m_castFunctions[32][32];
+    // 0x418c
+    unsigned char unk_418c[3][32][32];
+    // 0x4d8c
+    hkBool unk_4d8c;
+    hkBool unk_4d8d;
+    hkArray<int> unk_4d90;
+    hkArray<int> unk_4d9c;
 };
 
 #endif // CAMPAIGN_LIB_HAVOK_COLLISION_DISPATCHER_H

@@ -5,36 +5,27 @@
 #ifndef CAMPAIGN_LIB_HAVOK_ACTIONS_ACTION_H
 #define CAMPAIGN_LIB_HAVOK_ACTIONS_ACTION_H
 
+#include "../entity_listener.h"
 #include "../hk_array.h"
 #include "../hk_serializable.h"
+#include "../step_info.h"
 
 class hkEntity;
 class hkRigidBody;
+class hkSimulationIsland;
 class hkWorld;
-
-// What a step needs to know.
-struct hkStepInfo {
-    hkReal m_deltaTime;
-};
-
-// Hears when a body leaves the world.
-class hkEntityListener {
-public:
-    virtual ~hkEntityListener() {}
-    virtual void entityAdded(hkEntity* entity) {}
-    virtual void entityRemoved(hkEntity* entity) {}
-    virtual void entityChanged(hkEntity* entity) {}
-};
 
 class hkAction : public hkSerializable, public hkEntityListener {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_ACTION)
+    static hkClass s_class; // 0x1131bc70
 
     struct Cinfo {
         Cinfo(); // 0x5681e0
 
         unsigned int m_userData;
     };
+
+    HK_COUNTED_ALLOCATION(HK_USE_ACTION)
 
     hkAction() : m_world(0), m_userData(0) {}
     hkAction(const Cinfo& cinfo); // 0x56d2c0
@@ -47,7 +38,7 @@ public:
     void setWorld(hkWorld* world) { m_world = world; }
 
     hkWorld* m_world;
-    int unk_10;
+    hkSimulationIsland* m_simulationIsland;
     unsigned int m_userData;
 };
 

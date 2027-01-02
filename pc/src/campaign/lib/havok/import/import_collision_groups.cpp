@@ -45,7 +45,8 @@ void hkImportCollisionGroups::read(hkImportStream& stream, hkImportLog& log)
         stream >> groupB;
         if (groupA == 32 || groupB == 32) {
             log.addMessage("You are enabling collisions for group 32 on import. "
-                           "This has been ignored as 32 is reserved.");
+                           "This has been ignored as 32 is reserved for havok 2 import of disable all "
+                           "collisions.");
             log.addMessage("This could cause some unexpected behavior.");
         }
         m_subspace->m_world->disableCollisionsBetweenGroups(groupA, groupB);

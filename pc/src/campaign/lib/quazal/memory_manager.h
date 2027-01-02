@@ -15,7 +15,7 @@ enum AllocationKind {
     ALLOC_CONTAINER_NODE = 7,
     ALLOC_SYNCHRONIZATION = 8,
     ALLOC_ARRAY = 9,
-    ALLOC_THREAD_VARIABLE = 10
+    ALLOC_TABLE = 10
 };
 
 class MemoryManager {

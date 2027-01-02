@@ -65,7 +65,7 @@ __forceinline hkBool hkSphereSphereAgent::getContact(const hkCollisionBody& body
             contact.m_normal.setMul(inverse, difference);
             distance = inverse * distanceSquared;
         } else {
-            contact.m_normal = hkUnitVectors[0];
+            contact.m_normal = hkIdentityTransform.m_rotation.m_column0;
             distance = 0.0f;
         }
         hkReal radiusA = sphereA->m_radius;
@@ -165,7 +165,7 @@ void hkSphereSphereAgent::processCollision(const hkCollisionBody& bodyA, const h
             point.m_contact.m_normal.setMul(inverse, difference);
             distance = inverse * distanceSquared - (sphereA->m_radius + sphereB->m_radius);
         } else {
-            point.m_contact.m_normal = hkUnitVectors[0];
+            point.m_contact.m_normal = hkIdentityTransform.m_rotation.m_column0;
             distance = -(sphereA->m_radius + sphereB->m_radius);
         }
         hkReal radius = sphereB->m_radius;

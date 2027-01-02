@@ -1,11 +1,7 @@
 // last_error.cpp -- the last error of each thread of the Quazal Net-Z library
 #include "last_error.h"
-#include "thread_variable.h"
 
 namespace Quazal {
-
-extern ThreadVariable<unsigned int> g_lastSystemError;   // 0x1131a6cc
-extern ThreadVariable<unsigned int> g_lastErrorCode;     // 0x1131a6e4
 
 template class ThreadVariable<unsigned int>;
 
@@ -35,7 +31,7 @@ unsigned int GetLastSystemError()
 }
 
 // ReadLastError -- reads both values of the calling thread and drops them. The name is invented.
-void ReadLastError()
+void ReadLastError(unsigned int)
 {
     (unsigned int &)g_lastSystemError;
     (unsigned int &)g_lastErrorCode;

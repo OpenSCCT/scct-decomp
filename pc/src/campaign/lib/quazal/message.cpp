@@ -552,7 +552,7 @@ Message &Message::operator>>(Message &content)
 Message::Message(Buffer *buffer)
 {
     unk_20 = 0;
-    unk_24 = 0;
+    m_source = 0;
     m_pSource = 0;
     m_result = Result(RESULT_SUCCESS);
     m_position = sizeof(unsigned int);
@@ -620,7 +620,7 @@ void Message::AppendContent(const Message &message)
 Message::Message()
 {
     unk_20 = 0;
-    unk_24 = 0;
+    m_source = 0;
     m_pSource = 0;
     m_pBuffer = 0;
     m_bLengthFixed = false;

@@ -97,29 +97,6 @@ Material *AreaInst::FindMaterial(const char *name) const
     return FindMaterial(HashName(name));
 }
 
-// AreaInst::Draw
-void AreaInst::Draw()
-{
-    if (link.area) {
-        PositionKeyframe position;
-        renderState->Combine(position, *keyframe);
-        renderState->PushPosition(position);
-        renderState->PushDepth();
-        renderState->PushColor();
-        renderState->MultiplyColor(LinearColor(keyframe->stateColor));
-        int count = link.area->GetChildCount();
-        for (int i = 0; i < count; ++i) {
-            Child *child = link.area->GetChild(i);
-            SetOverrides(child);
-            child->Draw();
-            ClearOverrides();
-        }
-        renderState->PopColor();
-        renderState->PopPosition();
-        renderState->PopDepth();
-    }
-}
-
 // AreaInst::GetBounds
 Region &AreaInst::GetBounds(Region &bounds)
 {

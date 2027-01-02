@@ -6,8 +6,9 @@
 
 #include "../text_string.h"
 
-// A word of a file with its hash value. A binary file holds the hash value only, so two words are equal when their
-// hash values are. A marker (such as BEGIN_WORLD) follows a fixed number in a binary file.
+// A word of a file with its hash value. A binary file holds the hash value only, so two words are
+// equal when their hash values are. A marker (such as BEGIN_WORLD) follows a fixed number in a
+// binary file.
 class hkImportToken {
 public:
     enum Kind { PLAIN, MARKER };

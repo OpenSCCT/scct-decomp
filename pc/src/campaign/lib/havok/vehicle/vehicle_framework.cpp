@@ -45,7 +45,7 @@ void hkVehicleFramework::updateSkidMarks(const hkVector4& offset)
 
     hkVector4 rightAxis;
     int numWheels = m_vehicle->m_wheels->m_numWheels;
-    rightAxis.setRotated(m_vehicle->m_chassisMotionState->m_motion->m_transform.m_rotation,
+    rightAxis.setRotated(m_vehicle->m_chassisMotionState->m_motion->m_state.m_transform.m_rotation,
         m_vehicle->m_chassis->m_rightAxis);
     for (int i = 0; i < numWheels; ++i) {
         const hkWheelsComponent* wheels = m_vehicle->m_wheels;

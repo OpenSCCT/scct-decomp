@@ -33,9 +33,16 @@ template<class T> inline void hkDeallocateChunk(T* p, int numElements, int use)
 // Retail has the long functions inside every caller, whatever their size.
 template<class T> class hkArray {
 public:
+    HK_SIZED_ALLOCATION(hkArray, HK_USE_ARRAY)
+
     enum { NOT_OWNED = 0x80000000, CAPACITY_MASK = 0x7fffffff };
 
     hkArray() : m_data(0), m_size(0), m_capacityAndFlags(NOT_OWNED) {}
+    // Elements that the caller fills in.
+    explicit hkArray(int numElements)
+        : m_data(hkAllocateChunk<T>(numElements, HK_USE_ARRAY)), m_size(numElements), m_capacityAndFlags(numElements)
+    {
+    }
     __forceinline ~hkArray()
     {
         if ((m_capacityAndFlags & NOT_OWNED) == 0) {
@@ -51,6 +58,15 @@ public:
         }
     }
 
+    // The same, and leaves an empty array behind (0x586ae0).
+    __forceinline void clearAndRelease()
+    {
+        releaseMemory();
+        m_data = 0;
+        m_size = 0;
+        m_capacityAndFlags = NOT_OWNED;
+    }
+
     int getSize() const { return m_size; }
     int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
     T* begin() { return m_data; }
@@ -61,6 +77,18 @@ public:
     const T& operator[](int i) const { return m_data[i]; }
 
     void clear() { m_size = 0; }
+    void swap(hkArray& other)
+    {
+        T* data = m_data;
+        m_data = other.m_data;
+        other.m_data = data;
+        int size = m_size;
+        m_size = other.m_size;
+        other.m_size = size;
+        int capacityAndFlags = m_capacityAndFlags;
+        m_capacityAndFlags = other.m_capacityAndFlags;
+        other.m_capacityAndFlags = capacityAndFlags;
+    }
     void reserve(int numElements)
     {
         if (getCapacity() < numElements) {
@@ -84,8 +112,8 @@ public:
     // The new elements are copies of value.
     __forceinline void setSize(int numElements, const T& value)
     {
-        int oldSize = m_size;
-        if (numElements > oldSize) {
+        if (numElements > m_size) {
+            int oldSize = m_size;
             reserveDoubling(numElements);
             for (int i = oldSize; i < numElements; ++i) {
                 m_data[i] = value;
@@ -128,6 +156,12 @@ public:
         }
         return m_data[m_size++];
     }
+    // The same, with the room made as for some more.
+    __forceinline T& expandOneDoubling()
+    {
+        setSize(m_size + 1);
+        return back();
+    }
     // Some more elements, which the caller fills in; returns the first of them.
     __forceinline T* expandBy(int numElements)
     {
@@ -137,7 +171,55 @@ public:
         m_size = newSize;
         return m_data + oldSize;
     }
+    // One more element where there is known to be room.
+    __forceinline T& expandOneUnchecked() { return m_data[m_size++]; }
+    __forceinline void pushBackUnchecked(const T& value) { m_data[m_size++] = value; }
+    // Makes a gap of some elements at a place and returns the first of them.
+    __forceinline T* insertAt(int i, int numElements)
+    {
+        int newSize = m_size + numElements;
+        int numBehind = m_size - i;
+        reserveDoubling(newSize);
+        copyBackwards(m_data + i + numElements, m_data + i, numBehind);
+        m_size = newSize;
+        return m_data + i;
+    }
+    // Puts the elements of another array in at a place.
+    void insertAt(int i, const hkArray& other)
+    {
+        int numElements = other.m_size;
+        int newSize = m_size + numElements;
+        int numBehind = m_size - i;
+        reserveDoubling(newSize);
+        copyBackwards(m_data + i + numElements, m_data + i, numBehind);
+        copyBackwards(m_data + i, other.m_data, numElements);
+        m_size = newSize;
+    }
+    static __forceinline void copyBackwards(T* to, const T* from, int numElements)
+    {
+        for (int i = numElements - 1; i >= 0; --i) {
+            to[i] = from[i];
+        }
+    }
+    // Removes an element; those behind it move up.
+    __forceinline void removeAtInOrder(int index)
+    {
+        m_size--;
+        for (int i = index; i < m_size; i++) {
+            m_data[i] = m_data[i + 1];
+        }
+    }
     void popBack() { --m_size; }
+    // The first place of a value, or -1.
+    int indexOf(const T& value) const
+    {
+        for (int i = 0; i < m_size; ++i) {
+            if (m_data[i] == value) {
+                return i;
+            }
+        }
+        return -1;
+    }
     T& back() { return m_data[m_size - 1]; }
 
     // The last element takes the place of the removed one.
@@ -162,8 +244,23 @@ protected:
 template<class T, int NUM_ELEMENTS> class hkInplaceArray : public hkArray<T> {
 public:
     hkInplaceArray() : hkArray<T>(reinterpret_cast<T*>(m_storage), 0, NUM_ELEMENTS | NOT_OWNED) {}
+    // Elements that the caller fills in.
+    explicit hkInplaceArray(int numElements)
+        : hkArray<T>(reinterpret_cast<T*>(m_storage), numElements, NUM_ELEMENTS | NOT_OWNED)
+    {
+    }
+
+    __forceinline ~hkInplaceArray() {}
 
     __declspec(align(16)) char m_storage[NUM_ELEMENTS * sizeof(T)];
+};
+
+// The same without the alignment of the room.
+template<class T, int NUM_ELEMENTS> class hkSmallArray : public hkArray<T> {
+public:
+    hkSmallArray() : hkArray<T>(reinterpret_cast<T*>(m_storage), 0, NUM_ELEMENTS | NOT_OWNED) {}
+
+    char m_storage[NUM_ELEMENTS * sizeof(T)];
 };
 
 #endif // CAMPAIGN_LIB_HAVOK_HK_ARRAY_H

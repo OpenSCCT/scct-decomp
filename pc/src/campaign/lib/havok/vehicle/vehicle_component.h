@@ -22,11 +22,11 @@ struct hkVehicleStepInfo {
 // The table is at 0x11151310, the class description at 0x1131c25c.
 class hkVehicleComponent : public hkSerializable {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)
-
     struct Cinfo {
         Cinfo();
     };
+
+    HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)
 
     hkVehicleComponent() {}
     hkVehicleComponent(const Cinfo& cinfo);

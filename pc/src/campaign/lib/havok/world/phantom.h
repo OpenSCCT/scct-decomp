@@ -12,6 +12,8 @@ class hkWorld;
 
 class hkPhantom : public hkSerializable {
 public:
+    static hkClass s_class; // 0x1131bcc0
+
     virtual int getType() const = 0;
     virtual void calcAabb(hkAabb& aabb) = 0;
     virtual void collidableAdded(hkCollidable* collidable, hkBool isUpdate) = 0;

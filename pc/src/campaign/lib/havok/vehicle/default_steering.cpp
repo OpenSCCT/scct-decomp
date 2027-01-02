@@ -7,7 +7,7 @@ hkReal hkDefaultSteering::getMainSteeringAngle() const
 {
     hkReal angle = m_vehicle->m_driverInput->m_steeringInput * m_maxSteeringAngle;
     hkVector4 forward;
-    forward.setRotated(m_vehicle->m_chassisMotionState->m_motion->m_transform.m_rotation,
+    forward.setRotated(m_vehicle->m_chassisMotionState->m_motion->m_state.m_transform.m_rotation,
         m_vehicle->m_chassis->m_forwardAxis);
     hkReal speed = m_vehicle->m_chassisMotionState->m_motion->m_linearVelocity.dot3(forward);
     if (speed < m_maxSpeedFullSteeringAngle) {

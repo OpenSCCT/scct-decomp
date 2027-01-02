@@ -10,11 +10,13 @@
 #include "../core/array_archive.h"
 #include "../core/containers.h"
 #include "../level/primitive.h"
+#include "../render/scene_node.h"
 #include "soft_body_actor.h"
+#include "soft_body_stream.h"
 
-class FDynamicActor;
-class FLevelSceneNode;
 class FRenderInterface;
+class UMaterial;
+struct FDynamicLightLink;
 
 // One mass point: 0x48 bytes.
 struct FESBParticle {
@@ -133,9 +135,14 @@ public:
     virtual FSphere GetRenderBoundingSphere(const AActor *Actor);                           // 27: 0x14c4a0
     virtual FBox GetCollisionBoundingBox(const AActor *Actor);                              // 28: 0x14ed30
 
-    virtual void VirtualSlot32(INT, INT, INT, INT, INT, INT, INT);                          // 32: 0x1514a0
+    // The names of the slots 32 and 34 are invented. What unk1 and unk2 are is not known.
+    virtual void Render(FDynamicActor *Actor, FLevelSceneNode *SceneNode, void *unk1, FDynamicLightLink *Lights,
+                        void *unk2, FRenderInterface *RI, INT Option);                      // 32: 0x1514a0
     virtual void BuildRenderData();                                                         // 33: 0x153150
-    virtual void VirtualSlot34(INT, INT, INT, INT, INT, INT, INT, INT, INT, INT, INT);      // 34: 0x153d60
+    virtual void RenderStreams(FSoftBodyVertexStream &Vertices, FRawIndexBuffer &Indices, FDynamicActor *Actor,
+                               const FMatrix &LocalToWorld, FLevelSceneNode *SceneNode, void *unk1,
+                               FDynamicLightLink *Lights, void *unk2, FRenderInterface *RI, UMaterial *Material,
+                               INT Option);                                                 // 34: 0x153d60
     virtual void InitFromOwner();                                                           // 35: 0x14b500
     virtual void SerializeStreams(FArchive &Ar);                                            // 36: 0x14b4f0
     virtual void UpdateIfRendered();                                                        // 37: 0x14b480
@@ -155,7 +162,7 @@ public:
     virtual void UpdateAttachments();                                                       // 51: 0x150160
     virtual void AddImpulse(INT Index, const FVector &Impulse);                             // 52: 0x14e1c0
     virtual void HitAttachedActor(AActor *Actor, const FVector &Momentum);                  // 53: 0x14e220
-    virtual void VirtualSlot54(INT);                                                        // 54: 0x153160
+    virtual void BulletHit(const FVector &Momentum);                                        // 54: 0x153160
     virtual void ExplosionHit(const FVector &Location, INT Option);                         // 55: 0x14e7c0
     virtual void Slash(const FVector &Location);                                            // 56: 0x1523f0
     virtual void RemoveSelectedCollision();                                                 // 57: 0x152000

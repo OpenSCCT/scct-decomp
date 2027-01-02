@@ -33,7 +33,8 @@ hkImportAction* hkUnsupportedActionImporter::create(
 }
 
 // Asks the importers one after the other.
-hkImportAction* hkActionImporterList::create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log)
+hkImportAction* hkActionImporterList::create(const hkImportToken& type, hkImportSubspace* subspace,
+    hkImportLog& log)
 {
     for (hkActionImporter** it = m_importers.begin(); it < m_importers.end(); it++) {
         hkImportAction* action = (*it)->create(type, subspace, log);

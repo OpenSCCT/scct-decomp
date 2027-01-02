@@ -302,8 +302,8 @@ void UESoftBody::BuildRenderData()
 {
 }
 
-// UESoftBody::VirtualSlot54: empty here.
-void UESoftBody::VirtualSlot54(INT)
+// UESoftBody::BulletHit: empty here.
+void UESoftBody::BulletHit(const FVector &)
 {
 }
 

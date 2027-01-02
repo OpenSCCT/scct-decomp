@@ -12,6 +12,7 @@ class Time {
 public:
     Time() : m_milliseconds(0) {}
     Time(unsigned __int64 milliseconds) : m_milliseconds(milliseconds) {}
+    ~Time() {}
 
     Time &operator=(const Time &other);                     // 0x495f50
     Time &operator=(unsigned __int64 milliseconds);         // 0x495f70
@@ -33,6 +34,8 @@ public:
     Time operator+(int milliseconds) const;                 // 0x496070
     Time operator-(unsigned __int64 milliseconds) const;    // 0x496090
     Time operator+(unsigned __int64 milliseconds) const;    // 0x4960b0
+
+    static void GetSecond(Time *second);                    // 0x496280
 
     Time ScaleUp(float factor) const;                       // 0x4960d0
     Time ScaleDown(float divisor) const;                    // 0x496160

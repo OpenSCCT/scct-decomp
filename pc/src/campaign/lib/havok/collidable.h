@@ -6,6 +6,7 @@
 
 #include "collision.h"
 
+class hkEntity;
 class hkRigidBody;
 
 class hkCollidable;
@@ -27,8 +28,24 @@ class hkCollidable : public hkCollisionBody, public hkBroadPhaseHandle {
 public:
     enum { TYPE_BODY = 1, TYPE_PHANTOM = 2 };
 
+    hkCollidable(const hkShape* shape, int type)
+    {
+        m_shape = shape;
+        m_motion = 0;
+        m_parent = 0;
+        m_shapeKey = -1;
+        m_id = 0;
+        m_type = type;
+        m_uid = 0;
+        m_collisionFilterInfo = 0;
+        m_owner = 0;
+    }
+
     // The body this belongs to, or nothing for a phantom.
     hkRigidBody* getRigidBody() const { return m_type == TYPE_BODY ? static_cast<hkRigidBody*>(m_owner) : 0; }
+
+    // The body of something that is known to have one.
+    hkEntity* getEntity() const { return static_cast<hkEntity*>(m_owner); }
 
     void* m_owner;
 };

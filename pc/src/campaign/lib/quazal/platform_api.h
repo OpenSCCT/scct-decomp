@@ -13,16 +13,18 @@ struct _RTL_CRITICAL_SECTION {
     unsigned long SpinCount;
 };
 
-typedef _RTL_CRITICAL_SECTION CRITICAL_SECTION;
+typedef struct _RTL_CRITICAL_SECTION CRITICAL_SECTION;
 typedef void *HANDLE;
 
-union LARGE_INTEGER {
+union _LARGE_INTEGER {
     struct {
         unsigned long LowPart;
         long HighPart;
     } u;
     __int64 QuadPart;
 };
+
+typedef union _LARGE_INTEGER LARGE_INTEGER;
 
 extern "C" {
 

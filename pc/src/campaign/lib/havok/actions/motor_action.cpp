@@ -29,7 +29,7 @@ void hkMotorAction::applyAction(const hkStepInfo& stepInfo)
 {
     if (m_active) {
         const hkMotion* motion = m_body->m_motion;
-        const hkRotation& rotation = motion->m_transform.m_rotation;
+        const hkRotation& rotation = motion->m_state.m_transform.m_rotation;
         hkVector4 localVelocity;
         localVelocity.setInverseRotated(rotation, motion->m_angularVelocity);
         hkReal speed = localVelocity.dot3(m_axis);

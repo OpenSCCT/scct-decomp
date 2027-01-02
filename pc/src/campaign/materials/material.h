@@ -99,6 +99,7 @@ public:
     DWORD bAcceptImpacts : 1;  // 0x38
     DWORD bLeaveFootStep : 1;
     DWORD bClimbable : 1;
+    DWORD bIsFence : 1;  // invented name: the scripts do not declare this bit, APawn::CheckFence tests it
     BYTE BulletSurfType;  // 0x3c EBulletSurfaceType
     DWORD bRenderInEEV : 1;  // 0x40
     UMaterial *HeatMaterial;  // 0x44

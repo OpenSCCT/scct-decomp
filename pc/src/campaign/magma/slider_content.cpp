@@ -102,7 +102,8 @@ void Slider::Layout()
     } else {
         int extent = Max(bounds.header.right,
             Max(bounds.footer.right, Max(bounds.knob.right, bounds.handle.right)));
-        bounds.header.MoveTo((extent - bounds.header.GetWidth()) / 2 + origin->position.x, origin->position.y);
+        bounds.header.MoveTo((extent - bounds.header.GetWidth()) / 2 + origin->position.x,
+                             origin->position.y);
         bounds.handle.MoveTo((extent - bounds.handle.GetWidth()) / 2 + origin->position.x,
             bounds.header.top + bounds.header.GetHeight());
         bounds.footer.MoveTo((extent - bounds.footer.GetWidth()) / 2 + origin->position.x,
@@ -136,7 +137,8 @@ Region &Slider::GetBounds(Region &out)
 // Slider::UpdateHeader
 void Slider::UpdateHeader()
 {
-    if (header.area && (header.area->GetType() == AREA_Button || header.area->GetType() == AREA_CheckBox)) {
+    if (header.area
+        && (header.area->GetType() == AREA_Button || header.area->GetType() == AREA_CheckBox)) {
         ButtonArea *button = static_cast<ButtonArea *>(header.area);
         int state;
         if (CanMoveHeader() && enabled) {
@@ -158,7 +160,8 @@ void Slider::UpdateHeader()
 // Slider::UpdateFooter
 void Slider::UpdateFooter()
 {
-    if (footer.area && (footer.area->GetType() == AREA_Button || footer.area->GetType() == AREA_CheckBox)) {
+    if (footer.area
+        && (footer.area->GetType() == AREA_Button || footer.area->GetType() == AREA_CheckBox)) {
         // BUG: the header's area, not the footer's, takes the footer's state.
         ButtonArea *button = static_cast<ButtonArea *>(header.area);
         int state;
@@ -181,7 +184,8 @@ void Slider::UpdateFooter()
 // Slider::UpdateKnob
 void Slider::UpdateKnob()
 {
-    if (knob.area && (knob.area->GetType() == AREA_Button || knob.area->GetType() == AREA_CheckBox)) {
+    if (knob.area
+        && (knob.area->GetType() == AREA_Button || knob.area->GetType() == AREA_CheckBox)) {
         ButtonArea *button = static_cast<ButtonArea *>(knob.area);
         int state;
         if (!enabled)
@@ -201,7 +205,8 @@ void Slider::UpdateKnob()
 // Slider::UpdateHandle
 void Slider::UpdateHandle()
 {
-    if (handle.area && (handle.area->GetType() == AREA_Button || handle.area->GetType() == AREA_CheckBox)) {
+    if (handle.area
+        && (handle.area->GetType() == AREA_Button || handle.area->GetType() == AREA_CheckBox)) {
         ButtonArea *button = static_cast<ButtonArea *>(handle.area);
         int state = STATE_Disabled;
         if (enabled) {
@@ -354,33 +359,6 @@ void Slider::SetPressedPart(int part)
     if (part != previous) {
         UpdatePart(previous);
         UpdatePart(pressedPart);
-    }
-}
-
-// Slider::SetValue tells the contents that follow the slider when the nearest whole value changes.
-void Slider::SetValue(float newValue)
-{
-    if (value != newValue) {
-        bool wasBelowMax = IsBelowMax();
-        bool wasAboveMin = IsAboveMin();
-        int oldValue = GetNearestValue();
-        value = newValue;
-        if (!IsBelowMax() || !wasBelowMax) {
-            if (IsReversed())
-                UpdateHeader();
-            else
-                UpdateFooter();
-        }
-        if (!IsAboveMin() || !wasAboveMin) {
-            if (IsReversed())
-                UpdateFooter();
-            else
-                UpdateHeader();
-        }
-        if (GetNearestValue() != oldValue) {
-            for (unsigned int i = 0; i < scrollables.size(); ++i)
-                scrollables[i]->SetScrollPosition(GetNearestValue());
-        }
     }
 }
 
@@ -674,9 +652,12 @@ void Slider::RemoveScrollable(Scrollable *scrollable)
 
 // Slider::Slider
 Slider::Slider()
-    : Content(&key), headerTime(0), footerTime(0), knobTime(0), handleTime(0), rangeMin(0), rangeMax(10), value(0.0f),
-      margin(0), pressedPart(SLIDER_None), hoverPart(SLIDER_None), orientation(ORIENTATION_Horizontal),
-      order(ORDER_Ascending), headerPlaying(true), footerPlaying(true), knobPlaying(true), handlePlaying(true),
+    : Content(&key), headerTime(0), footerTime(0), knobTime(0), handleTime(0), rangeMin(0),
+        rangeMax(10), value(0.0f),
+      margin(0), pressedPart(SLIDER_None), hoverPart(SLIDER_None),
+          orientation(ORIENTATION_Horizontal),
+      order(ORDER_Ascending), headerPlaying(true), footerPlaying(true), knobPlaying(true),
+          handlePlaying(true),
       focused(false), enabled(true), dragging(false), snapping(false), endsChanged(true)
 {
 }

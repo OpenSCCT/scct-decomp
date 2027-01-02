@@ -13,6 +13,16 @@ public:
     struct Cinfo : public hkBinaryAction::Cinfo {
         Cinfo(); // 0x5788a0
 
+        // Takes the rotation as body B sees body A. Invented name.
+        __forceinline void setInBodySpace(hkRigidBody* bodyA, hkRigidBody* bodyB, const hkRotation& rotation)
+        {
+            m_bodyA = bodyA;
+            m_bodyB = bodyB;
+            hkQuaternion quaternion;
+            quaternion.setFromRotation(rotation);
+            m_rotation = quaternion;
+        }
+
         hkQuaternion m_rotation;
         hkReal m_strength;
         hkReal m_damping;

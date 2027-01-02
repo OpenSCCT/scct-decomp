@@ -75,8 +75,14 @@ public:
 
     INT AddPlayer();            // adds a player and returns its index; the name is invented
     // The controller or the input of the player with this number, 0 when there is none. The names are invented.
+    BYTE GetPlayerCount();                          // 0x145e10
     APlayerController *GetController(BYTE Player);  // 0x145b50
     UInput *GetInput(BYTE Player);                  // 0x145c10
+    UInput *GetInputAt(BYTE Index);                 // 0x145bf0, by the place in the list
+    APlayerController *GetControllerOf(UInput *InInput);    // 0x145b90, the player who uses this input
+    APlayerController *GetFirstController();                // 0x145af0
+    UBOOL SelectPlayer(BYTE Player);                // 0x145c90, makes a player the current one of the viewport
+    UBOOL SelectPlayer(BYTE Player, UBOOL bOnlyMarked);     // 0x145d10
 
     TArray<FViewportPlayer *> Players;      // 0x0
     UViewport                *Viewport;     // 0xc
@@ -88,7 +94,7 @@ public:
 // Engine.Viewport: 0x1f0 bytes, 71 virtual functions
 class UViewport : public UPlayer {
 public:
-    UViewport();
+    UViewport(INT PlayerCount = 0);                             // 0x146b30
     virtual ~UViewport();
     virtual void Destroy();
     virtual void ReadInput(FLOAT DeltaSeconds);
@@ -126,8 +132,8 @@ public:
     virtual void SetMouseCapture(UBOOL bCapture, UBOOL bClip, UBOOL bFocusOnly) = 0;    // slot 59
     virtual void Repaint(UBOOL bBlit) = 0;                      // slot 60
     virtual void TryRenderDevice(const TCHAR *ClassName, INT NewX, INT NewY, UBOOL bFullscreen);
-    virtual UBOOL VirtualSlot62();
-    virtual UBOOL VirtualSlot63();
+    virtual void VirtualSlot62();                               // the player takes the bindings of the joystick
+    virtual void VirtualSlot63();                               // and gives its own to the joystick
     // Opens the menu interaction of a kind (1 to 3) and keeps it in MenuInteraction.
     virtual UBOOL VirtualSlot64(INT Kind, BYTE Option2, UBOOL Option3, UBOOL Option4);
     virtual UBOOL VirtualSlot65();                              // removes that interaction again
@@ -161,11 +167,12 @@ public:
     FLOAT               unk_a0;
     INT                 ColorBytes;         // 0xa4
     INT                 FrameCount;         // 0xa8, counts the calls of Lock
-    BYTE                unk_ac[0x4];
+    INT                 unk_ac;             // kept by the Windows viewport while it fills the screen
     UBOOL               bCurrent;           // 0xb0
     UBOOL               unk_b4;
     DWORD               unk_b8;
-    BYTE                unk_bc[0x10];
+    BYTE                unk_bc[0x4];
+    FVector             MousePosition;      // 0xc0, the name is taken over from Versus
     FVector             unk_cc;
     BYTE                unk_d8[0x24];
     INT                 unk_fc;
@@ -185,14 +192,21 @@ public:
     UBOOL               bTravelItems;       // 0x174
     DOUBLE              CurrentTime;        // 0x178, the engine's time at the last Lock
     DOUBLE              LevelTime;          // 0x180, the level's time at the last Lock
-    BYTE                unk_188[0x8];
+    BYTE               *ScreenPointer;      // 0x188, the picture in memory; the name is that of Versus
+    INT                 unk_18c;            // the width at the last Lock
     FRenderInterface   *RI;                 // 0x190, null when the lock failed
     INT                 unk_194;
     BYTE                unk_198[0x4];
     UBOOL               bHitTesting;        // 0x19c
     BYTE                unk_1a0[0x10];
     TArray<INT>         unk_1b0;            // elements of 4 bytes, type not known
-    BYTE                unk_1bc[0x18];
+    // What the camera of an editor viewport shows, kept while its level is replaced (0x1308f0). The names are invented.
+    FLOAT               SavedOrthoZoom;     // 0x1bc
+    FLOAT               SavedFovAngle;
+    INT                 SavedShowFlags;     // 0x1c4
+    INT                 SavedRendMap;
+    INT                 SavedMisc1;         // 0x1cc
+    INT                 SavedMisc2;
     BYTE                unk_1d4;
     INT                 unk_1d8;
     INT                 unk_1dc;

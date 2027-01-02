@@ -26,9 +26,9 @@ Result::Result(const bool &success)
 }
 
 // Result::operator== -- compares the codes only. Result.cpp names the class.
-bool Result::operator==(const Result &other) const
+bool Result::operator==(const ResultCode &code) const
 {
-    return m_code == other.m_code;
+    return m_code == (unsigned int)code;
 }
 
 // Result::operator== -- compares success with a truth value. Result.cpp names the class.

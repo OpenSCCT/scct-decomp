@@ -73,8 +73,8 @@ void hkTransformAgent::updateFilter(const hkCollisionBody& bodyA, const hkCollis
 {
     const hkTransformShape* shape = static_cast<const hkTransformShape*>(bodyA.m_shape);
     hkMotionState motion;
-    motion.unk_00 = bodyA.m_motion->unk_00;
-    motion.unk_10 = bodyA.m_motion->unk_10;
+    motion.m_centerBefore = bodyA.m_motion->m_centerBefore;
+    motion.m_centerAfter = bodyA.m_motion->m_centerAfter;
     motion.m_transform.setMul(bodyA.m_motion->m_transform, shape->m_transform);
     hkCollisionBody child;
     child.m_parent = &bodyA;

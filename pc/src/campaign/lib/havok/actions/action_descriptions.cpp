@@ -1,6 +1,7 @@
 // action_descriptions.cpp -- what the library knows about its action classes
 //
-// Each class hands five functions and a list of members to its description. The names of the members are the library's.
+// Each class hands five functions and a list of members to its description. The names of the
+// members are the library's.
 #include "../cinfo_functions.h"
 #include "angular_dashpot_action.h"
 #include "dashpot_action.h"

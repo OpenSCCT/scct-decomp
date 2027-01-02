@@ -32,6 +32,16 @@ public:
     void SetSource(MessageSource *source);                                          // 0x49d630
     void SetTime(const Time &time);                                                 // 0x49d650
     Time GetTime() const;                                                           // 0x49d660
+    // GetPosition, Skip -- where the next value is read. The names are invented.
+    unsigned int GetPosition() const { return m_position; }
+    void Skip(unsigned int count) { m_position += count; }
+
+    void SetPosition(unsigned int position) { m_position = position; }
+
+    unsigned int GetSource() const { return m_source; }
+    // SetSourceStation, GetMessageSource -- who has sent the message. The names are invented.
+    void SetSourceStation(unsigned int station) { m_source = station; }
+    MessageSource *GetMessageSource() const { return m_pSource; }
     Buffer *GetBuffer() const;                                                      // 0x49d680
     unsigned int GetHeaderSize() const;                                             // 0x49d690
     unsigned int GetWrittenLength() const;                                          // 0x49d6a0
@@ -113,7 +123,7 @@ private:
     bool m_bLengthFixed;        // +0x14: the length in front is not kept up to date
     Time m_time;                // +0x18
     unsigned int unk_20;        // +0x20
-    unsigned int unk_24;        // +0x24
+    unsigned int m_source;      // +0x24: the station that has sent the message
     MessageTarget m_target;     // +0x28
     MessageSource *m_pSource;   // +0x2c
 };

@@ -157,7 +157,7 @@ hkBool hkDefaultAnalogDriverInput::getReverse() const
             hkVector4 axis = vehicle->m_chassis->m_forwardAxis;
             hkVector4 forward;
             hkTransform transform;
-            transform.set(motion->m_transform);
+            transform.set(motion->m_state.m_transform);
             forward.setRotatedInline(transform.m_rotation, axis);
             direction.normalize3();
             forward.normalize3();

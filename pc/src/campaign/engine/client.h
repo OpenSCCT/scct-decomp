@@ -9,6 +9,7 @@
 #include "../core/output_device.h"
 #include "../object/class.h"
 
+class UInteractionMaster;
 class UEngine;
 class UViewport;
 
@@ -24,7 +25,10 @@ enum EDetail {
 // Engine.Client: 0xd0 bytes, 49 virtual functions
 class UClient : public UObject {
 public:
-    UClient();
+    UClient();                                          // 0x1487f0
+    virtual ~UClient() { ConditionalDestroy(); }
+    virtual void Destroy();                             // 0x1470d0
+    virtual void Serialize(FArchive &Ar);               // 0x148820
     virtual void PostEditChange();                      // 0x147340, limits Brightness and Gamma
     virtual void Init(UEngine *InEngine);               // slot 24
     virtual void Flush(UBOOL bAllowPrecache);           // slot 25, 0x147510
@@ -37,18 +41,19 @@ public:
     virtual UViewport *NewViewport(const FName Name) = 0;                   // slot 32
     virtual void MakeCurrent(UViewport *NewViewport) = 0;                   // slot 33
     virtual UViewport *GetCurrentViewport() = 0;        // slot 34, the name is invented
-    virtual void VirtualSlot35() = 0;                   // 35 to 45 forward to the object at 0xd4 of
-    virtual void VirtualSlot36() = 0;                   // the Windows client
-    virtual void VirtualSlot37() = 0;
-    virtual UBOOL VirtualSlot38() = 0;
-    virtual void VirtualSlot39(INT New) = 0;
-    virtual void VirtualSlot40() = 0;
-    virtual void VirtualSlot41() = 0;
-    virtual void VirtualSlot42() = 0;
-    virtual void VirtualSlot43() = 0;
-    virtual void VirtualSlot44() = 0;
-    virtual void VirtualSlot45() = 0;
-    virtual UBOOL VirtualSlot46() = 0;
+    // Slots 35 to 45 forward to the joystick manager of the Windows client. The names of 35 to 48 are invented.
+    virtual UBOOL GetJoystickNames(TArray<FString> &Names) = 0;             // slot 35
+    virtual INT GetCurrentJoystick() = 0;
+    virtual UBOOL GetCurrentJoystickName(FString &Name) = 0;
+    virtual UBOOL IsJoystickUsed() = 0;
+    virtual void UseJoystick(UBOOL bUse) = 0;
+    virtual void SetCurrentJoystick(INT Index) = 0;                         // slot 40
+    virtual UBOOL GetJoystickBindings(INT Index, TArray<FString> &Bindings) = 0;
+    virtual void SetJoystickBindings(INT Index, const TArray<FString> &Bindings) = 0;
+    virtual void RestoreJoystickDefaults(INT Index) = 0;
+    virtual UBOOL GetDefaultJoystickBindings(INT Index, TArray<FString> &Bindings) = 0;
+    virtual void SaveJoystickConfig() = 0;                                  // slot 45
+    virtual UBOOL VirtualSlot46() = 0;                                      // 46 to 48 return 1 on Windows
     virtual UBOOL VirtualSlot47() = 0;
     virtual UBOOL VirtualSlot48() = 0;
 
@@ -88,9 +93,11 @@ public:
     INT                 HQSoftShadows;          // 0xc0
     INT                 ParallaxMapping;        // 0xc4
     INT                 ToneMapping;            // 0xc8
-    BYTE                unk_cc[0x4];
+    UInteractionMaster *InteractionMaster;      // 0xcc
 
     DECLARE_LAZY_CLASS_IN(UClient, L"Engine")
 };
+
+extern UClient *GClient;                        // 0x111f5fd4, the one client; name taken over from Versus
 
 #endif // CAMPAIGN_ENGINE_CLIENT_H

@@ -43,7 +43,8 @@ hkImportDashpot::~hkImportDashpot()
 }
 
 // Makes the reader when the type is its own.
-hkImportAction* hkDashpotImporter::create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log)
+hkImportAction* hkDashpotImporter::create(const hkImportToken& type, hkImportSubspace* subspace,
+    hkImportLog& log)
 {
     if (type == "Dashpot") {
         return new hkImportDashpot(subspace);

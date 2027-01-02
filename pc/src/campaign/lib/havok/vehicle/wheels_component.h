@@ -12,8 +12,6 @@ class hkSuspensionComponent;
 // Cinfo; the members that are copied from it carry the same names. The other names are invented.
 class hkWheelsComponent : public hkSerializable {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)
-
     struct Cinfo : public hkVehicleComponent::Cinfo {
         Cinfo();
 
@@ -65,6 +63,8 @@ public:
         hkReal m_suspensionLength;
         hkReal m_closingSpeed;
     };
+
+    HK_COUNTED_ALLOCATION(HK_USE_VEHICLE)
 
     hkWheelsComponent(const Cinfo& cinfo);
 

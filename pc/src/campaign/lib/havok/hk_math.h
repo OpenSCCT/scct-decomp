@@ -26,6 +26,21 @@ struct hkMath {
     }
 };
 
+inline int hkMax(int a, int b)
+{
+    return a > b ? a : b;
+}
+
+inline hkReal hkMax(hkReal a, hkReal b)
+{
+    return a > b ? a : b;
+}
+
+inline hkReal hkMin(hkReal a, hkReal b)
+{
+    return a < b ? a : b;
+}
+
 // Three coordinates and a fourth number, on a 16-byte boundary.
 class __declspec(align(16)) hkVector4 {
 public:
@@ -69,11 +84,14 @@ public:
         y = other.y;
         z = other.z;
     }
-    void setCross(const hkVector4& a, const hkVector4& b)
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b)
     {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
+        hkReal newX = a.y * b.z - a.z * b.y;
+        hkReal newY = a.z * b.x - a.x * b.z;
+        hkReal newZ = a.x * b.y - a.y * b.x;
+        x = newX;
+        y = newY;
+        z = newZ;
         w = 0.0f;
     }
     void setAdd(const hkVector4& a, const hkVector4& b)
@@ -98,6 +116,31 @@ public:
         z = a.z - b.z;
         w = a.w - b.w;
     }
+    // The same with a difference.
+    void setSub3(const hkVector4& a, const hkVector4& b)
+    {
+        x = a.x - b.x;
+        y = a.y - b.y;
+        z = a.z - b.z;
+        w = a.w;
+    }
+    void setXyzWithW(const hkVector4& a, hkReal newW); // 0x5157d0
+    // The same inside its callers.
+    void setXyzW(const hkVector4& a, hkReal newW)
+    {
+        *this = a;
+        (*this)(3) = newW;
+    }
+    // The sign of all four numbers.
+    void setNeg4(const hkVector4& a)
+    {
+        x = -a.x;
+        y = -a.y;
+        z = -a.z;
+        w = -a.w;
+    }
+    // A small number that takes the place of the last one.
+    unsigned short getInt16W() const { return *reinterpret_cast<const unsigned short*>(&w); }
     void setMul(hkReal s, const hkVector4& a)
     {
         x = s * a.x;
@@ -105,7 +148,7 @@ public:
         z = s * a.z;
         w = s * a.w;
     }
-    void addMul(hkReal s, const hkVector4& a)
+    __forceinline void addMul(hkReal s, const hkVector4& a)
     {
         x += s * a.x;
         y += s * a.y;
@@ -119,6 +162,16 @@ public:
         y = hkMath::fabs(a.y);
         z = hkMath::fabs(a.z);
         w = hkMath::fabs(a.w);
+    }
+    // The number of the axis along which the vector is longest.
+    __forceinline int getLargestAxis() const // 0x577560
+    {
+        hkVector4 size;
+        size.setAbs(*this);
+        if (size.x < size.y) {
+            return size.y < size.z ? 2 : 1;
+        }
+        return size.x < size.z ? 2 : 0;
     }
     // The smaller and the larger of each pair of numbers.
     __forceinline void setMin(const hkVector4& a, const hkVector4& b)
@@ -135,12 +188,21 @@ public:
         z = a.z > b.z ? a.z : b.z;
         w = a.w > b.w ? a.w : b.w;
     }
-    void setAddMul(const hkVector4& a, const hkVector4& b, hkReal s)
+    __forceinline void setAddMul(const hkVector4& a, const hkVector4& b, hkReal s)
     {
         *this = a;
         addMul(s, b);
     }
     // Turns a direction. The first one is a call in retail (0x56ee10), the second one stands inside its callers.
+    // From a on to b: a for 0, b for 1.
+    __forceinline void setInterpolated(const hkVector4& a, const hkVector4& b, hkReal t)
+    {
+        hkReal s = 1.0f - t;
+        x = b.x * t + a.x * s;
+        y = b.y * t + a.y * s;
+        z = b.z * t + a.z * s;
+        w = b.w * t + a.w * s;
+    }
     void setRotated(const hkRotation& rotation, const hkVector4& direction);
     void setRotatedInline(const hkRotation& rotation, const hkVector4& direction);
     void setProductColumn(const hkRotation& rotation, const hkVector4& direction);
@@ -166,6 +228,7 @@ public:
     void setInverseRotated(const hkRotation& rotation, const hkVector4& direction); // 0x56ee70
     void setInverseTransformed(const hkTransform& transform, const hkVector4& point); // 0x56edb0
     // The same inside its callers.
+    void setInverseTransformedPoint(const hkTransform& transform, const hkVector4& point);
     void setInverseTransformedInline(const hkTransform& transform, const hkVector4& point);
     void setRotated(const hkQuaternion& rotation, const hkVector4& direction);        // 0xd7570
     void setInverseRotated(const hkQuaternion& rotation, const hkVector4& direction); // 0x1b8260
@@ -208,7 +271,7 @@ public:
     }
     hkReal length3() const { return (hkReal)sqrt(lengthSquared3()); }
     // Some vector at a right angle to this one, of another length.
-    void setPerpendicular(const hkVector4& vector)
+    __forceinline void setPerpendicular(const hkVector4& vector)
     {
         int smallest = 0;
         int first = 1;
@@ -271,7 +334,7 @@ public:
     hkReal length4() const { return (hkReal)sqrt(dot4(*this)); }
     hkReal sum3() const { return x + y + z; }
     // Whether no coordinate differs by more than the tolerance.
-    __forceinline bool equals3(const hkVector4& other, hkReal tolerance) const
+    __forceinline hkBool equals3(const hkVector4& other, hkReal tolerance) const
     {
         hkVector4 difference;
         difference.setSub(*this, other);
@@ -305,9 +368,6 @@ public:
 // 0x1131be30: four zeros. The name is invented.
 extern hkVector4 hkZeroVector;
 
-// 0x111cf450: the unit vectors.
-extern hkVector4 hkUnitVectors[4];
-
 // A rotation as a quaternion.
 class hkQuaternion {
 public:
@@ -331,11 +391,28 @@ public:
         v.setMul(scale);
     }
     void setAxisAngle(const hkVector4& axis, hkReal angle); // 0x56fa30
+    // Adds a part of another one, by way of products of their own.
+    __forceinline void addMul(hkReal s, const hkQuaternion& a)
+    {
+        hkReal productX = s * a.m_vector.x;
+        hkReal productY = s * a.m_vector.y;
+        hkReal productZ = s * a.m_vector.z;
+        hkReal productW = s * a.m_vector.w;
+        m_vector.x += productX;
+        m_vector.y += productY;
+        m_vector.z += productZ;
+        m_vector.w += productW;
+    }
+    // The same as normalize, as a call in retail.
+    void renormalize(); // 0x568530
     hkReal length() const; // 0x56f9e0
     hkBool isOk() const;   // 0x56fcf0
     // A rotation between two others.
     void setSlerp(const hkQuaternion& a, const hkQuaternion& b, hkReal t); // 0x56fb90
     void setMul(const hkQuaternion& a, const hkQuaternion& b); // 0x5687d0
+    void setMulInverse(const hkQuaternion& a, const hkQuaternion& b); // 0x576300
+    void getAxis(hkVector4& axis) const; // 0x1b7480
+    hkReal calcAngle() const;            // 0x1b7430, the same as getAngle
     void setFromRotation(const hkMatrix3& rotation); // 0x56fa70
     // The turn back (0x57aea0).
     void setInverse(const hkQuaternion& rotation)
@@ -360,7 +437,7 @@ public:
     hkReal& operator()(int row, int column) { return (&m_column0)[column](row); }
     const hkReal& operator()(int row, int column) const { return (&m_column0)[column](row); }
 
-    void setIdentity()
+    __forceinline void setIdentity()
     {
         m_column0.setZero();
         m_column1.setZero();
@@ -368,6 +445,12 @@ public:
         m_column0(0) = 1.0f;
         m_column1(1) = 1.0f;
         m_column2(2) = 1.0f;
+    }
+    void setZero()
+    {
+        m_column0.setZero();
+        m_column1.setZero();
+        m_column2.setZero();
     }
     // Three numbers on the diagonal, 0 elsewhere.
     void setDiagonal(hkReal a, hkReal b, hkReal c)
@@ -465,6 +548,8 @@ __forceinline void hkVector4::setInverseRotatedInline(const hkRotation& rotation
 // A rotation and a translation.
 class hkTransform {
 public:
+    HK_SIZED_ALLOCATION(hkTransform, HK_USE_MATH)
+
     hkRotation m_rotation;
     hkVector4 m_translation;
 
@@ -496,12 +581,24 @@ public:
     void getMatrix(hkReal* matrix) const; // 0x56e6b0
     void setMatrix(const hkReal* matrix); // 0x56e720
     hkBool isOk() const;                  // 0x56e790
-    void setIdentity()
+    // 0x5867b0
+    hkBool isApproximatelyEqual(const hkTransform& other, hkReal tolerance) const;
+    __forceinline void setIdentity()
     {
         m_rotation.setIdentity();
         m_translation.setZero();
     }
 };
+
+// Whether neither the turn nor the movement differs by more than the tolerance.
+inline hkBool hkTransform::isApproximatelyEqual(const hkTransform& other, hkReal tolerance) const
+{
+    return m_rotation.isApproximatelyEqual(other.m_rotation, tolerance)
+        && m_translation.equals3(other.m_translation, tolerance);
+}
+
+// 0x111cf450: no turn and no movement.
+extern hkTransform hkIdentityTransform;
 
 __forceinline void hkVector4::setTransformed(const hkTransform& transform, const hkVector4& point)
 {
@@ -522,6 +619,19 @@ __forceinline void hkVector4::setInverseTransformedInline(const hkTransform& tra
     x = px * transform.m_rotation.m_column0.x + py * transform.m_rotation.m_column0.y + pz * transform.m_rotation.m_column0.z;
     y = px * transform.m_rotation.m_column1.x + py * transform.m_rotation.m_column1.y + pz * transform.m_rotation.m_column1.z;
     z = px * transform.m_rotation.m_column2.x + py * transform.m_rotation.m_column2.y + pz * transform.m_rotation.m_column2.z;
+}
+
+// The same by way of a vector of its own.
+__forceinline void hkVector4::setInverseTransformedPoint(const hkTransform& transform, const hkVector4& point)
+{
+    hkVector4 relative;
+    relative.setSub(point, transform.m_translation);
+    hkReal dx = relative.x;
+    hkReal dz = relative.z;
+    hkReal dy = relative.y;
+    x = dx * transform.m_rotation.m_column0.x + dy * transform.m_rotation.m_column0.y + dz * transform.m_rotation.m_column0.z;
+    y = dx * transform.m_rotation.m_column1.x + dy * transform.m_rotation.m_column1.y + dz * transform.m_rotation.m_column1.z;
+    z = dx * transform.m_rotation.m_column2.x + dy * transform.m_rotation.m_column2.y + dz * transform.m_rotation.m_column2.z;
 }
 
 #endif // CAMPAIGN_LIB_HAVOK_HK_MATH_H

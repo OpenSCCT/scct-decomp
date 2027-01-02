@@ -42,7 +42,8 @@ hkImportMotor::~hkImportMotor()
 }
 
 // Makes the reader when the type is its own.
-hkImportAction* hkMotorImporter::create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log)
+hkImportAction* hkMotorImporter::create(const hkImportToken& type, hkImportSubspace* subspace,
+    hkImportLog& log)
 {
     if (type == "Motor") {
         return new hkImportMotor(subspace);

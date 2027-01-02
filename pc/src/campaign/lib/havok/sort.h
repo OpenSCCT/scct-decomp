@@ -82,17 +82,4 @@ template<class T, class LESS> void hkSiftDown(T* elements, int index, int numEle
     elements[index - 1] = element;
 }
 
-// Sorts by building a heap and taking its greatest element away until nothing is left.
-template<class T, class LESS> void hkHeapSort(T* elements, int numElements, LESS less)
-{
-    for (int i = numElements / 2; i > 0; --i) {
-        hkSiftDown(elements, i, numElements, less);
-    }
-    while (numElements >= 1) {
-        hkSwap(elements[0], elements[numElements - 1]);
-        --numElements;
-        hkSiftDown(elements, 1, numElements, less);
-    }
-}
-
 #endif // CAMPAIGN_LIB_HAVOK_SORT_H

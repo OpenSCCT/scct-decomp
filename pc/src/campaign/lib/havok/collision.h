@@ -14,8 +14,10 @@ class hkShapeCollectionFilter;
 
 class hkMotionState {
 public:
-    hkVector4 unk_00;
-    hkVector4 unk_10;
+    // The middle of the body before and after the step. The last number of the first one is how far a point of the body
+    // can turn away in the step.
+    hkVector4 m_centerBefore;
+    hkVector4 m_centerAfter;
     hkTransform m_transform;
 };
 
@@ -29,11 +31,27 @@ public:
         m_motion = motion;
         m_parent = parent;
     }
+    // Takes a shape and the number it has in the shape of the parent.
+    void setShape(const hkShape* shape, int shapeKey)
+    {
+        m_shape = shape;
+        m_shapeKey = shapeKey;
+    }
     // Takes a shape that stands for that of the parent, with the same number.
     void setShape(const hkShape* shape)
     {
         m_shapeKey = m_parent->m_shapeKey;
         m_shape = shape;
+    }
+
+    // The body itself, for a part of its shape.
+    const hkCollisionBody* getRoot() const
+    {
+        const hkCollisionBody* body = this;
+        while (body->m_parent != 0) {
+            body = body->m_parent;
+        }
+        return body;
     }
 
     const hkShape* m_shape;
@@ -46,17 +64,42 @@ public:
 // The settings of the collision detection.
 class hkCollisionSettings {
 public:
-    int unk_00[6];
+    HK_SIZED_ALLOCATION(hkCollisionSettings, HK_USE_AGENT)
+
+    hkCollisionSettings() // 0x550850
+    {
+        m_skipFarPairs = true;
+        m_pointTolerance = 0.1f;
+        m_maxSlide = 0.1f;
+        m_weldTolerance = 0.0f;
+        unk_14 = true;
+        m_castTolerance = 0.01f;
+        m_maxCastSteps = 20;
+    }
+
+    // Whether agents may skip a pair that cannot have met since the last search.
+    hkBool m_skipFarPairs;
+    // Points that are nearer to each other than this count as one.
+    hkReal m_pointTolerance;
+    // How far the two sides of a point may slide apart before it is dropped.
+    hkReal m_maxSlide;
+    // How far behind a plane a point may lie and still be left out.
+    hkReal m_weldTolerance;
+    // Planes with a smaller product of their normals are not taken for one another.
+    hkReal m_maxWeldCosine;
+    hkBool unk_14;
     hkReal m_castTolerance;
     int m_maxCastSteps;
 };
 
 class hkCollisionInput {
 public:
+    HK_SIZED_ALLOCATION(hkCollisionInput, HK_USE_AGENT)
+
     hkCollisionDispatcher* m_dispatcher;
     const hkShapeCollectionFilter* m_shapeFilter;
     hkReal m_tolerance;
-    const hkCollisionSettings* m_settings;
+    hkCollisionSettings* m_settings;
 };
 
 // The input of a cast: the first body moves along the path.
@@ -99,6 +142,12 @@ public:
     hkBodyContactPoint() {}
     hkBodyContactPoint(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB)
     {
+        m_bodyA = &bodyA;
+        m_bodyB = &bodyB;
+    }
+    hkBodyContactPoint(const hkContactPoint& contact, const hkCollisionBody& bodyA, const hkCollisionBody& bodyB)
+    {
+        m_contact = contact;
         m_bodyA = &bodyA;
         m_bodyB = &bodyB;
     }
@@ -147,12 +196,22 @@ public:
     hkArray<hkProcessPoint>* m_points;
 };
 
+class hkContactPointProperties;
+
 // Keeps the contact points of a pair of bodies from step to step.
-class hkContactManager : public hkCountedObject {
+class hkContactManager : public hkBaseObject {
 public:
     virtual unsigned short addContactPoint(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
                                            const hkCollisionInput& input, hkProcessPoint& point) = 0;
     virtual void removeContactPoint(unsigned short id) = 0;
+    // Works on the contact points that a step has found.
+    virtual void processContact(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
+                                const hkCollisionInput& input, hkProcessResult& result) = 0;
+    virtual void cleanup() = 0;
+    // What is known of a point, or 0 when the manager keeps no points.
+    virtual hkContactPointProperties* getProperties(unsigned short id) { return 0; } // 0x567280
+    virtual hkContactPoint* getContactPoint(unsigned short id) { return 0; }         // 0x567290
+    virtual void getAllIds(hkArray<unsigned short>& ids) {}                           // 0x5672a0
 };
 
 // Finds the contacts of one pair of bodies; one class for each pair of shape types.

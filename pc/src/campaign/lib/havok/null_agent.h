@@ -22,6 +22,8 @@ public:
     virtual void cleanup();
 
     static hkNullAgent* getInstance(); // 0x540840
+    static hkCollisionAgent* create(const hkCollisionBody& bodyA, const hkCollisionBody& bodyB,
+                                    const hkCollisionInput& input, hkContactManager* manager); // 0x540830
 
     static hkNullAgent s_instance; // 0x111cf408
 };

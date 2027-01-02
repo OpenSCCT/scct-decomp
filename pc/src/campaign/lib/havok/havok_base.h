@@ -23,17 +23,27 @@ class hkOutStream;
 // What a block of memory is used for; the last argument of every allocation. The names are invented.
 enum hkMemoryUse {
     HK_USE_IMPORT = 0x05,
+    HK_USE_ARCHIVE = 0x06,
+    HK_USE_MATH = 0x09,
     HK_USE_DISPLAY = 0x0b,
+    HK_USE_VIEWER = 0x0c,
     HK_USE_STRING = 0x11,
     HK_USE_ARRAY = 0x12,
+    HK_USE_LINKER = 0x10,
+    HK_USE_WORLD_OBJECT = 0x10,
     HK_USE_BASE = 0x13,
     HK_USE_STREAM = 0x15,
     HK_USE_MONITOR = 0x16,
+    HK_USE_MAP = 0x17,
     HK_USE_CLASS = 0x19,
     HK_USE_AGENT = 0x1a,
+    HK_USE_SHAPE = 0x22,
+    HK_USE_LISTENER = 0x1c,
     HK_USE_FILTER = 0x22,
     HK_USE_ACTION = 0x24,
-    HK_USE_CONSTRAINT = 0x27
+    HK_USE_DEACTIVATOR = 0x26,
+    HK_USE_CONSTRAINT = 0x27,
+    HK_USE_ENTITY = 0x28
 };
 
 // Figures of a memory manager. Invented names.
@@ -50,13 +60,15 @@ class hkMemory {
 public:
     // The stack from which short-lived blocks are cut.
     struct StackArea {
+        StackArea() : m_current(0), m_remaining(0), m_previous(0), m_base((char*)-1) {}
+
         char* m_current;
         int m_remaining;
         StackArea* m_previous;
         char* m_base;
     };
 
-    hkMemory();
+    hkMemory() : m_referenceCount(1) {}
 
     virtual void* allocate(int numBytes, int use) = 0;
     virtual void deallocate(void* p) = 0;
@@ -130,7 +142,7 @@ public:
 
 // The allocation functions of a counted class.
 #define HK_COUNTED_ALLOCATION(USE)                                                      \
-    void* operator new(unsigned int numBytes)                                           \
+    __forceinline void* operator new(unsigned int numBytes)                             \
     {                                                                                   \
         void* p = hkMemoryInstance->allocateChunk(numBytes, USE);                       \
         static_cast<hkBaseObject*>(p)->m_memorySize = (unsigned short)numBytes;         \

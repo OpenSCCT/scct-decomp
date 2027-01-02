@@ -1,0 +1,2391 @@
+[
+  {
+    "id": "delete-members-468260",
+    "size": 30,
+    "offset": 4620896,
+    "inputs": [
+      "src/campaign/containers/nested_heap_cleanup.c",
+      "src/record_deletion.h",
+      "src/campaign_globals.h"
+    ],
+    "rebuilt_symbol": "@delete_members_468260@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/nested_heap_cleanup.obj src/campaign/containers/nested_heap_cleanup.c",
+    "link_bindings": {
+      "_release_0014a0": {
+        "va": 277877920,
+        "basis": "Separately linked heap release wrapper."
+      },
+      "@cleanup_4743a0@4": {
+        "va": 282543008,
+        "basis": "Unconditional cleanup call with receiver offset 0."
+      }
+    },
+    "identification": "Default Ghidra extent. Calls the listed cleanup targets on the receiver or its members before testing the flag and releasing the receiver through heap slot two.",
+    "match": {
+      "bytes_sha256": "b87ae875f12587771838a62fb5ff430959e83db13932fe7274a88b18bdc22bc0",
+      "inputs_sha256": "771dd187e56248a59f6402c4587c1660087de2262ff28cc4d6b5faaa1a9d26c4"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "campaign-leaf-4688b0",
+    "offset": 4622512,
+    "size": 31,
+    "rebuilt_symbol": "?Unk_10d688b0@@YAXHHH@Z",
+    "inputs": [
+      "src/campaign/lib/dare/volumetric_sound.cpp",
+      "src/campaign/lib/dare/dare_globals.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/volumetric_sound.obj src/campaign/lib/dare/volumetric_sound.cpp",
+    "identification": "Free function at VA 0x10d688b0; when the global pointer at VA 0x1131a5ac is set, calls the method at VA 0x10d6f910 of the object it points to with its three arguments. All names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_1131a5ac@@3PAVUnkType_1131a5ac@@A": {
+        "va": 288466348,
+        "basis": "Absolute operand at +0x2 of ?Unk_10d688b0@@YAXHHH@Z; the retail operand gives VA 0x1131a5ac."
+      },
+      "?Unk_10d6f910@UnkType_1131a5ac@@QAEXHHH@Z": {
+        "va": 282523920,
+        "basis": "Call or jump at +0x1a of ?Unk_10d688b0@@YAXHHH@Z; the retail operand gives VA 0x10d6f910 (file offset 0x46f910), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "0b6d74fecfbdecdc0b78a127042351a25a3da88de4646cca73fac8c02df41639",
+      "inputs_sha256": "78725e15ddbf29ebb6e51042a5ce8f295ccae18f435ad703ba6730e5268d2d6c"
+    }
+  },
+  {
+    "id": "m-clamp-468c50",
+    "offset": 4623440,
+    "size": 44,
+    "inputs": [
+      "src/campaign/lib/dare/ds_buffer_ex.cpp",
+      "src/campaign/lib/dare/ds_buffer_ex.h",
+      "src/campaign/lib/dare/direct_sound.h",
+      "src/campaign/lib/dare/sound_win32.h",
+      "src/campaign/lib/dare/eax_properties.h",
+      "src/campaign/lib/dare/direct_sound_error.h",
+      "src/campaign/lib/dare/sound_library.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/dare/options.h",
+      "src/campaign/lib/dare/snderr.h",
+      "src/campaign/lib/dare/sndspace.h",
+      "src/campaign/lib/dare/sndreal.h",
+      "src/campaign/lib/dare/sndvect.h",
+      "src/campaign/lib/dare/sndthread.h",
+      "src/campaign/lib/dare/sndtimer.h",
+      "src/campaign/lib/dare/sndvolume.h",
+      "src/campaign/lib/dare/sndxdmic.h",
+      "src/campaign/lib/dare/sound_parameters.h",
+      "src/campaign/lib/dare/sound_resource.h"
+    ],
+    "rebuilt_symbol": "??$Clamp@M@@YAXPAMMM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/ds_buffer_ex_71g.obj src/campaign/lib/dare/ds_buffer_ex.cpp",
+    "identification": "Limits a value to a range. The name is invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da",
+      "stdio.h": "8d9686bccacef37aeae0498ff8313eec189964bfddbf519c6790b3ce2c3ae1f0",
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "cfe483fbd4d8d918b4be7c2a1d4c4ba219fa6b28a329a025fdcd2939f584afad",
+      "inputs_sha256": "84ab9aab11b3d33e1a73de0ad0f0da4db0791abbd63c82633a9539fe0c81fbbb"
+    }
+  },
+  {
+    "id": "counted-node-12-468c80",
+    "size": 34,
+    "offset": 4623488,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_12@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x468c80. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "d1befda06023d2a0f92ebb5ad9c8a1f00f02a7f017c09536b38acbf13266e473",
+      "inputs_sha256": "ce4cfd8a9cb10ecec10e5288c0f5c87660b902dde80b5952b4ddf2275bc5ba68"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-12-468cb0",
+    "size": 34,
+    "offset": 4623536,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_12@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x468cb0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "fc86a2aedc8171e75070be8eed75860f7621c211749a3b5bac96dc89a639eb31",
+      "inputs_sha256": "87e49cd17d286163a0332ab0dcd498582bd3674b6fc53b3e5409568ce5147233"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-468ce0",
+    "size": 24,
+    "offset": 4623584,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x468ce0. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "294e7bf787e6833c6bc6927c56656ec59c5f82a0d8f2cede18d5943f9e2cea47",
+      "inputs_sha256": "145045a103fa19beccf97a227d3f76b27f89afd4034c4e2c9f3fa63107d928fc"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-468d20",
+    "size": 24,
+    "offset": 4623648,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x468d20. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "3ded9bd0b92a46b1c9f5ba1530690f03d30c959d84407aceb6d3677529e7255a",
+      "inputs_sha256": "c8d43aef8625a7d3d2fca4fe5044a6f870d66a32ce89561d165f2af9da6cb64c"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-468d60",
+    "size": 24,
+    "offset": 4623712,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x468d60. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "a944dbece5b066b200d60b4576b85c4a932b4c869bf8b843bca7934617c0db19",
+      "inputs_sha256": "7582c209b0808e7675f63a210a71065f6710dc9363cb134708043a655a9d6b11"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-remove-node-4690e0",
+    "size": 64,
+    "offset": 4624608,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_remove_node_r4690e0@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x4690e0. Unlinks the specified node, releases it and decrements the count. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "f6b5cf2f4213e0235edc1fe754e8589976e61c5f2b83cb67abdb413816284af2",
+      "inputs_sha256": "3141dd830d999c53ce48bae885f90cb3eac608210e3b8e5daf6f6be8ff46c1bb"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pointer-469150",
+    "size": 64,
+    "offset": 4624720,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pointer_r469150@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x469150. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "2a9ca14bbdf86cbac379ee6aa11f336efd8e4f54f370f11685fcd58292e11b6d",
+      "inputs_sha256": "c3356a11eea7e6df86a9d1a736e5b49820ee76aedf43f8d40114b60cc9112701"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pointer-469200",
+    "size": 64,
+    "offset": 4624896,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pointer_r469200@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x469200. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "a87fe3eeb323e6683d0fd4d1efcb34086415133eea165329015f3d3116678ef7",
+      "inputs_sha256": "6413d8cb9e378eec218e3c8d3fd19a64f98be4bd82f09352ccd4a8a5e6e7c7f6"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-remove-node-469240",
+    "size": 64,
+    "offset": 4624960,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_remove_node_r469240@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x469240. Unlinks the specified node, releases it and decrements the count. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "2332e5491c4e896e7e83fee49cd9701f667a71c7ac33c4d66b1fa5cfa3e62336",
+      "inputs_sha256": "a87ba6263d3712395f40a63b4d9257eb2ec119efafea500b0d7d69b38c4d7c8c"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "campaign-leaf-469620",
+    "offset": 4625952,
+    "size": 18,
+    "rebuilt_symbol": "?Unk_10d69620@@YAHH@Z",
+    "inputs": [
+      "src/campaign/lib/dare/function_table_calls.cpp",
+      "src/campaign/lib/dare/dare_globals.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/function_table_calls.obj src/campaign/lib/dare/function_table_calls.cpp",
+    "identification": "Free function at VA 0x10d69620; calls the stdcall function at VA 0x1103c5d0 with the address of the global at VA 0x1131a5b4, its argument and 0x2c, and returns the result. All names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_1131a5b4@@3HA": {
+        "va": 288466356,
+        "basis": "Absolute operand at +0x8 of ?Unk_10d69620@@YAHH@Z; the retail operand gives VA 0x1131a5b4."
+      },
+      "?Unk_1103c5d0@@YGHPAXHH@Z": {
+        "va": 285459920,
+        "basis": "Call or jump at +0xd of ?Unk_10d69620@@YAHH@Z; the retail operand gives VA 0x1103c5d0 (file offset 0x73c5d0), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f31db41f98ae1f02d1ac2bb67b8a3ab9475194fc287396ba8ce2cb698650efce",
+      "inputs_sha256": "3e9d27322ae4a20bb6f97d6a3f91180be6b3589a1f67861d9b36d51156807382"
+    }
+  },
+  {
+    "id": "campaign-leaf-469640",
+    "offset": 4625984,
+    "size": 17,
+    "rebuilt_symbol": "?Unk_10d69640@UnkType_10d69640@@QAEXH@Z",
+    "inputs": [
+      "src/campaign/lib/dare/function_table_calls.cpp",
+      "src/campaign/lib/dare/dare_globals.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/function_table_calls.obj src/campaign/lib/dare/function_table_calls.cpp",
+    "identification": "Thiscall at VA 0x10d69640; calls the stdcall function pointer at VA 0x1131a5d0 with the dword at offset 0 and its argument. All names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_1131a5d0@@3P6GHHH@ZA": {
+        "va": 288466384,
+        "basis": "Absolute operand at +0xa of ?Unk_10d69640@UnkType_10d69640@@QAEXH@Z; the retail operand gives VA 0x1131a5d0."
+      }
+    },
+    "match": {
+      "bytes_sha256": "3c6e1d93f7fb0210ab78c52a7eaa0b51c9d08cb48afadd544a7800b24a6694d8",
+      "inputs_sha256": "9948f521e64aef11fe591c4da539946aa13d85dee8036083aca1e85cb9e696e1"
+    }
+  },
+  {
+    "id": "release-route-twin-469660",
+    "offset": 4626016,
+    "size": 11,
+    "inputs": [
+      "src/campaign/lib/dare/release_routes.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "_release_route_469670",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
+    "link_bindings": {
+      "_release_73c870@4": {
+        "va": 285460528,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b6a07bf1e0cd1ff23676e2055a35ba6c85d3a897dbac9082ad004631b828483e",
+      "inputs_sha256": "bfaa5d0c0148fc473238f097888a63880a0a215dc64dbf23543490a27e3c17a2"
+    }
+  },
+  {
+    "id": "release-route-469670",
+    "offset": 4626032,
+    "size": 11,
+    "inputs": [
+      "src/campaign/lib/dare/release_routes.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "_release_route_469670",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/release_routes_71.obj src/campaign/lib/dare/release_routes.cpp",
+    "identification": "Complete indexed Campaign function RVA 0x76f7a0. Its masked instruction shape equals matched unit release-route-469670, and the same committed C rebuilds every byte with the retail operands bound here.",
+    "link_bindings": {
+      "_release_73c870@4": {
+        "va": 285460592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5a1bf13fafc4a878ffc6d73a9b86d66061b55b43ecb6f461041b533ea348b137",
+      "inputs_sha256": "01811c2701a170c33e094a4a545a2db7631544c954bebed4449149d5d779db99"
+    }
+  },
+  {
+    "id": "campaign-leaf-469890",
+    "offset": 4626576,
+    "size": 22,
+    "rebuilt_symbol": "?Unk_10d69890@UnkType_10d69890@@QAEXHH@Z",
+    "inputs": [
+      "src/campaign/lib/dare/function_table_calls.cpp",
+      "src/campaign/lib/dare/dare_globals.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/function_table_calls.obj src/campaign/lib/dare/function_table_calls.cpp",
+    "identification": "Thiscall at VA 0x10d69890; calls the stdcall function pointer at VA 0x1131a5c8 with the dword at offset 0 and its two arguments. All names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_1131a5c8@@3P6GHHHH@ZA": {
+        "va": 288466376,
+        "basis": "Absolute operand at +0xf of ?Unk_10d69890@UnkType_10d69890@@QAEXHH@Z; the retail operand gives VA 0x1131a5c8."
+      }
+    },
+    "match": {
+      "bytes_sha256": "9fb9e80777a6473fcc7641da24a6917d8c9408bf5244296f45293d5e1a5f162d",
+      "inputs_sha256": "dbc7a869c494b7853e2e28fb98ec8aeb42f0d5464b4edd766d72c86833ae43af"
+    }
+  },
+  {
+    "id": "campaign-leaf-4698b0",
+    "offset": 4626608,
+    "size": 17,
+    "rebuilt_symbol": "?Unk_10d698b0@UnkType_10d698b0@@QAEXH@Z",
+    "inputs": [
+      "src/campaign/lib/dare/function_table_calls.cpp",
+      "src/campaign/lib/dare/dare_globals.h"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/function_table_calls.obj src/campaign/lib/dare/function_table_calls.cpp",
+    "identification": "Thiscall at VA 0x10d698b0; calls the stdcall function pointer at VA 0x1131a5c4 with the dword at offset 0 and its argument. All names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?GUnk_1131a5c4@@3P6GHHH@ZA": {
+        "va": 288466372,
+        "basis": "Absolute operand at +0xa of ?Unk_10d698b0@UnkType_10d698b0@@QAEXH@Z; the retail operand gives VA 0x1131a5c4."
+      }
+    },
+    "match": {
+      "bytes_sha256": "cb49faceac3da9079f85e5a38d546d391b967ba2b9f3b1ecc534494ab53f34d4",
+      "inputs_sha256": "4cb019c1cf611086b6a025aacd22d6e0d1afa3a8590d0932b26d5d70d4b296da"
+    }
+  },
+  {
+    "id": "band2-field-38-get",
+    "offset": 4626640,
+    "size": 4,
+    "rebuilt_symbol": "?GetUnk38@UnkType_10d698d0@@QAEHXZ",
+    "inputs": [
+      "src/campaign/lib/dare/unidentified_accessors_2.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/unidentified_accessors_2.obj src/campaign/lib/dare/unidentified_accessors_2.cpp",
+    "identification": "File offset 0x4698d0, preferred VA 0x10d698d0. Called directly; returns the word at offset 0x38 of this. The class name UnkType_10d698d0 and the method name GetUnk38 are invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7e6bda0a031f94dbe8477fe3ce3ba2b7e3d761a050d55625bc7d92212670e60c",
+      "inputs_sha256": "81d14dd88bf89f13004d9185f0cdadc232c1c367f1425a2c61fff0dbe66fcc43"
+    }
+  },
+  {
+    "id": "counted-node-12-46a4b0",
+    "size": 34,
+    "offset": 4629680,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_12@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46a4b0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "9e11240cfcf9e275d6de0f23eaf94c8e5dc5ad00fee80f30755f501e855a0008",
+      "inputs_sha256": "d17c03ffce77c57266a5c168309eb02ee2778b266fb86c365620c7f2bd1a34bc"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46a4e0",
+    "size": 24,
+    "offset": 4629728,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46a4e0. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "a96868851abbae63cda32d178566689bebe643b87f6dd07175a76ce151b74b2e",
+      "inputs_sha256": "3324b5dabdebb4ac7f086d5484f6f57bd6e090e5f3568587df70970be58ceeb3"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46a8c0",
+    "size": 53,
+    "offset": 4630720,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46a8c0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46a8c0. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "157ba65e046e7d75b9c33a3224f71f832ceb1f854fd31d9b6b88f49265152990",
+      "inputs_sha256": "3f624ecebf374f62fcafe54433c6cf9cd129a7b2d049c96a796a39bd63650e42"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46a990",
+    "size": 56,
+    "offset": 4630928,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46a990@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46a990. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "04628ad1776e3a99898fca4e81fb4d445c9f1870dbb7e70fa5e7af37a4561c31",
+      "inputs_sha256": "801d6fb57f9661defc54aaf71cbcfe14a3fc840f761bc3375921464f15ebe0ec"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "campaign-leaf-46bfc0",
+    "offset": 4636608,
+    "size": 60,
+    "rebuilt_symbol": "?Unk_10d6bfc0@UnkType_10d6bfc0@@QBEHMMM@Z",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_vector.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_vector.obj src/campaign/lib/dare/occlusion_vector.cpp",
+    "identification": "One function at file offset 0x46bfc0, preferred VA 0x10d6bfc0. It returns 1 when the floats at 0x0, 0x4 and 0x8 equal its three arguments. The class, method, member and parameter names are invented; the offsets and the bytes are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "82ad1de4abf1447580b01e40f126649105e435220b8758072928f298b7f49f53",
+      "inputs_sha256": "a418031ae6007cb5ed47276b7415a69a1f21586063abb2637e2a8fe355b38d9c"
+    }
+  },
+  {
+    "id": "campaign-leaf-46c040",
+    "offset": 4636736,
+    "size": 52,
+    "rebuilt_symbol": "?Unk_10d6c040@UnkType_10d6c040@@QBEHABM@Z",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_vector.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_vector.obj src/campaign/lib/dare/occlusion_vector.cpp",
+    "identification": "One function at file offset 0x46c040, preferred VA 0x10d6c040. It returns 1 when each of the floats at 0x0, 0x4 and 0x8 is below Limit. The class, method, member and parameter names are invented; the offsets and the bytes are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "34aacf19c6f8cee5266326ad78e7a550c0bc132807d20dfaa5bd652351193b81",
+      "inputs_sha256": "8d4c6a455e04f476734b140cbc1e09028918cda17169c62190131784ec4d3e4b"
+    }
+  },
+  {
+    "id": "campaign-leaf-46c1a0",
+    "offset": 4637088,
+    "size": 25,
+    "rebuilt_symbol": "?Unk_10d6c1a0@UnkType_10d6c1a0@@QAEPAVUnkType_10d78e10@@PAV2@@Z",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_vector.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_vector.obj src/campaign/lib/dare/occlusion_vector.cpp",
+    "identification": "Thiscall at VA 0x10d6c1a0; calls the method at VA 0x10d78e10 of its argument with the dwords at offsets 0 and 4, and returns the argument. All names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?Unk_10d78e10@UnkType_10d78e10@@QAEXHH@Z": {
+        "va": 282562064,
+        "basis": "Call or jump at +0xf of ?Unk_10d6c1a0@UnkType_10d6c1a0@@QAEPAVUnkType_10d78e10@@PAV2@@Z; the retail operand gives VA 0x10d78e10 (file offset 0x478e10), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "7e0adb7448df981242af46073d0345d1a44d4d83672a014b7233ef444a58ef01",
+      "inputs_sha256": "0ee673a80e60a395d814df098a2bab157b8b268db78b3bc15d27163837ff1290"
+    }
+  },
+  {
+    "id": "campaign-leaf-46c220",
+    "offset": 4637216,
+    "size": 65,
+    "rebuilt_symbol": "?Unk_10d6c220@UnkType_10d6c220@@QBEHABV1@@Z",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_vector.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_vector.obj src/campaign/lib/dare/occlusion_vector.cpp",
+    "identification": "One function at file offset 0x46c220, preferred VA 0x10d6c220. It returns 1 when the floats at 0x4 and 0x8 equal those of Other and the words at 0xc are equal or either is 0. The class, method and member names are invented; the offsets and the bytes are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "202fa993a378d782d9c28e60e7c160edefe9b63951cc81b00e86a68e053dc434",
+      "inputs_sha256": "c5ddf3743fa4ccc7092e777ee4a9918988a82f0f8743e3bdd50e4bdc7303bada"
+    }
+  },
+  {
+    "id": "campaign-leaf-46c6b0",
+    "offset": 4638384,
+    "size": 52,
+    "rebuilt_symbol": "?Unk_10d6c6b0@UnkType_10d6c6b0@@QAEMM@Z",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_manager.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_manager.obj src/campaign/lib/dare/occlusion_manager.cpp",
+    "identification": "Method at VA 0x10d6c6b0: stores 65536 over Rate, truncated, at 0xec (a 16.16 fixed-point value) and returns the reciprocal of the value it replaced. The class, member, method and parameter names are invented; the offset and the constants are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "__real@37800000": {
+        "va": 286230640,
+        "basis": "Absolute operand at +0xb of ?Unk_10d6c6b0@UnkType_10d6c6b0@@QAEMM@Z; the retail operand gives VA 0x110f8870."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Absolute operand at +0x11 of ?Unk_10d6c6b0@UnkType_10d6c6b0@@QAEMM@Z; the retail operand gives VA 0x110ba240."
+      },
+      "__real@47800000": {
+        "va": 286077280,
+        "basis": "Absolute operand at +0x1b of ?Unk_10d6c6b0@UnkType_10d6c6b0@@QAEMM@Z; the retail operand gives VA 0x110d3160."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Call or jump at +0x20 of ?Unk_10d6c6b0@UnkType_10d6c6b0@@QAEMM@Z; the retail operand gives VA 0x10f31654 (file offset 0x631654), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "bb4099384335bc8a74ef15f304756dc7dfc6bd96cfaae66512f175183350e231",
+      "inputs_sha256": "3c903cce33c39464c556d06d4e0a11ba2cb8176f9e55727f0c1f17e8cc8bdd4f"
+    }
+  },
+  {
+    "id": "campaign-leaf-46c830",
+    "offset": 4638768,
+    "size": 27,
+    "rebuilt_symbol": "?Unk_10d6c830@UnkType_10d6c830@@QAEXXZ",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_manager.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_manager.obj src/campaign/lib/dare/occlusion_manager.cpp",
+    "identification": "Thiscall at VA 0x10d6c830; passes the dword at offset 8 to the stdcall function at VA 0x1103c870, then clears the dwords at offsets 4 and 0. All names invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "link_bindings": {
+      "?Unk_1103c870@@YGXH@Z": {
+        "va": 285460592,
+        "basis": "Call or jump at +0x8 of ?Unk_10d6c830@UnkType_10d6c830@@QAEXXZ; the retail operand gives VA 0x1103c870 (file offset 0x73c870), a function entry in the function map."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c8af3a046d19fb55b3c43c33501cb65166ea8f5c692d702342b50164af668815",
+      "inputs_sha256": "eb6496ac98be0757bec4c0999b89de07b02e86192d4c6fdd28904441494889ac"
+    }
+  },
+  {
+    "id": "counted-node-12-46cdc0",
+    "size": 34,
+    "offset": 4640192,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_12@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46cdc0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "8fcf32948fc229cf664d8f566e5dab6d433dbbd2360b6d377f3b61fba5963759",
+      "inputs_sha256": "3f73ddca9356cc3cd19a73574828fbbd6bd37a2e0afdecfbfbabd6ae4df32112"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-12-46cdf0",
+    "size": 34,
+    "offset": 4640240,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_12@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46cdf0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "d1d18e51669b13cc4ea2a068ffa8a4ab413434928c8358af7dfa170afa705e60",
+      "inputs_sha256": "22433037af2bf91ffbb8e50950bbef2cdc3fb18e053809652c781e16c375a2ec"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-16-46ce20",
+    "size": 34,
+    "offset": 4640288,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_16@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46ce20. Allocates a 16-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "0356c1731e75458b3a7e56ea9e9d35b5c0a13b6ed56a7a333d1543315234a533",
+      "inputs_sha256": "aa732b0fcf94aba11a112b25c47d04d6ae36d44c5fee3099d8bbad05c0defef1"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-12-46ce50",
+    "size": 34,
+    "offset": 4640336,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_12@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46ce50. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "b73426480f7dae5cba93173a3e60501317cc6e62003fb7ab0a1c6461b6e9380e",
+      "inputs_sha256": "760b724e2058d9c62466810128e2dadabd97ccc7700db02f8a1c6033cd1171db"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-16-46ce80",
+    "size": 34,
+    "offset": 4640384,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_16@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46ce80. Allocates a 16-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "c1bf3072c80d267dc0b845be0692186ea7ea75dbed02a08ef9d9d0754ae69d33",
+      "inputs_sha256": "fb441d30a2cf8f96b5ad6ea5089284a67d693a502600c5219e1db3847e855be3"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-40-46ceb0",
+    "size": 34,
+    "offset": 4640432,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_40@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46ceb0. Allocates a 40-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "5fb4c152222c743f86aa15315da81d89973da4e47455be089b4e8cec57f0403e",
+      "inputs_sha256": "ae383f42fa13372883d285f91e79cf574bd0b9adf7ce655a50a49d61f7a0b85e"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-12-46cee0",
+    "size": 34,
+    "offset": 4640480,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@allocate_12@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_allocate_node@4": {
+        "va": 285460528,
+        "basis": "Indexed engine allocator entry."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46cee0. Allocates a 12-byte node, initializes both links and increases the count on success. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "ea5cdc1dd36e77c9245a61b0e4f912c9bfd000ae180831442266b520c585a6bb",
+      "inputs_sha256": "51073ee4212f107039c5e544b49d0f92635d0835d6be43d72a92d7fd93b43eab"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46cf10",
+    "size": 24,
+    "offset": 4640528,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46cf10. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "9cc771940a2709db19c1ed1fab32e8a00c787442dcb8f23595e60fd94e9a690a",
+      "inputs_sha256": "877981287cfc8db34e4b80163a58775761121af2f6c524b3b49973a5150cbce8"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-prepend-pointer-46cf60",
+    "size": 62,
+    "offset": 4640608,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_prepend_pointer_r46cf60@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46cf60. Prepends a pointer-sized item and updates the first node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "88daa311c9c21b08edaf61c9185b9d24518a35cca6b276d40e97047b6bc80340",
+      "inputs_sha256": "a15d0d00589a8b6564c4e6f67a6d058485b111dc3ad09e204562275db156c6c3"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46cff0",
+    "size": 24,
+    "offset": 4640752,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46cff0. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "d77b23b0eb865cf4f9936f8a4fa667a3f35ed46da473b63177d0d2e3715e67e9",
+      "inputs_sha256": "51c8761422593868848b48bd5043206533b49e8c0bca545a706832a6aa6a7d73"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46d020",
+    "size": 24,
+    "offset": 4640800,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46d020. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "efe72c3d0670b5cbcf9900d0673703035c9d8c4129c5c3061e07b7747b0111fc",
+      "inputs_sha256": "2cbc8c7349f8c838aad869a9cdef84b643018dfccf28363e21efaeb95175490b"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46d040",
+    "size": 24,
+    "offset": 4640832,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46d040. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "84d1888dd87d56628e20010f43dcec89383c0920a3bef2882daf02c6ce8e70d4",
+      "inputs_sha256": "8b559dd9fd2bdea4ab339cfe8d977e82acab133a5d3c4581569b12fb6ee801f4"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46d080",
+    "size": 24,
+    "offset": 4640896,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46d080. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "175a3140103a65ce6beadd205cfaf8c49f935d26869161692bd25fe41213b011",
+      "inputs_sha256": "30ae8732574a5c3930f1afb096a9e06d8bd87dee0c3a06a3cd69920d777c549e"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46d0a0",
+    "size": 24,
+    "offset": 4640928,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46d0a0. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "da28ee398c390c2a5ac9e883495988a1a45fad1ae98c56d4183275db44a343e6",
+      "inputs_sha256": "a8d145301d50d51efaa4c0d53e101a7ee04887dc1fb78d4817fcb754879bb9aa"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-pair-46d0d0",
+    "size": 55,
+    "offset": 4640976,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_pair_r46d0d0@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46d0d0. Removes the first node and copies its two-word payload to the output. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "0c906e911b1507f384a1ac89ba9ca0d35de5864b0862adf2438ebf70350ef5db",
+      "inputs_sha256": "b934618cc75a87992d241ade41d68aeaa8e28b2e3bb4c428cca68fded7e5e682"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "counted-node-release-46d150",
+    "size": 24,
+    "offset": 4641104,
+    "inputs": [
+      "src/campaign/lib/dare/counted_nodes.c",
+      "src/campaign/containers/list_link.h"
+    ],
+    "rebuilt_symbol": "@release_counted_node@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/counted_nodes.obj src/campaign/lib/dare/counted_nodes.c",
+    "link_bindings": {
+      "_release_node@4": {
+        "va": 285460592,
+        "basis": "Indexed engine buffer release."
+      }
+    },
+    "identification": "Complete Campaign method at RVA 0x46d150. Releases a non-null node and decreases the count. Majority choice, not evidence: the list links are the shared struct ListLink of campaign/containers/list_link.h (next and previous); ListLink, next and previous are invented names. CountedNodePool is an analyst-invented local name for the wrapper storing the allocated-node count.",
+    "match": {
+      "bytes_sha256": "63d8f90e48e096bdf2c07f7e97ca72bc380c067e890067dc82dca39d82d4ed7d",
+      "inputs_sha256": "cb4514098fe789f86afff44b9e30c8e30f15170af36504ab62151931cab263b7"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "campaign-leaf-46d670",
+    "offset": 4642416,
+    "size": 46,
+    "rebuilt_symbol": "?Unk_10d6d670@UnkType_10d6d670@@QBEPAUUnkType_10d6d670_Item@@HH@Z",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_manager.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_manager.obj src/campaign/lib/dare/occlusion_manager.cpp",
+    "identification": "One function at file offset 0x46d670, preferred VA 0x10d6d670. It walks the singly linked list at 0x138 and returns the first node's object (at 0x8) whose words at 0x78 and 0x74 equal the two arguments, or null. The class, method, structure and member names are invented; the offsets and the bytes are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c6a3e14a0ef0921f4305db762d912d1e135e75bd216ffe8654491f90a181b6ec",
+      "inputs_sha256": "af692d059ee8c06459d1e662ac643c0230b393e6d267864b5bd9631c7b6853d2"
+    }
+  },
+  {
+    "id": "campaign-leaf-46dfc0",
+    "offset": 4644800,
+    "size": 93,
+    "rebuilt_symbol": "?Unk_10d6dfc0@UnkType_10d6dfc0@@QBEHHPAPAUUnkType_10d6dfc0_Item@@@Z",
+    "inputs": [
+      "src/campaign/lib/dare/occlusion_manager.cpp"
+    ],
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/occlusion_manager.obj src/campaign/lib/dare/occlusion_manager.cpp",
+    "identification": "One function at file offset 0x46dfc0, preferred VA 0x10d6dfc0. It walks the singly linked list at 0x150 and, inside each node's object (at 0x8), its 0x18-byte entries (data at 0x28, count at 0x30) for one whose word at 0x10 equals Key; it stores that object through Owner and returns the entry's index. Key -2, and a failed search, return -2. The class, method, structure, member and parameter names are invented; the offsets and the bytes are the binary's.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "057f40059248e33a93cab4115cbf7e1c0064aae5f44d4123e274bc0b538d9e96",
+      "inputs_sha256": "4fcaaefa6a35e10565d0943959a38a6d7fd878739e8ea8fe7601613908b55984"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46e680",
+    "size": 53,
+    "offset": 4646528,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46e680@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e680. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "8096e37c4e4213720828a8872405ca94b4a686280335dea403f9b8875cbd4342",
+      "inputs_sha256": "86faf40d17d9efdd6a39650af712692af768a6f1a1bd2e6a14b727f140fdeb3e"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-last-pointer-46e6c0",
+    "size": 60,
+    "offset": 4646592,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_last_pointer_r46e6c0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e6c0. Removes the last node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "381c860ac1e6b1a856fe0785db46c825a6f2f260ab5baa1e82b0673e291e9e83",
+      "inputs_sha256": "bd2b572ca9110f3704b6bce9f3b967d317bf3af5220ee99d01ba9bb903709a77"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-prepend-pointer-46e700",
+    "size": 62,
+    "offset": 4646656,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_prepend_pointer_r46e700@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e700. Prepends a pointer-sized item and updates the first node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "b324c6c8ec1a9e3c4a2ef438c92527c48adf31c8e233ae3bc3554c2b4b08740b",
+      "inputs_sha256": "5d0f3b4c03c9eca59c0ce02516646fdbcd0e01889376659d34a6da8927943a35"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pointer-46e740",
+    "size": 64,
+    "offset": 4646720,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pointer_r46e740@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e740. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "75a57dc684ee3b22ffdbdba91aaa23a60de8e23beb63380922b513be84ce1156",
+      "inputs_sha256": "047e6a5b7db169521b0128ca311f3b6e44613a3b73ec12ca5546409ccf0313a1"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46e780",
+    "size": 56,
+    "offset": 4646784,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46e780@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e780. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "1d81df2fadbf44c12b4555c1565426ad6f9b6bb170ac982138b91a110b86e8ec",
+      "inputs_sha256": "cf6353ec2eb8f02ae1b98f24c382d5ed5075b99195e828e6c522df9ff3b4a74b"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pointer-46e7c0",
+    "size": 64,
+    "offset": 4646848,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pointer_r46e7c0@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e7c0. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "2d4a7b1c44534311024c6712cc4a45a5807a35deeac1e4398e90f8add0fcb544",
+      "inputs_sha256": "316a423dd5c54cafaa368cd091d68a4fd86ebd5023c39e0a44dcddab68a2209d"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pair-46e800",
+    "size": 71,
+    "offset": 4646912,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pair_r46e800@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named retail campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e800. Appends a two-word payload. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "4342ffff6d7a0d447446f8e90ab652dd55724bebf93dd6161cfdd05f259d3c30",
+      "inputs_sha256": "aa7047bd1598a3a16378366ff1d6ad6741b1910d3492c175467c4bfdc3beae78"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pointer-46e8a0",
+    "size": 64,
+    "offset": 4647072,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pointer_r46e8a0@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e8a0. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "b2735d3ccdbf46531fa9a52300e4a19fe990c0e83e928952e52e1b8dacb6619b",
+      "inputs_sha256": "3a17519f7b216c62f8c9f0f32f858d1d26f3134710913fa6f934d86e8250cb32"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pair-46e910",
+    "size": 71,
+    "offset": 4647184,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pair_r46e910@16",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named retail campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e910. Appends a two-word payload. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "46fad84ca478f5e0a8617029ea1df09b85264f4d85346d61556b03ebda90bf24",
+      "inputs_sha256": "4442ebbff2d2e54f5d2b3cbb9e623b9565936b05b0d1fd5e29ba970ea34d1faf"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-remove-node-46e960",
+    "size": 64,
+    "offset": 4647264,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_remove_node_r46e960@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46e960. Unlinks the specified node, releases it and decrements the count. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "5eb43a03397d6655070998af92996826dd6f88c0451a9b615a5fe211f7f74ca8",
+      "inputs_sha256": "06ecd08f4705cb0b53d157f24e3c1f30719af8d04b43a25b96b5eddaa7d64349"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46ea40",
+    "size": 56,
+    "offset": 4647488,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46ea40@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ea40. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "4e9e1ade47f21a0e50d965bac7eac97e554de40794506b738ec3fd4345d473fd",
+      "inputs_sha256": "519cacf6db6d9cb2cc0b9f652a982da25de95e52b5aca1ffdf808059e0a40f4d"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46ea80",
+    "size": 53,
+    "offset": 4647552,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46ea80@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ea80. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "e5da76e32229c7e8a4f8c963b24e32292170d606bd66fe28dd676b9db38e038d",
+      "inputs_sha256": "ecc14dff550ad394ee9a0ef8588296899ca7e8a5e050e5e2fbbda76699e663c4"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-append-pointer-46eac0",
+    "size": 64,
+    "offset": 4647616,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_append_pointer_r46eac0@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_pvMallocSnd@4": {
+        "va": 285460528,
+        "basis": "Named campaign export _SND_fn_pvMallocSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46eac0. Appends a pointer-sized item and updates the last node. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "448234e8c808d7a98574a7f3ac23efd0b6439cb073b11eb3be573df44bc3fda9",
+      "inputs_sha256": "0b898e055be692e5afe568303ee82105037c07b57cc47236eaaa6ed135deae15"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-remove-node-46eb00",
+    "size": 64,
+    "offset": 4647680,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_remove_node_r46eb00@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46eb00. Unlinks the specified node, releases it and decrements the count. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "c8dfb5918192ae51d6dada7bae509ecb6160a1a3b178147c85702a52dd40ee3b",
+      "inputs_sha256": "6e9d0cac259be059927e44511427e6707101d7ec9838639af3a6cf4128bfa927"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46eb70",
+    "size": 53,
+    "offset": 4647792,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46eb70@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46eb70. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "2d62193ea8df4f70e669b96ee1cd8f11aca7c9dd3506639f2a3d7b62346d74af",
+      "inputs_sha256": "9141b413408021d91405d2bd7e03489cb78547c41b967cf0873a7f272929ed47"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46ebb0",
+    "size": 53,
+    "offset": 4647856,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46ebb0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ebb0. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "2a11e622775f562bcbaa04399ce06e74b190464ca933c0a55638579bd19c5f72",
+      "inputs_sha256": "46e85ff8d2d80ff309d98025adf4f024af4ff125632a67b5c8f4b8a2971cb8d1"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-pair-46ebf0",
+    "size": 55,
+    "offset": 4647920,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_pair_r46ebf0@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ebf0. Removes the first node and copies its two-word payload to the output. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "8c440758f2a23102d9fab5d31cc1edfcd4af8af6c6449449ddccf483cc8e9486",
+      "inputs_sha256": "cfd82c7bb332ca64a0e72d55bd75c05211de928f49b4c16c2b8be1ffe2ccd6f7"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46ec30",
+    "size": 53,
+    "offset": 4647984,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46ec30@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ec30. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "1712a8e5a1c1dce979a49aaf0fa3e97cf95b9079a14538bf4c078c3acd5dc355",
+      "inputs_sha256": "1df24da97efdf619153a5686fbca35d837672f67ecdd25e8211c268516c803dd"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46ec70",
+    "size": 56,
+    "offset": 4648048,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46ec70@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ec70. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "7b540a78417e8c4be3f9ea1aa23152b21625f3c035d245d3b0aa5cef36c0cfde",
+      "inputs_sha256": "95c950da831457ef2f077b297ecc345a3604224feb889f75c4a05b72fff37de1"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46ecb0",
+    "size": 56,
+    "offset": 4648112,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46ecb0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ecb0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "1ba540675479df5693c5b74df8b3fb60545b06637d4350981c9ca8677eea47c9",
+      "inputs_sha256": "a6dc79cbdcbc35384d338ebef786acd6070ed89a86395ea1da9b13ec3cac02b1"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46ecf0",
+    "size": 56,
+    "offset": 4648176,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46ecf0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ecf0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "e7aabb5e9eb39ab1a54f200bb5c9591d55b353baaae03cdbe15608944409cacf",
+      "inputs_sha256": "ccbc9f7e0e89452dcca534b8516ccccb9d91c9472af7157a1af13ddddf23f374"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46ed30",
+    "size": 53,
+    "offset": 4648240,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46ed30@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ed30. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "c211b635dc3e4c968b0d7a7ebeea1e1749c72a24ba917b5beec446827efe627d",
+      "inputs_sha256": "858c7e2652f39c6d9ac465db3a5fabb934e5c873c87ed6ccd9c0836cc4ab2098"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-pop-first-pointer-46ed70",
+    "size": 53,
+    "offset": 4648304,
+    "inputs": [
+      "src/campaign/lib/dare/sound_cache_nodes.c",
+      "src/sound_cache.h",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_pop_first_pointer_r46ed70@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_cache_nodes.obj src/campaign/lib/dare/sound_cache_nodes.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ed70. Removes the first node and returns its stored pointer. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "979250db4e11d90528dcd6f4e3be4f479acc8029b24c606bf7768e973c77af5b",
+      "inputs_sha256": "3e61d2b3b18e9739afc93916ac1dfa829215a18bba02daa58da2414398f0dd60"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46feb0",
+    "size": 56,
+    "offset": 4652720,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46feb0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46feb0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "504161bb24fb0169966429b6fe6dbede48a1466c1859f0c182f514267362144c",
+      "inputs_sha256": "5d2c701194d4b33abebcde345f1836adf2cc1cc6fcb368cc1c7685f18a3bf817"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46fef0",
+    "size": 56,
+    "offset": 4652784,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46fef0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46fef0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "dd2ae96b3d83058d9ce7b60f93bd413741e2d3f733f500b5752700d54c64ea07",
+      "inputs_sha256": "557c0d9e6737f0a49173750e8a9a60105c8bcf5e2dd32619360f09f289ad617e"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46ff30",
+    "size": 56,
+    "offset": 4652848,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46ff30@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ff30. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "4b9d598e64cd3ec4c3158754aa3a4fae91170c0d91957c8139897d541342da65",
+      "inputs_sha256": "eed5a9dba03548f502e7b16f62a3c3f0dfff1be8e159a2a62e0c959d6554ecce"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46ffb0",
+    "size": 56,
+    "offset": 4652976,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46ffb0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46ffb0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "f97c58452bd89ff50e8c6377fdfa47bf19b133b5d249cdaedf576ae044b7548f",
+      "inputs_sha256": "783cfc21ce0248294bbe561a8462f03eec2f8f5255109a874740864e8f628a44"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "sound-list-clear-nodes-46fff0",
+    "size": 56,
+    "offset": 4653040,
+    "inputs": [
+      "src/campaign/lib/dare/sound_callback_queue.c",
+      "src/sound_list.h",
+      "src/sound_memory.h"
+    ],
+    "rebuilt_symbol": "@list_clear_nodes_r46fff0@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sound_callback_queue.obj src/campaign/lib/dare/sound_callback_queue.c",
+    "link_bindings": {
+      "_SND_fn_vFreeSnd@4": {
+        "va": 285460592,
+        "basis": "Named retail campaign export _SND_fn_vFreeSnd@4."
+      }
+    },
+    "identification": "Independent contiguous stock list function at RVA 0x46fff0. Removes the first node repeatedly until the count reaches zero. Its compiler relocation targets agree with the named campaign sound allocator exports.",
+    "match": {
+      "bytes_sha256": "410b8bd6cc66efc9d4ae938e0e993bb28b5426d400148435946a6eeccc9ce615",
+      "inputs_sha256": "581d8d5d6a0d57a958285609400f27ef6666afaaf1e65b8525f474c0493d5251"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    }
+  }
+]

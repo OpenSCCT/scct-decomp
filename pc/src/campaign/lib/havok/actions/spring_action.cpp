@@ -73,7 +73,8 @@ void hkSpringAction::applyAction(const hkStepInfo& stepInfo)
     bodyB->getPointVelocity(pointB, velocityB);
     hkVector4 relativeVelocity;
     relativeVelocity.setSub(velocityB, velocityA);
-    hkReal force = (length - m_restLength) * m_strength + relativeVelocity.dot3(direction) * m_damping;
+    hkReal force = (length - m_restLength) * m_strength
+        + relativeVelocity.dot3(direction) * m_damping;
     m_lastForce.setMul(-force, direction);
     bodyB->applyForce(m_lastForce, pointB);
     m_lastForce.setMul(force, direction);

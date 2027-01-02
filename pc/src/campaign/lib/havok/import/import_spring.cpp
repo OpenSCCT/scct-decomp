@@ -43,7 +43,8 @@ hkImportSpring::~hkImportSpring()
 }
 
 // Makes the reader when the type is its own.
-hkImportAction* hkSpringImporter::create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log)
+hkImportAction* hkSpringImporter::create(const hkImportToken& type, hkImportSubspace* subspace,
+    hkImportLog& log)
 {
     if (type == "Spring") {
         return new hkImportSpring(subspace);
@@ -121,9 +122,9 @@ void hkImportSpring::read(hkImportStream& stream, hkImportLog& log)
         pointB.setTransformedPoint(m_bodyB->getTransform(), pointB);
     }
     cinfo.setInBodySpace(bodyA, bodyB, pointA, pointB);
-    cinfo.m_restLength = restLength;
-    cinfo.m_strength = restitution;
     cinfo.m_damping = damping;
+    cinfo.m_strength = restitution;
+    cinfo.m_restLength = restLength;
     m_action = new hkSpringAction(cinfo);
     m_action->setName(getName().getText());
     stream.expect("END_ACTION");

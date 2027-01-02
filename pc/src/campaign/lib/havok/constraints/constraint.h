@@ -8,6 +8,7 @@
 #include "../actions/action.h"
 #include "../hk_math.h"
 
+class hkConstraintOwner;
 struct hkConstraintInput;
 struct hkConstraintOutput;
 struct hkConstraintResult;
@@ -37,7 +38,7 @@ struct hkConstraintInfo {
 
 class hkConstraint : public hkSerializable, public hkEntityListener {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_CONSTRAINT)
+    static hkClass s_class; // 0x1131bc98
 
     struct Cinfo {
         Cinfo(); // 0x56d260
@@ -47,9 +48,11 @@ public:
         unsigned int m_userData;
     };
 
+    HK_COUNTED_ALLOCATION(HK_USE_CONSTRAINT)
+
     hkConstraint()
     {
-        unk_14 = 0;
+        m_owner = 0;
         m_bodyB = 0;
         m_bodyA = 0;
         m_userData = 0;
@@ -73,7 +76,7 @@ public:
 
     hkEntity* m_bodyA;
     hkEntity* m_bodyB;
-    int unk_14;
+    hkConstraintOwner* m_owner;
     unsigned int m_userData;
 };
 

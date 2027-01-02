@@ -43,7 +43,8 @@ hkImportAngularDashpot::~hkImportAngularDashpot()
 }
 
 // Makes the reader when the type is its own.
-hkImportAction* hkAngularDashpotImporter::create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log)
+hkImportAction* hkAngularDashpotImporter::create(const hkImportToken& type,
+    hkImportSubspace* subspace, hkImportLog& log)
 {
     if (type == "AngularDashpot") {
         return new hkImportAngularDashpot(subspace);
@@ -108,11 +109,7 @@ void hkImportAngularDashpot::read(hkImportStream& stream, hkImportLog& log)
         localTarget.setMulInverse(target, m_bodyA->getTransform().m_rotation);
     }
     hkAngularDashpotAction::Cinfo cinfo;
-    cinfo.m_bodyA = bodyA;
-    cinfo.m_bodyB = bodyB;
-    hkQuaternion localRotation;
-    localRotation.setFromRotation(localTarget);
-    cinfo.m_rotation = localRotation;
+    cinfo.setInBodySpace(bodyA, bodyB, localTarget);
     cinfo.m_damping = damping;
     cinfo.m_strength = strength;
     m_action = new hkAngularDashpotAction(cinfo);

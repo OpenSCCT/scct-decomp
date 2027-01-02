@@ -56,9 +56,11 @@ public:
     virtual INT VirtualSlot29(INT, INT) { return 0; }
     virtual INT VirtualSlot30(INT, INT) { return 0; }
     virtual INT VirtualSlot31(INT, INT) { return 0; }
-    virtual INT VirtualSlot32(INT) { return 0; }
-    virtual INT VirtualSlot33(INT, INT) { return 0; }
-    virtual INT VirtualSlot34(INT, INT, INT, INT, INT, INT) { return 0; }
+    // These three serve the profiles of the players. The names are invented.
+    virtual UBOOL EnsureDirectory(const TCHAR *Path) { return 0; }
+    virtual UBOOL SortFilesByTime(const TArray<FString> &Files, TArray<FString> &Sorted) { return 0; }
+    virtual UBOOL GetFileDate(const TCHAR *Filename, FString &Year, FString &Month, FString &Day, FString &Hour,
+                              FString &Minute) { return 0; }
     virtual void VirtualSlot35(INT) {}
 };
 

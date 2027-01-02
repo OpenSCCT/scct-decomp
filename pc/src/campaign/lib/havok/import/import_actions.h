@@ -1,4 +1,5 @@
-// import_actions.h -- the actions in a Havok 1 .hke file: springs, dashpots, motors and the solver of the constraints
+// import_actions.h -- the actions in a Havok 1 .hke file: springs, dashpots, motors and the solver
+// of the constraints
 //
 // The names in this file are invented; the reader calls the solver "FastConstraintSolver".
 #ifndef CAMPAIGN_LIB_HAVOK_IMPORT_IMPORT_ACTIONS_H
@@ -46,25 +47,30 @@ public:
 // Makes the reader when it knows the type.
 class hkActionImporter : public hkBaseObject {
 public:
-    virtual hkImportAction* create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log) = 0;
+    virtual hkImportAction* create(const hkImportToken& type, hkImportSubspace* subspace,
+        hkImportLog& log) = 0;
 };
 
 // The action that a type of the file needs. Each class has one importer.
-template<class T> class hkActionImporterOf : public hkLazySingleton<hkActionImporterOf<T> >, public hkActionImporter {
+template<class T> class hkActionImporterOf : public hkLazySingleton<hkActionImporterOf<T> >,
+    public hkActionImporter {
 public:
     HK_COUNTED_ALLOCATION(HK_USE_IMPORT)
 
-    virtual hkImportAction* create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log);
+    virtual hkImportAction* create(const hkImportToken& type, hkImportSubspace* subspace,
+        hkImportLog& log);
 };
 
 typedef hkActionImporterOf<hkImportConstraintSolver> hkConstraintSolverImporter;
 
 // Knows the actions that have no counterpart.
-class hkUnsupportedActionImporter : public hkLazySingleton<hkUnsupportedActionImporter>, public hkActionImporter {
+class hkUnsupportedActionImporter : public hkLazySingleton<hkUnsupportedActionImporter>,
+    public hkActionImporter {
 public:
     HK_COUNTED_ALLOCATION(HK_USE_IMPORT)
 
-    virtual hkImportAction* create(const hkImportToken& type, hkImportSubspace* subspace, hkImportLog& log);
+    virtual hkImportAction* create(const hkImportToken& type, hkImportSubspace* subspace,
+        hkImportLog& log);
 };
 
 // All of them.

@@ -53,7 +53,8 @@ void hkBinaryAction::setBodyB(hkRigidBody* body)
 }
 
 // Constructor.
-hkBinaryAction::hkBinaryAction(const Cinfo& cinfo) : hkAction(cinfo), m_bodyA(cinfo.m_bodyA), m_bodyB(cinfo.m_bodyB)
+hkBinaryAction::hkBinaryAction(const Cinfo& cinfo) : hkAction(cinfo), m_bodyA(cinfo.m_bodyA),
+    m_bodyB(cinfo.m_bodyB)
 {
     addToBodies();
 }
@@ -82,7 +83,8 @@ hkBinaryAction::~hkBinaryAction()
 }
 
 // Constructor.
-hkBinaryAction::hkBinaryAction(hkRigidBody* bodyA, hkRigidBody* bodyB) : m_bodyA(bodyA), m_bodyB(bodyB)
+hkBinaryAction::hkBinaryAction(hkRigidBody* bodyA, hkRigidBody* bodyB) : m_bodyA(bodyA),
+    m_bodyB(bodyB)
 {
     addToBodies();
 }

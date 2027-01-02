@@ -19,6 +19,8 @@ public:
     virtual ~hkImportCollection();                  // 0x588340
     virtual void read(hkImportStream& stream, hkImportLog& log) = 0;
 
+    hkImportSubspace* getSubspace() const { return m_subspace; }
+
     hkImportSubspace* m_subspace;
 };
 
@@ -43,7 +45,8 @@ public:
 // Makes the reader when it knows the type.
 class hkCollectionImporter : public hkBaseObject {
 public:
-    virtual hkImportRigidBodyCollection* create(const hkImportToken& type, hkImportSubspace* subspace) = 0;
+    virtual hkImportRigidBodyCollection* create(const hkImportToken& type,
+        hkImportSubspace* subspace) = 0;
 };
 
 // Knows the type "RBCollection".
@@ -52,7 +55,8 @@ class hkRigidBodyCollectionImporter : public hkCollectionImporter,
 public:
     HK_COUNTED_ALLOCATION(HK_USE_IMPORT)
 
-    virtual hkImportRigidBodyCollection* create(const hkImportToken& type, hkImportSubspace* subspace); // 0x5841e0
+    virtual hkImportRigidBodyCollection* create(const hkImportToken& type,
+        hkImportSubspace* subspace); // 0x5841e0
 };
 
 #endif // CAMPAIGN_LIB_HAVOK_IMPORT_IMPORT_COLLECTIONS_H

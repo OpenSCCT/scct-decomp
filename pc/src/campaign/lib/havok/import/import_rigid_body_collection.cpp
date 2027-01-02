@@ -75,7 +75,8 @@ void hkImportRigidBodyCollection::read(hkImportStream& stream, hkImportLog& log)
         }
         stream >> m_token;
         if (isKnown) {
-            m_subspace->getWorld()->disableCollisionsBetween(bodyA->getRigidBody(), bodyB->getRigidBody());
+            m_subspace->getWorld()->disableCollisionsBetween(bodyA->getRigidBody(),
+                bodyB->getRigidBody());
         }
     }
     for (int i = 0; i < m_rigidBodies.getSize(); i++) {

@@ -42,6 +42,13 @@ private:
 
 // The numbers of the corners of a face.
 struct hkHullTriangle {
+    void set(int a, int b, int c)
+    {
+        m_a = a;
+        m_b = b;
+        m_c = c;
+    }
+
     int m_a;
     int m_b;
     int m_c;

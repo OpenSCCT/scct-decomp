@@ -1,11 +1,13 @@
 // constraint_rows.h -- the rows that a constraint writes for the solver
 //
-// A constraint describes itself with two lists. The rows (called Jacobians in the class table of the library) say how
-// the bodies move against each other, one per direction. The schemas say what the solver does with them: every schema
-// starts with a word that holds its kind, its size and the kind of its rows. The names in this file are invented.
+// A constraint describes itself with two lists. The rows (called Jacobians in the class table of
+// the library) say how the bodies move against each other, one per direction. The schemas say what
+// the solver does with them: every schema starts with a word that holds its kind, its size and the
+// kind of its rows. The names in this file are invented.
 #ifndef CAMPAIGN_LIB_HAVOK_CONSTRAINTS_CONSTRAINT_ROWS_H
 #define CAMPAIGN_LIB_HAVOK_CONSTRAINTS_CONSTRAINT_ROWS_H
 
+#include "../solver_body.h"
 #include "constraint.h"
 
 // What the solver finds out for one row.
@@ -18,21 +20,6 @@ struct hkConstraintResult {
 
     hkReal unk_00;
     hkReal m_offset; // How far the bodies have slipped along the row.
-};
-
-// What the solver knows about a body.
-struct hkSolverBody {
-    const hkVector4& getCenterOfMass() const { return m_centerOfMass; }       // 0x712bf0
-    const hkRotation& getWorldToInertia() const { return m_worldToInertia; } // 0x712c00
-
-    unsigned char unk_00[0xc];
-    // The inertia is the same about every axis, so directions need no turn.
-    hkBool m_isInertiaRound;
-    hkVector4 unk_10;
-    hkVector4 unk_20;
-    hkVector4 m_inverseInertia; // w is the inverse of the mass.
-    hkVector4 m_centerOfMass;
-    hkRotation m_worldToInertia;
 };
 
 struct hkConstraintInput {
@@ -53,7 +40,8 @@ public:
     void setRightHandSide(hkReal value) { m_linear(3) = value; }           // 0x712c60
     void setInverseVirtualMass(hkReal value) { m_angularA(3) = value; }    // 0x712c80
     void setVirtualMass(hkReal value) { m_angularB(3) = value; }           // 0x712c90
-    __forceinline hkReal getDiagonal(const hkSolverBody& bodyA, const hkSolverBody& bodyB) const // 0x712ca0
+    // 0x712ca0
+    __forceinline hkReal getDiagonal(const hkSolverBody& bodyA, const hkSolverBody& bodyB) const
     {
         hkVector4 squareA;
         squareA.setMul4(m_angularA, m_angularA);
@@ -68,7 +56,8 @@ public:
         return angular + inverseMass;
     }
     // How much a push along another row moves this one.
-    __forceinline hkReal getNonDiagonal(const hkSolverBody& bodyA, const hkSolverBody& bodyB, const hkLinearRow& other) const // 0x712df0
+    __forceinline hkReal getNonDiagonal(const hkSolverBody& bodyA, const hkSolverBody& bodyB,
+        const hkLinearRow& other) const // 0x712df0
     {
         hkVector4 linear;
         linear.setMul4(other.m_linear, m_linear);
@@ -98,7 +87,8 @@ class hkAngularRow {
 public:
     void setInverseVirtualMass(hkReal value) { m_angularA(3) = value; } // 0x712c70
     void setRightHandSide(hkReal value) { m_angularB(3) = value; }
-    __forceinline hkReal getDiagonal(const hkSolverBody& bodyA, const hkSolverBody& bodyB) const // 0x712d50
+    // 0x712d50
+    __forceinline hkReal getDiagonal(const hkSolverBody& bodyA, const hkSolverBody& bodyB) const
     {
         hkVector4 squareA;
         squareA.setMul4(m_angularA, m_angularA);
@@ -130,7 +120,8 @@ public:
 // The start of a constraint.
 class hkBeginSchema : public hkConstraintSchema {
 public:
-    void set(const hkSolverBody* bodyA, const hkSolverBody* bodyB, void* rows, hkConstraintResult* results,
+    void set(const hkSolverBody* bodyA, const hkSolverBody* bodyB, void* rows,
+        hkConstraintResult* results,
         int sizeOfResults) // 0x712c30
     {
         setHeader(1, sizeof(hkBeginSchema), ROWS_BEGIN);
@@ -331,38 +322,58 @@ struct hkAngularLimitInfo {
 // Reads the numbers that the solver keeps in the rows.
 hkReal hkGetInverseVirtualMass(const hkAngularRow& row); // 0x7131b0
 hkReal hkGetInverseVirtualMass(const hkLinearRow& row);  // 0x7131c0
-hkReal hkGetNonDiagonal(const hkLinearRow& rowA, const hkLinearRow& rowB, const hkConstraintInput& input); // 0x7131d0
+hkReal hkGetNonDiagonal(const hkLinearRow& rowA, const hkLinearRow& rowB,
+    const hkConstraintInput& input); // 0x7131d0
 // Sets the speed of a row that is already written.
-void hkSetRightHandSide(hkReal velocity, const hkConstraintInput& input, hkConstraintOutput& output, int numRowsBack); // 0x713320
+void hkSetRightHandSide(hkReal velocity, const hkConstraintInput& input,
+    hkConstraintOutput& output, int numRowsBack); // 0x713320
 void hkBeginLimit(hkReal minimum, hkReal maximum, hkConstraintOutput& output); // 0x713350
 void hkEndLimit(hkConstraintOutput& output);                                  // 0x713380
 // Starts the rows of a constraint.
 void hkBeginConstraint(const hkConstraintInput& input, hkConstraintOutput& output,
     hkConstraintResult* results, int sizeOfResult); // 0x7133a0
 // Writes only the schema and the speed, for a row that is already there.
-void hkAddAngularMotorSchema(const hkAngularMotorInfo& info, const hkConstraintInput& input, hkConstraintOutput& output); // 0x7133e0
-void hkAddLinearMotorSchema(const hkLinearMotorInfo& info, const hkConstraintInput& input, hkConstraintOutput& output); // 0x713430
+void hkAddAngularMotorSchema(const hkAngularMotorInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x7133e0
+void hkAddLinearMotorSchema(const hkLinearMotorInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x713430
 // Fill one row.
-void hkBuildLinearRow(const hkSolverBody& bodyA, const hkSolverBody& bodyB, const hkVector4& pivot, const hkVector4& axis,
+void hkBuildLinearRow(const hkSolverBody& bodyA, const hkSolverBody& bodyB, const hkVector4& pivot,
+    const hkVector4& axis,
     hkLinearRow& row); // 0x713480
-void hkBuildLinearRow(const hkSolverBody& bodyA, const hkSolverBody& bodyB, const hkVector4& pivotA, const hkVector4& pivotB,
+void hkBuildLinearRow(const hkSolverBody& bodyA, const hkSolverBody& bodyB,
+    const hkVector4& pivotA, const hkVector4& pivotB,
     const hkVector4& axis, const hkReal& positionFactor, hkLinearRow& row); // 0x7136e0
-void hkBuildAngularRow(const hkSolverBody& bodyA, const hkSolverBody& bodyB, const hkVector4& axis, hkAngularRow& row); // 0x713970
-void hkBuildAngularRow(hkAngularRow& row, const hkVector4& axis, const hkConstraintInput& input); // 0x713b10
-void hkBuildLinearRow(hkLinearRow& row, const hkVector4& axis, const hkVector4& pivot, const hkConstraintInput& input); // 0x713cb0
+void hkBuildAngularRow(const hkSolverBody& bodyA, const hkSolverBody& bodyB, const hkVector4& axis,
+    hkAngularRow& row); // 0x713970
+// 0x713b10
+void hkBuildAngularRow(hkAngularRow& row, const hkVector4& axis, const hkConstraintInput& input);
+void hkBuildLinearRow(hkLinearRow& row, const hkVector4& axis, const hkVector4& pivot,
+    const hkConstraintInput& input); // 0x713cb0
 // Write rows with their schemas.
-void hkAddAngular(const hkAngularInfo& info, const hkConstraintInput& input, hkConstraintOutput& output);                 // 0x713f10
-void hkAddAngularFriction(const hkAngularFrictionInfo& info, const hkConstraintInput& input, hkConstraintOutput& output); // 0x7140f0
-void hkAddLinearFriction(const hkLinearFrictionInfo& info, const hkConstraintInput& input, hkConstraintOutput& output);   // 0x714320
-void hkAddLinear(const hkLinearInfo& info, const hkConstraintInput& input, hkConstraintOutput& output);                   // 0x7145b0
-void hkAddLinearLimit(const hkLinearLimitInfo& info, const hkConstraintInput& input, hkConstraintOutput& output);         // 0x714860
-void hkAddAngularLimit(const hkAngularLimitInfo& info, const hkConstraintInput& input, hkConstraintOutput& output);       // 0x714b20
+void hkAddAngular(const hkAngularInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x713f10
+void hkAddAngularFriction(const hkAngularFrictionInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x7140f0
+void hkAddLinearFriction(const hkLinearFrictionInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x714320
+void hkAddLinear(const hkLinearInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x7145b0
+void hkAddLinearLimit(const hkLinearLimitInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x714860
+void hkAddAngularLimit(const hkAngularLimitInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x714b20
 // Keep two points together in every direction.
-void hkAddBallAndSocket(const hkTransform& transformA, const hkTransform& transformB, const hkVector4& pivotInA,
-    const hkVector4& pivotInB, const hkConstraintInput& input, hkConstraintOutput& output); // 0x714d10
-void hkAddBallAndSocket(const hkVector4& pivotA, const hkVector4& pivotB, const hkConstraintInput& input,
+void hkAddBallAndSocket(const hkTransform& transformA, const hkTransform& transformB,
+    const hkVector4& pivotInA,
+    // 0x714d10
+    const hkVector4& pivotInB, const hkConstraintInput& input, hkConstraintOutput& output);
+void hkAddBallAndSocket(const hkVector4& pivotA, const hkVector4& pivotB,
+    const hkConstraintInput& input,
     hkConstraintOutput& output); // 0x7150e0
-void hkAddAngularMotor(const hkAngularMotorInfo& info, const hkConstraintInput& input, hkConstraintOutput& output); // 0x7153d0
-void hkAddLinearMotor(const hkLinearMotorInfo& info, const hkConstraintInput& input, hkConstraintOutput& output);   // 0x715430
+void hkAddAngularMotor(const hkAngularMotorInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x7153d0
+void hkAddLinearMotor(const hkLinearMotorInfo& info, const hkConstraintInput& input,
+    hkConstraintOutput& output); // 0x715430
 
 #endif // CAMPAIGN_LIB_HAVOK_CONSTRAINTS_CONSTRAINT_ROWS_H

@@ -64,9 +64,9 @@ void hkDefaultAerodynamics::update(const hkVehicleStepInfo&)
 {
     const hkMotion* motion = m_vehicle->m_chassisMotionState->m_motion;
     hkVector4 forward;
-    forward.setRotatedInline(motion->m_transform.m_rotation, m_vehicle->m_chassis->m_forwardAxis);
+    forward.setRotatedInline(motion->m_state.m_transform.m_rotation, m_vehicle->m_chassis->m_forwardAxis);
     hkVector4 up;
-    up.setRotatedInline(motion->m_transform.m_rotation, m_vehicle->m_chassis->m_upAxis);
+    up.setRotatedInline(motion->m_state.m_transform.m_rotation, m_vehicle->m_chassis->m_upAxis);
     hkReal forwardSpeed = motion->m_linearVelocity.dot3(forward);
     hkReal lift = getLift(forwardSpeed);
     m_force.setMul(getDrag(forwardSpeed), forward);

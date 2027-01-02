@@ -1,4 +1,5 @@
-// import_object.cpp -- the base of everything that a Havok 1 .hke file holds, and what the reader does after mistakes
+// import_object.cpp -- the base of everything that a Havok 1 .hke file holds, and what the reader
+// does after mistakes
 //
 // The names of the functions are invented.
 #include "../hk_error.h"
@@ -54,7 +55,8 @@ void hkImportError(const char* text)
 
 // Leaves out the rest of a section that the reader does not understand.
 void hkImportObject::skipSection(
-    const char* reason, hkImportStream& stream, const char* endToken, hkImportLog& log, hkBool isMarker)
+    const char* reason, hkImportStream& stream, const char* endToken, hkImportLog& log,
+        hkBool isMarker)
 {
     char message[200];
     log.addMessage(reason);

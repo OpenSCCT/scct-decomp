@@ -11,8 +11,6 @@
 // A place.
 class hkSerializedDisplayMarker : public hkSerializable {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_IMPORT)
-
     struct Cinfo {
         HK_ALLOCATION()
 
@@ -20,6 +18,8 @@ public:
 
         hkTransform m_transform;
     };
+
+    HK_COUNTED_ALLOCATION(HK_USE_IMPORT)
 
     hkSerializedDisplayMarker(const Cinfo& cinfo) { m_transform = cinfo.m_transform; }
     virtual const hkClass* getClass() const;
@@ -33,8 +33,6 @@ public:
 // Several places.
 class hkSerializedDisplayMarkerList : public hkSerializable {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_DISPLAY)
-
     struct Cinfo {
         HK_ALLOCATION()
 
@@ -42,6 +40,8 @@ public:
 
         hkArray<hkSerializedDisplayMarker*> m_markers;
     };
+
+    HK_COUNTED_ALLOCATION(HK_USE_DISPLAY)
 
     hkSerializedDisplayMarkerList(const Cinfo& cinfo) { updateFromCinfo(cinfo); }
     virtual ~hkSerializedDisplayMarkerList();

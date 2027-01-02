@@ -11,6 +11,14 @@
 template<class T> class hkSingleton : public hkCountedObject {
 public:
     static T* getInstance() { return s_instance; }
+    // Puts another object in place of the one in use.
+    static void replaceInstance(T* object)
+    {
+        if (s_instance) {
+            s_instance->removeReference();
+        }
+        s_instance = object;
+    }
 
     static T* s_instance;
 };
@@ -18,12 +26,12 @@ public:
 // Knows the objects that were made at their first use, and frees them.
 class hkSingletonRegistry : public hkSingleton<hkSingletonRegistry> {
 public:
-    HK_COUNTED_ALLOCATION(HK_USE_BASE)
-
     struct Entry {
         hkCountedObject* m_object;
         void** m_instance;
     };
+
+    HK_COUNTED_ALLOCATION(HK_USE_BASE)
 
     virtual ~hkSingletonRegistry();
 
