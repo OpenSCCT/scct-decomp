@@ -1,5 +1,909 @@
 [
   {
+    "id": "jinit-forward-dct-6b00a0",
+    "offset": 7012512,
+    "size": 176,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcdctmgr.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_jinit_forward_dct@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcdctmgr_70gzow.obj src/campaign/lib/jpeg/jcdctmgr.c",
+    "identification": "jinit_forward_dct: creates the forward DCT controller (name from the release)",
+    "link_bindings": {
+      "_start_pass_fdctmgr@4": {
+        "va": 284880960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_forward_DCT@28": {
+        "va": 284881904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fdct_islow@4": {
+        "va": 285095168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fdct_ifast@4": {
+        "va": 285094560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_forward_DCT_float@28": {
+        "va": 284883088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fdct_float@4": {
+        "va": 285094000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c71f0bf079e954dcd25089aac4a0cb513475ffa862276f75be2c5e5fb463c5d3",
+      "inputs_sha256": "3ca1df8651300c6ef8be706bebe5fb8f62b1f03e706b76a68989057056120fdc"
+    }
+  },
+  {
+    "id": "start-pass-prep-6b0150",
+    "offset": 7012688,
+    "size": 68,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcprepct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_pass_prep@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcprepct_70gzow.obj src/campaign/lib/jpeg/jcprepct.c",
+    "identification": "start_pass_prep: starts a processing pass (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "920cb13672a24dbd280526bfb16d6e842316d41cf90af8e503d7418d7a55f419",
+      "inputs_sha256": "c7a128b2dfa3fa7c8bf2fc512815af47624e8464e1dca4f06eb730ae885ac4a8"
+    }
+  },
+  {
+    "id": "expand-bottom-edge-6b01a0",
+    "offset": 7012768,
+    "size": 42,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcprepct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_expand_bottom_edge@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcprepct_70gzow.obj src/campaign/lib/jpeg/jcprepct.c",
+    "identification": "expand_bottom_edge: repeats the last row downwards (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "804ab4abc5b808120db3d50ed5217d8adbc0bd115dba05ba3bdbd3a689a5bca5",
+      "inputs_sha256": "cde8cf92e1bc4d221556fc5d4630cbb38e872de4b7dde7a34b9bca243227071e"
+    }
+  },
+  {
+    "id": "pre-process-data-6b01d0",
+    "offset": 7012816,
+    "size": 520,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcprepct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_pre_process_data@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcprepct_70gzow.obj src/campaign/lib/jpeg/jcprepct.c",
+    "identification": "pre_process_data: processes some data in the simple case without context rows (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c96fb087cad826dd1e0ac0e3bd5e9a174fb1b2012ec1caff38336b342cec8db7",
+      "inputs_sha256": "730420191fa53c7bbc53d1c1ef24ab3223f60a9d76a286e47d597428b92155c4"
+    }
+  },
+  {
+    "id": "pre-process-context-6b03e0",
+    "offset": 7013344,
+    "size": 517,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcprepct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_pre_process_context@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcprepct_70gzow.obj src/campaign/lib/jpeg/jcprepct.c",
+    "identification": "pre_process_context: processes some data in the case with context rows (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c361972a78c21799566fc5253c8fb7187fdbc480d203b309f2b32366ba3a5f28",
+      "inputs_sha256": "d16b4f4adafa61226119f84553824b254e146233cd73ebdc8d181b433760c88a"
+    }
+  },
+  {
+    "id": "jinit-c-prep-controller-6b0730",
+    "offset": 7014192,
+    "size": 168,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcprepct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_c_prep_controller@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcprepct_70gzow.obj src/campaign/lib/jpeg/jcprepct.c",
+    "identification": "jinit_c_prep_controller: creates the preprocessing controller (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_prep@8": {
+        "va": 284885328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_pre_process_context@28": {
+        "va": 284885984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_create_context_buffer@4": {
+        "va": 284886512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_pre_process_data@28": {
+        "va": 284885456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "0342472b5ccdb972d9319262553b8a36be19682b0acfa990f00a56d86a1abb06",
+      "inputs_sha256": "73a184d1cec3827a8cce810e98c45e2c34e26ab070109a50dc79d35bec4559a6"
+    }
+  },
+  {
+    "id": "copy-unk-type-109b5b30-unk-no-op-6b07e0",
+    "offset": 7014368,
+    "size": 3,
+    "inputs": [
+      "src/campaign/classes/empty_methods.cpp"
+    ],
+    "rebuilt_symbol": "?UnkNoOp@UnkType_109b5b30@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_methods_71.obj src/campaign/classes/empty_methods.cpp",
+    "identification": "COPY: has the same instructions as ?UnkNoOp@UnkType_109b5b30@@QAEXH@Z (UnkType_109b5b30::UnkNoOp), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "inputs_sha256": "2b33a2b41626cb499f482de41b677c32c0c8c67d5ef265b04295412d83bc6226"
+    }
+  },
+  {
+    "id": "sep-downsample-6b0850",
+    "offset": 7014480,
+    "size": 142,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_sep_downsample@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "sep_downsample: downsamples each component on its own (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "747d7347f4352ba649785f4c4c0b77e3ff3e7da8b65cdbb3a9e7080b3a173303",
+      "inputs_sha256": "493b41e13980c52f8226e515c884d80c0b12ef71b400697d96275844278d90ae"
+    }
+  },
+  {
+    "id": "int-downsample-6b08e0",
+    "offset": 7014624,
+    "size": 299,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_int_downsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "int_downsample: averages for any whole ratio (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_expand_right_edge@16": {
+        "va": 284887024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "58af447a6316bfade8124d7bffca99d86ba632531dfffed5f4f20af3fbc5a962",
+      "inputs_sha256": "f1c6852ac89db203b551f7a63b78788400d33e9d8c378f59019d1cf57476fcf6"
+    }
+  },
+  {
+    "id": "fullsize-downsample-6b0a10",
+    "offset": 7014928,
+    "size": 69,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_fullsize_downsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "fullsize_downsample: copies a component that is not downsampled (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_expand_right_edge@16": {
+        "va": 284887024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "77522df08af4a23a3a2353ed4d003e87e3083d95cf842cba098c42c2b4693a89",
+      "inputs_sha256": "c16ab93e0a68af55d9bff4bf9965ae9a10b5d0cfd27efc615b6d2b57906374f5"
+    }
+  },
+  {
+    "id": "h2v1-downsample-c-6b0a60",
+    "offset": 7015008,
+    "size": 147,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v1_downsample_c@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "h2v1_downsample_c: averages 2:1 horizontal and 1:1 vertical, the release's h2v1_downsample (suffix invented)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_expand_right_edge@16": {
+        "va": 284887024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "3fd2ddf0e45f17a442757f522111f55d193daf00827eedf0d346b809eb96cfd2",
+      "inputs_sha256": "2d6654aa8bbd7c9eb1af0d623885d934be7bedab6ef80f52e10fc8730593c811"
+    }
+  },
+  {
+    "id": "h2v2-downsample-c-6b0bb0",
+    "offset": 7015344,
+    "size": 193,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v2_downsample_c@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "h2v2_downsample_c: averages 2:1 horizontal and 2:1 vertical, the release's h2v2_downsample (suffix invented)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_expand_right_edge@16": {
+        "va": 284887024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "5dba35e0623d2c1b2afa2dc63b428975e3b6bb74c1da79d5976918383d611265",
+      "inputs_sha256": "5c18d718885fcff4195f8f530478b45e2f2a86c5dce46d69e3a4eb32d1324e3a"
+    }
+  },
+  {
+    "id": "h2v2-smooth-downsample-6b0d60",
+    "offset": 7015776,
+    "size": 646,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v2_smooth_downsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "h2v2_smooth_downsample: 2:1 in both directions with smoothing (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_expand_right_edge@16": {
+        "va": 284887024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "dafa1afd702c5a85511d2d1185658f58d56e1b0755d98228edeb48a0ee5d21b8",
+      "inputs_sha256": "0ec1d8b85fe3252ec8f624c996c86d76d2eca8e3b28dbedfc81fd0dc90bba236"
+    }
+  },
+  {
+    "id": "fullsize-smooth-downsample-6b0ff0",
+    "offset": 7016432,
+    "size": 401,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_fullsize_smooth_downsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "fullsize_smooth_downsample: smooths a component that is not downsampled (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_expand_right_edge@16": {
+        "va": 284887024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "963b4f71beb1a0a08771f3a52c6c576d0a67a6a49c40b2bdfe6e8699970d6247",
+      "inputs_sha256": "80536ecb08d7d69d00732747802dabb554dcfa8b8aec2ed3e427058ff43af703"
+    }
+  },
+  {
+    "id": "h2v1-downsample-6b1190",
+    "offset": 7016848,
+    "size": 93,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v1_downsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "h2v1_downsample: picks the C or the MMX routine by alignment and DCT method (split invented)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_h2v1_downsample_c@16": {
+        "va": 284887648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v1_downsample_mmx@16": {
+        "va": 284887808,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f854c9b42e4c94777ae62e180ad1388180988de7a227d0c0bcb9299d4fffa549",
+      "inputs_sha256": "f58a7c9a440dc12a42af38f5af88d4c41c6abfea74b1ebe4555dcbaf0e681b1f"
+    }
+  },
+  {
+    "id": "h2v2-downsample-6b11f0",
+    "offset": 7016944,
+    "size": 93,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v2_downsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "h2v2_downsample: picks the C or the MMX routine by alignment and DCT method (split invented)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_h2v2_downsample_c@16": {
+        "va": 284887984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_downsample_mmx@16": {
+        "va": 284888192,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "b245cc223f06832ce836c19c9e0af174c5952731520c37d2a2756bb0435eaffe",
+      "inputs_sha256": "c5aa35751b9bbb58f4f5cac2f7ed1993fec624e2a7d9c2a165f79cbed50eb4af"
+    }
+  },
+  {
+    "id": "jinit-downsampler-6b1250",
+    "offset": 7017040,
+    "size": 373,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_downsampler@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcsample_70gzow.obj src/campaign/lib/jpeg/jcsample.c",
+    "identification": "jinit_downsampler: selects the downsampling routines (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_downsample@4": {
+        "va": 284887008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sep_downsample@20": {
+        "va": 284887120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_fullsize_smooth_downsample@16": {
+        "va": 284889072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_fullsize_downsample@16": {
+        "va": 284887568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v1_downsample@16": {
+        "va": 284889488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_smooth_downsample@16": {
+        "va": 284888416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_downsample@16": {
+        "va": 284889584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_int_downsample@16": {
+        "va": 284887264,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "ffa24761c07f38800f30933f9be1ec9348d9a53969b1f5776946d82e9aa4afbf",
+      "inputs_sha256": "1aeb38d95c66ff933e3d249e2f5ad60ddf31a069dd6820e21b477bd573b84b30"
+    }
+  },
+  {
+    "id": "rgb-ycc-start-6b13d0",
+    "offset": 7017424,
+    "size": 217,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_rgb_ycc_start@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "rgb_ycc_start: builds the tables of the RGB to YCbCr conversion (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "79fd80e23658f8bb5c1deacc884c89e9c4200f9cdfd20281e100cc5a3f3110bd",
+      "inputs_sha256": "ba89056ecbcd7fd430f52a0290b4435d69975ebcfcb3804811349589f1839382"
+    }
+  },
+  {
+    "id": "rgb-ycc-convert-6b14b0",
+    "offset": 7017648,
+    "size": 296,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_rgb_ycc_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "rgb_ycc_convert: converts rows from RGB to YCbCr (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "2bf34d216493f4cf39dcc37f86c12210a29ed99a0b8cb6dc71c94a919582f6c8",
+      "inputs_sha256": "d89961c22b18a76886094b821790b785615dc99eb68ae0100d00d78897b57bdb"
+    }
+  },
+  {
+    "id": "bgr-ycc-convert-6b15e0",
+    "offset": 7017952,
+    "size": 299,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_bgr_ycc_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "bgr_ycc_convert: rgb_ycc_convert for the order blue, green, red and any pixel size (name invented)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "1249f71a71b4fa87bbc0627b247acfcf9320b335cd27bc3afe2bab3b860627c3",
+      "inputs_sha256": "62af5a48fe791515f69c02c38cc2a9e4e264e7fe89ac3e27e7083b0b6c529d1f"
+    }
+  },
+  {
+    "id": "rgb-gray-convert-6b1710",
+    "offset": 7018256,
+    "size": 154,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_rgb_gray_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "rgb_gray_convert: converts rows from RGB to luminance (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "f602023256b3d8e6242642101229c3949fde3be7830f007697f1263d336b5fbe",
+      "inputs_sha256": "5cc3c0e5c99284fd8b475b54f5001395d4d605185bde03c23b0b392d767b5544"
+    }
+  },
+  {
+    "id": "bgr-gray-convert-6b17b0",
+    "offset": 7018416,
+    "size": 173,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_bgr_gray_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "bgr_gray_convert: rgb_gray_convert for the order blue, green, red and any pixel size (name invented)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "219807c5bab4720b40ad4b1777cefd9b02fa6165de86bd7e29ded2d6e9e3a866",
+      "inputs_sha256": "04ebb234770e28a82deb824c209feaaec2cae766e320fb4ddcb0c3d7491fb89a"
+    }
+  },
+  {
+    "id": "cmyk-ycck-convert-6b1860",
+    "offset": 7018592,
+    "size": 378,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_cmyk_ycck_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "cmyk_ycck_convert: converts rows from CMYK to Adobe-style YCCK (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "6020ed911760baa21b320f70448414513d8b5f3a8d245c90ea7e4b6fb44a373f",
+      "inputs_sha256": "27ce58b8f56897d4e04565291eca9ab37b698f520beb5c30e5093e61cc1b7ee1"
+    }
+  },
+  {
+    "id": "grayscale-convert-6b19e0",
+    "offset": 7018976,
+    "size": 93,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_grayscale_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "grayscale_convert: takes the first sample of each pixel (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "76e99a568c4110a7c06c8445ebb2de2dee6c45b99ff6aeaa0cca5e6d996c01bf",
+      "inputs_sha256": "6f342107377bcddc1771d177159467b08b513aef23ede2d20ba48e644eef783e"
+    }
+  },
+  {
+    "id": "null-convert-6b1a40",
+    "offset": 7019072,
+    "size": 156,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_null_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "null_convert: rearranges pixels into planes without converting them (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "1cc34ac9c966e0985563462ebaac272acafff0c88de3ed98d710bbe1ab6a375a",
+      "inputs_sha256": "ea18d4ee209fc6c10f44fcd8c9e3adea07c476dee8c5ee87d55d815a74aea814"
+    }
+  },
+  {
+    "id": "copy-unk-type-109b5b30-unk-no-op-6b1ae0",
+    "offset": 7019232,
+    "size": 3,
+    "inputs": [
+      "src/campaign/classes/empty_methods.cpp"
+    ],
+    "rebuilt_symbol": "?UnkNoOp@UnkType_109b5b30@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_methods_71.obj src/campaign/classes/empty_methods.cpp",
+    "identification": "COPY: has the same instructions as ?UnkNoOp@UnkType_109b5b30@@QAEXH@Z (UnkType_109b5b30::UnkNoOp), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "inputs_sha256": "7b2f686212ad3460a48ed726d2add227ce3ac3b77f0c89b97b21d817cc9f9f13"
+    }
+  },
+  {
+    "id": "jinit-color-converter-6b1af0",
+    "offset": 7019248,
+    "size": 496,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_color_converter@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccolor_70gzow.obj src/campaign/lib/jpeg/jccolor.c",
+    "identification": "jinit_color_converter: selects the input color conversion (name from the release)",
+    "link_bindings": {
+      "_null_method@4": {
+        "va": 284891872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_rgb_ycc_start@4": {
+        "va": 284890064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_rgb_gray_convert@20": {
+        "va": 284890896,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_bgr_gray_convert@20": {
+        "va": 284891056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_grayscale_convert@20": {
+        "va": 284891616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_rgb_ycc_convert@20": {
+        "va": 284890288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_bgr_ycc_convert@20": {
+        "va": 284890592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_cmyk_ycck_convert@20": {
+        "va": 284891232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_null_convert@20": {
+        "va": 284891712,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f182d212dac67d1381f8be50c680081ab8f98beaa7462547a04b3339c434e191",
+      "inputs_sha256": "4a6f6e05d8b636c5c4493f86c23e49a36b24fbc9c414c4a9b47dd39342ee5077"
+    }
+  },
+  {
+    "id": "initial-setup-6b1ce0",
+    "offset": 7019744,
+    "size": 422,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmaster.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_initial_setup@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmaster_70gzow.obj src/campaign/lib/jpeg/jcmaster.c",
+    "identification": "initial_setup: does the computations that are needed before the passes are selected (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jdiv_round_up@8": {
+        "va": 284684400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "b38b36340282604cd9a80e97af032a56ec7fac390e992156a87a6130e94efe31",
+      "inputs_sha256": "8c03d36a74f22d2582967b6c15cf18bace173862a1874f4e26543b151b9c24ee"
+    }
+  },
+  {
+    "id": "per-scan-setup-6b22a0",
+    "offset": 7021216,
+    "size": 432,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmaster.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_per_scan_setup@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmaster_70gzow.obj src/campaign/lib/jpeg/jcmaster.c",
+    "identification": "per_scan_setup: computes what is needed for the current scan (name from the release)",
+    "link_bindings": {
+      "_jdiv_round_up@8": {
+        "va": 284684400,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "bb7dfd56f0d2f07134ffd683210a84c46d904b0ae065ce6ad7928a63be62dea0",
+      "inputs_sha256": "3386746a5eb2401a3ccc4f61873623ac492e10bfc6040cacf93e77fd16af9873"
+    }
+  },
+  {
+    "id": "prepare-for-pass-6b2450",
+    "offset": 7021648,
+    "size": 377,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmaster.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_prepare_for_pass@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmaster_70gzow.obj src/campaign/lib/jpeg/jcmaster.c",
+    "identification": "prepare_for_pass: sets up a pass over the data (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_select_scan_parameters@4": {
+        "va": 284893632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_per_scan_setup@4": {
+        "va": 284893856,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "a7f835e5c739d07efd2c449156c3e273a7fe3d9dc043b5aee25512745d1a02b8",
+      "inputs_sha256": "f47858f721ff24264fa877f4bad5401039aba24e2d446623c601e10ee612c8b6"
+    }
+  },
+  {
+    "id": "pass-startup-6b25d0",
+    "offset": 7022032,
+    "size": 42,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmaster.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_pass_startup@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmaster_70gzow.obj src/campaign/lib/jpeg/jcmaster.c",
+    "identification": "pass_startup: writes the frame and scan headers as late as possible (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "f1cd6922642ef8117cda1de0e8fc7b340bb6e438ca33f21626e8818edcbd42fc",
+      "inputs_sha256": "fb14716998406c9b5d35456e3182f81c316ae52f28ca00433a87e0d5f80102fa"
+    }
+  },
+  {
+    "id": "finish-pass-master-6b2600",
+    "offset": 7022080,
+    "size": 119,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmaster.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_finish_pass_master@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmaster_70gzow.obj src/campaign/lib/jpeg/jcmaster.c",
+    "identification": "finish_pass_master: finishes up at the end of a pass (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "50170888cde685dbc8d575b15450a7531158bb8e5bc13ff524e19cf1b6f8bc1a",
+      "inputs_sha256": "004215761eaa69a92852b97479d6e1e5fdcc86ee66d1e32c85a49fca1d2b2937"
+    }
+  },
+  {
+    "id": "jinit-c-master-control-6b2680",
+    "offset": 7022208,
+    "size": 178,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmaster.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_c_master_control@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmaster_70gzow.obj src/campaign/lib/jpeg/jcmaster.c",
+    "identification": "jinit_c_master_control: creates the master control of the compressor (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_prepare_for_pass@4": {
+        "va": 284894288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_pass_startup@4": {
+        "va": 284894672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_finish_pass_master@4": {
+        "va": 284894720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_initial_setup@4": {
+        "va": 284892384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_validate_script@4": {
+        "va": 284892816,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "effe857a1658047e73e5bf7f20209733c41245544972645fd1ece9c1d664014c",
+      "inputs_sha256": "6640e391a234a05bd9118337a0d0d61a124cf089287f24d18c669b6927c92042"
+    }
+  },
+  {
     "id": "c-node-constructor-6b2740",
     "offset": 7022400,
     "size": 20,
@@ -4133,6 +5037,414 @@
     }
   },
   {
+    "id": "gather-fragments-6b4a2e",
+    "offset": 7031342,
+    "size": 1148,
+    "inputs": [
+      "src/campaign/lib/d3dx/shader_fragments.cpp",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/shader_builder.h",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/lib/d3dx/constant_table.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/d3dx/shader_tokens.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_program.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h"
+    ],
+    "rebuilt_symbol": "?GatherFragments@@YGJPAVCShaderTokenizer@@IPAPAUID3DXBuffer@@1@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/shader_fragments_70o1oigz.obj src/campaign/lib/d3dx/shader_fragments.cpp",
+    "identification": "GatherFragments: Parses the text, compiles each variable of type vertexfragment and writes all of them into one buffer, each behind its name. The name is invented.",
+    "system_headers": {
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??0CShaderParser@@QAE@XZ": {
+        "va": 284961039,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0CShaderBuilder@@QAE@XZ": {
+        "va": 284728006,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Parse@CShaderParser@@QAEHPAVCShaderTokenizer@@IPAPAVCNode@@@Z": {
+        "va": 285006229,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2@YAPAXI@Z": {
+        "va": 277877888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??3@YAXPAX@Z": {
+        "va": 277877920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Compile@CShaderBuilder@@QAEHPAVCShaderTokenizer@@PAVCNode@@11HPBDIPAPAUID3DXBuffer@@PAPAUID3DXConstantTable@@@Z": {
+        "va": 284776800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateBuffer@@YGJKPAPAUID3DXBuffer@@@Z": {
+        "va": 284785199,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CP@GPKPDCEL@There?5was?5an?5error?5compiling?5the@": {
+        "va": 286685760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Error@CShaderErrors@@QAAHPBUShaderToken@@HPBDZZ": {
+        "va": 284710440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_0CL@IDGCOEOM@Internal?5error?5compiling?5the?5fra@": {
+        "va": 286685716,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderBuilder@@QAE@XZ": {
+        "va": 284728031,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderParser@@QAE@XZ": {
+        "va": 284961056,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "57958b1206d8e35bfdfa2e44c64f0ab6911f4a3c4f8de23ab90be76e198ca5ae",
+      "inputs_sha256": "8a859c290dc3a6e1a75429b005f35b80aefac5a92da4f7a507d2fa1620725449"
+    }
+  },
+  {
+    "id": "d3-dx-gather-fragments-from-file-a-6b4eaa",
+    "offset": 7032490,
+    "size": 131,
+    "inputs": [
+      "src/campaign/lib/d3dx/shader_fragments.cpp",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/shader_builder.h",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/lib/d3dx/constant_table.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/d3dx/shader_tokens.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_program.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h"
+    ],
+    "rebuilt_symbol": "?D3DXGatherFragmentsFromFileA@@YGJPBDPBUD3DXMACRO@@PAUID3DXInclude@@KPAPAUID3DXBuffer@@3@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/shader_fragments_70o1oigz.obj src/campaign/lib/d3dx/shader_fragments.cpp",
+    "identification": "D3DXGatherFragmentsFromFileA: gathers the fragments of a file.",
+    "system_headers": {
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??0CShaderTokenizer@@QAE@XZ": {
+        "va": 284697407,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Open@CShaderTokenizer@@QAEHPBXHPBUD3DXMACRO@@PAUID3DXInclude@@@Z": {
+        "va": 284707239,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GatherFragments@@YGJPAVCShaderTokenizer@@IPAPAUID3DXBuffer@@1@Z": {
+        "va": 284903982,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetErrorCount@CShaderErrors@@QAEHXZ": {
+        "va": 284709128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMessages@CShaderErrors@@QAEHPAPAUID3DXBuffer@@@Z": {
+        "va": 284709023,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderTokenizer@@QAE@XZ": {
+        "va": 284697572,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c91095afb3ff1c0d481d1303731eb80c9e0580af11d2c1447f3db3e0ade66659",
+      "inputs_sha256": "3361d513103ce4e308c20038478cf0cdc2938c37216119bddb12992c65410528"
+    }
+  },
+  {
+    "id": "d3-dx-gather-fragments-from-file-w-6b4f2d",
+    "offset": 7032621,
+    "size": 131,
+    "inputs": [
+      "src/campaign/lib/d3dx/shader_fragments.cpp",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/shader_builder.h",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/lib/d3dx/constant_table.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/d3dx/shader_tokens.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_program.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h"
+    ],
+    "rebuilt_symbol": "?D3DXGatherFragmentsFromFileW@@YGJPBGPBUD3DXMACRO@@PAUID3DXInclude@@KPAPAUID3DXBuffer@@3@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/shader_fragments_70o1oigz.obj src/campaign/lib/d3dx/shader_fragments.cpp",
+    "identification": "D3DXGatherFragmentsFromFileW: gathers the fragments of a file.",
+    "system_headers": {
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??0CShaderTokenizer@@QAE@XZ": {
+        "va": 284697407,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Open@CShaderTokenizer@@QAEHPBXHPBUD3DXMACRO@@PAUID3DXInclude@@@Z": {
+        "va": 284707239,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GatherFragments@@YGJPAVCShaderTokenizer@@IPAPAUID3DXBuffer@@1@Z": {
+        "va": 284903982,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetErrorCount@CShaderErrors@@QAEHXZ": {
+        "va": 284709128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMessages@CShaderErrors@@QAEHPAPAUID3DXBuffer@@@Z": {
+        "va": 284709023,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderTokenizer@@QAE@XZ": {
+        "va": 284697572,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "5fdb4917bd81bccc158dbf9cbc2d7e13f3f49c98a84a67463b6c9bbba1e1b5bf",
+      "inputs_sha256": "f50903f833ecd513004e0feaa6628567440c4ae2b2194ac309a20ec1bfcec93d"
+    }
+  },
+  {
+    "id": "d3-dx-gather-fragments-from-resource-a-6b4fb0",
+    "offset": 7032752,
+    "size": 134,
+    "inputs": [
+      "src/campaign/lib/d3dx/shader_fragments.cpp",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/shader_builder.h",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/lib/d3dx/constant_table.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/d3dx/shader_tokens.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_program.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h"
+    ],
+    "rebuilt_symbol": "?D3DXGatherFragmentsFromResourceA@@YGJPAUHINSTANCE__@@PBDPBUD3DXMACRO@@PAUID3DXInclude@@KPAPAUID3DXBuffer@@4@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/shader_fragments_70o1oigz.obj src/campaign/lib/d3dx/shader_fragments.cpp",
+    "identification": "D3DXGatherFragmentsFromResourceA: gathers the fragments of a resource of a program.",
+    "system_headers": {
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??0CShaderTokenizer@@QAE@XZ": {
+        "va": 284697407,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OpenResource@CShaderTokenizer@@QAEHPAXPBXHPBUD3DXMACRO@@PAUID3DXInclude@@@Z": {
+        "va": 284707344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GatherFragments@@YGJPAVCShaderTokenizer@@IPAPAUID3DXBuffer@@1@Z": {
+        "va": 284903982,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetErrorCount@CShaderErrors@@QAEHXZ": {
+        "va": 284709128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMessages@CShaderErrors@@QAEHPAPAUID3DXBuffer@@@Z": {
+        "va": 284709023,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderTokenizer@@QAE@XZ": {
+        "va": 284697572,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "629c45367ccf37b8c6e7bdb11aab3b7c93c7a56732e1e0fc9f3a387329d4e7b5",
+      "inputs_sha256": "39e215fcc51af06f529d969dba23fbf3a9f64e674eb91bee42b5e9c01ead1fa9"
+    }
+  },
+  {
+    "id": "d3-dx-gather-fragments-from-resource-w-6b5036",
+    "offset": 7032886,
+    "size": 134,
+    "inputs": [
+      "src/campaign/lib/d3dx/shader_fragments.cpp",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/shader_builder.h",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/lib/d3dx/constant_table.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/d3dx/shader_tokens.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_program.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h"
+    ],
+    "rebuilt_symbol": "?D3DXGatherFragmentsFromResourceW@@YGJPAUHINSTANCE__@@PBGPBUD3DXMACRO@@PAUID3DXInclude@@KPAPAUID3DXBuffer@@4@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/shader_fragments_70o1oigz.obj src/campaign/lib/d3dx/shader_fragments.cpp",
+    "identification": "D3DXGatherFragmentsFromResourceW: gathers the fragments of a resource of a program.",
+    "system_headers": {
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??0CShaderTokenizer@@QAE@XZ": {
+        "va": 284697407,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OpenResource@CShaderTokenizer@@QAEHPAXPBXHPBUD3DXMACRO@@PAUID3DXInclude@@@Z": {
+        "va": 284707344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GatherFragments@@YGJPAVCShaderTokenizer@@IPAPAUID3DXBuffer@@1@Z": {
+        "va": 284903982,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetErrorCount@CShaderErrors@@QAEHXZ": {
+        "va": 284709128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMessages@CShaderErrors@@QAEHPAPAUID3DXBuffer@@@Z": {
+        "va": 284709023,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderTokenizer@@QAE@XZ": {
+        "va": 284697572,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "1387fb06b76bf5500c44d57dc0f677e63b46b4056a051a4c49962671b515c94f",
+      "inputs_sha256": "2633beff661bbe03a824a3256cfe58ae9f33d03c041827d80c2cf03a1bef10fa"
+    }
+  },
+  {
+    "id": "d3-dx-gather-fragments-6b50bc",
+    "offset": 7033020,
+    "size": 132,
+    "inputs": [
+      "src/campaign/lib/d3dx/shader_fragments.cpp",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/shader_builder.h",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/lib/d3dx/constant_table.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/d3dx/shader_tokens.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_program.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h"
+    ],
+    "rebuilt_symbol": "?D3DXGatherFragments@@YGJPBDIPBUD3DXMACRO@@PAUID3DXInclude@@KPAPAUID3DXBuffer@@3@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/shader_fragments_70o1oigz.obj src/campaign/lib/d3dx/shader_fragments.cpp",
+    "identification": "D3DXGatherFragments: gathers the fragments of a text in memory.",
+    "system_headers": {
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "??0CShaderTokenizer@@QAE@XZ": {
+        "va": 284697407,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?OpenMemory@CShaderTokenizer@@QAEHPBXIPBUD3DXMACRO@@PAUID3DXInclude@@@Z": {
+        "va": 284707445,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GatherFragments@@YGJPAVCShaderTokenizer@@IPAPAUID3DXBuffer@@1@Z": {
+        "va": 284903982,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetErrorCount@CShaderErrors@@QAEHXZ": {
+        "va": 284709128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetMessages@CShaderErrors@@QAEHPAPAUID3DXBuffer@@@Z": {
+        "va": 284709023,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1CShaderTokenizer@@QAE@XZ": {
+        "va": 284697572,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "51e200c6bc80f0f7332517461a718b24fca9369726d67ea6c56f2a8295f3207a",
+      "inputs_sha256": "1ab18e76de623406c8d831cffbdbb22637b0e2c50e411f1b0260e929896931a5"
+    }
+  },
+  {
     "id": "c-node-code-constructor-6b5140",
     "offset": 7033152,
     "size": 60,
@@ -4290,6 +5602,30 @@
     }
   },
   {
+    "id": "copy-unk-type-1095bab0-unk-no-op-6b52d7",
+    "offset": 7033559,
+    "size": 1,
+    "inputs": [
+      "src/campaign/classes/empty_methods.cpp"
+    ],
+    "rebuilt_symbol": "?UnkNoOp@UnkType_1095bab0@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_methods_71.obj src/campaign/classes/empty_methods.cpp",
+    "identification": "COPY: has the same instructions as ?UnkNoOp@UnkType_1095bab0@@QAEXXZ (UnkType_1095bab0::UnkNoOp), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "0ac185920d7ad62da5b46227119c658571f01a9d74273ef75314088a79af9b53"
+    }
+  },
+  {
     "id": "c-node-register-constructor-6b52d8",
     "offset": 7033560,
     "size": 51,
@@ -4435,6 +5771,30 @@
     "match": {
       "bytes_sha256": "8bfc52d84e2c360b350ba6ceadd7315f16f9d9893c7a62c401dbc120e37f32d6",
       "inputs_sha256": "e7fe069783bcbb5ed58b6e4716b803581328c5859f7410cce64e245afaa21721"
+    }
+  },
+  {
+    "id": "copy-unk-type-1095bab0-unk-no-op-6b53d8",
+    "offset": 7033816,
+    "size": 1,
+    "inputs": [
+      "src/campaign/classes/empty_methods.cpp"
+    ],
+    "rebuilt_symbol": "?UnkNoOp@UnkType_1095bab0@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_methods_71.obj src/campaign/classes/empty_methods.cpp",
+    "identification": "COPY: has the same instructions as ?UnkNoOp@UnkType_1095bab0@@QAEXXZ (UnkType_1095bab0::UnkNoOp), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "inputs_sha256": "0938556b534e75bf7a304ab07833c2c6ec7b63c00ada51fd5b59dea14bba3c2c"
     }
   },
   {
@@ -5732,6 +7092,30 @@
     }
   },
   {
+    "id": "copy-unk-type-10a8a5b0-unk-type-10a8a5b0-6b5f6b",
+    "offset": 7036779,
+    "size": 3,
+    "inputs": [
+      "src/campaign/math/random_vector.cpp"
+    ],
+    "rebuilt_symbol": "??0UnkType_10a8a5b0@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/random_vector_71.obj src/campaign/math/random_vector.cpp",
+    "identification": "COPY: has the same instructions as ??0UnkType_10a8a5b0@@QAE@XZ (), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "58367ffa2a0179375018fa0f5c26da24391e42ebe0ed8fdda35a21fc7bdc396f",
+      "inputs_sha256": "a8e5b5ea80a9e35b7c7fa0b328c5cb1e8dcb738931b1817cf1f29d14755d39ce"
+    }
+  },
+  {
     "size": 1,
     "inputs": [
       "src/campaign/lib/d3dx/shader_compiler_cleanup.c"
@@ -5935,6 +7319,26 @@
     "match": {
       "bytes_sha256": "d90d6e4a5d428e0c8688e2a12009e1a3e6c27e74402785167016ad687a86c2d0",
       "inputs_sha256": "843fb0cc498e68304f4de9dfb90a3a1aee99ea8daa2e108bcd26fd23db511318"
+    }
+  },
+  {
+    "id": "heap-sort-6b6187",
+    "offset": 7037319,
+    "size": 277,
+    "inputs": [
+      "src/campaign/lib/d3dx/shader_sort.cpp",
+      "src/campaign/lib/d3dx/shader_program.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_source.h"
+    ],
+    "rebuilt_symbol": "?HeapSort@@YGXP6GHIIPBVCCodeTables@@@ZPAII0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/shader_sort_70o1oigz.obj src/campaign/lib/d3dx/shader_sort.cpp",
+    "identification": "HeapSort: Sorts indices in place with a heap: first every inner node sinks to its place, then the largest index goes to the end again and again.",
+    "match": {
+      "bytes_sha256": "9eb344cf209639b2498113f553d4250fdfaa903e77d055ece1fb67a17ab1848b",
+      "inputs_sha256": "fe61b90fe45475e943e63cccc011b4be5c34a4811faa0ecd209381cab633308a"
     }
   },
   {
@@ -6448,6 +7852,30 @@
     "match": {
       "bytes_sha256": "78bdfbf749f1ada2e520d094e2260bdb7f8d934423fafa5ae9eeb7f2926f8044",
       "inputs_sha256": "0c42fe5d116cd5ff9799da9ea1d2dd9c2fb955ba6495c790bff13403b1a9e348"
+    }
+  },
+  {
+    "id": "copy-snd-fn-l-get-sound-texture-count-6ba237",
+    "offset": 7053879,
+    "size": 3,
+    "inputs": [
+      "src/campaign/lib/dare/texture_count.c"
+    ],
+    "rebuilt_symbol": "_SND_fn_lGetSoundTextureCount@0",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /c /Folocal/texture_count_71.obj src/campaign/lib/dare/texture_count.c",
+    "identification": "COPY: has the same instructions as _SND_fn_lGetSoundTextureCount@0 (SND_fn_lGetSoundTextureCount: The retail campaign exports this query for the sound texture catalogue), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "inputs_sha256": "b9ff3064f5d0fe4a9e34383f0bb2fc30e6eec07c73742d380e2d3bbdc089ed74"
     }
   },
   {

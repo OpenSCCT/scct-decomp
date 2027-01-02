@@ -13,6 +13,8 @@ class FRawIndexBuffer;
 struct FPlaceAndTurn {
     FVector Position;
     FQuat   Quat;
+
+    FPlaceAndTurn() {}              // 0xcd000
 };
 
 // A corner of a triangle with the material, 0x10 bytes

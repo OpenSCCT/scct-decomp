@@ -5,12 +5,8 @@
 // The rebuild has no DirectX headers. The names are those of the public interface; the position of each method is the
 // slot the program calls. Methods that nothing here calls only hold their slot.
 
-struct GUID {
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
+#include "../../core/windows_com.h"
+#include "waveformatex.h"
 
 extern "C" const GUID IID_IDirectSound3DBuffer;
 extern "C" const GUID IID_IDirectSound3DListener;
@@ -21,13 +17,6 @@ extern "C" const GUID DS3DALG_HRTF_FULL;
 extern "C" const GUID DS3DALG_HRTF_LIGHT;
 #define IID_IDirectSound3DBuffer8 IID_IDirectSound3DBuffer
 #define IID_IDirectSound3DListener8 IID_IDirectSound3DListener
-
-// The Windows headers pack the wave format without holes.
-#pragma pack(push, 1)
-extern "C" {
-#include "sound_win32.h"
-}
-#pragma pack(pop)
 
 struct DSBUFFERDESC {
     unsigned long dwSize;
@@ -82,12 +71,6 @@ struct DS3DLISTENER {
 #define DS3D_MAXDOPPLERFACTOR 10.0f
 #define KSPROPERTY_SUPPORT_GET 1
 #define KSPROPERTY_SUPPORT_SET 2
-
-struct IUnknown {
-    virtual long __stdcall QueryInterface(const GUID &riid, void **object) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-};
 
 struct IDirectSoundBuffer : public IUnknown {
     virtual long __stdcall GetCaps(void *caps) = 0;

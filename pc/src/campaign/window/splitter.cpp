@@ -90,7 +90,7 @@ WSplitterPane::WSplitterPane(WWindow *InOwner) : WWindow(L"WSplitterPane", InOwn
 {
 }
 
-WINDOW_FUNCTIONS(WSplitterPane)
+WINDOW_NAMES(WSplitterPane)
 
 // WSplitterPane::OpenWindow: creates the pane
 void WSplitterPane::OpenWindow()
@@ -104,7 +104,7 @@ WSplitter::WSplitter(WWindow *InOwner) : WWindow(L"WSplitter", InOwner)
 {
 }
 
-WINDOW_FUNCTIONS(WSplitter)
+WINDOW_NAMES(WSplitter)
 
 // WSplitter::OpenWindow: creates the bar
 void WSplitter::OpenWindow(UBOOL bVertical)
@@ -139,13 +139,13 @@ void WSplitterContainer::OpenWindow(UBOOL bVertical)
         OwnerWindow ? OwnerWindow->hWnd : 0, 0, hInstance);
     SendMessageX(hWnd, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
 
-    Splitter = new(L"new") WSplitter(this);
+    Splitter = new WSplitter(this);
     Splitter->OpenWindow(bVertical);
     Splitter->Percent = 15.f;
     Splitter->UpdatePanes();
-    FirstPane = new(L"new") WSplitterPane(this);
+    FirstPane = new WSplitterPane(this);
     FirstPane->OpenWindow();
-    SecondPane = new(L"new") WSplitterPane(this);
+    SecondPane = new WSplitterPane(this);
     SecondPane->OpenWindow();
 }
 

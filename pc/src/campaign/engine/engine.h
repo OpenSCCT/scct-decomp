@@ -6,6 +6,7 @@
 #include "../object/subsystem.h"
 #include "url.h"
 
+class CProfileManager;
 class UAudioSubsystem;
 class UClient;
 class ULevel;
@@ -29,9 +30,10 @@ public:
     virtual void MouseDelta(UViewport *Viewport, DWORD Buttons, FLOAT DX, FLOAT DY) = 0;
     // Keeps the place of the mouse in the viewport. The name is taken over from Versus.
     virtual void MousePosition(UViewport *Viewport, DWORD Buttons, FLOAT X, FLOAT Y) = 0;
-    virtual void VirtualSlot35(INT Option1, INT Option2, INT Option3) = 0;
-    virtual void VirtualSlot36(INT Option1, INT Option2, INT Option3, INT Option4) = 0;
-    virtual void VirtualSlot37(INT Option1, INT Option2, INT Option3, INT Option4) = 0;
+    // The mouse in the editor: its wheel, a button that goes down and one that comes up. The names are invented.
+    virtual void MouseWheel(UViewport *Viewport, DWORD Buttons, INT Delta) = 0;
+    virtual void MouseDown(UViewport *Viewport, DWORD Buttons, FLOAT X, FLOAT Y) = 0;
+    virtual void MouseUp(UViewport *Viewport, DWORD Buttons, INT X, INT Y) = 0;
     virtual void SetClientTravel(UPlayer *Player, const TCHAR *NextURL, UBOOL bItems, INT TravelType,
                                  const TCHAR *Option5) = 0;
     virtual INT ChallengeResponse(INT Challenge) = 0;   // slot 39
@@ -41,11 +43,11 @@ public:
     // The current viewport, or the client's when none has the focus. The name is invented.
     virtual UViewport *GetCurrentViewport();            // slot 43, 0x13a730
     virtual INT VirtualSlot44();                        // 44 to 50 do nothing in the game
-    virtual void VirtualSlot45(INT Option);
+    virtual void VirtualSlot45(const FVector &Place);   // where in the level the mouse went down
     virtual void VirtualSlot46(INT Option);
     virtual INT EdGetCursor(UViewport *Viewport);       // slot 47, name taken over from Versus
     virtual INT VirtualSlot48();
-    virtual INT VirtualSlot49(INT Option);
+    virtual UBOOL KeepsCursorFree(UViewport *Viewport); // slot 49, name taken over from Versus
     virtual void VirtualSlot50(INT Option1, INT Option2, INT Option3);
     // Ends the interactions of every player of a client. A guess.
     virtual void VirtualSlot51(UClient *InClient);
@@ -56,6 +58,9 @@ public:
     virtual void VirtualSlot55();
 
     void StaticConstructor();                           // 0x13a4f0
+
+    // Whether the game runs with another one. The name is invented.
+    UBOOL IsOnlineGame() const { return bMultiplayer && bOnline; }  // 0x6950
 
     UClass *AudioDevice;  // 0x2c
     UClass *Console;  // 0x30
@@ -103,7 +108,7 @@ public:
     FStringNoInit SavegameName;  // 0xe0
     INT bWantsSavegame;  // 0xec
     INT bWantsLoadgame;  // 0xf0
-    DWORD bCanStopVideo : 1;  // 0xf4
+    UBOOL bCanStopVideo;  // 0xf4, one bit in the script class, written as a word
     FColor C_WorldBox;  // 0xf8
     FColor C_GroundPlane;  // 0xfc
     FColor C_GroundHighlight;  // 0x100
@@ -151,9 +156,9 @@ public:
     virtual void Draw(UViewport *Viewport, UBOOL bBlit, BYTE *HitData, INT *HitSize, INT Option5);
     virtual void MouseDelta(UViewport *Viewport, DWORD Buttons, FLOAT DX, FLOAT DY);
     virtual void MousePosition(UViewport *Viewport, DWORD Buttons, FLOAT X, FLOAT Y);
-    virtual void VirtualSlot35(INT Option1, INT Option2, INT Option3);
-    virtual void VirtualSlot36(INT Option1, INT Option2, INT Option3, INT Option4);
-    virtual void VirtualSlot37(INT Option1, INT Option2, INT Option3, INT Option4);
+    virtual void MouseWheel(UViewport *Viewport, DWORD Buttons, INT Delta);
+    virtual void MouseDown(UViewport *Viewport, DWORD Buttons, FLOAT X, FLOAT Y);
+    virtual void MouseUp(UViewport *Viewport, DWORD Buttons, INT X, INT Y);
     virtual void SetClientTravel(UPlayer *Player, const TCHAR *NextURL, UBOOL bItems, INT TravelType,
                                  const TCHAR *Option5);
     virtual INT ChallengeResponse(INT Challenge);
@@ -193,11 +198,13 @@ public:
     DWORD m_bGameWasAlreadyPaused : 1;
     DWORD m_bEnginePause : 1;
     FLOAT m_fNetworkStatusCheckTime;  // 0x1d0
-    INT m_pProfileManager;  // 0x1d4
+    CProfileManager *m_pProfileManager;  // 0x1d4
     INT m_iRandomTip;  // 0x1d8
     INT m_mapChanged;  // 0x1dc
 
     DECLARE_LAZY_CLASS_IN(UGameEngine, L"Engine")
 };
+
+extern UEngine *GEngine;                // 0x11232828
 
 #endif // CAMPAIGN_ENGINE_ENGINE_H

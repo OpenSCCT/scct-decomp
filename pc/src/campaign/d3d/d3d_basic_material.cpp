@@ -113,6 +113,101 @@ struct FD3DDiffuseConstants : public FD3DLightConstants {
     D3DXVECTOR4 BackLight;
 };
 
+// Draws the light of one light that has a texture. The constants hold the matrix for the texture (0x14), the place of the
+// light in the space of the surface (0x18), its color (0x19, 0x1a) and the depth of a point in the light (0x1b). The name
+// is invented.
+static __forceinline void DrawSpotLight(FD3DRenderInterface *RI, UD3DRenderDevice *RenDev, FD3DBasicMaterial &Material,
+                                        FD3DBasicPasses1 &Passes, const FDynamicLight *Light, ALight *Actor,
+                                        bool WithShadow)
+{
+    RenDev->SetTexture(0, RI->GetTexture((UBitmapMaterial *)(Actor->SpotTexture ? Actor->SpotTexture
+                                                                                : RI->GetSharedTexture(1)))->Texture);
+
+    TShaderConstants<0x14, 8> Constants;
+    D3DXVec3Transform(&Constants[0x18], (D3DXVECTOR3 *)&Light->Position, (D3DXMATRIX *)&RI->State.Transforms[1]);
+    FLOAT Back = -Material.BackLight;
+    FLOAT Front = Material.State.LightingTranslucency ? 1.f - Back : 0.f;
+    FLOAT Red = Light->DiffuseColor.X * Passes.Diffuse.x;
+    Constants[0x19].x = Red;
+    FLOAT Green = Light->DiffuseColor.Y * Passes.Diffuse.y;
+    Constants[0x19].y = Green;
+    FLOAT Blue = Light->DiffuseColor.Z * Passes.Diffuse.z;
+    Constants[0x19].z = Blue;
+    Constants[0x19].w = Front;
+    Constants[0x1a].x = Red * Back;
+    Constants[0x1a].y = Green * Back;
+    Constants[0x1a].z = Blue * Back;
+    Constants[0x1a].w = 5.f;
+    D3DXVECTOR4 Color(0.f, 0.f, 0.f, 1.f);
+    if (!WithShadow) {
+        Color.x = Passes.Ambient.x * Passes.Diffuse.x * 0.5f;
+        Color.y = Passes.Ambient.y * Passes.Diffuse.y * 0.5f;
+        Color.z = Passes.Ambient.z * Passes.Diffuse.z * 0.5f;
+        SetVector(Passes.Ambient, 0.f, 0.f, 0.f, 0.f);
+    }
+    SetPixelVector(RenDev, 1, Color);
+
+    const FMatrix &ToWorld = RI->State.Transforms[0];
+    memcpy(&Constants[0x14], &Light->WorldToTexture, sizeof(FMatrix));
+    FLOAT Scale = 1.f / Actor->DiffuseRadius;
+    Constants[0x1b].x = (ToWorld.M[0][0] * Light->WorldToLight.M[0][0]
+                         + (ToWorld.M[0][1] * Light->WorldToLight.M[1][0]
+                         + ToWorld.M[0][2] * Light->WorldToLight.M[2][0]
+                         + ToWorld.M[0][3] * Light->WorldToLight.M[3][0])) * Scale;
+    Constants[0x1b].y = (ToWorld.M[1][0] * Light->WorldToLight.M[0][0]
+                         + ToWorld.M[1][1] * Light->WorldToLight.M[1][0]
+                         + ToWorld.M[1][2] * Light->WorldToLight.M[2][0]
+                         + ToWorld.M[1][3] * Light->WorldToLight.M[3][0]) * Scale;
+    Constants[0x1b].z = (ToWorld.M[2][0] * Light->WorldToLight.M[0][0]
+                         + ToWorld.M[2][1] * Light->WorldToLight.M[1][0]
+                         + ToWorld.M[2][2] * Light->WorldToLight.M[2][0]
+                         + ToWorld.M[2][3] * Light->WorldToLight.M[3][0]) * Scale;
+    Constants[0x1b].w = (ToWorld.M[3][0] * Light->WorldToLight.M[0][0]
+                         + ToWorld.M[3][1] * Light->WorldToLight.M[1][0]
+                         + ToWorld.M[3][2] * Light->WorldToLight.M[2][0]
+                         + ToWorld.M[3][3] * Light->WorldToLight.M[3][0]) * Scale;
+    RenDev->SetVertexShaderConstants(0x14, Constants.Values[0], 8);
+}
+
+// DrawSpotLights: adds the lights that have a texture, either those with a shadow or the others. The name is invented.
+void DrawSpotLights(FD3DRenderInterface *RI, FMaterialPass *Pass, FD3DBasicMaterial &Material,
+                    FD3DBasicPasses1 &Passes, bool WithShadow)
+{
+    UD3DRenderDevice *RenDev = RI->RenDev;
+    FDynamicLightLink *Link = GetConstants(Pass)->SpotLights;
+    if (!Link)
+        return;
+    bool Drew = false;
+    for (; Link; Link = Link->Next) {
+        FDynamicLight *Light = Link->Light;
+        ALight *Actor = Light->Actor;
+        bool HasShadow = Actor->ShadowsTurnOffDistance == 0.f || Light->unk_90 < 1.f;
+        if (((Light->Flags & 0x10) && RI->unk_194 && HasShadow) != WithShadow)
+            continue;
+        if (!Drew) {
+            RenDev->SetVertexShader(GSpotLightVertexShaders[Pass->Kind], Pass->Kind);
+            RenDev->SetPlainPixelShader(GSpotLightPixelShaders[Pass->Kind]);
+            RenDev->SetTexture(1, Passes.Normal);
+            RenDev->SetTexture(2, Passes.DiffuseCube);
+            RenDev->SetTexture(3, RI->GetTexture((UBitmapMaterial *)RI->GetSharedTexture(6))->Texture);
+            RenDev->SetRenderState(D3DSI_AlphaBlendEnable, 1);
+            RenDev->SetSamplerState(0, D3DSI_AddressU, D3DTADDRESS_BORDER);
+            RenDev->SetSamplerState(0, D3DSI_AddressV, D3DTADDRESS_BORDER);
+            RenDev->SetSamplerState(3, D3DSI_AddressU, D3DTADDRESS_BORDER);
+            RenDev->SetStageState(0, D3DSI_TextureTransformFlags, D3DTTFF_PROJECTED);
+            Passes.unk_45 = true;
+            Passes.Drawn = true;
+        }
+        DrawSpotLight(RI, RenDev, Material, Passes, Light, Actor, WithShadow);
+        RI->DrawSides(Pass, Material.BackLight, Material.BackLightScale);
+        RenDev->SetRenderState(D3DSI_DestBlend, D3DBLEND_ONE);
+        Drew = true;
+    }
+    RenDev->SetStageState(0, D3DSI_TextureTransformFlags, 0);
+    if (!WithShadow)
+        Passes.unk_47 = Drew;
+}
+
 // SetDiffuseLights: hands up to four lights to the vertex shader. The name is invented.
 bool SetDiffuseLights(FD3DRenderInterface *RI, FDynamicLightLink *Link, FLOAT BackLight, const D3DXVECTOR4 &Color)
 {
@@ -285,6 +380,39 @@ void DrawSpecularMask(FD3DRenderInterface *RI, FMaterialPass *Pass, FD3DBasicMat
         Pass->Draw(RI);
         Passes.Drawn = true;
     }
+}
+
+// DrawLitPass: draws with up to two lights and hands their colors to the pixel shader. The name is invented.
+void DrawLitPass(FD3DRenderInterface *RI, FMaterialPass *Pass, UINT Count, FD3DBasicMaterial &Material,
+                 FD3DBasicPasses1 &Passes, const D3DXVECTOR4 &LastColor, bool AddDiffuse)
+{
+    const FSurfaceConstants *Surface = GetConstants(Pass);
+    D3DXVECTOR4 Positions[2];
+    D3DXVECTOR4 Colors[4];
+    UINT Index = 0;
+    for (FDynamicLightLink *Link = Surface->Lights; Link && Index < Count; Link = Link->Next) {
+        FDynamicLight *Light = Link->Light;
+        ALight *Actor = Light->Actor;
+        if (!(Light->Flags & 0x800)) {
+            D3DXVec3Transform(&Positions[Index], (D3DXVECTOR3 *)&Light->Position,
+                              (D3DXMATRIX *)&RI->State.Transforms[1]);
+            Positions[Index].w = Material.State.LightingTranslucency ? Material.BackLight + 1.f : 0.f;
+            FLOAT Falloff = 100.f / Actor->DiffuseRadius;
+            SetColor(Colors[Index], Light->DiffuseColor.X * Passes.Diffuse.x, Light->DiffuseColor.Y * Passes.Diffuse.y,
+                     Light->DiffuseColor.Z * Passes.Diffuse.z);
+            Colors[Index].w = (-(Falloff * 0.5f + 2.f) * Falloff) * 0.5f;
+            Index++;
+            Light->Flags |= 0x800;
+        }
+    }
+    Colors[Count] = LastColor;
+    if (AddDiffuse) {
+        Count++;
+        Colors[Count] = Passes.Diffuse;
+    }
+    RI->RenDev->SetVertexShaderConstants(0x14, &Positions[0].x, Count);
+    RI->RenDev->SetPixelShaderConstants(0, &Colors[0].x, Count + 1);
+    RI->DrawSides(Pass, Material.BackLight, Material.BackLightScale);
 }
 
 // The same with the last color as four numbers.
@@ -461,6 +589,162 @@ bool DrawCombinedPass(FD3DRenderInterface *RI, FMaterialPass *Pass, FD3DBasicMat
         break;
     }
     return false;
+}
+
+// Gives a texture to a stage. The bytes of DrawLayeredPasses prove that the stage comes as an INT. The name is invented.
+static __forceinline void SetStageTexture(UD3DRenderDevice *RenDev, INT Stage, IDirect3DBaseTexture9 *Texture)
+{
+    RenDev->SetTexture(Stage, Texture);
+}
+
+// DrawLayeredPasses: draws the light of a surface into an empty target, multiplies it by the texture and adds the light
+// that the texture does not change. The name is invented.
+void DrawLayeredPasses(FD3DRenderInterface *RI, FMaterialPass *Pass, FD3DBasicMaterial &Material,
+                       FD3DBasicPasses1 &Passes)
+{
+    UD3DRenderDevice *RenDev = RI->RenDev;
+    const FSurfaceConstants *Constants = GetConstants(Pass);
+    if (Constants->unk_39)
+        RenDev->SetRenderState(D3DSI_ColorWriteEnable, 7);
+    switch (Pass->Kind) {
+    case 1:
+    case 3:
+        if (RI->Viewport->Actor->bPassFlowOptimization && Constants->LightCount) {
+            if (Constants->LightCount > 1) {
+                SetStageTexture(RenDev, 1, Passes.Normal);
+                SetStageTexture(RenDev, 2, Passes.DiffuseCube);
+                SetStageTexture(RenDev, 3, Passes.DiffuseCube);
+                RenDev->SetPlainPixelShader(59);
+                if (Pass->unk_c) {
+                    RenDev->SetVertexShader(73, Pass->Kind);
+                    TShaderConstants<0x16, 2> Colors;
+                    SetVector(Colors[0x16], Passes.Ambient.x, Passes.Ambient.y, Passes.Ambient.z, 0.f);
+                    SetVector(Colors[0x17], Passes.Diffuse.x * 0.5f, Passes.Diffuse.y * 0.5f, Passes.Diffuse.z * 0.5f, 0.f);
+                    RenDev->SetVertexShaderConstants(0x16, Colors.Values[0], Colors.GetCount());
+                } else {
+                    RenDev->SetVertexShader(58, Pass->Kind);
+                    SetVertexVector(RenDev, 0x16, D3DXVECTOR4(Passes.Ambient.x * Passes.Diffuse.x * 0.5f,
+                                                    Passes.Ambient.y * Passes.Diffuse.y * 0.5f,
+                                                    Passes.Ambient.z * Passes.Diffuse.z * 0.5f, 0.f));
+                }
+                DrawLitPass(RI, Pass, 2, Material, Passes, 1.f, 1.f, 1.f, 1.f, false);
+            } else {
+                SetStageTexture(RenDev, 1, Passes.Normal);
+                SetStageTexture(RenDev, 3, Passes.DiffuseCube);
+                RenDev->SetPlainPixelShader(57);
+                if (Pass->unk_c) {
+                    RenDev->SetVertexShader(72, Pass->Kind);
+                    TShaderConstants<0x15, 2> Colors;
+                    SetVector(Colors[0x15], Passes.Ambient.x, Passes.Ambient.y, Passes.Ambient.z, 0.f);
+                    SetVector(Colors[0x16], Passes.Diffuse.x * 0.5f, Passes.Diffuse.y * 0.5f, Passes.Diffuse.z * 0.5f, 0.f);
+                    RenDev->SetVertexShaderConstants(0x15, Colors.Values[0], Colors.GetCount());
+                } else {
+                    RenDev->SetVertexShader(57, Pass->Kind);
+                    SetVertexVector(RenDev, 0x15, D3DXVECTOR4(Passes.Ambient.x * Passes.Diffuse.x * 0.5f,
+                                                    Passes.Ambient.y * Passes.Diffuse.y * 0.5f,
+                                                    Passes.Ambient.z * Passes.Diffuse.z * 0.5f, 0.f));
+                }
+                DrawLitPass(RI, Pass, 1, Material, Passes, 1.f, 1.f, 1.f, 1.f, false);
+            }
+            SetVector(Passes.Ambient, 0.f, 0.f, 0.f, 0.f);
+            Passes.DrewDiffuse = true;
+            Passes.Drawn = true;
+            RenDev->SetRenderState(D3DSI_AlphaBlendEnable, 1);
+            RenDev->SetRenderState(D3DSI_DestBlend, D3DBLEND_ONE);
+        } else {
+            FD3DLightPasses Options;
+            Options.unk_0 = 0x30;
+            D3DXVECTOR4 Half = Passes.Diffuse;
+            ScaleVector(Half, 0.5f);
+            Options.Diffuse = Half;
+            SetVector(Options.unk_14, 0.f, 0.f, 0.f, 0.f);
+            Options.unk_24 = false;
+            Options.Drawn = false;
+            Options.BackLight = Material.BackLight;
+            Options.BackLightScale = Material.BackLightScale;
+            Options.unk_30 = false;
+            Options.unk_31 = false;
+            DrawLightPasses(RI, Pass, Options);
+            Passes.Drawn = Passes.Drawn || Options.Drawn;
+            if (Passes.Drawn)
+                RenDev->SetRenderState(D3DSI_DestBlend, D3DBLEND_ONE);
+            else
+                RenDev->SetRenderState(D3DSI_DestBlend, D3DBLEND_ZERO);
+        }
+        break;
+    case 0:
+        if (RI->Viewport->Actor->bPassFlowOptimization && Constants->LightCount) {
+            if (Constants->LightCount > 1) {
+                SetStageTexture(RenDev, 0, Passes.DiffuseCube);
+                SetStageTexture(RenDev, 1, Passes.Normal);
+                SetStageTexture(RenDev, 2, Passes.DiffuseCube);
+                SetStageTexture(RenDev, 3, Passes.Lightmap);
+                RenDev->SetVertexShader(3, Pass->Kind);
+                RenDev->SetPlainPixelShader(11);
+                DrawLitPass(RI, Pass, 2, Material, Passes, Passes.Ambient.x * Passes.Diffuse.x * 0.5f,
+                                            Passes.Ambient.y * Passes.Diffuse.y * 0.5f,
+                                            Passes.Ambient.z * Passes.Diffuse.z * 0.5f, 1.f, true);
+                Passes.DrewDiffuse = true;
+            } else {
+                SetStageTexture(RenDev, 1, Passes.Normal);
+                SetStageTexture(RenDev, 2, Passes.DiffuseCube);
+                SetStageTexture(RenDev, 3, Passes.Lightmap);
+                RenDev->SetVertexShader(2, Pass->Kind);
+                RenDev->SetPlainPixelShader(10);
+                DrawLitPass(RI, Pass, 1, Material, Passes, Passes.Ambient.x * Passes.Diffuse.x * 0.5f,
+                                            Passes.Ambient.y * Passes.Diffuse.y * 0.5f,
+                                            Passes.Ambient.z * Passes.Diffuse.z * 0.5f, 1.f, true);
+                Passes.DrewDiffuse = true;
+            }
+        } else {
+            RenDev->SetPlainPixelShader(44);
+            SetStageTexture(RenDev, 3, Passes.Lightmap);
+            RenDev->SetVertexShader(37, Pass->Kind);
+            FLOAT Values[2][4];
+            *(D3DXVECTOR4 *)Values[0] = Passes.Diffuse;
+            Values[1][0] = Passes.Ambient.x * Passes.Diffuse.x * 0.5f;
+            Values[1][1] = Passes.Ambient.y * Passes.Diffuse.y * 0.5f;
+            Values[1][2] = Passes.Ambient.z * Passes.Diffuse.z * 0.5f;
+            Values[1][3] = 0.f;
+            RenDev->SetPixelShaderConstants(0, Values[0], 2);
+            Pass->Draw(RI);
+        }
+        SetVector(Passes.Ambient, 0.f, 0.f, 0.f, 0.f);
+        RenDev->SetRenderState(D3DSI_AlphaBlendEnable, 1);
+        RenDev->SetRenderState(D3DSI_DestBlend, D3DBLEND_ONE);
+        Passes.Drawn = true;
+        break;
+    }
+
+    RenDev->SetRenderState(D3DSI_SrcBlend, D3DBLEND_DESTALPHA);
+    DrawSpotLights(RI, Pass, Material, Passes, true);
+    if (Passes.unk_45) {
+        RenDev->SetSamplerState(0, D3DSI_AddressU, D3DTADDRESS_WRAP);
+        RenDev->SetSamplerState(0, D3DSI_AddressV, D3DTADDRESS_WRAP);
+        RenDev->SetSamplerState(3, D3DSI_AddressU, D3DTADDRESS_CLAMP);
+    }
+    RenDev->SetRenderState(D3DSI_SrcBlend, D3DBLEND_ONE);
+    DrawSpotLights(RI, Pass, Material, Passes, false);
+    if (Passes.unk_47) {
+        RenDev->SetSamplerState(0, D3DSI_AddressU, D3DTADDRESS_WRAP);
+        RenDev->SetSamplerState(0, D3DSI_AddressV, D3DTADDRESS_WRAP);
+        RenDev->SetSamplerState(3, D3DSI_AddressU, D3DTADDRESS_CLAMP);
+    }
+    DrawDiffuseLights(RI, Pass, Material, Passes);
+    if (Passes.Ambient.x != 0.f || Passes.Ambient.y != 0.f || Passes.Ambient.z != 0.f || Passes.Ambient.w != 0.f) {
+        RenDev->SetVertexShader(35, Pass->Kind);
+        RenDev->SetPlainPixelShader(42);
+        SetPixelVector(RenDev, 0, D3DXVECTOR4(Passes.Ambient.x * Passes.Diffuse.x, Passes.Ambient.y * Passes.Diffuse.y,
+                                              Passes.Ambient.z * Passes.Diffuse.z, 1.f));
+        RI->DrawSides(Pass, 0.f, 0.f);
+        Passes.Drawn = true;
+        RenDev->SetRenderState(D3DSI_AlphaBlendEnable, 1);
+    }
+    RenDev->SetRenderState(D3DSI_ColorWriteEnable, 0xf);
+    if (Passes.Drawn) {
+        DrawBaseOverLight(RI, Pass, Material, Passes);
+        Passes.DrewMask = !Constants->unk_39 || (Constants->unk_34 && Constants->unk_35);
+    }
 }
 
 // DrawBasicPasses1: draws the basic material with shaders of version 1.1. The name is invented.

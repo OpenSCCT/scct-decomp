@@ -1,10 +1,10 @@
 #include "../core/fsarray.h"
 
 /* Integer bits travel in stack slots for this x86 member call. */
-extern void __fastcall remove_fsarray_range(struct FSArray *, float index,
+extern void __fastcall remove_fsarray_range(struct RawFSArray *, float index,
                                             float amount, float stride);
 
-static __forceinline void clear_elements(struct FSArray *array, float stride)
+static __forceinline void clear_elements(struct RawFSArray *array, float stride)
 {
 
     union Stride amount;
@@ -21,17 +21,17 @@ static __forceinline void clear_elements(struct FSArray *array, float stride)
 
 
 
-static __forceinline void clear_members(struct FSArray *records, int record_size,
+static __forceinline void clear_members(struct RawFSArray *records, int record_size,
                                          int member_offset, float stride)
 {
     int i;
     for (i = 0; i < records->count; ++i) {
         unsigned char *record = records->buffer.bytes + i * record_size;
-        clear_elements((struct FSArray *)(record + member_offset), stride);
+        clear_elements((struct RawFSArray *)(record + member_offset), stride);
     }
 }
 
-void __fastcall clear_records_0bf7f0(struct FSArray *records, struct ArraySize unused)
+void __fastcall clear_records_0bf7f0(struct RawFSArray *records, struct ArraySize unused)
 {
     static const union Stride stride = { 2 };
     clear_members(records, 36, 0, stride.stack_word);
@@ -44,7 +44,7 @@ void __fastcall clear_records_0bf7f0(struct FSArray *records, struct ArraySize u
     records->buffer.bytes = 0;
 }
 
-void __fastcall clear_records_0e9330(struct FSArray *records, struct ArraySize unused)
+void __fastcall clear_records_0e9330(struct RawFSArray *records, struct ArraySize unused)
 {
     static const union Stride stride = { 4 };
     clear_members(records, 16, 0, stride.stack_word);

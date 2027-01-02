@@ -57,8 +57,8 @@ public:
     ConstructorType       ClassConstructor;
     StaticConstructorType ClassStaticConstructor;
     TSArray<INT>          unk_2ac;              // the element type is open
-    TSArray<FName>        PackageImports;       // unproved
-    TSArray<FName>        HideCategories;       // unproved
+    TSArray<FName>        HideCategories;       // 0x2b4, searched for the category of a property at 0x194f0 and 0x1ad70
+    TSArray<FName>        PackageImports;       // 0x2bc, unproved
     FString               DefaultPropText;      // the source text of the default values
     FGuid                 ClassGuid;
 

@@ -21,6 +21,7 @@ enum ECacheIDBase {
     CID_DynamicTexture = 0x34,
     CID_BspVertexStream = 0x36,
     CID_StaticMeshStream = 0x37,
+    CID_ParticleIndexBuffer = 0x38,
     CID_RawIndexBuffer = 0x39
 };
 

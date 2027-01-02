@@ -5,8 +5,6 @@
 // The part of a voice's extra parameters that lasts from one update to the next.
 #define SWITCH_VALUES_SIZE (11 * sizeof(long))
 
-extern LinkedList<SequencePlayer> GSequencePlayers;
-
 // FreeSequencePlayer: takes the player from the list and frees it
 static __forceinline void FreeSequencePlayer(SequencePlayer *player)
 {
@@ -124,8 +122,8 @@ int UpdateSequence(SequencePlayer *player, const VoiceParam *param, const MultiL
         if (element_param.rVol_dB < SILENCE_VOLUME) {
             element_param.rVol_dB = SILENCE_VOLUME;
         }
-        if (player->param.unk_ac[0] && !param->unk_ac[0]) {
-            SND_fn_vMemCopySnd(&element_param.unk_ac, &player->param.unk_ac, SWITCH_VALUES_SIZE);
+        if (player->param.has_switches && !param->has_switches) {
+            SND_fn_vMemCopySnd(&element_param.has_switches, &player->param.has_switches, SWITCH_VALUES_SIZE);
         }
         SND_fn_vMemCopySnd(&player->param, &element_param, sizeof(player->param));
         player->has_control = control != 0;

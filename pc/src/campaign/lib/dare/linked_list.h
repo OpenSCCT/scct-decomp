@@ -17,6 +17,29 @@
         (list_).count++;                                                                           \
     } while (0)
 
+// Takes an item out of its list. The item may be an expression that is read again each time.
+#define REMOVE_FROM_LIST(item)                                                                     \
+    do {                                                                                           \
+        if ((item)->next) {                                                                        \
+            (item)->next->previous = (item)->previous;                                             \
+        }                                                                                          \
+        if ((item)->previous) {                                                                    \
+            (item)->previous->next = (item)->next;                                                 \
+        }                                                                                          \
+        if ((item)->list) {                                                                        \
+            (item)->list->count--;                                                                 \
+            if ((item)->list->first == (item)) {                                                   \
+                (item)->list->first = (item)->next;                                                \
+            }                                                                                      \
+            if ((item)->list->last == (item)) {                                                    \
+                (item)->list->last = (item)->previous;                                             \
+            }                                                                                      \
+        }                                                                                          \
+        (item)->next = 0;                                                                          \
+        (item)->previous = 0;                                                                      \
+        (item)->list = 0;                                                                          \
+    } while (0)
+
 // T has the members next, previous and list. All names are invented.
 template <class T> struct LinkedList {
     static __forceinline void Unlink(T *item)

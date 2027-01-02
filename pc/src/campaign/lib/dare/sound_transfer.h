@@ -9,7 +9,7 @@ extern "C" {
 }
 
 // All names are invented. The error text speaks of a sound transfer handle.
-enum MemoryBlock { BLOCK_DEFAULT, BLOCK_MAIN, BLOCK_SOUND, BLOCK_OTHER };
+enum BlockKind { BLOCK_INVALID = -2, BLOCK_DEFAULT = 0, BLOCK_MAIN, BLOCK_SOUND, BLOCK_OTHER };
 enum TransferState { TRANSFER_INVALID = 0, TRANSFER_FAILED = 1, TRANSFER_PENDING = 2, TRANSFER_DONE = 3 };
 
 #define TRANSFER_MAGIC 0x11223344

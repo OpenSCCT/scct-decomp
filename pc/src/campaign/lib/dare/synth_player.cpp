@@ -167,7 +167,7 @@ SynthPlayer *GetSynthPlayer()
 // SynthGroup::IsCurrent: whether no newer sound took the place of a sound
 int SynthGroup::IsCurrent(SynthVoice *voice)
 {
-    if (voice->kind != SYNTH_EXCITE) {
+    if (voice->kind != SYNTH_START_IMPACT) {
         return voices.GetAt(voices.GetFirst()) == voice;
     }
     return voices.GetCount() <= 1;
@@ -176,7 +176,7 @@ int SynthGroup::IsCurrent(SynthVoice *voice)
 // SynthPlayer::FindGroup: the group with an id
 SynthGroup *SynthPlayer::FindGroup(long id)
 {
-    SoundList<SynthGroup *>::Node *position = groups.GetFirst();
+    SynthGroupList::Node *position = groups.GetFirst();
 
     while (position) {
         SynthGroup *group = groups.GetNext(position);
@@ -250,8 +250,8 @@ SoundVoice *SynthPlayer::FindVoice(long id)
     return NO_SOUND_VOICE;
 }
 
-// SynthPlayer::SetExcitation: gives every sound a new excitation
-void SynthPlayer::SetExcitation(long value)
+// SynthPlayer::Refresh: works out the factors of the sounds of a changed resource again
+void SynthPlayer::Refresh(long resource_id)
 {
     SynthVoiceList::Node *position = voices.GetFirst();
 
@@ -259,7 +259,7 @@ void SynthPlayer::SetExcitation(long value)
         SynthVoice *voice = voices.GetNext(position);
 
         if (!voice->has_ended) {
-            SndManager::GetInstance()->SetSynthExcitation(voice->voice, value);
+            SndManager::GetInstance()->RefreshSynth(voice->voice, resource_id);
         }
     }
 }
@@ -331,7 +331,7 @@ void SynthPlayer::RemoveFromGroup(SynthVoice *voice)
     SynthGroup *group = voice->group;
 
     if (!group->Remove(voice)) {
-        SoundList<SynthGroup *>::Node *node = groups.Find(group);
+        SynthGroupList::Node *node = groups.Find(group);
 
         if (node) {
             groups.Remove(node);
@@ -396,7 +396,7 @@ SynthVoice *SynthPlayer::StartImpact(long id, tdstBlockResourceMem **resource, c
 {
     SynthCommand command;
 
-    command.kind = SYNTH_EXCITE;
+    command.kind = SYNTH_START_IMPACT;
     command.values[0] = synth_param->values[0];
     command.values[1] = synth_param->values[1];
     command.values[2] = synth_param->values[2];
@@ -410,7 +410,7 @@ SynthVoice *SynthPlayer::StartRolling(long id, tdstBlockResourceMem **resource, 
 {
     SynthCommand command;
 
-    command.kind = SYNTH_PLAY_PARTS;
+    command.kind = SYNTH_START_ROLLING;
     command.values[0] = synth_param->values[0];
     command.values[1] = synth_param->values[1];
     command.values[2] = synth_param->values[2];
@@ -425,7 +425,7 @@ SynthVoice *SynthPlayer::StartScraping(long id, tdstBlockResourceMem **resource,
 {
     SynthCommand command;
 
-    command.kind = SYNTH_CHANGE;
+    command.kind = SYNTH_START_SCRAPING;
     command.values[0] = synth_param->values[0];
     command.values[1] = synth_param->values[1];
     command.values[2] = synth_param->values[2];
@@ -459,7 +459,7 @@ int SynthPlayer::IsImpactActive(SynthVoice *voice)
             DeleteVoice(voice);
             return 0;
         }
-        if (!SndManager::GetInstance()->ReleaseSynth(voice->voice) && !voice->group->IsCurrent(voice)) {
+        if (!SndManager::GetInstance()->IsSynthImpactPlaying(voice->voice) && !voice->group->IsCurrent(voice)) {
             DeleteVoice(voice);
             return 0;
         }
@@ -476,7 +476,7 @@ int SynthPlayer::IsRollingActive(SynthVoice *voice)
             DeleteVoice(voice);
             return 0;
         }
-        if (!SndManager::GetInstance()->TriggerSynth(voice->voice) && !voice->group->IsCurrent(voice)) {
+        if (!SndManager::GetInstance()->IsSynthRollingPlaying(voice->voice) && !voice->group->IsCurrent(voice)) {
             DeleteVoice(voice);
             return 0;
         }
@@ -493,7 +493,7 @@ int SynthPlayer::IsScrapingActive(SynthVoice *voice)
             DeleteVoice(voice);
             return 0;
         }
-        if (!SndManager::GetInstance()->IsSynthReleased(voice->voice) && !voice->group->IsCurrent(voice)) {
+        if (!SndManager::GetInstance()->IsSynthScrapingPlaying(voice->voice) && !voice->group->IsCurrent(voice)) {
             DeleteVoice(voice);
             return 0;
         }
@@ -526,7 +526,7 @@ int SynthPlayer::UpdateRolling(SynthVoice *voice, const SynthParam *synth_param)
     if (!IsRollingActive(voice)) {
         return 0;
     }
-    if (!SndManager::GetInstance()->ExciteSynth(voice->voice, synth_param)) {
+    if (!SndManager::GetInstance()->UpdateSynthRolling(voice->voice, synth_param)) {
         EndVoices(voice->id);
         DeleteVoice(voice);
         return 0;
@@ -540,7 +540,7 @@ int SynthPlayer::UpdateScraping(SynthVoice *voice, const SynthParam *synth_param
     if (!IsScrapingActive(voice)) {
         return 0;
     }
-    if (!SndManager::GetInstance()->UpdateSynth(voice->voice, synth_param)) {
+    if (!SndManager::GetInstance()->UpdateSynthScraping(voice->voice, synth_param)) {
         EndVoices(voice->id);
         DeleteVoice(voice);
         return 0;
@@ -619,9 +619,9 @@ void SynthPlayer::StopSounds(tdstBlockResourceMem *resource)
                     voice->resource->Id);
             SND_fn_vDisplayError(E_uwSndGenericWarning, message);
             switch (voice->kind) {
-            case SYNTH_EXCITE:
-            case SYNTH_PLAY_PARTS:
-            case SYNTH_CHANGE:
+            case SYNTH_START_IMPACT:
+            case SYNTH_START_ROLLING:
+            case SYNTH_START_SCRAPING:
                 Stop(voice);
                 break;
             }
@@ -647,5 +647,5 @@ SynthPlayer::~SynthPlayer()
 }
 
 // The members of the lists of this file.
-template class SoundList<SynthVoice *>;
-template class SoundList<SynthGroup *>;
+template class SoundList<SynthVoice *, SynthVoice *const &>;
+template class SoundList<SynthGroup *, SynthGroup *const &>;

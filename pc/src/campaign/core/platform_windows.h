@@ -7,6 +7,8 @@
 #include "app_strings.h"
 #include "windows_api.h"
 
+class FString;
+
 extern UBOOL GUnicode;          // 0x111c8b60: the program is built for wide characters
 extern UBOOL GUnicodeOS;        // 0x112327f8: Windows takes them too
 extern HINSTANCE hInstance;     // 0x111f2d00
@@ -34,6 +36,7 @@ void appGetLastError();                                                 // 0x3d1
 DOUBLE appSeconds();                                                    // 0x3d19c0
 DOUBLE appTickSeconds();                                                // 0x3d1ab0, name invented
 void appSleep(FLOAT Seconds);                                           // 0x3d1a20
+void appLaunchURL(const TCHAR *URL, const TCHAR *Parms = L"", FString *Error = 0);     // 0x3d2680
 void *appCreateProc(const TCHAR *URL, const TCHAR *Parms);              // 0x3d1ae0
 UBOOL appGetProcReturnCode(void *ProcHandle, INT *ReturnCode);          // 0x3d1c90
 const TCHAR *appBaseDir();                                              // 0x3d1f90

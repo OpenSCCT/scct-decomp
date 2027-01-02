@@ -1,0 +1,923 @@
+// native_classes.h -- the classes that the launcher makes known to the object system before the game starts
+//
+// The names, the packages and the order are those of the class objects that WinMain (0x246e0) asks for, one after the
+// other. What the launcher needs of a class is no more than its StaticClass.
+#ifndef CAMPAIGN_LAUNCH_NATIVE_CLASSES_H
+#define CAMPAIGN_LAUNCH_NATIVE_CLASSES_H
+
+#include "../engine/client.h"
+#include "../engine/engine.h"
+#include "../engine/viewport.h"
+#include "../input/input.h"
+
+// VIEW: part of each class named below, to be joined with the header that declares it
+#define NATIVE_CLASS(Name, Package) \
+    class Name : public UObject { \
+    public: \
+        DECLARE_LAZY_CLASS_IN(Name, Package) \
+    };
+
+// VIEW: part of URenderDevice, to be joined with render/render_device.h
+class URenderDevice : public USubsystem {
+public:
+    virtual UBOOL Init();                                   // slot 25
+    DECLARE_LAZY_CLASS_IN(URenderDevice, L"Engine")
+};
+
+// VIEW: part of UInput, to be joined with input/input.h
+class UInputClassView : public UInput {
+public:
+    DECLARE_LAZY_CLASS_IN(UInputClassView, L"Engine")
+};
+
+NATIVE_CLASS(AAIController, L"Engine")
+NATIVE_CLASS(AActor, L"Engine")
+NATIVE_CLASS(AAntiPortalActor, L"Engine")
+NATIVE_CLASS(ABrush, L"Engine")
+NATIVE_CLASS(ACollisionMeshActor, L"Engine")
+NATIVE_CLASS(AController, L"Engine")
+NATIVE_CLASS(ADefaultPhysicsVolume, L"Engine")
+NATIVE_CLASS(AECoopInteractObject, L"Engine")
+NATIVE_CLASS(AEHkBallAndSocketConstraint, L"Engine")
+NATIVE_CLASS(AEHkConstraint, L"Engine")
+NATIVE_CLASS(AEHkHingeConstraint, L"Engine")
+NATIVE_CLASS(AEHkMotor, L"Engine")
+NATIVE_CLASS(AEHkPrismaticConstraint, L"Engine")
+NATIVE_CLASS(AEHkStiffSpringConstraint, L"Engine")
+NATIVE_CLASS(AEHkSystem, L"Engine")
+NATIVE_CLASS(AEInfoPoint, L"Engine")
+NATIVE_CLASS(AEInteractObject, L"Engine")
+NATIVE_CLASS(AEOceanInfo, L"Engine")
+NATIVE_CLASS(AERainVolume, L"Engine")
+NATIVE_CLASS(AERopeActor, L"Engine")
+NATIVE_CLASS(AESoftBodyActor, L"Engine")
+NATIVE_CLASS(AEmitter, L"Engine")
+NATIVE_CLASS(AGameInfo, L"Engine")
+NATIVE_CLASS(ACamera, L"Engine")
+NATIVE_CLASS(AHUD, L"Engine")
+NATIVE_CLASS(AInfo, L"Engine")
+NATIVE_CLASS(AKeypoint, L"Engine")
+NATIVE_CLASS(ALevelInfo, L"Engine")
+NATIVE_CLASS(ALight, L"Engine")
+NATIVE_CLASS(AMover, L"Engine")
+NATIVE_CLASS(ANavMeshActor, L"Engine")
+NATIVE_CLASS(ANavigationPoint, L"Engine")
+NATIVE_CLASS(ANote, L"Engine")
+NATIVE_CLASS(APathNode, L"Engine")
+NATIVE_CLASS(APawn, L"Engine")
+NATIVE_CLASS(APhysicsVolume, L"Engine")
+NATIVE_CLASS(APlayerController, L"Engine")
+NATIVE_CLASS(APlayerStart, L"Engine")
+NATIVE_CLASS(AProjector, L"Engine")
+NATIVE_CLASS(ASkyZoneInfo, L"Engine")
+NATIVE_CLASS(AStaticMeshActor, L"Engine")
+NATIVE_CLASS(ATerrainInfo, L"Engine")
+NATIVE_CLASS(ATrigger, L"Engine")
+NATIVE_CLASS(ATriggers, L"Engine")
+NATIVE_CLASS(AVolume, L"Engine")
+NATIVE_CLASS(ASpecialVolume, L"Engine")
+NATIVE_CLASS(AWindEmitter, L"Engine")
+NATIVE_CLASS(AZoneInfo, L"Engine")
+NATIVE_CLASS(UAnimInfo, L"Engine")
+NATIVE_CLASS(UAnimation, L"Engine")
+NATIVE_CLASS(UAudioSubsystem, L"Engine")
+NATIVE_CLASS(UBeamEmitter, L"Engine")
+NATIVE_CLASS(UBitmapMaterial, L"Engine")
+NATIVE_CLASS(UCanvas, L"Engine")
+NATIVE_CLASS(UCheatManager, L"Engine")
+NATIVE_CLASS(UColorModifier, L"Engine")
+NATIVE_CLASS(UCombiner, L"Engine")
+NATIVE_CLASS(UConsole, L"Engine")
+NATIVE_CLASS(UConstantColor, L"Engine")
+NATIVE_CLASS(UConstantMaterial, L"Engine")
+NATIVE_CLASS(UConvexVolume, L"Engine")
+NATIVE_CLASS(UCubemap, L"Engine")
+NATIVE_CLASS(UECinInfo, L"Engine")
+NATIVE_CLASS(UEWaterPrimitive, L"Engine")
+NATIVE_CLASS(UEVirtualWaterPrimitive, L"Engine")
+NATIVE_CLASS(UEWaterPatch, L"Engine")
+NATIVE_CLASS(UEWaterWaveSource, L"Engine")
+NATIVE_CLASS(UEGlow, L"Engine")
+NATIVE_CLASS(UEHkObject, L"Engine")
+NATIVE_CLASS(UEHkRigidBody, L"Engine")
+NATIVE_CLASS(UEHkSkeletalSystem, L"Engine")
+NATIVE_CLASS(UEInteractionManager, L"Engine")
+NATIVE_CLASS(UEListNode, L"Engine")
+NATIVE_CLASS(UENavMesh, L"Engine")
+NATIVE_CLASS(UEOceanPrimitive, L"Engine")
+NATIVE_CLASS(UEPatrolInfo, L"Engine")
+NATIVE_CLASS(UEPixelShader, L"Engine")
+NATIVE_CLASS(UERainMaterial, L"Engine")
+NATIVE_CLASS(UERainPrimitive, L"Engine")
+NATIVE_CLASS(UERope, L"Engine")
+NATIVE_CLASS(UERumble, L"Engine")
+NATIVE_CLASS(UESList, L"Engine")
+NATIVE_CLASS(UESoftBody, L"Engine")
+NATIVE_CLASS(UEchelonEnums, L"Engine")
+NATIVE_CLASS(UFadeColor, L"Engine")
+NATIVE_CLASS(UFinalBlend, L"Engine")
+NATIVE_CLASS(UFont, L"Engine")
+NATIVE_CLASS(UGlobalInteractionManager, L"Engine")
+NATIVE_CLASS(UGlobalTempObjects, L"Engine")
+NATIVE_CLASS(UIndexBuffer, L"Engine")
+NATIVE_CLASS(UInteraction, L"Engine")
+NATIVE_CLASS(UInteractionMaster, L"Engine")
+NATIVE_CLASS(UInteractions, L"Engine")
+NATIVE_CLASS(ULevel, L"Engine")
+NATIVE_CLASS(ULevelBase, L"Engine")
+NATIVE_CLASS(ULevelSummary, L"Engine")
+NATIVE_CLASS(ULodMesh, L"Engine")
+NATIVE_CLASS(ULodMeshInstance, L"Engine")
+NATIVE_CLASS(UMaterial, L"Engine")
+NATIVE_CLASS(UMesh, L"Engine")
+NATIVE_CLASS(UMeshAnimation, L"Engine")
+NATIVE_CLASS(UMeshEmitter, L"Engine")
+NATIVE_CLASS(UMeshInstance, L"Engine")
+NATIVE_CLASS(UModel, L"Engine")
+NATIVE_CLASS(UModifier, L"Engine")
+NATIVE_CLASS(UOceanPatchSet, L"Engine")
+NATIVE_CLASS(UPalette, L"Engine")
+NATIVE_CLASS(UParticleEmitter, L"Engine")
+NATIVE_CLASS(UParticleMaterial, L"Engine")
+NATIVE_CLASS(UPixelShaderMaterial, L"Engine")
+NATIVE_CLASS(UPlayerInput, L"Engine")
+NATIVE_CLASS(UPolys, L"Engine")
+NATIVE_CLASS(UPrimitive, L"Engine")
+NATIVE_CLASS(UProjectorPrimitive, L"Engine")
+NATIVE_CLASS(UProjectorRenderInfo, L"Engine")
+NATIVE_CLASS(UProxyBitmapMaterial, L"Engine")
+NATIVE_CLASS(URainDropMaterial, L"Engine")
+NATIVE_CLASS(UProceduralTexture, L"Engine")
+NATIVE_CLASS(UProceduralShader, L"Engine")
+NATIVE_CLASS(URainDropShader, L"Engine")
+NATIVE_CLASS(UReachSpec, L"Engine")
+NATIVE_CLASS(URenderResource, L"Engine")
+NATIVE_CLASS(URenderedMaterial, L"Engine")
+NATIVE_CLASS(USCMagmaInteraction, L"Engine")
+NATIVE_CLASS(UServerCommandlet, L"Engine")
+NATIVE_CLASS(UShader, L"Engine")
+NATIVE_CLASS(USkeletalMesh, L"Engine")
+NATIVE_CLASS(USkeletalMeshInstance, L"Engine")
+NATIVE_CLASS(USound, L"Engine")
+NATIVE_CLASS(USparkEmitter, L"Engine")
+NATIVE_CLASS(USpriteEmitter, L"Engine")
+NATIVE_CLASS(UStaticMesh, L"Engine")
+NATIVE_CLASS(UStaticMeshInstance, L"Engine")
+NATIVE_CLASS(UTexCoordMaterial, L"Engine")
+NATIVE_CLASS(UTexEnvMap, L"Engine")
+NATIVE_CLASS(UTexMatrix, L"Engine")
+NATIVE_CLASS(UTexModifier, L"Engine")
+NATIVE_CLASS(UTexOscillator, L"Engine")
+NATIVE_CLASS(UTexPanner, L"Engine")
+NATIVE_CLASS(UTexRotator, L"Engine")
+NATIVE_CLASS(UTexScaler, L"Engine")
+NATIVE_CLASS(UTexTransform, L"Engine")
+NATIVE_CLASS(UTexTransformBasic, L"Engine")
+NATIVE_CLASS(UTexTransformOscillator, L"Engine")
+NATIVE_CLASS(UTexture, L"Engine")
+NATIVE_CLASS(UTextureFactory, L"Engine")
+NATIVE_CLASS(UVertexBuffer, L"Engine")
+NATIVE_CLASS(UVertexStreamBase, L"Engine")
+NATIVE_CLASS(UVertexStreamCOLOR, L"Engine")
+NATIVE_CLASS(UVertexStreamPosNormTex, L"Engine")
+NATIVE_CLASS(UVertexStreamUV, L"Engine")
+NATIVE_CLASS(UVertexStreamVECTOR, L"Engine")
+NATIVE_CLASS(UVolumeTexture, L"Engine")
+NATIVE_CLASS(UWeather, L"Engine")
+NATIVE_CLASS(UWindMaker, L"Engine")
+NATIVE_CLASS(USCX_basic_material, L"Engine")
+NATIVE_CLASS(USCX_canvas_material, L"Engine")
+NATIVE_CLASS(USCX_combine_material, L"Engine")
+NATIVE_CLASS(USCX_depth_material, L"Engine")
+NATIVE_CLASS(USCX_eev_material, L"Engine")
+NATIVE_CLASS(USCX_glass_material, L"Engine")
+NATIVE_CLASS(USCX_glow_material, L"Engine")
+NATIVE_CLASS(USCX_gui_material, L"Engine")
+NATIVE_CLASS(USCX_particle_material, L"Engine")
+NATIVE_CLASS(USCX_rain_material, L"Engine")
+NATIVE_CLASS(USCX_reflection_material, L"Engine")
+NATIVE_CLASS(USCX_skin_material, L"Engine")
+NATIVE_CLASS(USCX_state_material, L"Engine")
+NATIVE_CLASS(USCX_thermalvision_material, L"Engine")
+NATIVE_CLASS(USCX_unlit_material, L"Engine")
+NATIVE_CLASS(USCX_volumetric_material, L"Engine")
+NATIVE_CLASS(USCX_water_material, L"Engine")
+NATIVE_CLASS(USCX_ALL_unlit_material, L"Engine")
+NATIVE_CLASS(USCX_BSP_basic_material, L"Engine")
+NATIVE_CLASS(USCX_CHR_basic_material, L"Engine")
+NATIVE_CLASS(USCX_STM_basic_material, L"Engine")
+NATIVE_CLASS(UTerrainSector, L"Engine")
+NATIVE_CLASS(UTerrainPrimitive, L"Engine")
+NATIVE_CLASS(URotationComponent, L"Engine")
+NATIVE_CLASS(ACubemapSampleInfo, L"Engine")
+NATIVE_CLASS(AEAIZone, L"Engine")
+NATIVE_CLASS(AEAIVolume, L"Engine")
+NATIVE_CLASS(UStreamer, L"Engine")
+NATIVE_CLASS(AReflectionReferInfo, L"Engine")
+NATIVE_CLASS(UHkLevelData, L"Engine")
+NATIVE_CLASS(AEInteractiveWaterInfo, L"Engine")
+NATIVE_CLASS(AEOceanWaterInfo, L"Engine")
+NATIVE_CLASS(AEVirtualWaterPlane, L"Engine")
+NATIVE_CLASS(AEVariable, L"Engine")
+NATIVE_CLASS(UCleanerShader, L"Engine")
+NATIVE_CLASS(UAnimNotify, L"Engine")
+NATIVE_CLASS(UAnimNotify_Sound, L"Engine")
+NATIVE_CLASS(UAnimNotify_Script, L"Engine")
+NATIVE_CLASS(UKeyboardManager, L"Engine")
+NATIVE_CLASS(UDecalTextureCollection, L"Engine")
+NATIVE_CLASS(AEGameplayColl, L"Engine")
+NATIVE_CLASS(UEPCGameOptions, L"Engine")
+NATIVE_CLASS(UEAdInfoObject, L"Engine")
+NATIVE_CLASS(UUbiAccountManager, L"Engine")
+NATIVE_CLASS(UnNetZ, L"Engine")
+NATIVE_CLASS(UD3DRenderDevice, L"D3DDrv")
+NATIVE_CLASS(UWindowsViewport, L"WinDrv")
+NATIVE_CLASS(UWindowsClient, L"WinDrv")
+NATIVE_CLASS(UWinJoystickMgr, L"WinDrv")
+NATIVE_CLASS(AECoopTeammateShoulders, L"Echelon")
+NATIVE_CLASS(AECoopInteractDispatch, L"Echelon")
+NATIVE_CLASS(AECoopInteractVolume, L"Echelon")
+NATIVE_CLASS(AECoopRplBtmFinish, L"Echelon")
+NATIVE_CLASS(AECoopRplBtmInit, L"Echelon")
+NATIVE_CLASS(AECoopHackRope, L"Echelon")
+NATIVE_CLASS(AECoopRevive, L"Echelon")
+NATIVE_CLASS(AECoopShareEquipment, L"Echelon")
+NATIVE_CLASS(UEEmotion, L"Echelon")
+NATIVE_CLASS(UECanvas, L"Echelon")
+NATIVE_CLASS(AEchelonGameInfo, L"Echelon")
+NATIVE_CLASS(AEchelonLevelInfo, L"Echelon")
+NATIVE_CLASS(AE3DMapSystem, L"Echelon")
+NATIVE_CLASS(AE3DCameraTarget, L"Echelon")
+NATIVE_CLASS(AE3DBeacon, L"Echelon")
+NATIVE_CLASS(AEAIController, L"Echelon")
+NATIVE_CLASS(AEAIPawn, L"Echelon")
+NATIVE_CLASS(AEDummyActor, L"Echelon")
+NATIVE_CLASS(AEPlayerController, L"Echelon")
+NATIVE_CLASS(AECoopPlayerController, L"Echelon")
+NATIVE_CLASS(UEGoalList, L"Echelon")
+NATIVE_CLASS(UEGoal, L"Echelon")
+NATIVE_CLASS(AEPawn, L"Echelon")
+NATIVE_CLASS(AETrapMover, L"Echelon")
+NATIVE_CLASS(AEBaseDoor, L"Echelon")
+NATIVE_CLASS(UESearchManager, L"Echelon")
+NATIVE_CLASS(AEZoneInfo, L"Echelon")
+NATIVE_CLASS(AEGameplayObject, L"Echelon")
+NATIVE_CLASS(AEAccessory, L"Echelon")
+NATIVE_CLASS(AELight, L"Echelon")
+NATIVE_CLASS(AEFlashLight, L"Echelon")
+NATIVE_CLASS(AEInventoryItem, L"Echelon")
+NATIVE_CLASS(AEWeapon, L"Echelon")
+NATIVE_CLASS(AEOneHandedWeapon, L"Echelon")
+NATIVE_CLASS(AETwoHandedWeapon, L"Echelon")
+NATIVE_CLASS(AEMainGun, L"Echelon")
+NATIVE_CLASS(AEMuzzleFlash, L"Echelon")
+NATIVE_CLASS(AEPattern, L"Echelon")
+NATIVE_CLASS(AEPlayerCam, L"Echelon")
+NATIVE_CLASS(AEVolume, L"Echelon")
+NATIVE_CLASS(AESoundVolume, L"Echelon")
+NATIVE_CLASS(UEInventory, L"Echelon")
+NATIVE_CLASS(UETextureManager, L"Echelon")
+NATIVE_CLASS(AEPlayerInfo, L"Echelon")
+NATIVE_CLASS(UETrainingData, L"Echelon")
+NATIVE_CLASS(AESecondaryAmmo, L"Echelon")
+NATIVE_CLASS(AEMusic, L"Echelon")
+NATIVE_CLASS(AEAIManager, L"Echelon")
+NATIVE_CLASS(AEAlarmPanelObject, L"Echelon")
+NATIVE_CLASS(AEOcclusionZone, L"Echelon")
+NATIVE_CLASS(AEMachinery, L"Echelon")
+NATIVE_CLASS(UEMissionManager, L"Echelon")
+NATIVE_CLASS(AEGoggle, L"Echelon")
+NATIVE_CLASS(AEGOListener, L"Echelon")
+NATIVE_CLASS(AEWallHit, L"Echelon")
+NATIVE_CLASS(AEWeaponAttachment, L"Echelon")
+NATIVE_CLASS(AEScopeAttachment, L"Echelon")
+NATIVE_CLASS(AEReflexSightAttach, L"Echelon")
+NATIVE_CLASS(AESniperAttach, L"Echelon")
+NATIVE_CLASS(AEForegripAttach, L"Echelon")
+NATIVE_CLASS(AEShotgunAttach, L"Echelon")
+NATIVE_CLASS(AELauncherAttach, L"Echelon")
+NATIVE_CLASS(AESurroundAmbience, L"Echelon")
+NATIVE_CLASS(UEGlobalMissionManager, L"Echelon")
+NATIVE_CLASS(UEBarkManager, L"Echelon")
+NATIVE_CLASS(AEChangedActorManager, L"Echelon")
+NATIVE_CLASS(AEDoorOpener, L"Echelon")
+NATIVE_CLASS(AESpeaker, L"Echelon")
+NATIVE_CLASS(AEAmbianceSplitter, L"Echelon")
+NATIVE_CLASS(AEObjectiveInteraction, L"Echelon")
+NATIVE_CLASS(AEPickupInteraction, L"Echelon")
+NATIVE_CLASS(AENpcZoneInteraction, L"Echelon")
+NATIVE_CLASS(AESpeechDispatcher, L"Echelon")
+NATIVE_CLASS(UEchelonCinInfo, L"Echelon")
+NATIVE_CLASS(UExplosionComponent, L"Echelon")
+NATIVE_CLASS(UActionComponent, L"Echelon")
+NATIVE_CLASS(UESRAManager, L"Echelon")
+NATIVE_CLASS(AESRA, L"Echelon")
+NATIVE_CLASS(AEDynamicLight, L"Echelon")
+NATIVE_CLASS(UETransitionController, L"Echelon")
+NATIVE_CLASS(AEHandGun, L"Echelon")
+NATIVE_CLASS(UEHollywoodManager, L"Echelon")
+NATIVE_CLASS(UEEEV, L"Echelon")
+NATIVE_CLASS(AEGameplayObjectLight, L"Echelon")
+NATIVE_CLASS(AEPowerBox, L"Echelon")
+NATIVE_CLASS(AEHelpNote, L"Echelon")
+NATIVE_CLASS(AEHackingGameplay, L"Echelon")
+NATIVE_CLASS(AELightning, L"Echelon")
+NATIVE_CLASS(AEVolumeTrigger, L"Echelon")
+NATIVE_CLASS(AELaserMicVolume, L"Echelon")
+NATIVE_CLASS(UERandomSoundEvent, L"Echelon")
+NATIVE_CLASS(AECoopSuccessVolume, L"Echelon")
+NATIVE_CLASS(AECoopBlockingVolume, L"Echelon")
+NATIVE_CLASS(AECoopAltCommSync, L"Echelon")
+NATIVE_CLASS(AECoopExitInteraction, L"Echelon")
+NATIVE_CLASS(AESBSlashInteraction, L"Echelon")
+NATIVE_CLASS(AEExitInteraction, L"Echelon")
+NATIVE_CLASS(ABasePattern, L"EchelonAI")
+NATIVE_CLASS(ABaseSoldier, L"EchelonAI")
+NATIVE_CLASS(ABaseCivilian, L"EchelonAI")
+NATIVE_CLASS(AESRAKickable, L"EchelonAI")
+NATIVE_CLASS(AESRAPickable, L"EchelonAI")
+NATIVE_CLASS(AESRAElectrostatic, L"EchelonAI")
+NATIVE_CLASS(ABaseUAV, L"EchelonAI")
+NATIVE_CLASS(AEComputerIntHckCoop, L"EchelonIngredient")
+NATIVE_CLASS(AEKeyPadInteractionHanged, L"EchelonIngredient")
+NATIVE_CLASS(AEKeyPadInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEPickLockSystem, L"EchelonIngredient")
+NATIVE_CLASS(AETelemetricLockInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AETelemetricDevice, L"EchelonIngredient")
+NATIVE_CLASS(AEDualLock, L"EchelonIngredient")
+NATIVE_CLASS(AEElevatorButton, L"EchelonIngredient")
+NATIVE_CLASS(AESensor, L"EchelonIngredient")
+NATIVE_CLASS(AEBaseCam, L"EchelonIngredient")
+NATIVE_CLASS(AECeilingCamera, L"EchelonIngredient")
+NATIVE_CLASS(AEBaseTurret, L"EchelonIngredient")
+NATIVE_CLASS(AETurret, L"EchelonIngredient")
+NATIVE_CLASS(AETurretConsole, L"EchelonIngredient")
+NATIVE_CLASS(AEMobileTurret, L"EchelonIngredient")
+NATIVE_CLASS(AETurretInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEUAVDrone, L"EchelonIngredient")
+NATIVE_CLASS(AEIRSensor, L"EchelonIngredient")
+NATIVE_CLASS(AEConveyor, L"EchelonIngredient")
+NATIVE_CLASS(AEGlass, L"EchelonIngredient")
+NATIVE_CLASS(AEElectroChromaticGlass, L"EchelonIngredient")
+NATIVE_CLASS(AEElectroChromaticTrigger, L"EchelonIngredient")
+NATIVE_CLASS(AESwitchObject, L"EchelonIngredient")
+NATIVE_CLASS(AEMotionSensor, L"EchelonIngredient")
+NATIVE_CLASS(AEAlarmLight, L"EchelonIngredient")
+NATIVE_CLASS(AEEmergencyLight, L"EchelonIngredient")
+NATIVE_CLASS(AESprinkler, L"EchelonIngredient")
+NATIVE_CLASS(AEGenerator, L"EchelonIngredient")
+NATIVE_CLASS(AEGeneratorInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEScalingActor, L"EchelonIngredient")
+NATIVE_CLASS(AEKeyPad, L"EchelonIngredient")
+NATIVE_CLASS(AEKeyButton, L"EchelonIngredient")
+NATIVE_CLASS(AERetinalScanner, L"EchelonIngredient")
+NATIVE_CLASS(AERetinalScannerInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEChargeInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEPlaceableCharge, L"EchelonIngredient")
+NATIVE_CLASS(AEFlare, L"EchelonIngredient")
+NATIVE_CLASS(AEWallMine, L"EchelonIngredient")
+NATIVE_CLASS(AESBPatchActor, L"EchelonIngredient")
+NATIVE_CLASS(AESBRopeActor, L"EchelonIngredient")
+NATIVE_CLASS(AESBChainActor, L"EchelonIngredient")
+NATIVE_CLASS(AESBStripDoorActor, L"EchelonIngredient")
+NATIVE_CLASS(UESBPatch, L"EchelonIngredient")
+NATIVE_CLASS(UESBRope, L"EchelonIngredient")
+NATIVE_CLASS(UESBChain, L"EchelonIngredient")
+NATIVE_CLASS(UESBStripDoor, L"EchelonIngredient")
+NATIVE_CLASS(UESBCustom, L"EchelonIngredient")
+NATIVE_CLASS(UESBRopeClimb, L"EchelonIngredient")
+NATIVE_CLASS(AESBRopeClimbActor, L"EchelonIngredient")
+NATIVE_CLASS(AESBCustomActor, L"EchelonIngredient")
+NATIVE_CLASS(AESwingingDoor, L"EchelonIngredient")
+NATIVE_CLASS(AESlidingDoor, L"EchelonIngredient")
+NATIVE_CLASS(AEPickLockInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEHackingInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEDoorInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEPopObjectInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEMissileInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEElevatorInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEElevatorPanel, L"EchelonIngredient")
+NATIVE_CLASS(AEKnob, L"EchelonIngredient")
+NATIVE_CLASS(AECar, L"EchelonIngredient")
+NATIVE_CLASS(AEAnimatedObject, L"EchelonIngredient")
+NATIVE_CLASS(AEIFVTank, L"EchelonIngredient")
+NATIVE_CLASS(AETracer, L"EchelonIngredient")
+NATIVE_CLASS(AECraneController, L"EchelonIngredient")
+NATIVE_CLASS(AECraneControllerStick, L"EchelonIngredient")
+NATIVE_CLASS(AECraneInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AECruiseMissile, L"EchelonIngredient")
+NATIVE_CLASS(AECruiseMissileHead, L"EchelonIngredient")
+NATIVE_CLASS(AECoopRetinalScannerInt, L"EchelonIngredient")
+NATIVE_CLASS(AEHelicopter, L"EchelonIngredient")
+NATIVE_CLASS(AESlidingDoorInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEShutterInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEStickyCamera, L"EchelonIngredient")
+NATIVE_CLASS(AEStickyShocker, L"EchelonIngredient")
+NATIVE_CLASS(AEPuddle, L"EchelonIngredient")
+NATIVE_CLASS(AEFireDoor, L"EchelonIngredient")
+NATIVE_CLASS(AEFireVolume, L"EchelonIngredient")
+NATIVE_CLASS(AERingAirfoilRound, L"EchelonIngredient")
+NATIVE_CLASS(AEMedKit, L"EchelonIngredient")
+NATIVE_CLASS(AEMedKitInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AETrapInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEComputerSystem, L"EchelonIngredient")
+NATIVE_CLASS(AEComputerKbrd, L"EchelonIngredient")
+NATIVE_CLASS(AEComputerInteraction, L"EchelonIngredient")
+NATIVE_CLASS(UComputerAccessComponent, L"EchelonIngredient")
+NATIVE_CLASS(UComputerEmail, L"EchelonIngredient")
+NATIVE_CLASS(UComputerImage, L"EchelonIngredient")
+NATIVE_CLASS(UComputerMusic, L"EchelonIngredient")
+NATIVE_CLASS(UComputerObjectControl, L"EchelonIngredient")
+NATIVE_CLASS(UComputerUpload, L"EchelonIngredient")
+NATIVE_CLASS(UComputerFile, L"EchelonIngredient")
+NATIVE_CLASS(UComputerTrigger, L"EchelonIngredient")
+NATIVE_CLASS(AEMope, L"EchelonIngredient")
+NATIVE_CLASS(AEFurniture, L"Echelon")
+NATIVE_CLASS(AEBed, L"EchelonIngredient")
+NATIVE_CLASS(AEChair, L"EchelonIngredient")
+NATIVE_CLASS(AEProjectorScreen, L"EchelonIngredient")
+NATIVE_CLASS(AEGameplayObjectDisplay, L"EchelonIngredient")
+NATIVE_CLASS(AEGameplayObjectPickup, L"EchelonIngredient")
+NATIVE_CLASS(AEDetonator, L"EchelonIngredient")
+NATIVE_CLASS(AEDetonatorInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AECryoBloodVial, L"EchelonIngredient")
+NATIVE_CLASS(AECryoTank, L"EchelonIngredient")
+NATIVE_CLASS(AECryoTankSide, L"EchelonIngredient")
+NATIVE_CLASS(AECryoTankInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AECommInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEHandCuffs, L"EchelonIngredient")
+NATIVE_CLASS(AEHandCuffsInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEShoulderChargeInteraction, L"EchelonIngredient")
+NATIVE_CLASS(AEvent, L"EchelonIngredient")
+NATIVE_CLASS(AEFlashGrenade, L"EchelonIngredient")
+NATIVE_CLASS(AEFragGrenade, L"EchelonIngredient")
+NATIVE_CLASS(AEGazGrenade, L"EchelonIngredient")
+NATIVE_CLASS(AESmokeGrenade, L"EchelonIngredient")
+NATIVE_CLASS(AEVentInteraction, L"EchelonIngredient")
+NATIVE_CLASS(USCMagmaInteractionPREGame, L"EchelonMenus")
+NATIVE_CLASS(USCMagmaInteractionSPGame, L"EchelonMenus")
+NATIVE_CLASS(USCMagmaInteractionMPGame, L"EchelonMenus")
+NATIVE_CLASS(UDareAudioSubsystem, L"DareAudio")
+
+// The classes of the engine. The name of this list and of the others is invented.
+#define REGISTER_ENGINE_CLASSES \
+    AAIController::StaticClass(); \
+    AActor::StaticClass(); \
+    AAntiPortalActor::StaticClass(); \
+    ABrush::StaticClass(); \
+    ACollisionMeshActor::StaticClass(); \
+    AController::StaticClass(); \
+    ADefaultPhysicsVolume::StaticClass(); \
+    AECoopInteractObject::StaticClass(); \
+    AEHkBallAndSocketConstraint::StaticClass(); \
+    AEHkConstraint::StaticClass(); \
+    AEHkHingeConstraint::StaticClass(); \
+    AEHkMotor::StaticClass(); \
+    AEHkPrismaticConstraint::StaticClass(); \
+    AEHkStiffSpringConstraint::StaticClass(); \
+    AEHkSystem::StaticClass(); \
+    AEInfoPoint::StaticClass(); \
+    AEInteractObject::StaticClass(); \
+    AEOceanInfo::StaticClass(); \
+    AERainVolume::StaticClass(); \
+    AERopeActor::StaticClass(); \
+    AESoftBodyActor::StaticClass(); \
+    AEmitter::StaticClass(); \
+    AGameInfo::StaticClass(); \
+    ACamera::StaticClass(); \
+    AHUD::StaticClass(); \
+    AInfo::StaticClass(); \
+    AKeypoint::StaticClass(); \
+    ALevelInfo::StaticClass(); \
+    ALight::StaticClass(); \
+    AMover::StaticClass(); \
+    ANavMeshActor::StaticClass(); \
+    ANavigationPoint::StaticClass(); \
+    ANote::StaticClass(); \
+    APathNode::StaticClass(); \
+    APawn::StaticClass(); \
+    APhysicsVolume::StaticClass(); \
+    APlayerController::StaticClass(); \
+    APlayerStart::StaticClass(); \
+    AProjector::StaticClass(); \
+    ASkyZoneInfo::StaticClass(); \
+    AStaticMeshActor::StaticClass(); \
+    ATerrainInfo::StaticClass(); \
+    ATrigger::StaticClass(); \
+    ATriggers::StaticClass(); \
+    AVolume::StaticClass(); \
+    ASpecialVolume::StaticClass(); \
+    AWindEmitter::StaticClass(); \
+    AZoneInfo::StaticClass(); \
+    UAnimInfo::StaticClass(); \
+    UAnimation::StaticClass(); \
+    UAudioSubsystem::StaticClass(); \
+    UBeamEmitter::StaticClass(); \
+    UBitmapMaterial::StaticClass(); \
+    UCanvas::StaticClass(); \
+    UCheatManager::StaticClass(); \
+    UClient::StaticClass(); \
+    UColorModifier::StaticClass(); \
+    UCombiner::StaticClass(); \
+    UConsole::StaticClass(); \
+    UConstantColor::StaticClass(); \
+    UConstantMaterial::StaticClass(); \
+    UConvexVolume::StaticClass(); \
+    UCubemap::StaticClass(); \
+    UECinInfo::StaticClass(); \
+    UEWaterPrimitive::StaticClass(); \
+    UEVirtualWaterPrimitive::StaticClass(); \
+    UEWaterPatch::StaticClass(); \
+    UEWaterWaveSource::StaticClass(); \
+    UEGlow::StaticClass(); \
+    UEHkObject::StaticClass(); \
+    UEHkRigidBody::StaticClass(); \
+    UEHkSkeletalSystem::StaticClass(); \
+    UEInteractionManager::StaticClass(); \
+    UEListNode::StaticClass(); \
+    UENavMesh::StaticClass(); \
+    UEOceanPrimitive::StaticClass(); \
+    UEPatrolInfo::StaticClass(); \
+    UEPixelShader::StaticClass(); \
+    UERainMaterial::StaticClass(); \
+    UERainPrimitive::StaticClass(); \
+    UERope::StaticClass(); \
+    UERumble::StaticClass(); \
+    UESList::StaticClass(); \
+    UESoftBody::StaticClass(); \
+    UEchelonEnums::StaticClass(); \
+    UEngine::StaticClass(); \
+    UFadeColor::StaticClass(); \
+    UFinalBlend::StaticClass(); \
+    UFont::StaticClass(); \
+    UGameEngine::StaticClass(); \
+    UGlobalInteractionManager::StaticClass(); \
+    UGlobalTempObjects::StaticClass(); \
+    UIndexBuffer::StaticClass(); \
+    UInputClassView::StaticClass(); \
+    UInteraction::StaticClass(); \
+    UInteractionMaster::StaticClass(); \
+    UInteractions::StaticClass(); \
+    ULevel::StaticClass(); \
+    ULevelBase::StaticClass(); \
+    ULevelSummary::StaticClass(); \
+    ULodMesh::StaticClass(); \
+    ULodMeshInstance::StaticClass(); \
+    UMaterial::StaticClass(); \
+    UMesh::StaticClass(); \
+    UMeshAnimation::StaticClass(); \
+    UMeshEmitter::StaticClass(); \
+    UMeshInstance::StaticClass(); \
+    UModel::StaticClass(); \
+    UModifier::StaticClass(); \
+    UOceanPatchSet::StaticClass(); \
+    UPalette::StaticClass(); \
+    UParticleEmitter::StaticClass(); \
+    UParticleMaterial::StaticClass(); \
+    UPixelShaderMaterial::StaticClass(); \
+    UPlayer::StaticClass(); \
+    UPlayerInput::StaticClass(); \
+    UPolys::StaticClass(); \
+    UPrimitive::StaticClass(); \
+    UProjectorPrimitive::StaticClass(); \
+    UProjectorRenderInfo::StaticClass(); \
+    UProxyBitmapMaterial::StaticClass(); \
+    URainDropMaterial::StaticClass(); \
+    UProceduralTexture::StaticClass(); \
+    UProceduralShader::StaticClass(); \
+    URainDropShader::StaticClass(); \
+    UReachSpec::StaticClass(); \
+    URenderDevice::StaticClass(); \
+    URenderResource::StaticClass(); \
+    URenderedMaterial::StaticClass(); \
+    USCMagmaInteraction::StaticClass(); \
+    UServerCommandlet::StaticClass(); \
+    UShader::StaticClass(); \
+    USkeletalMesh::StaticClass(); \
+    USkeletalMeshInstance::StaticClass(); \
+    USound::StaticClass(); \
+    USparkEmitter::StaticClass(); \
+    USpriteEmitter::StaticClass(); \
+    UStaticMesh::StaticClass(); \
+    UStaticMeshInstance::StaticClass(); \
+    UTexCoordMaterial::StaticClass(); \
+    UTexEnvMap::StaticClass(); \
+    UTexMatrix::StaticClass(); \
+    UTexModifier::StaticClass(); \
+    UTexOscillator::StaticClass(); \
+    UTexPanner::StaticClass(); \
+    UTexRotator::StaticClass(); \
+    UTexScaler::StaticClass(); \
+    UTexTransform::StaticClass(); \
+    UTexTransformBasic::StaticClass(); \
+    UTexTransformOscillator::StaticClass(); \
+    UTexture::StaticClass(); \
+    UTextureFactory::StaticClass(); \
+    UVertexBuffer::StaticClass(); \
+    UVertexStreamBase::StaticClass(); \
+    UVertexStreamCOLOR::StaticClass(); \
+    UVertexStreamPosNormTex::StaticClass(); \
+    UVertexStreamUV::StaticClass(); \
+    UVertexStreamVECTOR::StaticClass(); \
+    UViewport::StaticClass(); \
+    UVolumeTexture::StaticClass(); \
+    UWeather::StaticClass(); \
+    UWindMaker::StaticClass(); \
+    USCX_basic_material::StaticClass(); \
+    USCX_canvas_material::StaticClass(); \
+    USCX_combine_material::StaticClass(); \
+    USCX_depth_material::StaticClass(); \
+    USCX_eev_material::StaticClass(); \
+    USCX_glass_material::StaticClass(); \
+    USCX_glow_material::StaticClass(); \
+    USCX_gui_material::StaticClass(); \
+    USCX_particle_material::StaticClass(); \
+    USCX_rain_material::StaticClass(); \
+    USCX_reflection_material::StaticClass(); \
+    USCX_skin_material::StaticClass(); \
+    USCX_state_material::StaticClass(); \
+    USCX_thermalvision_material::StaticClass(); \
+    USCX_unlit_material::StaticClass(); \
+    USCX_volumetric_material::StaticClass(); \
+    USCX_water_material::StaticClass(); \
+    USCX_ALL_unlit_material::StaticClass(); \
+    USCX_BSP_basic_material::StaticClass(); \
+    USCX_CHR_basic_material::StaticClass(); \
+    USCX_STM_basic_material::StaticClass(); \
+    UTerrainSector::StaticClass(); \
+    UTerrainPrimitive::StaticClass(); \
+    URotationComponent::StaticClass(); \
+    ACubemapSampleInfo::StaticClass(); \
+    AEAIZone::StaticClass(); \
+    AEAIVolume::StaticClass(); \
+    UStreamer::StaticClass(); \
+    AReflectionReferInfo::StaticClass(); \
+    UHkLevelData::StaticClass(); \
+    AEInteractiveWaterInfo::StaticClass(); \
+    AEOceanWaterInfo::StaticClass(); \
+    AEVirtualWaterPlane::StaticClass(); \
+    AEVariable::StaticClass(); \
+    UCleanerShader::StaticClass(); \
+    UAnimNotify::StaticClass(); \
+    UAnimNotify_Sound::StaticClass(); \
+    UAnimNotify_Script::StaticClass(); \
+    UKeyboardManager::StaticClass(); \
+    UDecalTextureCollection::StaticClass(); \
+    AEGameplayColl::StaticClass(); \
+    UEPCGameOptions::StaticClass(); \
+    UEAdInfoObject::StaticClass(); \
+    UUbiAccountManager::StaticClass(); \
+    UnNetZ::StaticClass();
+
+// The render device.
+#define REGISTER_D3DDRV_CLASSES \
+    UD3DRenderDevice::StaticClass();
+
+// The windows and the input devices.
+#define REGISTER_WINDRV_CLASSES \
+    UWindowsViewport::StaticClass(); \
+    UWindowsClient::StaticClass(); \
+    UWinJoystickMgr::StaticClass();
+
+// The game.
+#define REGISTER_ECHELON_CLASSES \
+    AECoopTeammateShoulders::StaticClass(); \
+    AECoopInteractDispatch::StaticClass(); \
+    AECoopInteractVolume::StaticClass(); \
+    AECoopRplBtmFinish::StaticClass(); \
+    AECoopRplBtmInit::StaticClass(); \
+    AECoopHackRope::StaticClass(); \
+    AECoopRevive::StaticClass(); \
+    AECoopShareEquipment::StaticClass(); \
+    UEEmotion::StaticClass(); \
+    UECanvas::StaticClass(); \
+    AEchelonGameInfo::StaticClass(); \
+    AEchelonLevelInfo::StaticClass(); \
+    AE3DMapSystem::StaticClass(); \
+    AE3DCameraTarget::StaticClass(); \
+    AE3DBeacon::StaticClass(); \
+    AEAIController::StaticClass(); \
+    AEAIPawn::StaticClass(); \
+    AEDummyActor::StaticClass(); \
+    AEPlayerController::StaticClass(); \
+    AECoopPlayerController::StaticClass(); \
+    UEGoalList::StaticClass(); \
+    UEGoal::StaticClass(); \
+    AEPawn::StaticClass(); \
+    AETrapMover::StaticClass(); \
+    UESList::StaticClass(); \
+    UEListNode::StaticClass(); \
+    AEBaseDoor::StaticClass(); \
+    UESearchManager::StaticClass(); \
+    AEZoneInfo::StaticClass(); \
+    AEGameplayObject::StaticClass(); \
+    AEAccessory::StaticClass(); \
+    AELight::StaticClass(); \
+    AEFlashLight::StaticClass(); \
+    AEInventoryItem::StaticClass(); \
+    AEWeapon::StaticClass(); \
+    AEOneHandedWeapon::StaticClass(); \
+    AETwoHandedWeapon::StaticClass(); \
+    AEMainGun::StaticClass(); \
+    AEMuzzleFlash::StaticClass(); \
+    AEPattern::StaticClass(); \
+    AEPlayerCam::StaticClass(); \
+    AEVolume::StaticClass(); \
+    AESoundVolume::StaticClass(); \
+    UEInventory::StaticClass(); \
+    UETextureManager::StaticClass(); \
+    AEPlayerInfo::StaticClass(); \
+    UETrainingData::StaticClass(); \
+    AESecondaryAmmo::StaticClass(); \
+    AEMusic::StaticClass(); \
+    AEAIManager::StaticClass(); \
+    AEAlarmPanelObject::StaticClass(); \
+    AEOcclusionZone::StaticClass(); \
+    AEMachinery::StaticClass(); \
+    UEMissionManager::StaticClass(); \
+    AEGoggle::StaticClass(); \
+    AEGOListener::StaticClass(); \
+    AEWallHit::StaticClass(); \
+    AEWeaponAttachment::StaticClass(); \
+    AEScopeAttachment::StaticClass(); \
+    AEReflexSightAttach::StaticClass(); \
+    AESniperAttach::StaticClass(); \
+    AEForegripAttach::StaticClass(); \
+    AEShotgunAttach::StaticClass(); \
+    AELauncherAttach::StaticClass(); \
+    AESurroundAmbience::StaticClass(); \
+    UEGlobalMissionManager::StaticClass(); \
+    UEBarkManager::StaticClass(); \
+    AEChangedActorManager::StaticClass(); \
+    AEDoorOpener::StaticClass(); \
+    AESpeaker::StaticClass(); \
+    AEAmbianceSplitter::StaticClass(); \
+    AEObjectiveInteraction::StaticClass(); \
+    AEPickupInteraction::StaticClass(); \
+    AENpcZoneInteraction::StaticClass(); \
+    AESpeechDispatcher::StaticClass(); \
+    UEchelonCinInfo::StaticClass(); \
+    UExplosionComponent::StaticClass(); \
+    UActionComponent::StaticClass(); \
+    UESRAManager::StaticClass(); \
+    AESRA::StaticClass(); \
+    AEDynamicLight::StaticClass(); \
+    UETransitionController::StaticClass(); \
+    AEHandGun::StaticClass(); \
+    UEHollywoodManager::StaticClass(); \
+    UEEEV::StaticClass(); \
+    AEGameplayObjectLight::StaticClass(); \
+    AEPowerBox::StaticClass(); \
+    AEHelpNote::StaticClass(); \
+    AEHackingGameplay::StaticClass(); \
+    AELightning::StaticClass(); \
+    AEVolumeTrigger::StaticClass(); \
+    AELaserMicVolume::StaticClass(); \
+    UERandomSoundEvent::StaticClass(); \
+    AECoopSuccessVolume::StaticClass(); \
+    AECoopBlockingVolume::StaticClass(); \
+    AECoopAltCommSync::StaticClass(); \
+    AECoopExitInteraction::StaticClass(); \
+    AESBSlashInteraction::StaticClass(); \
+    AEExitInteraction::StaticClass();
+
+// The characters.
+#define REGISTER_ECHELON_AI_CLASSES \
+    ABasePattern::StaticClass(); \
+    ABaseSoldier::StaticClass(); \
+    ABaseCivilian::StaticClass(); \
+    AESRAKickable::StaticClass(); \
+    AESRAPickable::StaticClass(); \
+    AESRAElectrostatic::StaticClass(); \
+    ABaseUAV::StaticClass();
+
+// The objects of the maps.
+#define REGISTER_ECHELON_INGREDIENT_CLASSES \
+    AEComputerIntHckCoop::StaticClass(); \
+    AEKeyPadInteractionHanged::StaticClass(); \
+    AEKeyPadInteraction::StaticClass(); \
+    AEPickLockSystem::StaticClass(); \
+    AETelemetricLockInteraction::StaticClass(); \
+    AETelemetricDevice::StaticClass(); \
+    AEDualLock::StaticClass(); \
+    AEElevatorButton::StaticClass(); \
+    AESensor::StaticClass(); \
+    AEBaseCam::StaticClass(); \
+    AECeilingCamera::StaticClass(); \
+    AEBaseTurret::StaticClass(); \
+    AETurret::StaticClass(); \
+    AETurretConsole::StaticClass(); \
+    AEMobileTurret::StaticClass(); \
+    AETurretInteraction::StaticClass(); \
+    AEUAVDrone::StaticClass(); \
+    AEIRSensor::StaticClass(); \
+    AEConveyor::StaticClass(); \
+    AEGlass::StaticClass(); \
+    AEElectroChromaticGlass::StaticClass(); \
+    AEElectroChromaticTrigger::StaticClass(); \
+    AESwitchObject::StaticClass(); \
+    AEMotionSensor::StaticClass(); \
+    AEAlarmLight::StaticClass(); \
+    AEEmergencyLight::StaticClass(); \
+    AESprinkler::StaticClass(); \
+    AEGenerator::StaticClass(); \
+    AEGeneratorInteraction::StaticClass(); \
+    AEScalingActor::StaticClass(); \
+    AEKeyPad::StaticClass(); \
+    AEKeyButton::StaticClass(); \
+    AERetinalScanner::StaticClass(); \
+    AERetinalScannerInteraction::StaticClass(); \
+    AEChargeInteraction::StaticClass(); \
+    AEPlaceableCharge::StaticClass(); \
+    AEFlare::StaticClass(); \
+    AEWallMine::StaticClass(); \
+    AESBPatchActor::StaticClass(); \
+    AESBRopeActor::StaticClass(); \
+    AESBChainActor::StaticClass(); \
+    AESBStripDoorActor::StaticClass(); \
+    UESBPatch::StaticClass(); \
+    UESBRope::StaticClass(); \
+    UESBChain::StaticClass(); \
+    UESBStripDoor::StaticClass(); \
+    UESBCustom::StaticClass(); \
+    UESBRopeClimb::StaticClass(); \
+    AESBRopeClimbActor::StaticClass(); \
+    AESBCustomActor::StaticClass(); \
+    AESwingingDoor::StaticClass(); \
+    AESlidingDoor::StaticClass(); \
+    AEPickLockInteraction::StaticClass(); \
+    AEHackingInteraction::StaticClass(); \
+    AEDoorInteraction::StaticClass(); \
+    AEPopObjectInteraction::StaticClass(); \
+    AEMissileInteraction::StaticClass(); \
+    AEElevatorInteraction::StaticClass(); \
+    AEElevatorPanel::StaticClass(); \
+    AEKnob::StaticClass(); \
+    AECar::StaticClass(); \
+    AEAnimatedObject::StaticClass(); \
+    AEIFVTank::StaticClass(); \
+    AETracer::StaticClass(); \
+    AECraneController::StaticClass(); \
+    AECraneControllerStick::StaticClass(); \
+    AECraneInteraction::StaticClass(); \
+    AECruiseMissile::StaticClass(); \
+    AECruiseMissileHead::StaticClass(); \
+    AECoopRetinalScannerInt::StaticClass(); \
+    AEHelicopter::StaticClass(); \
+    AESlidingDoorInteraction::StaticClass(); \
+    AEShutterInteraction::StaticClass(); \
+    AEStickyCamera::StaticClass(); \
+    AEStickyShocker::StaticClass(); \
+    AEPuddle::StaticClass(); \
+    AEFireDoor::StaticClass(); \
+    AEFireVolume::StaticClass(); \
+    AERingAirfoilRound::StaticClass(); \
+    AEMedKit::StaticClass(); \
+    AEMedKitInteraction::StaticClass(); \
+    AETrapInteraction::StaticClass(); \
+    AEComputerSystem::StaticClass(); \
+    AEComputerKbrd::StaticClass(); \
+    AEComputerInteraction::StaticClass(); \
+    UComputerAccessComponent::StaticClass(); \
+    UComputerEmail::StaticClass(); \
+    UComputerImage::StaticClass(); \
+    UComputerMusic::StaticClass(); \
+    UComputerObjectControl::StaticClass(); \
+    UComputerUpload::StaticClass(); \
+    UComputerFile::StaticClass(); \
+    UComputerTrigger::StaticClass(); \
+    AEMope::StaticClass(); \
+    AEFurniture::StaticClass(); \
+    AEBed::StaticClass(); \
+    AEChair::StaticClass(); \
+    AEProjectorScreen::StaticClass(); \
+    AEGameplayObjectDisplay::StaticClass(); \
+    AEGameplayObjectPickup::StaticClass(); \
+    AEDetonator::StaticClass(); \
+    AEDetonatorInteraction::StaticClass(); \
+    AECryoBloodVial::StaticClass(); \
+    AECryoTank::StaticClass(); \
+    AECryoTankSide::StaticClass(); \
+    AECryoTankInteraction::StaticClass(); \
+    AECommInteraction::StaticClass(); \
+    AEHandCuffs::StaticClass(); \
+    AEHandCuffsInteraction::StaticClass(); \
+    AEShoulderChargeInteraction::StaticClass(); \
+    AEvent::StaticClass(); \
+    AEFlashGrenade::StaticClass(); \
+    AEFragGrenade::StaticClass(); \
+    AEGazGrenade::StaticClass(); \
+    AESmokeGrenade::StaticClass(); \
+    AEVentInteraction::StaticClass();
+
+// The menus.
+#define REGISTER_ECHELON_MENUS_CLASSES \
+    USCMagmaInteractionPREGame::StaticClass(); \
+    USCMagmaInteractionSPGame::StaticClass(); \
+    USCMagmaInteractionMPGame::StaticClass();
+
+// The sound.
+#define REGISTER_DARE_AUDIO_CLASSES \
+    UDareAudioSubsystem::StaticClass();
+
+#endif // CAMPAIGN_LAUNCH_NATIVE_CLASSES_H

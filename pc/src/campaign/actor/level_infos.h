@@ -170,6 +170,8 @@ public:
     }
 
     DECLARE_LAZY_CLASS_IN(AZoneInfo, L"Engine")
+
+    void SetDynamicPermeating();        // 0x8fcf0: sets the zone's bit in the set at ULevel+0x3ab0; the name is invented
 };
 
 enum ELevelAction {
@@ -265,6 +267,13 @@ struct FPatternInfo {
     UClass *P_Class;  // class<Engine.Actor>
     DWORD bNoStop : 1;
     AActor *ScriptedPattern;
+};
+
+// Engine.SkyZoneInfo: 0x3b4 bytes
+class ASkyZoneInfo : public AZoneInfo {
+public:
+
+    DECLARE_LAZY_CLASS_IN(ASkyZoneInfo, L"Engine")
 };
 
 // Engine.LevelInfo: 0x880 bytes
@@ -500,6 +509,9 @@ public:
     void execGetAddressURL(FFrame &Stack, void *const Result);
 
     void DeleteAIObj(UObject *Ref);  // 0x1a8370
+    // Whether the streamer of the level loads textures and static meshes in parts. The names are invented.
+    UBOOL StreamsTextures();  // 0x1a7d00
+    UBOOL StreamsMeshes();  // 0x1a7d20
 
     // Events that the scripts define.
     void eventPostBeginPlay()

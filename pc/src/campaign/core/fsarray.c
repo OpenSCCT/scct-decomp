@@ -3,7 +3,7 @@
 #include "fsarray.h"
 #include "../../campaign_globals.h"
 
-void __fastcall resize_fsarray(struct FSArray *array, struct ArraySize stride)
+void __fastcall resize_fsarray(struct RawFSArray *array, struct ArraySize stride)
 {
     struct ArrayTag tag;
     tag.text = fsarray_tag;
@@ -11,7 +11,7 @@ void __fastcall resize_fsarray(struct FSArray *array, struct ArraySize stride)
         resize_heap, array->buffer.bytes, array->buffer, array->count * stride.value, tag);
 }
 
-void __fastcall remove_fsarray_range(struct FSArray *array, struct ArraySize index,
+void __fastcall remove_fsarray_range(struct RawFSArray *array, struct ArraySize index,
                                      struct ArraySize amount, struct ArraySize stride)
 {
     struct ArrayTag tag;

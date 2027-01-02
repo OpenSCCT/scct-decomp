@@ -19,6 +19,8 @@
 // VIEW: part of AEPawn, to be joined with ../pawn/echelon_pawn.h. The names are invented.
 class AEPawnExtentView : public AEPawn {
 public:
+    // The size of the standing pawn as a box
+    FVector GetStandExtent() const { return FVector(StandRadius, StandRadius, StandHeight); }
     // The size of the crouching pawn as a box (0x2bd580)
     FVector GetCrouchExtent() const { return FVector(CrouchRadius, CrouchRadius, CrouchHeight); }
 };
@@ -62,6 +64,10 @@ public:
     void ResetAllRumble();                                  // 0x2c3010
     UBOOL PauseGame(UBOOL bPause);                          // 0x2c3170
     UBOOL ShouldRenderPawn(AActor *Viewer);                    // 0x2c1f40, slot 167
+    // Looks for the two walls of a split jump beside Offset (0x2bf670).
+    UBOOL FindSplitWalls(FRotator &orientationEnd, FVector &locationEnd, const FVector &Offset);
+    UBOOL CanSplitJump();                                   // 0x2ca8e0
+    UBOOL CanSkipObstacle();                                // 0x2c0880
 };
 
 #endif // CAMPAIGN_GAME_PLAYER_PLAYER_CONTROLLER_VIEW_H

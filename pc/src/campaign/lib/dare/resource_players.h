@@ -6,6 +6,7 @@
 #include "random_player.h"
 #include "sequence_player.h"
 #include "switch_player.h"
+#include "synth_player.h"
 #include "theme.h"
 
 extern "C" {
@@ -57,7 +58,7 @@ int LoadMultiLayer(const MultiLayerResourceDisk *disk, MultiLayerResource *resou
 int GetSampleState(tdstBlockResourceMem *resource);
 void AddSampleErrors(tdstBlockResourceMem *resource, long *errors);
 void *PlaySample(tdstBlockResourceMem *resource, const VoiceParam *param, void *owner, long priority);
-void SetSamplePitch(void *player, long pitch);
+void SetSampleTime(void *player, long time);
 int SetSampleVolume(tdstBlockResourceMem *resource, long volume);
 int IsSampleStreamed(const tdstTypeSampleMem *sample);
 unsigned long GetDiskSampleSize(const int *sample);
@@ -82,18 +83,6 @@ void *PlaySilence(tdstBlockResourceMem *resource, const VoiceParam *param, void 
 long GetSilenceLength(tdstBlockResourceMem *resource);
 int LoadSilence(const tdstBlockResourceDisk *disk, tdstBlockResourceMem *resource, void *file);
 
-// The interface to the synthesizer. It has no members of its own here.
-class Synth {
-public:
-    int Load(const tdstBlockResourceDisk *disk, tdstBlockResourceMem *resource, unsigned char *data);
-    int GetState(tdstBlockResourceMem *resource);
-    void AddErrors(tdstBlockResourceMem *resource, long *errors);
-    long GetLength(tdstBlockResourceMem *resource);
-    void StopSounds(tdstBlockResourceMem *resource);
-};
-
-Synth *GetSynth();
-
 // The players of the renderer that join one part of a theme to the next.
 void *PlayTransitionTracks(ThemeResource *theme, tdstBlockResourceMem *first, tdstBlockResourceMem *following,
                            const VoiceParam *param, void *owner, long priority, ThemeVoice *user);
@@ -104,7 +93,7 @@ int SetNextTransitionTracks(void *player, tdstBlockResourceMem *resource);
 void PauseTransitionTracks(void *player);
 void ResumeTransitionTracks(void *player);
 
-int StartRenderer(void *settings);
+int StartRenderer(const SoundSettings *settings);
 void StopRenderer();
 void InitMultiTracks();
 void EndMultiTracks();

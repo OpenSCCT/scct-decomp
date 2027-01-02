@@ -2,8 +2,6 @@
 
 #include "sample_loader.h"
 
-extern const VoicePoolCallbacks GVoicePoolCallbacks;
-
 // SampleLoader::SampleLoader
 SampleLoader::SampleLoader(IDirectSound8 *new_device, SampleDesc *new_desc, Sample *new_sample, unsigned char *new_data,
                            unsigned char *new_stream)
@@ -65,11 +63,11 @@ void SampleLoader::Init()
         sample->attack_samples = sample->attack_size >> shift;
         sample->sample_count = sample->size >> shift;
     } else {
-        sample->attack_samples = desc->loop_samples;
+        sample->attack_samples = desc->attack_samples;
         if (sample->looped) {
-            sample->sample_count = desc->loop_sample_count + desc->loop_samples;
+            sample->sample_count = desc->loop_sample_count + desc->attack_samples;
         } else {
-            sample->sample_count = desc->loop_samples;
+            sample->sample_count = desc->attack_samples;
         }
     }
     sample->streamed = desc->streamed;
@@ -113,14 +111,14 @@ void SampleLoader::Init()
 void SampleLoader::LoadBuffers()
 {
     switch (buffer_loader->GetResult()) {
-    case SampleBufferLoader::RESULT_NONE:
-    case SampleBufferLoader::RESULT_FAILED:
+    case CachedBuffersLoader::RESULT_NONE:
+    case CachedBuffersLoader::RESULT_FAILED:
         state = STATE_FAILED;
         break;
-    case SampleBufferLoader::RESULT_PENDING:
+    case CachedBuffersLoader::RESULT_PENDING:
         break;
-    case SampleBufferLoader::RESULT_DONE:
-        sample->buffers[loaded_buffers] = buffer_loader->TakeBuffers();
+    case CachedBuffersLoader::RESULT_DONE:
+        sample->buffers[loaded_buffers] = buffer_loader->GetBuffers();
         if (buffer_loader) {
             delete buffer_loader;
         }

@@ -1,10 +1,10 @@
 #include "../core/fsarray.h"
 
-extern void __fastcall call_resize_fsarray(struct FSArray *array, float stride_word);
+extern void __fastcall call_resize_fsarray(struct RawFSArray *array, float stride_word);
 struct WordRef { const unsigned int *word; };
 
 #define APPEND_WORD(Entry) \
-    int __fastcall Entry(struct FSArray *array, struct WordRef item) \
+    int __fastcall Entry(struct RawFSArray *array, struct WordRef item) \
     { \
         static const union Stride stride = { sizeof(unsigned int) }; \
         int index = array->count++; \

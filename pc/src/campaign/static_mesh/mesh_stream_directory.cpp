@@ -1,18 +1,5 @@
 // mesh_stream_directory.cpp -- the directory of a file with the vertices of static meshes
 #include "mesh_stream_views.h"
-#include "mesh_stream_maps.h"
-
-// VIEW: the directory, to be joined with USMStreamer in engine/resource_streamers.h
-class USMStreamer {
-public:
-    INT AddMesh(UStaticMesh *Mesh);
-    INT AddMeshes(TArray<UStaticMesh *> &List);
-
-    BYTE                             unk_0[0x38];
-    TMap<FName, UStaticMesh *>       Meshes;            // 0x38
-    TArray<FName>                    unk_4c;
-    TArray<TArray<UStaticMesh *> >   ZoneMeshes;        // 0x58
-};
 
 // USMStreamer::AddMesh: notes the mesh under its name. The name of the function is invented.
 INT USMStreamer::AddMesh(UStaticMesh *Mesh)
@@ -29,6 +16,35 @@ INT USMStreamer::AddMeshes(TArray<UStaticMesh *> &List)
         Meshes.Set(Mesh->GetFName(), Mesh);
     }
     return 1;
+}
+
+// USMStreamer::CollectZoneMeshes: makes the lists of the meshes of all zones from the names. The name of the function is
+// invented.
+void USMStreamer::CollectZoneMeshes()
+{
+    ZoneMeshes.Empty();
+    for (INT i = 0; i < ZoneNames.Num(); i++) {
+        TArray<FName> &Names = ZoneNames(i);
+        TArray<UStaticMesh *> List;
+        for (INT j = 0; j < Names.Num(); j++) {
+            FName Name = Names(j);
+            UStaticMesh *Mesh = Meshes.FindRef(Name);
+            if (Mesh && Mesh != (UStaticMesh *)0xdeadf00f)
+                List.AddItem(Mesh);
+        }
+        INT Index = ZoneMeshes.AddZeroed();
+        ZoneMeshes(Index) = List;
+    }
+}
+
+// USMStreamer::operator=: a copy of the whole directory
+USMStreamer &USMStreamer::operator=(const USMStreamer &Other)
+{
+    FStreamDirectory::operator=(Other);
+    Meshes = Other.Meshes;
+    ZoneNames = Other.ZoneNames;
+    ZoneMeshes = Other.ZoneMeshes;
+    return *this;
 }
 
 typedef TArray<UStaticMesh *> MeshList;

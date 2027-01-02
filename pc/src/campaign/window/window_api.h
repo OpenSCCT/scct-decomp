@@ -31,7 +31,7 @@ typedef DWORD (__stdcall *THREADPROC)(LPVOID);
 struct tagPOINT {
     LONG x, y;
 };
-typedef tagPOINT POINT;
+typedef struct tagPOINT POINT;
 
 struct tagSIZE {
     LONG cx, cy;
@@ -129,6 +129,57 @@ struct tagWNDCLASSEXW {
     HICON hIconSm;
 };
 typedef tagWNDCLASSEXW WNDCLASSEXW;
+
+struct tagMENUITEMINFOA {
+    UINT cbSize, fMask, fType, fState, wID;
+    HMENU hSubMenu;
+    HBITMAP hbmpChecked, hbmpUnchecked;
+    DWORD dwItemData;
+    LPSTR dwTypeData;
+    UINT cch;
+    HBITMAP hbmpItem;
+};
+typedef tagMENUITEMINFOA MENUITEMINFOA;
+
+struct tagMENUITEMINFOW {
+    UINT cbSize, fMask, fType, fState, wID;
+    HMENU hSubMenu;
+    HBITMAP hbmpChecked, hbmpUnchecked;
+    DWORD dwItemData;
+    WCHAR *dwTypeData;
+    UINT cch;
+    HBITMAP hbmpItem;
+};
+typedef tagMENUITEMINFOW MENUITEMINFOW;
+
+// An icon in the notification area. Windows of the time also knew shorter forms.
+struct _NOTIFYICONDATAA {
+    DWORD cbSize;
+    HWND hWnd;
+    UINT uID, uFlags, uCallbackMessage;
+    HICON hIcon;
+    ANSICHAR szTip[128];
+    DWORD dwState, dwStateMask;
+    ANSICHAR szInfo[256];
+    UINT uTimeout;
+    ANSICHAR szInfoTitle[64];
+    DWORD dwInfoFlags;
+};
+typedef _NOTIFYICONDATAA NOTIFYICONDATAA;
+
+struct _NOTIFYICONDATAW {
+    DWORD cbSize;
+    HWND hWnd;
+    UINT uID, uFlags, uCallbackMessage;
+    HICON hIcon;
+    WCHAR szTip[128];
+    DWORD dwState, dwStateMask;
+    WCHAR szInfo[256];
+    UINT uTimeout;
+    WCHAR szInfoTitle[64];
+    DWORD dwInfoFlags;
+};
+typedef _NOTIFYICONDATAW NOTIFYICONDATAW;
 
 struct tagDRAWTEXTPARAMS;
 struct tagBITMAPINFOHEADER;
@@ -234,6 +285,7 @@ __declspec(dllimport) BOOL __stdcall GetCursorPos(POINT *);
 __declspec(dllimport) BOOL __stdcall ScreenToClient(HWND, POINT *);
 __declspec(dllimport) BOOL __stdcall ClientToScreen(HWND, POINT *);
 __declspec(dllimport) BOOL __stdcall ClipCursor(const RECT *);
+__declspec(dllimport) BOOL __stdcall AdjustWindowRect(RECT *, DWORD, BOOL);
 __declspec(dllimport) BOOL __stdcall MoveWindow(HWND, int, int, int, int, BOOL);
 __declspec(dllimport) BOOL __stdcall ShowWindow(HWND, int);
 __declspec(dllimport) BOOL __stdcall UpdateWindow(HWND);
@@ -295,6 +347,17 @@ __declspec(dllimport) HWND __stdcall CreateDialogParamW(HINSTANCE, LPCWSTR, HWND
 __declspec(dllimport) HWND __stdcall CreateDialogIndirectParamA(HINSTANCE, LPCVOID, HWND, DLGPROC, LPARAM);
 __declspec(dllimport) int __stdcall DialogBoxParamA(HINSTANCE, LPCSTR, HWND, DLGPROC, LPARAM);
 __declspec(dllimport) int __stdcall DialogBoxParamW(HINSTANCE, LPCWSTR, HWND, DLGPROC, LPARAM);
+__declspec(dllimport) HMENU __stdcall LoadMenuA(HINSTANCE, LPCSTR);
+__declspec(dllimport) HMENU __stdcall LoadMenuW(HINSTANCE, LPCWSTR);
+__declspec(dllimport) HMENU __stdcall GetSubMenu(HMENU, int);
+__declspec(dllimport) BOOL __stdcall TrackPopupMenu(HMENU, UINT, int, int, int, HWND, const RECT *);
+__declspec(dllimport) int __stdcall GetMenuItemCount(HMENU);
+__declspec(dllimport) BOOL __stdcall GetMenuItemInfoA(HMENU, UINT, BOOL, tagMENUITEMINFOA *);
+__declspec(dllimport) BOOL __stdcall GetMenuItemInfoW(HMENU, UINT, BOOL, tagMENUITEMINFOW *);
+__declspec(dllimport) BOOL __stdcall SetMenuItemInfoA(HMENU, UINT, BOOL, const tagMENUITEMINFOA *);
+__declspec(dllimport) BOOL __stdcall SetMenuItemInfoW(HMENU, UINT, BOOL, const tagMENUITEMINFOW *);
+__declspec(dllimport) BOOL __stdcall EnumChildWindows(HWND, int (__stdcall *)(HWND, LPARAM), LPARAM);
+__declspec(dllimport) BOOL __stdcall Shell_NotifyIconA(DWORD, _NOTIFYICONDATAA *);
 __declspec(dllimport) HGDIOBJ __stdcall GetStockObject(int);
 __declspec(dllimport) HGDIOBJ __stdcall SelectObject(HDC, HGDIOBJ);
 __declspec(dllimport) int __stdcall GetObjectA(HANDLE, int, LPVOID);
@@ -356,6 +419,9 @@ __declspec(dllimport) HINSTANCE __stdcall ShellExecuteW(HWND, LPCWSTR, LPCWSTR, 
         GetTextExtentPoint32A(DC, TCHAR_TO_ANSI(Text), Count, Size))
 #define LoadIconX(Instance, Name) WINDOW_CALL(LoadIconW(Instance, Name), LoadIconA(Instance, (LPCSTR)(Name)))
 #define LoadCursorX(Instance, Name) WINDOW_CALL(LoadCursorW(Instance, Name), LoadCursorA(Instance, (LPCSTR)(Name)))
+#define LoadMenuX(Instance, Name) WINDOW_CALL(LoadMenuW(Instance, Name), LoadMenuA(Instance, (LPCSTR)(Name)))
+#define RegisterWindowMessageX(Name) \
+    WINDOW_CALL(RegisterWindowMessageW(Name), RegisterWindowMessageA(TCHAR_TO_ANSI(Name)))
 #define HIWORD(Value) ((_WORD)((DWORD)(Value) >> 16))
 #define LOWORD(Value) ((_WORD)(Value))
 #define MAKEINTRESOURCE(Id) ((const TCHAR *)(DWORD)(WORD)(Id))

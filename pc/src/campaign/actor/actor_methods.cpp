@@ -14,12 +14,12 @@ UBOOL AActor::SetLocation(const FVector &NewLocation, UBOOL bNoCheck)
 }
 
 // AActor::PlayActorSound
-// Parameters after Volume are named by position; the script declaration is not decoded yet.
-UBOOL AActor::PlayActorSound(USound *Sound, BYTE Slot, FLOAT Volume, INT Option4, FLOAT Option5, FLOAT Option6)
+// The names of the parameters are those of the script function Actor.PlaySound.
+UBOOL AActor::PlayActorSound(USound *Sound, BYTE Slot, FLOAT Fade, INT FadeType, FLOAT dbValue, UBOOL Mask)
 {
     UAudioSubsystem *Audio = XLevel->Engine->Audio;
     if (Audio && !(bDeleteMe))
-        return Audio->PlaySound(this, Sound, Slot, Volume, Option4, Option5, Option6);
+        return Audio->PlaySound(this, Sound, Slot, Fade, FadeType, dbValue, Mask);
     return 0;
 }
 

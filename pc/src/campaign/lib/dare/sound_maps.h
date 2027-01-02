@@ -48,13 +48,13 @@ struct SubMap {
     long block_count;
 };
 
-struct Block {
+struct MapBlock {
     long kind;
     unsigned char *data;
 };
 
 struct BlockList {
-    Block *items;
+    MapBlock *items;
     long count;
 };
 
@@ -124,6 +124,18 @@ struct MapDirectory {
     long version;
     MapDescriptorList maps;
 };
+
+class CEventNameConverter;
+
+// The state of the loaded maps. The directories list the maps of the two maps files.
+extern int GIsMapDirectoryLoaded;
+extern int GIsLocalisedMapDirectoryLoaded;
+extern MapDirectory GMapDirectory;
+extern MapDirectory GLocalisedMapDirectory;
+extern SoundMap GCurrentMap;
+extern SoundMap GFixedMap;
+extern int GMapsReady;
+extern CEventNameConverter *GEventNames;
 
 int InitMaps();
 int EndMaps();

@@ -1,5 +1,6 @@
 // mesh_stream_maps.cpp -- functions of the hash maps that the static mesh streamer uses
-#include "mesh_stream_maps.h"
+#include "../core/map_template.h"
+#include "../mesh/static_mesh.h"
 
 class UStaticMesh;
 class UProperty;

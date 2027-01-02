@@ -1,9 +1,9 @@
 #include "../core/fsarray.h"
-extern void __fastcall call_resize_fsarray(struct FSArray *array, float stride_word);
+extern void __fastcall call_resize_fsarray(struct RawFSArray *array, float stride_word);
 extern void *__cdecl memset(void *destination, int value, unsigned int bytes);
 
 #define APPEND(Entry, Record) \
-    int __fastcall Entry(struct FSArray *array, struct Ref_##Record item) \
+    int __fastcall Entry(struct RawFSArray *array, struct Ref_##Record item) \
     { \
         static const union Stride stride = { sizeof(struct Record) }; \
         int index = array->count++; \
@@ -13,7 +13,7 @@ extern void *__cdecl memset(void *destination, int value, unsigned int bytes);
     }
 
 #define ADD_ZEROED(Entry, Record) \
-    int __fastcall Entry(struct FSArray *array, struct ArraySize amount) \
+    int __fastcall Entry(struct RawFSArray *array, struct ArraySize amount) \
     { \
         static const union Stride stride = { sizeof(struct Record) }; \
         int index = array->count; \

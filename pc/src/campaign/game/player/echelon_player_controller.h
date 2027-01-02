@@ -1002,6 +1002,7 @@ public:
     UBOOL IsUsingHighResObject();                                               // 0x2bce00
     UBOOL AbortHacking(AEGameplayObject *Object);                               // 0x2bce90
     void ReleaseInput();                                                        // 0x2bd1b0
+    void StopInput();                                                           // 0x2bd180; the name is invented
     FVector GetPushingDir();                                                    // 0x2bd920
     void SetObjectLights(const UBOOL &bOn, const eObjectType &Type, AEGameplayObject *Object);  // 0x2be050
     FstCameraInfo *FindCamera(AActor *Owner);                                   // 0x2c3110

@@ -11,6 +11,16 @@ FRotator FVector::Rotation()
     return R;
 }
 
+// FVector::Rotation const, 0x3f88c0: the same for a vector that must not change
+FRotator FVector::Rotation() const
+{
+    FRotator R;
+    R.Yaw = (INT)(appAtan2(Y, X) * (FLOAT)MAXWORD / (2.f * PI));
+    R.Pitch = (INT)(appAtan2(Z, appSqrt(X * X + Y * Y)) * (FLOAT)MAXWORD / (2.f * PI));
+    R.Roll = 0;
+    return R;
+}
+
 // InterpolateRotatorValue
 // The script passes the rate first; the native above names its parameters by position.
 INT InterpolateRotatorValue(FLOAT Rate, INT Current, INT Desired)

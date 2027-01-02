@@ -20,7 +20,9 @@ struct VoiceParam {
     OcclusionParam occlusion;
     MicroLink astMicro[1];
     ExtraSoundParam xExtra;
-    long unk_ac[12];
+    int has_switches;
+    long switches[10];
+    long start;
 };
 
 #endif

@@ -1,10 +1,10 @@
 #include "../core/fsarray.h"
 
 /* Integer bits travel in stack slots for this x86 member call. */
-extern void __fastcall remove_fsarray_range(struct FSArray *, float index,
+extern void __fastcall remove_fsarray_range(struct RawFSArray *, float index,
                                             float amount, float stride);
 
-static __forceinline void clear_elements(struct FSArray *array, float stride)
+static __forceinline void clear_elements(struct RawFSArray *array, float stride)
 {
 
     union Stride amount;
@@ -20,14 +20,14 @@ static __forceinline void clear_elements(struct FSArray *array, float stride)
 }
 
 #define CLEAR_ARRAY(Entry, ElementBytes) \
-    void __fastcall Entry(struct FSArray *array) \
+    void __fastcall Entry(struct RawFSArray *array) \
     { \
         static const union Stride stride = { ElementBytes }; \
         clear_elements(array, stride.stack_word); \
     }
 
 #define DELETE_ARRAY(Entry, ElementBytes) \
-    struct FSArray *__fastcall Entry(struct FSArray *array, struct ArraySize flags) \
+    struct RawFSArray *__fastcall Entry(struct RawFSArray *array, struct ArraySize flags) \
     { \
         static const union Stride stride = { ElementBytes }; \
         clear_elements(array, stride.stack_word); \
@@ -47,7 +47,7 @@ CLEAR_ARRAY(cleanup_081260, 4)
 void __cdecl cleanup_0837a0(unsigned char *record)
 {
     static const union Stride stride = { 4 };
-    clear_elements((struct FSArray *)(record + 36), stride.stack_word);
+    clear_elements((struct RawFSArray *)(record + 36), stride.stack_word);
 }
 CLEAR_ARRAY(cleanup_0b8260, 12)
 CLEAR_ARRAY(cleanup_0b82d0, 2)

@@ -221,7 +221,7 @@ INT WPropertySheet::SetCurrent(WPropertyPage *Page)
 void WPropertyPage::ShowLabels()
 {
     for (INT i = 0; i < DialogControls.Num(); i++) {
-        WLabel *Label = new(L"new") WLabel(this, DialogControls(i).Id);
+        WLabel *Label = new WLabel(this, DialogControls(i).Id);
         Labels.AddItem(Label);
         Label->OpenWindow(1);
         Label->MoveWindow(DialogControls(i).Place, 1);
@@ -279,7 +279,7 @@ void WPropertySheet::OpenWindow(UBOOL bVisible, UBOOL bInFitPages, DWORD Style)
 // WPropertySheet::OnCreate: makes the row of tabs.
 void WPropertySheet::OnCreate()
 {
-    Tabs = new(L"new") WTabControl(this, TCS_TABS);
+    Tabs = new WTabControl(this, TCS_TABS);
     Tabs->OpenWindow(1, bTabEdge ? 0x200 : 0);
     Tabs->SelectionChangeDelegate = FDelegate(this, (TDelegate)&WPropertySheet::ShowCurrent);
 }

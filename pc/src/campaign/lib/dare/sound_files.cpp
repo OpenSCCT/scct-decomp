@@ -23,33 +23,8 @@ extern "C" {
 // The names of the numbers above 42 are not known.
 #define ERROR_MASTER_DIRECTORY ((e_uwSndErrNumber)47)
 #define PATH_SIZE 0x100
-#define TOC_LIST_COUNT 256
 #define TOC_NAME_SIZE 0x24
 #define TOC_NO_KEY (-1)
-
-// A file that the table of contents knows.
-struct TocFile {
-    char name[0x28];
-    int is_localised;
-};
-
-// The files whose names have the same key.
-struct TocList {
-    long count;
-    TocFile *items;
-};
-
-enum TocState {
-    TOC_NONE = 0,                   // there is no table
-    TOC_LOCALISED = 1,
-    TOC_COMMON = 2,
-    TOC_UNLISTED = 3
-};
-
-extern int GTocLoaded;
-extern int GTocReady;
-extern TocList GTocLists[TOC_LIST_COUNT];
-extern const long GTocKeys[256];
 
 // SND_fn_vSetMasterDirectory: sets the directory that holds the sound data
 void __stdcall SND_fn_vSetMasterDirectory(const char *cszDir)

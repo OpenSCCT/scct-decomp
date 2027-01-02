@@ -4,6 +4,7 @@
 
 #include "app_strings.h"
 
+class FArchive;
 class FString;
 class UClass;
 class UObject;
@@ -29,6 +30,8 @@ ANSICHAR *appAnsiStaticString1024();                            // 0x3cb560
 extern TCHAR GStaticStrings[256][1024];                         // 0x11254f50, name invented
 extern DWORD GStaticStringIndex;                                // 0x112d4f50, name invented
 
+FArchive &operator<<(FArchive &Ar, FString &String);           // 0x3ce480
+
 bool IsFolderWritable(const TCHAR *Folder);                      // 0x3cb260, name invented
 const TCHAR *appDataFolder();                                   // 0x3ca070, name invented: such as "Data\\"
 const ANSICHAR *appAnsiDataFolder();                            // 0x3ca1b0, name invented
@@ -43,7 +46,9 @@ DWORD appStrCrcCaps(const TCHAR *Data);                         // 0x3cb820
 
 // Values behind Match in a line such as "NAME=Value". A result of 0 leaves the value alone.
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, TCHAR *Value, INT MaxLen);         // 0x3cb9f0
-UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);                   // 0x3cbae0 (elsewhere)
+UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FString &Value);
+UBOOL ParseParam(const TCHAR *Stream, const TCHAR *Param);      // 0x3cbae0: whether the text has the switch -Param
+const TCHAR *appCmdLine();                                      // 0x3ccbd0
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, __int64 &Value);                   // 0x3cbb40
 UBOOL ParseObject(const TCHAR *Stream, const TCHAR *Match, UClass *Type, UObject *&Value, UObject *Outer);
 UBOOL Parse(const TCHAR *Stream, const TCHAR *Match, FName &Value);                     // 0x3cbd20

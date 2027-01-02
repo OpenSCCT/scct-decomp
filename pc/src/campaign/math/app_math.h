@@ -17,6 +17,7 @@ FLOAT appFrandRaw();                            // 0x3cac70: 0..1, always from r
 INT appCeil(FLOAT Value);                       // 0x3caca0
 FLOAT appFractional(FLOAT Value);               // 0x3cacc0
 FLOAT DegreesToRadians(FLOAT Degrees);          // 0x3f8470; the name is invented
+FLOAT RadiansToDegrees(FLOAT Radians);          // 0x3f8480; the name is invented
 FLOAT AngleOfCosine(FLOAT Cosine);              // 0xd22c0: 0..PI, also for a value out of range; the name is invented
 
 // appFloor: the largest whole number that is not above Value, as long as Value is no whole number itself. The original is

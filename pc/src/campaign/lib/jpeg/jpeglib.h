@@ -1,7 +1,7 @@
 /* jpeglib.h -- the structures of the IJG JPEG library, release 6b, as Direct3D's D3DX library
  * carries it. Names follow the public release; the sizes and offsets are the binary's. The D3DX
  * build differs in a few members that the release does not have: unk_90 of the decompressor,
- * unk_e4 and unk_e8 of the compressor. The module interfaces are in jpegint.h. */
+ * unk_e0 and unk_e4 of the compressor. The module interfaces are in jpegint.h. */
 #ifndef CAMPAIGN_LIB_JPEG_JPEGLIB_H
 #define CAMPAIGN_LIB_JPEG_JPEGLIB_H
 
@@ -110,10 +110,16 @@ typedef enum {
     JCS_YCCK
 } J_COLOR_SPACE;
 
+/* the release has the first three; the two selectors of DCT routines show the others, whose names
+ * are invented */
 typedef enum {
     JDCT_ISLOW,
     JDCT_IFAST,
-    JDCT_FLOAT
+    JDCT_FLOAT,
+    JDCT_ISLOW_PENTIUM,
+    JDCT_IFAST_PENTIUM,
+    JDCT_ISLOW_MMX,
+    JDCT_IFAST_MMX
 } J_DCT_METHOD;
 
 typedef enum {
@@ -250,9 +256,9 @@ struct jpeg_compress_struct {
     UINT16 X_density;
     UINT16 Y_density;
     boolean write_Adobe_marker;
-    JDIMENSION next_scanline;
+    int unk_e0;
     int unk_e4;
-    int unk_e8;
+    JDIMENSION next_scanline;
     boolean progressive_mode;
     int max_h_samp_factor;
     int max_v_samp_factor;

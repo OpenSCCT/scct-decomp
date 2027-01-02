@@ -65,7 +65,7 @@ INT UEngine::VirtualSlot44()
 }
 
 // UEngine::VirtualSlot45
-void UEngine::VirtualSlot45(INT Option)
+void UEngine::VirtualSlot45(const FVector &Place)
 {
 }
 
@@ -86,8 +86,8 @@ INT UEngine::VirtualSlot48()
     return 0;
 }
 
-// UEngine::VirtualSlot49
-INT UEngine::VirtualSlot49(INT Option)
+// UEngine::KeepsCursorFree
+UBOOL UEngine::KeepsCursorFree(UViewport *Viewport)
 {
     return 0;
 }

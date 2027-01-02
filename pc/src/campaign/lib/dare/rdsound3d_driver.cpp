@@ -4,41 +4,47 @@
 #include "direct_sound_error.h"
 #include "eax_reverb.h"
 #include "hw_stream_tool.h"
+#include "project_info.h"
 #include "sample_loader.h"
+#include "sound_settings.h"
+#include "../../window/window_api.h"
+#include "volume_tables.h"
 #include <stdlib.h>
+
+// VIEW: SoundList::RemoveFirst as this file needs it, to be joined with sound_list.h
+template <> inline CHWStreamTool *SoundList<CHWStreamTool *>::RemoveFirst()
+{
+    Node *node = first;
+    CHWStreamTool *value = node->value;
+    first = node->next;
+    if (first) {
+        first->previous = 0;
+    } else {
+        last = 0;
+    }
+    Free(node);
+    return value;
+}
+
 
 #define MIX_BLOCK_SIZE 0x400
 #define REAL(value) ((value) / 65536.0f)
 #define THREAD_PRIORITY_ABOVE_NORMAL 1
+#define INFINITE 0xffffffff
 #define SOURCE_FILE \
     "\\build\\splintercellx-pc\\patch\\SplinterCell2\\technology-group\\sound\\dare\\private\\engine\\common\\src\\" \
     "toolarch\\renderers\\rdsound3d\\rdsound3d.cpp"
-#define FAILED(result) ((long)(result) < 0)
 
 extern "C" {
 typedef void(__stdcall *LPTIMECALLBACK)(UINT timer, UINT message, DWORD user, DWORD unused1, DWORD unused2);
-typedef DWORD(__stdcall *LPTHREAD_START_ROUTINE)(LPVOID parameter);
-
-struct MSG {
-    HWND hwnd;
-    UINT message;
-    UINT wParam;
-    LONG lParam;
-    DWORD time;
-    LONG x;
-    LONG y;
-};
 
 __declspec(dllimport) void __stdcall DebugBreak();
 __declspec(dllimport) void __stdcall OutputDebugStringA(LPCSTR text);
-__declspec(dllimport) HANDLE __stdcall CreateThread(void *attributes, DWORD stack_size, LPTHREAD_START_ROUTINE start,
-                                                    LPVOID parameter, DWORD flags, LPDWORD id);
+__declspec(dllimport) HANDLE __stdcall CreateMutexA(void *attributes, BOOL owned, LPCSTR name);
 __declspec(dllimport) HANDLE __stdcall GetCurrentThread();
 __declspec(dllimport) BOOL __stdcall SetThreadPriority(HANDLE thread, int priority);
-__declspec(dllimport) UINT __stdcall RegisterWindowMessageA(LPCSTR name);
 __declspec(dllimport) BOOL __stdcall PeekMessageA(MSG *message, HWND window, UINT first, UINT last, UINT remove);
 __declspec(dllimport) BOOL __stdcall GetMessageA(MSG *message, HWND window, UINT first, UINT last);
-__declspec(dllimport) BOOL __stdcall PostThreadMessageA(DWORD thread, UINT message, UINT wParam, LONG lParam);
 __declspec(dllimport) UINT __stdcall timeSetEvent(UINT delay, UINT resolution, LPTIMECALLBACK callback, DWORD user,
                                                   UINT flags);
 long __stdcall DirectSoundCreate8(const GUID *device, IDirectSound8 **object, IUnknown *outer);
@@ -47,21 +53,10 @@ __declspec(dllimport) long __stdcall EAXDirectSoundCreate8(const GUID *device, I
 
 // The state of the renderer that is not kept in the object.
 extern const EAXVECTOR GNoPan = { 0.0f, 0.0f, 0.0f };
-extern D3DVECTOR GListenerVelocity;
-extern MicroParam GListener;
 static long GVoiceCount = 0;
 static long GVoiceCountEntries = 1;
-extern int GTimerRunning;
-extern long GReverbTimer;
-extern long GReverbStart;
-extern long GReverbStepTime;
-extern long GReverbStep;
-extern const long GPanToMillibels[129];
-extern const VoicePoolCallbacks GVoicePoolCallbacks;
 
-ReverbEffect *GetReverbEffect(long id);
 void RunMixerCallbacks();
-void SetOcclusionState(unsigned long *state, VoiceParam *param);
 
 // RaiseTo: raises the value to the minimum if it is lower
 static __forceinline void RaiseTo(long &value, float minimum)
@@ -148,7 +143,7 @@ void RDSound3D::AdjustParam(Voice *voice, VoiceParam *param)
         param->Freq = renderer.pitch;
     }
     if (positioned && IsSoftwareVoice(voice)) {
-        SetOcclusionState(voice->occlusion_state, param);
+        SetOcclusionState(&voice->occlusion_state, param);
     }
     param->rVol_dB += voice->sample->volume;
     if (param->rVol_dB < SND_VOLUME_MIN_DB) {
@@ -1397,8 +1392,8 @@ void RDSound3D::LoadSample(SampleDesc *desc, Sample *sample, unsigned char *data
         sample->attack_samples = sample->attack_size >> shift;
         sample->sample_count = sample->size >> shift;
     } else {
-        sample->attack_samples = desc->loop_samples;
-        sample->sample_count = sample->looped ? desc->loop_sample_count + desc->loop_samples : desc->loop_samples;
+        sample->attack_samples = desc->attack_samples;
+        sample->sample_count = sample->looped ? desc->loop_sample_count + desc->attack_samples : desc->attack_samples;
     }
     sample->streamed = desc->streamed;
     sample->bytes_per_second = desc->unk_40;
@@ -1593,7 +1588,7 @@ Voice *RDSound3D::CreateVoice(Sample *sample, const VoiceParam *new_param, long 
         voice->stopped_position = 0;
         voice->priority = priority;
         voice->buffers = AcquireBuffers(sample, new_param);
-        SND_fn_vMemsetSnd(voice->occlusion_state, 0, sizeof(voice->occlusion_state));
+        SND_fn_vMemsetSnd(&voice->occlusion_state, 0, sizeof(voice->occlusion_state));
         if (voice->buffers) {
             DSBufferEx *attack = voice->buffers->GetAttackBuffer();
             DSBufferEx *loop = voice->buffers->GetLoopBuffer();
@@ -1650,7 +1645,7 @@ int RDSound3D::UpdateStreams(int state)
             if (!stream->Update()) {
                 return 0;
             }
-        } else if (stream->state == CHWStreamTool::STATE_CREATED) {
+        } else if (stream->state == CHWStreamTool::STATE_CLOSED) {
             streams.Remove(node);
             delete stream;
         }
@@ -1661,7 +1656,7 @@ int RDSound3D::UpdateStreams(int state)
 // RDSound3D::DeleteStreams
 void RDSound3D::DeleteStreams()
 {
-    while (!streams.IsEmpty()) {
+    while (streams.GetFirst()) {
         delete (CHWStreamToolPC *)streams.RemoveFirst();
     }
 }
@@ -1877,14 +1872,8 @@ void CloseRenderer(RDSound3D **holder)
     }
 }
 
-// What the program gives the renderer to start with.
-struct RendererSettings {
-    long unk_0;
-    HWND window;
-};
-
 // OpenRenderer: creates the DirectSound renderer and starts it
-int OpenRenderer(RDSound3D **holder, const MixFormat *format, const RendererSettings *settings)
+int OpenRenderer(RDSound3D **holder, const MixFormat *format, const SoundSettings *settings)
 {
     RDSound3D::software_only = 0;
     RDSound3D *renderer = new RDSound3D;

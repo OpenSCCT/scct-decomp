@@ -2,6 +2,7 @@
 
 #include "ds_buffer_ex.h"
 #include "direct_sound_error.h"
+#include "project_info.h"
 #include "sound_library.h"
 #include <math.h>
 
@@ -9,9 +10,6 @@
 #define NO_TIMER -2
 
 #define INVALID_WRITE ((AsyncBufferWrite *)-1)
-
-float GetObstructionLFRatio();
-OcclusionValues *GetOcclusionMaterial(long id);
 
 template <class T> void Clamp(T *value, T low, T high)
 {

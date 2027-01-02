@@ -4,19 +4,6 @@
 
 #include <stdio.h>
 
-#define VOICE_COUNT 256
-
-
-// What the resource player calls for each type.
-struct ResourceCalls {
-    void (*pause)(void *player);
-    void (*resume)(void *player);
-    int (*update)(void *player, const VoiceParam *param, const MultiLayerControl *control);
-    void (*stop)(void *player);
-    long (*get_time)(void *player);
-    int (*is_active)(void *player);
-};
-
 // A resource whose data is on its way.
 struct ResourceLoad {
     tdstBlockResourceMem *resource;
@@ -28,11 +15,6 @@ struct ResourceLoad {
 #define NO_LOAD ((ResourceLoad *)-1)
 
 enum LoadState { LOAD_INVALID = 0, LOAD_FAILED = 1, LOAD_PENDING = 2, LOAD_FINISHED = 3 };
-
-extern ResourceCalls GResourceCalls[];
-extern ResourceVoice GResourceVoices[VOICE_COUNT];
-extern int GRendererStarted;
-extern int GResourcesReady;
 
 // NewResourceVoice: takes a free voice
 ResourceVoice *NewResourceVoice()
@@ -105,7 +87,7 @@ int LoadResource(const tdstBlockResourceDisk *disk, tdstBlockResourceMem *resour
         loaded = LoadSilence(disk, resource, file);
         break;
     case TYPE_SYNTH:
-        loaded = GetSynth()->Load(disk, resource, data);
+        loaded = GetSynthPlayer()->Load(disk, resource, data);
         break;
     default:
         loaded = 0;
@@ -184,7 +166,7 @@ extern "C" void __stdcall SND_fn_vStopBeforeUnLoadResSnd(tdstBlockResourceMem *r
                 voice->started = 0;
             }
         }
-        GetSynth()->StopSounds(resource);
+        GetSynthPlayer()->StopSounds(resource);
     }
 }
 
@@ -198,7 +180,7 @@ void ResetResourceVoices()
 }
 
 // InitResources: starts the renderer and the players of the resources
-int InitResources(void *settings)
+int InitResources(const SoundSettings *settings)
 {
     RollOffParam rolloff;
 
@@ -235,13 +217,11 @@ int GetResourceState(tdstBlockResourceMem *resource)
         case TYPE_SILENCE:
             return GetSilenceState(resource);
         case TYPE_SYNTH:
-            return GetSynth()->GetState(resource);
+            return GetSynthPlayer()->GetState(resource);
         }
     }
     return 0;
 }
-
-#define ERRORS_NOT_LOADED 0x4c4b400
 
 // AddResourceErrors: collects what is wrong with the resource and those it is made of
 void AddResourceErrors(tdstBlockResourceMem *resource, long *errors)
@@ -275,7 +255,7 @@ void AddResourceErrors(tdstBlockResourceMem *resource, long *errors)
         AddSilenceErrors(resource, errors);
         break;
     case TYPE_SYNTH:
-        GetSynth()->AddErrors(resource, errors);
+        GetSynthPlayer()->AddErrors(resource, errors);
         break;
     default:
         *errors |= ERRORS_NOT_LOADED;
@@ -568,7 +548,7 @@ void __stdcall SetResourceVoicePitch(ResourceVoice *voice, long pitch)
     if (!voice->finished) {
         switch (voice->resource->eType) {
         case TYPE_SAMPLE:
-            SetSamplePitch(voice->player, pitch);
+            SetSampleTime(voice->player, pitch);
             break;
         }
     }
@@ -613,7 +593,7 @@ long __stdcall GetResourceLength(tdstBlockResourceMem *resource)
     case TYPE_SILENCE:
         return GetSilenceLength(resource);
     case TYPE_SYNTH:
-        return GetSynth()->GetLength(resource);
+        return GetSynthPlayer()->GetLength(resource);
     }
     return NO_TIME;
 }

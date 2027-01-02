@@ -1,6 +1,7 @@
 // window_manager.cpp -- UWindowManager
 #include "window_manager.h"
 #include "window_resources.h"
+#include "terminal.h"
 #include "../core/program_state.h"
 
 extern "C" __declspec(dllimport) void __stdcall InitCommonControls();

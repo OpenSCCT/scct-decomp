@@ -102,6 +102,6 @@ void WPictureButton::OpenWindow()
     PerformCreateWindowEx(0, 0, WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN, Place.Min.X, Place.Min.Y,
         Place.Max.X, Place.Max.Y, OwnerWindow ? OwnerWindow->hWnd : 0, 0, hInstance);
     SendMessageX(hWnd, WM_SETFONT, (WPARAM)GetStockObject(DEFAULT_GUI_FONT), 0);
-    ToolTip = new(L"new") WToolTip(this, TOOL_TIP);
+    ToolTip = new WToolTip(this, TOOL_TIP);
     ToolTip->OpenWindow();
 }

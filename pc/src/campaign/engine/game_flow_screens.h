@@ -28,6 +28,8 @@ public:
     void StopRenderWorld(UBOOL bStop);                      // 0x103800
 };
 
+class AGameInfo;
+
 #pragma pack(push, 4)
 
 // A variable of the player that the game keeps from one map to the next.
@@ -41,11 +43,12 @@ class FKeptVariables {
 public:
     INT Read(const INT *Source, INT Size);                  // 0x175b30
     INT Write(INT *Dest, INT Size);                         // 0x175b70
+    INT ReadSaved() { return Read((INT *)Saved, sizeof(Saved)); }
     INT SetSaved(const BYTE *Source, INT Size);             // 0x175bc0
     INT Apply(INT Group);                                   // 0x176570
     INT Fetch(INT Group);                                   // 0x176880
     INT Clear(INT Group);                                   // 0x176b90
-    INT SetOwner(AActor *Player);                           // 0x177560
+    INT SetOwner(AGameInfo *Game);                     // 0x177560
 
     UObject              *Owner;        // 0x00
     TArray<FKeptVariable> Values;       // 0x04
@@ -70,7 +73,7 @@ public:
     virtual void SetEngine(UGameEngine *InEngine);          // 3, 0x175a70
     virtual void VirtualSlot4(INT Option) {}
     virtual void Tick(INT NewState, const TCHAR *NewURL);   // 5, 0x1776e0
-    virtual INT PlayVideo(const TCHAR *Name, UBOOL bCanSkip, INT Option3, INT Option4, UBOOL bCentered, UBOOL bStop)
+    virtual INT PlayVideo(const TCHAR *Name, UBOOL bCanSkip, BYTE Option3, INT Option4, UBOOL bCentered, BYTE bStop)
     {
         return 0;
     }
@@ -108,7 +111,7 @@ public:
     FKeptVariables  Kept;               // 0x10
     INT             State;              // 0x98
     INT             unk_9c;
-    UBOOL           bNoIntro;           // 0xa0
+    UBOOL           bFromSave;          // 0xa0, the map belongs to a saved game
     UBOOL           bIntroPlayed;       // 0xa4
     INT             unk_a8;
     UBOOL           bClearKept;         // 0xac
@@ -126,8 +129,11 @@ public:
 
 class FGameFlow : public FGameFlowBase {
 public:
+    // Reads a TGA picture into a new or given texture: a part of it, XL by YL pixels from X and Y on. 0x175f10
+    UBOOL LoadPicture(UTexture **Texture, FString Name, INT USize, INT VSize, INT X, INT Y, INT XL, INT YL);
+
     virtual void Reset(UBOOL bAll);                         // 2, 0x1755d0
-    virtual INT PlayVideo(const TCHAR *Name, UBOOL bCanSkip, INT Option3, INT Option4, UBOOL bCentered, UBOOL bStop);
+    virtual INT PlayVideo(const TCHAR *Name, UBOOL bCanSkip, BYTE Option3, INT Option4, UBOOL bCentered, BYTE bStop);
     virtual INT PlayFullVideo(const TCHAR *Name, INT Option2, INT Option3, INT Option4);    // 7, 0x175730
     virtual INT ShowPicture(const TCHAR *Name, INT Option2, INT Option3, INT Option4);      // 8, 0x1763e0
     virtual void VirtualSlot12() {}

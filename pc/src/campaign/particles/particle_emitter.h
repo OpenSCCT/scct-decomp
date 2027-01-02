@@ -12,6 +12,7 @@ class UIndexBuffer;
 class UStaticMesh;
 class UVertexBuffer;
 struct FDynamicActor;
+struct FTexFlipParams;
 
 enum EParticleCoordinateSystem {
     PTCS_Independent,
@@ -398,6 +399,10 @@ public:
     virtual bool VirtualSlot33();                                                           // 33, 0x1251d0
     virtual bool VirtualSlot34();                                                           // 34, 0x1251e0
     virtual bool VirtualSlot35();                                                           // 35, 0x1251f0
+
+    // Writes the four corners of each live particle. The name comes from Versus.
+    template<class VertexType> void FillVertexBuffer(VertexType *Vertices, FLevelSceneNode *SceneNode,
+                                                     const FTexFlipParams *FlipParams);     // 0x125900, 0x126bd0
 
     DECLARE_LAZY_CLASS_IN(USpriteEmitter, L"Engine")
 };

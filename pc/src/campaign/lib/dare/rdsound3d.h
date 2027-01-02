@@ -4,6 +4,7 @@
 
 #include "ds_buffer_ex.h"
 #include "linked_list.h"
+#include "mix_source.h"
 #include "sound_library.h"
 #include "sound_list.h"
 #include "voice_param.h"
@@ -18,7 +19,7 @@ class CachedBuffers;
 struct SampleDesc {
     long id;
     long unk_4;
-    long unk_8;
+    unsigned long size;
     long unk_c;
     unsigned long data_offset;
     long volume;
@@ -28,7 +29,7 @@ struct SampleDesc {
     int streamed;
     int looped;
     int external;
-    unsigned long loop_samples;
+    unsigned long attack_samples;
     unsigned long attack_size;
     unsigned long loop_sample_count;
     unsigned long loop_size;
@@ -75,11 +76,17 @@ struct Sample {
 // The attack part and the loop part of a sample in DirectSound buffers.
 class CachedBuffers {
 public:
+    static void *operator new(unsigned int size);
     static void operator delete(void *memory);
 
+    CachedBuffers(int reusable, Sample *sample, DSBufferEx *attack, unsigned long attack_size, DSBufferEx *loop,
+                  unsigned long loop_size);
     ~CachedBuffers();
     DSBufferEx *GetAttackBuffer();
     DSBufferEx *GetLoopBuffer();
+
+private:
+    unsigned char unk_0[0x1c];
 };
 
 class BufferCache {
@@ -108,7 +115,7 @@ struct Voice {
     Sample *sample;
     CachedBuffers *buffers;
     VoiceParam param;
-    unsigned long occlusion_state[27];
+    OcclusionState occlusion_state;
     unsigned long stopped_position;
     long paused_time;
     Voice *next;
@@ -122,44 +129,10 @@ __forceinline void FreeVoice(Voice *voice)
     SND_fn_vFreeSnd(voice);
 }
 
-// What a mixer input or output is made of.
-struct MixFormat {
-    long type;
-    long bits;
-    long channels;
-    long rate;
-};
-
-struct MixBlock {
-    unsigned long samples;
-    void *data;
-};
-
-// A source the renderer mixes. Only the slots this file calls are named.
-class MixSource {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual int Read(MixBlock *block, unsigned long *written, void *owner);
-
-    void GetFormat(MixFormat *format);
-};
-
-// A reverb of the game. The first 0x80 bytes are its name.
+// A reverb of the game.
 struct ReverbEffect {
-    char name[0x80];
+    long id;
+    char name[0x7c];               // guess
     long room;
     long room_hf;
     long room_lf;
@@ -223,6 +196,7 @@ public:
     virtual SampleLoader *BeginLoad(SampleDesc *desc, Sample *sample, unsigned char *data, unsigned char *stream);
     virtual int ContinueLoad(SampleLoader *loader);
     virtual int SetFormat(const MixFormat *format);
+    void GetFormat(MixFormat *result);
 
     long output_mode;
     int open_count;
@@ -379,6 +353,16 @@ public:
     static LinkedList<Voice> voices;
     static SoundList<CHWStreamTool *> streams;
 };
+
+// The state of the renderer that is not kept in the object.
+extern D3DVECTOR GListenerVelocity;
+extern MicroParam GListener;
+extern int GTimerRunning;
+extern long GReverbTimer;
+extern long GReverbStart;
+extern long GReverbStepTime;
+extern long GReverbStep;
+extern const long GPanToMillibels[129];
 
 // Not members: the functions other files of the renderer share.
 void SetBufferFrequency(DSBufferEx *lpDSBufferEx, const VoiceParam *param, unsigned long rate);

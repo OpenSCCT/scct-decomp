@@ -42,10 +42,6 @@ extern "C" {
         (resource) = 0;                                                    \
     }
 
-// The words that g_stProjectDesc names in the older files are the member desc.
-extern ProjectFile GProjectFile;
-extern char GProjectName[PROJECT_NAME_SIZE];
-
 // AppendProjectSuffix: adds the suffix of the project files to a name
 int AppendProjectSuffix(char *name)
 {
@@ -76,189 +72,188 @@ int __stdcall LoadProject(const char *name)
 
     SND_fn_vEnterCriticalSectionThreadSnd_();
     SND_fn_vMouchardThreadsnd(SNDLDBIN_C_FILE, 419);
-    do {
-        if (strlen(name) > PROJECT_NAME_SIZE) {
-            SND_fn_vDisplayError(E_uwSndCannotOpenFile, "ERROR: Project name length is too long.");
-            break;
+    if (strlen(name) > PROJECT_NAME_SIZE) {
+        SND_fn_vDisplayError(E_uwSndCannotOpenFile, "ERROR: Project name length is too long.");
+        goto failed;
+    }
+    strncpy(GProjectName, name, strlen(name) + 1);
+    strncpy(file_name, name, strlen(name) + 1);
+    if (!AppendProjectSuffix(file_name)) {
+        goto failed;
+    }
+    ResolveMasterFileName(file_name, path, sizeof(path));
+    file = SND_fn_hOpenFileReadSnd(path);
+    if (file == SND_FILE_INVALID) {
+        SND_fn_vDisplayError(E_uwSndCannotOpenFile, "ERROR: Cannot open project file.");
+        goto failed;
+    }
+    memory = (ProjectFile *)SND_fn_pvMallocSnd(sizeof(ProjectFile));
+    if (!memory) {
+        SND_fn_vDisplayError(E_uwSndMemoryAllocError,
+                             "ERROR: Cannot allocate sufficient memory to load project file.");
+        goto failed;
+    }
+    if (SND_fn_ulReadFileSnd(file, sizeof(ProjectFile), memory) != sizeof(ProjectFile)) {
+        SND_fn_vDisplayError(E_uwSndErrorReadingFile,
+                             "ERROR: Error reading, project file is corrupted.");
+        goto failed;
+    }
+    SND_fn_vMemCopySnd(&GProjectFile, memory, sizeof(ProjectFile));
+    SND_fn_vFreeSnd(memory);
+    memory = 0;
+    GetEngineVersion(&major, &minor, &build);
+    if (GProjectFile.version != (major << 16) + minor) {
+        SND_fn_vDisplayError(E_uwSndErrorReadingFile,
+                             "ERROR: Obsolete project file; DARE's version and project's "
+                             "version doesn't match.");
+        goto failed;
+    }
+    if (GProjectFile.name_length != PROJECT_NAME_LENGTH) {
+        SND_fn_vDisplayError(E_uwSndErrorReadingFile,
+                             "ERROR: Obsolete project file; DARE's name length and project's "
+                             "name length doesn't match.");
+        goto failed;
+    }
+    if (SND_fn_ulSeekFileSnd(file, GProjectFile.data_offset, 0) != GProjectFile.data_offset) {
+        SND_fn_vDisplayError(E_uwSndErrorReadingFile,
+                             "ERROR: Error seeking, project file is corrupted.");
+        goto failed;
+    }
+    if (GProjectFile.desc.bLocalised) {
+        if (strcmp(SND_fn_szGetCurrentLangDirectory(), "") == 0) {
+            SND_fn_vDisplayError(E_uwSndErrorReadingFile,
+                                 "ERROR: This project is localised and you have not set any "
+                                 "language.");
+            goto failed;
         }
-        strncpy(GProjectName, name, strlen(name) + 1);
-        strncpy(file_name, name, strlen(name) + 1);
-        if (!AppendProjectSuffix(file_name)) {
-            break;
-        }
-        ResolveMasterFileName(file_name, path, sizeof(path));
-        file = SND_fn_hOpenFileReadSnd(path);
-        if (file == SND_FILE_INVALID) {
-            SND_fn_vDisplayError(E_uwSndCannotOpenFile, "ERROR: Cannot open project file.");
-            break;
-        }
-        memory = (ProjectFile *)SND_fn_pvMallocSnd(sizeof(ProjectFile));
-        if (!memory) {
+    }
+    if (GProjectFile.data_size) {
+        data = (unsigned char *)SND_fn_pvMallocSnd(GProjectFile.data_size);
+        if (!data) {
             SND_fn_vDisplayError(E_uwSndMemoryAllocError,
-                                 "ERROR: Cannot allocate sufficient memory to load project file.");
-            break;
+                                 "ERROR: Cannot allocate sufficient memory to load project "
+                                 "file.");
+            goto failed;
         }
-        if (SND_fn_ulReadFileSnd(file, sizeof(ProjectFile), memory) != sizeof(ProjectFile)) {
+        if (SND_fn_ulReadFileSnd(file, GProjectFile.data_size,
+                                 data) != GProjectFile.data_size) {
             SND_fn_vDisplayError(E_uwSndErrorReadingFile,
                                  "ERROR: Error reading, project file is corrupted.");
-            break;
+            goto failed;
         }
-        SND_fn_vMemCopySnd(&GProjectFile, memory, sizeof(ProjectFile));
-        SND_fn_vFreeSnd(memory);
-        memory = 0;
-        GetEngineVersion(&major, &minor, &build);
-        if (GProjectFile.version != (major << 16) + minor) {
-            SND_fn_vDisplayError(E_uwSndErrorReadingFile,
-                                 "ERROR: Obsolete project file; DARE's version and project's "
-                                 "version doesn't match.");
-            break;
-        }
-        if (GProjectFile.name_length != PROJECT_NAME_LENGTH) {
-            SND_fn_vDisplayError(E_uwSndErrorReadingFile,
-                                 "ERROR: Obsolete project file; DARE's name length and project's "
-                                 "name length doesn't match.");
-            break;
-        }
-        if (SND_fn_ulSeekFileSnd(file, GProjectFile.data_offset, 0) != GProjectFile.data_offset) {
-            SND_fn_vDisplayError(E_uwSndErrorReadingFile,
-                                 "ERROR: Error seeking, project file is corrupted.");
-            break;
-        }
-        if (GProjectFile.desc.bLocalised) {
-            if (strcmp(SND_fn_szGetCurrentLangDirectory(), "") == 0) {
-                SND_fn_vDisplayError(E_uwSndErrorReadingFile,
-                                     "ERROR: This project is localised and you have not set any "
-                                     "language.");
-                break;
-            }
-        }
-        if (GProjectFile.data_size) {
-            data = (unsigned char *)SND_fn_pvMallocSnd(GProjectFile.data_size);
-            if (!data) {
-                SND_fn_vDisplayError(E_uwSndMemoryAllocError,
-                                     "ERROR: Cannot allocate sufficient memory to load project "
-                                     "file.");
-                break;
-            }
-            if (SND_fn_ulReadFileSnd(file, GProjectFile.data_size,
-                                     data) != GProjectFile.data_size) {
-                SND_fn_vDisplayError(E_uwSndErrorReadingFile,
-                                     "ERROR: Error reading, project file is corrupted.");
-                break;
-            }
-        }
-        RELOCATE(GProjectFile.reverbs, data);
-        RELOCATE(GProjectFile.occlusions, data);
-        RELOCATE(GProjectFile.track_channels, data);
-        RELOCATE(GProjectFile.named_resources, data);
-        if (GProjectFile.banks.count && data) {
-            BankDescriptor *bank;
+    }
+    RELOCATE(GProjectFile.reverbs, data);
+    RELOCATE(GProjectFile.occlusions, data);
+    RELOCATE(GProjectFile.track_channels, data);
+    RELOCATE(GProjectFile.named_resources, data);
+    if (GProjectFile.banks.count && data) {
+        BankDescriptor *bank;
 
-            GProjectFile.banks.items =
-                (BankDescriptor *)((unsigned char *)GProjectFile.banks.items +
-                                                          (unsigned long)data);
-            bank = GProjectFile.banks.items;
-            for (i = 0; i < GProjectFile.banks.count; i++, bank++) {
-                if (bank->file_count == 0) {
-                    bank->files = 0;
-                } else {
-                    *(unsigned char **)&bank->files += (unsigned long)data;
-                }
-            }
-        } else {
-            GProjectFile.banks.items = 0;
-        }
-        if (GProjectFile.toc.size) {
-            GProjectFile.toc.data += (unsigned long)data;
-            if (GProjectFile.renderer.version == RENDERER_DATA_VERSION) {
-                for (i = 0; i < 2; i++) {
-                    if (GProjectFile.renderer.blocks[i].size && data) {
-                        *(unsigned char **)&GProjectFile.renderer.blocks[i].data +=
-                            (unsigned long)data;
-                    } else {
-                        GProjectFile.renderer.blocks[i].data = 0;
-                    }
-                }
-            }
-            SetStreamBufferTime(GProjectFile.stream_buffer_time);
-            SetReverbEffects(&GProjectFile.reverbs);
-            SetOcclusionMaterials(&GProjectFile.occlusions);
-            SetTrackChannels(&GProjectFile.track_channels);
-            SetNamedResources(&GProjectFile.named_resources);
-            SetBankDescriptors(&GProjectFile.banks);
-            SetSndToc(&GProjectFile.toc);
-            SetProjectUnk1c(GProjectFile.unk_20);
-            SetProjectUnk20(GProjectFile.unk_24);
-            SetProjectUnk24(GProjectFile.unk_28);
-            SetProjectUnk28(GProjectFile.unk_2c);
-            SetProjectUnk2c(GProjectFile.unk_30);
-            SetProjectUnk30(GProjectFile.unk_34);
-            SetObstructionFactor(GProjectFile.obstruction_factor);
-            SetStreamCount(GProjectFile.stream_count);
-            SetProjectUnk08(GProjectFile.unk_14);
-            if (!SetRendererProjectData(&GProjectFile.renderer)) {
-                break;
-            }
-            GProjectFile.reverbs.items = 0;
-            GProjectFile.reverbs.count = 0;
-            GProjectFile.occlusions.items = 0;
-            GProjectFile.occlusions.count = 0;
-            GProjectFile.track_channels.items = 0;
-            GProjectFile.track_channels.count = 0;
-            GProjectFile.named_resources.items = 0;
-            GProjectFile.named_resources.count = 0;
-            GProjectFile.banks.items = 0;
-            GProjectFile.banks.count = 0;
-            GProjectFile.toc.data = 0;
-            GProjectFile.toc.size = 0;
-            SetThemeFadeInTime(GProjectFile.fades.theme_in);
-            SetThemeFadeOutTime(GProjectFile.fades.theme_out);
-            SetDefaultFadeIn(GProjectFile.fades.fade_in);
-            SetDefaultFadeOut(GProjectFile.fades.fade_out);
-            SetDefaultCrossFade(GProjectFile.fades.cross);
-            SetDefaultVolumeFade(GProjectFile.fades.volume);
-            SetThemeFadeInShape(GProjectFile.fades.theme_in_type);
-            SetThemeFadeOutShape(GProjectFile.fades.theme_out_type);
-            SetDefaultFadeInType(GProjectFile.fades.fade_in_type);
-            SetDefaultFadeOutType(GProjectFile.fades.fade_out_type);
-            SetDefaultCrossFadeType(GProjectFile.fades.cross_type);
-            SetDefaultVolumeFadeType(GProjectFile.fades.volume_type);
-            roll_off.saturation = FROM_FIXED(GProjectFile.roll_off.rDistSatur);
-            roll_off.background = ROLL_OFF_FROM_FIXED(GProjectFile.roll_off.rDistBackGround);
-            roll_off.transition = ROLL_OFF_FROM_FIXED(GProjectFile.roll_off.rDistTransitLinear);
-            roll_off.inaudible = ROLL_OFF_FROM_FIXED(GProjectFile.roll_off.rDistInaudible);
-            SetStandardRollOff(&roll_off);
-            sound_set_event_name_support(GProjectFile.event_name_support);
-            if (data) {
-                SND_fn_vFreeSnd(data);
-                data = 0;
-            }
-            if (SND_fn_lStriCmp(GProjectFile.desc.cMode, "MAP ") == 0) {
-                gs_eLoadProjectType = SND_E_DATALOADMODE_MAP;
-                if (!InitMaps()) {
-                    break;
-                }
-            } else if (SND_fn_lStriCmp(GProjectFile.desc.cMode, "BANK") == 0) {
-                gs_eLoadProjectType = SND_E_DATALOADMODE_BANK;
-                if (!StartBanks()) {
-                    break;
-                }
+        GProjectFile.banks.items =
+            (BankDescriptor *)((unsigned char *)GProjectFile.banks.items +
+                                                      (unsigned long)data);
+        bank = GProjectFile.banks.items;
+        for (i = 0; i < GProjectFile.banks.count; i++, bank++) {
+            if (bank->file_count == 0) {
+                bank->files = 0;
             } else {
-                break;
+                *(unsigned char **)&bank->files += (unsigned long)data;
             }
-            SND_fn_vCloseFileSnd(file);
-            if (RestorePlatformOutput() == 1) {
-                gs_bInitProjectDone = 1;
-                SND_fn_vQuitCriticalSectionThreadSnd();
-                return gs_bInitProjectDone;
+        }
+    } else {
+        GProjectFile.banks.items = 0;
+    }
+    if (GProjectFile.toc.size) {
+        GProjectFile.toc.data += (unsigned long)data;
+        if (GProjectFile.renderer.version == RENDERER_DATA_VERSION) {
+            for (i = 0; i < 2; i++) {
+                if (GProjectFile.renderer.blocks[i].size && data) {
+                    *(unsigned char **)&GProjectFile.renderer.blocks[i].data +=
+                        (unsigned long)data;
+                } else {
+                    GProjectFile.renderer.blocks[i].data = 0;
+                }
+            }
+        }
+        SetStreamBufferTime(GProjectFile.stream_buffer_time);
+        SetReverbEffects(&GProjectFile.reverbs);
+        SetOcclusionMaterials(&GProjectFile.occlusions);
+        SetTrackChannels(&GProjectFile.track_channels);
+        SetNamedResources(&GProjectFile.named_resources);
+        SetBankDescriptors(&GProjectFile.banks);
+        SetSndToc(&GProjectFile.toc);
+        SetProjectUnk1c(GProjectFile.unk_20);
+        SetProjectUnk20(GProjectFile.unk_24);
+        SetProjectUnk24(GProjectFile.unk_28);
+        SetProjectUnk28(GProjectFile.unk_2c);
+        SetProjectUnk2c(GProjectFile.unk_30);
+        SetProjectUnk30(GProjectFile.unk_34);
+        SetObstructionFactor(GProjectFile.obstruction_factor);
+        SetStreamCount(GProjectFile.stream_count);
+        SetProjectUnk08(GProjectFile.unk_14);
+        if (!SetRendererProjectData(&GProjectFile.renderer)) {
+            goto failed;
+        }
+        GProjectFile.reverbs.items = 0;
+        GProjectFile.reverbs.count = 0;
+        GProjectFile.occlusions.items = 0;
+        GProjectFile.occlusions.count = 0;
+        GProjectFile.track_channels.items = 0;
+        GProjectFile.track_channels.count = 0;
+        GProjectFile.named_resources.items = 0;
+        GProjectFile.named_resources.count = 0;
+        GProjectFile.banks.items = 0;
+        GProjectFile.banks.count = 0;
+        GProjectFile.toc.data = 0;
+        GProjectFile.toc.size = 0;
+        SetThemeFadeInTime(GProjectFile.fades.theme_in);
+        SetThemeFadeOutTime(GProjectFile.fades.theme_out);
+        SetDefaultFadeIn(GProjectFile.fades.fade_in);
+        SetDefaultFadeOut(GProjectFile.fades.fade_out);
+        SetDefaultCrossFade(GProjectFile.fades.cross);
+        SetDefaultVolumeFade(GProjectFile.fades.volume);
+        SetThemeFadeInShape(GProjectFile.fades.theme_in_type);
+        SetThemeFadeOutShape(GProjectFile.fades.theme_out_type);
+        SetDefaultFadeInType(GProjectFile.fades.fade_in_type);
+        SetDefaultFadeOutType(GProjectFile.fades.fade_out_type);
+        SetDefaultCrossFadeType(GProjectFile.fades.cross_type);
+        SetDefaultVolumeFadeType(GProjectFile.fades.volume_type);
+        roll_off.saturation = FROM_FIXED(GProjectFile.roll_off.rDistSatur);
+        roll_off.background = ROLL_OFF_FROM_FIXED(GProjectFile.roll_off.rDistBackGround);
+        roll_off.transition = ROLL_OFF_FROM_FIXED(GProjectFile.roll_off.rDistTransitLinear);
+        roll_off.inaudible = ROLL_OFF_FROM_FIXED(GProjectFile.roll_off.rDistInaudible);
+        SetStandardRollOff(&roll_off);
+        sound_set_event_name_support(GProjectFile.event_name_support);
+        if (data) {
+            SND_fn_vFreeSnd(data);
+            data = 0;
+        }
+        if (SND_fn_lStriCmp(GProjectFile.desc.cMode, "MAP ") == 0) {
+            gs_eLoadProjectType = SND_E_DATALOADMODE_MAP;
+            if (!InitMaps()) {
+                goto failed;
+            }
+        } else if (SND_fn_lStriCmp(GProjectFile.desc.cMode, "BANK") == 0) {
+            gs_eLoadProjectType = SND_E_DATALOADMODE_BANK;
+            if (!StartBanks()) {
+                goto failed;
             }
         } else {
-            GProjectFile.toc.data = 0;
-            SND_fn_vDisplayError(E_uwSndErrorReadingFile,
-                                 "ERROR: Error reading, Size of SndToc is 0.");
+            goto failed;
         }
-    } while (0);
+        SND_fn_vCloseFileSnd(file);
+        if (RestorePlatformOutput() == 1) {
+            gs_bInitProjectDone = 1;
+            SND_fn_vQuitCriticalSectionThreadSnd();
+            return gs_bInitProjectDone;
+        }
+    } else {
+        GProjectFile.toc.data = 0;
+        SND_fn_vDisplayError(E_uwSndErrorReadingFile,
+                             "ERROR: Error reading, Size of SndToc is 0.");
+    }
 
+failed:
     gs_bInitProjectDone = 0;
     SND_fn_vDisplayError(E_uwSndGenericWarning, "ERROR: Cannot initialize project.");
     if (memory) {

@@ -58,7 +58,7 @@ class UUbiAccountManager : public UObject {
 public:
     INT GetAutoLoginIndex();                        // 0x12b350
     INT GetAccountCount();                          // 0x12b550
-    UBOOL HasPassword(INT Index);                   // 0x12b560
+    bool HasPassword(INT Index);                    // 0x12b560
     INT FindAccount(const TCHAR *UserName);         // 0x12b810
     void SetPassword(INT Index, const TCHAR *Password);                 // 0x12bbf0
     void AddAccount(const TCHAR *UserName, const TCHAR *Password, UBOOL bSavePassword, UBOOL bAutomatic);  // 0x12c110

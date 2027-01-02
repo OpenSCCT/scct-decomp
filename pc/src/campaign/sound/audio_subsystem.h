@@ -13,13 +13,14 @@ class UAudioSubsystem : public USubsystem {
 public:
     virtual ~UAudioSubsystem();
     virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
+    virtual void SetViewport(UViewport *Viewport);  // slot 26, name taken over from Versus
     virtual void VirtualSlot27();
     virtual UBOOL StopSound(AActor *Actor, USound *Sound, FLOAT FadeTime, INT Slot);
     virtual UViewport *GetViewport();
     virtual void VirtualSlot30();
-    virtual UBOOL PlaySound(AActor *Actor, USound *Sound, BYTE Slot, FLOAT Volume, INT Option4,
-                            FLOAT Option5, FLOAT Option6);
+    // The names behind Slot are those of the script function Actor.PlaySound.
+    virtual UBOOL PlaySound(AActor *Actor, USound *Sound, BYTE Slot, FLOAT Fade, INT FadeType,
+                            FLOAT dbValue, UBOOL Mask);
     virtual UBOOL IsPlaying(AActor *Actor, USound *Sound);
     virtual UBOOL IsPlayingAnyActor(AActor *Actor);
     virtual void VirtualSlot34();
@@ -69,7 +70,7 @@ public:
     virtual void VirtualSlot76();
     virtual FLOAT GetdBValueFromIntensity(BYTE MI);
     virtual void VirtualSlot78();
-    virtual void VirtualSlot79();
+    virtual UBOOL StartConversation(AActor *Actor, INT Type, INT Priority);     // 79, name invented (0x293be0)
     virtual void NotifyAudioEndConversation(AActor *Actor);
     virtual UBOOL IsAConversationPlaying(AActor *Actor);
     virtual void VirtualSlot82();
@@ -90,7 +91,7 @@ public:
     virtual void VirtualSlot97();
     virtual void VirtualSlot98();
     virtual void VirtualSlot99();
-    virtual void VirtualSlot100();
+    virtual void VirtualSlot100(AActor *Actor);                                 // called at 0x298040
     virtual void VirtualSlot101();
     virtual void VirtualSlot102();
     virtual void VirtualSlot103();

@@ -104,7 +104,7 @@ void ULevelBase::Serialize(FArchive &Ar)
 
 // ULevel::ULevel: a level without any content, for the loader
 ULevel::ULevel()
-    : unk_3a34(0), unk_3ab0(0), unk_3ab4(0), unk_3ab8(0), unk_3abc(0), unk_3ac0(0), unk_3ac4(0), unk_3ac8(0), unk_3acc(0)
+    : unk_3a34(0), unk_3ab0(0), unk_3ab4(0), unk_3ab8(0), unk_3abc(0)
 {
 }
 
@@ -112,8 +112,7 @@ ULevel::ULevel()
 //
 // An empty level with its info and the brush of the editor.
 ULevel::ULevel(UEngine *InEngine, UBOOL InRootOutside)
-    : ULevelBase(InEngine), unk_39a8(0), unk_3a34(0), unk_3ab0(0), unk_3ab4(0), unk_3ab8(0), unk_3abc(0),
-      unk_3ac0(0), unk_3ac4(0), unk_3ac8(0), unk_3acc(0)
+    : ULevelBase(InEngine), unk_39a8(0), unk_3a34(0), unk_3ab0(0), unk_3ab4(0), unk_3ab8(0), unk_3abc(0)
 {
     SetFlags(RF_Transactional);
     Model = new (GetOuter()) UModel(0, InRootOutside);

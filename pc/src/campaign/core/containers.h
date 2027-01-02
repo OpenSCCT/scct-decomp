@@ -82,6 +82,11 @@ public:
         appMemmove((BYTE *)Data + (Index + Count) * ElementSize, (BYTE *)Data + Index * ElementSize,
                    (OldNum - Index) * ElementSize);
     }
+    void InsertZeroed(INT Index, INT Count, INT ElementSize)            // in line in 0x357c40
+    {
+        Insert(Index, Count, ElementSize);
+        appMemzero((BYTE *)Data + Index * ElementSize, Count * ElementSize);
+    }
     void Remove(INT Index, INT Count, INT ElementSize);
     void Empty(INT ElementSize, INT Slack = 0)
     {
@@ -133,6 +138,7 @@ template<class T> void TArrayStorage<T>::Remove(INT Index, INT Count, INT Elemen
 class FArray : public TArrayStorage<void> {
 public:
     FArray() {}
+    void InsertZeroed(INT Index, INT Count, INT ElementSize);       // 0x3f7740
 };
 
 // A dynamic array of T.
@@ -189,6 +195,7 @@ public:
     INT AddZeroed(INT Count = 1) { return TArrayStorage<T>::AddZeroed(sizeof(T), Count); }
     void CountBytes(FArchive &Ar) { Ar.CountBytes(ArrayNum * sizeof(T), ArrayMax * sizeof(T)); }
     void Insert(INT Index, INT Count = 1) { TArrayStorage<T>::Insert(Index, Count, sizeof(T)); }
+    void InsertZeroed(INT Index, INT Count = 1) { TArrayStorage<T>::InsertZeroed(Index, Count, sizeof(T)); }
 
     void Remove(INT Index, INT Count = 1)
     {
@@ -212,7 +219,9 @@ public:
         for (INT Index = 0; Index < ArrayNum; Index++)
             if ((*this)(Index) == Item)
                 return Index;
-        return AddItem(Item);
+        INT NewIndex = Add();                           // its own copy of AddItem: 0x1ad70
+        (*this)(NewIndex) = Item;
+        return NewIndex;
     }
     INT RemoveItem(const T &Item)
     {
@@ -320,6 +329,13 @@ public:
         INT Index = Add();
         (*this)(Index) = Item;
         return Index;
+    }
+    UBOOL FindItem(const T &Item, INT &Index) const         // 0x136d80
+    {
+        for (Index = 0; Index < ArrayNum; Index++)
+            if ((*this)(Index) == Item)
+                return 1;
+        return 0;
     }
     INT FindItemIndex(const T &Item) const                  // 0xd76f0
     {
@@ -430,6 +446,16 @@ public:
             appMemcpy(Data, Other.Data, ArrayNum * sizeof(TCHAR));
     }
     FString(const TCHAR *In);                                           // 0xba00, always a call
+    // From numbers. The texts are left out of this build: every one of them gives an empty string. A script native
+    // uses the form for INT. The other types stand in the order of the functions and are not proved.
+    explicit FString(BYTE Value, INT Digits);                           // 0x3ce400
+    explicit FString(signed char Value, INT Digits);                    // 0x3ce410
+    explicit FString(_WORD Value, INT Digits);                          // 0x3ce420
+    explicit FString(short Value, INT Digits);                          // 0x3ce430
+    explicit FString(INT Value, INT Digits = 1);                        // 0x3ce440
+    explicit FString(DWORD Value, INT Digits);                          // 0x3ce450
+    explicit FString(FLOAT Value, INT Digits, INT RightDigits, INT Option4);    // 0x3ce460, four words
+    explicit FString(DOUBLE Value, INT Digits, INT RightDigits, INT Option4);   // 0x3ce470, five words
     FString(INT InCount, const TCHAR *InSrc) : TArray<TCHAR>(InCount ? InCount + 1 : 0)
     {
         if (ArrayNum)
@@ -463,7 +489,7 @@ public:
         ArrayMax = 0;
         Resize(sizeof(TCHAR));
     }
-    const TCHAR *operator*() const { return ArrayNum ? (const TCHAR *)Data : L""; }
+    const TCHAR *operator*() const { return Num() ? (const TCHAR *)Data : L""; }
     INT Len() const { return ArrayNum ? ArrayNum - 1 : 0; }
 
     UBOOL operator==(const TCHAR *Other) const { return appStricmp(**this, Other) == 0; }
@@ -481,6 +507,9 @@ public:
     FString operator*(const FString &Str) const;                // 0x1c1d0
 
     FString Caps() const;                                   // 0x1d6950
+    FString Locs() const;                                   // 0x22a890
+    void SplitInto(const TCHAR *Separator, TArray<FString> *Parts) const;   // 0x1cfc20, name invented: cuts it into parts
+    FString Replace(const TCHAR *Match, const TCHAR *Replacement) const;    // 0x178090, name invented
     FString Left(INT Count) const { return FString(Clamp(Count, 0, Len()), **this); }
     FString Right(INT Count) const { return FString(**this + Len() - Clamp(Count, 0, Len())); }
     FString Mid(INT Start, INT Count = 0x7fffffff) const;   // 0xc960

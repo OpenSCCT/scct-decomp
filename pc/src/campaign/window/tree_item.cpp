@@ -268,7 +268,7 @@ void FTreeItem::AddButton(const TCHAR *Text, FDelegate Action)
     GetTextExtentPoint32X(DC, Text, appStrlen(Text), &Size);
     ReleaseDC(*OwnerProperties, DC);
     INT Width = Size.cx + 2;
-    WCoolButton *Button = new(L"new") WCoolButton(&OwnerProperties->List, 0, Action, CBFF_ShowOver | CBFF_NoCenter);
+    WCoolButton *Button = new WCoolButton(&OwnerProperties->List, 0, Action, CBFF_ShowOver | CBFF_NoCenter);
     Buttons(Buttons.Add()) = Button;
     Button->OpenWindow(1, Rect.Max.X - Width, Rect.Min.Y, Width, Rect.Height(), Text);
     ButtonWidth += Width;

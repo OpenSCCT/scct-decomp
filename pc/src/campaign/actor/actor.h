@@ -927,7 +927,7 @@ public:
     virtual UBOOL HasPatternInfo(const FString &id);          // 107
     virtual void VirtualSlot108();                            // 108
     virtual void VirtualSlot109();                            // 109
-    virtual void VirtualSlot110(INT);                         // 110
+    virtual void VirtualSlot110(FLOAT DeltaTime);             // 110, called by AEAIManager::Tick 0x2e25d0
     virtual void VirtualSlot111();                            // 111
     virtual void VirtualSlot112();                            // 112
     virtual UBOOL hasAltEnvironmentMap() const;               // 113
@@ -1461,7 +1461,7 @@ public:
     }
 
     // Plays a sound at the actor.
-    UBOOL PlayActorSound(USound *Sound, BYTE Slot, FLOAT Volume, INT Option4, FLOAT Option5, FLOAT Option6);
+    UBOOL PlayActorSound(USound *Sound, BYTE Slot, FLOAT Fade, INT FadeType, FLOAT dbValue, UBOOL Mask);
     // The world place of a place that is given in the actor's own axes.
     FVector ToWorld(const FVector &Local) const;                            // 0x2ece0
     FVector ToWorldDir(const FVector &Local) const;                         // 0xa48b0

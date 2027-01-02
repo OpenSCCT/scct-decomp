@@ -391,6 +391,75 @@
     }
   },
   {
+    "id": "copy-snd-fn-l-get-sound-texture-count-6d4667",
+    "offset": 7161447,
+    "size": 3,
+    "inputs": [
+      "src/campaign/lib/dare/texture_count.c"
+    ],
+    "rebuilt_symbol": "_SND_fn_lGetSoundTextureCount@0",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /c /Folocal/texture_count_71.obj src/campaign/lib/dare/texture_count.c",
+    "identification": "COPY: has the same instructions as _SND_fn_lGetSoundTextureCount@0 (SND_fn_lGetSoundTextureCount: The retail campaign exports this query for the sound texture catalogue), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e",
+      "inputs_sha256": "96f400f015cdec87835ed63cb8b5e577dd07b7570b4189c3f8d0b132ca771b7f"
+    }
+  },
+  {
+    "id": "copy-c-pixel-shader1-write-version-6d466a",
+    "offset": 7161450,
+    "size": 30,
+    "inputs": [
+      "src/campaign/lib/d3dx/pixel_shader_1.cpp",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/pixel_shader_1.h",
+      "src/campaign/lib/d3dx/shader_target.h",
+      "src/campaign/lib/d3dx/shader_comment.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_program.h"
+    ],
+    "rebuilt_symbol": "?WriteVersion@CPixelShader1@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/pixel_shader_1_70o1oigz.obj src/campaign/lib/d3dx/pixel_shader_1.cpp",
+    "identification": "COPY: has the same instructions as ?WriteVersion@CPixelShader1@@UAEHXZ (CPixelShader1::WriteVersion: Writes the token with the version. Invented name), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?WriteToken@CShaderTarget@@QAEHI@Z": {
+        "va": 285118061,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EndInstruction@CShaderTarget@@QAEHXZ": {
+        "va": 285108339,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "b4a43891d3164ab24a830d08b627afc06a710d0c51b6b72fae7043b1e026705e",
+      "inputs_sha256": "b0af3fdbdadef313aeec6f37e34cbb409f5402b5d40fb4a3b87b790886324fee"
+    }
+  },
+  {
     "id": "c-pixel-shader1-declare-input-6d4688",
     "offset": 7161480,
     "size": 76,
@@ -493,6 +562,48 @@
     "match": {
       "bytes_sha256": "a206acf8ae3ae4dbd781c23b20aea9f36a422a1371753edfe9501dde8c96a3d9",
       "inputs_sha256": "649a1553356b6597f7364d08a5685f4f373cd3c68485292d09dad6e685df14d2"
+    }
+  },
+  {
+    "id": "copy-c-vertex-shader-reads-later-temporary-6d4bb7",
+    "offset": 7162807,
+    "size": 78,
+    "inputs": [
+      "src/campaign/lib/d3dx/vertex_shader.cpp",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/vertex_shader.h",
+      "src/campaign/lib/d3dx/name_table.h",
+      "src/campaign/lib/d3dx/shader_target.h",
+      "src/campaign/lib/d3dx/shader_comment.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_program.h"
+    ],
+    "rebuilt_symbol": "?ReadsLaterTemporary@CVertexShader@@UAEHPAVCCodeInstruction@@I@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/vertex_shader_70o1oigz.obj src/campaign/lib/d3dx/vertex_shader.cpp",
+    "identification": "COPY: has the same instructions as ?ReadsLaterTemporary@CVertexShader@@UAEHPAVCCodeInstruction@@I@Z (CVertexShader::ReadsLaterTemporary: Whether an instruction reads a temporary that is set again before an instruction. Invented name), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?IsNothing@CCodeInstruction@@QAEHXZ": {
+        "va": 284909014,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "9a43c3d05245ad8948904b149afd9cadd68b06f650e7ac3a1ad20d7190eb90f5",
+      "inputs_sha256": "29818f20678f1dcbb427417bbd9450285150d4cbab63247122373bde102a29fe"
     }
   },
   {
@@ -1044,6 +1155,51 @@
     }
   },
   {
+    "id": "copy-c-pixel-shader1-write-version-6d6e6f",
+    "offset": 7171695,
+    "size": 30,
+    "inputs": [
+      "src/campaign/lib/d3dx/pixel_shader_1.cpp",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/pixel_shader_1.h",
+      "src/campaign/lib/d3dx/shader_target.h",
+      "src/campaign/lib/d3dx/shader_comment.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_program.h"
+    ],
+    "rebuilt_symbol": "?WriteVersion@CPixelShader1@@UAEHXZ",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/pixel_shader_1_70o1oigz.obj src/campaign/lib/d3dx/pixel_shader_1.cpp",
+    "identification": "COPY: has the same instructions as ?WriteVersion@CPixelShader1@@UAEHXZ (CPixelShader1::WriteVersion: Writes the token with the version. Invented name), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?WriteToken@CShaderTarget@@QAEHI@Z": {
+        "va": 285118061,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EndInstruction@CShaderTarget@@QAEHXZ": {
+        "va": 285108339,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "08b3b506f83f3bee07794e502501b54aaa18457839771e520deaea64c4dc8d7a",
+      "inputs_sha256": "7d6a5d3ce61c6adf7626460b52425c94d57e190da3e001a3f7c48d50a02ce6d5"
+    }
+  },
+  {
     "id": "c-pixel-shader2-declare-sampler-6d6e8d",
     "offset": 7171725,
     "size": 158,
@@ -1391,6 +1547,48 @@
     }
   },
   {
+    "id": "copy-c-vertex-shader-reads-later-temporary-6d756f",
+    "offset": 7173487,
+    "size": 78,
+    "inputs": [
+      "src/campaign/lib/d3dx/vertex_shader.cpp",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/vertex_shader.h",
+      "src/campaign/lib/d3dx/name_table.h",
+      "src/campaign/lib/d3dx/shader_target.h",
+      "src/campaign/lib/d3dx/shader_comment.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_program.h"
+    ],
+    "rebuilt_symbol": "?ReadsLaterTemporary@CVertexShader@@UAEHPAVCCodeInstruction@@I@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/vertex_shader_70o1oigz.obj src/campaign/lib/d3dx/vertex_shader.cpp",
+    "identification": "COPY: has the same instructions as ?ReadsLaterTemporary@CVertexShader@@UAEHPAVCCodeInstruction@@I@Z (CVertexShader::ReadsLaterTemporary: Whether an instruction reads a temporary that is set again before an instruction. Invented name), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?IsNothing@CCodeInstruction@@QAEHXZ": {
+        "va": 284909014,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "7774fb0dc49c6186f2dea2c0ec9117478a1377e58194467c9b86923c9319388f",
+      "inputs_sha256": "4f02265e6e4aab769be16e303e6c09c5354640d674bbb0df23712110cabc0964"
+    }
+  },
+  {
     "id": "c-pixel-shader2-reads-too-much-6d75bd",
     "offset": 7173565,
     "size": 400,
@@ -1438,6 +1636,41 @@
     "match": {
       "bytes_sha256": "11dd0d3a8f1650bd51543c99e14ca58993e7392a0c0279f5ef8587a70da7d1ba",
       "inputs_sha256": "067f695fcfda61ce7f18a6bb576492a2d5e8f2e0678f45370b8083623176f337"
+    }
+  },
+  {
+    "id": "copy-c-pixel-shader1-is-swizzle-6d774d",
+    "offset": 7173965,
+    "size": 45,
+    "inputs": [
+      "src/campaign/lib/d3dx/pixel_shader_1.cpp",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/pixel_shader_1.h",
+      "src/campaign/lib/d3dx/shader_target.h",
+      "src/campaign/lib/d3dx/shader_comment.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/name_table.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_program.h"
+    ],
+    "rebuilt_symbol": "?IsSwizzle@CPixelShader1@@QAEHPBH0@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/pixel_shader_1_70o1oigz.obj src/campaign/lib/d3dx/pixel_shader_1.cpp",
+    "identification": "COPY: has the same instructions as ?IsSwizzle@CPixelShader1@@QAEHPBH0@Z (CPixelShader1::IsSwizzle: Whether a swizzle has the wanted components: -1 stands for any. Invented name), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "match": {
+      "bytes_sha256": "776590906124c52433eb4c490bac5cf88dcce6c717c17fd0929be00762e333e0",
+      "inputs_sha256": "8f5393de961d8463c7f8016ae04d1f4ff4f4a12f673b30e980f0a564d749e982"
     }
   },
   {
@@ -2013,6 +2246,48 @@
     "match": {
       "bytes_sha256": "f28486f002084d2a0af54686cb14176254b89c6e1ee066a7d4cf28efff9ca15c",
       "inputs_sha256": "24f45788a924e4d5a10aceca2068ded8b06ec288fa24932628c76202fdc506d3"
+    }
+  },
+  {
+    "id": "copy-c-vertex-shader-reads-later-temporary-6da50d",
+    "offset": 7185677,
+    "size": 78,
+    "inputs": [
+      "src/campaign/lib/d3dx/vertex_shader.cpp",
+      "src/campaign/lib/d3dx/buffer.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/d3dx/vertex_shader.h",
+      "src/campaign/lib/d3dx/name_table.h",
+      "src/campaign/lib/d3dx/shader_target.h",
+      "src/campaign/lib/d3dx/shader_comment.h",
+      "src/campaign/lib/d3dx/shader_parser.h",
+      "src/campaign/lib/d3dx/d3dx_error.h",
+      "src/campaign/lib/d3dx/shader_assembler.h",
+      "src/campaign/lib/d3dx/shader_nodes.h",
+      "src/campaign/lib/d3dx/shader_source.h",
+      "src/campaign/lib/d3dx/shader_tokenizer.h",
+      "src/campaign/lib/d3dx/shader_program.h"
+    ],
+    "rebuilt_symbol": "?ReadsLaterTemporary@CVertexShader@@UAEHPAVCCodeInstruction@@I@Z",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /O1 /Oi /Gz /c /Folocal/vertex_shader_70o1oigz.obj src/campaign/lib/d3dx/vertex_shader.cpp",
+    "identification": "COPY: has the same instructions as ?ReadsLaterTemporary@CVertexShader@@UAEHPAVCCodeInstruction@@I@Z (CVertexShader::ReadsLaterTemporary: Whether an instruction reads a temporary that is set again before an instruction. Invented name), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "system_headers": {
+      "ctype.h": "414cfc1d4aff8d50b6699528bea6aba14cfb2922b30697fba4af7a4a20904c5c",
+      "stddef.h": "32a8ec0ed94fd3ff3d3bc1958d25e5c76af01d572150c421ec937329ce2ff725",
+      "stdio.h": "e6d9f6ae1e7ad5a560bed69ba174cf6ab8ad467a88b720aed8d2ddd9366e8d48",
+      "stdlib.h": "ab2a6a37e92709ee0fa1170c2253261d62c37e00570d2b7922d22051444df6ce",
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "?IsNothing@CCodeInstruction@@QAEHXZ": {
+        "va": 284909014,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "68fcc7f5ae20e4cb67756a493a939f770451d1ad3728901c99004c75b6a91ff7",
+      "inputs_sha256": "b704845ebe3fb8d012a92fc24e5a2f0a9458cdc53b2b7e4e49ad7fff3ae4a97f"
     }
   },
   {
@@ -3021,6 +3296,70 @@
     "match": {
       "bytes_sha256": "531eb46447c7a2b957192b6f9cc14489e046d8e6e09a1a99cb6278dad13a6aa4",
       "inputs_sha256": "7bffd5f3d682f36def5e9abe97f86b6a13be887440b6be8a48147628a2701121"
+    }
+  },
+  {
+    "id": "jpeg-idct-float-6de660",
+    "offset": 7202400,
+    "size": 4366,
+    "inputs": [
+      "src/campaign/lib/jpeg/jidctflt.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_jpeg_idct_float@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jidctflt_70gzow.obj src/campaign/lib/jpeg/jidctflt.c",
+    "identification": "jpeg_idct_float: dequantizes and transforms one block of coefficients (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__real@3fb504f3": {
+        "va": 286713772,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3fec835e": {
+        "va": 286713768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40273d75": {
+        "va": 286713764,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f8a8bd4": {
+        "va": 286713760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284386736,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "6dd75ac532ae702c4cf64aacfc2f4ee7872441c8b88f1fed3cdbb964f3dd2abc",
+      "inputs_sha256": "0fe677a228f7186445b58393e700156718fc8cd1f63b2003b2f78b7d3afbea6c"
+    }
+  },
+  {
+    "id": "jpeg-idct-ifast-6df770",
+    "offset": 7206768,
+    "size": 2639,
+    "inputs": [
+      "src/campaign/lib/jpeg/jidctfst.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_jpeg_idct_ifast@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jidctfst_70gzow.obj src/campaign/lib/jpeg/jidctfst.c",
+    "identification": "jpeg_idct_ifast: dequantizes and transforms one block of coefficients (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "4fd7ae2100fdc5c982b48019fcfafbf6cadb1cef10edb335bf9bff2efb67a73b",
+      "inputs_sha256": "c7fdbf0140e411256fc05ded78ed317ab23dc953a745de3c0442c663566cdf1b"
     }
   }
 ]

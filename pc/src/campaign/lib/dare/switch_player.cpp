@@ -10,7 +10,7 @@ tdstBlockResourceMem *SelectElement(SwitchResource *resource, const VoiceParam *
     if (new_volume < SILENCE_VOLUME) {
         new_volume = SILENCE_VOLUME;
     }
-    long value = param->unk_ac[1 + resource->switch_index];
+    long value = param->switches[resource->switch_index];
     long i;
     SwitchElement *element;
     tdstBlockResourceMem *selected;

@@ -5,8 +5,65 @@
 #include "../../actor/level_infos.h"
 #include "../../engine/game_info_class.h"
 #include "../../engine/event_names.h"
+#include "../../math/app_math.h"
+#include "../player/echelon_player_controller.h"
+#include "../camera/player_cam.h"
+#include "../pawn/echelon_pawn.h"
 #include "weapon.h"
 #include "echelon_volume.h"
+
+// AEWeapon::GetFireDirection: the virtual function in slot 182. Spreads the shots the less accurate
+// the weapon is.
+FVector AEWeapon::GetFireDirection(const FVector &shotDir)
+{
+    INT Cone = appSqrt(RealAccuracy) * 4.5;
+    return GetVectorFrom(shotDir.Rotation(), Cone);
+}
+
+// AEWeapon::Tick: overrides the virtual function in slot 44. The accuracy of the player's weapon
+// falls while he moves the view, walks, crouches or fires. It comes back with time.
+UBOOL AEWeapon::Tick(FLOAT DeltaTime, ELevelTick TickType)
+{
+    if (!AEGameplayObject::Tick(DeltaTime, TickType))
+        return 0;
+    if (!InTargetingMode || !UseAccuracy || !Controller || !Controller->Pawn
+            || !Controller->bIsPlayer)
+        return 0;
+    AEPlayerController *Player = (AEPlayerController *)Controller;
+    AEPlayerCam *Camera = Player->m_camera;
+    FLOAT Turn = Clamp(Camera->m_dampedTurn, -1.0f, 1.0f);
+    FLOAT LookUp = Clamp(Camera->m_dampedLookUp, -1.0f, 1.0f);
+    FLOAT Movement;
+    if (IsInState(L"s_Reloading"))
+        Movement = 1.0f;
+    else
+        Movement = Max(Abs(LookUp), Abs(Turn));
+    FLOAT Best = Player->EPawn->bIsCrouched ? AccuracyBase * 0.6f : AccuracyBase;
+    AccuracyDesired = Max(Best, Player->EPawn->MovementRatio * AccuracyMovementModifier);
+    if (Movement > 0.4f)
+        AccuracyDesired = Max(AccuracyDesired,
+            Max(Best, AccuracyMovementModifier * ((Movement - 0.4f) * (1.0f / 0.6f))));
+    if (bJustFired || Player->EPawn->bWasCrouched != Player->EPawn->bIsCrouched)
+        AccuracyDesired = Min(AccuracyMovementModifier * 0.15f + Accuracy,
+            AccuracyMovementModifier);
+    bJustFired = 0;
+    Player->EPawn->bWasCrouched = Player->EPawn->bIsCrouched;
+    AActor *Target = Player->m_targetActor;
+    UBOOL OnObject = Target && Target->bIsGamePlayObject
+        && (!Target->Base || !Target->Base->bIsPawn);
+    if (Accuracy < AccuracyDesired)
+        Accuracy = AccuracyDesired;
+    else if (Accuracy != AccuracyDesired) {
+        FLOAT Ratio = Max((Accuracy - Best) / (AccuracyMovementModifier - Best), 0.01f);
+        Accuracy = Max(Best, Max(Accuracy - (OnObject ? 2.0f : 1.0f) * AccuracyReturnModifier
+            * Ratio * DeltaTime,
+            AccuracyDesired));
+    }
+    RealAccuracy = Accuracy;
+    if (Abs(Accuracy - Best) < 0.2f && OnObject)
+        RealAccuracy *= 0.2f;
+    return 1;
+}
 
 // AEWeapon::execAddAmmo: script native. Gives the weapon clips or single rounds.
 void AEWeapon::execAddAmmo(FFrame &Stack, void *const Result)

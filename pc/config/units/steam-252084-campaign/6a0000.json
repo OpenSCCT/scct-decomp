@@ -1,5 +1,169 @@
 [
   {
+    "id": "copy-destroy-4c7610-6a44bc",
+    "offset": 6964412,
+    "size": 5,
+    "inputs": [
+      "src/campaign/ubi/cleanup_thunks.c"
+    ],
+    "rebuilt_symbol": "@destroy_4c7610@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cleanup_thunks_71.obj src/campaign/ubi/cleanup_thunks.c",
+    "identification": "COPY: has the same instructions as @destroy_4c7610@4 (destroy_4c7610), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "link_bindings": {
+      "@destroy_4989e0@4": {
+        "va": 284836458,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "393eadbefb23369a655ab44df8156f8f064f94e41286518feb545140719fb3a0",
+      "inputs_sha256": "e67b2b69201cb1b58118f3b02c5ca13508a9cbf5c52028cd0fcec6dbbfb5241d"
+    }
+  },
+  {
+    "id": "process-data-simple-main-6a5ac0",
+    "offset": 6970048,
+    "size": 110,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmainct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_process_data_simple_main@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmainct_70gzow.obj src/campaign/lib/jpeg/jdmainct.c",
+    "identification": "process_data_simple_main: passes the data on without context rows. Identified by its place in the structure that jinit_d_main_controller fills; the name is that of the public release.",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "e5b7b39c0f5eb8c9ce269b1496a6aefef0c05f94f78385469c221dfc49ab26f8",
+      "inputs_sha256": "af205d037f62691dfe43f31adec511ded3b7d34d325f19ad54d9f27da074e4d9"
+    }
+  },
+  {
+    "id": "process-data-context-main-6a5b30",
+    "offset": 6970160,
+    "size": 303,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmainct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_process_data_context_main@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmainct_70gzow.obj src/campaign/lib/jpeg/jdmainct.c",
+    "identification": "process_data_context_main: passes the data on with context rows. Identified by its place in the structure that jinit_d_main_controller fills; the name is that of the public release.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_set_bottom_pointers@4": {
+        "va": 284842512,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_set_wraparound_pointers@4": {
+        "va": 284842288,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "d7e11d1f64f6b43dfb23e7976bec785af78b7b7d126cf1580e424474d4f9409c",
+      "inputs_sha256": "5aa5a807333016aa56881ac22cc45ddfd26bcd4bd5e28a41ab01990e542ca932"
+    }
+  },
+  {
+    "id": "start-pass-main-6a5c60",
+    "offset": 6970464,
+    "size": 100,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmainct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_pass_main@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmainct_70gzow.obj src/campaign/lib/jpeg/jdmainct.c",
+    "identification": "start_pass_main: starts a pass. Identified by its place in the structure that jinit_d_main_controller fills; the name is that of the public release.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_process_data_context_main@16": {
+        "va": 284842800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_make_funny_pointers@4": {
+        "va": 284841952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_process_data_simple_main@16": {
+        "va": 284842688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "3da91ab53a5dbbb2e88208c65aa347b54bd6fa3dc6dc64b7c6e56349586ecff1",
+      "inputs_sha256": "753d04a3f3cbbabc2b091cdf2214c60a59f7f06257a2a682c2da9286ef61102c"
+    }
+  },
+  {
+    "id": "jinit-d-main-controller-6a5cd0",
+    "offset": 6970576,
+    "size": 204,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmainct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_d_main_controller@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmainct_70gzow.obj src/campaign/lib/jpeg/jdmainct.c",
+    "identification": "jinit_d_main_controller: creates this module. Identified by the function it installs and the buffer it allocates; the name is that of the public release.",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_main@8": {
+        "va": 284843104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_alloc_funny_pointers@4": {
+        "va": 284841776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "bcec0602b03b9d0ec973406009836f050660bd385931b549a3c3deea0c621c5d",
+      "inputs_sha256": "0ba536d43b71a66bd2cfa2992f5e3824c894e927081b6be28357b3ba61117e1d"
+    }
+  },
+  {
+    "id": "start-i-mcu-row-6a5da0",
+    "offset": 6970784,
+    "size": 77,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_iMCU_row@4",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdcoefct_71gzoa.obj src/campaign/lib/jpeg/jdcoefct.c",
+    "identification": "start_iMCU_row: resets the counters within an iMCU row for a new row (name from the release)",
+    "rebuilt_storage_class": 3,
+    "match": {
+      "bytes_sha256": "535c631cd152b0c7bf72c893abf4bad9984edd5ab65e52e1ec174ea758d4e3c2",
+      "inputs_sha256": "0cd3e2b9355ffe7332415e6355451e0421700f03ce682173e86d84c84fc69b9a"
+    }
+  },
+  {
     "id": "start-input-pass-6a5df0",
     "offset": 6970864,
     "size": 22,
@@ -22,7 +186,7 @@
     },
     "match": {
       "bytes_sha256": "94a91ca8f0ff47a3b3ae7a56c834604efd04e88d1840217b7962cce23fd79c8a",
-      "inputs_sha256": "066c6c36e89423da0d66ec7877580f22a0f9468caefdb3644543dabb5722efe6"
+      "inputs_sha256": "d6b766a67f91930d430c44b05c66813c8cfff09e7fff50976f9e5285471a2906"
     }
   },
   {
@@ -48,7 +212,66 @@
     },
     "match": {
       "bytes_sha256": "892831f4c90b723ce87a225c95709e99b3e5e272ebea4daf36d1f420a4c5edd3",
-      "inputs_sha256": "391efc91f91c5628b16a8a9141e5499d5fbbc47b4b56666e741c15325088fbf0"
+      "inputs_sha256": "45ba74b1abe736e2deba748aa75b566b8292db26499f5f847bbd814eec8f5a3d"
+    }
+  },
+  {
+    "id": "dummy-consume-data-6a60b0",
+    "offset": 6971568,
+    "size": 5,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_dummy_consume_data@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdcoefct_70gzoa.obj src/campaign/lib/jpeg/jdcoefct.c",
+    "identification": "dummy_consume_data: the consume-input routine when the data is not buffered (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "5fed5afb29946811bf02359627a94bc01d08d31b779528feaadde3866af9c855",
+      "inputs_sha256": "82f181b5d9ef963e9d2f5fa7619b1eff70ec8ed7ea6b07464b9062e66ddad72e"
+    }
+  },
+  {
+    "id": "consume-data-6a60c0",
+    "offset": 6971584,
+    "size": 562,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_consume_data@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdcoefct_70gzoa.obj src/campaign/lib/jpeg/jdcoefct.c",
+    "identification": "consume_data: reads one iMCU row of coefficients into the full-image buffer (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "621b64f1f757f8fee0f4c6afd59f3f17958a064c7eba29dcfbca3ad74e7b6260",
+      "inputs_sha256": "c8b468173914b7959be2ea92c8ec93f4753598dfa1a1d41e4fd99a5e6ea98f25"
+    }
+  },
+  {
+    "id": "decompress-data-6a6300",
+    "offset": 6972160,
+    "size": 400,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_decompress_data@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdcoefct_70gzoa.obj src/campaign/lib/jpeg/jdcoefct.c",
+    "identification": "decompress_data: returns one iMCU row from the full-image buffer (name from the release)",
+    "match": {
+      "bytes_sha256": "e3448552c4bffe1e8296580b5ca9963c9be975685638433d340f26ec6bf2208e",
+      "inputs_sha256": "8163c9c3588cc66ee584842660f8e30047bb92cc2f71aa66f6a6917427ca6eb6"
     }
   },
   {
@@ -74,7 +297,1354 @@
     },
     "match": {
       "bytes_sha256": "0734b89bd8ffed86e8aeadccd4ec949998658987101d0e6bca29a9433e1f7b9e",
-      "inputs_sha256": "0bf9a02424b5ca5bd28d31095fb0f15b41f46f8e3937da8523947f1d3f0e5c9f"
+      "inputs_sha256": "3f4412fd52fe72c5a0ce9a8015c91f1134938f65156e867b4e131d684f8d2da9"
+    }
+  },
+  {
+    "id": "start-output-pass-6a6c40",
+    "offset": 6974528,
+    "size": 79,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_output_pass@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdcoefct_70gzoa.obj src/campaign/lib/jpeg/jdcoefct.c",
+    "identification": "start_output_pass: initializes for an output processing pass, with smoothing when it applies (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_smoothing_ok@4": {
+        "va": 284845200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decompress_smooth_data@8": {
+        "va": 284845536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decompress_data@8": {
+        "va": 284844800,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "340223c8a899baf3ec4245a146a5a2dd831d621c73e610453fb98bbc7eccf2e1",
+      "inputs_sha256": "7b305e808a7de39ee3ea03e6c712bad264ff858f0784f978447a9fd563fcf943"
+    }
+  },
+  {
+    "id": "jinit-d-coef-controller-6a6c90",
+    "offset": 6974608,
+    "size": 314,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_d_coef_controller@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdcoefct_70gzoa.obj src/campaign/lib/jpeg/jdcoefct.c",
+    "identification": "jinit_d_coef_controller: creates the coefficient buffer controller (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_input_pass@4": {
+        "va": 284843504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_start_output_pass@4": {
+        "va": 284847168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jround_up@8": {
+        "va": 284684432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_consume_data@4": {
+        "va": 284844224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decompress_data@8": {
+        "va": 284844800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_dummy_consume_data@4": {
+        "va": 284844208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decompress_onepass@8": {
+        "va": 284843536,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "3cc92a65dc62a0dcea554319b0343658b004b98748b1b68cbdb56a687ca81d56",
+      "inputs_sha256": "b9a8966f7169049d8928eb5c6885911cfbd4c1258ec24018dccc002a4eba1872"
+    }
+  },
+  {
+    "id": "jpeg-make-d-derived-tbl-6a6dd0",
+    "offset": 6974928,
+    "size": 707,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdhuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_jpeg_make_d_derived_tbl@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdhuff_70gzoa.obj src/campaign/lib/jpeg/jdhuff.c",
+    "identification": "jpeg_make_d_derived_tbl: computes the derived values of a Huffman table (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "bcedacd792c736b7096ca1484438518fbee8c1dae298b05649514525b588b6ed",
+      "inputs_sha256": "0011fae04348a5f0b2f2aafe2ee73b30af88a5f2430bc1cf94b07060c1848214"
+    }
+  },
+  {
+    "id": "jpeg-fill-bit-buffer-6a70a0",
+    "offset": 6975648,
+    "size": 285,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdhuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_jpeg_fill_bit_buffer@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdhuff_70gzoa.obj src/campaign/lib/jpeg/jdhuff.c",
+    "identification": "jpeg_fill_bit_buffer: loads the bit buffer to at least nbits (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "06fb84de6b2bebff52285ccc8874708bf2ea99b73541507c24313211105e4dd4",
+      "inputs_sha256": "e74fcd358a94ae41944373590cdbc425f8e31721d4a137ce1bc19887e92d851f"
+    }
+  },
+  {
+    "id": "jpeg-huff-decode-6a71c0",
+    "offset": 6975936,
+    "size": 218,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdhuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_jpeg_huff_decode@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdhuff_70gzoa.obj src/campaign/lib/jpeg/jdhuff.c",
+    "identification": "jpeg_huff_decode: decodes a code that the lookahead table does not hold (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jpeg_fill_bit_buffer@16": {
+        "va": 284848288,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "3bd618b299ce7047eb0b9e5dde58cc4ff8fef1140cbdc98357508e8651b14daa",
+      "inputs_sha256": "e90f86041cf76524026556bf19c3ccf38b26bec80be0750ce46534e3f986c2a9"
+    }
+  },
+  {
+    "id": "decode-mcu-6a7310",
+    "offset": 6976272,
+    "size": 1038,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdhuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_decode_mcu@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdhuff_70gzoa.obj src/campaign/lib/jpeg/jdhuff.c",
+    "identification": "decode_mcu: decodes one MCU of Huffman-compressed coefficients (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_process_restart@4": {
+        "va": 284848800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fill_bit_buffer@16": {
+        "va": 284848288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_huff_decode@20": {
+        "va": 284848576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_extend_test": {
+        "va": 286684168,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_extend_offset": {
+        "va": 286684232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_natural_order": {
+        "va": 286667000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "bd2da9bbe2d0612e30623910a3359ba96172900a3ecea6bdb75feb98612b95f6",
+      "inputs_sha256": "9290647f2f2f2487b01e6b2157b64d32a751fbfd8706e576ec80fb63220b948b"
+    }
+  },
+  {
+    "id": "start-pass-huff-decoder-6a7720",
+    "offset": 6977312,
+    "size": 313,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdhuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_start_pass_huff_decoder@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdhuff_70gzoa.obj src/campaign/lib/jpeg/jdhuff.c",
+    "identification": "start_pass_huff_decoder: initializes for a Huffman-compressed scan (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jpeg_make_d_derived_tbl@16": {
+        "va": 284847568,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "4bd1890263562cb7e2149bef74e102645fa675b25633d0d3c581689aea203385",
+      "inputs_sha256": "88cd6d3fdb38a5173bb46b7872a6a13b02864c38fab3a123c38951ae9ace8cc7"
+    }
+  },
+  {
+    "id": "jinit-huff-decoder-6a7860",
+    "offset": 6977632,
+    "size": 62,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdhuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_jinit_huff_decoder@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Oa /c /Folocal/jdhuff_70gzoa.obj src/campaign/lib/jpeg/jdhuff.c",
+    "identification": "jinit_huff_decoder: creates the sequential Huffman decoder (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_huff_decoder@4": {
+        "va": 284849952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decode_mcu@8": {
+        "va": 284848912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "5170ec4aa5eb94511d1d29ae01e07314b5d21293b2c47c5ac7762b9cfdd88067",
+      "inputs_sha256": "d31f0abb564b4e111a06fe727eec4635d008604bd67d2605a42452fbc5bcc9e8"
+    }
+  },
+  {
+    "id": "decode-mcu-dc-first-6a7910",
+    "offset": 6977808,
+    "size": 536,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_decode_mcu_DC_first@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdphuff_70gzow.obj src/campaign/lib/jpeg/jdphuff.c",
+    "identification": "decode_mcu_DC_first: decodes an MCU of a DC initial scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_process_restart@4": {
+        "va": 284850336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fill_bit_buffer@16": {
+        "va": 284848288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_huff_decode@20": {
+        "va": 284848576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_p_extend_test": {
+        "va": 286684296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_p_extend_offset": {
+        "va": 286684360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "1994c9e05c7e202aabf9b90f816d708bd36ee2a547f3789d94d310bdf271dd65",
+      "inputs_sha256": "96021ef40d5ae9bde704869083224b21b27ea48e537ddbc7ab42003008a0974c"
+    }
+  },
+  {
+    "id": "decode-mcu-ac-first-6a7b30",
+    "offset": 6978352,
+    "size": 567,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_decode_mcu_AC_first@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdphuff_70gzow.obj src/campaign/lib/jpeg/jdphuff.c",
+    "identification": "decode_mcu_AC_first: decodes an MCU of an AC initial scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_process_restart@4": {
+        "va": 284850336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fill_bit_buffer@16": {
+        "va": 284848288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_huff_decode@20": {
+        "va": 284848576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_p_extend_test": {
+        "va": 286684296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_p_extend_offset": {
+        "va": 286684360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_natural_order": {
+        "va": 286667000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f489ce7c3f362faf5fdd18e3b0b597a34cad480a806bfb1d5cba1f375595712c",
+      "inputs_sha256": "6231f5b7b61d3d3ac359d21530ef72df2ae61463fa78384f7c406ba5860e5d6a"
+    }
+  },
+  {
+    "id": "decode-mcu-dc-refine-6a7d70",
+    "offset": 6978928,
+    "size": 243,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_decode_mcu_DC_refine@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdphuff_70gzow.obj src/campaign/lib/jpeg/jdphuff.c",
+    "identification": "decode_mcu_DC_refine: decodes an MCU of a DC refinement scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_process_restart@4": {
+        "va": 284850336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fill_bit_buffer@16": {
+        "va": 284848288,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "46bc91c30447852013a1ed73f34fef190f688cd6910fb3763666c539903030a6",
+      "inputs_sha256": "512829415fbdaa1a302b29e83a047faca15d8735cb53fb8dfccbaae562c8b5ac"
+    }
+  },
+  {
+    "id": "decode-mcu-ac-refine-6a7e70",
+    "offset": 6979184,
+    "size": 998,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_decode_mcu_AC_refine@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdphuff_70gzow.obj src/campaign/lib/jpeg/jdphuff.c",
+    "identification": "decode_mcu_AC_refine: decodes an MCU of an AC refinement scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_process_restart@4": {
+        "va": 284850336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_fill_bit_buffer@16": {
+        "va": 284848288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_huff_decode@20": {
+        "va": 284848576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_natural_order": {
+        "va": 286667000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "4cb4fc499e9ab8496ff024e69bf70ab57d8ecd98aab558128d8ba18c8c763afa",
+      "inputs_sha256": "fbc7698874711bb7addd4c4a5a82dd776ea3eb683de177284f79f4fa9c9d97ab"
+    }
+  },
+  {
+    "id": "start-pass-phuff-decoder-6a8260",
+    "offset": 6980192,
+    "size": 570,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_start_pass_phuff_decoder@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdphuff_70gzow.obj src/campaign/lib/jpeg/jdphuff.c",
+    "identification": "start_pass_phuff_decoder: initializes for a Huffman-compressed scan of a progressive file (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_decode_mcu_DC_first@8": {
+        "va": 284850448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decode_mcu_AC_first@8": {
+        "va": 284850992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decode_mcu_DC_refine@8": {
+        "va": 284851568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_decode_mcu_AC_refine@8": {
+        "va": 284851824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_make_d_derived_tbl@16": {
+        "va": 284847568,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "72d281ad71b9fb9356ae28111aa10ccaaf5a6a1362418a7bf5b4ea0670d107e5",
+      "inputs_sha256": "d18bb0ad2ac28ad44557bd628583a48f7a469eafa1408d8228db9ad57cafc75d"
+    }
+  },
+  {
+    "id": "jinit-phuff-decoder-6a84a0",
+    "offset": 6980768,
+    "size": 95,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdhuff.h"
+    ],
+    "rebuilt_symbol": "_jinit_phuff_decoder@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdphuff_70gzow.obj src/campaign/lib/jpeg/jdphuff.c",
+    "identification": "jinit_phuff_decoder: creates the progressive Huffman decoder (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_phuff_decoder@4": {
+        "va": 284852832,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "af3cc819349811138cf08d2804f1d0386a846e3804300498732443915edb59cf",
+      "inputs_sha256": "0e490564c7cb9d5f5cf6e3c932f2b97bb7ea27d2bb1aafdd0c1f5b227010dfb5"
+    }
+  },
+  {
+    "id": "start-pass-6a8500",
+    "offset": 6980864,
+    "size": 1040,
+    "inputs": [
+      "src/campaign/lib/jpeg/jddctmgr.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_start_pass@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jddctmgr_70gzow.obj src/campaign/lib/jpeg/jddctmgr.c",
+    "identification": "start_pass: selects the DCT routines for an output pass and builds the multiplier tables (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "link_bindings": {
+      "_jpeg_idct_1x1@20": {
+        "va": 285090576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_idct_2x2@20": {
+        "va": 285090112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_idct_4x4@20": {
+        "va": 285088384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_idct_islow_mmx@20": {
+        "va": 285088304,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_idct_islow_pentium@20": {
+        "va": 285086496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_idct_islow@20": {
+        "va": 285082048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_idct_ifast@20": {
+        "va": 285079408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_idct_float@20": {
+        "va": 285075040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_aanscalefactor": {
+        "va": 286684552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_aanscales": {
+        "va": 286684424,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "623b169700f5ebcfefe77bbed7d189f62cfb73e26dd84b4f54c04a3d30c374d4",
+      "inputs_sha256": "3b01f7e3c2da620305c3031740a30e803829f188fdebd84a5e9826864d97c78b"
+    }
+  },
+  {
+    "id": "jinit-inverse-dct-6a8910",
+    "offset": 6981904,
+    "size": 126,
+    "inputs": [
+      "src/campaign/lib/jpeg/jddctmgr.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_jinit_inverse_dct@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jddctmgr_70gzow.obj src/campaign/lib/jpeg/jddctmgr.c",
+    "identification": "jinit_inverse_dct: creates the inverse DCT manager (name from the release)",
+    "system_headers": {
+      "string.h": "682d55312354529fdd23520c5c004863b63c8ba0bb2e8c2ec35c9301fdcd22d1"
+    },
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass@4": {
+        "va": 284853504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "79deaacd9f9177877e30f7c87218af6f10e80113487ed00ed1621435ac44ddea",
+      "inputs_sha256": "ee9e5f111c88ab94d049a03cf872e7d540e8f1f59093afb072484b6b1e26df4c"
+    }
+  },
+  {
+    "id": "post-process-1pass-6a8990",
+    "offset": 6982032,
+    "size": 122,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdpostct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_post_process_1pass@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdpostct_70gzow.obj src/campaign/lib/jpeg/jdpostct.c",
+    "identification": "post_process_1pass: upsamples into the strip buffer and quantizes it (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "dc2a25157e48d63c466878b9517e7df54265d7a66bad04c883e89a87aea512e6",
+      "inputs_sha256": "66e4afb34c4d800f604f2da0de6cfb4d21aa03f7ff46f0d241f9f81df8b9613e"
+    }
+  },
+  {
+    "id": "start-pass-dpost-6a8a10",
+    "offset": 6982160,
+    "size": 117,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdpostct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_pass_dpost@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdpostct_70gzow.obj src/campaign/lib/jpeg/jdpostct.c",
+    "identification": "start_pass_dpost: initializes for a processing pass (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_post_process_1pass@28": {
+        "va": 284854672,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f7fa44b14188fcd697a867998f51958759e3a5a8b24a9c8a9e9a80bd8273aec0",
+      "inputs_sha256": "c0c637642214532c6ccaaee2d0563b485db38b24cbcb23991c3da32056f0cb60"
+    }
+  },
+  {
+    "id": "jinit-d-post-controller-6a8a90",
+    "offset": 6982288,
+    "size": 103,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdpostct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_d_post_controller@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdpostct_70gzow.obj src/campaign/lib/jpeg/jdpostct.c",
+    "identification": "jinit_d_post_controller: creates the postprocessing controller (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_dpost@8": {
+        "va": 284854800,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "28fd73e9dc8c1eddd4298e1192c662d83ad6a4ff7c7a118037d9c5f55471435c",
+      "inputs_sha256": "00378ef929835dea915aee7979e6e078740decebf87c3c98ab8e28985481def0"
+    }
+  },
+  {
+    "id": "start-pass-upsample-6a8b00",
+    "offset": 6982400,
+    "size": 28,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_pass_upsample@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "start_pass_upsample: initializes for an upsampling pass (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "2a2c42793897216a58ea45c2e1588fa7536ef323cabfdd9256b8a7251d6d59a5",
+      "inputs_sha256": "c35d66ae4f656c2e2ec543c066a47f7e22b2eca1ee127a630047c089bd916617"
+    }
+  },
+  {
+    "id": "sep-upsample-6a8b20",
+    "offset": 6982432,
+    "size": 223,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_sep_upsample@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "sep_upsample: upsamples each component on its own, then converts the colors (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "001ec1b252c4ef792e8e48e8cd728ae3c45c3625ae11a3e2d335e5fa75608295",
+      "inputs_sha256": "869f6b0adcea2d474b4047f719db645ab9e48f00b2772f90d413db86e41fa101"
+    }
+  },
+  {
+    "id": "fullsize-upsample-6a8c00",
+    "offset": 6982656,
+    "size": 13,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_fullsize_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "fullsize_upsample: passes a component that needs no upsampling on (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "61036ccd1df5e236df736cb8e51d41bd1397bbb6d9b1979a19593664b1c1300a",
+      "inputs_sha256": "be4a35e3032661acf98a21d81bcbea48a5e48e8c67f893486493baf0563d456c"
+    }
+  },
+  {
+    "id": "noop-upsample-6a8c10",
+    "offset": 6982672,
+    "size": 13,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_noop_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "noop_upsample: the method of a component nobody needs (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "bf088145eae9c5071d6b0e1b9dba36d34309e777a03a7b23b97d61254f8a6451",
+      "inputs_sha256": "d5bd2ba7aa719271f48a730320b1b849c09250a978ab13dacabb72e3e36f69a0"
+    }
+  },
+  {
+    "id": "int-upsample-6a8c20",
+    "offset": 6982688,
+    "size": 247,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_int_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "int_upsample: replicates pixels by any integral factors (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f30f833c4f70bed160181dd07b7c02b1fd995012e09cbd371a675b0dc8f2cb6b",
+      "inputs_sha256": "0225db3191d4e660c0be296d7975a29e8de288f2bf8baa12cfa8157a29d06ef1"
+    }
+  },
+  {
+    "id": "h2v1-upsample-6a8d20",
+    "offset": 6982944,
+    "size": 83,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v1_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "h2v1_upsample: doubles each pixel horizontally (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "5bda7b27107d48cdbd9f8bdd489330c0fff88b601730f6ec90eeb0f65db362db",
+      "inputs_sha256": "a97f724a64f734a75bdeca329cdcc9f17ae0c4993473b2604b34f3fa918a7094"
+    }
+  },
+  {
+    "id": "h2v2-upsample-6a8d80",
+    "offset": 6983040,
+    "size": 127,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v2_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "h2v2_upsample: doubles each pixel in both directions (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "ced8b71cbde8d81a6b375fd89013d29975f63159d8450b5b45b8877183c80e52",
+      "inputs_sha256": "197c65a04849fbaa708a30f7fbb827b713e09ad382c6a1604115f566398829de"
+    }
+  },
+  {
+    "id": "h2v1-fancy-upsample-6a9880",
+    "offset": 6985856,
+    "size": 123,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v1_fancy_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "h2v1_fancy_upsample: picks the MMX or the C form of the 2:1 horizontal triangle filter; the MMX form needs rows on 8-byte boundaries",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_h2v1_fancy_upsample_mmx@16": {
+        "va": 284856000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v1_fancy_upsample_c@16": {
+        "va": 284855808,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "696c28a4cbe11ebf81c6fb8e653f37de035294ada163f4de88b4c95b651f24df",
+      "inputs_sha256": "744f41139ff2cf211088c7aebc5e1ed3dca7bda79c33f9d3497f58cf654f851b"
+    }
+  },
+  {
+    "id": "h2v2-fancy-upsample-6a9900",
+    "offset": 6985984,
+    "size": 121,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v2_fancy_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "h2v2_fancy_upsample: picks the MMX or the C form of the 2:1 triangle filter in both directions",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_h2v2_fancy_upsample_mmx@16": {
+        "va": 284857008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_fancy_upsample_c@16": {
+        "va": 284856656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "d9bae79a49b947ffb65a4f6a1ca6b615cd16ff6e1adc24684030cc7e44961c64",
+      "inputs_sha256": "fa58dacc2e89a5c2b9021cadb46fbb55d31ec93d6816546fa2fcebc6665076b6"
+    }
+  },
+  {
+    "id": "jinit-upsampler-6a9980",
+    "offset": 6986112,
+    "size": 495,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdsample.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_upsampler@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdsample_70gzow.obj src/campaign/lib/jpeg/jdsample.c",
+    "identification": "jinit_upsampler: selects the upsampling method of each component (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_upsample@4": {
+        "va": 284855040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_sep_upsample@28": {
+        "va": 284855072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_noop_upsample@16": {
+        "va": 284855312,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_fullsize_upsample@16": {
+        "va": 284855296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v1_fancy_upsample@16": {
+        "va": 284858496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v1_upsample@16": {
+        "va": 284855584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_fancy_upsample@16": {
+        "va": 284858624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_upsample@16": {
+        "va": 284855680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_int_upsample@16": {
+        "va": 284855328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jround_up@8": {
+        "va": 284684432,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "89570e837154210335eab58e0c4c52e42dca394ef9c24eea7f8dcc544c0ca00e",
+      "inputs_sha256": "00f538c1cb8e750fe8a127322f0af3395a5a945747edf1d34bf0ac13f1e0946e"
+    }
+  },
+  {
+    "id": "ycc-rgb-convert-6a9c40",
+    "offset": 6986816,
+    "size": 301,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_ycc_rgb_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "ycc_rgb_convert: converts rows from YCbCr to RGB (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "6cb90bb06dc9a66036b899172bf15e1fb120a310a4b9132755dc547e53e4b8f4",
+      "inputs_sha256": "5fde0ca7abbef5af1f6b55a19dfcde421e20e1c4090ae0b230fa28dfcb39e0be"
+    }
+  },
+  {
+    "id": "null-convert-6a9ee0",
+    "offset": 6987488,
+    "size": 132,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_null_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "null_convert: rearranges planes into pixels without converting them (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "f577cf22fca4314cae0b696f274ffced1e71caf88aa6092cdb1efdebe1368768",
+      "inputs_sha256": "b62cf8660e14686361e542cccd03935b97f30cef820785baaa84d52e99d13b39"
+    }
+  },
+  {
+    "id": "grayscale-convert-6a9f70",
+    "offset": 6987632,
+    "size": 40,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_grayscale_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "grayscale_convert: copies the luminance plane (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "e28d9f4f4433f159ec1c85684dec8bcc1c5955e4b27307c676591c13a1e6d93a",
+      "inputs_sha256": "217042501aec85929a210d21ba09ad0073c10a5554d3b70c891f6b3ce12cda04"
+    }
+  },
+  {
+    "id": "gray-rgb-convert-6a9fa0",
+    "offset": 6987680,
+    "size": 96,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_gray_rgb_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "gray_rgb_convert: writes each luminance value three times (name from the release)",
+    "match": {
+      "bytes_sha256": "52b178ddabe0f082be145d9e3e8600a6c4c6bd0c9a8f3f9a517632d1b548cb9e",
+      "inputs_sha256": "24b0ae416623ae3e7109a9e2c4d42db560f8b3c89f47b68910569016ceeb4439"
+    }
+  },
+  {
+    "id": "ycck-cmyk-convert-6aa000",
+    "offset": 6987776,
+    "size": 358,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_ycck_cmyk_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "ycck_cmyk_convert: converts Adobe-style YCCK to CMYK (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "ec4f3cad8c0eb271192fdfbae854252727e10c40a903b11ec73e4b5604958b45",
+      "inputs_sha256": "af5085a3209f681aecc702fc718e5de7dcc45bec47fbd852c5880f4898146428"
+    }
+  },
+  {
+    "id": "cmyk-rgb-convert-6aadd0",
+    "offset": 6991312,
+    "size": 471,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_cmyk_rgb_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "cmyk_rgb_convert: converts Adobe-style inverted CMYK to RGB (name invented)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "357d628131f19d54194707dc22ad5e3dae591dd2ee26210f3b93f8599692f4b6",
+      "inputs_sha256": "0da1d5dec958faa2b3b0f129f06a0d56e03e816a7f7f54efac004386364928f2"
+    }
+  },
+  {
+    "id": "ycck-rgb-convert-6aafb0",
+    "offset": 6991792,
+    "size": 552,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_ycck_rgb_convert@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "ycck_rgb_convert: converts Adobe-style YCCK to RGB (name invented)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "3131768573c020a1f965e79485f00914cd686d230c36362c1bba7913dda3fae0",
+      "inputs_sha256": "757a31dd543a2a64c9ec1ecd5b460b74f61088f969351759e61e23fd5a7c127e"
+    }
+  },
+  {
+    "id": "start-pass-dcolor-6ab1e0",
+    "offset": 6992352,
+    "size": 3,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_start_pass_dcolor@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "start_pass_dcolor: an empty pass method (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "inputs_sha256": "375faa3f9ac829eff16da8d6a051a7c8c5c85b610f4a76939881feba3a3ae4d4"
+    }
+  },
+  {
+    "id": "jinit-color-deconverter-6ab1f0",
+    "offset": 6992368,
+    "size": 464,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdcolor.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdcolor_mmx.h"
+    ],
+    "rebuilt_symbol": "_jinit_color_deconverter@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdcolor_70gzow.obj src/campaign/lib/jpeg/jdcolor.c",
+    "identification": "jinit_color_deconverter: selects the output color conversion (name from the release)",
+    "link_bindings": {
+      "_start_pass_dcolor@4": {
+        "va": 284864992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_null_convert@20": {
+        "va": 284860128,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ycck_cmyk_convert@20": {
+        "va": 284860416,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_build_ycc_rgb_table@4": {
+        "va": 284859248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ycc_rgb_convert@20": {
+        "va": 284859456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ycc_rgb_convert_mmx@20": {
+        "va": 284859760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_gray_rgb_convert@20": {
+        "va": 284860320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_cmyk_rgb_convert@20": {
+        "va": 284863952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_build_cmyk_rgb_table@4": {
+        "va": 284860784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_ycck_rgb_convert@20": {
+        "va": 284864432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_grayscale_convert@20": {
+        "va": 284860272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "aaa418acd72889b86803548368736d36e7a0f3d40d4d8363e3097ab2877ec31c",
+      "inputs_sha256": "a266f9c5afa1ef708cde146ef5a5479330832c0a59a32fb4ecd4c1f777294f67"
+    }
+  },
+  {
+    "id": "start-pass-merged-upsample-6ab490",
+    "offset": 6993040,
+    "size": 26,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmerge.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_pass_merged_upsample@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmerge_70gzow.obj src/campaign/lib/jpeg/jdmerge.c",
+    "identification": "start_pass_merged_upsample: starts an upsampling pass (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "8ba71e0989b1a16d0a7d99304b334e35e86587ad5fff7f85349ce54a60647bc5",
+      "inputs_sha256": "8713680a1c7c26d8aeaf2b7487748cac12c1cd022fb172b8d024f269356a905b"
+    }
+  },
+  {
+    "id": "merged-2v-upsample-6ab4b0",
+    "offset": 6993072,
+    "size": 203,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmerge.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_merged_2v_upsample@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmerge_70gzow.obj src/campaign/lib/jpeg/jdmerge.c",
+    "identification": "merged_2v_upsample: control routine of the 2:1 vertical case (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jcopy_sample_rows@24": {
+        "va": 284684464,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "b0c5c7f36386fa7d42358ed8262dbac5eb42368688954bda1f8136a176c7706f",
+      "inputs_sha256": "89a3c1394b360ccd5a32152d07d3b165778a63f0c41f0c3e8664e99a8cd8bbba"
+    }
+  },
+  {
+    "id": "merged-1v-upsample-6ab580",
+    "offset": 6993280,
+    "size": 57,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmerge.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_merged_1v_upsample@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmerge_70gzow.obj src/campaign/lib/jpeg/jdmerge.c",
+    "identification": "merged_1v_upsample: control routine of the 1:1 vertical case (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "6287481b65cff726458d02514363cac57842863bacc98bcbc71f84e2cfef8113",
+      "inputs_sha256": "49c291c49f0a5e078ff2d9efea7cecc8e3bdd9671e48fff085a31b30a36eccdd"
+    }
+  },
+  {
+    "id": "h2v1-merged-upsample-6ab5c0",
+    "offset": 6993344,
+    "size": 336,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmerge.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v1_merged_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmerge_70gzow.obj src/campaign/lib/jpeg/jdmerge.c",
+    "identification": "h2v1_merged_upsample: upsamples and converts for 2:1 horizontal and 1:1 vertical (name from the release)",
+    "match": {
+      "bytes_sha256": "053d7cc650774d01ad06e158e859be384cfe2ce24846f9d1f9f195224eba8212",
+      "inputs_sha256": "8d381d13a1f3042bb3fa3b47d30436a0e3d4ee9878d989fc6f59b87644cafc31"
+    }
+  },
+  {
+    "id": "h2v2-merged-upsample-6abe50",
+    "offset": 6995536,
+    "size": 59,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmerge.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_h2v2_merged_upsample@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmerge_70gzow.obj src/campaign/lib/jpeg/jdmerge.c",
+    "identification": "h2v2_merged_upsample: picks the C or the MMX routine by the DCT method (split invented)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_h2v2_merged_upsample_c@16": {
+        "va": 284866320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_merged_upsample_mmx@16": {
+        "va": 284866880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "6762089267496b3143680086f8252e62cdbfe4d69ccf70a205e934672eb1b1c7",
+      "inputs_sha256": "eabd39d28adf0ba05bb1d9306f6f86e82a3aa54435f1c6f28aa54e59515fe05a"
+    }
+  },
+  {
+    "id": "jinit-merged-upsampler-6abe90",
+    "offset": 6995600,
+    "size": 124,
+    "inputs": [
+      "src/campaign/lib/jpeg/jdmerge.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_merged_upsampler@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jdmerge_70gzow.obj src/campaign/lib/jpeg/jdmerge.c",
+    "identification": "jinit_merged_upsampler: selects the merged upsampling routines (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_merged_upsample@4": {
+        "va": 284865680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_merged_2v_upsample@28": {
+        "va": 284865712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v2_merged_upsample@16": {
+        "va": 284868176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_build_ycc_rgb_table@4": {
+        "va": 284865472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_merged_1v_upsample@28": {
+        "va": 284865920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_h2v1_merged_upsample@16": {
+        "va": 284865984,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "2ff4d981b3c167fa44cd7eaa9397f709444c19bd844148c3751fe16c81a0f587",
+      "inputs_sha256": "200739b781f7854773c575c27b8fe9708f71c524da1d5c9a370799bb1ad6b48e"
     }
   },
   {
@@ -198,6 +1768,116 @@
     }
   },
   {
+    "id": "jpeg-mem-available-6abfb0",
+    "offset": 6995888,
+    "size": 17,
+    "inputs": [
+      "src/campaign/lib/jpeg/jmemansi.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jmemansi.h"
+    ],
+    "rebuilt_symbol": "_jpeg_mem_available@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jmemansi_70gzow.obj src/campaign/lib/jpeg/jmemansi.c",
+    "identification": "jpeg_mem_available: the memory that may still be allocated (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "7ef571768c976cefd83ab2d595f318786cb081fde4822bfc6b08f12b52d36492",
+      "inputs_sha256": "1dfc77d0071ded8e4acb21f7d6e75f7bb61c74c516803666be2e370d1ed67e8e"
+    }
+  },
+  {
+    "id": "read-backing-store-6abfd0",
+    "offset": 6995920,
+    "size": 90,
+    "inputs": [
+      "src/campaign/lib/jpeg/jmemansi.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jmemansi.h"
+    ],
+    "rebuilt_symbol": "_read_backing_store@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jmemansi_70gzow.obj src/campaign/lib/jpeg/jmemansi.c",
+    "identification": "read_backing_store: reads a stretch of a temporary file (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_fseek": {
+        "va": 284385715,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_fread": {
+        "va": 284384862,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "d3f739103f48bb00e81c35bc4b74a0c6fa229e082827c7cade2cdd39e95b1e4b",
+      "inputs_sha256": "7727fb8bde1af752d6c2553f9692fe9e65e77e2103127a601e16a743e357c1ad"
+    }
+  },
+  {
+    "id": "write-backing-store-6ac030",
+    "offset": 6996016,
+    "size": 90,
+    "inputs": [
+      "src/campaign/lib/jpeg/jmemansi.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jmemansi.h"
+    ],
+    "rebuilt_symbol": "_write_backing_store@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jmemansi_70gzow.obj src/campaign/lib/jpeg/jmemansi.c",
+    "identification": "write_backing_store: writes a stretch of a temporary file (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_fseek": {
+        "va": 284385715,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_fwrite": {
+        "va": 284386470,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "43291c007f386792beb459b7bf268bdc21fa87b6266173e53ecd0ce528fb9152",
+      "inputs_sha256": "808d3c3d8f2d7edd33fb59b970d863ae74f840428193d25d4e6a82ea6bbe3a0e"
+    }
+  },
+  {
+    "id": "close-backing-store-6ac090",
+    "offset": 6996112,
+    "size": 17,
+    "inputs": [
+      "src/campaign/lib/jpeg/jmemansi.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jmemansi.h"
+    ],
+    "rebuilt_symbol": "_close_backing_store@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jmemansi_70gzow.obj src/campaign/lib/jpeg/jmemansi.c",
+    "identification": "close_backing_store: closes a temporary file (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_fclose": {
+        "va": 284376826,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "8f247a8991bddf32ad9f15876c5a9d5d9c23bb091ea810e5ce4bc8cc19b6ba3e",
+      "inputs_sha256": "4ad287c94bb9dc63f40e6e5d723b661805611682949db0dda8dd211527732f8b"
+    }
+  },
+  {
     "id": "campaign-leaf-6ac0b0",
     "offset": 6996144,
     "size": 80,
@@ -245,6 +1925,51 @@
     "match": {
       "bytes_sha256": "14966f9965c3807dc5af28e8836bbf3e9f6cde0283e6bab2f4d4173b55850391",
       "inputs_sha256": "35942c9728b321feadf9b3a693966c88fc563f7ca4ada5d934d3304f9699f0f6"
+    }
+  },
+  {
+    "id": "jpeg-mem-init-6ac100",
+    "offset": 6996224,
+    "size": 8,
+    "inputs": [
+      "src/campaign/lib/jpeg/jmemansi.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jmemansi.h"
+    ],
+    "rebuilt_symbol": "_jpeg_mem_init@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jmemansi_70gzow.obj src/campaign/lib/jpeg/jmemansi.c",
+    "identification": "jpeg_mem_init: gives the default limit for the memory in use (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "44c4db35d2036f1b496630ef251ec2e8b1b516bc53ac854c60efbeae0047e68f",
+      "inputs_sha256": "26dd40398fe44c3f0fffe6338ba4aa5763d5ee5f626f8f85e7b706a6d0bb93b0"
+    }
+  },
+  {
+    "id": "copy-unk-type-109b5b30-unk-no-op-6ac110",
+    "offset": 6996240,
+    "size": 3,
+    "inputs": [
+      "src/campaign/classes/empty_methods.cpp"
+    ],
+    "rebuilt_symbol": "?UnkNoOp@UnkType_109b5b30@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /Gy /O2 /c /Folocal/empty_methods_71.obj src/campaign/classes/empty_methods.cpp",
+    "identification": "COPY: has the same instructions as ?UnkNoOp@UnkType_109b5b30@@QAEXH@Z (UnkType_109b5b30::UnkNoOp), whose source gives its bytes. Which function stands at this address is not known yet.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+      "inputs_sha256": "15ad4fdb92b5b672d9b3e4ac92fdd9d8daf07df31786dd3ab9fc40750f30a52b"
     }
   },
   {
@@ -443,6 +2168,1120 @@
     "match": {
       "bytes_sha256": "ea16a1a4e6f1e2126b66e5523c23c3973b9a8c9744a610f5d63ccde490b1198e",
       "inputs_sha256": "7893a8019b98614ae716b733742ba790c4372eeb53b49079e08850baf6d4b11a"
+    }
+  },
+  {
+    "id": "zcalloc-6acae0",
+    "offset": 6998752,
+    "size": 28,
+    "inputs": [
+      "src/campaign/lib/zlib/zutil_heap.c"
+    ],
+    "rebuilt_symbol": "_zcalloc@12",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O1 /Oi /Gz /Gy /c /Folocal/zutil_heap_71s.obj src/campaign/lib/zlib/zutil_heap.c",
+    "identification": "zcalloc: allocates an array of cleared items (name from the release)",
+    "link_bindings": {
+      "__imp__GetProcessHeap@0": {
+        "va": 285962540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__HeapAlloc@12": {
+        "va": 285962780,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/Oi",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc71-o1-oi-gz.md"
+    },
+    "match": {
+      "bytes_sha256": "3e2b9417ad9497fc2b340bff9ae933468bece87dc62e2e9688f2c27e12b0ffed",
+      "inputs_sha256": "c182961c3a19ec25568e914fe614189ca6a93876b86f1aa1087c61fd487127c7"
+    }
+  },
+  {
+    "id": "zcfree-6acafc",
+    "offset": 6998780,
+    "size": 22,
+    "inputs": [
+      "src/campaign/lib/zlib/zutil_heap.c"
+    ],
+    "rebuilt_symbol": "_zcfree@8",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O1 /Oi /Gz /Gy /c /Folocal/zutil_heap_71s.obj src/campaign/lib/zlib/zutil_heap.c",
+    "identification": "zcfree: frees what zcalloc returned (name from the release)",
+    "link_bindings": {
+      "__imp__GetProcessHeap@0": {
+        "va": 285962540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__HeapFree@12": {
+        "va": 285962776,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O1",
+        "/Oi",
+        "/Gz"
+      ],
+      "basis": "evidence/campaign-vc71-o1-oi-gz.md"
+    },
+    "match": {
+      "bytes_sha256": "249a32d6ed321502a82fb6acf084f59c694553f9170c9daf6e5065790125cfe2",
+      "inputs_sha256": "1811a6ce9791c40660c5c93018603b8d69d533c00de15e6c53c0c6c3855e7db8"
+    }
+  },
+  {
+    "id": "process-data-simple-main-6acb20",
+    "offset": 6998816,
+    "size": 162,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmainct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_process_data_simple_main@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmainct_70gzow.obj src/campaign/lib/jpeg/jcmainct.c",
+    "identification": "process_data_simple_main: processes some data in the simple case, without a full buffer (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "cca531adad805755accadd9524104b970b1d3cace7bc73cf3b9da85027bea051",
+      "inputs_sha256": "4315c3e8d6af37008fa836af500ff794a416e30c2e7dd688fbc5f7b58e174fef"
+    }
+  },
+  {
+    "id": "start-pass-main-6acbd0",
+    "offset": 6998992,
+    "size": 77,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmainct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_pass_main@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmainct_70gzow.obj src/campaign/lib/jpeg/jcmainct.c",
+    "identification": "start_pass_main: starts a processing pass (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_process_data_simple_main@16": {
+        "va": 284871456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "7d319212d14ff5547ad9b5d89eb7ed0a2ece43192b875ed1228c0685b8ea0c1d",
+      "inputs_sha256": "36c6e1f8df64fcea527d33884c305038e5eb2997c2d446074c9b3f3a4ceef09d"
+    }
+  },
+  {
+    "id": "jinit-c-main-controller-6acc20",
+    "offset": 6999072,
+    "size": 127,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcmainct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_c_main_controller@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcmainct_70gzow.obj src/campaign/lib/jpeg/jcmainct.c",
+    "identification": "jinit_c_main_controller: creates the main buffer controller (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_main@8": {
+        "va": 284871632,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "efb9b25043e565b273a398a812721bf90a1587273a4fedafb27c3169c1b43264",
+      "inputs_sha256": "3f4f1eba35d9d248f1de6b76ce64673e1eb665189714429b72b1d77c6fd8498b"
+    }
+  },
+  {
+    "id": "compress-data-6accf0",
+    "offset": 6999280,
+    "size": 677,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_compress_data@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccoefct_70gzow.obj src/campaign/lib/jpeg/jccoefct.c",
+    "identification": "compress_data: processes some data in the single-pass case (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jzero_far@8": {
+        "va": 284684592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "78c8e0e434ec92670475ef660db5df6156d73193f592bf30c84d04e009a4eab6",
+      "inputs_sha256": "76ef8240301d388a3305ba59b2d004b43d3ef81177de174438a0f31da4c13233"
+    }
+  },
+  {
+    "id": "compress-output-6acfa0",
+    "offset": 6999968,
+    "size": 526,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_compress_output@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccoefct_70gzow.obj src/campaign/lib/jpeg/jccoefct.c",
+    "identification": "compress_output: writes some data from the full-image coefficient buffer (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "0995a30aa29994173b7fd3472625bbefaf2669faec9beb70ba6a2274a49c1d8a",
+      "inputs_sha256": "a74d035a657415db4e3932b984115201dda73d5b6b98eee0c86281deaa56fd19"
+    }
+  },
+  {
+    "id": "compress-first-pass-6ad1b0",
+    "offset": 7000496,
+    "size": 532,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_compress_first_pass@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccoefct_70gzow.obj src/campaign/lib/jpeg/jccoefct.c",
+    "identification": "compress_first_pass: processes some data in the first pass of a multi-pass case (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jzero_far@8": {
+        "va": 284684592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_compress_output@8": {
+        "va": 284872608,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "3bbb5419c7ea38cb556e8d6e8d08a1c1e290667a0cae8222e762227609f4d353",
+      "inputs_sha256": "962448cbd2b4dc94977b16126f3813804299061257c9369cfad75fac7b7e756a"
+    }
+  },
+  {
+    "id": "start-pass-coef-6ad3d0",
+    "offset": 7001040,
+    "size": 188,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_start_pass_coef@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccoefct_70gzow.obj src/campaign/lib/jpeg/jccoefct.c",
+    "identification": "start_pass_coef: starts a processing pass (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_compress_first_pass@8": {
+        "va": 284873136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_compress_output@8": {
+        "va": 284872608,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_compress_data@8": {
+        "va": 284871920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "55335bccf120d002a7f9bab9264b3d256dfc5bff1ac36815cf86ad1aef18b712",
+      "inputs_sha256": "5a4b61100c99f148f2c17131195b745a348e212f788c3fabb4fd9ee51e92e07d"
+    }
+  },
+  {
+    "id": "jinit-c-coef-controller-6ad490",
+    "offset": 7001232,
+    "size": 240,
+    "inputs": [
+      "src/campaign/lib/jpeg/jccoefct.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h"
+    ],
+    "rebuilt_symbol": "_jinit_c_coef_controller@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jccoefct_70gzow.obj src/campaign/lib/jpeg/jccoefct.c",
+    "identification": "jinit_c_coef_controller: creates the coefficient buffer controller (name from the release)",
+    "link_bindings": {
+      "_start_pass_coef@8": {
+        "va": 284873680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jround_up@8": {
+        "va": 284684432,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "e4a72fb4eb6b074f87addad0b0e40496ca9f1ab921f7e82f0785109aea6c9ff1",
+      "inputs_sha256": "834e95b5ca0160b185f012e2ef36b271741816a5bd36cd2923b7e1fd726f86b3"
+    }
+  },
+  {
+    "id": "jpeg-make-c-derived-tbl-6ad580",
+    "offset": 7001472,
+    "size": 500,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_jpeg_make_c_derived_tbl@16",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "jpeg_make_c_derived_tbl: computes the derived values for a Huffman table (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "62e15e39c6d03a7b32d1a717bb1c2e98c3da9e6db50ba7f6888ca82b07361a8b",
+      "inputs_sha256": "20a347ef888cda55bfd7c1354178a96c5258eaeec4ff5c2252ed91b0f8134a0d"
+    }
+  },
+  {
+    "id": "flush-bits-6ad880",
+    "offset": 7002240,
+    "size": 36,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_flush_bits@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "flush_bits: fills the last byte with ones and empties the bit buffer (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284874672,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "52565453ee966c616da7ad719367e1f43054d1a867a9ebaf9d62f6176e068a0e",
+      "inputs_sha256": "8e20153e959e43b48828782bb014531921f38faca0cdc4b1477fa983684d0f30"
+    }
+  },
+  {
+    "id": "encode-one-block-6ad8b0",
+    "offset": 7002288,
+    "size": 358,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_encode_one_block@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "encode_one_block: encodes the coefficients of a single block (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284874672,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_natural_order": {
+        "va": 286667000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "4029043280300a03ff115e045b621f1456bea04f68e465eeb966606f3256d889",
+      "inputs_sha256": "5e4f5b3fc940b80229eedd0f89af7c67b006e2fd35777ab7a371ab07e924cb9f"
+    }
+  },
+  {
+    "id": "emit-restart-6ada20",
+    "offset": 7002656,
+    "size": 193,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_emit_restart@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "emit_restart: emits a restart marker and starts the predictions again (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284874672,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "cf64a1164552e003e0665326214d26d8c9ad88c510d733226c403fdd870e18f6",
+      "inputs_sha256": "d47c87d5960eb2e8c9a278ec9b5d763e7ad0b364059c20148b8249ef28f5811b"
+    }
+  },
+  {
+    "id": "encode-mcu-huff-6adaf0",
+    "offset": 7002864,
+    "size": 293,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_encode_mcu_huff@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "encode_mcu_huff: encodes and outputs one MCU of coefficients (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_restart@8": {
+        "va": 284875296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_encode_one_block@20": {
+        "va": 284874928,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "8c036d352019b9471f23853629af8db1358658940451bb10e20d17960df44542",
+      "inputs_sha256": "9dd89bd6c0815a6f02f49cf171af1a75698193925c4d9c4a8be51d42481eedf7"
+    }
+  },
+  {
+    "id": "finish-pass-huff-6adc20",
+    "offset": 7003168,
+    "size": 136,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_finish_pass_huff@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "finish_pass_huff: finishes up at the end of a Huffman-compressed scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284874672,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "de2b871046c26924db68f53b7dac9f515cde34aabab92efb826cb721e580cf2c",
+      "inputs_sha256": "1de8780382e9e76dbb8e6ea17d1bc0f2a5441bc75c65ee901c773ef86b754c1c"
+    }
+  },
+  {
+    "id": "htest-one-block-6adcb0",
+    "offset": 7003312,
+    "size": 219,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_htest_one_block@20",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "htest_one_block: gathers the statistics of a single block (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jpeg_natural_order": {
+        "va": 286667000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "6b54098ea18682bcdd8da62e878288ae284d06796fdaf690f1de31ef2e077c22",
+      "inputs_sha256": "b718b6bf4a98915fad902a1351e9677dfbafda34507b548b7a96476889236a8d"
+    }
+  },
+  {
+    "id": "encode-mcu-gather-6add90",
+    "offset": 7003536,
+    "size": 174,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_encode_mcu_gather@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "encode_mcu_gather: gathers the statistics of one MCU without output (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_htest_one_block@20": {
+        "va": 284875952,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f27f9f9b516b04c0cdcd06b2965de32341b7cb6bacc3f1048a5863bb96ba2a73",
+      "inputs_sha256": "ab612156a6fc3ee169eb659ffc113f4414666fb07973afe595f9fab766bce192"
+    }
+  },
+  {
+    "id": "finish-pass-gather-6ae090",
+    "offset": 7004304,
+    "size": 254,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_finish_pass_gather@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "finish_pass_gather: makes the tables at the end of a statistics pass (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_jpeg_alloc_huff_table@4": {
+        "va": 284684368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_gen_optimal_table@12": {
+        "va": 284876352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "df3e50f8d7c0e2743fb42cb2f6706b561a89ef95695974ce91fe2c6458ab08cf",
+      "inputs_sha256": "4bb123f3dc5af0c421b1e30ebf26764d49d7d222cb6787dc881bb6aed391414a"
+    }
+  },
+  {
+    "id": "start-pass-huff-6ae190",
+    "offset": 7004560,
+    "size": 345,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_start_pass_huff@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "start_pass_huff: starts a Huffman-compressed scan, or a pass that gathers statistics (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_encode_mcu_gather@8": {
+        "va": 284876176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_finish_pass_gather@4": {
+        "va": 284876944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_encode_mcu_huff@8": {
+        "va": 284875504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_finish_pass_huff@4": {
+        "va": 284875808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_make_c_derived_tbl@16": {
+        "va": 284874112,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "a78c9db7dfc56a5b3be93e00a5b7d1888d4cac9b4ef9a3f941cf7558b86b3983",
+      "inputs_sha256": "ce7f75e737f85dcf24fab47982a1c1e00184ddec06da7b172ae49f4de9b0e0c9"
+    }
+  },
+  {
+    "id": "jinit-huff-encoder-6ae2f0",
+    "offset": 7004912,
+    "size": 58,
+    "inputs": [
+      "src/campaign/lib/jpeg/jchuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_jinit_huff_encoder@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jchuff_70gzow.obj src/campaign/lib/jpeg/jchuff.c",
+    "identification": "jinit_huff_encoder: creates the Huffman entropy encoder (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_huff@8": {
+        "va": 284877200,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f6b36831d30e81d72e327c03ce28cfc84a3ad5223de315e5c1889b17f62ea78d",
+      "inputs_sha256": "d8af16b6e75a5fd2a930a3d18b890c116b4b5e1a1cce817bf0764ff9525a67dc"
+    }
+  },
+  {
+    "id": "flush-bits-6ae470",
+    "offset": 7005296,
+    "size": 25,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_flush_bits@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "flush_bits: fills the last byte with ones and empties the bit buffer (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "735d113daae905c1f83021db4f8283678a86bf7a93b55cef381c27dff6fcd7b1",
+      "inputs_sha256": "dbba4dab2badd2b967ad8840e7949fc409da375ebcde41063ce1f24d8b398d8d"
+    }
+  },
+  {
+    "id": "emit-symbol-6ae490",
+    "offset": 7005328,
+    "size": 48,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_emit_symbol@12",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "emit_symbol: emits a Huffman symbol or counts it (name from the release)",
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "670e2c321aac3349b26420f5999b166f9988e475d738b57e613f6773c72bc368",
+      "inputs_sha256": "8150ef1af5af3c916bbf2299e940a31a31830cffa987a59c098afc132ff00e89"
+    }
+  },
+  {
+    "id": "emit-buffered-bits-6ae4c0",
+    "offset": 7005376,
+    "size": 42,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_emit_buffered_bits@12",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "emit_buffered_bits: emits bits from the correction bit buffer (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "b229f9cd3c11925b46e421978662a2045b917e9c7b8f409fb9e24654e27c3fc0",
+      "inputs_sha256": "ce6de2a3bbca4f68606343a1379645fd1244fb89b8f8102e0b6980ef70d65a2e"
+    }
+  },
+  {
+    "id": "emit-eobrun-6ae4f0",
+    "offset": 7005424,
+    "size": 173,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_emit_eobrun@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "emit_eobrun: emits any pending EOBRUN symbol (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "a301e433765a30fb3a732fe2bc338546638090e62ffe9e4214b5c02adb327470",
+      "inputs_sha256": "6927bd9747854facd4ce8f5781f12a898a6746fd8944eaa6045fa299b77fc258"
+    }
+  },
+  {
+    "id": "emit-restart-6ae5a0",
+    "offset": 7005600,
+    "size": 229,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_emit_restart@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "emit_restart: emits a restart marker and starts the predictions again (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_eobrun@4": {
+        "va": 284878064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "8d0e71f2baf585a17212f8026897939f726fa6857857d389826e7fb3578968e2",
+      "inputs_sha256": "722356ff2aa593e8e15a70e208ff045d0e6d783c7736c45504af71eb1f0b556c"
+    }
+  },
+  {
+    "id": "encode-mcu-dc-first-6ae690",
+    "offset": 7005840,
+    "size": 359,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_encode_mcu_DC_first@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "encode_mcu_DC_first: encodes an MCU for the first DC scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_restart@8": {
+        "va": 284878240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "985d92aab5e7efdcd9c841b016502a181ee4e20d12b336e311f8ba4ac85dc57b",
+      "inputs_sha256": "f28fca92f1db8a17fe7dc6c2045a16570c40bca466153185684261040846828b"
+    }
+  },
+  {
+    "id": "encode-mcu-ac-first-6ae800",
+    "offset": 7006208,
+    "size": 477,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_encode_mcu_AC_first@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "encode_mcu_AC_first: encodes an MCU for the first scan of an AC band (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_restart@8": {
+        "va": 284878240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_natural_order": {
+        "va": 286667000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_eobrun@4": {
+        "va": 284878064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "ab81d219f4354a5f114b8ba5788b9f29c28cf91ebe0bddc82b3e7d583abc1def",
+      "inputs_sha256": "dabae92fc7dc7d2d85ee4d4fad43145f7685dd302533e0aae5c2784553505b9d"
+    }
+  },
+  {
+    "id": "encode-mcu-dc-refine-6ae9e0",
+    "offset": 7006688,
+    "size": 180,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_encode_mcu_DC_refine@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "encode_mcu_DC_refine: encodes an MCU for a later scan of the DC coefficient (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_restart@8": {
+        "va": 284878240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c85c8dd3ce10c55ec383ac23bd8131f45b2a4e58363a488d262d7ca6cf2f9756",
+      "inputs_sha256": "9a205e41e1a89dc3d1cb176f73ad82db78bb03386f40e375913fbf71c8482cea"
+    }
+  },
+  {
+    "id": "encode-mcu-ac-refine-6aeaa0",
+    "offset": 7006880,
+    "size": 647,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_encode_mcu_AC_refine@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "encode_mcu_AC_refine: encodes an MCU for a later scan of an AC band (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_restart@8": {
+        "va": 284878240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_natural_order": {
+        "va": 286667000,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_eobrun@4": {
+        "va": 284878064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "0226d70d07f6ad1d63ab5cbf5f4ebdf22bc3cc117dd28a0e582f2177f711fa65",
+      "inputs_sha256": "c0436a4cae88a031b4b16af36fbc03635d4a1537da059a87ecd116354fa486ee"
+    }
+  },
+  {
+    "id": "finish-pass-phuff-6aed30",
+    "offset": 7007536,
+    "size": 72,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_finish_pass_phuff@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "finish_pass_phuff: finishes up at the end of a progressive scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_eobrun@4": {
+        "va": 284878064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_emit_bits@12": {
+        "va": 284877664,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "c0a0426e47a5c47cd0c8194831405cd12c836f7d84e8f577a2f1c65bb0595914",
+      "inputs_sha256": "738e22f0d14c40239fe88554924ede5394bb0adf2e1622573bdcf168aa8eefba"
+    }
+  },
+  {
+    "id": "finish-pass-gather-phuff-6aed80",
+    "offset": 7007616,
+    "size": 230,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_finish_pass_gather_phuff@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "finish_pass_gather_phuff: makes the tables at the end of a statistics pass (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_emit_eobrun@4": {
+        "va": 284878064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_alloc_huff_table@4": {
+        "va": 284684368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_gen_optimal_table@12": {
+        "va": 284876352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "f7ef7c693f0d4f9e16816348bfadc63d727b7c844bb4266adc820f692778f060",
+      "inputs_sha256": "e6c12a3cb55da34a0b2c1644eb12ff1b25732426ce4817e22d228ab5be689163"
+    }
+  },
+  {
+    "id": "start-pass-phuff-6aee70",
+    "offset": 7007856,
+    "size": 388,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_start_pass_phuff@8",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "start_pass_phuff: starts a scan (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_encode_mcu_DC_first@8": {
+        "va": 284878480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_encode_mcu_AC_first@8": {
+        "va": 284878848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_encode_mcu_DC_refine@8": {
+        "va": 284879328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_encode_mcu_AC_refine@8": {
+        "va": 284879520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_finish_pass_gather_phuff@4": {
+        "va": 284880256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_finish_pass_phuff@4": {
+        "va": 284880176,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_jpeg_make_c_derived_tbl@16": {
+        "va": 284874112,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "ab57f509ef1ebbe6c2abaffc8c5e983f185622e145b6e3ef73a8dab97a804e54",
+      "inputs_sha256": "8f15c2c0fdea2030458f996983127e627d1569e7d12f2e57fd3e9eb17e41ee3f"
+    }
+  },
+  {
+    "id": "jinit-phuff-encoder-6af000",
+    "offset": 7008256,
+    "size": 55,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcphuff.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jchuff.h"
+    ],
+    "rebuilt_symbol": "_jinit_phuff_encoder@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcphuff_70gzow.obj src/campaign/lib/jpeg/jcphuff.c",
+    "identification": "jinit_phuff_encoder: creates the progressive entropy encoder (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "_start_pass_phuff@8": {
+        "va": 284880496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "31c1b85d69735ce93d92701564a4a9e5450d7799a6cb5063a2f0398f08b4445c",
+      "inputs_sha256": "3b07276cc360b09171d59ba09563f7e962d40935991cf8abaec92226b9311f19"
+    }
+  },
+  {
+    "id": "start-pass-fdctmgr-6af040",
+    "offset": 7008320,
+    "size": 944,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcdctmgr.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_start_pass_fdctmgr@4",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcdctmgr_70gzow.obj src/campaign/lib/jpeg/jcdctmgr.c",
+    "identification": "start_pass_fdctmgr: sets up the divisors of a pass (name from the release)",
+    "link_bindings": {
+      "_fdct_aanscales": {
+        "va": 286685024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_fdct_aanscalefactor": {
+        "va": 286684960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@4020000000000000": {
+        "va": 286099400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3ff0000000000000": {
+        "va": 285966888,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "e0c9fdb06ea9a43a5e13de27248233d0b89a914fd7b8049087a4cdf9061a4efb",
+      "inputs_sha256": "b50bb01212900ba7e07c64468e69a53fa461fb3ff86457a4b24b45969125de79"
+    }
+  },
+  {
+    "id": "forward-dct-6af3f0",
+    "offset": 7009264,
+    "size": 1180,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcdctmgr.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_forward_DCT@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcdctmgr_70gzow.obj src/campaign/lib/jpeg/jcdctmgr.c",
+    "identification": "forward_DCT: transforms some blocks of a component with an integer method (name from the release)",
+    "coff_alignment": 16,
+    "match": {
+      "bytes_sha256": "5299fc23f9f2a8bd7e582cc20111ab6d51101afbb97ab8da56abf2484dc74fc7",
+      "inputs_sha256": "cbbbf369f3a0eef593b6e1bb2290fb7c5ad0b1cae356d43550055f00f53c1aa9"
+    }
+  },
+  {
+    "id": "forward-dct-float-6af890",
+    "offset": 7010448,
+    "size": 2057,
+    "inputs": [
+      "src/campaign/lib/jpeg/jcdctmgr.c",
+      "src/campaign/lib/jpeg/jpeglib.h",
+      "src/campaign/lib/jpeg/jpegint.h",
+      "src/campaign/lib/jpeg/jerror.h",
+      "src/campaign/lib/jpeg/jdct.h"
+    ],
+    "rebuilt_symbol": "_forward_DCT_float@28",
+    "toolchain": "Microsoft C/C++ 13.00.9466 for x86",
+    "build_command": "cl /nologo /O2 /Gy /Gz /Ow /c /Folocal/jcdctmgr_70gzow.obj src/campaign/lib/jpeg/jcdctmgr.c",
+    "identification": "forward_DCT_float: transforms some blocks of a component with the floating point method (name from the release)",
+    "coff_alignment": 16,
+    "link_bindings": {
+      "__real@46800100": {
+        "va": 286685152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284386736,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "b992567bc8f5f601285b075ed6279826fe897d59cfd43252afb54703f3ae09a9",
+      "inputs_sha256": "fe4b7c364a8f9ba6d378074aafdf806547a7b703beead21883d1a1e7c068e11f"
     }
   }
 ]

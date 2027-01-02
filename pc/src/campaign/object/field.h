@@ -29,6 +29,7 @@ public:
     void Serialize(FArchive &Ar);                       // 0x3e4280
     void Register();                                    // 0x3e3b40
     INT GetPropertiesSize();                            // 0x3e3b10
+    UField *GetOuterUField() const { return (UField *)Outer; }
 
     UField *SuperField;         // the class or structure this one extends
     UField *Next;               // the next field of the same owner

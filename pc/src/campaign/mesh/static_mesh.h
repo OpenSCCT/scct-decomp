@@ -168,6 +168,7 @@ public:
 
     void StaticConstructor();                                                               // 0xb8980
     void UpdateMaterialFlags();                                                             // 0xb77b0
+    void CollectTextures(TArray<UTexture *> &Textures);                                     // 0xb7870
 
     virtual void PostLoad();                                                                // 8: 0xb5de0
     virtual void Destroy();                                                                 // 9: 0xc4a00

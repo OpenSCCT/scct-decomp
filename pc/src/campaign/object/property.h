@@ -53,12 +53,12 @@ public:
     virtual const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;      // 35
     // 36: 0x3ea060. Writes one element as text unless it equals the default.
     virtual UBOOL ExportText(INT ArrayElement, TCHAR *Text, BYTE *Data, BYTE *Delta, INT PortFlags) const;
-    // 37: 0x3e9030. Writes one element as text.
-    virtual UBOOL VirtualSlot37(INT ArrayElement, TCHAR *Text, BYTE *Data, INT PortFlags) const;
+    // 37: 0x3e9030, name invented. Writes one element as text.
+    virtual UBOOL ExportElement(INT ArrayElement, TCHAR *Text, BYTE *Data, INT PortFlags) const;
     virtual void CopySingleValue(void *Dest, void *Src, UObject *Obj = 0) const;                // 38
     virtual void CopyCompleteValue(void *Dest, void *Src, UObject *Obj = 0) const;              // 39
     virtual void DestroyValue(void *Dest) const;                                                // 40
-    virtual UBOOL VirtualSlot41() const;                                                        // 41: 0x3ea100
+    virtual UBOOL HasTextForm() const;                                                          // 41: 0x3ea100, name invented
     virtual BYTE GetID() const;                                                                 // 42: 0x3ea130
 
     void Serialize(FArchive &Ar);       // 0x3ea000
@@ -188,6 +188,7 @@ class UClassProperty : public UObjectProperty {
 public:
     virtual ~UClassProperty() { ConditionalDestroy(); }
     const TCHAR *ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const;      // 0x3eb9f0
+    BYTE GetID() const;                                                                 // 0x3eaf50
     void Serialize(FArchive &Ar);                                                       // 0x3ea630
 
     class UClass *MetaClass;         // the class that the classes it holds descend from

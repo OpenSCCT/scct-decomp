@@ -21,11 +21,12 @@ public:
     enum Result { RESULT_NONE, RESULT_FAILED, RESULT_PENDING, RESULT_DONE };
 
     SampleBufferLoader(IDirectSound8 *device, Sample *sample);
+    ~SampleBufferLoader() {}
 
     Result GetResult();
     void Step();
     void Cancel();
-    CachedBuffers *TakeBuffers();
+    void TakeBuffers(DSBufferEx **attack_buffer, DSBufferEx **loop_buffer);
 
 private:
     void Init();
@@ -49,6 +50,31 @@ private:
     Sample *sample;
 };
 
+// Fills the buffers of a sample for the cache. All names are invented.
+class CachedBuffersLoader {
+public:
+    enum State { STATE_LOADING, STATE_LOADED, STATE_FAILED, STATE_DONE };
+    enum Result { RESULT_NONE, RESULT_FAILED, RESULT_PENDING, RESULT_DONE };
+
+    CachedBuffersLoader(IDirectSound8 *device, Sample *sample, int reusable);
+
+    Result GetResult();
+    void Step();
+    void Release();
+    CachedBuffers *GetBuffers();
+
+private:
+    void Wait();
+    void Finish();
+
+    CachedBuffers *buffers;
+    SampleBufferLoader *loader;
+    Sample *sample;
+    IDirectSound8 *device;
+    int reusable;
+    State state;
+};
+
 // Fills a sample from its description. All names are invented.
 class SampleLoader {
 public:
@@ -66,7 +92,7 @@ private:
     void BeginBuffers();
     void LoadBuffers();
 
-    SampleBufferLoader *buffer_loader;
+    CachedBuffersLoader *buffer_loader;
     SampleDesc *desc;
     Sample *sample;
     unsigned char *data;

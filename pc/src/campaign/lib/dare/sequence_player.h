@@ -56,4 +56,6 @@ struct SequencePlayer {
     LinkedList<SequencePlayer> *list;
 };
 
+extern LinkedList<SequencePlayer> GSequencePlayers;
+
 #endif

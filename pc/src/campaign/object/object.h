@@ -13,6 +13,7 @@
 struct FFrame;
 struct FGuid;
 struct FPreferencesInfo;
+struct FRegistryObjectInfo;
 struct FStateFrame;
 class FArchive;
 class UClass;
@@ -20,6 +21,9 @@ class UFunction;
 class ULinkerLoad;
 class UProperty;
 class UState;
+
+// As the owner of an object that is looked for: any package
+#define ANY_PACKAGE ((UObject *)-1)
 
 // UObject::StaticLoadObject flags. The names are open where no text of the binary shows the effect.
 enum ELoadFlags {
@@ -86,7 +90,23 @@ public:
     FName        Name;
     UClass      *Class;
 
-    static UClass *PrivateStaticClass;              // 0x113120ec
+    static UClass *PrivateStaticClass;              // 0x1131204c
+    static UClass *GetPrivateStaticClassUObject(const TCHAR *InPackage);    // 0x3d9340
+    static void InitializePrivateStaticClassUObject();                      // 0x3d7ba0
+    static void GetRegistryObjects(TArray<FRegistryObjectInfo> &Results, UClass *Class, UClass *MetaClass,
+                                   UBOOL ForceRefresh);                     // 0x3de8f0
+    static void GetPreferences(TArray<FPreferencesInfo> &Results, const TCHAR *ParentCaption,
+                               UBOOL ForceRefresh);                         // 0x3dea40
+    static void GlobalSetProperty(const TCHAR *Value, UClass *Class, UProperty *Property, INT Offset,
+                                  UBOOL Immediate);                         // 0x3df7c0
+    static UClass *StaticClass()
+    {
+        if (!PrivateStaticClass) {
+            PrivateStaticClass = GetPrivateStaticClassUObject(L"Core");
+            InitializePrivateStaticClassUObject();
+        }
+        return PrivateStaticClass;
+    }
 
     DWORD GetIndex() const { return Index; }
     UObject *GetOuter() const { return Outer; }
@@ -113,6 +133,9 @@ public:
     UFunction *FindFunction(FName InName, UBOOL Global = 0);
     UFunction *FindFunctionChecked(FName InName, UBOOL Global = 0);
     UState *FindState(FName InName);
+    FLOAT Bias(FLOAT B, FLOAT T);                               // 0x3ee480
+    FLOAT RandBias(FLOAT BiasValue, FLOAT MaxValue);            // 0x3ee590
+    FLOAT Gain(FLOAT G, FLOAT T);                               // 0x3ee680
     void ProcessInternal(FFrame &Stack, RESULT_DECL);
     void eventBeginState();
     void eventEndState();
@@ -153,6 +176,9 @@ public:
     static UObject *StaticConstructObject(UClass *ObjectClass, UObject *InOuter, FName InName = NAME_None,
                                           DWORD SetFlags = 0, UObject *Template = 0, FOutputDevice *Error = GError,
                                           UObject *SuperObject = 0);
+    // 0x3db740. Fills the memory of an object with a copy of Defaults, or of the defaults of DefaultsClass.
+    static void InitProperties(BYTE *Data, INT DataCount, UClass *DefaultsClass, BYTE *Defaults, INT DefaultsCount,
+                               UObject *DestObject = 0, UBOOL KeepsOwn = 0);
     static UObject *StaticLoadObject(UClass *ObjectClass, UObject *InOuter, const TCHAR *InName, const TCHAR *Filename,
                                      DWORD LoadFlags, void *Sandbox);
     static UClass *StaticLoadClass(UClass *BaseClass, UObject *InOuter, const TCHAR *InName, const TCHAR *Filename,
@@ -410,8 +436,34 @@ public:
     DECLARE_NATIVE(execPackW)
     DECLARE_NATIVE(execStructMember)
     DECLARE_NATIVE(execSwitch)
+    DECLARE_NATIVE(execAt_StringString)
+    DECLARE_NATIVE(execBoolToFloat)
+    DECLARE_NATIVE(execByteConst)
+    DECLARE_NATIVE(execByteToBool)
+    DECLARE_NATIVE(execByteToFloat)
+    DECLARE_NATIVE(execByteToInt)
+    DECLARE_NATIVE(execConcat_StringString)
+    DECLARE_NATIVE(execFalse)
+    DECLARE_NATIVE(execFloatConst)
+    DECLARE_NATIVE(execFloatToBool)
+    DECLARE_NATIVE(execIntConst)
+    DECLARE_NATIVE(execIntConstByte)
+    DECLARE_NATIVE(execIntOne)
+    DECLARE_NATIVE(execIntToBool)
+    DECLARE_NATIVE(execIntZero)
+    DECLARE_NATIVE(execJump)
+    DECLARE_NATIVE(execNameConst)
+    DECLARE_NATIVE(execNameToBool)
+    DECLARE_NATIVE(execNoObject)
+    DECLARE_NATIVE(execNormalize)
+    DECLARE_NATIVE(execObjectConst)
+    DECLARE_NATIVE(execSelf)
+    DECLARE_NATIVE(execStop)
+    DECLARE_NATIVE(execTrue)
+    DECLARE_NATIVE(execVectorConst)
     DECLARE_NATIVE(execTurnAroundAxis)
     DECLARE_NATIVE(execUndefined)
+    DECLARE_NATIVE(execDebugInfo)
 };
 
 // A class of package Package whose class object is created on first use.

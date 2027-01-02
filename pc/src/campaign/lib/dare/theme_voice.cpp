@@ -2,8 +2,6 @@
 
 #include "theme.h"
 
-extern tdstBlockResourceMem *GNoResource;
-
 // ThemeVoice::operator new
 void *ThemeVoice::operator new(size_t size)
 {
@@ -208,7 +206,7 @@ int ThemeVoice::IsEmpty()
 void ThemeVoice::PartEnded()
 {
     if (steps.GetCount()) {
-        ThemeStep ended = SoundList<ThemeStep>::GetAt(steps.GetLast());
+        ThemeStep ended = steps.GetAt(steps.GetLast());
         ended.theme->PartEnded(ended.part);
         SoundList<ThemeStep>::Node *position = steps.GetLast()->previous;
         if (position && position->value.theme != ended.theme) {
@@ -232,7 +230,7 @@ void ThemeVoice::SetTheme(Theme *theme, const VoiceParam *param)
 {
     if (!current) {
         current = theme;
-        theme->SetStart(param->unk_ac[11]);
+        theme->SetStart(param->start);
         return;
     }
     if (next) {
@@ -242,7 +240,7 @@ void ThemeVoice::SetTheme(Theme *theme, const VoiceParam *param)
     if ((*current->GetResource())->link_mode == 3) {
         FadeOut();
     }
-    next->SetStart(param->unk_ac[11]);
+    next->SetStart(param->start);
 }
 
 // ThemeVoice::Start: plays the first two parts
@@ -313,7 +311,7 @@ int ThemeVoice::IsThemeActive(Theme *theme)
         SoundList<ThemeStep>::Node *position = steps.GetFirst();
         while (position) {
             SoundList<ThemeStep>::Node *step = position;
-            if (SoundList<ThemeStep>::GetNext(position).theme == theme) {
+            if (steps.GetNext(position).theme == theme) {
                 steps.Remove(step);
                 break;
             }
@@ -335,7 +333,7 @@ int ThemeVoice::UpdateTheme(Theme *theme, const VoiceParam *param, const MultiLa
         SoundList<ThemeStep>::Node *position = steps.GetFirst();
         while (position) {
             SoundList<ThemeStep>::Node *step = position;
-            if (SoundList<ThemeStep>::GetNext(position).theme == theme) {
+            if (steps.GetNext(position).theme == theme) {
                 steps.Remove(step);
                 break;
             }
@@ -368,7 +366,7 @@ int ThemeVoice::UpdateTheme(Theme *theme, const VoiceParam *param, const MultiLa
         SoundList<ThemeStep>::Node *position = steps.GetFirst();
         while (position) {
             SoundList<ThemeStep>::Node *step = position;
-            if (SoundList<ThemeStep>::GetNext(position).theme == theme) {
+            if (steps.GetNext(position).theme == theme) {
                 steps.Remove(step);
                 break;
             }
@@ -473,7 +471,7 @@ void ThemeVoice::StopTheme(Theme *theme)
         SoundList<ThemeStep>::Node *position = steps.GetFirst();
         while (position) {
             SoundList<ThemeStep>::Node *step = position;
-            if (SoundList<ThemeStep>::GetNext(position).theme == theme) {
+            if (steps.GetNext(position).theme == theme) {
                 steps.Remove(step);
                 break;
             }

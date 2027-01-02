@@ -16,7 +16,7 @@ struct VoicePoolCallbacks {
     int (*update)(Voice *voice, void *owner, const VoiceParam *param);
     void (*pause)(Voice *voice, void *owner);
     void (*resume)(Voice *voice, void *owner);
-    void *unk_14;
+    long (*get_time)(Voice *voice, void *owner);
     int (*is_active)(Voice *voice, void *owner);
     int (*can_wait)(void *owner, Sample **sample);
     long (*get_group)(Sample **sample, void *owner);
@@ -52,7 +52,7 @@ public:
     VoicePool();
     ~VoicePool();
 
-    void Init(const VoicePoolCallbacks *callbacks, long count);
+    int Init(const VoicePoolCallbacks *callbacks, long count);
     int Init(const VoicePoolCallbacks *callbacks, long capacity, const long *limits, long group_count);
     PooledVoice *CreateVoice(Sample *sample, void *owner, const VoiceParam *param, long priority, long unknown);
     int UpdateVoice(PooledVoice *voice, const VoiceParam *param);
@@ -61,6 +61,9 @@ public:
     void PauseVoice(PooledVoice *voice);
     void ResumeVoice(PooledVoice *voice);
     void Update();
+    long GetTime(PooledVoice *voice);
+    int SetLimits(long capacity, const long *limits, long group_count);
+    void End();
 
 private:
     void Free(PooledVoice *voice);
@@ -77,5 +80,7 @@ private:
     VoiceGroup *groups;
     unsigned long group_count;
 };
+
+extern const VoicePoolCallbacks GVoicePoolCallbacks;
 
 #endif

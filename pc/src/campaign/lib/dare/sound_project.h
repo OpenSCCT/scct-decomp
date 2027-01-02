@@ -50,6 +50,10 @@ struct ProjectFile {
     unsigned long event_name_support;
 };
 
+// The words that g_stProjectDesc names in the older files are the member desc.
+extern ProjectFile GProjectFile;
+extern char GProjectName[PROJECT_NAME_SIZE];
+
 void SetReverbEffects(const ReverbEffectList *list);
 void SetOcclusionMaterials(const OcclusionValuesList *list);
 void SetNamedResources(const NamedResourceList *list);

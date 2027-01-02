@@ -231,6 +231,7 @@ public:
 
     static UBOOL CollectStaticMeshes(FsPartInfo &, TArray<UStaticMesh *> &smeshes);
     static AEGameplayColl *CreateColl(UStaticMesh *mesh, AActor *owner, const FName &bone);
+    UBOOL IsBasedOnPawn(AActor *Actor);  // 0x2e9b60, name invented
     void SendMessage(const eGOMsgEvent &event, AEGameplayObject *sender = 0);
     void SendPattern(const eGOMsgEvent &event, APawn *instigator = 0);
     void ProcessExplode();

@@ -74,9 +74,9 @@ struct MultiTrackPart {
 };
 
 // What the GetResource functions return: it refers to the pointer it holds.
-template <class T> class Holder {
+template <class T> class ResourceHolder {
 public:
-    Holder(T new_value) : value(new_value) {}
+    ResourceHolder(T new_value) : value(new_value) {}
     T &operator*() { return value; }
 
 private:
@@ -91,7 +91,7 @@ public:
     void *operator new(size_t size);
     void operator delete(void *memory);
 
-    Holder<tdstBlockResourceMem *> GetResource();
+    ResourceHolder<tdstBlockResourceMem *> GetResource();
 
 private:
     tdstBlockResourceMem *resource;
@@ -106,7 +106,7 @@ public:
     void *operator new(size_t size);
     void operator delete(void *memory);
 
-    Holder<ThemeResource *> GetResource();
+    ResourceHolder<ThemeResource *> GetResource();
     unsigned long GetIndex();
     long GetTime();
     void SetActive(int new_active);
@@ -243,5 +243,8 @@ void ResumeTransition(ResourceVoice *voice);
 long GetTransitionTime(ResourceVoice *voice);
 void FadeTrack(long volume, long time, long shape, unsigned long track, unsigned long stream);
 int CanUseHardwareStream(tdstBlockResourceMem *resource, const VoiceParam *param);
+
+extern ThemeManager *GThemeManager;
+extern tdstBlockResourceMem *GNoResource;
 
 #endif

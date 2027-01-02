@@ -18,9 +18,10 @@ public:
     virtual bool FindWidgets();
     virtual void SetTexts();
 
-    void SetShaderModel(INT InShaderModel) { ShaderModel = InShaderModel; }
+    void SetShaderModel(INT InShaderModel);             // 0x25ab50
     bool IsChanged() const { return bChanged; }
-    INT NeedsRestart() const { return bNeedsRestart; }
+    INT NeedsRestart();                                 // 0x25ab60
+    void SetNeedsRestart(INT bInNeedsRestart);          // 0x25ab70
     // What the player has chosen, or what is in use without a choice.
     INT GetHDR();
     INT GetShadows();

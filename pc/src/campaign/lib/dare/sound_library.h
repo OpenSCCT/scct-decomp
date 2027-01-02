@@ -17,9 +17,11 @@ extern "C" {
 
 int __stdcall SND_fn_iSoundDriverBusy(int eErrNum);
 void *__stdcall SND_fn_pvMallocSnd(unsigned long size);
+    void *__stdcall SND_fn_pvReAllocSnd(void *pvPtr, unsigned long ulNbBytes);
 void __stdcall SND_fn_vFreeSnd(void *memory);
 void __stdcall SND_fn_vMemsetSnd(void *memory, int value, unsigned long size);
 void __stdcall SND_fn_vMemCopySnd(void *target, const void *source, unsigned long size);
+void __stdcall SND_fn_vMemMoveSnd(void *target, const void *source, unsigned long size);
 SndReal __stdcall SND_fn_rGetCurrentTime(long lTimerId);
 unsigned long __cdecl SND_fn_ulGetResourceNbChannel(const void *resource);
 }

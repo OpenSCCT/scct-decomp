@@ -3,15 +3,23 @@
 #define CAMPAIGN_WINDOW_WINDOW_RESOURCES_H
 
 #include "window.h"
+#include "../core/notify_hook.h"
 
 // The name with which a window class is registered: that of the program stands in front.
 #define MAKE_WINDOW_CLASS_NAME(Result, Class) appSprintf(Result, L"%sUnreal%s", appPackage(), Class)
 
-// What every window class defines in its .cpp file.
-#define WINDOW_FUNCTIONS(Class) \
-    Class::~Class() { MaybeDestroy(); } \
+// What a window class defines in its .cpp file when its destructor stands in the class.
+#define WINDOW_NAMES(Class) \
     const TCHAR *Class::GetPackageName() { return GPackage; } \
     void Class::GetWindowClassName(TCHAR *Result) { MAKE_WINDOW_CLASS_NAME(Result, L#Class); }
+
+// What every other window class defines in its .cpp file.
+#define WINDOW_FUNCTIONS(Class) \
+    Class::~Class() { MaybeDestroy(); } \
+    WINDOW_NAMES(Class)
+
+// What a function of a window throws to keep the message from Windows.
+#define NO_ROUTE ((TCHAR *)L"NoRoute")
 
 const TCHAR *appPackage();                  // 0x3d2220
 
@@ -46,8 +54,28 @@ extern UINT MessageOpen;                    // 0x11316a2c: UnrealOpen
 extern UINT MessageMouseWheel;              // 0x11316dec: MSWHEEL_ROLLMSG
 
 // Functions of SHELL32.DLL that are looked up when the program starts.
-struct _NOTIFYICONDATAW;
 extern BOOL (__stdcall *ShellNotifyIcon)(DWORD Message, _NOTIFYICONDATAW *Data);                    // 0x11317070
 extern BOOL (__stdcall *ShellGetSpecialFolderPath)(HWND Owner, TCHAR *Path, int Folder, BOOL bCreate);  // 0x11317040
+
+// The icon of the log window in the notification area, in the characters of both kinds of Windows. The names are
+// invented.
+extern NOTIFYICONDATAW NotifyIcon;          // 0x11316a38
+extern NOTIFYICONDATAA NotifyIconAnsi;      // 0x11316e08
+extern UBOOL bNotifyIconShown;              // 0x11317068
+
+// The icon of the program: another one in the editor.
+#define ICON_GAME 128                       // resources of the module, names invented
+#define ICON_EDITOR 28500
+#define WINDOW_ICON MAKEINTRESOURCE(GIsEditor ? ICON_EDITOR : ICON_GAME)
+
+// WWindow::DoDestroy (0xec00)
+inline void WWindow::DoDestroy()
+{
+    if (NotifyHook)
+        NotifyHook->NotifyDestroy(this);
+    if (hWnd)
+        DestroyWindow(hWnd);
+    GWindows.RemoveItem(this);
+}
 
 #endif // CAMPAIGN_WINDOW_WINDOW_RESOURCES_H

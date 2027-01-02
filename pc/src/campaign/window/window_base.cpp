@@ -95,15 +95,6 @@ void appRequestExit(UBOOL bForce);          // 0x3d0df0
 void WindowLostFocus(HWND Other);
 void WindowGainedFocus(HWND Other);
 
-// WWindow::MaybeDestroy
-void WWindow::MaybeDestroy()
-{
-    if (!Destroyed) {
-        Destroyed = 1;
-        DoDestroy();
-    }
-}
-
 // WWindow::VerifyPosition: brings a window that lies outside the desktop back to its corner.
 void WWindow::VerifyPosition()
 {
@@ -363,16 +354,6 @@ FString WWindow::GetText()
         SendMessageW(*this, WM_GETTEXT, Length + 1, (LPARAM)Text);
         return FString(Text);
     }
-}
-
-// WWindow::DoDestroy
-void WWindow::DoDestroy()
-{
-    if (NotifyHook)
-        NotifyHook->NotifyDestroy(this);
-    if (hWnd)
-        DestroyWindow(hWnd);
-    GWindows.RemoveItem(this);
 }
 
 // WWindow::OnDestroy: keeps the place of a window with a name.

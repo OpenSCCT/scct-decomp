@@ -4,8 +4,8 @@
 
 #include "sound_library.h"
 
-// All names are invented.
-template <class T> class SoundList {
+// All names are invented. ARG is the type in which a value is passed.
+template <class T, class ARG = T> class SoundList {
 public:
     struct Node {
         Node *next;
@@ -13,6 +13,7 @@ public:
         T value;
     };
 
+    // SoundList: an empty list
     SoundList()
     {
         count = 0;
@@ -21,28 +22,38 @@ public:
     }
     ~SoundList() { Clear(); }
 
-    int IsEmpty() { return first == 0; }
+    // SoundList: whether the list has no values
+    int IsEmpty() { return count == 0; }
+
+    // SoundList: the number of values
     unsigned long GetCount() { return count; }
+
+    // SoundList: the position of the first value
     Node *GetFirst() { return first; }
+
+    // SoundList: the first value
+    T &GetFirstValue() { return first->value; }
     Node *GetLast() { return last; }
 
-    static T &GetNext(Node *&position)
+    // SoundList: the value at a position, which moves on to the next
+    T &GetNext(Node *&position)
     {
         Node *node = position;
         position = node->next;
         return node->value;
     }
 
-    static T &GetPrevious(Node *&position)
+    T &GetPrevious(Node *&position)
     {
         Node *node = position;
         position = node->previous;
         return node->value;
     }
 
-    static T &GetAt(Node *position) { return position->value; }
+    T &GetAt(Node *position) { return position->value; }
 
-    void AddFirst(T value)
+    // SoundList: puts a value in front of the others
+    void AddFirst(ARG value)
     {
         Node *node = NewNode(0, first);
         node->value = value;
@@ -54,7 +65,8 @@ public:
         first = node;
     }
 
-    void AddLast(T value)
+    // SoundList: puts a value behind the others
+    void AddLast(ARG value)
     {
         Node *node = NewNode(last, 0);
         node->value = value;
@@ -66,11 +78,12 @@ public:
         last = node;
     }
 
+    // SoundList: takes the first value out
     T RemoveFirst()
     {
+        T value = first->value;
         Node *node = first;
-        T value = node->value;
-        first = node->next;
+        first = first->next;
         if (first) {
             first->previous = 0;
         } else {
@@ -94,6 +107,7 @@ public:
         return value;
     }
 
+    // SoundList: takes the value at a position out
     void Remove(Node *node)
     {
         if (node == first) {
@@ -110,9 +124,9 @@ public:
     }
 
     // Finds the first value after a node, or the first of all.
-    Node *Find(T value, Node *after = 0)
+    Node *Find(ARG value, Node *after = 0)
     {
-        Node *node = after ? after->next : first;
+        Node *node = !after ? first : after->next;
         while (node) {
             if (node->value == value) {
                 return node;
@@ -134,6 +148,7 @@ public:
         return 0;
     }
 
+    // SoundList: takes every value out
     void Clear()
     {
         while (count) {

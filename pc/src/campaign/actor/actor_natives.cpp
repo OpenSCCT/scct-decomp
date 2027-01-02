@@ -173,28 +173,28 @@ void AActor::execTraceBone(FFrame &Stack, RESULT_DECL)
 }
 
 // AActor::execPlaySound
-// Parameters after Volume are named by position; the script declaration is not decoded yet.
+// The names of the parameters are those of the script function.
 void AActor::execPlaySound(FFrame &Stack, RESULT_DECL)
 {
     P_GET_OBJECT(USound, Sound);
     P_GET_BYTE(Slot);
-    P_GET_FLOAT(Volume);
-    P_GET_BYTE(Option4);
-    P_GET_FLOAT(Option5);
-    P_GET_FLOAT(Option6);
-    P_GET_UBOOL(bOwned);
+    P_GET_FLOAT(Fade);
+    P_GET_BYTE(FadeType);
+    P_GET_FLOAT(dbValue);
+    P_GET_UBOOL(Mask);
+    P_GET_UBOOL(UseLipSynch);
     P_FINISH;
     if (!Sound || (XLevel->GetLevelInfo()->bStartup))
         return;
     UAudioSubsystem *Audio = XLevel->Engine->Audio;
     if (!Audio || !Audio->GetViewport()->Actor)
         return;
-    if (bOwned && bIsPawn)
+    if (UseLipSynch && bIsPawn)
     {
         PlayOwnedSound(Sound, Slot);
         return;
     }
-    *(DWORD *)Result = PlayActorSound(Sound, Slot, Volume, Option4, Option5, Option6);
+    *(DWORD *)Result = PlayActorSound(Sound, Slot, Fade, FadeType, dbValue, Mask);
 }
 
 // AActor::execSpawn

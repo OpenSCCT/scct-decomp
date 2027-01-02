@@ -16,12 +16,13 @@ enum {
     EX_DebugInfo        = 0x42      // the record of a source line, for the debugger
 };
 
-// The state of one running script function (table at 0x1113255c).
+// The state of one running script function (table at 0x1113255c): 0x18 bytes.
 struct FFrame : public FOutputDevice {
     UStruct *Node;              // the function or state that runs
     UObject *Object;            // the object it runs on
     BYTE    *Code;              // the next bytecode
     BYTE    *Locals;            // parameters and local variables
+    INT      unk_14;            // no constructor sets it; 0x3f4a90 and 0x3f4890 leave room for it
 
     FFrame(UObject *InObject)
         : Node(InObject ? (UStruct *)InObject->GetClass() : 0), Object(InObject), Code(0), Locals(0) {}
@@ -80,7 +81,6 @@ struct FFrame : public FOutputDevice {
 
 // The frame of an object that runs state code (table at 0x11132560): 0x2c bytes.
 struct FStateFrame : public FFrame {
-    FFrame  *CurrentFrame;      // unproved; the constructor leaves it as it is
     INT      unk_18;            // 0 at first
     UState  *StateNode;         // the state the object is in
     unsigned __int64 ProbeMask; // the probe functions that the state answers, one bit each

@@ -3,10 +3,6 @@
 #include "window_resources.h"
 #include "../engine/editor_globals.h"
 
-#define ICON_GAME 128       // resources of the module, names invented
-#define ICON_EDITOR 28500
-#define WINDOW_ICON MAKEINTRESOURCE(GIsEditor ? ICON_EDITOR : ICON_GAME)
-
 // WWindow::RegisterWindowClass: a new window class with the procedure and the icon of the program.
 WNDPROC WWindow::RegisterWindowClass(const TCHAR *Name, UINT Style)
 {

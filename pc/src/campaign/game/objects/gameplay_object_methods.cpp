@@ -6,7 +6,9 @@
 #include "../../engine/game_info_class.h"
 #include "../../engine/engine.h"
 #include "../../level/level.h"
+#include "../../object/class.h"
 #include "../../materials/material.h"
+#include "../../softbody/soft_body_actor.h"
 #include "../../sound/audio_subsystem.h"
 #include "gameplay_object.h"
 #include "../../level/primitive.h"
@@ -518,4 +520,36 @@ ESurfaceType AEGameplayObject::GetSurfaceInfo(FVector HitNormal)
     if (Hit.Actor && (Hit.Actor->bIsVolume || Hit.Actor->bIsCollisionMesh))
         return (ESurfaceType)Hit.Actor->SurfaceType;
     return (ESurfaceType)0;
+}
+
+// AEGameplayObject::NotifyBump: overrides the virtual function in slot 64. A thing that falls hurts pawns and
+// objects by its speed and its mass. A pawn that runs into a thing on a soft body moves the soft body.
+void AEGameplayObject::NotifyBump(AActor *Other, INT Pill)
+{
+    if (Base && Base->bIsSoftBody && Other->bIsPawn)
+        ((AESoftBodyActor *)Base)->VirtualSlot167(this, Other->Velocity / Mass
+            + (Location - Other->Location).SafeNormal() * 100.0f);
+    if (Physics != PHYS_Falling)
+        return AActor::NotifyBump(Other, Pill);
+    if (Velocity.Size() < 20.0f)
+        return;
+    APawn *Thrower = 0;
+    if (Owner && Owner->bIsPawn)
+        Thrower = (APawn *)Owner;
+    else if (Owner && Owner->IsA(AController::StaticClass()))
+        Thrower = ((AController *)Owner)->Pawn;
+    if (Other->bIsPawn && bIsProjectile) {
+        if (Mass >= 40.0f)
+            Other->eventTakeDamage(10, Thrower, Location, Velocity, Velocity, 5, Pill);
+        if (bIsProjectile)
+            bNoCollidePawn = 1;
+    } else if (Other->bIsGamePlayObject && Mass >= 40.0f || Other->bIsSoftBody) {
+        FLOAT UsualMass = ((AActor *)&AEGameplayObject::StaticClass()->Defaults(0))->Mass;
+        FLOAT Damage = Mass / UsualMass * Min(Velocity.Size(), 100.0f);
+        FVector Push = Velocity;
+        if (Other->bUsePhysic && Other->HavokData)
+            Push /= 10.0f;
+        Other->eventTakeDamage(Damage, Thrower, Location, Velocity, Push, 5, Pill);
+    }
+    AActor::NotifyBump(Other, Pill);
 }

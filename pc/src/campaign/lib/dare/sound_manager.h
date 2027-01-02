@@ -3,105 +3,20 @@
 #define CAMPAIGN_LIB_DARE_SOUND_MANAGER_H
 
 #include "linked_list.h"
+#include "pcm_format.h"
+#include "rate_converter.h"
 #include "rdsound3d.h"
 #include "resource_players.h"
+#include "software_mixer.h"
+#include "sound_source.h"
+#include "streamed_source.h"
+#include "synth_source.h"
+#include "theme_source.h"
 #include "voice_pool.h"
 
 // The class SndManager and its member m_pRenderer are named in the sibling builds. The other names are invented.
 
-class ThemeSource;
 struct SoundVoice;
-
-// What a source hands on to its mixer.
-struct PcmFormat {
-    unsigned long bits;
-    unsigned long channels;
-    unsigned long rate;
-};
-
-// Produces sound data. The names of its slots are invented.
-class SoundSource {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Pause();
-    virtual void Resume();
-    virtual void SetPitch(long pitch);
-    virtual void FadeTrack(long volume, long time, long shape, unsigned long track, unsigned long stream);
-    virtual void Slot6();
-    virtual long GetTime();
-    virtual void Slot8();
-    virtual MixSource *GetOutput();
-    virtual int HasEnded();
-    virtual void SetParam(const VoiceParam *param);
-    virtual void SetTrackData(void *data, long unk_1, long unk_2, long track, long group);
-    virtual void RemoveTrackData(long unk_0, long unk_1, long unk_2, long unk_3, long unk_4);
-
-    unsigned long unk_04[6];
-    int closing;
-    unsigned long unk_20[9];
-    void *callback_owner;
-};
-
-// A source that the game fills itself.
-class StreamSource : public SoundSource {
-public:
-    long Write(void *data, unsigned long size, long flags);
-    long GetFreeSize();
-    void Flush();
-};
-
-// Plays the parts of a theme one after the other.
-class ThemeSource : public SoundSource {
-public:
-    void SetUser(void *new_user);
-    int SetNextPart(tdstBlockResourceMem *resource);
-};
-
-// A sound that a program computes.
-class SynthSource : public SoundSource {
-public:
-    long GetTimeLeft();
-    long GetPartTime();
-    long GetPartLength();
-    int Release();
-    int Trigger();
-    int IsReleased();
-    int Excite(const long *values);
-    int PlayParts(const long *values);
-    int Change(const long *values);
-    void End();
-    void EndPart();
-    void Cut();
-    int SetExcitationValues(const void *values);
-    void SetSynthParam(const void *values);
-    void SetExcitation(long value);
-};
-
-// Joins sources to one.
-class SoundMixer {
-public:
-    virtual int Open(void *source);
-    virtual int Reopen(void *source, int force);
-    virtual int Close(int index);
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void SetVolume(long volume);
-};
 
 struct StreamInput {
     StreamSource *source;
@@ -154,12 +69,11 @@ struct StreamInfo {
     unsigned long rate;
 };
 
-struct StreamSetup;
 struct SoundSettings;
 
 struct SoundVoice;
 
-enum SynthCommandKind { SYNTH_EXCITE = 0, SYNTH_PLAY_PARTS = 1, SYNTH_CHANGE = 2 };
+enum SynthCommandKind { SYNTH_START_IMPACT = 0, SYNTH_START_ROLLING = 1, SYNTH_START_SCRAPING = 2 };
 
 // What a synth sound does when it starts.
 struct SynthCommand {
@@ -186,6 +100,7 @@ public:
     void Update();
     int SetOutputMode(long mode);
     long GetOutputMode();
+    tdePositionFormat GetPositionFormat();
     int SupportsOutputMode(long mode);
     unsigned long GetRate();
     int RestoreOutput();
@@ -196,8 +111,8 @@ public:
     void SetStreamParam(long id, const VoiceParam *param);
     void PauseStream(long id);
     void ResumeStream(long id);
-    long WriteStream(long id, void *data, unsigned long size, long flags);
-    long GetStreamFreeSize(long id);
+    long PushStreamBuffer(long id, const MixBlock *block, void *owner, int is_last);
+    long PushStreamReset(long id);
     void FlushStream(long id);
     long GetStreamTime(long id);
 
@@ -211,20 +126,20 @@ public:
     long GetThemeVoiceTime(SoundVoice *voice);
     void PauseThemeVoice(SoundVoice *voice);
     void ResumeThemeVoice(SoundVoice *voice);
-    void SetVoicePitch(SoundVoice *voice, long pitch);
-    int FadeVoiceTrack(SoundVoice *voice, long volume, long time, long shape, unsigned long track,
-                       unsigned long stream);
+    void SetVoiceTime(SoundVoice *voice, long time);
+    int FadeVoiceTrack(SoundVoice *voice, long volume, long time, long shape, unsigned long callback,
+                       unsigned long user);
     int SetNextPart(SoundVoice *voice, tdstBlockResourceMem **resource);
     long GetSynthTime(SoundVoice *voice, long kind);
-    int ReleaseSynth(SoundVoice *voice);
-    int TriggerSynth(SoundVoice *voice);
-    int IsSynthReleased(SoundVoice *voice);
-    void SetSynthExcitation(SoundVoice *voice, long value);
+    int IsSynthImpactPlaying(SoundVoice *voice);
+    int IsSynthRollingPlaying(SoundVoice *voice);
+    int IsSynthScrapingPlaying(SoundVoice *voice);
+    void RefreshSynth(SoundVoice *voice, long resource_id);
     SoundVoice *StartSynth(SoundVoice *voice, tdstBlockResourceMem **resource, void *owner, const VoiceParam *param,
                            const SynthCommand *command, long priority);
     int StopSynth(SoundVoice *voice, long how);
-    int ExciteSynth(SoundVoice *voice, const void *values);
-    int UpdateSynth(SoundVoice *voice, const void *values);
+    int UpdateSynthRolling(SoundVoice *voice, const void *values);
+    int UpdateSynthScraping(SoundVoice *voice, const void *values);
     SoundVoice *PlayTheme(ThemeResource **theme, tdstBlockResourceMem **first, tdstBlockResourceMem **following,
                           const VoiceParam *param, void *owner, long priority, void *user);
     SoundVoice *PlaySynth(tdstBlockResourceMem **resource, VoiceParam *param, void *owner);
@@ -238,7 +153,7 @@ public:
     int SetReverbSlot(int value);
     long GetRoomEffect();
     long SetRoomEffect(long value);
-    int SetMixerVolume(long volume);
+    int SetMixerPitch(long pitch);
     void SetPartEndedCallback(void *callback);
     void SetNextPartCallback(void *callback);
     int SetFormat(const MixFormat *new_format);
@@ -284,22 +199,26 @@ private:
     VoicePool samples;
     VoicePoolCallbacks calls;
     int mixer_index;
-    SoundMixer *mixer;
+    SoftwareMixer *mixer;
     unsigned long unk_54;
-    SoundMixer *output;
+    RateConverter *output;
     long next_stream_id;
     unsigned long rate;
-    long mixer_volume;
+    long mixer_pitch;
     MixFormat format;
     LinkedList<StreamInput> streams;
     LinkedList<SoundVoice> voices;
     long output_mode;
     long unk_94;
-    long unk_98;
+    tdePositionFormat position_format;
 
     static SoundRenderer *m_pRenderer;
 };
 
+const void *FindResourceStream(tdstBlockResourceMem *resource);
+
 extern SndManager GSndManager;
+
+extern TrackDataList *GTrackDataLists;
 
 #endif

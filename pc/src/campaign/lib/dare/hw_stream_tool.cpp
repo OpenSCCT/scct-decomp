@@ -116,23 +116,23 @@ int CHWStreamToolPC::PrepareBufferParam(const VoiceParam *param)
 // CHWStreamToolPC::CreateBuffer
 int CHWStreamToolPC::CreateBuffer()
 {
-    float seconds_per_byte = 1.0f / bytes_per_second;
+    float milliseconds_per_byte = 1.0f / bytes_per_millisecond;
     IDirectSoundBuffer *lpDSBuffer = 0;
     WAVEFORMATEX wave_format;
     DSBUFFERDESC dsBufferDesc;
     int created = 0;
 
-    block_size = block_align * rate * 40 / 1000;
-    block_time = block_size * seconds_per_byte;
+    block_size = block_align * format.rate * 40 / 1000;
+    block_time = block_size * milliseconds_per_byte;
     buffer_size = block_size * 5;
-    buffer_time = buffer_size * seconds_per_byte;
+    buffer_time = buffer_size * milliseconds_per_byte;
     m_pDSBufferEx = new DSBufferEx;
     if (m_pDSBufferEx) {
         SND_fn_vMemsetSnd(&wave_format, 0, sizeof(wave_format));
         wave_format.wFormatTag = 1;
-        wave_format.nChannels = (WORD)channels;
-        wave_format.nSamplesPerSec = rate;
-        wave_format.wBitsPerSample = (WORD)bits;
+        wave_format.nChannels = (WORD)format.channels;
+        wave_format.nSamplesPerSec = format.rate;
+        wave_format.wBitsPerSample = (WORD)format.bits;
         wave_format.nBlockAlign = wave_format.wBitsPerSample / 8 * wave_format.nChannels;
         wave_format.nAvgBytesPerSec = wave_format.nBlockAlign * wave_format.nSamplesPerSec;
         wave_format.cbSize = 0;

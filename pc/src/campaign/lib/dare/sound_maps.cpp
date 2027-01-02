@@ -17,15 +17,6 @@
 #define PATH_SIZE 0x100
 #define SHOW_ERROR(number, text) SND_fn_vDisplayError(number, text)
 
-extern int GIsMapDirectoryLoaded;
-extern int GIsLocalisedMapDirectoryLoaded;
-extern MapDirectory GMapDirectory;
-extern MapDirectory GLocalisedMapDirectory;
-extern SoundMap GCurrentMap;
-extern SoundMap GFixedMap;
-extern int GMapsReady;
-extern CEventNameConverter *GEventNames;
-
 extern "C" {
 void __stdcall SND_fn_vResolveFileName(const char *name, char *path, unsigned long size);
 void __stdcall SND_fn_vStopBeforeUnLoadResSnd(tdstBlockResourceMem *resource);
@@ -718,7 +709,7 @@ int UnloadSubMap(long id, int is_fixed, int localised)
     SoundMap *map;
     MapPart *part;
     BlockList *list;
-    Block *block;
+    MapBlock *block;
     SubMap *sub_map;
     int is_found = 0;
     SubMapResource *entry;
@@ -1022,67 +1013,67 @@ int LoadMaps(const char *name, void *memory, long size, void *localised_memory, 
     if (SND_fn_lStriCmp(name, "Fix") != 0 && GCurrentMap.is_loaded) {
         StopMap(0);
     }
-    do {
-        descriptor = FindMap(name, 0);
-        if (!descriptor) {
+    descriptor = FindMap(name, 0);
+    if (!descriptor) {
+        SHOW_ERROR(E_uwSndGenericWarning,
+                   "ERROR: Cannot load map, can't find map in Maps BigFile.");
+        goto failed;
+    }
+    if (g_stProjectDesc.bLocalised) {
+        localised = FindMap(name, 1);
+        if (!localised) {
             SHOW_ERROR(E_uwSndGenericWarning,
-                       "ERROR: Cannot load map, can't find map in Maps BigFile.");
-            break;
+                       "ERROR: Cannot load map, can't find map in localised Maps BigFile.");
+            goto failed;
         }
+    }
+    if (descriptor->is_fixed) {
+        if (GFixedMap.is_loaded) {
+            return 1;
+        }
+        if (GCurrentMap.is_loaded) {
+            SHOW_ERROR(E_uwSndGenericWarning,
+                       "ERROR: Cannot load Map Fix, another Map is already loaded.");
+            return 0;
+        }
+    } else if (GCurrentMap.is_loaded) {
+        if (SND_fn_lStriCmp(GCurrentMap.name, descriptor->name) == 0) {
+            return 1;
+        }
+        if (!EndCurrentMap()) {
+            SHOW_ERROR(E_uwSndGenericWarning, "ERROR: Cannot unload current Map.");
+            goto failed;
+        }
+    }
+    if (!ReadMap(descriptor, 0, memory, size)) {
+        goto failed;
+    }
+    if (g_stProjectDesc.bLocalised && !ReadMap(localised, 1, localised_memory,
+                                               localised_size)) {
+        FreeMap(descriptor, 0, 0);
+        goto failed;
+    }
+    if (!AddSubMap(FIXED_SUB_MAP, descriptor->is_fixed)) {
+        FreeMap(descriptor, 0, 0);
         if (g_stProjectDesc.bLocalised) {
-            localised = FindMap(name, 1);
-            if (!localised) {
-                SHOW_ERROR(E_uwSndGenericWarning,
-                           "ERROR: Cannot load map, can't find map in localised Maps BigFile.");
-                break;
-            }
+            FreeMap(localised, 1, 0);
         }
-        if (descriptor->is_fixed) {
-            if (GFixedMap.is_loaded) {
-                return 1;
-            }
-            if (GCurrentMap.is_loaded) {
-                SHOW_ERROR(E_uwSndGenericWarning,
-                           "ERROR: Cannot load Map Fix, another Map is already loaded.");
-                return 0;
-            }
-        } else if (GCurrentMap.is_loaded) {
-            if (SND_fn_lStriCmp(GCurrentMap.name, descriptor->name) == 0) {
-                return 1;
-            }
-            if (!EndCurrentMap()) {
-                SHOW_ERROR(E_uwSndGenericWarning, "ERROR: Cannot unload current Map.");
-                break;
-            }
-        }
-        if (!ReadMap(descriptor, 0, memory, size)) {
-            break;
-        }
-        if (g_stProjectDesc.bLocalised && !ReadMap(localised, 1, localised_memory,
-                                                   localised_size)) {
-            FreeMap(descriptor, 0, 0);
-            break;
-        }
-        if (!AddSubMap(FIXED_SUB_MAP, descriptor->is_fixed)) {
-            FreeMap(descriptor, 0, 0);
-            if (g_stProjectDesc.bLocalised) {
-                FreeMap(localised, 1, 0);
-            }
-            break;
-        }
-        if (descriptor->is_fixed) {
-            GFixedMap.is_loaded = 1;
-            SND_fn_vStrncpy(GFixedMap.name, descriptor->name, sizeof(descriptor->name));
-        } else {
-            GCurrentMap.is_loaded = 1;
-            SND_fn_vStrncpy(GCurrentMap.name, descriptor->name, sizeof(descriptor->name));
-        }
-        if (!LoadEventNames(name)) {
-            break;
-        }
-        ResolveNamedResources();
-        return 1;
-    } while (0);
+        goto failed;
+    }
+    if (descriptor->is_fixed) {
+        GFixedMap.is_loaded = 1;
+        SND_fn_vStrncpy(GFixedMap.name, descriptor->name, sizeof(descriptor->name));
+    } else {
+        GCurrentMap.is_loaded = 1;
+        SND_fn_vStrncpy(GCurrentMap.name, descriptor->name, sizeof(descriptor->name));
+    }
+    if (!LoadEventNames(name)) {
+        goto failed;
+    }
+    ResolveNamedResources();
+    return 1;
+
+failed:
     FreeMapDirectory(0);
     if (g_stProjectDesc.bLocalised) {
         FreeMapDirectory(1);

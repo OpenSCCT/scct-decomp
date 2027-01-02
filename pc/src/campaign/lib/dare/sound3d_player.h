@@ -190,7 +190,7 @@ struct MicrophoneCallbacks {
     VectorCallback get_tangent;
 };
 
-enum FadeState { FADE_NONE, FADE_UP, FADE_DOWN };
+enum FadeDirection { FADE_NONE, FADE_UP, FADE_DOWN };
 
 struct Fade {
     long state;

@@ -112,6 +112,7 @@ struct FVector {
     FLOAT SegmentDist(const FVector &Start, const FVector &End, FLOAT &T) const;
 
     FRotator Rotation();                            // 0x3f8840
+    FRotator Rotation() const;                      // 0x3f88c0, the same body
     FVector RotateAngleAxis(const INT Angle, const FVector &Axis) const;
     FVector TransformPointBy(const FCoords &Coords) const;
     FVector TransformVectorBy(const FCoords &Coords) const;

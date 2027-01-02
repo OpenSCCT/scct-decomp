@@ -64,8 +64,8 @@ struct NamedResource {
     long id;
     unsigned long resource_id;
     tdstBlockResourceMem *resource;
-    long unk_0c;
-    long unk_10;
+    float loop_speed;               // for a surface, the speed at which the sample plays at its own pitch
+    float contact_time;             // for a surface, how long an impact touches it, in seconds
 };
 
 struct NamedResourceList {
@@ -102,6 +102,16 @@ int SetRendererData(const RendererProjectData *data);
 int SetRendererProjectData(const RendererProjectData *data);
 
 extern ProjectInfo GProjectInfo;
+
+#define PLATFORM_COUNT 5
+
+extern OcclusionValues *GOcclusionMaterials;
+extern long GOcclusionMaterialCount;
+extern ReverbEffect *GReverbEffects;
+extern long GReverbEffectCount;
+extern DefaultFades GDefaultFades;
+extern const char GPlatformNames[PLATFORM_COUNT][10];
+extern long GPlatformValues[PLATFORM_COUNT];
 
 int InitProjectInfo();
 const char *GetPlatformName(long platform);

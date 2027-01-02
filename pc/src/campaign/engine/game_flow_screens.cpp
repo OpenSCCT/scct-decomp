@@ -29,7 +29,7 @@ void FGameFlowBase::Reset(UBOOL bAll)
     unk_b0 = 0;
     unk_9c = 0;
     bClearKept = 1;
-    bNoIntro = 0;
+    bFromSave = 0;
 }
 
 // FGameFlow::Reset: the same, and no key has been seen. The name is invented.
@@ -126,7 +126,7 @@ void FGameFlow::ShowLoadStage(INT Stage)
         break;
     }
     if (Engine) {
-        if (bNoIntro)
+        if (bFromSave)
             Fraction *= 0.8f;
         Engine->DrawProgressBar(Fraction, 0);
     }
@@ -171,7 +171,7 @@ void FGameFlow::ShowStartStage(INT Stage)
         Fraction = 1.f;
         break;
     }
-    if (Engine && bNoIntro)
+    if (Engine && bFromSave)
         Engine->DrawProgressBar(Fraction * 0.2f + 0.8f, 0);
 }
 

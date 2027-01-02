@@ -69,7 +69,7 @@ int Theme::GetLinkMode()
 }
 
 // Theme::GetResource
-Holder<ThemeResource *> Theme::GetResource()
+ResourceHolder<ThemeResource *> Theme::GetResource()
 {
     return resource;
 }

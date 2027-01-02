@@ -41,8 +41,8 @@ void UGameEngine::StopRenderWorld(UBOOL bStop)
     m_bRenderUpdateRequested = 1;
 }
 
-// UGameEngine::VirtualSlot35
-void UGameEngine::VirtualSlot35(INT Option1, INT Option2, INT Option3)
+// UGameEngine::MouseWheel
+void UGameEngine::MouseWheel(UViewport *Viewport, DWORD Buttons, INT Delta)
 {
 }
 
@@ -55,13 +55,13 @@ void UGameEngine::MousePosition(UViewport *Viewport, DWORD Buttons, FLOAT X, FLO
     }
 }
 
-// UGameEngine::VirtualSlot36
-void UGameEngine::VirtualSlot36(INT Option1, INT Option2, INT Option3, INT Option4)
+// UGameEngine::MouseDown
+void UGameEngine::MouseDown(UViewport *Viewport, DWORD Buttons, FLOAT X, FLOAT Y)
 {
 }
 
-// UGameEngine::VirtualSlot37
-void UGameEngine::VirtualSlot37(INT Option1, INT Option2, INT Option3, INT Option4)
+// UGameEngine::MouseUp
+void UGameEngine::MouseUp(UViewport *Viewport, DWORD Buttons, INT X, INT Y)
 {
 }
 

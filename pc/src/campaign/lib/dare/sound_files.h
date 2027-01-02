@@ -10,6 +10,32 @@ struct SndTocData {
     unsigned char *data;
 };
 
+#define TOC_LIST_COUNT 256
+
+// A file that the table of contents knows.
+struct TocFile {
+    char name[0x28];
+    int is_localised;
+};
+
+// The files whose names have the same key.
+struct TocList {
+    long count;
+    TocFile *items;
+};
+
+enum TocState {
+    TOC_NONE = 0,                   // there is no table
+    TOC_LOCALISED = 1,
+    TOC_COMMON = 2,
+    TOC_UNLISTED = 3
+};
+
+extern int GTocLoaded;
+extern int GTocReady;
+extern TocList GTocLists[TOC_LIST_COUNT];
+extern const long GTocKeys[256];
+
 int InitFileTables();
 void FreeFileTables();
 void SetSndToc(const SndTocData *toc);

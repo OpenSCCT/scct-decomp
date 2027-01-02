@@ -112,7 +112,13 @@ public:
 
     operator HWND() const { return hWnd; }
     // Destroys the window once: marks it, then calls its destroy function.
-    void MaybeDestroy();                                        // 0x7280
+    void MaybeDestroy()                                         // 0x7280
+    {
+        if (!Destroyed) {
+            Destroyed = 1;
+            DoDestroy();
+        }
+    }
     FRect GetClientRect() const
     {
         RECT R;
@@ -133,6 +139,18 @@ public:
         ::GetCursorPos(P);
         return ScreenToClient(P);
     }
+    FPoint ClientToScreen(const FPoint &InP) const
+    {
+        POINT P;
+        P.x = InP.X;
+        P.y = InP.Y;
+        ::ClientToScreen(hWnd, &P);
+        return FPoint(P.x, P.y);
+    }
+    FRect ClientToScreen(const FRect &InR) const                // 0x163e0
+    {
+        return FRect(ClientToScreen(InR.Min), ClientToScreen(InR.Max));
+    }
     FRect ScreenToClient(const FRect &InR);                     // 0xedf0
     FRect GetWindowRect(UBOOL bConvert = 1);                    // 0xed30
     void MoveWindow(FRect Rect, UBOOL bRepaint)
@@ -146,6 +164,8 @@ public:
         ::MoveWindow(hWnd, Rect.Min.X, Rect.Min.Y, Width, Height, bRepaint);
     }
     void VerifyPosition();                                      // 0x72b0
+    void SetFont(HFONT Font) { SendMessageX(*this, WM_SETFONT, (WPARAM)Font, 0); }              // 0x10c90
+    void SetRedraw(UBOOL bRedraw) { SendMessageX(*this, WM_SETREDRAW, bRedraw, 0); }            // 0x10ea0
     void PerformCreateWindowEx(DWORD ExStyle, const TCHAR *WindowName, DWORD Style, INT X, INT Y, INT Width,
         INT Height, HWND Parent, HMENU Menu, HINSTANCE Instance);   // 0xee70
 
@@ -191,7 +211,7 @@ public:
 class WSplitterPane : public WWindow {
 public:
     WSplitterPane(WWindow *InOwner);
-    ~WSplitterPane();
+    ~WSplitterPane() { MaybeDestroy(); }
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
     virtual void OnPaint();
@@ -202,7 +222,7 @@ public:
 class WSplitter : public WWindow {
 public:
     WSplitter(WWindow *InOwner);
-    ~WSplitter();
+    ~WSplitter() { MaybeDestroy(); }
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
     virtual void OnPaint();
@@ -274,7 +294,10 @@ public:
 class WCoolButton : public WButton {
 public:
     WCoolButton(WWindow *InOwner, INT InId = 0, FDelegate InClicked = FDelegate(),
-        DWORD InFrameFlags = 5);
+        DWORD InFrameFlags = 5)
+        : WButton(InOwner, InId, InClicked), unk_90(0), FrameFlags(InFrameFlags)
+    {
+    }
     ~WCoolButton();
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
@@ -291,6 +314,14 @@ public:
 // A button that opens a page of the web.
 class WUrlButton : public WCoolButton {
 public:
+    WUrlButton(WWindow *InOwner, const TCHAR *InAddress, INT InId)
+        : WCoolButton(InOwner, InId, FDelegate(this, (TDelegate)&WUrlButton::OpenPage)), Address(InAddress)
+    {
+        FrameFlags = 0x19;
+    }
+    ~WUrlButton() { MaybeDestroy(); }
+    virtual const TCHAR *GetPackageName();
+    virtual void GetWindowClassName(TCHAR *Result);
     void OpenPage();                                                    // 0x40aa00
 
     FString Address;
@@ -349,7 +380,7 @@ class WToolTip : public WControl {
 public:
     WToolTip(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)
         : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc) {}
-    ~WToolTip();
+    ~WToolTip() { MaybeDestroy(); }
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
     void OpenWindow();                                                  // 0x40c9b0
@@ -410,6 +441,12 @@ public:
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
     virtual UBOOL InterceptControlCommand(UINT Message, UINT wParam, LONG lParam);
+    virtual FString GetText();
+    // A text such as "=2*(3+4)" stands for its value. The names are invented.
+    virtual UBOOL Evaluate(FString Expression, FLOAT *Result);
+    virtual UBOOL EvaluatePart(FString *Source, FLOAT *Result, INT Priority);
+    FString TakeCharacter(FString *Source);                             // 0x10540
+    FLOAT ToNumber(FString Text);                                       // 0x10740
     void OpenWindow(UBOOL bVisible, UBOOL bMultiline, UBOOL bReadOnly, UBOOL bScroll, UBOOL bKeepSelection);
     UBOOL GetReadOnly();
     void SetReadOnly(UBOOL bReadOnly);
@@ -423,20 +460,11 @@ public:
     void ScrollCaret();
 
     FDelegate ChangeDelegate;
-    FDelegate KillFocusDelegate;
 
     static WNDPROC SuperProc;
 };
 
 // An edit box for formatted texts.
-class WTerminalBase;
-
-// The text of a terminal window.
-class WEditTerminal : public WEdit {
-public:
-    WTerminalBase *OwnerTerminal;
-};
-
 class WRichEdit : public WControl {
 public:
     virtual UBOOL InterceptControlCommand(UINT Message, UINT wParam, LONG lParam);
@@ -508,8 +536,10 @@ public:
 
 class WListBox : public WControl {
 public:
-    WListBox(WWindow *InOwner, INT InId = 0)
-        : WControl(InOwner, InId, SuperProc), bMultiSelect(0) {}
+    WListBox(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)                   // 0x12b00
+        : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc), bMultiSelect(0)
+    {
+    }
     ~WListBox();
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
@@ -566,11 +596,10 @@ public:
 // A list of tree items: each item's data is the item itself.
 class WItemBox : public WListBox {
 public:
-    WItemBox(WWindow *InOwner, INT InId = 0);
-    ~WItemBox();
+    WItemBox(WWindow *InOwner, INT InId = 0) : WListBox(InOwner, InId) {}
+    ~WItemBox() { MaybeDestroy(); }
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
-    void OpenWindow(DWORD Style);
     virtual void DrawItem(DRAWITEMSTRUCT *Info);                        // 0x40a6c0
     virtual void MeasureItem(MEASUREITEMSTRUCT *Info);                  // 0x40a6f0
 };
@@ -592,11 +621,7 @@ public:
 // Follows the mouse while a splitter or a column edge is dragged.
 class WDragInterceptor : public WWindow {
 public:
-    WDragInterceptor(WWindow *InOwner, FPoint InUnk44, FRect InDragClamp, FPoint InDrawWidth)
-        : WWindow(FName(NAME_None), InOwner), unk_44(InUnk44), DragPos(0, 0),
-          DrawWidth(InDrawWidth), DragClamp(InDragClamp), Success(1)
-    {
-    }
+    WDragInterceptor(WWindow *InOwner, FPoint InUnk44, FRect InDragClamp, FPoint InDrawWidth);
     ~WDragInterceptor();
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
@@ -604,8 +629,8 @@ public:
     virtual void OnReleaseCapture();
     virtual void OnMouseMove(DWORD Flags, FPoint Location);
     virtual void OnLeftButtonUp();
-    virtual void VirtualSlot57();
-    virtual void VirtualSlot58(HDC DC);
+    virtual void OpenWindow();
+    virtual void ToggleDraw(HDC InDC);          // draws the lines or takes them away, name invented
 
     FPoint OldMouseLocation;
     FPoint unk_44;
@@ -622,7 +647,7 @@ public:
     WTabControl(WWindow *InOwner, INT InId = 0, WNDPROC InSuperProc = 0)
         : WControl(InOwner, InId, InSuperProc ? InSuperProc : SuperProc) {}
     void OpenWindow(UBOOL bVisible, DWORD Style);   // 0x40c010
-    ~WTabControl();
+    ~WTabControl() { MaybeDestroy(); }
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
     virtual UBOOL InterceptControlCommand(UINT Message, UINT wParam, LONG lParam);
@@ -731,23 +756,18 @@ public:
 // A window that lists tree items.
 class WPropertiesBase : public WWindow, public FControlSnoop {
 public:
-    WPropertiesBase(FName InPersistentName, WWindow *InOwnerWindow);
-    virtual void OnActivate(UBOOL bActive);
-    virtual void OnPaint();
-    virtual UBOOL OnSetCursor();
-    virtual void OnDestroy();
-    virtual void SnoopChar(WWindow *Window, INT Char);
-    virtual void SnoopKeyDown(WWindow *Window, INT Key);
-    virtual void SnoopLeftMouseDown(WWindow *Window, FPoint Location);
-    virtual void SnoopRightMouseDown(WWindow *Window, FPoint Location);
-    virtual FTreeItem *GetRoot();
-    virtual INT GetDividerWidth();
-    virtual void ResizeList();
-    virtual void SetItemFocus(UBOOL bFocus);
-    virtual void ForceRefresh();
-    virtual void BeginSplitterDrag();
-    virtual FTreeItem *GetListItem(INT Index);
-    virtual void SetValue(const TCHAR *Value);
+    WPropertiesBase(FName InPersistentName, WWindow *InOwnerWindow)                    // 0x15b70
+        : WWindow(InPersistentName, InOwnerWindow), ShowTreeLines(1), List(this), FocusItem(0)
+    {
+        List.Snoop = this;
+    }
+    virtual FTreeItem *GetRoot() = 0;
+    virtual INT GetDividerWidth() = 0;
+    virtual void ResizeList() = 0;
+    virtual void SetItemFocus(UBOOL bFocus) = 0;
+    virtual void ForceRefresh() = 0;
+    virtual void BeginSplitterDrag() = 0;
+    virtual FTreeItem *GetListItem(INT Index) { return (FTreeItem *)List.GetItemData(Index); }
 
     UBOOL ShowTreeLines;
     WItemBox List;
@@ -761,17 +781,27 @@ class WProperties : public WPropertiesBase {
 public:
     WProperties(FName InPersistentName, WWindow *InOwnerWindow);
     ~WProperties();
-    virtual void Show(UBOOL bShow);
+    virtual void Serialize(FArchive &Ar);
     virtual void DoDestroy();
     virtual const TCHAR *GetPackageName();
     virtual void GetWindowClassName(TCHAR *Result);
     virtual void OnSize(DWORD Flags, INT Width, INT Height);
+    virtual void OnActivate(UBOOL bActive);
+    virtual void OnPaint();
+    virtual void OnFinishSplitterDrag(WDragInterceptor *Drag, UBOOL bSuccess);
+    virtual UBOOL OnSetCursor();
+    virtual void OnDestroy();
+    virtual void SnoopChar(WWindow *Window, INT Char);
+    virtual void SnoopKeyDown(WWindow *Window, INT Key);
+    virtual void SnoopLeftMouseDown(WWindow *Window, FPoint Location);
+    virtual void SnoopRightMouseDown(WWindow *Window, FPoint Location);
     virtual INT GetDividerWidth();
     virtual void ResizeList();
+    virtual void SetItemFocus(UBOOL bFocus);
     virtual void ForceRefresh();
     virtual void BeginSplitterDrag();
-    void OpenWindow(HWND ParentWindow);
-    void OnFinishSplitterDrag(WDragInterceptor *Drag, UBOOL bSuccess);
+    virtual void SetValue(const TCHAR *Value);
+    void OpenWindow(HWND ParentWindow = 0);
     void OnSelectionChange();
     void OnDoubleClick();
 
@@ -780,9 +810,7 @@ public:
     unsigned __int64 RememberedCurrent;
     WDragInterceptor *DragInterceptor;
     INT DividerWidth;
-    UBOOL unk_f8;
-    UBOOL unk_fc;
-    WWindow *unk_100;
+    UBOOL bAllowRefresh;            // name invented
 };
 #pragma pack(pop)
 

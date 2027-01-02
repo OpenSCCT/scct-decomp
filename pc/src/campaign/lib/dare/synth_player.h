@@ -37,7 +37,8 @@ public:
     tdstBlockResourceMem *resource;
 };
 
-typedef SoundList<SynthVoice *> SynthVoiceList;
+typedef SoundList<SynthVoice *, SynthVoice *const &> SynthVoiceList;
+typedef SoundList<SynthGroup *, SynthGroup *const &> SynthGroupList;
 
 // The sounds that share an id. The latest one is the first.
 class SynthGroup {
@@ -79,7 +80,7 @@ public:
     void AddErrors(tdstBlockResourceMem *resource, long *errors);
     long GetLength(tdstBlockResourceMem *resource);
 
-    void SetExcitation(long value);
+    void Refresh(long resource_id);
     SynthVoice *StartImpact(long id, tdstBlockResourceMem **resource, const VoiceParam *param,
                             const SynthParam *synth_param, void *owner, long priority);
     SynthVoice *StartRolling(long id, tdstBlockResourceMem **resource, const VoiceParam *param,
@@ -113,7 +114,7 @@ private:
                       const SynthCommand *command, void *owner, long priority);
 
     SynthVoiceList voices;
-    SoundList<SynthGroup *> groups;
+    SynthGroupList groups;
 };
 
 extern SynthPlayer GSynthPlayer;

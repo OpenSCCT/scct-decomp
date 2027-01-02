@@ -2,6 +2,7 @@
 #ifndef CAMPAIGN_LIB_DARE_SOUND_BANKS_H
 #define CAMPAIGN_LIB_DARE_SOUND_BANKS_H
 
+#include "sound_list.h"
 #include "sound_maps.h"
 
 // All names are invented.
@@ -40,6 +41,39 @@ struct BankDescriptorList {
     BankDescriptor *items;
     long count;
 };
+
+class BankLoader;
+class BankUnloader;
+
+struct BankRequest {
+    BankRequest() {}
+    BankRequest(long new_operation, SoundBank *new_bank) : operation(new_operation), bank(new_bank)
+    {
+    }
+
+    long operation;
+    SoundBank *bank;
+};
+
+struct BankSetRequest {
+    long operation;
+    BankDescriptor *set;
+};
+
+typedef SoundList<SoundBank *, SoundBank *const &> BankList;
+typedef SoundList<BankDescriptor *, BankDescriptor *const &> BankSetList;
+typedef SoundList<BankRequest, const BankRequest &> BankRequestList;
+typedef SoundList<BankSetRequest, const BankSetRequest &> BankSetRequestList;
+
+extern BankDescriptorList GBankSets;
+extern int GBanksReady;
+extern long GBankMode;
+extern BankLoader *GBankLoader;
+extern BankUnloader *GBankUnloader;
+extern BankList GBanks;
+extern BankSetList GActiveBankSets;
+extern BankRequestList GBankRequests;
+extern BankSetRequestList GBankSetRequests;
 
 int StartBanks();
 int EndBanks();

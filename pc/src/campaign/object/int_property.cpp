@@ -1,23 +1,65 @@
-// int_property.cpp -- a member function at VA 0x10ce9250 taking two arguments: it passes
-// the wide string L"INT" to the member at VA 0x10ccdfb0 of the object its first argument refers to.
-// It does not read this or its second argument. guess: a property class writing its C++ type name
-// to an output device. The class, method and parameter names are invented; the addresses and the
-// string are the binary's.
+// int_property.cpp -- UIntProperty: a whole number
+#include "property.h"
+#include "class.h"
+#include "../core/align.h"
+#include "../core/app_strings.h"
+#include "../core/output_device.h"
 
-class UnkType_10ccdfb0
+// UIntProperty::CopySingleValue, 0x3e91b0. Copies one element.
+void UIntProperty::CopySingleValue(void *Dest, void *Src, UObject *Obj) const
 {
-public:
-    void Unk_10ccdfb0(const unsigned short* Text);
-};
+    *(INT *)Dest = *(INT *)Src;
+}
 
-class UnkType_10ce9250
+// UIntProperty::CopyCompleteValue, 0x3e91c0. Copies all elements.
+void UIntProperty::CopyCompleteValue(void *Dest, void *Src, UObject *Obj) const
 {
-public:
-    void Unk_10ce9250(UnkType_10ccdfb0& Out, int Flags);
-};
+    if (ArrayDim == 1)
+        *(INT *)Dest = *(INT *)Src;
+    else
+        for (INT i = 0; i < ArrayDim; i++)
+            ((INT *)Dest)[i] = ((INT *)Src)[i];
+}
 
-// UnkType_10ce9250::Unk_10ce9250
-void UnkType_10ce9250::Unk_10ce9250(UnkType_10ccdfb0& Out, int Flags)
+// UIntProperty::Identical, 0x3e9210. Whether two numbers are equal. No second value counts as 0.
+UBOOL UIntProperty::Identical(const void *A, const void *B) const
 {
-    Out.Unk_10ccdfb0(L"INT");
+    return *(INT *)A == (B ? *(INT *)B : 0);
+}
+
+// UIntProperty::ExportCppItem, 0x3e9250. Writes the name of the C++ type.
+void UIntProperty::ExportCppItem(FOutputDevice &Out, UBOOL IsStruct) const
+{
+    Out.Log(L"INT");
+}
+
+// UIntProperty::ExportTextItem, 0x3e9270. Writes one value as text.
+void UIntProperty::ExportTextItem(TCHAR *Text, BYTE *Value, BYTE *Default, INT PortFlags) const
+{
+    appSprintf(Text, L"%i", *(INT *)Value);
+}
+
+// UIntProperty::ImportText, 0x3e9290. Reads one value from text. The result is the text behind it,
+// or 0 if it does not fit.
+const TCHAR *UIntProperty::ImportText(const TCHAR *Buffer, BYTE *Data, INT PortFlags) const
+{
+    if (*Buffer == '-' || (*Buffer >= '0' && *Buffer <= '9'))
+        *(INT *)Data = appAtoi(Buffer);
+    while (*Buffer == '-' || (*Buffer >= '0' && *Buffer <= '9'))
+        Buffer++;
+    return Buffer;
+}
+
+// UIntProperty::Link, 0x3ea320. Sets the size of an element and the place of the value behind what
+// its owner holds so far.
+void UIntProperty::Link(FArchive &Ar, UProperty *Previous)
+{
+    ElementSize = sizeof(INT);
+    Offset = Align(GetOuterUField()->GetPropertiesSize(), sizeof(INT));
+}
+
+// UIntProperty::SerializeItem, 0x3ea350. Reads or writes one value.
+void UIntProperty::SerializeItem(FArchive &Ar, void *Value, INT MaxReadBytes) const
+{
+    Ar << *(INT *)Value;
 }

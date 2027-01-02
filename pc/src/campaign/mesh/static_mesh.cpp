@@ -57,6 +57,15 @@ void UStaticMesh::UpdateMaterialFlags()
     }
 }
 
+// UStaticMesh::CollectTextures: adds the streamed textures of all materials. The name follows AActor::CollectTextures.
+void UStaticMesh::CollectTextures(TArray<UTexture *> &Textures)
+{
+    for (INT i = 0; i < Materials.Num(); i++) {
+        if (Materials(i).Material)
+            Materials(i).Material->CollectStreamedTextures(Textures);
+    }
+}
+
 // UStaticMesh::GetRenderBoundingSphere: the sphere of the mesh itself.
 FSphere UStaticMesh::GetRenderBoundingSphere(const AActor *Owner)
 {

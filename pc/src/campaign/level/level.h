@@ -7,6 +7,7 @@
 #include "../engine/url.h"
 #include "../math/perlin_noise.h"
 #include "check_result.h"
+#include "model.h"
 
 class AStaticMeshActor;
 class UWeather;
@@ -71,6 +72,14 @@ public:
 
 // Makes the FCollisionHash of a level (0x1e64a0). The name is invented.
 FCollisionHashBase *NewCollisionHash();
+
+// Which sets of a zone ULevel::CollectZones adds up. The names are invented.
+enum {
+    ZONES_Visible = 1,
+    ZONES_Connected = 2,
+    ZONES_Own = 4,
+    ZONES_AlwaysLoaded = 0x80
+};
 
 #pragma pack(push, 4)
 
@@ -155,7 +164,7 @@ public:
     FLevelTree          Tree;           // 0x3910, name invented
     FStaticActorTree    StaticActorTree;    // 0x3950, name invented
     TArray<AABTObject *> TreeResult;    // 0x399c, filled by a search in Tree (0x131700); name invented
-    INT                 unk_39a8;
+    UObject            *unk_39a8;       // saved as an object
     INT                 unk_39ac[2];    // saved as one piece of eight bytes
     INT                 unk_39b4;
     INT                 unk_39b8;
@@ -183,11 +192,23 @@ public:
     INT                 unk_3ab4;
     INT                 unk_3ab8;
     INT                 unk_3abc;
-    INT                 unk_3ac0;
-    INT                 unk_3ac4;
-    INT                 unk_3ac8;
-    INT                 unk_3acc;
+    FZoneSet            LoadedZones;    // 0x3ac0, the zones whose resources are collected; name invented
 
+    // The names of these are invented.
+    void UpdateZoneSets(INT iZone, UBOOL bUnused, UBOOL bWithActors);                       // 0x130970
+    INT EstimateTextureKb(INT iZone, UBOOL bThisZoneOnly);                                  // 0x131bb0
+    FZoneSet CollectZones(DWORD Flags, INT iZone, TArray<INT> *List);                       // 0x131d10
+    // Add the meshes and the textures of the actors that Visible zones need. Loaded is kept meanwhile.
+    void CollectStaticMeshes(TArray<UStaticMesh *> &Meshes, const FZoneSet &Visible, const FZoneSet &Loaded,
+                             INT Mode);                                                     // 0x132b60
+    void CollectTextures(TArray<UTexture *> &Textures, const FZoneSet &Visible, const FZoneSet &Loaded,
+                         INT Mode);                                                         // 0x132dd0
+    void CollectMaterials(TArray<UMaterial *> &Materials);                                  // 0x133180
+    void ListTerrains();                                        // 0x133490
+    void ListOceans();                                          // 0x133600
+    void ListRainActors();                                      // 0x1327f0
+    void CollectZoneMeshes(TArray<UStaticMesh *> &Meshes, INT iZone, INT Mode, UBOOL bThisZoneOnly);    // 0x133a10
+    void CollectZoneTextures(TArray<UTexture *> &Textures, INT iZone, INT Mode, UBOOL bThisZoneOnly);   // 0x133ad0
     void DestroyLight(AActor *Light);                           // 0x194ab0, the name is invented
     void HavokCreateWorld();                                    // 0x8a010, an export
 

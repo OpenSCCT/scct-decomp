@@ -66,8 +66,9 @@ void hkBlendingMotor::getCinfo(Cinfo& cinfo) const
 void hkBlendingMotor::calcForces(const hkMotorInput& input, hkMotorOutput& output)
 {
     hkReal k = m_invSpringConstant;
-    hkReal velocity = (-(input.m_position - m_targetPosition) - k * input.m_velocity * m_damping)
-        / ((input.m_velocityFactor * input.m_inverseVirtualMass + m_damping) * k + input.m_timeStepFactor);
+    hkReal numerator = -(input.m_position - m_targetPosition) - input.m_velocity * m_damping * k;
+    hkReal denominator = (input.m_velocityFactor * input.m_inverseVirtualMass + m_damping) * k + input.m_timeStepFactor;
+    hkReal velocity = numerator / denominator;
     output.m_maxForce = output.m_minForce = m_maxForce;
     output.m_targetVelocity = velocity * input.m_timeStepFactor;
 }
@@ -140,10 +141,11 @@ void hkSpringDamperMotor::getCinfo(Cinfo& cinfo) const
 // Asks for the speed of a damped spring and limits the force to what the spring has.
 void hkSpringDamperMotor::calcForces(const hkMotorInput& input, hkMotorOutput& output)
 {
-    hkReal invSpringConstant = m_invSpringConstant;
-    hkReal mass = input.m_velocityFactor * input.m_inverseVirtualMass;
-    hkReal velocity = (-(input.m_position - m_targetPosition) - input.m_velocity * m_damping * invSpringConstant)
-        / ((mass + m_damping) * invSpringConstant + input.m_timeStepFactor);
+    hkReal k = m_invSpringConstant;
+    // FAKEMATCH: a plain local. Retail keeps the mass in memory and the velocity in a register.
+    volatile hkReal mass = input.m_velocityFactor * input.m_inverseVirtualMass;
+    hkReal velocity = (-(input.m_position - m_targetPosition) - input.m_velocity * m_damping * k)
+        / ((mass + m_damping) * k + input.m_timeStepFactor);
     output.m_minForce = hkMath::fabs(mass * velocity);
     if (output.m_minForce > m_maxForce) {
         output.m_minForce = m_maxForce;

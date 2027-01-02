@@ -508,6 +508,8 @@ public:
     virtual void VirtualSlot184(INT, INT, INT);  // 184: 0x94840
     virtual void VirtualSlot185(INT, INT);  // 185: 0x94850
 
+    void StartFlashBang(FLOAT Duration, FLOAT WhitenessScale);  // 0x178460, name invented
+
     void execSetViewTarget(FFrame &Stack, void *const Result);
     void execStopRenderWorld(FFrame &Stack, void *const Result);
     void execCopyToClipboard(FFrame &Stack, void *const Result);
@@ -552,7 +554,7 @@ public:
         Parms.bItems = bItems;
         ProcessEvent(FindFunctionChecked(ENGINE_ClientTravel), &Parms);
     }
-    UBOOL eventKeyEvent(FString Key, BYTE Action, FLOAT Delta, INT iKey)
+    UBOOL eventKeyEvent(const FString &Key, BYTE Action, FLOAT Delta, INT iKey)
     {
         struct {
             FString Key;

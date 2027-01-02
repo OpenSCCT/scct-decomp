@@ -1,15 +1,10 @@
 // theme_resource.cpp -- the theme resources of the banks and the way from the resource player to the theme manager
 
+#include "project_info.h"
 #include "theme.h"
-
-extern ThemeManager *GThemeManager;
 
 void SetTransitionCallbacks(void (__stdcall *next_part_needed)(ThemeVoice *voice));
 void SetPartEndedCallback(void (__stdcall *part_ended)(ThemeVoice *voice));
-long GetThemeFadeInTime();
-long GetThemeFadeInShape();
-long GetThemeFadeOutTime();
-long GetThemeFadeOutShape();
 
 #define THEME_PART_MESSAGE                                                                         \
     "\nTheme resource only accept TYPE_SAMPLE, TYPE_MULTITRACK or TYPE_SILENCE as a part."

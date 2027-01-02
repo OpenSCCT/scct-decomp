@@ -20,6 +20,15 @@ struct OcclusionParam {
     unsigned long path_count;
     OcclusionPath paths[2];
     float obstruction;
+
+    int operator==(const OcclusionParam &other) const;
+    int operator!=(const OcclusionParam &other) const;
+};
+
+// The occlusion that a playing sound had last.
+struct OcclusionState {
+    OcclusionParam param;
+    long volume;
 };
 
 // What a material takes from a sound that passes it. The library keeps a table of them; ids are invented names.
@@ -29,7 +38,7 @@ struct OcclusionValues {
     float lf_ratio;
     float room_ratio;
     float direct_ratio;
-    long unk_14;
+    float volume;           // in decibels
 };
 
 // A write into a DirectSound buffer that takes several steps, at most 0x10480 bytes each. The members whose names

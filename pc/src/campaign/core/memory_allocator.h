@@ -20,14 +20,15 @@ public:
 extern FMalloc *GMalloc;
 
 // Everything that the program makes with new comes from GMalloc under a tag that names it, and goes back there:
-// 460 deleting destructors of the binary have this call inside.
+// 460 deleting destructors of the binary have this call inside. The form with a tag has no operator delete of its own:
+// a constructor behind it leaves no unwind state (0x1ad70), one behind the plain form does (0x19010).
 inline void *operator new(unsigned int Size, const TCHAR *Tag)
 {
     return GMalloc->Malloc(Size, Tag);
 }
-inline void operator delete(void *Object, const TCHAR *)
+inline void *operator new(unsigned int Size)
 {
-    GMalloc->Free(Object);
+    return GMalloc->Malloc(Size, L"new");
 }
 inline void operator delete(void *Object)
 {

@@ -2,6 +2,7 @@
 #ifndef CAMPAIGN_RENDER_RENDER_INTERFACE_H
 #define CAMPAIGN_RENDER_RENDER_INTERFACE_H
 
+#include "../core/windows_types.h"
 #include "../math/core_math.h"
 
 class FRenderTarget;
@@ -65,6 +66,8 @@ struct FRenderBlend {
     }
 };
 
+struct D3DXVECTOR4;
+
 // Its functions carry the names of the Versus twin where the code agrees, the others are invented. 0x1a4 bytes (table
 // 0x110cc3a8).
 class FRenderInterface {
@@ -81,8 +84,8 @@ public:
     FDynamicLight *ShadowLight;     // 0x118: whose shadow map the passes fill; the name is invented
     FPlane   unk_11c;
     INT      unk_12c;
-    INT      unk_130;
-    INT      unk_134;
+    const D3DXVECTOR4 *QuadConstants;   // 0x130: three for each quad of a gui material; the name is invented
+    UINT     QuadCount;             // 0x134: the name is invented
     INT      unk_138;
     bool     bMirrored;             // 0x13c
     INT      unk_140;
@@ -105,6 +108,18 @@ public:
     // How far the rain has come in, 0 where it does not rain. The names are invented.
     FLOAT GetRainFade() const { return unk_198 ? unk_160.unk_c : 0.f; }
     FLOAT GetRainFade2() const { return unk_198 ? unk_160.unk_10 : 0.f; }
+
+    // Draws with another blend for a while. The names are invented.
+    void PushBlend(INT First, INT Second, FLOAT Alpha, FLOAT InUnkC, FLOAT InUnk10)             // 0x123240
+    {
+        unk_14c = unk_160;
+        unk_160.First = First;
+        unk_160.Second = Second;
+        unk_160.Alpha = Alpha;
+        unk_160.unk_c = InUnkC;
+        unk_160.unk_10 = InUnk10;
+    }
+    void PopBlend() { unk_160 = unk_14c; }                          // 0x1232a0
 
     virtual void PushState() = 0;                                   // 0
     virtual void PopState() = 0;                                    // 1

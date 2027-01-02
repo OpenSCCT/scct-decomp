@@ -72,7 +72,7 @@ void UClass::Destroy()
         ExitProperties((BYTE *)Defaults.Data, this);
         Defaults.Empty();
     }
-    HideCategories.Empty();
+    PackageImports.Empty();
     DefaultPropText = L"";
     UState::Destroy();
 }
@@ -159,9 +159,9 @@ void UClass::Serialize(FArchive &Ar)
     UState::Serialize(Ar);
     Ar << ClassFlags << ClassGuid;
     Ar << Dependencies;
-    Ar << HideCategories;
-    Ar << ClassWithin << ClassConfigName;
     Ar << PackageImports;
+    Ar << ClassWithin << ClassConfigName;
+    Ar << HideCategories;
     if (!(ClassFlags & ClassFlag_00004000)) {
         if (Ar.IsLoading()) {
             GetPropertiesSize();

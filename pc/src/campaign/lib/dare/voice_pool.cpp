@@ -223,9 +223,9 @@ void VoicePool::Update()
 }
 
 // VoicePool::Init
-void VoicePool::Init(const VoicePoolCallbacks *new_callbacks, long count)
+int VoicePool::Init(const VoicePoolCallbacks *new_callbacks, long count)
 {
     long limit = count;
 
-    Init(new_callbacks, count, &limit, 1);
+    return Init(new_callbacks, count, &limit, 1);
 }
