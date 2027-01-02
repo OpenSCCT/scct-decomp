@@ -4,8 +4,8 @@
 #include "shader_parser.h"
 
 // Reports that a value cannot become one of another type. Invented name.
-void CShaderParser::ConversionError(const ShaderToken *token, const char *name, CNode *to, CNode *from,
-    int bExplicit)
+void CShaderParser::ConversionError(const ShaderToken *token, const char *name, CNode *to,
+    CNode *from, int bExplicit)
 {
     char toName[256];
     char fromName[256];

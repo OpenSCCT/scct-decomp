@@ -1838,6 +1838,61 @@
     }
   },
   {
+    "id": "t-zeroed-array-add-item-2f1a00",
+    "offset": 3086848,
+    "size": 27,
+    "inputs": [
+      "src/campaign/game/objects/added_actor_items.cpp",
+      "src/campaign/game/objects/door_opener.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?AddItem@?$TZeroedArray@PAVAActor@@@@QAEHABQAVAActor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/added_actor_items_71.obj src/campaign/game/objects/added_actor_items.cpp",
+    "identification": "Adds one actor to the array, whose new entry is cleared first, and returns its place. The name is that of menus/friend_lists.cpp.",
+    "link_bindings": {
+      "?AddZeroed@?$TArrayStorage@PAVAActor@@@@QAEHHH@Z": {
+        "va": 280959264,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5e520dcda7cbefa0a81b3f419a6c9037befbf617e8dba9cd803050bfb0bcdd01",
+      "inputs_sha256": "ed6d3ef72e96fc6b4dc6985b12b1f7057cc6a6df290e19419bda9388a1b1f272"
+    }
+  },
+  {
     "id": "campaign-leaf-2f1a20",
     "offset": 3086880,
     "size": 31,
@@ -2413,6 +2468,112 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "ae-flash-light-tick-2f1da0",
+    "offset": 3087776,
+    "size": 1221,
+    "inputs": [
+      "src/campaign/game/objects/flash_light_methods.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/particles/emitter.h",
+      "src/campaign/particles/particle_emitter.h",
+      "src/campaign/game/objects/dynamic_light.h",
+      "src/campaign/game/objects/echelon_light.h",
+      "src/campaign/game/objects/flash_light.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?Tick@AEFlashLight@@UAEHMW4ELevelTick@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/flash_light_methods_71.obj src/campaign/game/objects/flash_light_methods.cpp",
+    "identification": "AEFlashLight::Tick: overrides the virtual function in slot 44. While a pawn or nobody holds the lamp the visible cone ends where the light meets something. The cone of a lamp that lies on another thing is off.",
+    "link_bindings": {
+      "?Tick@AEGameplayObject@@UAEHMW4ELevelTick@@@Z": {
+        "va": 280929392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FCheckResult@@QAE@MPAU0@@Z": {
+        "va": 278064256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Vector@FRotator@@QAE?AUFVector@@XZ": {
+        "va": 278062576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@43fa0000": {
+        "va": 285985488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDefaultVector@@3UFVector@@A": {
+        "va": 288451064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@41c80000": {
+        "va": 285985744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f400000": {
+        "va": 285986824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42c80000": {
+        "va": 285985472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetDynamicPermeating@AZoneInfo@@QAEXXZ": {
+        "va": 278461680,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a796ba6d3460991d3f226f7edab9ed782bf082c66912a395d0d81501ab13d576",
+      "inputs_sha256": "e2bc800921c2be7a9748a15ef12c06412ddd7d36085aca60891ad9313ae1c438"
     }
   },
   {
@@ -3793,6 +3954,63 @@
     "match": {
       "bytes_sha256": "1a799e7d74a344ed791a9258a1bc14b42d920256465c749e967f111aa11b0ab6",
       "inputs_sha256": "37b8a158fb349083d975b3aa4140c8842c55f5e84dd9b89c9234e133fb7ab3fb"
+    }
+  },
+  {
+    "id": "ae-gameplay-object-light-valid-to-actor-2f3030",
+    "offset": 3092528,
+    "size": 365,
+    "inputs": [
+      "src/campaign/game/objects/gameplay_light_visibility.cpp",
+      "src/campaign/game/objects/echelon_light.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/objects/gameplay_object_light.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?ValidToActor@AEGameplayObjectLight@@UAE?AW4EValidToActorReturn@@PAVAActor@@HHPAH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/gameplay_light_visibility_71.obj src/campaign/game/objects/gameplay_light_visibility.cpp",
+    "identification": "AEGameplayObjectLight::ValidToActor (0x2f3030) -- whether somebody notices that the light has been changed. The lights that it drives answer for it, one after the other: a light of the third effect takes five steps of the question, the first other one takes eight.",
+    "link_bindings": {
+      "?ValidToActor@AEGameplayObject@@UAE?AW4EValidToActorReturn@@PAVAActor@@HHPAH@Z": {
+        "va": 280932768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "509846413b58e4b053b72874d0805dde6232a96c86e9e719cf27ba0af2365ec5",
+      "inputs_sha256": "50ce3bdb5fefd625fe00cbec28eaa51cd6ac3eb42454abf31ecb60a4e9b2976a"
     }
   },
   {
@@ -6441,6 +6659,61 @@
     }
   },
   {
+    "id": "t-zeroed-array-add-item-2f3ff0",
+    "offset": 3096560,
+    "size": 27,
+    "inputs": [
+      "src/campaign/game/objects/added_actor_items.cpp",
+      "src/campaign/game/objects/door_opener.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?AddItem@?$TZeroedArray@PAVAEBaseDoor@@@@QAEHABQAVAEBaseDoor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/added_actor_items_71.obj src/campaign/game/objects/added_actor_items.cpp",
+    "identification": "Adds one object to the array, whose new entry is cleared first, and returns its place. The name is that of menus/friend_lists.cpp.",
+    "link_bindings": {
+      "?AddZeroed@?$TArrayStorage@PAVAEBaseDoor@@@@QAEHHH@Z": {
+        "va": 278756000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "02df39d4a32da03496fddd462b3d95308d7fd0f9dd28f5178d039a3cd79125e4",
+      "inputs_sha256": "bd16d656df2ce3fb92ca05890d343d04edef0f5711f59c0f9763441452e17d89"
+    }
+  },
+  {
     "id": "array-allocate-init-2f4010",
     "size": 51,
     "offset": 3096592,
@@ -7144,6 +7417,61 @@
     "match": {
       "bytes_sha256": "40b8061b9442d5172cfde43993769f907fea5f7b563806695edf886728408ec6",
       "inputs_sha256": "18eddde566d54ba825f10068be86c602cca09fd85651b2e3ac9a7700e2475a68"
+    }
+  },
+  {
+    "id": "t-array-insert-zeroed-2f4600",
+    "offset": 3098112,
+    "size": 56,
+    "inputs": [
+      "src/campaign/game/objects/hacking_arrays.cpp",
+      "src/campaign/game/objects/hacking_gameplay.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "?InsertZeroed@?$TArray@UFstHackingPassBit@@@@QAEXHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/hacking_arrays_71.obj src/campaign/game/objects/hacking_arrays.cpp",
+    "identification": "Makes room in the array for entries that are all zero. The name is that of the project's array class.",
+    "link_bindings": {
+      "?Insert@?$TArrayStorage@UFstHackingPassBit@@@@QAEXHHH@Z": {
+        "va": 280969376,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "604040a818490ae3a9328a418d2f7dda79f60efb284331c55e81ac8de202e007",
+      "inputs_sha256": "c432259a0ef1d97994ec8057b9747c7e495972ea2fa4d8c14e25bbfed79364d8"
     }
   },
   {
@@ -8324,6 +8652,124 @@
     }
   },
   {
+    "id": "fst-hacking-pass-bit-constructor-2f5330",
+    "offset": 3101488,
+    "size": 51,
+    "inputs": [
+      "src/campaign/game/objects/hacking_arrays.cpp",
+      "src/campaign/game/objects/hacking_gameplay.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "??0FstHackingPassBit@@QAE@ABU0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/hacking_arrays_71.obj src/campaign/game/objects/hacking_arrays.cpp",
+    "identification": "Constructor of FstHackingPassBit as the compiler generates it from the members and bases.",
+    "link_bindings": {
+      "??0?$TArray@H@@QAE@ABV0@@Z": {
+        "va": 279295456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$TArray@PAVAEGameplayObject@@@@QAE@ABV0@@Z": {
+        "va": 280970160,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0e1d65d64055b5f85804c5ee089167f6b2b0487f4fe28e957e95c2b21e18fc3d",
+      "inputs_sha256": "d59b8a146e5725bbfbff2d9a2d5668870d3659f109bd074c987f0bd89d09d085"
+    }
+  },
+  {
+    "id": "fst-hacking-pass-bit-operator-assign-2f5370",
+    "offset": 3101552,
+    "size": 51,
+    "inputs": [
+      "src/campaign/game/objects/hacking_arrays.cpp",
+      "src/campaign/game/objects/hacking_gameplay.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h"
+    ],
+    "rebuilt_symbol": "??4FstHackingPassBit@@QAEAAU0@ABU0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/hacking_arrays_71.obj src/campaign/game/objects/hacking_arrays.cpp",
+    "identification": "Assignment that the compiler makes for the script structure stHackingPassBit: two arrays and a flag.",
+    "link_bindings": {
+      "??4?$TArray@H@@QAEAAV0@ABV0@@Z": {
+        "va": 278093920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4?$TArray@PAVAEGameplayObject@@@@QAEAAV0@ABV0@@Z": {
+        "va": 280970832,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7bccf2d4e7ad183c409a6bf2d80b1d94a64c97456daa6019cba727b358cbe66d",
+      "inputs_sha256": "5e68c1d603e68f702ed0d72719723ca80bf0989d60b5a3e3dcd0978e5a558954"
+    }
+  },
+  {
     "id": "copy-unk-type-10a8a5b0-unk-type-10a8a5b0-2f53b0",
     "offset": 3101616,
     "size": 3,
@@ -8459,6 +8905,48 @@
     "match": {
       "bytes_sha256": "645fb28f04a18be486d7bffe3f1cb28e6804741f0852459de0bdae1945bdf071",
       "inputs_sha256": "d3801079146ce338a209cae526ef2cf56a0d196f36529976ffbbaf05d35c77c3"
+    }
+  },
+  {
+    "id": "t-array-remove-2f5da0",
+    "offset": 3104160,
+    "size": 69,
+    "inputs": [
+      "src/campaign/game/objects/hacking_text_arrays.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?Remove@?$TArray@UFstHackingTextBit@@@@QAEXHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/hacking_text_arrays_71.obj src/campaign/game/objects/hacking_text_arrays.cpp",
+    "identification": "Takes a range of entries out of the array, each of which holds two arrays. The name is that of the project's array class.",
+    "link_bindings": {
+      "??1FstHackingTextBit@@QAE@XZ": {
+        "va": 280974032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@UFstHackingTextBit@@@@QAEXHHH@Z": {
+        "va": 280970016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "70d442c617d1c0d884001e3f9118312c9d62053584803bfaf81f0125ea7fb9b7",
+      "inputs_sha256": "710433ce9914cf2ed209f37d979f4bc5fbe172f2a4e98b254aa1ac7c293962ee"
     }
   },
   {
@@ -18054,6 +18542,87 @@
     }
   },
   {
+    "id": "ae-sniper-attach-alt-fire-2fbc30",
+    "offset": 3128368,
+    "size": 455,
+    "inputs": [
+      "src/campaign/game/objects/sniper_attach_shot.cpp",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/objects/sniper_attach.h",
+      "src/campaign/game/objects/scope_attachment.h",
+      "src/campaign/game/objects/weapon_attachment.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/inventory_item.h"
+    ],
+    "rebuilt_symbol": "?AltFire@AESniperAttach@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/sniper_attach_shot_71.obj src/campaign/game/objects/sniper_attach_shot.cpp",
+    "identification": "AESniperAttach::AltFire (0x2fbc30) -- one shot of the sniper rifle under the gun. Only through the scope does it go where the player aims.",
+    "link_bindings": {
+      "?Normalize@FVector@@QAEHXZ": {
+        "va": 278057520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Rotation@FVector@@QAE?AUFRotator@@XZ": {
+        "va": 282036288,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetVectorFrom@AActor@@QAE?AUFVector@@ABUFRotator@@ABH@Z": {
+        "va": 279460368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?TraceOneShot@AEWeapon@@QAEXPAVAPawn@@UFVector@@1UFsBulletInfo@@H@Z": {
+        "va": 280989376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ECHELON_FireEffect@@3UFName@@A": {
+        "va": 287503492,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@H@Z": {
+        "va": 281907920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f2da1427ea92ddc5782d885b3e39e99acdb19723ca6d66d6a6c6dfdd6824d024",
+      "inputs_sha256": "795f22aabd24af6d1f8b15056b1f1f8ea36fd1e7c9101544951ce8d3c77e1261"
+    }
+  },
+  {
     "id": "copy-unk-type-10a3b0d0-string-unk-type-10a3b0d0-string-2fbe00",
     "offset": 3128832,
     "size": 13,
@@ -21890,6 +22459,70 @@
     }
   },
   {
+    "id": "ae-coop-rpl-btm-init-post-begin-play-2fed10",
+    "offset": 3140880,
+    "size": 39,
+    "inputs": [
+      "src/campaign/game/interactions/coop_rappel_bottom.cpp",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/coop_rpl_btm_finish.h",
+      "src/campaign/game/interactions/coop_interact_object.h",
+      "src/campaign/game/interactions/interact_object.h",
+      "src/campaign/game/interactions/coop_rpl_btm_init.h",
+      "src/campaign/game/interactions/interaction_manager.h"
+    ],
+    "rebuilt_symbol": "?PostBeginPlay@AECoopRplBtmInit@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/coop_rappel_bottom_71.obj src/campaign/game/interactions/coop_rappel_bottom.cpp",
+    "identification": "AECoopRplBtmInit::PostBeginPlay (0x2fed10) -- gives the interaction its kind and the room in which it is offered.",
+    "link_bindings": {
+      "?PostBeginPlay@AECoopInteractObject@@UAEXXZ": {
+        "va": 278545184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetCollisionSize@AActor@@QAEXMMH@Z": {
+        "va": 278485504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "09e3dd3473ec3772555860be830c5f8cc4fafc8a6dbda5fae3895b024e21b399",
+      "inputs_sha256": "2d8c833b467330090dbb7cabd4647027921c2588f5367cdb5e4dbccf67a95665"
+    }
+  },
+  {
     "id": "virtual-aecooprplbtminit-166-2fed40",
     "size": 3,
     "offset": 3140928,
@@ -21938,6 +22571,134 @@
     }
   },
   {
+    "id": "ae-coop-rpl-btm-init-interact-2fed60",
+    "offset": 3140960,
+    "size": 39,
+    "inputs": [
+      "src/campaign/game/interactions/coop_rappel_bottom.cpp",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/coop_rpl_btm_finish.h",
+      "src/campaign/game/interactions/coop_interact_object.h",
+      "src/campaign/game/interactions/interact_object.h",
+      "src/campaign/game/interactions/coop_rpl_btm_init.h",
+      "src/campaign/game/interactions/interaction_manager.h"
+    ],
+    "rebuilt_symbol": "?Interact@AECoopRplBtmInit@@UAEXPAVAController@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/coop_rappel_bottom_71.obj src/campaign/game/interactions/coop_rappel_bottom.cpp",
+    "identification": "AECoopRplBtmInit::Interact (0x2fed60) -- once the climb begins nobody can leave it.",
+    "link_bindings": {
+      "?removeInteractionObj@UEInteractionManager@@QAEXPAVAEInteractObject@@@Z": {
+        "va": 278520928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Interact@AEInteractObject@@UAEXPAVAController@@@Z": {
+        "va": 278525040,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f4b9d3f2341640b58ff5c94a734e03a55741699659ea4694e35550d6c930b576",
+      "inputs_sha256": "43cea227d06a288b8d6280241b46a319a39a794780fc836bc218b05bf02c06da"
+    }
+  },
+  {
+    "id": "ae-coop-rpl-btm-init-post-interact-2fed90",
+    "offset": 3141008,
+    "size": 39,
+    "inputs": [
+      "src/campaign/game/interactions/coop_rappel_bottom.cpp",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/coop_rpl_btm_finish.h",
+      "src/campaign/game/interactions/coop_interact_object.h",
+      "src/campaign/game/interactions/interact_object.h",
+      "src/campaign/game/interactions/coop_rpl_btm_init.h",
+      "src/campaign/game/interactions/interaction_manager.h"
+    ],
+    "rebuilt_symbol": "?PostInteract@AECoopRplBtmInit@@UAEXPAVAController@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/coop_rappel_bottom_71.obj src/campaign/game/interactions/coop_rappel_bottom.cpp",
+    "identification": "AECoopRplBtmInit::PostInteract (0x2fed90) -- takes the way out back as well when the interaction ends.",
+    "link_bindings": {
+      "?removeInteractionObj@UEInteractionManager@@QAEXPAVAEInteractObject@@@Z": {
+        "va": 278520928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PostInteract@AEInteractObject@@UAEXPAVAController@@@Z": {
+        "va": 278519840,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7aede060ce0c3a1a8c8da0f8debf615be839ba481e76cd625c9851ccbc2135ed",
+      "inputs_sha256": "1d9da56003b9f3ff0a09b213715d0aa5c88423d58d7e0c3d1af9b0d722af326a"
+    }
+  },
+  {
     "id": "virtual-aecooprplbtminit-175-2fedc0",
     "size": 6,
     "offset": 3141056,
@@ -21959,6 +22720,70 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "ae-coop-rpl-btm-finish-post-begin-play-2fedd0",
+    "offset": 3141072,
+    "size": 39,
+    "inputs": [
+      "src/campaign/game/interactions/coop_rappel_bottom.cpp",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/interactions/coop_rpl_btm_finish.h",
+      "src/campaign/game/interactions/coop_interact_object.h",
+      "src/campaign/game/interactions/interact_object.h",
+      "src/campaign/game/interactions/coop_rpl_btm_init.h",
+      "src/campaign/game/interactions/interaction_manager.h"
+    ],
+    "rebuilt_symbol": "?PostBeginPlay@AECoopRplBtmFinish@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/coop_rappel_bottom_71.obj src/campaign/game/interactions/coop_rappel_bottom.cpp",
+    "identification": "AECoopRplBtmFinish::PostBeginPlay (0x2fedd0) -- gives the interaction its kind and the room in which it is offered.",
+    "link_bindings": {
+      "?PostBeginPlay@AECoopInteractObject@@UAEXXZ": {
+        "va": 278545184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SetCollisionSize@AActor@@QAEXMMH@Z": {
+        "va": 278485504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d6fd2d73ad90c6ce29df05c28b539048291949d8327b3deb7782fbd7f9b411cb",
+      "inputs_sha256": "119a53e6192b43cc4b2f880d1a10ec98accd957859b1340a4976f250061960ff"
     }
   },
   {
@@ -23398,6 +24223,97 @@
     }
   },
   {
+    "id": "ae-coop-share-equipment-get-item-to-share-2ffa80",
+    "offset": 3144320,
+    "size": 137,
+    "inputs": [
+      "src/campaign/game/interactions/coop_shared_item.cpp",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/game/mission/inventory.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/objects/launcher_attach.h",
+      "src/campaign/game/objects/weapon_attachment.h",
+      "src/campaign/game/player/echelon_player_controller.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/objects/main_gun.h",
+      "src/campaign/game/objects/two_handed_weapon.h",
+      "src/campaign/game/objects/weapon.h",
+      "src/campaign/game/objects/secondary_ammo.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/game/interactions/coop_share_equipment.h",
+      "src/campaign/game/interactions/coop_interact_object.h",
+      "src/campaign/game/interactions/interact_object.h"
+    ],
+    "rebuilt_symbol": "?GetItemToShare@AECoopShareEquipment@@QAEPAVAEInventoryItem@@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/coop_shared_item_71.obj src/campaign/game/interactions/coop_shared_item.cpp",
+    "identification": "AECoopShareEquipment::GetItemToShare (0x2ffa80) -- what the player can hand over: the item in his hand, or what the launcher of his gun is loaded with.",
+    "link_bindings": {
+      "?GetSelectedItem@UEInventory@@QBEPAVAEInventoryItem@@ABH@Z": {
+        "va": 281175216,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AEMainGun@@2PAVUClass@@A": {
+        "va": 287502264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@LFAGIDN@?$AAE?$AAc?$AAh?$AAe?$AAl?$AAo?$AAn?$AA?$AA@": {
+        "va": 285964944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassAEMainGun@AEMainGun@@SAPAVUClass@@PBG@Z": {
+        "va": 280985280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassAEMainGun@AEMainGun@@SAXXZ": {
+        "va": 280979744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsA@UObject@@QBEHPAVUClass@@@Z": {
+        "va": 277903504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "72df46ff90455a0ce75a167776d58505d8b051fc94729d8b5482f73a0b0a66ef",
+      "inputs_sha256": "542f0114c20c4aa590c22eb0b23254c0cbed9589f63eb06a17549f69faeaa7cc"
+    }
+  },
+  {
     "id": "ae-coop-share-equipment-init-interact-2ffb10",
     "offset": 3144464,
     "size": 131,
@@ -23625,6 +24541,76 @@
     "match": {
       "bytes_sha256": "fb570dba1ff576465333094ea35781f45fa1a761988283d3b0d384c0caf1f8be",
       "inputs_sha256": "b7b51fcba476b830f0d38c57fd44baf1304ca4a09b98f0d5dc0198820272243f"
+    }
+  },
+  {
+    "id": "ae-coop-revive-interact-2ffd10",
+    "offset": 3144976,
+    "size": 68,
+    "inputs": [
+      "src/campaign/game/interactions/coop_revive_offer.cpp",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/game/objects/inventory_item.h",
+      "src/campaign/game/objects/gameplay_object.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/game/event_names.h",
+      "src/campaign/game/pawn/echelon_pawn.h",
+      "src/campaign/actor/pawns.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/game/interactions/coop_revive.h",
+      "src/campaign/game/interactions/coop_interact_object.h",
+      "src/campaign/game/interactions/interact_object.h"
+    ],
+    "rebuilt_symbol": "?Interact@AECoopRevive@@UAEXPAVAController@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/coop_revive_offer_71.obj src/campaign/game/interactions/coop_revive_offer.cpp",
+    "identification": "AECoopRevive::Interact (0x2ffd10) -- the player who helps uses what he has in his hand.",
+    "link_bindings": {
+      "?Interact@AEInteractObject@@UAEXPAVAController@@@Z": {
+        "va": 278525040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ECHELON_ProcessUseItem@@3UFName@@A": {
+        "va": 287503876,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindFunctionChecked@UObject@@QAEPAVUFunction@@UFName@@H@Z": {
+        "va": 281907920,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0f090ffc0a69ca55192c9bf08d9850ab30631e0f3ba83e7ca50926a0f3e77d76",
+      "inputs_sha256": "baa5e5ee212e40bc281be0c7fd91703c1c9090e29e8376bad807af7698a68cc8"
     }
   },
   {

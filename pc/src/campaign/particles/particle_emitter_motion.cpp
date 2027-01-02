@@ -1,7 +1,9 @@
 // particle_emitter_motion.cpp -- moving the particles of an emitter from one frame to the next
 #include <math.h>
-#include "particle_motion_views.h"
+#include "empty_hit_result.h"
 #include "particle_emitter.h"
+#include "particle_motion_views.h"
+#include "scale_steps.h"
 #include "../actor/actor.h"
 #include "../core/compiled_out_check.h"
 #include "../level/level.h"
@@ -15,22 +17,6 @@ FVector FLinePlaneIntersection(const FVector &Point1, const FVector &Point2,
 inline FLOAT Sgn(FLOAT Value)                               // 0x11c420
 {
     return Value > 0.f ? 1 : Value < 0.f ? -1 : 0;
-}
-
-// Lerp: the value between A and B at Alpha, for floats at 0x11c0d0 and for bytes at 0x11c0f0. The
-// name is not proved.
-template<class T> inline T Lerp(const T &A, const T &B, FLOAT Alpha)
-{
-    return (T)(A + Alpha * (B - A));
-}
-
-// StepAlpha: how far Phase lies between two steps of a scale. A second step at time 0 counts as
-// reached. The name is invented.
-inline FLOAT StepAlpha(FLOAT Phase, FLOAT Time1, FLOAT Time2)
-{
-    if (Time2 != 0.f)
-        return (Phase - Time1) / (Time2 - Time1);
-    return 1.f;
 }
 
 // UParticleEmitter::UpdateParticles, vtable slot 31: spawns the particles that are due, moves the

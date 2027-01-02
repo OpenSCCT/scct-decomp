@@ -16,7 +16,7 @@ public:
 class hkSimpleMeshShape : public hkShapeCollection {
 public:
     struct Cinfo : public hkShapeCollection::Cinfo {
-        Cinfo() : m_radius(0.05f) {} // 0x5125f0
+        Cinfo() { m_radius = 0.05f; } // 0x5125f0
 
         hkReal m_radius;
         hkArray<int> m_trianglesIndices;

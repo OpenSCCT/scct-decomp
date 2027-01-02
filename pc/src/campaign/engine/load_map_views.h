@@ -1,6 +1,8 @@
-// load_map_views.h -- parts of classes that UGameEngine::LoadMap uses and the shared headers do not have yet
+// load_map_views.h -- parts of classes that UGameEngine::LoadMap uses and the shared headers do not
+// have yet
 //
-// The names of the methods and members here are invented unless a comment says where they come from.
+// The names of the methods and members here are invented unless a comment says where they come
+// from.
 #ifndef CAMPAIGN_ENGINE_LOAD_MAP_VIEWS_H
 #define CAMPAIGN_ENGINE_LOAD_MAP_VIEWS_H
 
@@ -87,7 +89,7 @@ public:
     virtual void VirtualSlot76();
     virtual FLOAT GetdBValueFromIntensity(BYTE MI);
     virtual void VirtualSlot78();
-    virtual UBOOL StartConversation(AActor *Actor, INT Type, INT Priority);     // 79, name invented (0x293be0)
+    virtual UBOOL StartConversation(AActor *Actor, INT Type, INT Priority);  // 79: 0x293be0
     virtual void NotifyAudioEndConversation(AActor *Actor);
     virtual UBOOL IsAConversationPlaying(AActor *Actor);
     virtual void VirtualSlot82();
@@ -108,11 +110,11 @@ public:
     virtual void VirtualSlot97();
     virtual void VirtualSlot98();
     virtual void VirtualSlot99();
-    virtual void VirtualSlot100(AActor *Actor);                                 // called at 0x298040
+    virtual void VirtualSlot100(AActor *Actor);                                // called at 0x298040
     virtual void VirtualSlot101();
     virtual void VirtualSlot102();
     virtual void SetVolumes(FLOAT Music, FLOAT Ambient, FLOAT Effects);          // 103, a guess
-    virtual void VirtualSlot104();
+    virtual void VirtualSlot104(UBOOL bOriginalVoices, UBOOL Option2);           // 104, a guess
 };
 
 // VIEW: part of UInteraction, to be joined with input/interactions.h: the menu of a viewport
@@ -161,7 +163,7 @@ public:
     void ShowRandomTip();                                                           // 0x13da40
     UBOOL ShowLoading(UBOOL bShow, const FURL &URL, BYTE bPaint, BYTE Option4);      // 0x13d810
     UBOOL OpenMenus(const FURL &URL, UBOOL bVisible, UBOOL Option3);                // 0x140b30
-    void SEC_LoadMap(const FURL &URL, FString &Error);                              // 0x13d130, an export
+    void SEC_LoadMap(const FURL &URL, FString &Error);                        // 0x13d130, an export
     void SetOnlineGame(UBOOL bNew);                                                 // 0x139dd0
 };
 
@@ -188,7 +190,8 @@ public:
     DECLARE_LAZY_CLASS_IN(APlayerStart, L"Engine")
 };
 
-// VIEW: part of UGlobalInteractionManager, to be joined with game/interactions/global_interaction_manager.h
+// VIEW: part of UGlobalInteractionManager, to be joined with
+// game/interactions/global_interaction_manager.h
 class UGlobalInteractionManager : public UObject {
 public:
     UGlobalInteractionManager();                        // 0x9cc80
@@ -203,16 +206,15 @@ namespace Quazal {
 class PlayerInput {
 public:
     BYTE unk_0[0x1c80];
-    BYTE Player;                                        // 0x1c80, the number of the player
-    BYTE unk_1c81[3];
-    BYTE Session;                                       // 0x1c84, a guess
+    INT  Player;                                        // 0x1c80, the number of the player
+    INT  Session;                                       // 0x1c84, a guess
 };
 }
 
 extern Quazal::PlayerInput *GPlayerInputs[2];           // 0x111fa2cc
 extern INT GUnk_11223750;                               // 0x11223750
 extern INT GUnk_11223754;                               // 0x11223754
-extern DWORD GUnk_11312048;                             // flags in front of UObject::PrivateStaticClass
+extern DWORD GUnk_11312048;                         // flags in front of UObject::PrivateStaticClass
 extern UBOOL GDeviceCanLoad;                            // 0x11232820
 extern UBOOL GRemoveUnusedMeshes;                       // 0x112327e4
 extern UBOOL GIsEditor;
@@ -229,7 +231,7 @@ FString GetDefaultMapExtension();                       // 0x1d2090
 void LoadPhysicsFile(const TCHAR *Filename);            // 0x8bf40
 UBOOL IsSessionRequested();                             // 0x5b860
 FMatchSettings *GetRequestedSettings();                 // 0x5b830
-void SetSessionEnded(UBOOL bEnded);                      // 0x5b910, sets 0x111f55ec under a lock; a guess
+void SetSessionEnded(UBOOL bEnded);                // 0x5b910, sets 0x111f55ec under a lock; a guess
 void ForgetSession();                                   // 0x5d7d0
 UBOOL StartSession(INT PlayerCount, INT Timeout);       // 0x62610
 

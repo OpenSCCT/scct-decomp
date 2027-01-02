@@ -2,6 +2,7 @@
 #include "class.h"
 #include "linker_views.h"
 #include "package.h"
+#include "system_object.h"
 #include "../core/app_strings.h"
 #include "../core/app_text.h"
 #include "../core/file_manager.h"
@@ -19,6 +20,17 @@ class ULinkerLoadOpen : public ULinkerLoad {
 public:
     void CreateAllExports();                            // 0x404790
 };
+
+// FPackageFileSummary::SetVersions, which the constructor expands. The function of its own stands in linker_open.cpp.
+inline void FPackageFileSummary::SetVersions(INT First, INT Second, INT Third, INT Fourth)
+{
+    if (!GSys->unk_2c) {
+        *(INT *)&FileVersion = First;
+    } else {
+        *(INT *)&FileVersion = First | (Second << 16);
+        *(INT *)&FileVersion3 = Third | (Fourth << 16);
+    }
+}
 
 // GetBuildNumber: the version that Version.txt in the folder of the game names
 INT GetBuildNumber()

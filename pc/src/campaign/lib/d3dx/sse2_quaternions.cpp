@@ -16,9 +16,9 @@ extern __declspec(selectany) __declspec(align(16)) const DWORD SlerpLimit[4] =
 extern __declspec(selectany) __declspec(align(16)) const DWORD SlerpSigns[4] =
     { 0x80000000, 0x80000000, 0x80000000, 0x80000000 };
 
-// sse2_D3DXQuaternionSlerp: the rotation a part of the way between two others, along the shorter arc. Entry
-// QuaternionSlerp of the table for the processor names it. Two rotations that are almost the same are mixed
-// without the sines.
+// sse2_D3DXQuaternionSlerp: the rotation a part of the way between two others, along the shorter arc. Nothing
+// refers to it: the name is that of the scalar function with the same calculation. Two rotations that are almost
+// the same are mixed without the sines.
 D3DXQUATERNION *__stdcall sse2_D3DXQuaternionSlerp(
     D3DXQUATERNION *out, const D3DXQUATERNION *a, const D3DXQUATERNION *b, FLOAT t)
 {

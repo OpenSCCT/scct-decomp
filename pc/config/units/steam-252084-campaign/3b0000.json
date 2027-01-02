@@ -1937,6 +1937,34 @@
     }
   },
   {
+    "id": "f-matrix-view-transpose-3b85f0",
+    "offset": 3900912,
+    "size": 141,
+    "inputs": [
+      "src/campaign/d3d/matrix_transpose.cpp",
+      "src/campaign/d3d/matrix_transpose.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h"
+    ],
+    "rebuilt_symbol": "?Transpose@FMatrixView@@QBE?AUFMatrix@@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/matrix_transpose_71.obj src/campaign/d3d/matrix_transpose.cpp",
+    "identification": "FMatrixView::Transpose: returns the matrix with its rows and columns swapped. Two materials call it before they hand a texture transform to a vertex shader. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "575c068f3a93a8093d3c9a77be3775a24aa3dab9b01e79eb60a13d070d271c74",
+      "inputs_sha256": "8a094bd0fa1c2494df4611ae3ed672ed7cc228222d33e4be7b26c184e9fced42"
+    }
+  },
+  {
     "id": "copy-unk-type-10e79360-row-component-3b8d70",
     "offset": 3902832,
     "size": 10,
@@ -2367,6 +2395,131 @@
     "match": {
       "bytes_sha256": "6d3c001b46b885a34e1700e006b014c7edc29553f1ed76c60a2501f4aa632978",
       "inputs_sha256": "9ae9d1d5dd447b65b79252c9b2877c5773143324812f9871a4f6d00acf7cf4fa"
+    }
+  },
+  {
+    "id": "fd3-d-render-interface-set-material-3ba220",
+    "offset": 3908128,
+    "size": 2176,
+    "inputs": [
+      "src/campaign/d3d/rain_material.cpp",
+      "src/campaign/materials/color_conversion.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/d3d/d3d_basic_material.h",
+      "src/campaign/lib/d3dx/math_functions.h",
+      "src/campaign/lib/d3dx/fast_table.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_inline.h",
+      "src/campaign/render/dynamic_light.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/surface_constants.h",
+      "src/campaign/d3d/d3d_material_passes.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/d3d/shader_vectors.h"
+    ],
+    "rebuilt_symbol": "?SetMaterial@FD3DRenderInterface@@UAEXPAVUSCX_rain_material@@PAUFMaterialPass@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/rain_material_71.obj src/campaign/d3d/rain_material.cpp",
+    "identification": "FD3DRenderInterface::SetMaterial: draws falling rain, which adds its light to what lies behind it (slot 31 of the table 0x11110d98).",
+    "link_bindings": {
+      "?GMirroredCullModes@@3QBW4D3DCULL@@B": {
+        "va": 286327760,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GCullModes@@3QBW4D3DCULL@@B": {
+        "va": 286327748,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVUBitmapMaterial@@@Z": {
+        "va": 281602800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UsesSecondTarget@FD3DRenderInterface@@QAE_NXZ": {
+        "va": 281613920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FGetHSV@@YA?AUFPlane@@EEE@Z": {
+        "va": 278352592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3e800000": {
+        "va": 286001928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3b808081": {
+        "va": 285975156,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIdentityTransform@@3UFMatrix24@@B": {
+        "va": 287081768,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "91e787bf46ece556d22a4e6421534ad08c8db660526d74c2b0707d9676b2dc79",
+      "inputs_sha256": "bff6c55422a0d6e7396e0f6a91143118f12333e8476631944c64007a0839bc98"
     }
   },
   {
@@ -2850,6 +3003,124 @@
     }
   },
   {
+    "id": "fd3-d-render-interface-set-material-3bbdc0",
+    "offset": 3915200,
+    "size": 1612,
+    "inputs": [
+      "src/campaign/d3d/volumetric_material.cpp",
+      "src/campaign/materials/color_conversion.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/d3d/d3d_basic_material.h",
+      "src/campaign/lib/d3dx/math_functions.h",
+      "src/campaign/lib/d3dx/fast_table.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_inline.h",
+      "src/campaign/render/dynamic_light.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/surface_constants.h",
+      "src/campaign/d3d/d3d_material_passes.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/d3d/matrix_transpose.h",
+      "src/campaign/d3d/shader_vectors.h"
+    ],
+    "rebuilt_symbol": "?SetMaterial@FD3DRenderInterface@@UAEXPAVUSCX_volumetric_material@@PAUFMaterialPass@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/volumetric_material_71.obj src/campaign/d3d/volumetric_material.cpp",
+    "identification": "FD3DRenderInterface::SetMaterial: draws one layer of the fog that the light with the shadow map throws light into (slot 25 of the table 0x11110d98).",
+    "link_bindings": {
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVUBitmapMaterial@@@Z": {
+        "va": 281602800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UsesSecondTarget@FD3DRenderInterface@@QAE_NXZ": {
+        "va": 281613920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FGetHSV@@YA?AUFPlane@@EEE@Z": {
+        "va": 278352592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FMatrixValues@@QAE@MMMMMMMMMMMMMMMM@Z": {
+        "va": 279695680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFMatrix@@QBE?AU0@ABU0@@Z": {
+        "va": 278053952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Transpose@FMatrixView@@QBE?AUFMatrix@@XZ": {
+        "va": 281773552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_D3DXVec3TransformNormal@12": {
+        "va": 284548011,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??XFMatrix@@QAEXABU0@@Z": {
+        "va": 278052352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "91c2906de971e56d49524de6c38b105214ae4af2d5c1ddf806c07b99762ea067",
+      "inputs_sha256": "b9c1d6a8b28317b575492a3b00fbcc9167cbf8f5f1a85740d1114dd7b8605e43"
+    }
+  },
+  {
     "id": "t-shader-constants-get-count-3bc410",
     "offset": 3916816,
     "size": 6,
@@ -3284,6 +3555,84 @@
     }
   },
   {
+    "id": "set-pass-material-3bd550",
+    "offset": 3921232,
+    "size": 23,
+    "inputs": [
+      "src/campaign/d3d/interface_helpers.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/d3dx/matrix_identity.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/math/crt_sqrt.h",
+      "src/campaign/d3d/d3d_globals.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/d3d/tone_mapping.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/d3d/shader_vectors.h",
+      "src/campaign/lib/d3dx/math_functions.h",
+      "src/campaign/lib/d3dx/fast_table.h",
+      "src/campaign/lib/d3dx/math_inline.h"
+    ],
+    "rebuilt_symbol": "?SetPassMaterial@@YAXPAVUSCX_particle_material@@PAUFMaterialPass@@PAVFD3DRenderInterface@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/interface_helpers_71.obj src/campaign/d3d/interface_helpers.cpp",
+    "identification": "SetPassMaterial: hands a particle material and its pass to the render interface. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fc665b51c600bb2668e2af52bd4e21721e7927323b2ab79ea8798351c7e1f373",
+      "inputs_sha256": "71dc58d9d611dd2a76a14eaf8cf300d6aeabb4173fbac47406eac061c872c6d4"
+    }
+  },
+  {
     "id": "copy-buffer-get-text-3bd580",
     "offset": 3921280,
     "size": 4,
@@ -3708,6 +4057,142 @@
     }
   },
   {
+    "id": "draw-light-passes-3be350",
+    "offset": 3924816,
+    "size": 1344,
+    "inputs": [
+      "src/campaign/d3d/d3d_light_passes.cpp",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/lib/d3dx/math_functions.h",
+      "src/campaign/lib/d3dx/fast_table.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_inline.h",
+      "src/campaign/d3d/d3d_basic_material.h",
+      "src/campaign/render/dynamic_light.h",
+      "src/campaign/render/surface_constants.h",
+      "src/campaign/d3d/d3d_material_passes.h",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/d3d/d3d_resources.h",
+      "src/campaign/d3d/shader_vectors.h"
+    ],
+    "rebuilt_symbol": "?DrawLightPasses@@YAXPAVFD3DRenderInterface@@PAUFMaterialPass@@AAUFD3DLightPasses@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/d3d_light_passes_71.obj src/campaign/d3d/d3d_light_passes.cpp",
+    "identification": "DrawLightPasses: draws the light without direction and up to four lights in one pass. The name is invented.",
+    "link_bindings": {
+      "?appMemset@@YAXPAXHH@Z": {
+        "va": 281849152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@42c80000": {
+        "va": 285985472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_D3DXVec3Transform@12": {
+        "va": 284547526,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@40000000": {
+        "va": 285983148,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GFoggedLightVertexShaders@@3QBHB": {
+        "va": 286455948,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLightVertexShaders@@3QBHB": {
+        "va": 286455932,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3b808081": {
+        "va": 285975156,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UsesSecondTarget@FD3DRenderInterface@@QAE_NXZ": {
+        "va": 281613920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CacheTexture@FD3DRenderInterface@@QAEPAVFD3DTexture@@PAVUBitmapMaterial@@@Z": {
+        "va": 281602800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawSides@FD3DRenderInterface@@QAEXPAUFMaterialPass@@MM@Z": {
+        "va": 281622048,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ab723eed5258d2b3e2c05746776099099395d791f1e8b6be01de6480bb9f44bd",
+      "inputs_sha256": "9af6e0737f82d0690cc9ee6357e73e8c5e74645c26625557bade278b36918995"
+    }
+  },
+  {
     "id": "copy-placeholder-get-type-3be890",
     "offset": 3926160,
     "size": 6,
@@ -3789,6 +4274,80 @@
     "match": {
       "bytes_sha256": "5df10ed21e27c6f4dcad30a3050f43ccebae8ffa69612802165a96b9efeefddb",
       "inputs_sha256": "50531fe351c5502b114275944079e5d96bd456873cb0aaa42475761cfe06333c"
+    }
+  },
+  {
+    "id": "f-shader-matrix-get-3be8b0",
+    "offset": 3926192,
+    "size": 17,
+    "inputs": [
+      "src/campaign/d3d/basic_material_inlines.cpp",
+      "src/campaign/materials/shader_materials.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/surface_constants.h",
+      "src/campaign/lib/d3dx/math_functions.h",
+      "src/campaign/lib/d3dx/fast_table.h",
+      "src/campaign/lib/d3dx/math_types.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/directx/d3d9_viewport.h",
+      "src/campaign/lib/d3dx/math_inline.h",
+      "src/campaign/render/dynamic_light.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/d3d/d3d_render_device.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/lib/directx/d3d9_device.h",
+      "src/campaign/core/windows_com.h",
+      "src/campaign/d3d/pixel_shader_family.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/d3d/d3d_render_interface.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/array_archive.h"
+    ],
+    "rebuilt_symbol": "?Get@FShaderMatrix@@QBEMHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/basic_material_inlines_71.obj src/campaign/d3d/basic_material_inlines.cpp",
+    "identification": "FShaderMatrix::Get: one number of the matrix. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9c9f162a365694b720065ce6a13fd7f674dd57b7f473f8b0a6e57b0fada7ef29",
+      "inputs_sha256": "10c44a4c4950c4c12f9513dd5d5605d0c59699628a3bd89be665d9dc62099acf"
     }
   },
   {

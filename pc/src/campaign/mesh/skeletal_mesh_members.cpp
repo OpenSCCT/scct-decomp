@@ -9,7 +9,7 @@ ULodMesh::ULodMesh() {}
 // USkeletalMesh::USkeletalMesh
 USkeletalMesh::USkeletalMesh()
 {
-    appMemset(&PelvisBone, INDEX_NONE, (BYTE *)&unk_2f8 - (BYTE *)&PelvisBone);
+    appMemset(&PelvisBone, INDEX_NONE, (BYTE *)&Spots - (BYTE *)&PelvisBone);
     Morpher = 0;
     Animation = 0;
     unk_1e8 = 0;

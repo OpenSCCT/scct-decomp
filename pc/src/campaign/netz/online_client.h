@@ -120,6 +120,7 @@ enum {
 // VIEW: struct FMatchSettings, to be joined with menus/match_settings.h
 struct FMatchSettings : public FSessionSettings {
     FMatchSettings();                                           // 0x5c840
+    FMatchSettings &operator=(const FMatchSettings &Other);     // 0x5c6d0
 
     BYTE unk_478[0x4b8 - 0x478];
     TCHAR HostAddress[0x200];                                   // 0x4b8
@@ -132,7 +133,7 @@ struct FOnlineMatch {
     UBOOL bPassword;                                            // 0x0
     FMatchSettings Settings;                                    // 0x4
     FOnlinePing Ping;                                           // 0x8d0
-    UbiServer Host;                                             // 0x8f0
+    char HostAddress[0x81];                                     // 0x8f0
 };
 
 // A room: one cooperative match that waits or runs.
@@ -189,7 +190,7 @@ struct FOnlineGlobalId {
 struct FOnlineCheckedPlayer {
     FOnlineAuthorization Authorization;                         // 0x0
     BYTE bAnswered;                                             // 0x14
-    BYTE bRefused;                                              // 0x15
+    BYTE bAccepted;                                             // 0x15
     DWORD Request;                                              // 0x18
 };
 
@@ -420,8 +421,8 @@ public:
     void ListRooms(void *Context, FOnlineRoomProc Proc);        // 0x208f60
     void SetError(INT Source, INT Code, UBOOL bUnused);         // 0x2090d0
     bool GetLastError(FOnlineError *Error);                         // 0x2090f0
-    void GetLoginErrorText(INT Code, TCHAR *Text);              // 0x209120
-    void GetAccountErrorText(INT Code, TCHAR *Text);            // 0x209350
+    void GetAccountErrorText(INT Code, TCHAR *Text);              // 0x209120
+    void GetLoginErrorText(INT Code, TCHAR *Text);            // 0x209350
     void GetFriendsErrorText(INT Code, TCHAR *Text);            // 0x209620
     void GetLobbyErrorText(INT Code, TCHAR *Text);              // 0x209840
     void GetCdKeyErrorText(INT Code, TCHAR *Text);              // 0x209dd0
@@ -438,7 +439,7 @@ public:
     INT ParseHexDigit(const TCHAR *Text);                       // 0x20a4a0
     bool ForgetCheckedPlayers();                                // 0x20a930
     bool IsPlayerChecked(const FOnlineAuthorization *Id);       // 0x20aa30
-    void AnswerCheck(DWORD Request, BYTE bAnswered, BYTE bRefused);     // 0x20aaa0
+    void AnswerCheck(DWORD Request, BYTE bAnswered, BYTE bAccepted);    // 0x20aaa0
     void ReceiveValidation(const CdKeyResult &Result, const UbiAddress *From, const BYTE *Id,
                            DWORD Status,
                            const BYTE *GlobalId);               // 0x20ab00

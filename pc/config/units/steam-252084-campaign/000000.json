@@ -54,7 +54,7 @@
     ],
     "rebuilt_symbol": "?SplashThread@@YGKPAX@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/splash_screen_71x.obj src/campaign/launch/splash_screen.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/splash_screen_71.obj src/campaign/launch/splash_screen.cpp",
     "identification": "SplashThread: opens the window in the middle of the screen and serves it until it is told to quit. The name is invented; InitSplash starts the thread with it.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -137,9 +137,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "a0f479de94c10c4c2530c55617bd839a21a1e4dabb86d06ec381c59ad8292235",
-      "inputs_sha256": "8da29e006e493c383cff5d24c6c87c12632ff7f92f3732f743144522c8874c62"
+      "inputs_sha256": "d7b8a31acc634ff6ab5b9f6a9bac1e0b19646ba36dc4fe5873e5c48faf288e5e"
     }
   },
   {
@@ -209,7 +217,7 @@
     ],
     "rebuilt_symbol": "?InitProgramPaths@@YAXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/program_paths_71gx.obj src/campaign/launch/program_paths.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/program_paths_71g.obj src/campaign/launch/program_paths.cpp",
     "identification": "InitProgramPaths: asks Windows for its folders and for the file of the program. A program that a copy protection started from an .icd file is given the name of its .exe file. The name is invented.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -288,9 +296,55 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "e7ee30db4e2190fdbc50c2b86a06000c6bd62a954ee84c4e29652dbb2ed4a9bb",
-      "inputs_sha256": "1bac82894d4c594d6678582863d36c297ce2a5c4c4f0ad7de0c73e4bd60649fa"
+      "inputs_sha256": "520fcb230bb7adbd874eaae31d039c44b0a36064b38974bf491ca178ed2a5631"
+    }
+  },
+  {
+    "id": "app-cycle-seconds-call-1340",
+    "offset": 4928,
+    "size": 68,
+    "inputs": [
+      "src/campaign/core/cycle_clock.cpp",
+      "src/campaign/core/cycle_seconds.h",
+      "src/campaign/core/machine_info.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?appCycleSecondsCall@@YANXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cycle_clock_71.obj src/campaign/core/cycle_clock.cpp",
+    "identification": "appCycleSecondsCall: the copy of appCycleSeconds that stands on its own. The names are invented.",
+    "link_bindings": {
+      "__real@41f0000000000000": {
+        "va": 285964376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GSecondsPerCycle@@3NA": {
+        "va": 287083312,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d1904c3ae977d7deeaf64d0dcb0e925b0e36938fa3723adaa9dfcf94cce7fe3d",
+      "inputs_sha256": "905359c91617dd76f16e983bb0f75d66b0a27c8fb74ef11418cffe4c48dd8054"
     }
   },
   {
@@ -393,7 +447,7 @@
     ],
     "rebuilt_symbol": "?appStrihash@@YAKPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/string_hash_71x.obj src/campaign/core/string_hash.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/string_hash_71.obj src/campaign/core/string_hash.cpp",
     "identification": "appStrihash: the hash of a text without regard to case. The name is that of the same function in Versus.",
     "link_bindings": {
       "?GCRCTable@@3PAKA": {
@@ -401,9 +455,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "96ac792058ef0e4c56fea859e80ae5cfefcb4ae285865e719f0b68f0d9aa7770",
-      "inputs_sha256": "b75adfa7b79147ebf9f4cb445f2cbc1d883884537d634f95c690de88bc2fc2a0"
+      "inputs_sha256": "6df5d8bab479d8206d4e1773bc9f7b0934827260dae08407c24e4c3e30916036"
     }
   },
   {
@@ -1011,7 +1073,7 @@
     ],
     "rebuilt_symbol": "?DeleteSettingsAfterCrash@@YAXPAVFFileManager@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/win_main_71gx.obj src/campaign/launch/win_main.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/win_main_71g.obj src/campaign/launch/win_main.cpp",
     "identification": "DeleteSettingsAfterCrash: throws the settings away when the last run left its file Running.ini behind, as it did not end well then. The name is invented.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -1054,9 +1116,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "3f905ce235b8f83a7b9ac7c6a63c51aa7b7eccc5e83a503bb71c116b4a6457dc",
-      "inputs_sha256": "ac856daf66129adb6809c80eb9bd60c90689372064a2ccc6cfeb11c31c5185de"
+      "inputs_sha256": "9e7096a0917cddbfe581edce8d6d29e3811f7d9644d8cdc77a9b3a4c090d3399"
     }
   },
   {
@@ -1745,7 +1816,7 @@
     ],
     "rebuilt_symbol": "?CompareFileTimes@@YAHPBX0@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "CompareFileTimes (0x18a0): the later time goes first. Nothing in the program calls it, the name is invented.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -1756,9 +1827,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "f9530671df2d46ad4933563ff2082a2270156253086a3785df3c5a0b0a1bc80e",
-      "inputs_sha256": "0099bd4a86b11b7e683971236e9ffc6024898a58fc6a87e3262b99d447ac4ea4"
+      "inputs_sha256": "070fe835f2a231dd56faae93703ffb61082cf00607fa5ceb94e240540fb3629f"
     }
   },
   {
@@ -1791,7 +1870,7 @@
     ],
     "rebuilt_symbol": "?CompareFileAges@@YAHPBX0@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "CompareFileAges (0x18c0): the newest file goes to the front of the list. The name is invented.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -1802,9 +1881,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "f9530671df2d46ad4933563ff2082a2270156253086a3785df3c5a0b0a1bc80e",
-      "inputs_sha256": "866c81980c521244f164469396223e0babc3548f952a9321fbebebfe6901958f"
+      "inputs_sha256": "7d1548e35396db353cf604fcde6a17e4551a9f4eab1ccd2fcdf7bb019042ba7d"
     }
   },
   {
@@ -3725,6 +3812,31 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "unk-type-1f60-constructor-1f60",
+    "offset": 8032,
+    "size": 60,
+    "inputs": [
+      "src/campaign/game/eight_values.cpp",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??0UnkType_1f60@@QAE@HHHHHHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/eight_values_71.obj src/campaign/game/eight_values.cpp",
+    "identification": "UnkType_1f60::UnkType_1f60: The constructor fills in the eight values in order. The name of the structure is a placeholder.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5cfe64eb0cf459020167a07de6b882f22b6901895270ba51484eabb5b955992c",
+      "inputs_sha256": "462a109072a71cf1af760d7cfdc0f06e0cf8ca5327a1da03050573971e44a631"
     }
   },
   {
@@ -14244,7 +14356,7 @@
     ],
     "rebuilt_symbol": "?CenterWindow@@YAXPAUHWND__@@H@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/target_platform_dialog_71x.obj src/campaign/core/target_platform_dialog.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/target_platform_dialog_71.obj src/campaign/core/target_platform_dialog.cpp",
     "identification": "CenterWindow: moves a window to the middle of the screen. Nothing reads the second parameter. The name is invented.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -14263,9 +14375,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "56eac42318823416ddbeb7f3472aaa38ec75c5f968427567b489a307f635e2e8",
-      "inputs_sha256": "10d43b48cf8a1a00cb72d0b061bfe3aa78bc74710181718037e903601a952e28"
+      "inputs_sha256": "8b14116082400754ebaf1dfcd3065b0c88dae51f55d88d4e429456f35bafafa7"
     }
   },
   {
@@ -14293,7 +14413,7 @@
     ],
     "rebuilt_symbol": "?TargetPlatformDialogProc@@YGHPAUHWND__@@IIJ@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/target_platform_dialog_71x.obj src/campaign/core/target_platform_dialog.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/target_platform_dialog_71.obj src/campaign/core/target_platform_dialog.cpp",
     "identification": "TargetPlatformDialogProc: serves the dialog; each button sets the platform and ends it. The name is invented.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -14312,9 +14432,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "a7b44d49f631c87e861fa2a1f922f519fc03bfdf6c986b65393fcb360faa61ca",
-      "inputs_sha256": "612ff5aad92461184874fdd6a552d330ec1fd9283451e9647f9046418a7efef2"
+      "inputs_sha256": "500b7710f8feb2fe00f902f575765ba5ab1d6cc37ac3fb2f3f1466897878109d"
     }
   },
   {
@@ -22445,6 +22573,47 @@
     }
   },
   {
+    "id": "make-window-class-name-71a0",
+    "offset": 29088,
+    "size": 30,
+    "inputs": [
+      "src/campaign/core/package_class_name.cpp",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "?MakeWindowClassName@@YAXPAGPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/package_class_name_71.obj src/campaign/core/package_class_name.cpp",
+    "identification": "MakeWindowClassName: puts the package and \"Unreal\" in front of the name of a window class. The name is invented.",
+    "link_bindings": {
+      "?appPackage@@YAPBGXZ": {
+        "va": 281879072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@LBMGCGOA@?$AA?$CF?$AAs?$AAU?$AAn?$AAr?$AAe?$AAa?$AAl?$AA?$CF?$AAs?$AA?$AA@": {
+        "va": 285965080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ebf8fc4435aca369aecdf4a72fc9bca80cdc31772e3dfb4ff1c062d1b1adb601",
+      "inputs_sha256": "ec85be3818a51d47658c2e681e087bdd6f9575a87ffcea1ece607f83d67c8bd2"
+    }
+  },
+  {
     "id": "copy-f-delegate-f-delegate-71c0",
     "offset": 29120,
     "size": 25,
@@ -25405,7 +25574,7 @@
     ],
     "rebuilt_symbol": "?GetTypeHash@@YAKABVFString@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/string_hash_71x.obj src/campaign/core/string_hash.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/string_hash_71.obj src/campaign/core/string_hash.cpp",
     "identification": "GetTypeHash: the hash of a string as the key of a map. The name is invented; the maps of config_cache.cpp use it.",
     "link_bindings": {
       "?appStrihash@@YAKPBG@Z": {
@@ -25417,9 +25586,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "fae19c7e880ab76bdc1e763bd1474acc19699eaadc4dfbaf809f9d39051edc5c",
-      "inputs_sha256": "787f4f2c14547a917fb3e38e0444abe5c6edfa3abb33060d08e863e166f6a09d"
+      "inputs_sha256": "0c697c10a193f60a35a6ba618b2a5d8b1f0a78133237b067fa4b8b1b57da963d"
     }
   },
   {
@@ -25592,6 +25769,61 @@
     "match": {
       "bytes_sha256": "08c7c3318e54265b3713a3bf8715afd35e0f6a1a7a93058bcd60929c57c41318",
       "inputs_sha256": "d102b52cd7bd999da3c03379d8c2e18707788eb0ba52492d13af4887fc7b6105"
+    }
+  },
+  {
+    "id": "u-object-get-name-7eb0",
+    "offset": 32432,
+    "size": 68,
+    "inputs": [
+      "src/campaign/object/object_name_text.cpp",
+      "src/campaign/object/object.h",
+      "src/unreal_types.h",
+      "src/campaign/object/name.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "?GetName@UObject@@QBEPBGXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_name_text_71.obj src/campaign/object/object_name_text.cpp",
+    "identification": "UObject::GetName: the text of the object's name in the ring of buffers.",
+    "link_bindings": {
+      "?GNameTextIndex@@3HA": {
+        "va": 288415676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNameTexts@@3PAY0GE@GA": {
+        "va": 288194488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 288415680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CopyAnsiToUnicode@@YAPAGPAGPBD@Z": {
+        "va": 281857504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "58b61881c96fd1508d343460867c2744f2a47c82e0ce86bb39c2b771c79fb45f",
+      "inputs_sha256": "d183241bdd38f7d9db4ec5a75f78090885b5feb939632d12b4b0a5d39d8f65a3"
     }
   },
   {
@@ -26484,7 +26716,7 @@
     ],
     "rebuilt_symbol": "??0FFeedbackContextWindows@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/warnings_windows_71.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::FFeedbackContextWindows, the constructor of the device that takes warnings; named after the class",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26495,9 +26727,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "79d4e0e61798dd8c31d519a81df6db03a75c7cba37e1c1e5875b330963aeecb2",
-      "inputs_sha256": "1d1e1519011f0b822b241e447ccdfa6002203d64904f071a4880f0908523062b"
+      "inputs_sha256": "b56f473e78da090a279ac1e31702c8bd86ed7d1ef091ad65ce8dd6e8dbaf2f52"
     }
   },
   {
@@ -26532,7 +26772,7 @@
     ],
     "rebuilt_symbol": "?Serialize@FFeedbackContextWindows@@UAEXPBGW4EName@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/warnings_windows_71.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::Serialize (0x8870): shows a text that the user has to see.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26563,9 +26803,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "0685adb2fc2e55a2394ad1e11e80afd42d71c2635491d44ca1025980f41bca0c",
-      "inputs_sha256": "8b6b65770eeda34bbeb6de37869da07663fd371f34a3b6ef04cf4e2298701173"
+      "inputs_sha256": "943939390790f20959bfe9044afe2f249212d25a78f2809453153d39381855b3"
     }
   },
   {
@@ -26600,7 +26848,7 @@
     ],
     "rebuilt_symbol": "?YesNof@FFeedbackContextWindows@@UAAHPBGZZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/warnings_windows_71g.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::YesNof (0x88c0): asks the user a question. Without a window the answer is no.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26647,9 +26895,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "1f31f98254095f4d88dd429cfbd1c73172c0926da0ab54aa9f99f14698173553",
-      "inputs_sha256": "6d5e6d8bfedb953b463666c1b645886b3c9ff1edf10889072026b2e46a032994"
+      "inputs_sha256": "80a56122a9366371c96390e9e40ce08b309713b0dbf58f6e9cc2a13f762bc5ae"
     }
   },
   {
@@ -26684,7 +26941,7 @@
     ],
     "rebuilt_symbol": "?VirtualSlot6@FFeedbackContextWindows@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/warnings_windows_71.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::VirtualSlot6 (0x8960): shows the editor's list of map faults. Nobody has read what its window does with the command, so the purpose is a guess.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26703,9 +26960,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "0fe878b839bb9044aafd74b510ccebcd509a013ff6373e2521e07aa43ee3e702",
-      "inputs_sha256": "4bec28c6de9424aec141f8b26cdedfedcdaedad8a277249aeb2bbd69c785feee"
+      "inputs_sha256": "9c4a7bf0d930b1026f8ac2c520c952901993e12219f00e0092f610e36ae00ec4"
     }
   },
   {
@@ -26740,7 +27005,7 @@
     ],
     "rebuilt_symbol": "?VirtualSlot7@FFeedbackContextWindows@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/warnings_windows_71.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::VirtualSlot7 (0x8990): hides that list. The purpose is a guess.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26759,9 +27024,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "c0afe39a1fecd026e9315722078b02e7149a2bf6d406812ec0601be7c1f0acc1",
-      "inputs_sha256": "d87c21616e113241b070c17d250388cbd46fef1ff5474934a7d9978cacc87f56"
+      "inputs_sha256": "d77f8cdbefd471cf4bf79ca90843415cc3270016471757123cd3784c9def5aa9"
     }
   },
   {
@@ -26796,7 +27069,7 @@
     ],
     "rebuilt_symbol": "?VirtualSlot8@FFeedbackContextWindows@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/warnings_windows_71.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::VirtualSlot8 (0x89c0): empties that list. The purpose is a guess.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26815,9 +27088,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "6606119b07c6594a90dc8fb1dd6ed874306c901914e27689b01b2705ab11008e",
-      "inputs_sha256": "dd81446ec0f7feb05ad4f260c9480af9f10d7f877c178ca3ebf40fc8ddd66f64"
+      "inputs_sha256": "cba3577f3a87266e94946aafa032e9a2af01e795c6541f9a200652f9aaf27658"
     }
   },
   {
@@ -26852,7 +27133,7 @@
     ],
     "rebuilt_symbol": "?BeginSlowTask@FFeedbackContextWindows@@UAEXPBGH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/warnings_windows_71.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::BeginSlowTask (0x89f0): shows the window with the progress.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26907,9 +27188,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "ec43f7cf1956b31779e7b39072ab809d80b94792495ab2677ca79ed4e508c489",
-      "inputs_sha256": "6feb91e7ae9dcc2dc4d1a9ace5d9a8749e8bc2d2cb2cb41ecf9b5bcbfaef3794"
+      "inputs_sha256": "0a6f27954829b851cb8b9b7eed70a905c7dbcacdd2c2da7fe1885749ff62969e"
     }
   },
   {
@@ -26944,7 +27233,7 @@
     ],
     "rebuilt_symbol": "?EndSlowTask@FFeedbackContextWindows@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/warnings_windows_71.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::EndSlowTask (0x8b40): hides the window with the progress when the last task is done.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -26959,9 +27248,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "6c6faffa3f811cb14a7890e4f40071d121ea440d9f315c3b1d575448ec477e1a",
-      "inputs_sha256": "13892a79cd3c21104463e653cc0066ab85990103714a4f2b54750065d211c5f9"
+      "inputs_sha256": "616ee66a7021a66bac158a4a5f00affdbf5c46e7eef886eaa52156e7b66f9386"
     }
   },
   {
@@ -26996,7 +27293,7 @@
     ],
     "rebuilt_symbol": "?StatusUpdatef@FFeedbackContextWindows@@UAAHHHPBGZZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/warnings_windows_71gx.obj src/campaign/core/warnings_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/warnings_windows_71g.obj src/campaign/core/warnings_windows.cpp",
     "identification": "FFeedbackContextWindows::StatusUpdatef (0x8b70): shows how far the task is.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -27063,9 +27360,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "2871bde3983a9ff02a125d3b71716caef45d076623b55a1051f4d8bc0f5e3774",
-      "inputs_sha256": "8fec0b80735d40a664d39319bd63e25e5f43186c8937d3c7a8ba7c58e10670ff"
+      "inputs_sha256": "acd588f72a7e2fe71ec194a823ef4fd26ceedf1b1e88f392a630b28995a51d24"
     }
   },
   {
@@ -29188,7 +29494,7 @@
     ],
     "rebuilt_symbol": "??0FWindowsFileReader@@QAE@PAXPAVFOutputDevice@@H@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileReader::FWindowsFileReader (0x99d0): reads the first bytes of an open file at once.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -29203,9 +29509,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "02c3dfd580dc21c0ba46d43de9a733271808b34c14744ae21aaf9d1dc8c64698",
-      "inputs_sha256": "8aa2f1539556e3eca2d79cbfc13a2d32c373c4e0206ad156649392457003422c"
+      "inputs_sha256": "43efd24c45dbfa99b340bfffe37b8f760ee50312491d4848787e87e9f891e83f"
     }
   },
   {
@@ -29865,7 +30179,7 @@
     ],
     "rebuilt_symbol": "?Seek@FWindowsFileReader@@UAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileReader::Seek (0x9c20): goes to a place of the file and forgets the buffer.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -29888,9 +30202,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "7eaff1a4fc633519665dcb13a00563749f2260ecf787b034d15050949db0cf27",
-      "inputs_sha256": "60a4d26c487952dd0e115d3a9d053ca3c4343da21350c51f4b7fd5a5f72375b4"
+      "inputs_sha256": "bf7af24e04e05c70655463b3ff6704afa373306592c670b574fc4eef55570bae"
     }
   },
   {
@@ -30034,7 +30356,7 @@
     ],
     "rebuilt_symbol": "?AllowEverybody@FFileManagerWindows@@UAEXPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::AllowEverybody (0x9cd0): gives everybody all rights to a file.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30069,9 +30391,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "5e56462ccbbaeb28ca9607788c6b2b2f980ff96481dd3402e89bf51cbbf624eb",
-      "inputs_sha256": "fa0345c39254d31817d9052edfced582ca710a1ed7de8e64558b6ea535f8624f"
+      "inputs_sha256": "6be995da38d87f50f744824ab093a0c4adcdc764ec8b84d4f407bceb8a7842ee"
     }
   },
   {
@@ -30192,7 +30523,7 @@
     ],
     "rebuilt_symbol": "??0FWindowsFileWriter@@QAE@PAXPAVFOutputDevice@@H@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileWriter::FWindowsFileWriter (0x9f40): writes an open file from the place given.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30207,9 +30538,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "0fa35b7abf1b9b9e13633a5ba0f890d52715b295349368d7781f72c02dd392a7",
-      "inputs_sha256": "b709da21bae3725d2a1c9b6d64a84015ef981b8cabd41612af34b01640248383"
+      "inputs_sha256": "f7f107403a71fda0cc7b8b4846a218faefad261075832170411b7c82c0e0458c"
     }
   },
   {
@@ -30240,7 +30579,7 @@
     ],
     "rebuilt_symbol": "?Seek@FWindowsFileWriter@@UAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileReader::Seek (0x9c20): goes to a place of the file and forgets the buffer.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30267,9 +30606,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "6bf16934a1b01f32b47e8234f886f3d40a4209a3027fccf66cb7f337f8daefa4",
-      "inputs_sha256": "d2156f53d98bbb43141b3cce0c3e2f209280a8757314f6acd347ca19500e0973"
+      "inputs_sha256": "a85cb5e8836f2101d8ab06bfb28752f3893461eac07c244607f47b7ad1331df7"
     }
   },
   {
@@ -30340,7 +30687,7 @@
     ],
     "rebuilt_symbol": "?VirtualSlot16@FWindowsFileWriter@@UAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileWriter::VirtualSlot16 (0x9fe0): makes the file as long as given and goes back to its start.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30355,9 +30702,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "680d867234f453be5b751d2a9e471d3b4f693042fae19db3472edbe9949cb5f2",
-      "inputs_sha256": "42311af2dd384f01aabcdc1017ff32f470143559e64a0b715fb216ebdd78656b"
+      "inputs_sha256": "73d24343b51b9166a7395c18f85272b5b50bcb4f735dd2889584f805f8e6f875"
     }
   },
   {
@@ -30388,7 +30743,7 @@
     ],
     "rebuilt_symbol": "?Close@FWindowsFileWriter@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileWriter::Close: writes what is waiting and closes the file; named after FArchive::Close, slot 21 of the table",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30415,9 +30770,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "6cecc408fa36efa77ef254a435abe5771fc35f8bc5ed5db401a7fb8c5dc63564",
-      "inputs_sha256": "df35fc37f92ca2a0817fb43bef5f70073fac32c14c93723fcddf693c0820d107"
+      "inputs_sha256": "7fc5ddb99b6f493b68f1c74b499941e6c7daab663f42379e23bab18c4bf69f26"
     }
   },
   {
@@ -30448,14 +30811,22 @@
     ],
     "rebuilt_symbol": "?Serialize@FWindowsFileWriter@@UAEXPAXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileReader::Serialize (0xacc0): copies out of the buffer, and reads large pieces directly.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "355c62ebfd51331dbf1a9971bee91aeeab07510b677b70040e491fe7a1ee5606",
-      "inputs_sha256": "0282aac904a89aed813785c8d9af1c86477e684069d8074084cfb89f5eb7a656"
+      "inputs_sha256": "932fc2a71be4d310c11abf6d3b2277d251722ef7e1dfed3b1870825d33339583"
     }
   },
   {
@@ -30486,7 +30857,7 @@
     ],
     "rebuilt_symbol": "?Flush@FWindowsFileWriter@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileWriter::Flush (0xa110): writes what is waiting in the buffer.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30513,9 +30884,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "51f601890f7ad1f67b8588d28f2e26d877e8267fd660370801481d03d512dd70",
-      "inputs_sha256": "d4249aceb094598a532ce7b811cbc139608f89c9607926e9f1be7ec9c6634a01"
+      "inputs_sha256": "d6e8f0e9b69813a07a6a0276b6d22c0476a60979eb4199bdd677d2249dc55c6e"
     }
   },
   {
@@ -30548,7 +30927,7 @@
     ],
     "rebuilt_symbol": "?FileSize@FFileManagerWindows@@UAEHPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::FileSize (0xa170): the size of a file, or -1 without one.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30587,9 +30966,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "2f53a8c6a368cbbd2e93acefdeb986b8cf1936ecaf26421f76ad9b16afc75f26",
-      "inputs_sha256": "eb4f60f5098d6a344a3301c134a6dc2e59a36ebef8a3160510fa4aef6c7e70dc"
+      "inputs_sha256": "0f48572adbe85df81d88c991fe04483dd4accbdab303365009a97496cbf3c359"
     }
   },
   {
@@ -30622,7 +31009,7 @@
     ],
     "rebuilt_symbol": "?Delete@FFileManagerWindows@@UAEHPBGHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::Delete (0xa230): deletes a file. A file that is not there fails only if it must exist.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30665,9 +31052,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "ccf600c304b8d34425a1035accc1f89897737f4a9dc5ad6f7e8fd95ac012c10b",
-      "inputs_sha256": "faeb736c24a8ac3b267c3507fcdcd7667cd80d01e7eae5a3a819f3cfdf7d45da"
+      "inputs_sha256": "a8fa3bef877d50587408e0174a10ed863890b8f5e90bc9190a8d937c8b60b7cf"
     }
   },
   {
@@ -30700,7 +31095,7 @@
     ],
     "rebuilt_symbol": "?Move@FFileManagerWindows@@UAEHPBG0HHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::Move (0xa330): deletes the target and renames the file.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30731,9 +31126,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "3bc8120d4ae520d6e95dfe1051b32b9d4609b00505c7e50464edad4134a508d7",
-      "inputs_sha256": "b48b178ea2848f9a05601a801581fded5dab90bfabac64842e0e693e4022b840"
+      "inputs_sha256": "b5ff2ca7f5aed422ce5204b32655423d26d6ab1bb1c06ad32f483ad331b3ef2f"
     }
   },
   {
@@ -30766,7 +31169,7 @@
     ],
     "rebuilt_symbol": "?GetFileTime@FFileManagerWindows@@UAE_KPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::GetFileTime (0xa410): when a file was written last, or 0.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30785,9 +31188,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "5c2cab69c77d7f8068ff22dc72a8b566df3482830c357df826db0f533c28ae8f",
-      "inputs_sha256": "3d9df1abae8191d8164d2da140207fa146a20460dacc60b414caf9e9ea80b37f"
+      "inputs_sha256": "830d267a0ed30f1a751a492aafb938a2d47aac9aaddf26bdb0f28ac5d9fa04d6"
     }
   },
   {
@@ -30844,7 +31255,7 @@
     ],
     "rebuilt_symbol": "?SetDefaultDirectory@FFileManagerWindows@@UAEHPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::SetDefaultDirectory (0xa480): makes a folder the current one.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30875,9 +31286,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "78abf8c927ff934fd1e580cc102cf5135a220f6364a482ec9ce373fe5d041390",
-      "inputs_sha256": "9c328e9694f877ce32f2e36f994c0f6a07d458659171740fcf16d50eacdc647a"
+      "inputs_sha256": "ac3fd63e3ff2077e14796d34b262a8d4ddfeccab4d21548a9b888a6d10d59271"
     }
   },
   {
@@ -30910,7 +31329,7 @@
     ],
     "rebuilt_symbol": "?RunProgram@FFileManagerWindows@@UAEXPAG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::RunProgram (0xa510): runs a program without a window and waits for its end.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30925,9 +31344,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "ccfd33b05b759cae24213927af2b99b92ab51f4c5fedd4bd365976011ba65e58",
-      "inputs_sha256": "2cdf5bb775d82bdee81d02c4b3a0b244ec3844c0f8227e538e3bf4bd41503005"
+      "inputs_sha256": "bcaf285abe6be5e29f55d1f1f5c898d18f7ddcaa7cd03f74f4a80b1557407aa7"
     }
   },
   {
@@ -30960,7 +31387,7 @@
     ],
     "rebuilt_symbol": "?IsReadOnly@FFileManagerWindows@@UAEHPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::IsReadOnly (0xa580): whether a file exists and nobody may write it.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -30971,9 +31398,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "55a769d107730f6f568ea58ac01ff998c08600c7e50ffc98a7c1fe49395f847c",
-      "inputs_sha256": "ab960c0b8571a170a6e3a848316707368a5c28e5a7467b49bf2d812e03b7f432"
+      "inputs_sha256": "fda2961607a640f13e9d9a8f3c4210274453d736ee8fe5e0dccefbc7828f06ef"
     }
   },
   {
@@ -31030,14 +31465,22 @@
     ],
     "rebuilt_symbol": "?FindFileOwner@FFileManagerWindows@@UAEHPBGPAHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::FindFileOwner (0xa5c0): on this system every file that exists has the owner 0.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "ce4a5bac01aa6711de052a448cfe1580a8d33a0d7fb22bdad1c424e6a3ae1beb",
-      "inputs_sha256": "12c31eebfb988fbd232c99aa2b278832c3f8399a7092ada499813a800e1b6ef9"
+      "inputs_sha256": "8235996ffd00b15c51a54f568702ac694f4cf801b9b0128954f0dc9e316a2532"
     }
   },
   {
@@ -31070,7 +31513,7 @@
     ],
     "rebuilt_symbol": "?FindSave@FFileManagerWindows@@UAEHPBGPAG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::FindSave (0xa600): the folder of one saved game or profile, if there is one.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31105,9 +31548,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "40f49c3d7bc081cc4685dba4f4b850dc4d30c57d953ee67013f8e471e9fe4c3f",
-      "inputs_sha256": "926c4365b3fa1d4fa1d10506893784845a5bd46c75e33a68555d31c7f41bfa8d"
+      "inputs_sha256": "7db1619fa28abb31bb84cb5b6a4f2c5a4f4cdfa705c8667cc2696ebaeb4ffeaf"
     }
   },
   {
@@ -31140,7 +31592,7 @@
     ],
     "rebuilt_symbol": "?GetSaveFolder@FFileManagerWindows@@QAEHPAG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::GetSaveFolder (0xa6f0): the folder of the saved games, which is made if it is missing.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31179,9 +31631,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "a61d5bdde95f68b88d62c51c4afe2c9e67f0243eb1f82ea40aab0466135aef64",
-      "inputs_sha256": "62b3de51b3571b58c0cc6c47aa1f0dcbcffbef05a4f3725d6aa71f902530e02b"
+      "inputs_sha256": "75f401183c1ebe20d796534daf316df252252924036a3cb1783f96958869da39"
     }
   },
   {
@@ -31214,14 +31675,22 @@
     ],
     "rebuilt_symbol": "?FindSavesOf@FFileManagerWindows@@UAEHAAV?$TArray@VFString@@@@H@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::FindSavesOf (0xa890): the same for one owner, which this system does not know.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "ecce2d1128a8bdb7787be07abf3b58f5aa6182632707b522651bf2b4e520c877",
-      "inputs_sha256": "5b4938bd003a3578a146662ea1e5442e0df9ddb7e4314f6e54a1117f530ec8fe"
+      "inputs_sha256": "0e897e3b55fda79552e8cd005f407128a62540823f7e5c95c85d74a7a9c33158"
     }
   },
   {
@@ -31254,7 +31723,7 @@
     ],
     "rebuilt_symbol": "?MakeSave@FFileManagerWindows@@UAEHPBGPAG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::MakeSave (0xa8a0): the folder of one saved game or profile, which is made if it is missing.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31289,9 +31758,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "2b6b4255fa8585bb9ed043e86d97ddad59541053652a609e33d86efe3533df67",
-      "inputs_sha256": "5bd6cfb62d74d77b7fb5c7078925a947760f5b697a2ee6edcb325081c82d4753"
+      "inputs_sha256": "28bf9a38608e6a8d32c4214b2d874b4e5e7c99efbd033630617f316322314658"
     }
   },
   {
@@ -31324,7 +31802,7 @@
     ],
     "rebuilt_symbol": "?EnsureDirectory@FFileManagerWindows@@UAEHPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::EnsureDirectory (0xa9c0): makes a folder if it is missing.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31343,9 +31821,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "12f56b8a5a0b322108ddf833fdeab4ff715abf163b67284eca0499338eeddaf0",
-      "inputs_sha256": "41cfb01c0a559fc62617460a3403a26c42a36a8e6860b3d83efafada1ba6126d"
+      "inputs_sha256": "cb748964bb147426ab0f7fb91675ee7ed3e0a3551d6194756ec7cc7678928b3f"
     }
   },
   {
@@ -31378,7 +31865,7 @@
     ],
     "rebuilt_symbol": "?DeleteSave@FFileManagerWindows@@UAEHPBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::DeleteSave (0xaa50): deletes one saved game or profile with all its files.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31393,9 +31880,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "bc20f01ec59314e6df7cea66499f59cdf1739efe8916d1357a4956a98cde4506",
-      "inputs_sha256": "a4c782ffb5de675463ff4f1d3b8699bc7bdf4d5591cb1fef6b953dc83c92c166"
+      "inputs_sha256": "af85a2e6f5b39d9d9d71786a9cb5c755cfd118e98ef34fd5c38161cc1cdcb19e"
     }
   },
   {
@@ -31428,7 +31924,7 @@
     ],
     "rebuilt_symbol": "?HasRoomForSave@FFileManagerWindows@@UAEH_KPA_K@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::HasRoomForSave (0xaac0): whether the disk of the saved games has so many bytes left.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31471,9 +31967,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "a9847d8c23676f31cc54bfe811d74ac2e22fed31834ea2e695d04bc917f9e8ba",
-      "inputs_sha256": "69c213550adfd8f0f3dfa853c100fc7e3d154f728221b1e1ca2ece3984782b8c"
+      "inputs_sha256": "906a8324da52b4702adbef9093bdbeb3d3af1179e2004804de93a2b56dd8f21a"
     }
   },
   {
@@ -31568,7 +32073,7 @@
     ],
     "rebuilt_symbol": "?Precache@FWindowsFileReader@@UAEXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileReader::Precache (0xac30): fills the buffer up to the next multiple of 1024 bytes.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31591,9 +32096,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "8335348e15f2a10067c3be801429494bd7fc4791de7d18db561f076087d83b2e",
-      "inputs_sha256": "b9a4914d30d08b914b33b00f226c33f280b61a40c78c87b018966d9dcb665f52"
+      "inputs_sha256": "0e9b4e2a3319ac54bcbf1d6cf3912008186ccf4dbb46ecab108455f5f79078e0"
     }
   },
   {
@@ -31624,7 +32137,7 @@
     ],
     "rebuilt_symbol": "?Serialize@FWindowsFileReader@@UAEXPAXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/windows_file_archives_71x.obj src/campaign/core/windows_file_archives.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/windows_file_archives_71.obj src/campaign/core/windows_file_archives.cpp",
     "identification": "FWindowsFileReader::Serialize (0xacc0): copies out of the buffer, and reads large pieces directly.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31651,9 +32164,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "5bcd8534eb530b8f4595ae3ddd9fc68a531e1b84fbc9a1fb5cdd760e3227cfac",
-      "inputs_sha256": "e17377bb929927037a35278e860400019cd9ea518882c4ac03f5677b6196c01d"
+      "inputs_sha256": "f7267daf0b945e3b28131cdbf9d9a7984ed9480abe437aa6c266dcba76d61a7a"
     }
   },
   {
@@ -31895,7 +32416,7 @@
     ],
     "rebuilt_symbol": "?Copy@FFileManagerWindows@@UAEHPBG0HHHP6AXM@ZH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::Copy (0xaf00): copies a file, by itself if somebody wants to hear how far it is.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -31938,9 +32459,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "e22488e8b7c2f72b38daee9eb32faa0897c0448e2996f242419926c18fe776bd",
-      "inputs_sha256": "90163ac4c6a148d50051d705e5d629f4a38952fe66102b6cb711ae1303a53cfe"
+      "inputs_sha256": "6a94c6a0e1be35cb884b0c6317929568ddedfd4883b45d5788eed22663b75c66"
     }
   },
   {
@@ -31973,7 +32502,7 @@
     ],
     "rebuilt_symbol": "?FindNewestFile@FFileManagerWindows@@UAEHABV?$TArray@VFString@@@@H@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::FindNewestFile (0xb0e0): the number of the file that was written or read last.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -32000,9 +32529,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "0e3c1729f43c80734479e4985ab2bec3b000b9d1baf5066302e8a3168708314c",
-      "inputs_sha256": "e41768dc56f22dba4c4d55ff148ab35776f8ee111ab9f92a93b674ce556c199e"
+      "inputs_sha256": "f4cacee9d92a8b817eb5ceea03f447ad463fd5e1be188ae926bc1def0e347c9f"
     }
   },
   {
@@ -32035,7 +32572,7 @@
     ],
     "rebuilt_symbol": "?MakeDirectory@FFileManagerWindows@@UAEHPBGH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/file_manager_windows_71.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::MakeDirectory (0xb1f0): makes a folder. One that exists already is as good.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -32074,9 +32611,81 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "0b4db5c1a48921b7aab69a4db74c5880c700704760848a483057ecc89141e06b",
-      "inputs_sha256": "95748555d9389543a83defe14629880141e2113c2ad59d2942de4d120030b3ad"
+      "inputs_sha256": "dd9872bb3935e812bc861c5489bac81343afe842046f12af29a02ecff5eafad0"
+    }
+  },
+  {
+    "id": "t-object-iterator-constructor-b2a0",
+    "offset": 45728,
+    "size": 60,
+    "inputs": [
+      "src/campaign/object/package_iterator.cpp",
+      "src/campaign/object/object_iterator.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/package.h"
+    ],
+    "rebuilt_symbol": "??0?$TObjectIterator@VUPackage@@@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/package_iterator_71.obj src/campaign/object/package_iterator.cpp",
+    "identification": "TObjectIterator::TObjectIterator: Goes through the objects of class T.",
+    "link_bindings": {
+      "?PrivateStaticClass@UPackage@@2PAVUClass@@A": {
+        "va": 288432236,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUPackage@UPackage@@SAPAVUClass@@PBG@Z": {
+        "va": 281923328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUPackage@UPackage@@SAXXZ": {
+        "va": 281909744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??EFObjectIterator@@QAEXXZ": {
+        "va": 277905488,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "29d1cab6cbf9378450abfbb27ad276b55d22ef51e1aebdb956d29b65c8856e0d",
+      "inputs_sha256": "30682d3374bad21beac9514e5848acd75d0f21f5c590f06bfc575e440a52d99b"
     }
   },
   {
@@ -33326,7 +33935,7 @@
     ],
     "rebuilt_symbol": "?MainLoop@@YAXPAVUEngine@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/win_main_71gx.obj src/campaign/launch/win_main.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/win_main_71.obj src/campaign/launch/win_main.cpp",
     "identification": "MainLoop: runs the engine until the program is told to end. The name is that of Versus.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -33481,9 +34090,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "82929f47a4e3d0f329ad2af58eefc687ca204ab9579c2e91be7375bd8a4bf853",
-      "inputs_sha256": "16b510f0d03e4e84e0282786e804257ea26cfb95ecf95f17d7a57f10d367b3a0"
+      "inputs_sha256": "7f6456ef5605bea9272e47d5a3938ba82550fb0959380e4be0bb51f84575da6b"
     }
   },
   {
@@ -33586,7 +34203,7 @@
     ],
     "rebuilt_symbol": "?FileExists@FFileManagerWindows@@UAEHPBGPAH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/file_manager_windows_71gx.obj src/campaign/core/file_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/file_manager_windows_71g.obj src/campaign/core/file_manager_windows.cpp",
     "identification": "FFileManagerWindows::FileExists (0xc320): whether there is a file or a folder of that name, and which of them.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -33637,9 +34254,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "77ce7a51dafc2a54405f86946751b34cf9c0f5b23215f9efc36fdb76ac240331",
-      "inputs_sha256": "93e41efb2ac85ece25e6e42a806c4ce094896103e52f974c430d891765a80a76"
+      "inputs_sha256": "5f98bc4f470171b3b9c69b4bdff48a60455e8ef91257501f54d0c2a3df8fc4cc"
     }
   },
   {
@@ -35527,7 +36153,7 @@
     ],
     "rebuilt_symbol": "??0FStreamManagerWindows@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/stream_manager_windows_71gx.obj src/campaign/core/stream_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/stream_manager_windows_71.obj src/campaign/core/stream_manager_windows.cpp",
     "identification": "FStreamManagerWindows::FStreamManagerWindows (0xd6c0): no file is open yet.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -35538,9 +36164,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "1929443373479a68febe0a31167f3be63c4040f7e5cfedab76814e84dff905a3",
-      "inputs_sha256": "44aad54395d562efc191abdee4d7cc4a1959a280694fc6eeb78c9a9798b4a5b4"
+      "inputs_sha256": "b387bac29f57ba3a2f6e61317fefc50a2e5a5efd12636c3adab5abc843415926"
     }
   },
   {
@@ -35625,14 +36259,22 @@
     ],
     "rebuilt_symbol": "?IsDone@FStreamManagerWindows@@UAEHPAUOVERLAPPED@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/stream_manager_windows_71gx.obj src/campaign/core/stream_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/stream_manager_windows_71.obj src/campaign/core/stream_manager_windows.cpp",
     "identification": "FStreamManagerWindows::IsDone (0xd730): whether the piece of a request has been read.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "79873b8cb2c2922773ae40cd8642825bacbaffbc7304415297e6c8292e461d2e",
-      "inputs_sha256": "3b16e951b60bafcc90d77778fedf6959c94fbe4e75f7305223675ba759a005bd"
+      "inputs_sha256": "9f9e6be3bde300e13b15f494a8e8dc537e6b51c81e61a3c6416a1490c80d54f5"
     }
   },
   {
@@ -35658,7 +36300,7 @@
     ],
     "rebuilt_symbol": "?Release@FStreamManagerWindows@@UAEXPAUOVERLAPPED@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/stream_manager_windows_71gx.obj src/campaign/core/stream_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/stream_manager_windows_71.obj src/campaign/core/stream_manager_windows.cpp",
     "identification": "FStreamManagerWindows::Release (0xd780): forgets one request.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -35677,9 +36319,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "ddd935d0f36147bbe09d1390a50f4ef65c42782205deca87a6af8626fb870283",
-      "inputs_sha256": "fe6e8d15fa95870d1b2c57640f5b7e466575b1d17e88499e84a959993106f247"
+      "inputs_sha256": "f2cc37bb4c65a3627876c9ec3715cf06f0c54c2b8cbb714e5acf2d7e2b15848f"
     }
   },
   {
@@ -35705,7 +36355,7 @@
     ],
     "rebuilt_symbol": "?CancelAll@FStreamManagerWindows@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/stream_manager_windows_71gx.obj src/campaign/core/stream_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/stream_manager_windows_71.obj src/campaign/core/stream_manager_windows.cpp",
     "identification": "FStreamManagerWindows::CancelAll (0xd840): gives up everything that is not read yet.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -35728,9 +36378,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "8d9baa8277a8347db1c4f679c87262b9dcd50e46ca9799c646bfebe2b36aa263",
-      "inputs_sha256": "d941a0f15146942378d9f365d31c3e777e0ed5304f67aa2284e4893ab93b98bf"
+      "inputs_sha256": "aee48b3d6fd0fecd1d895a3717e6eba12efabcbc20eae17d11c6e45c54afa377"
     }
   },
   {
@@ -35914,7 +36572,7 @@
     ],
     "rebuilt_symbol": "?Read@FStreamManagerWindows@@UAEPAUOVERLAPPED@@PAXHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/stream_manager_windows_71gx.obj src/campaign/core/stream_manager_windows.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/stream_manager_windows_71.obj src/campaign/core/stream_manager_windows.cpp",
     "identification": "FStreamManagerWindows::Read (0xd950): starts to read a piece of the file and gives the request.",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -35937,9 +36595,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "a131b93ae589d1c708c2b857a77d689cc0ab69999c304ab8513f7d5d702d9550",
-      "inputs_sha256": "60f51ab72fd5e065de884d337772eeb5a10bad65306e9e2d1936abe4adb507a5"
+      "inputs_sha256": "6f1060a1ee225f90369f8eb84ae6937429427b67d4301aa83804763623b766c2"
     }
   },
   {
@@ -36367,6 +37033,78 @@
     "match": {
       "bytes_sha256": "a90607f4b4b0deebfd36c3e9dd44f69183c5dceaee8402f88073efe29be06e80",
       "inputs_sha256": "12571acdd6cc403fc5c9cc2dabb7d05128346eb999dc8812045692338d06790c"
+    }
+  },
+  {
+    "id": "w-window-call-default-proc-dbe0",
+    "offset": 56288,
+    "size": 112,
+    "inputs": [
+      "src/campaign/window/window_lifetime.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h",
+      "src/campaign/core/config_cache.h"
+    ],
+    "rebuilt_symbol": "?CallDefaultProc@WWindow@@UAEJIIJ@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/window_lifetime_71.obj src/campaign/window/window_lifetime.cpp",
+    "identification": "WWindow::CallDefaultProc: hands a message to the procedure of the system, a child of an MDI frame to its own one.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "?GUnicodeOS@@3HA": {
+        "va": 287516664,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DefMDIChildProcW@16": {
+        "va": 285963696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DefMDIChildProcA@16": {
+        "va": 285963700,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DefWindowProcW@16": {
+        "va": 285963728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__DefWindowProcA@16": {
+        "va": 285963732,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fd5f6a3289a2b978df410b25ff0d877e6631b44a7c93926eebc0703e9cc04b46",
+      "inputs_sha256": "1cb2943312009645246826447cc5dab24fb6bd359b8826659fcb1373559d1087"
     }
   },
   {
@@ -37959,6 +38697,74 @@
     }
   },
   {
+    "id": "w-window-destructor-eb80",
+    "offset": 60288,
+    "size": 115,
+    "inputs": [
+      "src/campaign/window/window_lifetime.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h",
+      "src/campaign/core/config_cache.h"
+    ],
+    "rebuilt_symbol": "??1WWindow@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/window_lifetime_71x.obj src/campaign/window/window_lifetime.cpp",
+    "identification": "WWindow::~WWindow: destroys the window unless that has been done, and takes it from the list of closed windows.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "__ehhandler$??1WWindow@@UAE@XZ": {
+        "va": 285826475,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7WWindow@@6B@": {
+        "va": 285967048,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GClosedWindows@@3V?$TArray@PAVWWindow@@@@A": {
+        "va": 288452728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z": {
+        "va": 277925584,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@PAVWWindow@@@@QAE@XZ": {
+        "va": 277925104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "662b18e6a773628cd673385fc3bad524b94d37237950920834a9faa6f2662e95",
+      "inputs_sha256": "5597dcb4f3025e1e35bd0c588f5c6f220ec38f0987fbb2c7cf6eff56240c9de0"
+    }
+  },
+  {
     "id": "w-window-do-destroy-ec00",
     "offset": 60416,
     "size": 54,
@@ -38000,8 +38806,8 @@
     ],
     "rebuilt_symbol": "?DoDestroy@WWindow@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/property_window_71gx.obj src/campaign/window/property_window.cpp",
-    "identification": "WWindow::DoDestroy: tells the hook, closes the window and takes it off the list of windows; slot 5 of every window table, name that of the same function in Versus",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/property_window_71.obj src/campaign/window/property_window.cpp",
+    "identification": "WWindow::DoDestroy (0xec00)",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
     },
@@ -38019,9 +38825,113 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "55c6e25c6b6ddbff75109de5f32cccbd30389897feeba2c1671a5ce4a92fb41b",
-      "inputs_sha256": "ff831c58765f1e73613e4ada4385a207d9f6d6d5d8c2dc8d347b24081c3a9636"
+      "inputs_sha256": "01c792d84a3889b5a27210c885377208f301c150e1911c333e9e26dcae83d96f"
+    }
+  },
+  {
+    "id": "w-window-on-destroy-ec40",
+    "offset": 60480,
+    "size": 229,
+    "inputs": [
+      "src/campaign/window/window_lifetime.cpp",
+      "src/campaign/window/window.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/core/notify_hook.h",
+      "src/campaign/window/window_api.h",
+      "src/campaign/core/platform_windows.h",
+      "src/campaign/core/windows_api.h",
+      "src/campaign/lib/win32/kernel32.h",
+      "src/campaign/lib/win32/user32.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/lib/win32/gdi32.h",
+      "src/campaign/window/geometry.h",
+      "src/campaign/window/delegate.h",
+      "src/campaign/window/window_resources.h",
+      "src/campaign/core/config_cache.h"
+    ],
+    "rebuilt_symbol": "?OnDestroy@WWindow@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /GX /c /Folocal/window_lifetime_71x.obj src/campaign/window/window_lifetime.cpp",
+    "identification": "WWindow::OnDestroy: saves the place of a window that has a name and takes it from the list of windows.",
+    "system_headers": {
+      "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
+    },
+    "link_bindings": {
+      "__except_list": {
+        "va": 0,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ehhandler$?OnDestroy@WWindow@@UAEXXZ": {
+        "va": 285826504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetWindowRect@WWindow@@QAE?AUFRect@@H@Z": {
+        "va": 277933360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__imp__IsZoomed@4": {
+        "va": 285963676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1DA@MAPKPDMF@?$AA?$CI?$AAX?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAX?$AAL?$AA?$DN?$AA?$CF?$AAi?$AA?0?$AAY?$AAL?$AA?$DN@": {
+        "va": 285967324,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 281864480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 287507804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFName@@QBEPBGXZ": {
+        "va": 277904992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CA@BEFFMBDA@?$AAW?$AAi?$AAn?$AAd?$AAo?$AAw?$AAP?$AAo?$AAs?$AAi?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@": {
+        "va": 285967292,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277920368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWindows@@3V?$TArray@PAVWWindow@@@@A": {
+        "va": 288452752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveItem@?$TArray@PAVWWindow@@@@QAEHABQAVWWindow@@@Z": {
+        "va": 277925584,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "match": {
+      "bytes_sha256": "4ae1d2056211fe409aa0b6e633560e27876d2e738191857d39c8f5d35487e588",
+      "inputs_sha256": "98662fd02b6cb397eb6b33cc2f231272478dd436019fc1507b126c78aec1d24e"
     }
   },
   {
@@ -38950,7 +39860,7 @@
     ],
     "rebuilt_symbol": "??0WButton@@QAE@PAVWWindow@@HVFDelegate@@P6GJPAUHWND__@@IIJ@Z@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /GX /c /Folocal/control_classes_71gx.obj src/campaign/window/control_classes.cpp",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/control_classes_71.obj src/campaign/window/control_classes.cpp",
     "identification": "WButton::WButton",
     "system_headers": {
       "string.h": "bfbc7e7f3e14e539a060a2034ad6dbe37a32ea324c12f9def57ca925687609e8"
@@ -38973,9 +39883,17 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
     "match": {
       "bytes_sha256": "01116b4e2ed776b6ebce2e95f11944fe19f0f1c6899044466737696aa72635ae",
-      "inputs_sha256": "13fc34c70872c0cec139abe8b0b3ec241d1c12c6cc4497aedd473f8ec55890a3"
+      "inputs_sha256": "884e9a3d3b0935c5c37d5e2bcdc18b53ef4045aa09005cf575dd2eb5ed312f81"
     }
   },
   {

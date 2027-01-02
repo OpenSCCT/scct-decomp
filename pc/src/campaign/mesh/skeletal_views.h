@@ -20,12 +20,14 @@ inline FCoords::FCoords(const FVector &InOrigin)
 class UMaterial;
 class hkRigidBody;
 class FRenderInterface;
+class FLevelSceneNode;
 struct FMorpher;
 struct FSkeletonPose;
 struct FHumanIKCharacter;
 struct FHumanIKScene;
 class UTexture;
 class UMeshAnimation;
+class UAnimNotify;
 class UMeshInstance;
 class USkeletalMeshInstance;
 
@@ -97,6 +99,9 @@ struct FMeshBone {
     INT     ParentIndex;                    // 0x34
     BYTE    unk_38[8];
 };
+
+// 0x10 bytes that an animation keeps for its steps (0xeb070). The name is invented.
+struct FPlacedNumber { INT unk_0[4]; };
 
 // A bone as a set of animations names it: 0xc bytes. The name is invented.
 struct FAnimBone {
@@ -260,7 +265,7 @@ public:
     BYTE              unk_2c8[0x28];
     INT               LegBone5;             // 0x2f0
     INT               LegBone6;             // 0x2f4
-    TArray<FNumberedPoint> unk_2f8;
+    TArray<FNumberedPoint> Spots;           // 0x2f8, points beside bones; the name is invented
     TArray<FNamedSpot> unk_304;
     TArray<FFourNumbers> unk_310;
     TArray<FNumberedVectors> RagdollBoxes;  // 0x31c
@@ -297,6 +302,7 @@ public:
     UBOOL LoadMorpher(UMeshAnimation *Source);                                              // 0xd57c0, the name is invented
     UBOOL GetTagCoords(FName Tag, USkeletalMeshInstance *Instance, FCoords &BoneCoords, FCoords &Coords); // 0xdbf40
     void GetChildBones(INT BoneIndex, TArray<INT> &Children);                               // 0xe1bd0
+    void UpdateSpots(USkeletalMesh *SkeletalMesh, USkeletalMeshInstance *Instance);         // 0xe1c60, the name is invented
     void EmptyHitShapes();                                                                  // 0xe7dd0
     void EmptyRagdoll();                                                                    // 0xe7e60
     UBOOL SetTag(FName Alias, FName BoneName, const FCoords &Coords);                              // 0xe4fa0
@@ -311,15 +317,29 @@ public:
     DECLARE_LAZY_CLASS_IN(USkeletalMesh, L"Engine")
 };
 
+// Something that happens at a certain time of an animation: 0x10 bytes. The names are invented.
+struct FMeshAnimNotify {
+    FLOAT        Time;                      // 0x0, as a part of the animation
+    FName        Function;                  // 0x4, a script function of the actor
+    FName        unk_8;
+    UAnimNotify *Object;                    // 0xc
+
+    FMeshAnimNotify() : Time(0.f), Function((EName)0), unk_8((EName)0), Object(0) {}
+};
+
 // One animation of a set: 0x48 bytes. The name is invented.
 struct FAnimSequence {
-    FName Name;         // 0x0
-    BYTE unk_4[0x10];
-    INT  NumFrames;     // 0x14, read by AActor::execGetAnimNumFrame
-    BYTE unk_18[0x10];
-    DWORD Flags;        // 0x28, bit 0: moves the root; the name is invented
-    BYTE BlendMode;     // 0x2c, copied to FAnimChannel; the name is invented
-    BYTE unk_2d[0x1b];
+    FName           Name;                   // 0x0
+    TArray<FName>   Groups;                 // 0x4; the name is invented
+    INT             StartFrame;             // 0x10; the name is a guess
+    INT             NumFrames;              // 0x14, read by AActor::execGetAnimNumFrame
+    FLOAT           Rate;                   // 0x18, frames per second; the name is invented
+    TArray<FMeshAnimNotify> Notifies;       // 0x1c; the name is invented
+    DWORD           Flags;                  // 0x28, bit 0: moves the root; the name is invented
+    BYTE            BlendMode;              // 0x2c, copied to FAnimChannel; the name is invented
+    BYTE            unk_2d;
+    TArray<FPlacedNumber> unk_30;
+    TArray<FPlacedNumber> unk_3c;
 
     ~FAnimSequence();                                                                       // 0xe4e20
     void PostLoad(UObject *Outer);                                                          // 0x16bbf0, the name is invented
@@ -346,13 +366,22 @@ struct FMotionChunk {
 };
 
 // Engine.MeshAnimation: 27 virtual functions. Its members are still open.
+// Numbers that belong to a set of animations: 0x3c bytes. The name is invented.
+struct FAnimSettings {
+    INT   unk_0[10];
+    FLOAT unk_28;                           // 1 at first
+    INT   unk_2c[4];
+
+    FAnimSettings();                                                                        // 0x103260
+};
+
 class UMeshAnimation : public UObject {
 public:
     INT                   unk_28;
     TArray<FAnimBone>     Bones;            // 0x2c; the name is invented
     TArray<FMotionChunk>  Movements;        // 0x38, one for each of Sequences; the name is invented
     TArray<FAnimSequence> Sequences;        // 0x44; the name is invented
-    void                 *unk_50;           // 0x3c bytes, made by slot 25
+    FAnimSettings        *Settings;         // 0x50, made by MakeSettings; the name is invented
     INT                   NumMorphs;        // 0x54; the names of the two are invented
     FMorphSource         *Morphs;           // 0x58
 
@@ -362,7 +391,7 @@ public:
     virtual ~UMeshAnimation() { ConditionalDestroy(); }
     static void InternalConstructor(void *Place);                                           // 0x100320
     virtual FAnimSequence *GetAnimSequence(FName Name);                                     // 24, 0xfe780
-    virtual void VirtualSlot25();                                                           // 25, 0x103210
+    virtual void MakeSettings();                                                            // 25, 0x103210; the name is invented
     virtual FMotionChunk *GetMovement(FName Name);                                          // 26, 0xfe7c0
 
     DECLARE_LAZY_CLASS_IN(UMeshAnimation, L"Engine")
@@ -379,7 +408,7 @@ public:
     virtual void SetMesh(UMesh *NewMesh);                                                   // 35
     virtual void Release(DWORD Flags);                                                      // 36; the name is invented
     virtual DWORD GetInstanceFlags();                                                       // 37; the name is invented
-    virtual void VirtualSlot38();
+    virtual void Render(FLevelSceneNode *SceneNode, void *Lights, FRenderInterface *RI);   // 38; the name is invented
     virtual void VirtualSlot39();
     virtual void VirtualSlot40();
     // 41: AActor::PlayAnim hands its own parameters on.
@@ -409,8 +438,9 @@ public:
     virtual UBOOL IsAnimBackward(INT Channel);                                              // 62
     virtual void VirtualSlot63();
     virtual void VirtualSlot64();
-    virtual void VirtualSlot65();
-    virtual void VirtualSlot66();
+    // What a pawn keeps of the animations while it has no instance. The names of the two are invented.
+    virtual void SaveAnimState();                                                           // 65
+    virtual void RestoreAnimState();                                                        // 66
     virtual FName GetActiveAnimSequence(INT Channel);                                       // 67
     virtual FLOAT GetActiveAnimRate(INT Channel);                                           // 68
     virtual FLOAT GetActiveAnimFrame(INT Channel);                                          // 69
@@ -421,7 +451,8 @@ public:
     virtual INT SwitchAnim(FName Sequence, FLOAT NewFrame, INT Channel, UBOOL bLoop);       // 72
     virtual UMaterial *GetMaterial(INT Index, AActor *Owner);                               // 73
     // Brings the bones of the current frame up to date. The name and the parameters are invented.
-    virtual void GetFrame(AActor *Owner, INT unk1, INT unk2, INT unk3, INT &NumBones, INT Option);  // 74
+    virtual void GetFrame(AActor *Owner, FLevelSceneNode *SceneNode, void *Vertices, INT Stride, INT &NumBones,
+                          INT Option);                                                      // 74
     virtual FMatrix MeshToWorld(UBOOL bIgnorePivot);                                        // 75
     virtual void VirtualSlot76();
     virtual void SetScale(FVector NewScale);                                                // 77
@@ -443,7 +474,7 @@ public:
     UBOOL   bNoPivot;                       // 0x74, the actor's location is the place of the mesh; the name is invented
 
     virtual ~ULodMeshInstance() { ConditionalDestroy(); }
-    virtual void VirtualSlot79();
+    virtual void GetMeshVerts(AActor *InOwner, FVector *Out, INT Stride, INT &Count);       // 79
 
     TArray<UMaterial *> &GetMaterials() { return ((ULodMesh *)GetMesh())->Materials; }
 
@@ -576,7 +607,6 @@ enum {
 struct FIKBoneChain {
     BYTE    Flags;                  // 0x0
     BYTE    ChainID;                // 0x1; the name comes from the natives
-    BYTE    unk_2[2];
     FLOAT   ActivationTime;         // 0x4, how long the chain takes to come or to go; the name is invented
     FLOAT   FullExtensionDelta;     // 0x8
     TArray<FIKBone> Bones;          // 0xc; the name is invented
@@ -714,8 +744,8 @@ public:
     INT                   unk_1e8;
     BYTE                  unk_1ec[8];
     TArray<INT>           unk_1f4;
-    BYTE                  unk_200[8];
-    TArray<INT>           unk_208;
+    SQWORD                SpotTime;         // 0x200, when Spots were last computed; the names of the two are invented
+    TArray<FVector>       Spots;            // 0x208, where the mesh's Spots are in the world
     TArray<FPoseFrame>    unk_214;
     TArray<FPoseNumber>   unk_220;
     TArray<FPoseNumber>   unk_22c;
@@ -781,6 +811,10 @@ public:
     virtual FMatrix MeshToWorld(UBOOL bIgnorePivot);                                        // 75, 0xd4ef0
     virtual void SetScale(FVector NewScale);                                                // 77, 0xd0910
     virtual void MeshBuildBounds();                                                         // 78, 0xd1e20
+    virtual void Render(FLevelSceneNode *SceneNode, void *Lights, FRenderInterface *RI);    // 38, 0xf5200
+    virtual void SaveAnimState();                                                           // 65, 0xf26f0
+    virtual void RestoreAnimState();                                                        // 66, 0xf27b0
+    virtual void GetMeshVerts(AActor *InOwner, FVector *Out, INT Stride, INT &Count);       // 79, 0xfe2e0
 
     // The names of the functions come from the natives that call them.
     INT MatchRefBone(FName BoneName);                                                       // 0xd0850

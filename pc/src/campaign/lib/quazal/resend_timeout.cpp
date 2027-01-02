@@ -18,6 +18,12 @@ bool ResendTimeout::operator<(const ResendTimeout &other) const
     return (__int64)m_next < next;
 }
 
+// ResendTimeout::SetExpiry -- gives up at this time. The name is invented.
+void ResendTimeout::SetExpiry(Time expiry)
+{
+    m_expiry = expiry;
+}
+
 // ResendTimeout::GetInterval -- the name is invented.
 unsigned int ResendTimeout::GetInterval() const
 {

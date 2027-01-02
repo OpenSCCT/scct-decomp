@@ -52,9 +52,27 @@ public:
 // One mood of an animation: 0x10 bytes. The names are invented.
 struct FMoodNotify {
     BYTE Emotion;
-    INT unk_4;
+    FLOAT Weight;                       // how often it is chosen; the name is invented
     FLOAT Duration;
     INT unk_c;
 };
+
+// VIEW: to be joined with math/app_math.h
+DOUBLE appCos(DOUBLE Value);                                            // 0x3cab60
+
+// FVector::Normalize: makes the vector one unit long. Returns 0 for a vector that is too short. It is inline here because
+// retail's compiler knew its body: retail keeps the copy at 0x2d230.
+inline UBOOL FVector::Normalize()
+{
+    FLOAT SquareSum = X * X + Y * Y + Z * Z;
+    if (SquareSum >= 1e-8) {
+        FLOAT Scale = 1.0 / appSqrt(SquareSum);
+        X *= Scale;
+        Y *= Scale;
+        Z *= Scale;
+        return 1;
+    }
+    return 0;
+}
 
 #endif // CAMPAIGN_GAME_PAWN_PAWN_HELPER_VIEWS_H

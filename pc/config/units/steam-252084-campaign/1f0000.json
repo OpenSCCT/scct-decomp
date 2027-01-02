@@ -90,6 +90,74 @@
     }
   },
   {
+    "id": "f-zone-visibility-constructor-1f0350",
+    "offset": 2032464,
+    "size": 24,
+    "inputs": [
+      "src/campaign/render/zone_visibility.cpp",
+      "src/campaign/render/zone_visibility.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h"
+    ],
+    "rebuilt_symbol": "??0FZoneVisibility@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/zone_visibility_71.obj src/campaign/render/zone_visibility.cpp",
+    "identification": "FZoneVisibility::FZoneVisibility -- a zone that nothing is seen of yet",
+    "link_bindings": {
+      "??_7FZoneVisibility@@6B@": {
+        "va": 286114620,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9a05fb6159560a6042409e0eb5037880a6d601769db64282f12adc3132cdb1ae",
+      "inputs_sha256": "26c8e2a5c0f8eb27be6da7809fed0a1162f6c3a276bb621d0d4864f8bba8ac4f"
+    }
+  },
+  {
+    "id": "f-zone-visibility-filter-frustum-1f0370",
+    "offset": 2032496,
+    "size": 56,
+    "inputs": [
+      "src/campaign/render/zone_visibility.cpp",
+      "src/campaign/render/zone_visibility.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h"
+    ],
+    "rebuilt_symbol": "?FilterFrustum@FZoneVisibility@@UAEHABVFViewFrustum@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/zone_visibility_71.obj src/campaign/render/zone_visibility.cpp",
+    "identification": "FZoneVisibility::FilterFrustum -- whether a frustum reaches into one of the portals",
+    "link_bindings": {
+      "?IsFrustumOutside@@YAHABVFViewFrustum@@PBVFConvexVolume@@@Z": {
+        "va": 279598304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "98bd6a9a200b59d6891a4291be697d5bdc3abab18d6fbd5743c2a4b8693f628c",
+      "inputs_sha256": "6121c38f2c33354d67cfa17553e06974b5491b495176cb11f2767abf9341acf6"
+    }
+  },
+  {
     "id": "copy-unk-type-110c1d60-6ed4c0-unk-type-110c1d60-6ed4c0-1f03b0",
     "offset": 2032560,
     "size": 7,
@@ -117,6 +185,78 @@
     "match": {
       "bytes_sha256": "aec32dc3587ab981626182d432c9e2867fdab2c70b991d7eaf6ac0dd4e8de540",
       "inputs_sha256": "26318bd9c30fedc541b954b6cca44f115360de815679550370af007f29bd261e"
+    }
+  },
+  {
+    "id": "f-zone-visibility-filter-box-1f03c0",
+    "offset": 2032576,
+    "size": 299,
+    "inputs": [
+      "src/campaign/render/zone_visibility.cpp",
+      "src/campaign/render/zone_visibility.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h"
+    ],
+    "rebuilt_symbol": "?FilterBox@FZoneVisibility@@UAEHUFBox@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/zone_visibility_71.obj src/campaign/render/zone_visibility.cpp",
+    "identification": "FZoneVisibility::FilterBox -- whether a box is seen through a portal and no anti-portal hides it",
+    "link_bindings": {
+      "__real@3f000000": {
+        "va": 285985376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BoxCheck@FConvexVolume@@QBEEUFVector@@0@Z": {
+        "va": 279600480,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "515e9554b71d706cc72aec991067cee7d8ed31ee9b2b240fa6b7ed9126fcbf5d",
+      "inputs_sha256": "12052879e683e5bb9954683d5ac68d7e9554bc88bf8579f788e6e6e34f961586"
+    }
+  },
+  {
+    "id": "f-zone-visibility-filter-sphere-1f04f0",
+    "offset": 2032880,
+    "size": 151,
+    "inputs": [
+      "src/campaign/render/zone_visibility.cpp",
+      "src/campaign/render/zone_visibility.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h"
+    ],
+    "rebuilt_symbol": "?FilterSphere@FZoneVisibility@@UAEHUFSphere@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/zone_visibility_71.obj src/campaign/render/zone_visibility.cpp",
+    "identification": "FZoneVisibility::FilterSphere -- whether a sphere is seen through a portal and no anti-portal hides it",
+    "link_bindings": {
+      "?SphereCheck@FConvexVolume@@QBEEUFSphere@@@Z": {
+        "va": 279597968,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "70ec9fb8a16d07f4a199d4e4b2297c867267fcff1362ea85fc2ebd14106fdefb",
+      "inputs_sha256": "a83db9e5b101bf572fb08a01ccb01649038ef28d7f78389f5944858971909469"
     }
   },
   {
@@ -156,6 +296,81 @@
     }
   },
   {
+    "id": "draw-actor-1f0980",
+    "offset": 2034048,
+    "size": 114,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawActor -- draws one actor with its own lists of lights. The name is that of Versus.",
+    "link_bindings": {
+      "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAU?$TList@PAUFDynamicLight@@@@ABUFLightLists@@1PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@H@Z": {
+        "va": 279706784,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1ab1d0edbccb039140444f075f918ee74ff0e75a9ffd051c5beb135c13a3b335",
+      "inputs_sha256": "093544be31d1b65c259290c72693bfcb9a60398d0f66be4012cdd808dcc435a7"
+    }
+  },
+  {
     "id": "campaign-leaf-1f1140",
     "offset": 2036032,
     "size": 111,
@@ -191,6 +406,342 @@
     }
   },
   {
+    "id": "draw-main-lists-1f11b0",
+    "offset": 2036144,
+    "size": 340,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawMainLists@@YAXPAUFLevelRenderState@@PAVFRenderInterface@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawMainLists -- draws the actors of the main list and the surfaces that wait between its two halves",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Identity@FMatrix@@2U1@A": {
+        "va": 287087392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawSurface@@YAXPAVFLevelSceneNode@@HHHPAU?$TList@PAUFDynamicLight@@@@PBUFLightLists@@1PAVFRenderInterface@@HH@Z": {
+        "va": 280067392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAU?$TList@PAUFDynamicLight@@@@ABUFLightLists@@1PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@H@Z": {
+        "va": 279706784,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5e2e893163e3501c29f4758c8f991330cb95657f9528ff228e6b4d935ba97805",
+      "inputs_sha256": "0f6165fade02fa216a276898846de98065e753fbe38309660dbfcf6649556c73"
+    }
+  },
+  {
+    "id": "draw-glass-actors-1f16e0",
+    "offset": 2037472,
+    "size": 150,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawGlassActors@@YAXPAUFLevelRenderState@@PAVFRenderInterface@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawGlassActors -- draws the actors of one of the lists in a pass of its own",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e352dea780da33289fd509ba82e958684557ac7f1b7ead47c62efa601e054f0e",
+      "inputs_sha256": "200c6efdb33fcf1d8346c6b2154204dc85cccf60931f2227f5c7c04b8edb6ad3"
+    }
+  },
+  {
+    "id": "draw-late-actors-1f1780",
+    "offset": 2037632,
+    "size": 128,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawLateActors@@YAXPAUFLevelRenderState@@PAVFRenderInterface@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawLateActors -- draws the actors of the list for the ordinary pass",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "62d08917b3c5596547a65df436b9a0c55513b55d8b95bc42a2f3c89df244cc3c",
+      "inputs_sha256": "629bfef1193aecccd11d37f40a1db863e1860de3baec17562b766741fc498031"
+    }
+  },
+  {
+    "id": "draw-unk988-1f1800",
+    "offset": 2037760,
+    "size": 673,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawUnk988@@YAXPAUFLevelRenderState@@PAVFRenderInterface@@H_N@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawUnk988 -- draws the actors that came last, those with a transparent pass behind the others. Rain can be put aside for DrawRainVolumes.",
+    "link_bindings": {
+      "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAU?$TList@PAUFDynamicLight@@@@ABUFLightLists@@1PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@H@Z": {
+        "va": 279706784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@AERainVolume@@2PAVUClass@@A": {
+        "va": 287286540,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@OIKEGNDA@?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?$AA@": {
+        "va": 285964612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassAERainVolume@AERainVolume@@SAPAVUClass@@PBG@Z": {
+        "va": 279400624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassAERainVolume@AERainVolume@@SAXXZ": {
+        "va": 279388592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMem@@3VFMemStack@@A": {
+        "va": 287353244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 282074592,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ea035c7ef52b8efa70ac80e5d00c291d2c3b36409047273efb8a8cf4e3271872",
+      "inputs_sha256": "817bdf6adb7bad043673d771001428d864d8e13dcd098de60d6a6006791a6f8c"
+    }
+  },
+  {
     "id": "campaign-leaf-1f1ce0",
     "offset": 2039008,
     "size": 89,
@@ -212,6 +763,231 @@
     "match": {
       "bytes_sha256": "03d9f7acf673ea33d66df3441446c8f32236188a3d66911e72b0cea95d135dbf",
       "inputs_sha256": "33b1100448dd25595cefca85add2205728b6a9c043500fe39869a5ea9270962d"
+    }
+  },
+  {
+    "id": "draw-unk8f0-1f1d40",
+    "offset": 2039104,
+    "size": 248,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawUnk8f0@@YAXPAUFLevelRenderState@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawUnk8f0 -- draws a list of actors without fog and marks the stencil",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1013c60ea89d8af4a2714d722215add552a4332bdb4a5a47d6373593a8e686b2",
+      "inputs_sha256": "317f513972637d485d002bb8d13bfb484d19d50e47a4fe66f9747713feea95c4"
+    }
+  },
+  {
+    "id": "draw-unk8f4-1f1e40",
+    "offset": 2039360,
+    "size": 223,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawUnk8f4@@YAXPAUFLevelRenderState@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawUnk8f4 -- draws the other list of actors without fog and marks the stencil",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "35ed62447df419ab818822fdbb8f9e69536ee9ca96a2e071e2d37200c2c7df5b",
+      "inputs_sha256": "0a74e39b224f81426da6ee200037a1de0208a49d82bffb73e56eefdddd38643e"
+    }
+  },
+  {
+    "id": "draw-rain-volumes-1f2670",
+    "offset": 2041456,
+    "size": 162,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawRainVolumes@@YAXPAUFLevelRenderState@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawRainVolumes -- draws the volumes of rain that were put aside",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2c563902487f3ff8bbf220fd6fc908f2eea879aa5eac8f2395d558a74ec63b4c",
+      "inputs_sha256": "4a2585bbfd15a9c3c00b7ca54f65a7120912ba4fc625ab308f102fc05201c7c5"
     }
   },
   {
@@ -374,6 +1150,537 @@
     "match": {
       "bytes_sha256": "76f85e35f2884321cb6f69bea505eec51dad5d1d40a39d1e7f2ecbeaf59059f7",
       "inputs_sha256": "b2bc40e2213f71327a68d2dbeb6f3cf77cd938301c4bff13b92c748fd47e5e37"
+    }
+  },
+  {
+    "id": "draw-glowing-lists-1f5110",
+    "offset": 2052368,
+    "size": 255,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawGlowingLists@@YAXPAUFLevelRenderState@@PAVFRenderInterface@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawGlowingLists -- draws a list of actors and one of surfaces with the glow that the level asks for",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Identity@FMatrix@@2U1@A": {
+        "va": 287087392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawSurface@@YAXPAVFLevelSceneNode@@HHHPAU?$TList@PAUFDynamicLight@@@@PBUFLightLists@@1PAVFRenderInterface@@HH@Z": {
+        "va": 280067392,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d2ad8bb94c84f2bf8ce9a3efb3a8efd9a3c1d55746ce58496eeceb72634ff9c1",
+      "inputs_sha256": "c66fd8da1b0b1d84152cc9fd49108d28854d581a34ef8390c8cc3789c1ad8292"
+    }
+  },
+  {
+    "id": "draw-unlit-lists-1f5210",
+    "offset": 2052624,
+    "size": 358,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawUnlitLists@@YAXPAUFLevelRenderState@@PAVFRenderInterface@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawUnlitLists -- draws the surfaces and the actors of the main list with their own lights alone",
+    "link_bindings": {
+      "?Identity@FMatrix@@2U1@A": {
+        "va": 287087392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawSurface@@YAXPAVFLevelSceneNode@@HHHPAU?$TList@PAUFDynamicLight@@@@PBUFLightLists@@1PAVFRenderInterface@@HH@Z": {
+        "va": 280067392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAU?$TList@PAUFDynamicLight@@@@ABUFLightLists@@1PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@H@Z": {
+        "va": 279706784,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "588a58d053b35bf1275016fafebbe6a46140ed6f8abe98ce7eabc7609c035a8d",
+      "inputs_sha256": "1f752b2626cc66be2d22d64e3acd6b6a199fc0cdcddd028160e965b39f33f409"
+    }
+  },
+  {
+    "id": "is-spot-light-on-surface-1f5380",
+    "offset": 2052992,
+    "size": 289,
+    "inputs": [
+      "src/campaign/render/spot_light_on_surface.cpp",
+      "src/campaign/render/surface_lights.h",
+      "src/campaign/actor/light_views.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/render/level_render_state.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?IsSpotLightOnSurface@@YA_NPAUFLevelRenderState@@PAVFLevelSceneNode@@PAUFSurfaceKey@@PAVALight@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/spot_light_on_surface_71.obj src/campaign/render/spot_light_on_surface.cpp",
+    "identification": "IsSpotLightOnSurface: Whether the spot light of an actor is in the list of a surface and may light it: the light is forced, or its zones, its set and the surface's own list allow it. The name is invented.",
+    "link_bindings": {
+      "?IsExcluded@ALightView@@QAE_NHPAPAVALight@@@Z": {
+        "va": 279453424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLightSets@FSurfaceLightSets@@QBEKXZ": {
+        "va": 280055744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLightSetMasks@@3PAKA": {
+        "va": 286990416,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "99996e00a9747d5d9d7865703a9484f89efd490a99b621d7fcfe34c78491a02d",
+      "inputs_sha256": "0a6e9b1679025c1091451d333d54542f3ac7d0dc90417b0e4cc4fd128b88fac9"
+    }
+  },
+  {
+    "id": "draw-unk980-1f54b0",
+    "offset": 2053296,
+    "size": 163,
+    "inputs": [
+      "src/campaign/render/scene_actor_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawUnk980@@YAXPAUFLevelRenderState@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_actor_lists_71.obj src/campaign/render/scene_actor_lists.cpp",
+    "identification": "DrawUnk980 -- draws a list of actors with the glow that the level asks for and marks the stencil",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "86db020ac79d246c5b107806e643310bb14d24717f1e3c0cb107db704a7beccc",
+      "inputs_sha256": "d7bcc8239969217f93302db85e7c99db66712a511e59f442c70f603fd1bc96fd"
+    }
+  },
+  {
+    "id": "draw-lit-lists-1f5560",
+    "offset": 2053472,
+    "size": 1342,
+    "inputs": [
+      "src/campaign/render/scene_lit_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawLitLists@@YAXPAUFLevelRenderState@@PAUFLightPass@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_lit_lists_71.obj src/campaign/render/scene_lit_lists.cpp",
+    "identification": "DrawLitLists -- draws the actors of the main list and the surfaces that wait for one pass of the materials, all of them or those that one light reaches",
+    "link_bindings": {
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Identity@FMatrix@@2U1@A": {
+        "va": 287087392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsSurfaceLitBy@@YA_NPAUFLevelRenderState@@PAVFLevelSceneNode@@PAUFQueuedSurface@@PAVALight@@@Z": {
+        "va": 279925632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CastToReflection@@YAPAVUSCX_reflection_material@@PAVUMaterial@@@Z": {
+        "va": 279915152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?QueueReflection@@YAXPAVFLevelSceneNode@@PAVFRenderInterface@@PAVUSCX_reflection_material@@PAUFQueuedSurface@@@Z": {
+        "va": 279911088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?HasReflection@@YA_NPAVFLevelSceneNode@@PAVFRenderInterface@@PAVUSCX_reflection_material@@PAUFQueuedSurface@@@Z": {
+        "va": 279911648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawSurface@@YAXPAVFLevelSceneNode@@HHHPAU?$TList@PAUFDynamicLight@@@@PBUFLightLists@@1PAVFRenderInterface@@HH@Z": {
+        "va": 280067392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMem@@3VFMemStack@@A": {
+        "va": 287353244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 282074592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAU?$TList@PAUFDynamicLight@@@@ABUFLightLists@@1PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@H@Z": {
+        "va": 279706784,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "fd12acd5bd8a83d297f262e337c8e50faa307a16e4f3270764c1af912d2a7bd9",
+      "inputs_sha256": "6db3778dba051c57fe5a30f295688efc85fd41110559ef63a690f28c642d8c62"
+    }
+  },
+  {
+    "id": "draw-translucent-lists-1f5aa0",
+    "offset": 2054816,
+    "size": 814,
+    "inputs": [
+      "src/campaign/render/scene_lit_lists.cpp",
+      "src/campaign/render/scene_actor_drawing.h",
+      "src/campaign/render/scene_drawing.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/lights.h",
+      "src/campaign/core/mem_stack.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/render/view_frustum.h",
+      "src/campaign/render/zone_visibility.h"
+    ],
+    "rebuilt_symbol": "?DrawTranslucentLists@@YAXPAUFLevelRenderState@@H_N@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/scene_lit_lists_71.obj src/campaign/render/scene_lit_lists.cpp",
+    "identification": "DrawTranslucentLists -- draws what can be seen through, from back to front, then the actors that this has put aside",
+    "link_bindings": {
+      "?Identity@FMatrix@@2U1@A": {
+        "va": 287087392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawSurface@@YAXPAVFLevelSceneNode@@HHHPAU?$TList@PAUFDynamicLight@@@@PBUFLightLists@@1PAVFRenderInterface@@HH@Z": {
+        "va": 280067392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMem@@3VFMemStack@@A": {
+        "va": 287353244,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocateNewChunk@FMemStack@@QAEPAEH@Z": {
+        "va": 282074592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?DrawActor@@YAXPAUFLevelRenderState@@PAUFDynamicActor@@HH@Z": {
+        "va": 279906688,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ResetDynamicActor@@YAXPAUFDynamicActor@@@Z": {
+        "va": 279900816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Render@FDynamicActor@@QAEXPAVFLevelSceneNode@@PAU?$TList@PAUFDynamicLight@@@@ABUFLightLists@@1PAVFRenderInterface@@HPAPAU?$TList@PAUFDynamicActor@@@@H@Z": {
+        "va": 279706784,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7ba94d181fe28ef03e032d8cda5be077c5712ec4c8da68b98d315df8aca7b85f",
+      "inputs_sha256": "a6f9a0022b56318a2ddcbf276855dd42a94d05fbbf39b88ce51a7be232466a53"
     }
   },
   {

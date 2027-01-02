@@ -2,11 +2,8 @@
 //
 // Part of the code that turns triangles into strips. Nothing in the binary names it, so all names except those of the
 // compiler's library are invented.
+#include "../../unreal_types.h"
 #include <algorithm>
-
-typedef int            INT;
-typedef unsigned int   DWORD;
-typedef unsigned short _WORD;
 
 // Where a vertex is used first
 struct FVertexUse {

@@ -30,8 +30,12 @@ UBOOL AEConveyor::AttachActor(AActor *poActor)
     FCheckResult Hit(1.0f);
     UMaterial *Material = 0;
     if (poActor) {
-        FVector Place = bCeilingSystem ? FVector(0, 0, 1000.0f) : FVector(0, 0, -1000.0f);
+        FVector Place;
         FVector Normal;
+        if (!bCeilingSystem)
+            Place = FVector(0, 0, -1000.0f);
+        else
+            Place = FVector(0, 0, 1000.0f);
         AActor *Belt = poActor->TraceCheck(Place, Normal, Location + Place, Location,
             FVector(poActor->CollisionRadius, poActor->CollisionRadius, poActor->CollisionHeight), &Material,
             ETT_AsPlayer, 1);

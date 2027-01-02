@@ -1,40 +1,12 @@
 // config_pair_views.h -- the maps of the settings for the functions of their pairs
 //
-// In retail these functions call the copy constructor and the comparison of FString. A file that sees their bodies
-// expands them, so the classes stand here once more with declarations in the places of those bodies.
+// The maps stand here once more because retail expands the copy of a section in the functions of the pairs and calls
+// the copy of a file there. The classes of config_cache_ini.h give the opposite.
 #ifndef CAMPAIGN_CORE_CONFIG_PAIR_VIEWS_H
 #define CAMPAIGN_CORE_CONFIG_PAIR_VIEWS_H
 
-#include "../../unreal_types.h"
-
-inline void *operator new(unsigned int, void *Place) { return Place; }
-
-// VIEW: part of TArray, to be joined with containers.h
-template<class T> class TArray {
-public:
-    T *Data;                    // 0x00
-    INT ArrayNum;               // 0x04
-    INT ArrayMax;               // 0x08
-
-    TArray() : Data(0), ArrayNum(0), ArrayMax(0) {}
-    TArray(const TArray &Other);
-    ~TArray();
-    INT Num() const { return ArrayNum; }
-    T &operator()(INT i) { return Data[i]; }
-    void Remove(INT Index, INT Count = 1);
-};
-
-// VIEW: part of FString, to be joined with containers.h
-class FString {
-public:
-    FString(const FString &Other);                                      // 0xb9a0
-    ~FString();                                                         // 0xba70
-    UBOOL operator==(const FString &Other) const;                       // 0x22d10
-
-    TCHAR *Data;                // 0x00
-    INT ArrayNum;               // 0x04
-    INT ArrayMax;               // 0x08
-};
+#include "compiled_out_check.h"
+#include "containers.h"
 
 // VIEW: part of TMapBase, to be joined with map_template.h
 template<class K, class V> class TMapBase {
@@ -65,15 +37,21 @@ public:
             HashCount /= 2;
         Rehash();
     }
-    // Takes out all pairs of a key and tells how many there were
+    // Takes out all pairs of a key and tells how many there were. The assertions are inferred: with them the compiler
+    // leaves the comparison and the removal as calls, as retail has them.
     INT Remove(const K &InKey)
     {
         INT Count = 0;
-        for (INT i = Pairs.Num() - 1; i >= 0; i--)
+        for (INT i = Pairs.Num() - 1; i >= 0; i--) {
+            check(i >= 0);
+            check(i < Pairs.Num());
+            check(Pairs.Num() <= Pairs.ArrayMax);
+            check(Pairs.ArrayMax >= 0);
             if (Pairs(i).Key == InKey) {
                 Pairs.Remove(i);
                 Count++;
             }
+        }
         if (Count)
             Relax();
         return Count;

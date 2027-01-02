@@ -8,6 +8,7 @@
 class USkeletalMeshInstanceSteps : public USkeletalMeshInstance {
 public:
     void PushNode(INT Node, const FVector &Impulse);                    // 0xee440
+    void PushBone(INT Bone, const FVector &Impulse);                    // 0xee4a0
     void SetRootLocked(UBOOL bLocked);                                  // 0xd0d30
     void GetFootFrame(void *Anim, FLOAT Frame, FLOAT &FootFrame);       // 0xec0d0
     FLOAT GetBlendTime(INT Channel);                                    // 0xd53e0
@@ -16,12 +17,20 @@ public:
     FLOAT GetFrameCount(void *Anim);                                    // 0xc84f0
     void KeepChannel(INT Channel, UBOOL bKeep);                         // 0xd0c80
     INT GetAnimHandedness(FName Sequence);                              // 0xc83d0
+    inline void AddLinkTest(INT Bone, INT OtherBone);
+};
+
+// VIEW: part of FMotionChunk, to be joined with mesh/skeletal_mesh.h
+struct FMotionChunkUse : FMotionChunk {
+    void SetUser(AActor *User);                                         // 0xc8290, does nothing; the name is invented
 };
 
 // Two bones between which the mesh looks for a wall
 struct FLinkTest {
     INT Bone;
     INT OtherBone;
+    FLinkTest() {}
+    FLinkTest(INT InBone, INT InOtherBone) : Bone(InBone), OtherBone(InOtherBone) {}
 };
 
 // VIEW: an array of pairs of bones, to be joined with SeparatedPairs of mesh/ragdoll_views.h
@@ -35,6 +44,15 @@ struct FSkeletalMeshLinkTests {
     BYTE unk_0[0x250];
     FLinkTestArray LinkTests;           // 0x250; the name is invented
 };
+
+// USkeletalMeshInstanceSteps::AddLinkTest: adds a pair of bones. The name is invented.
+inline void USkeletalMeshInstanceSteps::AddLinkTest(INT Bone, INT OtherBone)
+{
+    FLinkTest Test;
+    Test.Bone = Bone;
+    Test.OtherBone = OtherBone;
+    ((FSkeletalMeshLinkTests *)this)->LinkTests.AddItem(Test);
+}
 
 // VIEW: part of USkeletalMesh, to be joined with mesh/skeletal_mesh.h. The numbers of the bones of the feet.
 struct FSkeletalMeshFeet {

@@ -67,8 +67,8 @@ D3DXPLANE *__stdcall SIMD(D3DXPlaneFromPoints)(
     return out;
 }
 
-// sse_D3DXQuaternionInverse: the conjugate divided by the squared length. Entry QuaternionInverse of the table for
-// the processor names it. One Newton step sharpens the estimate of the quotient.
+// sse_D3DXQuaternionInverse: the conjugate divided by the squared length. Entry QuaternionInverse of the SSE table
+// names it; the SSE2 copy stands in no table. One Newton step sharpens the estimate of the quotient.
 D3DXQUATERNION *__stdcall SIMD(D3DXQuaternionInverse)(D3DXQUATERNION *out, const D3DXQUATERNION *rotation)
 {
     static __declspec(align(16)) FLOAT signs[4] = { -1.0f, -1.0f, -1.0f, 1.0f };

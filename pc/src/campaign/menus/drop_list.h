@@ -51,6 +51,8 @@ public:
     }
     // The text of the chosen line, false without lines.
     bool GetText(FString &Text) const;                  // 0x260f20
+    // Whether the player can open the list.
+    void SetLocked(bool bLocked);                       // 0x25fd60
     // CDropList::SetText: what the button shows; class and method names are invented
     void SetText(const FString &Text) { Face->SetDefaultText(*Text); }
 

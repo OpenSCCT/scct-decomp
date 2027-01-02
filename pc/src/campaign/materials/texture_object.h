@@ -25,6 +25,9 @@ public:
     UPalette() { ClearFlags(0x80000); }             // 0x7a610
     UPalette *ReplaceWithExisting();                // 0x7c870, name invented: the palette of the package with the same colours
 
+    void ArrangeShades();                           // 0x758d0
+    BYTE BestMatch(FColor Color, INT First);        // 0x759f0
+
     TArray<FColor> Colors;  // 0x28
 
     DECLARE_LAZY_CLASS(UPalette)
@@ -157,6 +160,10 @@ public:
     void UnloadMips();                              // 0x76900
     void LoadMips();                                // 0x75770
     void SetMaxColor();                             // 0x76720
+    UBOOL Compress(ETextureFormat NewFormat, UBOOL bNoMips, struct FTextureCompressionSettings *Settings);  // 0x7a660
+    INT ShrinkTo(INT Step);                         // 0x7a320
+    UBOOL Decompress(ETextureFormat NewFormat);     // 0x7a8a0
+    void CreateMips(UBOOL bFullMips, UBOOL bDownSample);    // 0x78d30
 
     // Sets the mark of the textures that shader model 3 reads, and marks the package as changed.
     void MarkShaderModel3()

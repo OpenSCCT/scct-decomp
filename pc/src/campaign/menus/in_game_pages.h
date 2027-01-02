@@ -70,7 +70,7 @@ public:
     bool Close();                                   // 0x26a9b0
     void Show(bool bShow, bool bSound, CMenuManager *Manager);      // 0x26ad20
     bool IsShown();                                 // 0x26a9e0
-    bool IsOpen() { return Page && IsShown() && Page->IsPlaying(); }
+    UBOOL IsOpen();                                 // 0x221b90
 
     BYTE unk_0[0x1c];
     magma::Page *Page;                              // 0x1c
@@ -145,11 +145,11 @@ public:
     virtual ~CRuler() {}
 
     bool Open(magma::Package *Package);             // 0x2224b0
-    bool Draw(const magma::Area *Range, FLOAT Angle, INT Width);    // 0x2268c0
+    bool Draw(const magma::Region *Limits, FLOAT Angle, INT Width); // 0x2268c0
 
     CMenuManager *Manager;                          // 0x04
     bool bOpened;                                   // 0x08
-    magma::Child *Scale;                            // 0x0c, A_Ruler
+    magma::Area *Scale;                             // 0x0c, A_Ruler
     magma::Child *Direction;                        // 0x10
     magma::Child *Image;                            // 0x14, I_ruler
 };

@@ -123,55 +123,6 @@ Result StationURL::AddValue(const wchar_t *name, const wchar_t *value, bool isPr
     return Result(RESULT_SUCCESS);
 }
 
-// StationURL::SetValue -- changes the value of a field or adds the field. The name is invented.
-Result StationURL::SetValue(const wchar_t *name, const wchar_t *value, bool isPrivate)
-{
-    if (!IsValid()) {
-        return Result((ResultCode)RESULT_URL_MALFORMED);
-    }
-    if (name == 0 || value == 0) {
-        return Result(RESULT_INVALID_PARAMETERS);
-    }
-    wchar_t old[0x80];
-    if (Is(GetValue(name, old, 0x80), false)) {
-        return AddValue(name, value, isPrivate);
-    }
-    wchar_t kind[0x40];
-    if (Is(GetKindName(kind, 0x40), false)) {
-        return Result((ResultCode)RESULT_URL_KIND_UNKNOWN);
-    }
-    wchar_t *text = AllocateArray<wchar_t>(0x400, L"StationURL.cpp", 0x20f);
-    memset(text, 0, 0x400 * sizeof(wchar_t));
-    wcscat(text, kind);
-    wcscat(text, L":/");
-    Field field(m_text);
-    bool hasMark = false;
-    bool isFirst = true;
-    bool isChanged = false;
-    while (Is(GetNextField(&field), true) && Is(field.Parse(), true)) {
-        if (field.m_bPrivate && !hasMark) {
-            hasMark = true;
-            wcscat(text, L"#");
-        } else if (!isFirst) {
-            wcscat(text, L";");
-        }
-        isFirst = false;
-        wcsncat(text, field.m_name, field.m_nameLength);
-        wcscat(text, L"=");
-        if (field.m_bPrivate == isPrivate && field.IsNamed(name)) {
-            wcscat(text, value);
-            isChanged = true;
-        } else {
-            wcsncat(text, field.m_value, field.m_valueLength);
-        }
-    }
-    if (isChanged) {
-        SetText(text);
-    }
-    ReleaseArray(text);
-    return isChanged ? Result(RESULT_SUCCESS) : Result((ResultCode)RESULT_URL_NO_FIELD);
-}
-
 // StationURL::SetData -- changes the value of a field to bytes. The name is invented.
 Result StationURL::SetData(const wchar_t *name, unsigned char *data, unsigned int size)
 {

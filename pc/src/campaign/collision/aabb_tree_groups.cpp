@@ -4,7 +4,7 @@
 
 class AABTNode;
 
-// VIEW: an object of the level's tree, to be joined with AABTObject of tmp_world_tree.h. The names are invented.
+// VIEW: an object of the level's tree, to be joined with AABTObject of world_tree_views.h. The names are invented.
 class AABTNamedObject {
 public:
     void *Table;
@@ -16,7 +16,7 @@ public:
     void SetFlag(UBOOL bSet);                                   // 0x1edff0: the flag 0x40
 };
 
-// VIEW: the start of AABT, to be joined with tmp_world_tree.h
+// VIEW: the start of AABT, to be joined with world_tree_views.h
 class AABTNamedObjects {
 public:
     void                      *Table;

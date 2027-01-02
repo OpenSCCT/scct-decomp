@@ -83,7 +83,7 @@ public:
     void ShowWait(bool bShow, const FString &Text, INT Option);         // 0x1d9840, a guess
 
     // Whether these are the menus of the player at the other end of the network.
-    UBOOL IsPartner() { return GetController()->bRemote; }                              // 0x227c40
+    UBOOL IsPartner();                              // 0x227c40
     bool IsRemotePlayer() { return GetController()->bRemote; }
     CGameEngineView *GetEngine() { return (CGameEngineView *)CMenuManager::GetEngine(); }
     CMenuManagerSlots *GetSlots() { return (CMenuManagerSlots *)this; }
@@ -182,10 +182,12 @@ public:
     void StartMap(INT MapId);                       // 0x225050
     bool IsPlayerBusy();                            // 0x2225e0
     bool CanOpenInventory();                        // 0x222690
-    bool DrawRuler(const magma::Area *Range);       // 0x226a90
+    bool DrawRuler(const magma::Region *Limits);      // 0x226a90
     void DressPlayer(APlayerController *Player, FSessionPlayer *Look);                  // 0x221c80, a guess
 
     CMenuInteractionSlots *GetSlotsOfInteraction() { return (CMenuInteractionSlots *)Interaction; }
+    const FMatchSettings &GetSettings() const { return Settings; }
+    CPlayerProfile *GetProfile() const { return Profile; }
     AEPlayerController *GetPlayer() { return (AEPlayerController *)GetController(); }
 
     INT State;                                      // 0x150

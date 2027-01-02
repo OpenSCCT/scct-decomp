@@ -127,24 +127,6 @@ UBOOL AEAIPawn::TestWalkFinalFrame(FLOAT fPercentAtGoal, UBOOL bRight, FLOAT fSl
     return 0;
 }
 
-// AEAIPawn::TestRunStopFeet: whether a run that stops now ends on the right foot. The C++ block of the script class
-// declares it.
-UBOOL AEAIPawn::TestRunStopFeet(FName &SmallStepAnim, FLOAT fInitialSpeed, FLOAT fFinalSpeed, FLOAT fDistance,
-    FLOAT &fStopTime, UBOOL bRight)
-{
-    return TestRunFinalFrame(ComputeAnimPercent(SmallStepAnim, fInitialSpeed, fFinalSpeed, fDistance, fStopTime),
-        bRight, fDistance);
-}
-
-// AEAIPawn::TestWalkStopFeet: whether a walk that stops now ends on the right foot. The C++ block of the script class
-// declares it.
-UBOOL AEAIPawn::TestWalkStopFeet(FName &SmallStepAnim, FLOAT fInitialSpeed, FLOAT fFinalSpeed, FLOAT fDistance,
-    FLOAT &fStopTime, UBOOL bRight)
-{
-    return TestWalkFinalFrame(ComputeAnimPercent(SmallStepAnim, fInitialSpeed, fFinalSpeed, fDistance, fStopTime),
-        bRight, fDistance);
-}
-
 // AEAIPawn::CanPerformSwitchTransition: whether the pawn may change places with another one. The C++ block of the
 // script class declares it.
 UBOOL AEAIPawn::CanPerformSwitchTransition(AEAIPawn *EPawn)

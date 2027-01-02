@@ -1026,7 +1026,7 @@ public:
     // 0x284b40
     bool AreFeetApart();
     // 0x284b80
-    UBOOL CanRelax();
+    bool CanRelax();
     // 0x285270
     UBOOL HasNoFlag2000();
     // 0x27c220
@@ -1058,7 +1058,7 @@ public:
     // 0x283fc0
     void BlendHead(FLOAT Alpha1, FLOAT Time1, FLOAT Alpha2, FLOAT Time2);
     // 0x2849a0
-    void UpdateWaiting(FLOAT TurnSpeed, UBOOL bRelax);
+    void UpdateWaiting(FName Waiting, UBOOL bRelax);
     // 0x2836e0
     void FadeAll(FLOAT in_alpha, FLOAT in_time);
     // 0x283a30
@@ -1131,6 +1131,8 @@ public:
     void StartOwnedSound(USound *Sound, INT Channel);                                           // 30: 0x284f50
     void UpdateSplash();                                                                        // 0x284fa0
     void SpecialTick(FLOAT DeltaTime);                                                          // 75: 0x28a960
+    // 0x283370
+    void ExitRootMotion(FName Sequence);
     // 0x2845b0
     void BlendIntoWalk(USkeletalMeshInstance *Instance, bool bKeepBlend, bool bCrouched);
     // 0x2848e0
@@ -1222,8 +1224,8 @@ public:
             INT F;
             UBOOL ReturnValue;
         } Parms;
-        Parms.F = F;
         Parms.ReturnValue = 0;
+        Parms.F = F;
         ProcessEvent(FindFunctionChecked(ECHELON_IsExtraWaiting), &Parms);
         return Parms.ReturnValue;
     }

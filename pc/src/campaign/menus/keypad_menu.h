@@ -23,7 +23,9 @@ public:
     bool Open(magma::Package *Package);
     bool Close();
     bool IsShown();
+    void Show(bool bShow);                          // 0x237a80
     void Hide();
+    magma::Page *GetPage() const { return Page; }
 
 private:
     CMenuManager *Manager;                          // 0x10

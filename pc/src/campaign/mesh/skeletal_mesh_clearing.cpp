@@ -4,7 +4,7 @@
 // USkeletalMesh::EmptyHitShapes: forgets the numbered points, spots and number groups. The name is invented.
 void USkeletalMesh::EmptyHitShapes()
 {
-    unk_2f8.Empty();
+    Spots.Empty();
     unk_304.Empty();
     unk_310.Empty();
 }

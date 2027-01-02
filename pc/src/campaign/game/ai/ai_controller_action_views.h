@@ -9,6 +9,8 @@
 #include "ai_controller.h"
 #include "pattern.h"
 
+class USkeletalMeshInstance;
+
 // VIEW: part of AEPawn, to be joined with ../pawn/echelon_pawn.h
 class AEPawnPoseView : public AEPawn {
 public:
@@ -59,6 +61,23 @@ public:
     void GetPointsToSee(AEPawn *EnemyPawn, TArray<FVector> &Points);                                // 0x29a730
     UBOOL IsPlayerWalkingClose(INT EnemyIndex);                                                     // 0x29e5c0
     UBOOL IsGrabbing(AActor *Grabber, UBOOL bUnknown, INT EventType);                               // 0x29d4a0
+    INT WaitForGoal(UEGoal *Goal);                                                                  // 0x2b8210
+    INT FollowPatrol(UEGoal *Goal);                                                                 // 0x2b9c50
+    INT PlayGoalAnim(UEGoal *Goal);                                                                 // 0x2af6d0
+    INT MoveToGoal(UEGoal *Goal);                                                                   // 0x2ba5e0
+    INT ShootAtGoal(UEGoal *Goal);                                                                  // 0x2b0fd0
+    INT ThrowGoalGrenade(UEGoal *Goal);                                                             // 0x2aacd0
+    void CloseDoorBehind(AEBaseDoor *Door);                                                         // 0x2a9a90
+    virtual void GetTimerText(FString &Text);                                                       // 0x2ae940
+    INT Move(FVector Destination, INT MoveFlag, UBOOL bUnknown3, UBOOL bUnknown4, UBOOL bUnknown5,   // 0x2b5470
+        FLOAT TargetRatio, FVector Way, UBOOL bStop, UBOOL bUnknown9, UBOOL bUnknown10);
+    INT MoveToPatrolPoint(UEGoal *Goal, const FVector &Focus);                                      // 0x2b9050
+    UBOOL WaitForLockedTriangle(TArray<INT> &Path);                                                 // 0x2b7460
+    UBOOL PassNarrowEdge(FVector EdgeA, FVector EdgeB);                                             // 0x2b2ed0
+    INT FindJumpTarget();                                                                           // 0x2aeb20
+    void AdvanceOnPatrol(UEGoal *Goal, FLOAT MinDistance);                                         // 0x2a67a0
+    void RunGoal();                                                                                 // 0x2bb050
+    void FindCloseControllers();                                                                    // 0x2bb1e0
     void CloseDoorInWay();                                                                          // 0x2b2cf0
     void LeaveCloseControllers();                                                                   // 0x2bc020
 };

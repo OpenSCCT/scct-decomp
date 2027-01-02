@@ -9,7 +9,7 @@
     ],
     "rebuilt_symbol": "?MatchPackedName@@YAHPBG0@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /Ob1 /c /Folocal/packed_name_71gob1.obj src/campaign/core/packed_name.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/packed_name_71g.obj src/campaign/core/packed_name.cpp",
     "identification": "MatchPackedName (0x3d0080): whether a name fits a pattern with stars. Case and the kind of slash make no difference.",
     "link_bindings": {
       "?appToUpper@@YAGG@Z": {
@@ -21,9 +21,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "412a61b7acdd9ef52ac97fe4ec064d8b254aae8f820b5c9ea9a3e5bfc83e242e",
-      "inputs_sha256": "fa64f346d9bebe5a881f76000a3f38ff0ca9cd9ab7797626faf0cb5eabef5847"
+      "inputs_sha256": "cbf55cff536090ebbf31adc15ffcb855d312d3c01b8311f0f5657dd388e2105f"
     }
   },
   {
@@ -31,12 +40,20 @@
     "offset": 3997984,
     "size": 194,
     "inputs": [
-      "src/campaign/core/packed_name.cpp",
-      "src/unreal_types.h"
+      "src/campaign/core/packed_name_folder.cpp",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
     ],
     "rebuilt_symbol": "?NormalizePackedName@@YA?AVFString@@PBG@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
-    "build_command": "cl /nologo /O2 /GS /Gy /Ob1 /c /Folocal/packed_name_71gob1.obj src/campaign/core/packed_name.cpp",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/packed_name_folder_71g.obj src/campaign/core/packed_name_folder.cpp",
     "identification": "NormalizePackedName (0x3d0120): a name without the step out of the folder of the program, or with that folder in front",
     "link_bindings": {
       "??0FString@@QAE@PBG@Z": {
@@ -60,9 +77,18 @@
         "basis": "Retail operand at the same position of the complete function."
       }
     },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
     "match": {
       "bytes_sha256": "31f097c38b3174bab6000a9730ac65457bf5819cf4dd2184dcd258f10a2a6cc5",
-      "inputs_sha256": "038bf4f92d93e035617b99adadc8bce30f0526ed459c46754c02d7abab115a05"
+      "inputs_sha256": "ecb04479aedce3a4caeeb92d9cc6991cede90ae288977f3fba336057fcd979a6"
     }
   },
   {
@@ -7015,6 +7041,33 @@
     }
   },
   {
+    "id": "operator-not-equal-3d6bd0",
+    "offset": 4025296,
+    "size": 47,
+    "inputs": [
+      "src/campaign/core/guid_difference.cpp",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h"
+    ],
+    "rebuilt_symbol": "??9@YAHABUFGuid@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/guid_difference_71.obj src/campaign/core/guid_difference.cpp",
+    "identification": "operator-of-guid.h",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ce36fd8e7973d6bf1fc9dc018fc297a17a46b73bd36f167de6c5cfdd7b0f2322",
+      "inputs_sha256": "95f57f174e4d0a3d8d347019538a3e582b583dbda79d352e7463375bdd78409f"
+    }
+  },
+  {
     "id": "copy-snd-fn-l-get-sound-texture-count-3d6c00",
     "offset": 4025344,
     "size": 3,
@@ -8878,6 +8931,46 @@
     }
   },
   {
+    "id": "t-array-last-3d7350",
+    "offset": 4027216,
+    "size": 18,
+    "inputs": [
+      "src/campaign/object/linker_tables.cpp",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "?Last@?$TArray@UFGenerationInfo@@@@QAEAAUFGenerationInfo@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/linker_tables_71.obj src/campaign/object/linker_tables.cpp",
+    "identification": "template-of-containers.h",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "467baad5d4d2dc8b4808ae5b59b3a45531b01a78e3772bf6dee88a767b7256b7",
+      "inputs_sha256": "e9c34e7808136a979fad0d1aad147e9a52a9d812ff9d3682efacb22d815bf8a3"
+    }
+  },
+  {
     "id": "copy-read-word-4e6800-3d7370",
     "offset": 4027248,
     "size": 4,
@@ -10477,6 +10570,60 @@
     }
   },
   {
+    "id": "u-object-constructor-3d7950",
+    "offset": 4028752,
+    "size": 83,
+    "inputs": [
+      "src/campaign/object/native_object.cpp",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "??0UObject@@QAE@W4ENativeConstructor@@PBG1K@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/native_object_71.obj src/campaign/object/native_object.cpp",
+    "identification": "UObject::UObject (0x3d7950): the names are kept as text and the object waits in a list until ProcessRegistrants. The name of the list is that of Versus.",
+    "link_bindings": {
+      "??_7UObject@@6B@": {
+        "va": 286467432,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjInitialized@UObject@@2HA": {
+        "va": 288432096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GAutoRegister@@3PAVUObject@@A": {
+        "va": 288432116,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ffb79578dbd0619f16ab5753b8f0b41c1b5b0c7a8f5ae23476c10b28f8c0f1cf",
+      "inputs_sha256": "c4330b3486575f7360eb95fdc40d77763a3e19ffcaecf5f3f4b38e6e3438e84b"
+    }
+  },
+  {
     "id": "copy-t-array-storage-t-array-storage-3d79b0",
     "offset": 4028848,
     "size": 5,
@@ -11589,6 +11736,180 @@
     "match": {
       "bytes_sha256": "26eb336c71aed3d08d9efebe9eabfd39dab2363360bb5005f071c1d218e1140b",
       "inputs_sha256": "1abebed2588ed30f2c316602621f61a7812a941afb49d7eda8cc6de2fb1d68d5"
+    }
+  },
+  {
+    "id": "get-log-category-3d8360",
+    "offset": 4031328,
+    "size": 808,
+    "inputs": [
+      "src/campaign/core/log_categories.cpp",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?GetLogCategory@@YAKABVFString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/log_categories_71.obj src/campaign/core/log_categories.cpp",
+    "identification": "GetLogCategory: A group by its name (0x3d8360), as the bits of a mask. A level contains the levels below it. LALL stands for all groups, an unknown name for none. The name of the function is invented.",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@GCCODAJP@?$AAL?$AAG?$AAR?$AAA?$AAP?$AAH?$AAI?$AAC?$AA?$AA@": {
+        "va": 286468172,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStricmp@@YAHPBG0@Z": {
+        "va": 281849392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@OHIIPJLK@?$AAL?$AAR?$AAE?$AAN?$AAD?$AAE?$AAR?$AA?$AA@": {
+        "va": 286468156,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19KDLMAGNJ@?$AAL?$AAD?$AA3?$AAD?$AA?$AA@": {
+        "va": 286468144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@IAIPFPDJ@?$AAL?$AAX?$AAB?$AAO?$AAX?$AA?$AA@": {
+        "va": 286468132,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@IHCAJAJL@?$AAL?$AAP?$AAA?$AAW?$AAN?$AA?$AA@": {
+        "va": 286468120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??8FString@@QBEHPBG@Z": {
+        "va": 277904016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@KJFECCD@?$AAL?$AAA?$AAI?$AAC?$AAO?$AAN?$AAT?$AAR?$AAO?$AAL?$AAL?$AAE?$AAR?$AA?$AA@": {
+        "va": 286468092,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CE@CIKBLACM@?$AAL?$AAP?$AAL?$AAA?$AAY?$AAE?$AAR?$AAC?$AAO?$AAN?$AAT?$AAR?$AAO?$AAL?$AAL?$AAE?$AAR?$AA?$AA@": {
+        "va": 286468056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@LECCGONL@?$AAL?$AAP?$AAH?$AAY?$AAS?$AAI?$AAC?$AA?$AA@": {
+        "va": 286468040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BG@CGBPLEIG@?$AAL?$AAI?$AAN?$AAV?$AAE?$AAN?$AAT?$AAO?$AAR?$AAY?$AA?$AA@": {
+        "va": 286468016,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKLOPPNB@?$AAL?$AAH?$AAU?$AAD?$AA?$AA@": {
+        "va": 286468004,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@POANOKAB@?$AAL?$AAP?$AAA?$AAT?$AAT?$AAE?$AAR?$AAN?$AA?$AA@": {
+        "va": 286467984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@BJAGHGOH@?$AAL?$AAI?$AAN?$AAG?$AAR?$AAE?$AAD?$AAI?$AAE?$AAN?$AAT?$AA?$AA@": {
+        "va": 286467960,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@NMODEKIM@?$AAL?$AAA?$AAL?$AAA?$AAI?$AAN?$AA?$AA@": {
+        "va": 286467944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@KIHNGOHK@?$AAL?$AAD?$AAA?$AAV?$AAI?$AAD?$AA?$AA@": {
+        "va": 286467928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@HOAHBEAI@?$AAL?$AAF?$AAR?$AAE?$AAD?$AA?$AA@": {
+        "va": 286467916,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@HOHDPKDN@?$AAL?$AAF?$AAR?$AAA?$AAN?$AAC?$AA?$AA@": {
+        "va": 286467900,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@LFDIOFKN@?$AAL?$AAD?$AAA?$AAV?$AAE?$AA?$AA@": {
+        "va": 286467888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@MLCCNLEJ@?$AAL?$AAA?$AAN?$AAT?$AAO?$AAI?$AAN?$AAE?$AA?$AA@": {
+        "va": 286467868,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@FNCOMECA@?$AAL?$AAY?$AAA?$AAN?$AAN?$AAI?$AAC?$AAK?$AA?$AA@": {
+        "va": 286467848,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@LMOOFIPB@?$AAL?$AAL?$AAE?$AAV?$AAE?$AAL?$AA1?$AA?$AA@": {
+        "va": 286467832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@KOFLPHBP@?$AAL?$AAL?$AAE?$AAV?$AAE?$AAL?$AA2?$AA?$AA@": {
+        "va": 286467816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@BGOHJAHK@?$AAL?$AAL?$AAE?$AAV?$AAE?$AAL?$AA3?$AA?$AA@": {
+        "va": 286467800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@ILDAKIMD@?$AAL?$AAL?$AAE?$AAV?$AAE?$AAL?$AA4?$AA?$AA@": {
+        "va": 286467784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@DDIMMPKG@?$AAL?$AAL?$AAE?$AAV?$AAE?$AAL?$AA5?$AA?$AA@": {
+        "va": 286467768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1M@BHABIBI@?$AAL?$AAC?$AAO?$AAO?$AAP?$AA?$AA@": {
+        "va": 286467756,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@FPNPCKFF@?$AAL?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA2?$AA?$AA@": {
+        "va": 286467736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@OHGDENDA@?$AAL?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA3?$AA?$AA@": {
+        "va": 286467716,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@HKLEHFIJ@?$AAL?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA4?$AA?$AA@": {
+        "va": 286467696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@MCAIBCOM@?$AAL?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA5?$AA?$AA@": {
+        "va": 286467676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@NALNLNAC@?$AAL?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA6?$AA?$AA@": {
+        "va": 286467656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BC@GIABNKGH@?$AAL?$AAU?$AAN?$AAU?$AAS?$AAE?$AAD?$AA7?$AA?$AA@": {
+        "va": 286467636,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19NEJMJPEG@?$AAL?$AAA?$AAL?$AAL?$AA?$AA@": {
+        "va": 286467624,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0ce0202f46b6dd038238f937dfd0921b893b1a2dc3e61bfdec9873ce5e3f9214",
+      "inputs_sha256": "788ebde5f5bbe1c70635946360520a45a37f846e22d48bee268ca580f4c73492"
     }
   },
   {
@@ -12996,6 +13317,92 @@
     }
   },
   {
+    "id": "u-object-serialize-3d9030",
+    "offset": 4034608,
+    "size": 631,
+    "inputs": [
+      "src/campaign/object/object_serialize.cpp",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/lazy_array.h"
+    ],
+    "rebuilt_symbol": "?Serialize@UObject@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_serialize_71.obj src/campaign/object/object_serialize.cpp",
+    "identification": "UObject::Serialize (0x3d9030): the name and the owner when the archive is no file, the script state and the properties. A package keeps the name and the owner in its table of exports.",
+    "link_bindings": {
+      "?PrivateStaticClass@UClass@@2PAV1@A": {
+        "va": 288432364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUClass@UClass@@SAPAV1@PBG@Z": {
+        "va": 281961920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUClass@UClass@@SAXXZ": {
+        "va": 281963952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnhashObject@UObject@@QAEXH@Z": {
+        "va": 281898976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjHash@UObject@@2PAPAV1@A": {
+        "va": 288415712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CC@JEPECKLC@?$AAO?$AAb?$AAj?$AAe?$AAc?$AAt?$AAS?$AAt?$AAa?$AAt?$AAe?$AAF?$AAr?$AAa?$AAm?$AAe?$AA?$AA@": {
+        "va": 286467528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FStateFrame@@QAE@PAVUObject@@@Z": {
+        "va": 281899616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 281903280,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "47c7a68ccc604da1dfe19143efbc281d3e57c4e8c808b900cabb5aecf8d6fcaa",
+      "inputs_sha256": "7cda50555b06a44c6036cc298ecc19bc01a6a1b5605506ba1fccaf0cd12c92fb"
+    }
+  },
+  {
     "id": "campaign-leaf-3d92b0",
     "offset": 4035248,
     "size": 27,
@@ -14105,6 +14512,55 @@
     }
   },
   {
+    "id": "6-uf-name-yaaavf-archive-aav0-aav-ts-array-uf-name-z-3d9ed0",
+    "offset": 4038352,
+    "size": 164,
+    "inputs": [
+      "src/campaign/object/name_list_archive.cpp",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl"
+    ],
+    "rebuilt_symbol": "??$?6UFName@@@@YAAAVFArchive@@AAV0@AAV?$TSArray@UFName@@@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/name_list_archive_71.obj src/campaign/object/name_list_archive.cpp",
+    "identification": "template-of-array_archive.h",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 281903280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TSArray@UFName@@@@QAEXH@Z": {
+        "va": 281905088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Realloc@FSArray@@QAEXH@Z": {
+        "va": 281850816,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "804033034b4d00ce581a7412bd55f84a4c3903d1f1b4f820a3d90b2ca263882c",
+      "inputs_sha256": "4985abe420b531af8100b077d628e702c92f695a8a6080bce71d2cd9ef434864"
+    }
+  },
+  {
     "id": "aligned-array-growth-3d9f80",
     "size": 75,
     "offset": 4038528,
@@ -15089,6 +15545,288 @@
     }
   },
   {
+    "id": "u-object-script-console-exec-3db320",
+    "offset": 4043552,
+    "size": 609,
+    "inputs": [
+      "src/campaign/object/console_call.cpp",
+      "src/campaign/core/align.h",
+      "src/unreal_types.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/function.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field_iterator.h",
+      "src/campaign/object/property.h"
+    ],
+    "rebuilt_symbol": "?ScriptConsoleExec@UObject@@UAEHPBGAAVFOutputDevice@@PAV1@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/console_call_71g.obj src/campaign/object/console_call.cpp",
+    "identification": "UObject::ScriptConsoleExec (0x3db320): calls the function named first if scripts mark it for the console. The words behind it are its parameters. A first parameter that can hold the executor gets the executor.",
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsScriptable@@3HA": {
+        "va": 287516560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ParseToken@@YAHAAPBGPAGHH@Z": {
+        "va": 281854656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FName@@QAE@PBGW4EFindName@@@Z": {
+        "va": 281888656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VUFunction@@@@YAPAVUFunction@@PAVUObject@@@Z": {
+        "va": 281905680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__alloca_probe": {
+        "va": 284365296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$TFieldIterator@VUProperty@@@@QAE@PAVUStruct@@@Z": {
+        "va": 278786912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VUObjectProperty@@@@YAPAVUObjectProperty@@PAVUObject@@@Z": {
+        "va": 277979152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsA@UObject@@QBEHPAVUClass@@@Z": {
+        "va": 277903504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?ParseNext@@YAXPAPBG@Z": {
+        "va": 281854560,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IterateToNext@?$TFieldIterator@VUProperty@@@@IAEXXZ": {
+        "va": 277977744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetName@UObject@@QBEPBGXZ": {
+        "va": 277905072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFName@@QBEPBGXZ": {
+        "va": 277904992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@PKBNDENE@?$AAB?$AAa?$AAd?$AAP?$AAr?$AAo?$AAp?$AAe?$AAr?$AAt?$AAy?$AA?$AA@": {
+        "va": 286468564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LocalizeError@@YAPBGPBG00@Z": {
+        "va": 281855488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Logf@FOutputDevice@@QAAXPBGZZ": {
+        "va": 281862400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "30ed41d6b0d39d4824e3a82e93e833532f43c79f6ee5371d579adcd3b76ae9bf",
+      "inputs_sha256": "a953d83e476e9ab86bbc1319340f796342a9041e1d4f6511d99d5a3b1ffa05f5"
+    }
+  },
+  {
+    "id": "u-object-load-localized-3db590",
+    "offset": 4044176,
+    "size": 421,
+    "inputs": [
+      "src/campaign/object/load_localized.cpp",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/field_iterator.h",
+      "src/campaign/object/property.h"
+    ],
+    "rebuilt_symbol": "?LoadLocalized@UObject@@QAEXHPAVUClass@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/load_localized_71g.obj src/campaign/object/load_localized.cpp",
+    "identification": "UObject::LoadLocalized (0x3db590): reads the properties that are marked for translation, in all but the editor. The file is named after the package, the section after the object or its class. Propagate reads those of the base classes first.",
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadLocalized@UObject@@QAEXHPAVUClass@@@Z": {
+        "va": 281916816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetName@UObject@@QBEPBGXZ": {
+        "va": 277905072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$TFieldIterator@VUProperty@@@@QAE@PAVUStruct@@@Z": {
+        "va": 278786912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNameTextIndex@@3HA": {
+        "va": 288415676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNameTexts@@3PAY0GE@GA": {
+        "va": 288194488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 288415680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CopyAnsiToUnicode@@YAPAGPAGPBD@Z": {
+        "va": 281857504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@NCKJFLOJ@?$AA?$CF?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@": {
+        "va": 286468588,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Localize@@YAPBGPBG000HH@Z": {
+        "va": 281855152,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IterateToNext@?$TFieldIterator@VUProperty@@@@IAEXXZ": {
+        "va": 277977744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "dfe30267bc032be3a1b3883294fff7a2b9c6d6a80f7b1f1d7942aa04067ca5bc",
+      "inputs_sha256": "1cc7446583cd8c8c2b6da8938d52343c6cb8d7e52cd50fe375459e5704b3315c"
+    }
+  },
+  {
+    "id": "u-object-init-properties-3db740",
+    "offset": 4044608,
+    "size": 355,
+    "inputs": [
+      "src/campaign/object/default_values.cpp",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/field_iterator.h",
+      "src/campaign/object/property.h"
+    ],
+    "rebuilt_symbol": "?InitProperties@UObject@@SAXPAEHPAVUClass@@0HPAV1@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/default_values_71.obj src/campaign/object/default_values.cpp",
+    "identification": "UObject::InitProperties (0x3db740): copies Defaults, or the defaults of a class, behind the members of UObject and clears the rest. With KeepsOwn the properties that the program alone sets keep their values from the class of the object. Properties that own memory get copies of their own.",
+    "link_bindings": {
+      "??0?$TFieldIterator@VUProperty@@@@QAE@PAVUStruct@@@Z": {
+        "va": 278786912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IterateToNext@?$TFieldIterator@VUProperty@@@@IAEXXZ": {
+        "va": 277977744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjTransientPkg@UObject@@2PAV1@A": {
+        "va": 288432120,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "56f8c49a8db84f58cc34c7c05ad1c372cc5178f7c3ff238d47d7a0d2184d6b87",
+      "inputs_sha256": "77ad646dd2a3e23f6c9059cf30bb2dbf3c6d5c0f3b75862f7fd4bb6f1fe48ecb"
+    }
+  },
+  {
     "id": "u-object-init-class-default-object-3db8b0",
     "offset": 4044976,
     "size": 84,
@@ -15319,6 +16057,87 @@
     "match": {
       "bytes_sha256": "753ac07b1feaa07bf8c5997d25ce773a737fc81f55a228b0ad3fa47dc2e048e1",
       "inputs_sha256": "0cd22df1c1e5a3e3b531ff7b15c06f04d806641575fab4ebccf94f5e4390c47f"
+    }
+  },
+  {
+    "id": "u-object-end-load-3dbb10",
+    "offset": 4045584,
+    "size": 446,
+    "inputs": [
+      "src/campaign/object/end_load.cpp",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/lazy_array.h"
+    ],
+    "rebuilt_symbol": "?EndLoad@UObject@@SAXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/end_load_71.obj src/campaign/object/end_load.cpp",
+    "identification": "UObject::EndLoad (0x3dbb10): the last one of nested calls reads the objects that are still missing, which may ask for more objects, and lets all of them finish. After that no import is bound to an object of a package any more.",
+    "link_bindings": {
+      "?GObjBeginLoadCount@UObject@@2HA": {
+        "va": 288432104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjLoaded@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$TArray@PAVUObject@@@@QAE@ABV0@@Z": {
+        "va": 281910720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CC@MPCLFCJJ@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAU?$AAO?$AAb?$AAj?$AAe?$AAc?$AAt?$AA?$CK?$AA?$AA@": {
+        "va": 285974908,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@?$TArray@PAVUObject@@@@QAEHH@Z": {
+        "va": 279540656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GImportCount@UObject@@2HA": {
+        "va": 288432112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjLoaders@UObject@@2V?$TArray@PAVULinkerLoad@@@@A": {
+        "va": 288432284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@PAVUObject@@@@QAEXHHH@Z": {
+        "va": 277983936,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3cc34ed2c7acbb468f229f79faa74ee6495710a7b2c6897784d19c906cc9382a",
+      "inputs_sha256": "9a87b77c90c4e4616097df553ab26dd90735d83a27270c60f27037f29d4726b2"
     }
   },
   {
@@ -15893,6 +16712,45 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "t-pair-constructor-3dc1e0",
+    "offset": 4047328,
+    "size": 31,
+    "inputs": [
+      "src/campaign/core/string_object_map_changes.cpp",
+      "src/campaign/core/config_maps.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "??0TPair@?$TMapBase@VFString@@PAVUObject@@@@QAE@ABVFString@@ABQAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/string_object_map_changes_71.obj src/campaign/core/string_object_map_changes.cpp",
+    "identification": "template-of-config_maps.h",
+    "link_bindings": {
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277920160,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "06847bd99c8573668967ca312a9122db9f3c82e2ae987118eda5e57a3538efb2",
+      "inputs_sha256": "2321ef7483c6416c0591b7a11abc074f71c3a4d0ee89534646c6b5a14950bca4"
     }
   },
   {
@@ -17419,6 +18277,56 @@
     }
   },
   {
+    "id": "t-array-constructor-3dc9b0",
+    "offset": 4049328,
+    "size": 192,
+    "inputs": [
+      "src/campaign/object/linker_tables.cpp",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "??0?$TArray@UFObjectExport@@@@QAE@ABV0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/linker_tables_71.obj src/campaign/object/linker_tables.cpp",
+    "identification": "template-of-containers.h",
+    "link_bindings": {
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 285965064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "658cf686a1d09ef1c04e850ef70d957577803a7607df2d3ea3ae69d2875f438f",
+      "inputs_sha256": "a865ad5575a594203376098bb3ae120860195401dffdbc8034efa3d244c09492"
+    }
+  },
+  {
     "id": "copy-destroy-4c7610-3dca70",
     "offset": 4049520,
     "size": 5,
@@ -18234,6 +19142,68 @@
     }
   },
   {
+    "id": "t-array-empty-3dcf70",
+    "offset": 4050800,
+    "size": 329,
+    "inputs": [
+      "src/campaign/object/announced_settings.cpp",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/core/preferences_info.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/registry_object_info.h"
+    ],
+    "rebuilt_symbol": "?Empty@?$TArray@UFPreferencesInfo@@@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/announced_settings_71.obj src/campaign/object/announced_settings.cpp",
+    "identification": "template-of-containers.h",
+    "link_bindings": {
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
+        "va": 277903120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 285965064,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9b028a99901c5b7e457b65d5d6cd50a67bb937bdeb32010734c1d5cab458c9e1",
+      "inputs_sha256": "d288256be21b70a7171f58103c0023813e2df1941e17a653a448b817f886eca7"
+    }
+  },
+  {
     "id": "copy-destroy-4c7610-3dd0c0",
     "offset": 4051136,
     "size": 5,
@@ -18328,6 +19298,57 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "t-map-set-3dd140",
+    "offset": 4051264,
+    "size": 173,
+    "inputs": [
+      "src/campaign/core/string_object_map_changes.cpp",
+      "src/campaign/core/config_maps.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?Set@?$TMap@VFString@@PAVUObject@@@@QAEAAPAVUObject@@ABVFString@@ABQAV2@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/string_object_map_changes_71.obj src/campaign/core/string_object_map_changes.cpp",
+    "identification": "template-of-config_maps.h",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrihash@@YAKPBG@Z": {
+        "va": 277877744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStricmp@@YAHPBG0@Z": {
+        "va": 281849392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@?$TMapBase@VFString@@PAVUObject@@@@QAEAAPAVUObject@@ABVFString@@ABQAV2@@Z": {
+        "va": 281922304,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1f6c5da0caab5984c840a18b83e75a5dd838812027a1fc7ff655ee8bc8765b64",
+      "inputs_sha256": "3e9b49306385d74a3d7eaeb4f023d9a404e7845387a928fbeb0375bf80d1a203"
     }
   },
   {
@@ -18430,6 +19451,321 @@
     }
   },
   {
+    "id": "u-object-load-config-3dd760",
+    "offset": 4052832,
+    "size": 1129,
+    "inputs": [
+      "src/campaign/object/load_config.cpp",
+      "src/campaign/core/config_cache.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/config_maps.h",
+      "src/campaign/core/fstring_inline.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/field_iterator.h",
+      "src/campaign/object/full_path.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/object/property.h"
+    ],
+    "rebuilt_symbol": "?LoadConfig@UObject@@QAEXHPAVUClass@@PBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/load_config_71g.obj src/campaign/object/load_config.cpp",
+    "identification": "UObject::LoadConfig (0x3dd760): reads the properties that are marked as settings. The section is named after the class or, for a class whose objects have settings of their own, after the object. Propagate reads those of the base classes first.",
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadConfig@UObject@@QAEXHPAVUClass@@PBG@Z": {
+        "va": 281925472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjTransientPkg@UObject@@2PAV1@A": {
+        "va": 288432120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetName@UObject@@QBEPBGXZ": {
+        "va": 277905072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFName@@QBEPBGXZ": {
+        "va": 277904992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277920256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IterateToNext@?$TFieldIterator@VUProperty@@@@IAEXXZ": {
+        "va": 277977744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStaticString1024@@YAPAGXZ": {
+        "va": 281851184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z": {
+        "va": 281906976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@": {
+        "va": 285966936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrcat@@YAPAGPAGPBG@Z": {
+        "va": 281849360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19KLMLHLJG@?$AAN?$AAo?$AAn?$AAe?$AA?$AA@": {
+        "va": 285977480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VUArrayProperty@@@@YAPAVUArrayProperty@@PAVUObject@@@Z": {
+        "va": 277966576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VUMapProperty@@@@YAPAVUMapProperty@@PAVUObject@@@Z": {
+        "va": 281905872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 287507804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?MultiFind@FConfigSection@@QAEXABVFString@@AAV?$TArray@VFString@@@@@Z": {
+        "va": 281882496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277920368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddZeroed@?$TArrayStorage@X@@QAEHHH@Z": {
+        "va": 281919632,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArray@VFString@@@@QAEXHH@Z": {
+        "va": 277925968,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1?$TArray@VFString@@@@QAE@XZ": {
+        "va": 277951728,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@NCKJFLOJ@?$AA?$CF?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@": {
+        "va": 286468588,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
+        "va": 277903120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "2ec798526062323ae60b674bb7094b0d3d11ae92dec205efd099cabe0ee9d070",
+      "inputs_sha256": "e49b4aaf0974745d4311b8e71c52aa3d7185ae6720a2f2341bbac8b5f4bbdd97"
+    }
+  },
+  {
+    "id": "u-object-reset-config-3ddbd0",
+    "offset": 4053968,
+    "size": 800,
+    "inputs": [
+      "src/campaign/object/reset_config.cpp",
+      "src/campaign/core/config_cache.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/files.h",
+      "src/campaign/core/file_manager.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/object/full_path.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/object/object_iterator.h"
+    ],
+    "rebuilt_symbol": "?ResetConfig@UObject@@SAXPAVUClass@@PBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/reset_config_71g.obj src/campaign/object/reset_config.cpp",
+    "identification": "UObject::ResetConfig (0x3ddbd0): copies the settings of a class from the shipped file to the file of the player, all of them or only the first one whose name contains Part. The default objects of the class and of the classes below it and all objects of these classes read them again.",
+    "link_bindings": {
+      "__chkstk": {
+        "va": 284365296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@HHLJJAFI@?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?4?$AAi?$AAn?$AAi?$AA?$AA@": {
+        "va": 286461620,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetDefaultUserIni@@YAPBGXZ": {
+        "va": 281855808,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrcmp@@YAHPBG0@Z": {
+        "va": 281849376,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStaticString1024@@YAPAGXZ": {
+        "va": 281851184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z": {
+        "va": 281906976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@": {
+        "va": 285966936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrcat@@YAPAGPAGPBG@Z": {
+        "va": 281849360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetName@UObject@@QBEPBGXZ": {
+        "va": 277905072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 287507804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrlen@@YAHPBG@Z": {
+        "va": 281849280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_13NMPKAAJP@?$AA?$DN?$AA?$AA@": {
+        "va": 285968648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrstr@@YAPBGPBG0@Z": {
+        "va": 281849328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFName@@QBEPBGXZ": {
+        "va": 277904992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UClass@@2PAV1@A": {
+        "va": 288432364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUClass@UClass@@SAPAV1@PBG@Z": {
+        "va": 281961920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUClass@UClass@@SAXXZ": {
+        "va": 281963952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??EFObjectIterator@@QAEXXZ": {
+        "va": 277905488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadConfig@UObject@@QAEXHPAVUClass@@PBG@Z": {
+        "va": 281925472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UObject@@2PAVUClass@@A": {
+        "va": 288432204,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUObject@UObject@@SAPAVUClass@@PBG@Z": {
+        "va": 281908032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUObject@UObject@@SAXXZ": {
+        "va": 281901984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "029201b37d927c5d214450f4c5707b6379368a9fb58f125032e110d3dd23cb7d",
+      "inputs_sha256": "f55349b8dcbdc13d55926ad5df08b38c174b2802b6eb7f274096fb50f892f27f"
+    }
+  },
+  {
     "id": "copy-unk-type-1097d240-07dfc0-unk-type-1097d240-07dfc0-3ddef0",
     "offset": 4054768,
     "size": 32,
@@ -18494,6 +19830,317 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "u-object-get-registry-objects-3de8f0",
+    "offset": 4057328,
+    "size": 322,
+    "inputs": [
+      "src/campaign/object/announced_settings.cpp",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/core/preferences_info.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/registry_object_info.h"
+    ],
+    "rebuilt_symbol": "?GetRegistryObjects@UObject@@SAXAAV?$TArray@UFRegistryObjectInfo@@@@PAVUClass@@1H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/announced_settings_71.obj src/campaign/object/announced_settings.cpp",
+    "identification": "template-of-containers.h",
+    "link_bindings": {
+      "?ReadAnnouncedSettings@@YAXH@Z": {
+        "va": 281927520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNameTextIndex@@3HA": {
+        "va": 288415676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNameTexts@@3PAY0GE@GA": {
+        "va": 288194488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 288415680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CopyAnsiToUnicode@@YAPAGPAGPBD@Z": {
+        "va": 281857504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStaticString1024@@YAPAGXZ": {
+        "va": 281851184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z": {
+        "va": 281906976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@": {
+        "va": 285966936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrcat@@YAPAGPAGPBG@Z": {
+        "va": 281849360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetName@UObject@@QBEPBGXZ": {
+        "va": 277905072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjRegistryObjects@@3V?$TArray@UFRegistryObjectInfo@@@@A": {
+        "va": 288432332,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStricmp@@YAHPBG0@Z": {
+        "va": 281849392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$?2UFRegistryObjectInfo@@@@YAPAXIAAV?$TArray@UFRegistryObjectInfo@@@@@Z": {
+        "va": 281911856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FRegistryObjectInfo@@QAE@ABU0@@Z": {
+        "va": 281919264,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e2f28b8870b5c49d8904f1da3952377b266c558fcc2c88f8f80f6237f40fcfb5",
+      "inputs_sha256": "a02ca382c20db7bd3399600931d416116f99d7a0a871e56d3ec65d0eb425cda9"
+    }
+  },
+  {
+    "id": "u-object-get-preferences-3dea40",
+    "offset": 4057664,
+    "size": 244,
+    "inputs": [
+      "src/campaign/object/announced_settings.cpp",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/core/preferences_info.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/registry_object_info.h"
+    ],
+    "rebuilt_symbol": "?GetPreferences@UObject@@SAXAAV?$TArray@UFPreferencesInfo@@@@PBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/announced_settings_71.obj src/campaign/object/announced_settings.cpp",
+    "identification": "template-of-containers.h",
+    "link_bindings": {
+      "?ReadAnnouncedSettings@@YAXH@Z": {
+        "va": 281927520,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TArray@UFPreferencesInfo@@@@QAEXH@Z": {
+        "va": 281923440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjPreferences@@3V?$TArray@UFPreferencesInfo@@@@A": {
+        "va": 288432320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStricmp@@YAHPBG0@Z": {
+        "va": 281849392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 285965064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@ABV0@@Z": {
+        "va": 277920160,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e3a7a9f3eabc24b145243f96f54aaa9f0d4239b456f25e646ec9f13dac9e47d1",
+      "inputs_sha256": "7e735c9b387c6205707171af5d17010e304e1b70b78e8b435aeb81fbeb4a6ca4"
+    }
+  },
+  {
+    "id": "u-text-buffer-factory-static-constructor-3deb40",
+    "offset": 4057920,
+    "size": 147,
+    "inputs": [
+      "src/campaign/object/text_buffer_factory.cpp",
+      "src/campaign/object/factory.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/text_buffer.h"
+    ],
+    "rebuilt_symbol": "?StaticConstructor@UTextBufferFactory@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/text_buffer_factory_71.obj src/campaign/object/text_buffer_factory.cpp",
+    "identification": "UTextBufferFactory::StaticConstructor (0x3deb40): text files become text buffers",
+    "link_bindings": {
+      "?PrivateStaticClass@UTextBuffer@@2PAVUClass@@A": {
+        "va": 288432208,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUTextBuffer@UTextBuffer@@SAPAVUClass@@PBG@Z": {
+        "va": 281922992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUTextBuffer@UTextBuffer@@SAXXZ": {
+        "va": 281908624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 285965064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BO@GFCMIJKD@?$AAt?$AAx?$AAt?$AA?$DL?$AAT?$AAe?$AAx?$AAt?$AA?5?$AAf?$AAi?$AAl?$AAe?$AAs?$AA?$AA@": {
+        "va": 286469224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277920256,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "536ba35d15ddfcf6db39faa2fe8ad2954e630adae48aa93e8ea92a56ee0349c6",
+      "inputs_sha256": "88fba5d1c3b18a4aa5b9f732b6abe5ef2e8f811189a415be7d889bff93b404d9"
+    }
+  },
+  {
+    "id": "t-map-base-remove-3debe0",
+    "offset": 4058080,
+    "size": 169,
+    "inputs": [
+      "src/campaign/core/section_key_removal.cpp",
+      "src/campaign/core/config_maps.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h"
+    ],
+    "rebuilt_symbol": "?Remove@?$TMapBase@VFString@@V1@@@QAEHABVFString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/section_key_removal_71.obj src/campaign/core/section_key_removal.cpp",
+    "identification": "template-of-config_maps.h",
+    "link_bindings": {
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStricmp@@YAHPBG0@Z": {
+        "va": 281849392,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArray@UTPair@?$TMapBase@VFString@@V1@@@@@QAEXHH@Z": {
+        "va": 277925024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Rehash@?$TMapBase@VFString@@V1@@@QAEXXZ": {
+        "va": 278014848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6a348c23360273904f1118fd0dd4a424829f1bba78e6ca7445334b4ae10eb4d3",
+      "inputs_sha256": "de6d70711b85ea11331c1b9c0fe6cc8d43aafc73760fabdc23c9732f5aae4962"
     }
   },
   {
@@ -18953,6 +20600,159 @@
     }
   },
   {
+    "id": "u-file-saver-constructor-3df030",
+    "offset": 4059184,
+    "size": 77,
+    "inputs": [
+      "src/campaign/object/linker_save_lifetime.cpp",
+      "src/campaign/object/conditional_destroy.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/lazy_array.h"
+    ],
+    "rebuilt_symbol": "??0UFileSaver@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/linker_save_lifetime_71.obj src/campaign/object/linker_save_lifetime.cpp",
+    "identification": "UFileSaver::UFileSaver: ULinkerSave::ULinkerSave (0x3df030): the constructor that the class calls. It opens no file.",
+    "link_bindings": {
+      "??0ULinkerBase@@QAE@XZ": {
+        "va": 281931280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FArchive@@QAE@XZ": {
+        "va": 277912368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UFileSaver@@6BULinkerBase@@@": {
+        "va": 286469640,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UFileSaver@@6BFArchive@@@": {
+        "va": 286469544,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "998bfe9f1e79454cb8c1b22e86aa1e0add29379c4deb86305e26ab41539aadfa",
+      "inputs_sha256": "d3b356441dd63ebf6fe729ef6c7c51458135172e2d089557141928e60524e0b7"
+    }
+  },
+  {
+    "id": "u-linker-save-operator-write-3df090",
+    "offset": 4059280,
+    "size": 45,
+    "inputs": [
+      "src/campaign/object/linker_save_references.cpp",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "??6ULinkerSave@@UAEAAVFArchive@@AAUFName@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/linker_save_references_71.obj src/campaign/object/linker_save_references.cpp",
+    "identification": "ULinkerSave::operator<< (0x3df090): the number of a name in the name table",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 281903280,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0ba106edd328339b0892cb5fdf454ecf83e2064b2f5bd28efacf286ef3cc1cd2",
+      "inputs_sha256": "9d08190d77da1ed30ae64abb98ce7ba23d3a55e686d34802d54272de93ea71d4"
+    }
+  },
+  {
+    "id": "u-linker-save-operator-write-3df0c0",
+    "offset": 4059328,
+    "size": 62,
+    "inputs": [
+      "src/campaign/object/linker_save_references.cpp",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/app_memory.h",
+      "src/unreal_types.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "??6ULinkerSave@@UAEAAVFArchive@@AAPAVUObject@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/linker_save_references_71.obj src/campaign/object/linker_save_references.cpp",
+    "identification": "ULinkerSave::operator<< (0x3df0c0): the number of an object, above 0 an export and below 0 an import, 0 for none",
+    "link_bindings": {
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 281903280,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "108bb0c2aeb0f239ee53233fab2ee2a3704ede048a44c126c4bc54d2191588b7",
+      "inputs_sha256": "bc53d344c4ac90736d89447b04fc9d7686853a29832ae41fdceb5a8480f378c2"
+    }
+  },
+  {
     "id": "delete-record-3df100",
     "offset": 4059392,
     "size": 33,
@@ -18986,6 +20786,581 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "u-file-saver-destructor-3df130",
+    "offset": 4059440,
+    "size": 176,
+    "inputs": [
+      "src/campaign/object/linker_save_lifetime.cpp",
+      "src/campaign/object/conditional_destroy.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/lazy_array.h"
+    ],
+    "rebuilt_symbol": "??1UFileSaver@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/linker_save_lifetime_71.obj src/campaign/object/linker_save_lifetime.cpp",
+    "identification": "UFileSaver::~UFileSaver: ULinkerSave::~ULinkerSave (0x3df130)",
+    "link_bindings": {
+      "??_7UFileSaver@@6BULinkerBase@@@": {
+        "va": 286469640,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UFileSaver@@6BFArchive@@@": {
+        "va": 286469544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@H@@QAEXHHH@Z": {
+        "va": 278040944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7FArchive@@6B@": {
+        "va": 285965928,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1ULinkerBase@@UAE@XZ": {
+        "va": 281931024,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6f2abefcf8cdeea6ca5e7f5adc049fd0dfa20f29f6d8e333f53f8ab75f44c0a4",
+      "inputs_sha256": "88ff6b1cf1f8c2c5b04ecb9b392e70486f1981be813de42c33a9bf1c0737abed"
+    }
+  },
+  {
+    "id": "u-object-save-config-3df1e0",
+    "offset": 4059616,
+    "size": 1498,
+    "inputs": [
+      "src/campaign/object/save_config.cpp",
+      "src/campaign/core/compiled_out_check.h",
+      "src/campaign/core/config_cache.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/config_maps.h",
+      "src/campaign/core/fstring_inline.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/field_iterator.h",
+      "src/campaign/object/full_path.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/object/object_iterator.h",
+      "src/campaign/object/property.h"
+    ],
+    "rebuilt_symbol": "?SaveConfig@UObject@@QAEXKPBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/save_config_71g.obj src/campaign/object/save_config.cpp",
+    "identification": "UObject::SaveConfig (0x3df1e0): writes the properties that have all of Flags. The section is named after the class or, for a class whose objects have settings of their own, after the object. After that the default objects of all classes that share the settings read them again.",
+    "link_bindings": {
+      "__chkstk": {
+        "va": 284365296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjTransientPkg@UObject@@2PAV1@A": {
+        "va": 288432120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetName@UObject@@QBEPBGXZ": {
+        "va": 277905072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??DFName@@QBEPBGXZ": {
+        "va": 277904992,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FString@@QAE@PBG@Z": {
+        "va": 277920256,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IterateToNext@?$TFieldIterator@VUProperty@@@@IAEXXZ": {
+        "va": 277977744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNameTextIndex@@3HA": {
+        "va": 288415676,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GNameTexts@@3PAY0GE@GA": {
+        "va": 288194488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 288415680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CopyAnsiToUnicode@@YAPAGPAGPBD@Z": {
+        "va": 281857504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStaticString1024@@YAPAGXZ": {
+        "va": 281851184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z": {
+        "va": 281906976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@": {
+        "va": 285966936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrcat@@YAPAGPAGPBG@Z": {
+        "va": 281849360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19KLMLHLJG@?$AAN?$AAo?$AAn?$AAe?$AA?$AA@": {
+        "va": 285977480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appSprintf@@YAHPAGPBGZZ": {
+        "va": 281850064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VUArrayProperty@@@@YAPAVUArrayProperty@@PAVUObject@@@Z": {
+        "va": 277966576,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$Cast@VUMapProperty@@@@YAPAVUMapProperty@@PAVUObject@@@Z": {
+        "va": 281905872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 287507804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TMapBase@VFString@@V1@@@QAEHABVFString@@@Z": {
+        "va": 281930720,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277920368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@?$TMapBase@VFString@@V1@@@QAEAAVFString@@ABV2@0@Z": {
+        "va": 278017264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BM@DIEPENBB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AA_?$AAW?$AAO?$AAR?$AAD?$AA?$AA@": {
+        "va": 285964504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@G@@QAEXHHH@Z": {
+        "va": 277903120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UClass@@2PAV1@A": {
+        "va": 288432364,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUClass@UClass@@SAPAV1@PBG@Z": {
+        "va": 281961920,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUClass@UClass@@SAXXZ": {
+        "va": 281963952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??EFObjectIterator@@QAEXXZ": {
+        "va": 277905488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@NCKJFLOJ@?$AA?$CF?$AAs?$AA?$FL?$AA?$CF?$AAi?$AA?$FN?$AA?$AA@": {
+        "va": 286468588,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadConfig@UObject@@QAEXHPAVUClass@@PBG@Z": {
+        "va": 281925472,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "2e73d597507f806116dd29d50813e9dabd312478e6383a8cf66e26246aa25c1f",
+      "inputs_sha256": "a86edaa52e3242566743493a59dd690c157a900608251c62fb2316ec9898d530"
+    }
+  },
+  {
+    "id": "u-object-global-set-property-3df7c0",
+    "offset": 4061120,
+    "size": 288,
+    "inputs": [
+      "src/campaign/object/global_property.cpp",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_iterator.h",
+      "src/campaign/object/property.h"
+    ],
+    "rebuilt_symbol": "?GlobalSetProperty@UObject@@SAXPBGPAVUClass@@PAVUProperty@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/global_property_71.obj src/campaign/object/global_property.cpp",
+    "identification": "UObject::GlobalSetProperty (0x3df7c0): the value goes into the defaults of the class and into its file of settings, with Immediate into all living objects of the class too",
+    "link_bindings": {
+      "?PrivateStaticClass@UObject@@2PAVUClass@@A": {
+        "va": 288432204,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUObject@UObject@@SAPAVUClass@@PBG@Z": {
+        "va": 281908032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUObject@UObject@@SAXXZ": {
+        "va": 281901984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??EFObjectIterator@@QAEXXZ": {
+        "va": 277905488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SaveConfig@UObject@@QAEXKPBG@Z": {
+        "va": 281932256,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4804315cf4ba96871286422759ffc744247bab79bf77f55f803796f8c2301201",
+      "inputs_sha256": "f2ccb4918294e9b61268e47fb22b97d889041a08e4c83b5630a1718f8b48b716"
+    }
+  },
+  {
+    "id": "u-object-create-package-3df950",
+    "offset": 4061520,
+    "size": 183,
+    "inputs": [
+      "src/campaign/object/create_package.cpp",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/conditional_destroy.h",
+      "src/campaign/object/package.h"
+    ],
+    "rebuilt_symbol": "?CreatePackage@UObject@@SAPAV1@PAV1@PBG@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/create_package_71.obj src/campaign/object/create_package.cpp",
+    "identification": "UObject::CreatePackage (0x3df950): the package of that name inside Outer, a new one if there is none yet",
+    "link_bindings": {
+      "?ResolveName@@YAHAAPAVUObject@@AAPBGHH@Z": {
+        "va": 281934352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UPackage@@2PAVUClass@@A": {
+        "va": 288432236,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUPackage@UPackage@@SAPAVUClass@@PBG@Z": {
+        "va": 281923328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUPackage@UPackage@@SAXXZ": {
+        "va": 281909744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGH@Z": {
+        "va": 281935328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FName@@QAE@PBGW4EFindName@@@Z": {
+        "va": 281888656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GError@@3PAVFOutputDevice@@A": {
+        "va": 287082644,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPackageClass@@YAPAVUClass@@XZ": {
+        "va": 277878624,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticAllocateObject@UObject@@SAPAV1@PAVUClass@@PAV1@UFName@@K1PAVFOutputDevice@@11@Z": {
+        "va": 281936800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UBoundPackage@@6B@": {
+        "va": 286468824,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?BindPackage@@YAXPAVUPackage@@@Z": {
+        "va": 281918000,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9d8b69e99eebbbf5243b0e9d297a8d5ca1bcabb77b6d44f05038720649ae3324",
+      "inputs_sha256": "154055cea6fd1e8724581bbcbe723c6c45504ca7e8ced940b3d4d0a06724b184"
+    }
+  },
+  {
+    "id": "resolve-name-3dfa10",
+    "offset": 4061712,
+    "size": 628,
+    "inputs": [
+      "src/campaign/object/resolve_name.cpp",
+      "src/campaign/core/app_strings.h",
+      "src/unreal_types.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/core/config_cache.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/package.h"
+    ],
+    "rebuilt_symbol": "?ResolveName@@YAHAAPAVUObject@@AAPBGHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/resolve_name_71g.obj src/campaign/object/resolve_name.cpp",
+    "identification": "UObject::ResolveName (0x3dfa10): takes the packages off the front of a name with points in it. They must exist unless Create is set. A name that starts with ini: or usr: stands for the text of that entry in a file of settings.",
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19EEILEMON@?$AAi?$AAn?$AAi?$AA?3?$AA?$AA@": {
+        "va": 286469780,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrnicmp@@YAHPBG0H@Z": {
+        "va": 281849600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19PHLGPLCJ@?$AAu?$AAs?$AAr?$AA?3?$AA?$AA@": {
+        "va": 286469768,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrlen@@YAHPBG@Z": {
+        "va": 281849280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_13JOFGPIOO@?$AA?4?$AA?$AA@": {
+        "va": 285966936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrstr@@YAPBGPBG0@Z": {
+        "va": 281849328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStrcpy@@YAPAGPAGPBG@Z": {
+        "va": 281849424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStaticString1024@@YAPAGXZ": {
+        "va": 281851184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@GINMMDNN@?$AAS?$AAy?$AAs?$AAt?$AAe?$AAm?$AA?$AA@": {
+        "va": 285983088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19PIJILKAI@?$AAU?$AAs?$AAe?$AAr?$AA?$AA@": {
+        "va": 286065940,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GConfig@@3PAVFConfigCache@@A": {
+        "va": 287507804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BO@OALIFBGH@?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAN?$AAo?$AAt?$AAF?$AAo?$AAu?$AAn?$AAd?$AA?$AA@": {
+        "va": 286469736,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LocalizeError@@YAPBGPBG00@Z": {
+        "va": 281855488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appThrowf@@YAXPBGZZ": {
+        "va": 281852368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreatePackage@UObject@@SAPAV1@PAV1@PBG@Z": {
+        "va": 281934160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UPackage@@2PAVUClass@@A": {
+        "va": 288432236,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUPackage@UPackage@@SAPAVUClass@@PBG@Z": {
+        "va": 281923328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUPackage@UPackage@@SAXXZ": {
+        "va": 281909744,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGH@Z": {
+        "va": 281935328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UObject@@2PAVUClass@@A": {
+        "va": 288432204,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUObject@UObject@@SAPAVUClass@@PBG@Z": {
+        "va": 281908032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUObject@UObject@@SAXXZ": {
+        "va": 281901984,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "100df3a33d3d4cf3595085b49e1dd2d81a5fe1b51b18acb583ed4c2b1e1778b2",
+      "inputs_sha256": "00395a40f0d8fea4c8d03e62789085154fc6c9199ea12f6a6f41782de4033a75"
     }
   },
   {
@@ -19130,6 +21505,67 @@
     }
   },
   {
+    "id": "u-file-linker-internal-constructor-3dfd60",
+    "offset": 4062560,
+    "size": 75,
+    "inputs": [
+      "src/campaign/object/linker_load_construction.cpp",
+      "src/campaign/object/conditional_destroy.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/linker.h",
+      "src/campaign/core/lazy_array.h"
+    ],
+    "rebuilt_symbol": "?InternalConstructor@UFileLinker@@SAXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/linker_load_construction_71.obj src/campaign/object/linker_load_construction.cpp",
+    "identification": "ULinkerLoad::InternalConstructor (0x3dfd60)",
+    "link_bindings": {
+      "??0ULinkerBase@@QAE@XZ": {
+        "va": 281931280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FArchive@@QAE@XZ": {
+        "va": 277912368,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UFileLinker@@6BFArchive@@@": {
+        "va": 286469352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UFileLinker@@6BULinkerBase@@@": {
+        "va": 286469448,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b25a5640039fb4ded5a518ac92e4f940e0e637ca2805952d9905024819d2f318",
+      "inputs_sha256": "495d27ec94881e6d5be97ebf79f572c56a6d3cd6e1e117aef81b2755ea3761c1"
+    }
+  },
+  {
     "id": "placement-ulinkersave",
     "offset": 4062640,
     "size": 14,
@@ -19196,6 +21632,64 @@
     }
   },
   {
+    "id": "u-object-static-find-object-3dfde0",
+    "offset": 4062688,
+    "size": 190,
+    "inputs": [
+      "src/campaign/object/find_object.cpp",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "?StaticFindObject@UObject@@SAPAV1@PAVUClass@@PAV1@PBGH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/find_object_71.obj src/campaign/object/find_object.cpp",
+    "identification": "UObject::StaticFindObject (0x3dfde0): an object by name, in one package or, when the package is -1, in any",
+    "link_bindings": {
+      "?ResolveName@@YAHAAPAVUObject@@AAPBGHH@Z": {
+        "va": 281934352,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FName@@QAE@PBGW4EFindName@@@Z": {
+        "va": 281888656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjHash@UObject@@2PAPAV1@A": {
+        "va": 288415712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?IsA@UObject@@QBEHPAVUClass@@@Z": {
+        "va": 277903504,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "cb25363b22dea1e56fcdc4246c7ba38dd9451068e8a3c8e735823d6a4ca97836",
+      "inputs_sha256": "9989c2260f85186800370521fa79bc160fb7ff10ebde6e7990dad5268e72e332"
+    }
+  },
+  {
     "id": "object-lookup-forward",
     "size": 5,
     "offset": 4062880,
@@ -19224,6 +21718,226 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "u-object-register-3dfeb0",
+    "offset": 4062896,
+    "size": 125,
+    "inputs": [
+      "src/campaign/object/register_object.cpp",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/object/field.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h"
+    ],
+    "rebuilt_symbol": "?Register@UObject@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/register_object_71.obj src/campaign/object/register_object.cpp",
+    "identification": "UObject::Register (0x3dfeb0): the two names that the constructor kept as text become a package and a name",
+    "link_bindings": {
+      "?CreatePackage@UObject@@SAPAV1@PAV1@PBG@Z": {
+        "va": 281934160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FName@@QAE@PBGW4EFindName@@@Z": {
+        "va": 281888656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjAvailable@UObject@@2V?$TArray@H@@A": {
+        "va": 288432272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Pop@?$TArray@H@@QAEHXZ": {
+        "va": 279208336,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@?$TArray@PAVUObject@@@@QAEHH@Z": {
+        "va": 279540656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjHash@UObject@@2PAPAV1@A": {
+        "va": 288415712,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "abab0d1f5f5acb7e813158dd99d3e48275bd24016c1365d9b400a4f4ddb7d8d3",
+      "inputs_sha256": "33632c5935d026dd7ff705e8c9575fc9d15522b2825c82a00461f4c5a2594dd3"
+    }
+  },
+  {
+    "id": "u-object-static-exit-3dff30",
+    "offset": 4063024,
+    "size": 611,
+    "inputs": [
+      "src/campaign/object/object_system_exit.cpp",
+      "src/campaign/core/map_template.h",
+      "src/campaign/core/containers.h",
+      "src/unreal_types.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/archive.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/core/preferences_info.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object_iterator.h",
+      "src/campaign/object/registry_object_info.h"
+    ],
+    "rebuilt_symbol": "?StaticExit@UObject@@SAXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/object_system_exit_71.obj src/campaign/object/object_system_exit.cpp",
+    "identification": "UObject::StaticExit (0x3dff30): marks every object and every name as garbage, destroys all of it and frees the lists",
+    "link_bindings": {
+      "?GObjTransientPkg@UObject@@2PAV1@A": {
+        "va": 288432120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjRoot@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?RemoveItem@?$TArray@PAVUObject@@@@QAEHABQAVUObject@@@Z": {
+        "va": 281910816,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PrivateStaticClass@UObject@@2PAVUClass@@A": {
+        "va": 288432204,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_19CKCBDCMG@?$AAC?$AAo?$AAr?$AAe?$AA?$AA@": {
+        "va": 285964628,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUObject@UObject@@SAPAVUClass@@PBG@Z": {
+        "va": 281908032,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUObject@UObject@@SAXXZ": {
+        "va": 281901984,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??EFObjectIterator@@QAEXXZ": {
+        "va": 277905488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432260,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Names@FName@@2V?$TArray@PAUFNameEntry@@@@A": {
+        "va": 288415680,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GPurgeNativeObjects@@3HA": {
+        "va": 287516696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PurgeGarbage@UObject@@SAXXZ": {
+        "va": 281903056,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CC@MPCLFCJJ@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAU?$AAO?$AAb?$AAj?$AAe?$AAc?$AAt?$AA?$CK?$AA?$AA@": {
+        "va": 285974908,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjLoaded@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BI@MLDJLOOK@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAI?$AAN?$AAT?$AA?$AA@": {
+        "va": 285983064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjAvailable@UObject@@2V?$TArray@H@@A": {
+        "va": 288432272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjLoaders@UObject@@2V?$TArray@PAVULinkerLoad@@@@A": {
+        "va": 288432284,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjRegistrants@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432308,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjPreferences@@3V?$TArray@UFPreferencesInfo@@@@A": {
+        "va": 288432320,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TArray@UFPreferencesInfo@@@@QAEXH@Z": {
+        "va": 281923440,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjRegistryObjects@@3V?$TArray@UFRegistryObjectInfo@@@@A": {
+        "va": 288432332,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TArray@UFRegistryObjectInfo@@@@QAEXH@Z": {
+        "va": 277928528,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjPackageRemap@@3PAV?$TMap@UFName@@U1@@@A": {
+        "va": 288415708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@UTPair@?$TMapBase@UFName@@U1@@@@@QAEXHHH@Z": {
+        "va": 281911504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjInitialized@UObject@@2HA": {
+        "va": 288432096,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f10ee69d30eb7d46884ea26c4f699330f9c3d9e3c7e2f1a6595ae8d6d5b87304",
+      "inputs_sha256": "8b7ac63054b515ac62d67420820d0e26377509093bf0c9f4efc80302c1de8437"
     }
   }
 ]

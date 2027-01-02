@@ -13,7 +13,8 @@ struct FEngineMemory : public FMemStack {
     void Initialize(INT InDefaultChunkSize);            // 0x401c60
 };
 
-// VIEW: part of UEPCGameOptions, to be joined with pc_game_options.h: the class object is created on first use.
+// VIEW: part of UEPCGameOptions, to be joined with pc_game_options.h: the class object is created
+// on first use.
 class UEPCGameOptions : public UObject {
 public:
     virtual ~UEPCGameOptions();
@@ -23,7 +24,8 @@ public:
     DECLARE_LAZY_CLASS_IN(UEPCGameOptions, L"Engine")
 };
 
-// The counters behind UEngine::Stats: 0x14 bytes. The tag of its allocation is FStats; the members are not known.
+// The counters behind UEngine::Stats: 0x14 bytes. The tag of its allocation is FStats; the members
+// are not known.
 struct FEngineStats {
     INT unk_0;
     INT unk_4;
@@ -35,7 +37,8 @@ struct FEngineStats {
 };
 
 extern UEPCGameOptions *GPCGameOptions;                 // 0x111f9f64, the name is invented
-// The address of the cache. WinMain keeps that of its last parameter here before. 0x112327dc, the name is invented.
+// The address of the cache. WinMain keeps that of its last parameter here before. 0x112327dc, the
+// name is invented.
 extern FMemCache *GCacheAddress;
 
 // Fills five tables of numbers. 0x10d780, the name is a guess

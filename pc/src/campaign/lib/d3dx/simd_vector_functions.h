@@ -104,8 +104,8 @@ D3DXVECTOR4 *__stdcall SIMD(D3DXVec4Transform)(
     return out;
 }
 
-// sse_D3DXVec2Normalize: the vector with length one, or zero for a vector that is too short. Entry Vec2Normalize of
-// the table for the processor names it.
+// sse_D3DXVec2Normalize: the vector with length one, or zero for a vector that is too short. It stands in no
+// table; the name follows from what it computes.
 D3DXVECTOR2 *__stdcall SIMD(D3DXVec2Normalize)(D3DXVECTOR2 *out, const D3DXVECTOR2 *vector)
 {
     F32vec1 x = _mm_set_ss(vector->x);

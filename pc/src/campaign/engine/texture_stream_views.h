@@ -161,7 +161,7 @@ typedef TMap<UTexture *, UProperty *> FTextureProperties;
 class UTexStreamer : public UObject {
 public:
     UTexStreamer();                                                     // 0x1b0170
-    void Setup(UBOOL bInActive);                                        // 0x1acaa0
+    void Setup(ULevel *InLevel);                                        // 0x1acaa0
     UBOOL Exec(const TCHAR *Cmd, FOutputDevice &Ar);                    // 0x1acb40
     UBOOL IsIdle() const { return !bActive; }                           // 0x1ac960
     void GetStats(FStreamStats &Stats);                                 // 0x1ad340
@@ -190,6 +190,13 @@ public:
     void Restart();                                                     // 0x1b3570
 
     DWORD GetLoadSize(FStreamEntry *Entry);                             // 0x1ad1e0
+    // Whether textures are wanted or on their way
+    UBOOL HasWantedTextures()
+    {
+        FStreamStats Stats;
+        GetStats(Stats);
+        return Stats.NumWanted > 0 || Stats.NumLoading > 0;
+    }
 
     TArray<UTexture *>    Loaded;           // 0x28
     TArray<UTexture *>    Unwanted;         // 0x34

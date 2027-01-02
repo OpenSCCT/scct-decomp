@@ -1,4 +1,5 @@
-// engine_init.cpp -- UEngine::Init: the names of the script events, the memory and the objects that every engine has
+// engine_init.cpp -- UEngine::Init: the names of the script events, the memory and the objects that
+// every engine has
 #include "engine.h"
 #include "editor_globals.h"
 #include "engine_init_views.h"
@@ -19,7 +20,8 @@ inline const TCHAR *UObject::GetName() const
     return *Name;
 }
 
-// UGlobalTempObjects::UGlobalTempObjects: the same body as in global_temp_objects.cpp; retail expands it here.
+// UGlobalTempObjects::UGlobalTempObjects: the same body as in global_temp_objects.cpp; retail
+// expands it here.
 inline UGlobalTempObjects::UGlobalTempObjects()
 {
     AddToRoot();
@@ -27,8 +29,8 @@ inline UGlobalTempObjects::UGlobalTempObjects()
 
 // UEngine::Init
 //
-// Makes the event names, sets up the memory stack and the cache, and makes the objects that the engine keeps for good.
-// Slot 25 of the table; UGameEngine::Init calls it first.
+// Makes the event names, sets up the memory stack and the cache, and makes the objects that the
+// engine keeps for good. Slot 25 of the table; UGameEngine::Init calls it first.
 void UEngine::Init()
 {
     GEngine = this;

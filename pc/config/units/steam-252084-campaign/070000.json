@@ -5083,7 +5083,7 @@
     "rebuilt_symbol": "?GetSimpleBitmap@UTexture@@UAEPAVUBitmapMaterial@@AAH000AAE0@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::GetSimpleBitmap: the texture itself; it says whether its texels are masked. The name is from material.h.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -5094,7 +5094,7 @@
     },
     "match": {
       "bytes_sha256": "7ca9cf48a3499a2e6ee9901aceb1ca49720fd44c36dfcf3df25898e7f94f6e7b",
-      "inputs_sha256": "d3c3797d27770ef5d58545d52cbf2fc1f4ccdbdee50ff07ce74f1e101b4737ed"
+      "inputs_sha256": "f6a3cbf3f8bcb51e6ccf7361715d4d6e0ba7a4645a4995231872bd1b9da7503d"
     }
   },
   {
@@ -5164,7 +5164,7 @@
     "rebuilt_symbol": "?NextFrame@UTexture@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::NextFrame: shows the next texture of the animation, or the first one again. The name is invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -5175,7 +5175,7 @@
     },
     "match": {
       "bytes_sha256": "9c5744bcd03b2e66af817b0a526258d991337620462693e0a2bf88212103b630",
-      "inputs_sha256": "5c851a1234fe3539098e43f3aa3928ee791e7cb9058fbdefe3a32b77ac376b4c"
+      "inputs_sha256": "d42c20ee7834c597d494ffd5075a37e1594e008cf948c7b2495ca78be01cf34b"
     }
   },
   {
@@ -5398,6 +5398,62 @@
     }
   },
   {
+    "id": "u-texture-update-device-74380",
+    "offset": 476032,
+    "size": 40,
+    "inputs": [
+      "src/campaign/materials/texture_methods.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/feedback_context.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/engine/engine_clock.h"
+    ],
+    "rebuilt_symbol": "?UpdateDevice@UTexture@@UAEHPAVUTextureDevice@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
+    "identification": "UTexture::UpdateDevice: gives the device new texels. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "dfe7271e0294e5676a2f069fcbe8f0c559af881d9854987d66e6511fed1f5aae",
+      "inputs_sha256": "1742e97bb886dbde3ed4fc0925468c650e5034ebfd41df5b0fb53f907c146845"
+    }
+  },
+  {
     "id": "copy-event-name-event-name-743b0",
     "offset": 476080,
     "size": 27,
@@ -5614,7 +5670,7 @@
     "rebuilt_symbol": "?GetRevision@FStaticTexture@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticTexture::GetRevision: another number when a texture that changes has got new texels",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -5625,7 +5681,7 @@
     },
     "match": {
       "bytes_sha256": "c8dccda65d140ef8bfa97fb6f6844c030be73a5d8a1ef8d68b15223166b8a0e0",
-      "inputs_sha256": "fb8ad0300d7d30880f68d840933147dcc8df2208a551c4cdc4947090b8faca1f"
+      "inputs_sha256": "5a79bff7ed8507b83bedc206dd5fde517308986473f0b15c708a7532e52f4cfc"
     }
   },
   {
@@ -5811,7 +5867,7 @@
     "rebuilt_symbol": "?VirtualSlot1@FStaticTexture@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticTexture::VirtualSlot1: the data that the texture keeps for the device. The name is not known.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -5822,7 +5878,7 @@
     },
     "match": {
       "bytes_sha256": "7c3f2690911022aaac89ea46a6a29e4c83e289df977a6fe34ce67487ee1b272c",
-      "inputs_sha256": "108ac2167b43d8c11442f7fd807ca8da0411157c856bfdf00cbdd1525ca46151"
+      "inputs_sha256": "944fffa3fe28a24d7afc25f20732da39311a2bd84fde37b9a237adfdef8bdc0d"
     }
   },
   {
@@ -5864,7 +5920,7 @@
     "rebuilt_symbol": "?GetRevision@FStaticCubemap@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetRevision: another number when the cube map or one of its sides has changed",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -5875,7 +5931,7 @@
     },
     "match": {
       "bytes_sha256": "e0cfa0200008fa5c7282bbf9bb9066005edd3613d98b6a6864df60bb03f9af0e",
-      "inputs_sha256": "0327d0cd96d2b5e01ddd6d2f2647719c33b17ffe2db6185b59e1b9a44e4b7be2"
+      "inputs_sha256": "90088114c9a55f502d8f267449dd83e062103bcbd7d865a4f9c552891f832d45"
     }
   },
   {
@@ -5917,7 +5973,7 @@
     "rebuilt_symbol": "?VirtualSlot1@FStaticCubemap@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::VirtualSlot1: the data that the cube map keeps for the device. The name is not known.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -5928,7 +5984,7 @@
     },
     "match": {
       "bytes_sha256": "7c3f2690911022aaac89ea46a6a29e4c83e289df977a6fe34ce67487ee1b272c",
-      "inputs_sha256": "22b05a4fcbc63ca092e2f410e0598cc787b05ee0ec41ad672e7d4910aaf12454"
+      "inputs_sha256": "7e5113cde2249775b4aab28447d87248d2b9aaacbaffdf756a64e4e4dfd279e7"
     }
   },
   {
@@ -6258,6 +6314,78 @@
     }
   },
   {
+    "id": "u-procedural-texture-prepare-746f0",
+    "offset": 476912,
+    "size": 220,
+    "inputs": [
+      "src/campaign/materials/procedural_texture_drawing.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h"
+    ],
+    "rebuilt_symbol": "?Prepare@UProceduralTexture@@UAEHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_texture_drawing_71.obj src/campaign/materials/procedural_texture_drawing.cpp",
+    "identification": "UProceduralTexture: functions of the table 0x110c12b0 by their slot, members from the script class Engine.ProceduralTexture (TexUSize, TexVSize, Shader, ProceduralRenderInterface, bActive)",
+    "link_bindings": {
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 285964460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FAuxRenderTarget@@QAE@HHW4ETextureFormat@@@Z": {
+        "va": 279601136,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "811f37a2b3a761196ee416f53da75b3542c7113f42cd8e97c102d3d374487f0d",
+      "inputs_sha256": "2316a8dcc01898eb84087cbe1d692b4eb45bca377f2fcb430468c263ec6a1bd1"
+    }
+  },
+  {
     "id": "campaign-leaf-0747d0",
     "offset": 477136,
     "size": 95,
@@ -6280,6 +6408,72 @@
     "match": {
       "bytes_sha256": "91ba3bde72917b13df462c267bb75a12670cebed7face6982de0d120582dc4e7",
       "inputs_sha256": "af01c41bd4d27c14951fdbf7ac0f3ee6226ebed586047610059b10952bb6ac5a"
+    }
+  },
+  {
+    "id": "get-line-wraps-74830",
+    "offset": 477232,
+    "size": 187,
+    "inputs": [
+      "src/campaign/materials/procedural_lines.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?GetLineWraps@@YAHAAEMMMM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_lines_71.obj src/campaign/materials/procedural_lines.cpp",
+    "identification": "UProceduralTexture slot 70 (table 0x110c12b0) and the two static functions that only it calls; members from the script class Engine.ProceduralTexture, the meaning of the lines from the code itself",
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GExtraProceduralLines": {
+        "va": 286986712,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "aa84dfed7695693ec242f245dd17f899897e67bf3ac711e6e256752a80df1449",
+      "inputs_sha256": "d17e5e84820e3b203c36aa33a4333570abed07d2b4510bba4e9b789223227268"
     }
   },
   {
@@ -6362,6 +6556,71 @@
     }
   },
   {
+    "id": "u-cubemap-destroy-74970",
+    "offset": 477552,
+    "size": 67,
+    "inputs": [
+      "src/campaign/materials/cubemap_methods.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/feedback_context.h",
+      "src/campaign/engine/editor_globals.h"
+    ],
+    "rebuilt_symbol": "?Destroy@UCubemap@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cubemap_methods_71.obj src/campaign/materials/cubemap_methods.cpp",
+    "identification": "UCubemap::Destroy: gives back what the render device saw of the cube map",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Destroy@UObject@@UAEXXZ": {
+        "va": 281906848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "94ee90204c8bf0d702943b70c2fb305a1170d8935c2d8361df926050acb11983",
+      "inputs_sha256": "92594b6fd41e5f672295a102b67cb68c676d948be71d38ae58df724e5905d94f"
+    }
+  },
+  {
     "id": "campaign-leaf-0749c0",
     "offset": 477632,
     "size": 46,
@@ -6386,6 +6645,61 @@
     }
   },
   {
+    "id": "u-cubemap-update-device-749f0",
+    "offset": 477680,
+    "size": 72,
+    "inputs": [
+      "src/campaign/materials/cubemap_methods.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/feedback_context.h",
+      "src/campaign/engine/editor_globals.h"
+    ],
+    "rebuilt_symbol": "?UpdateDevice@UCubemap@@UAEHPAVUTextureDevice@@HH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cubemap_methods_71.obj src/campaign/materials/cubemap_methods.cpp",
+    "identification": "UCubemap::UpdateDevice: gives the device new texels of all sides. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f85436aa3bd79164bbc21a4b2d8c2f5be17e1c477550ea4381cf821fa26926a4",
+      "inputs_sha256": "c8316f0f106a4e97e0a4fb8ad7b2e74ec31cb0e4e20baa6256fc5e9cb2477384"
+    }
+  },
+  {
     "id": "copy-read-word-55e510-74a40",
     "offset": 477760,
     "size": 7,
@@ -6407,6 +6721,71 @@
     "match": {
       "bytes_sha256": "923d6f5cd887abde3b92c69ff15385a61bfd602a30f7b3e9bd53278560ed3e1d",
       "inputs_sha256": "c9f559895df512229e7150eb4faf876d2a6d697daad6942fc330947d33846ae2"
+    }
+  },
+  {
+    "id": "u-volume-texture-destroy-74a50",
+    "offset": 477776,
+    "size": 67,
+    "inputs": [
+      "src/campaign/materials/cubemap_methods.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/feedback_context.h",
+      "src/campaign/engine/editor_globals.h"
+    ],
+    "rebuilt_symbol": "?Destroy@UVolumeTexture@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cubemap_methods_71.obj src/campaign/materials/cubemap_methods.cpp",
+    "identification": "UVolumeTexture::Destroy: gives back what the render device saw of the volume texture",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Destroy@UObject@@UAEXXZ": {
+        "va": 281906848,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0b19eb854fc147fe525d1ade773b4a9a1245a263ca3dbfe08e8870d85364b996",
+      "inputs_sha256": "49828a60e3f925ff3e4b0255021d0f01b2a255422bbc7ea05a39ac79af850b39"
     }
   },
   {
@@ -7010,6 +7389,41 @@
     "match": {
       "bytes_sha256": "e426323bd2fb6b92b62c0922900feb143223116c5a9d61098841fb2e7c922a4e",
       "inputs_sha256": "f320caffdd7f8991d080056c5bfa2ca85b13d233826d6f66d632e517807d16e1"
+    }
+  },
+  {
+    "id": "f-divided-plane-operator-divide-74c20",
+    "offset": 478240,
+    "size": 55,
+    "inputs": [
+      "src/campaign/math/color_conversion.cpp",
+      "src/campaign/math/app_math.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/math/packed_color.h"
+    ],
+    "rebuilt_symbol": "??KFDividedPlane@@QBE?AUFPlane@@M@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/color_conversion_71.obj src/campaign/math/color_conversion.cpp",
+    "identification": "FPlane::operator/: all four parts divided by a number",
+    "link_bindings": {
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a32e6e4b7fb9f64e9562289fecd301acc0eb2072bac75e2de5066e5c941a79ad",
+      "inputs_sha256": "de83a72e335270e2d11db7c6da4e1bb6920517a5e8efb130550f709669dd5883"
     }
   },
   {
@@ -8043,6 +8457,35 @@
     }
   },
   {
+    "id": "f-packed-color-pack-75070",
+    "offset": 479344,
+    "size": 34,
+    "inputs": [
+      "src/campaign/math/color_conversion.cpp",
+      "src/campaign/math/app_math.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/math/packed_color.h"
+    ],
+    "rebuilt_symbol": "?Pack@FPackedColor@@QBEGXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/color_conversion_71.obj src/campaign/math/color_conversion.cpp",
+    "identification": "FPackedColor::Pack: Five bits each of red, green and blue. Blue stays where it was. The name is invented.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "88635e31769b8600a6121dc1e6fb4a4fc2085d02939bc723ebcf8abfafafb295",
+      "inputs_sha256": "caeb60ef02f102ee2ce2c5216ccf23e9178693f759c2a2b61adabec1e873181d"
+    }
+  },
+  {
     "id": "f-color-plane-750a0",
     "offset": 479392,
     "size": 83,
@@ -8684,6 +9127,57 @@
     }
   },
   {
+    "id": "f-get-hsv-752d0",
+    "offset": 479952,
+    "size": 396,
+    "inputs": [
+      "src/campaign/math/color_conversion.cpp",
+      "src/campaign/math/app_math.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/math/packed_color.h"
+    ],
+    "rebuilt_symbol": "?FGetHSV@@YA?AUFPlane@@EEE@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/color_conversion_71.obj src/campaign/math/color_conversion.cpp",
+    "identification": "FGetHSV: the colour of a hue, a saturation and a brightness. The name is from Versus.",
+    "link_bindings": {
+      "__real@40c00000": {
+        "va": 285975092,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3b800000": {
+        "va": 285975160,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3b808081": {
+        "va": 285975156,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "bc93ca331b8937812fd461b6045a4c904238811bb283b288000316d22fb043b8",
+      "inputs_sha256": "92d0252c509b049dc3dbee383d078c3bc40d2fe0bf8cf9189b3ed48dc3cfc47a"
+    }
+  },
+  {
     "id": "u-texture-update-75460",
     "offset": 480352,
     "size": 79,
@@ -8725,7 +9219,7 @@
     "rebuilt_symbol": "?Update@UTexture@@UAEXN@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::Update: lets the time run to the given one. The name is invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -8736,7 +9230,7 @@
     },
     "match": {
       "bytes_sha256": "877bfb7cd68a8503fa2f71f8cfc5c4a94a988403d00f984d1686aef93c30d80d",
-      "inputs_sha256": "553c4768f39a3e10ff8e61b558fec40f196bd8eb98f265c63d065645198a09c1"
+      "inputs_sha256": "0a60e6f60237839497e22be5633b64b40652eaa973fa40f5a48febda79db33b6"
     }
   },
   {
@@ -8781,7 +9275,7 @@
     "rebuilt_symbol": "?GetFirstMip@UTexture@@QAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::GetFirstMip: the largest size that the detail settings of the player let through, 0 without a client",
     "link_bindings": {
       "?GClient@@3PAVUClient@@A": {
         "va": 287268820,
@@ -8798,7 +9292,7 @@
     },
     "match": {
       "bytes_sha256": "cde4fd6d37468acf86fb89fca8ceaaf19a2368f625141125f2da6dd9d10eb2f3",
-      "inputs_sha256": "27e3cdad060e16e8900525c544bd0f344d906c8b8074e0d15087c9bb9f439cdd"
+      "inputs_sha256": "ee6bfa7a1f9b4ba4c1736858a1a165b76b0e307a2b6b8d7167a78e2e45e4d560"
     }
   },
   {
@@ -8843,7 +9337,7 @@
     "rebuilt_symbol": "?Tick@UTexture@@UAEXM@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::Tick: shows the next textures of the animation that the time and its frame rates ask for",
     "link_bindings": {
       "__real@00000000": {
         "va": 285966880,
@@ -8872,7 +9366,7 @@
     },
     "match": {
       "bytes_sha256": "33d556f5e6cc5453a0c7a08577e555faadf7aac2b4e82cf88b6ad39844eb9e96",
-      "inputs_sha256": "2f7432497da40ad87cdf470de11a0b968845733707f6fa6d1d45df9a64d4869c"
+      "inputs_sha256": "0e8d2ec7f8b4512fc2aee323e840ba6e966a48cff8828268f1d7e2f3ee27707b"
     }
   },
   {
@@ -9074,7 +9568,7 @@
     "rebuilt_symbol": "?LoadMips@UTexture@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::LoadMips: reads the texels of all sizes from the package. The name is invented.",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -9085,7 +9579,7 @@
     },
     "match": {
       "bytes_sha256": "26a5877d950ee4b26b9c096a10e5b540b0811177797c5584f90adf47ee154a82",
-      "inputs_sha256": "fbd07d6c5b9e4abefc1399adc444ec5a5ec60b0c72186e533a735c8b27dcb4da"
+      "inputs_sha256": "6f7837b75e4fb1e43441920730e07b3e941d76ac723e98617fd15996e0288398"
     }
   },
   {
@@ -9150,6 +9644,98 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "u-palette-arrange-shades-758d0",
+    "offset": 481488,
+    "size": 287,
+    "inputs": [
+      "src/campaign/materials/palette_colors.cpp",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object_iterator.h"
+    ],
+    "rebuilt_symbol": "?ArrangeShades@UPalette@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/palette_colors_71.obj src/campaign/materials/palette_colors.cpp",
+    "identification": "UPalette: this is the class of UObject whose colour array stands at 0x28; 0x7c870 walks over TObjectIterator<UPalette> and is called by UTextureFactory; the other two stand beside it in the object file",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7eb8cbd9408c010ba6f70f6955d4bd836ba7c34e1915955a3591c93869ccacee",
+      "inputs_sha256": "6a212876f3435e193fea4901f543b5686e87e7ab378741f04c72e9a455618eae"
+    }
+  },
+  {
+    "id": "u-palette-best-match-759f0",
+    "offset": 481776,
+    "size": 196,
+    "inputs": [
+      "src/campaign/materials/palette_colors.cpp",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object_iterator.h"
+    ],
+    "rebuilt_symbol": "?BestMatch@UPalette@@QAEEUFColor@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/palette_colors_71.obj src/campaign/materials/palette_colors.cpp",
+    "identification": "UPalette: this is the class of UObject whose colour array stands at 0x28; 0x7c870 walks over TObjectIterator<UPalette> and is called by UTextureFactory; the other two stand beside it in the object file",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "71edea1434ec726e80a1a15fa88951facf1aeacc93722f391084faae379efa14",
+      "inputs_sha256": "39050398be55a230ee0bd6056dc9fff4a201f9f035db53d6d3e50f5053c930c6"
     }
   },
   {
@@ -9471,7 +10057,7 @@
     "rebuilt_symbol": "?GetFirstMip@FStaticTexture@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticTexture::GetFirstMip: the largest size that the detail settings of the player let through",
     "link_bindings": {
       "?GClient@@3PAVUClient@@A": {
         "va": 287268820,
@@ -9488,7 +10074,7 @@
     },
     "match": {
       "bytes_sha256": "2cc9fdf011072fc9334c2c7eb35f97c2f28730aa3f654d0c5b7232921f63cc91",
-      "inputs_sha256": "f19e42e483d36cee084d2ce48da5778c9ebe6638e7e581f15584e170a03f1c30"
+      "inputs_sha256": "74ae2b1151c970d66e3bdc67e766b2c0e2f50b99c6c9599fbf05250661798206"
     }
   },
   {
@@ -9555,7 +10141,7 @@
     "rebuilt_symbol": "?GetRawTextureData@FStaticTexture@@UAEPAXH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticTexture::GetRawTextureData: the texels of one size, which are read from the package first",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -9566,7 +10152,7 @@
     },
     "match": {
       "bytes_sha256": "cfb3cbf56cc56ccfe3379f927e0a988964448f78eff4ba14e4d1e8c1b001019b",
-      "inputs_sha256": "2dbf417118dfc7194b8ced26845288c2b56f4887bac19cbb2b6ab8463fb2ab3c"
+      "inputs_sha256": "f6cf4a976ad17ee27a56d713ea62a36e9bd63dff61e56f1af878b09a8e943c19"
     }
   },
   {
@@ -9662,7 +10248,7 @@
     "rebuilt_symbol": "?GetFace@FStaticCubemap@@UAEPAVFTexture@@H@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetFace: one of the six textures as it is at this time",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -9673,7 +10259,7 @@
     },
     "match": {
       "bytes_sha256": "f63eb4d663209bfa48719e6dc40d3a20b45dcd51a47ccfb0b4eed717eeeb240d",
-      "inputs_sha256": "b4ea3af4ef806738a5bd30d5abc3b93bb36aca41a2e779fcb9902116682d1f8c"
+      "inputs_sha256": "9df7d11d66eec1c285ae88da2f2003e2b350e92c23a6254b79bf13251c1f0df6"
     }
   },
   {
@@ -9756,6 +10342,70 @@
     }
   },
   {
+    "id": "u-procedural-texture-draw-75c70",
+    "offset": 482416,
+    "size": 129,
+    "inputs": [
+      "src/campaign/materials/procedural_texture_drawing.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h"
+    ],
+    "rebuilt_symbol": "?Draw@UProceduralTexture@@UAEHPAVFRenderInterface@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_texture_drawing_71.obj src/campaign/materials/procedural_texture_drawing.cpp",
+    "identification": "UProceduralTexture: functions of the table 0x110c12b0 by their slot, members from the script class Engine.ProceduralTexture (TexUSize, TexVSize, Shader, ProceduralRenderInterface, bActive)",
+    "link_bindings": {
+      "?BeginDraw@UProceduralTexture@@QAEHPAVFRenderInterface@@@Z": {
+        "va": 278349776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "ce8770a71913a740c0ade410c2e7b24f1b27e29b40398cbd7dac17df66407b7c",
+      "inputs_sha256": "ea7aba5d07aee7bc5b6721cbfe3e4bb7d74a394453608ae7e83e4c8cf7d6fbc0"
+    }
+  },
+  {
     "id": "campaign-leaf-075d00",
     "offset": 482560,
     "size": 58,
@@ -9778,6 +10428,64 @@
     "match": {
       "bytes_sha256": "9fb88d535c232146f696a00e8a1f25c7e87cba9f39017fa87cfe9bfa7a94c405",
       "inputs_sha256": "43b25610c7231ea787ae5dd6d7f64a776d8c36ca4e4baf0a6e780e61801a2368"
+    }
+  },
+  {
+    "id": "wrap-procedural-lines-75d40",
+    "offset": 482624,
+    "size": 966,
+    "inputs": [
+      "src/campaign/materials/procedural_lines.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?WrapProceduralLines@@YAXAAV?$TArray@UFProceduralLineVertex@@@@PAE0@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_lines_71.obj src/campaign/materials/procedural_lines.cpp",
+    "identification": "UProceduralTexture slot 70 (table 0x110c12b0) and the two static functions that only it calls; members from the script class Engine.ProceduralTexture, the meaning of the lines from the code itself",
+    "link_bindings": {
+      "__real@3f800000": {
+        "va": 285975104,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "16a30ce62c161072ef7cbb9de7e7581129b63d2dfbfbe012f08cb436fc4a1f15",
+      "inputs_sha256": "7c564e86c1b672553750539baaecc2780afdb99d7a1ec1786bec7a019527f261"
     }
   },
   {
@@ -10258,7 +10966,7 @@
     "rebuilt_symbol": "?Rehash@?$TMapBase@UFName@@PAUFStreamEntry@@@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_maps_71.obj src/campaign/engine/texture_directory_maps.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "TMapBase::Rehash: makes the table of first pairs anew",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -10279,7 +10987,7 @@
     },
     "match": {
       "bytes_sha256": "b4b5998555e0b62a46ec47ee406022c8ce5a62949e67fc153fad022cdc2241b0",
-      "inputs_sha256": "675fddc2733905508ef00ebeb88bf963b55212209e0a6fc533af8a65ce73a8a3"
+      "inputs_sha256": "cb2b42e8a40ad2356300065a24c509c087ed1cb5507e4f061edc917b96f58b1d"
     }
   },
   {
@@ -10340,7 +11048,7 @@
     "rebuilt_symbol": "?Rehash@?$TMapBase@UFName@@PAVUTexture@@@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_maps_71.obj src/campaign/engine/texture_directory_maps.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "TMapBase::Rehash: makes the table of first pairs anew",
     "link_bindings": {
       "?GMalloc@@3PAVFMalloc@@A": {
         "va": 287082656,
@@ -10361,7 +11069,7 @@
     },
     "match": {
       "bytes_sha256": "b4b5998555e0b62a46ec47ee406022c8ce5a62949e67fc153fad022cdc2241b0",
-      "inputs_sha256": "0182cbdeb18e0eb51fe2dcbc003794467fd712631aaa3c911222d38b49df7d06"
+      "inputs_sha256": "a135bb8e73c7ca555f16f149114dc833ae6946ac0437766d54fb46e6214e2390"
     }
   },
   {
@@ -10694,7 +11402,7 @@
     "rebuilt_symbol": "?GetMipBytes@@YAHHHH@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_sizes_71.obj src/campaign/materials/texture_sizes.cpp",
-    "identification": "slot 56 of UTexture (table 0x110c10d8) and the function in line in it, which callers also call; both names are invented after what they compute",
+    "identification": "GetMipBytes: the bytes of one size of a texture. A block of a compressed format has four by four texels. The name is invented.",
     "link_bindings": {
       "?GetTextureBytes@@YAHHH@Z": {
         "va": 278290448,
@@ -10711,7 +11419,46 @@
     },
     "match": {
       "bytes_sha256": "cbdb305ea627f58d1ee65e6de29979ed4042a2f16f7f3c4a9716677b4c021c18",
-      "inputs_sha256": "dd2e6104379fb79e23356a5920a456177847ecbc3b9a32d21b75725bf6492d73"
+      "inputs_sha256": "69f5941e4b2b928bbe9dc97d9d69fa3d0c64f58c57642c4ccab227e38b12d8da"
+    }
+  },
+  {
+    "id": "f-color-constructor-76500",
+    "offset": 484608,
+    "size": 226,
+    "inputs": [
+      "src/campaign/math/color_conversion.cpp",
+      "src/campaign/math/app_math.h",
+      "src/campaign/math/core_math.h",
+      "src/unreal_types.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/math/packed_color.h"
+    ],
+    "rebuilt_symbol": "??0FColor@@QAE@ABUFPlane@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/color_conversion_71.obj src/campaign/math/color_conversion.cpp",
+    "identification": "FColor::FColor: a colour whose parts are given from 0 to 1",
+    "link_bindings": {
+      "__real@437f0000": {
+        "va": 285975108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Half@?1??appFloor@@YAHM@Z@4MB": {
+        "va": 286002380,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "263ac793128da01a52513d1d0fd41d916a74d3f143eae2e6ad7e7bdfd4a86776",
+      "inputs_sha256": "023537507599028d9091e316863ef4d07dfa0aecf65af081eb9659df1b3c0f84"
     }
   },
   {
@@ -10756,7 +11503,7 @@
     },
     "match": {
       "bytes_sha256": "a0e6e1d6780e850696cc468dba9d7b569dadb93d1f2c4da23642836461cacde5",
-      "inputs_sha256": "d9629f540aae20d1f0e788347a6851e68191f93e1570abf90a790295a04640ee"
+      "inputs_sha256": "f7a34fde6a6c254331ac7adb8b09341d68f1d6d163634773fc3257b8eadc8821"
     }
   },
   {
@@ -10861,7 +11608,7 @@
     },
     "match": {
       "bytes_sha256": "5807765be3214424fcccb7d8d5ce293ca761c68bfa85ba5f7f621069789aaa90",
-      "inputs_sha256": "63fa49ac461320eb758da8e5af00c327aa6f18d67347b246debdb34485c086c4"
+      "inputs_sha256": "217e50985c2b9d2d281375391a31fb11f5eeaf2eea60b64186d2acfde4689988"
     }
   },
   {
@@ -10904,7 +11651,7 @@
     "rebuilt_symbol": "?GetDataSize@UTexture@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_sizes_71.obj src/campaign/materials/texture_sizes.cpp",
-    "identification": "slot 56 of UTexture (table 0x110c10d8) and the function in line in it, which callers also call; both names are invented after what they compute",
+    "identification": "UTexture::GetDataSize: the bytes of all sizes. The name is invented.",
     "link_bindings": {
       "?GetTextureBytes@@YAHHH@Z": {
         "va": 278290448,
@@ -10921,7 +11668,52 @@
     },
     "match": {
       "bytes_sha256": "3bdac77276d327ea51c2a54be30893a78550080f59b43961e96780e77e3591b3",
-      "inputs_sha256": "2b0b18869289e0c82be44aeee204e30c46f9699b6bbb0a7bf40655d9c4af6d8f"
+      "inputs_sha256": "59228b9e6ec44417d40480c3e8d4befc179e285aa4269d264d6e9936817304e7"
+    }
+  },
+  {
+    "id": "u-texture-set-max-color-76720",
+    "offset": 485152,
+    "size": 380,
+    "inputs": [
+      "src/campaign/materials/texture_sizing.cpp",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h"
+    ],
+    "rebuilt_symbol": "?SetMaxColor@UTexture@@QAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_sizing_71.obj src/campaign/materials/texture_sizing.cpp",
+    "identification": "UTexture: reached through the table 0x110c10d8 (slot 63) and by member offsets of the script class Engine.Texture; the sizes follow the format names of ETextureFormat",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "87ed5b4765373bdca57034b109210aa2ee01dab6d3863833d06898919052f8c4",
+      "inputs_sha256": "0e636b8b9135e3276ff78946fc5027fe1514a2c5024edebf925f0cd2f11fe733"
     }
   },
   {
@@ -10966,7 +11758,7 @@
     "rebuilt_symbol": "?Clear@UTexture@@UAEXK@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::Clear: fills the texels of all sizes with 0",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -10977,7 +11769,7 @@
     },
     "match": {
       "bytes_sha256": "a96568c9569a69c103f11c47a6f5325d2573db9f9e6f4816d5b94250235d58d7",
-      "inputs_sha256": "0647cd1fcbc3bc8cf8402d4f39afa58bdef3ed2cfdac648fa27a459ab16f2961"
+      "inputs_sha256": "16e75b9943fafbe1588b9d195675beacb2da90d1e45e65808073482136833019"
     }
   },
   {
@@ -11022,7 +11814,7 @@
     "rebuilt_symbol": "?UnloadMips@UTexture@@QAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::UnloadMips: gives the memory of all sizes back. The name is invented.",
     "link_bindings": {
       "??_C@_1BK@KKBMCFBO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAB?$AAY?$AAT?$AAE?$AA?$AA@": {
         "va": 285993384,
@@ -11043,7 +11835,7 @@
     },
     "match": {
       "bytes_sha256": "9ec23a1b4d8c2e606077c1523079810b0bfdcef97782324de4e8237ef3508cd2",
-      "inputs_sha256": "bed6eb0643da128c4a4672bb82804f47b42e80ff4331bc186c07a845d3eca4b2"
+      "inputs_sha256": "a1574dc3d35ec2189846a66b272d5ddd840cae620afbebb5725bd7df8b86de77"
     }
   },
   {
@@ -11189,6 +11981,92 @@
     }
   },
   {
+    "id": "f-static-texture-get-texture-data-76a10",
+    "offset": 485904,
+    "size": 1881,
+    "inputs": [
+      "src/campaign/materials/static_texture_fetch.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/materials/texture_bytes.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/math/packed_color.h"
+    ],
+    "rebuilt_symbol": "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_texture_fetch_71.obj src/campaign/materials/static_texture_fetch.cpp",
+    "identification": "FStaticTexture slot 16 (table 0x110c0eb0); named after its Versus twin in static_texture_fetch.cpp, which writes the same formats",
+    "link_bindings": {
+      "?GetTextureBytes@@YAHHH@Z": {
+        "va": 278290448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@437f0000": {
+        "va": 285975108,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__ftol2": {
+        "va": 284366420,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CopyBytes@@YAXPAXPBXH@Z": {
+        "va": 277877648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Palette@?DL@??GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@H@Z@4PAKA": {
+        "va": 287269888,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Palette@?EH@??GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@H@Z@4PAKA": {
+        "va": 287268864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0ba354fafc39130254f5a30aa01492c72f616398d9ac561be7f6d0f1561e6c4f",
+      "inputs_sha256": "290876351832681f511db9a73bb9a150af1230413652b3abbceabd85cfdcbd29"
+    }
+  },
+  {
     "id": "copy-read-word-1d2f10-77210",
     "offset": 487952,
     "size": 4,
@@ -11210,6 +12088,145 @@
     "match": {
       "bytes_sha256": "2e339cdc5de837ec151dbde90057caeabba18ac3ea32e7c2cffc8f95df41a6ff",
       "inputs_sha256": "15458834a52cb15068adadede9c34b054ea9792793c1c513c65de953f4323735"
+    }
+  },
+  {
+    "id": "u-procedural-texture-get-77220",
+    "offset": 487968,
+    "size": 30,
+    "inputs": [
+      "src/campaign/materials/procedural_texture_visibility.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/actor/level_infos.h",
+      "src/campaign/actor/actor.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/math/lin_interpol.h",
+      "src/campaign/level/level_tick.h",
+      "src/campaign/engine/event_names.h",
+      "src/campaign/script/script_frame.h",
+      "src/campaign/object/function.h",
+      "src/campaign/actor/controllers.h",
+      "src/campaign/level/level.h",
+      "src/campaign/collision/aabb_tree.h",
+      "src/campaign/math/perlin_noise.h",
+      "src/campaign/math/app_math.h",
+      "src/campaign/level/check_result.h",
+      "src/campaign/level/model.h",
+      "src/campaign/render/projector_info.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/level/primitive.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h"
+    ],
+    "rebuilt_symbol": "?Get@UProceduralTexture@@UAEPAVUBitmapMaterial@@NPAVUViewport@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_texture_visibility_71.obj src/campaign/materials/procedural_texture_visibility.cpp",
+    "identification": "UProceduralTexture slot 54 (UBitmapMaterial::Get): enters itself in LevelInfo.visibleProceduralTextures (script member at 0x59c)",
+    "link_bindings": {
+      "?AddVisibleProceduralTexture@AVisibleTexturesLevelInfo@@QAEXPAVUProceduralTexture@@@Z": {
+        "va": 279618864,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d167f7edd91feb8ab72dd057bf63733fd649707c8ce1a07e651fff5ba9885e5e",
+      "inputs_sha256": "00086b9ecdf121e2acb6266ea986c67eccae0578ade8768ac706f3d2b7b65b5b"
+    }
+  },
+  {
+    "id": "u-cubemap-move-to-device-77240",
+    "offset": 488000,
+    "size": 191,
+    "inputs": [
+      "src/campaign/materials/cubemap_methods.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/feedback_context.h",
+      "src/campaign/engine/editor_globals.h"
+    ],
+    "rebuilt_symbol": "?MoveToDevice@UCubemap@@UAEXPAVUTextureDevice@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cubemap_methods_71.obj src/campaign/materials/cubemap_methods.cpp",
+    "identification": "UCubemap::MoveToDevice: gives the device the texels of all sides, one behind the other, and then forgets them. The name is invented.",
+    "link_bindings": {
+      "?UnloadMips@UTexture@@QAEXXZ": {
+        "va": 278358272,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "77eb89923429260c91506917fec33d45942feeb1cee254533c0f5d8fe4ab7dff",
+      "inputs_sha256": "45556963a90c1f1699b7e46c0ca2f35566cc26131ef1c3c7e751c81b01a768c5"
     }
   },
   {
@@ -11294,7 +12311,7 @@
     },
     "match": {
       "bytes_sha256": "77f9ab60fb7b0411ca8da3930226ba54fc9b0a39c5c0d1caf7221433ab0c5621",
-      "inputs_sha256": "03aba2061efc5c68516b8cdfc8dab8d91b6e2bd43bbbbef3a275adb416a1042a"
+      "inputs_sha256": "4b7044561ed8cce7a60a12fb5e27519a966df84eee31778e7e6b9c4ab9cbe76c"
     }
   },
   {
@@ -11349,7 +12366,7 @@
     },
     "match": {
       "bytes_sha256": "a2d005be7e1ea9d4575072e803bb53c52d48dbc576c4f176f793fad8538c1798",
-      "inputs_sha256": "095949f43f6fbf9f4ed2912d91a51cfd0d4940e3c92330a34572a668754ed20f"
+      "inputs_sha256": "4c41d07ca7da57ba2635b6d088fb42fcc773a051372ded90017f36235802633d"
     }
   },
   {
@@ -11937,7 +12954,7 @@
     "rebuilt_symbol": "?CheckTextures@UTexture@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::CheckTextures: the editor warns of a texture for the processor without its mark. The name is from material.h.",
     "link_bindings": {
       "?GIsEditor@@3HA": {
         "va": 287516564,
@@ -11978,7 +12995,7 @@
     },
     "match": {
       "bytes_sha256": "2a438762236818b3ed57558256ef929e7e6bffac8f69023ae5c0547289577c68",
-      "inputs_sha256": "46a7726fc5a9b626f2c4c848160270bdcdbee56fd5596705544b4b2865b1e387"
+      "inputs_sha256": "5145ddc399ebdf7184e7fcfb72ec42c0f848dd140ebeb3e4a9e14398318de5cf"
     }
   },
   {
@@ -12041,7 +13058,7 @@
     },
     "match": {
       "bytes_sha256": "fb6727f8f336d453b9b01ba03046b0bde0d0012d0619a13cbc8c62687bde228d",
-      "inputs_sha256": "ef5bea4e6be18c1d5caf21a6b354887251308b160b429131df3c10dda785ef43"
+      "inputs_sha256": "cd3e0d1dbeb2a6c33d03237968d530c028547dae36713d9ee7f3974defc3734a"
     }
   },
   {
@@ -12092,7 +13109,7 @@
     },
     "match": {
       "bytes_sha256": "5e679dae70b23f02052716d54b7df4fa2ca709facd16df40669c1b1dcba159be",
-      "inputs_sha256": "da73d85796ef613d04aa2db4a2dfe3f652159f96696dce530686be61f18d8e44"
+      "inputs_sha256": "bf82df693d7b12acacd7d6ca199fdea0682ed0ced8bc2c1bf005e0e6ac5017ab"
     }
   },
   {
@@ -12155,7 +13172,7 @@
     },
     "match": {
       "bytes_sha256": "e4f5f6c87a7108918f8c7217ba4e6e2b33b61b0b49e846a0f66c921ff473c8d8",
-      "inputs_sha256": "f2b15f5dd94c9a9502a9649d2741d06e4f648fbab1c5a4086a408ee4745a026d"
+      "inputs_sha256": "0ce7e333661dc80a5bd21907e594539a1fd0424c72c593d52bd83b865c0edaa4"
     }
   },
   {
@@ -12197,7 +13214,7 @@
     "rebuilt_symbol": "?GetWidth@FStaticCubemap@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetWidth: that of the first side, 4 without one",
     "link_bindings": {
       "??_7FStaticTexture@@6B@": {
         "va": 286002864,
@@ -12218,7 +13235,7 @@
     },
     "match": {
       "bytes_sha256": "85f420d5c06eeee5430edc65eaa4b3fc1f478c1d42c87f084be540933112bd1c",
-      "inputs_sha256": "eb6e657c997c72b84b8e33fd095f8b4489dc10e943a742f0fff2af88b9158c5a"
+      "inputs_sha256": "c34036a3b72d6dfc85cb23231321a0f9af71dbc2c4f98309a0c60b67b0715564"
     }
   },
   {
@@ -12260,7 +13277,7 @@
     "rebuilt_symbol": "?GetHeight@FStaticCubemap@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetHeight: that of the first side, 4 without one",
     "link_bindings": {
       "??_7FStaticTexture@@6B@": {
         "va": 286002864,
@@ -12281,7 +13298,7 @@
     },
     "match": {
       "bytes_sha256": "f88d459f3744528908dd457df4db8b1b1f05e0a237c90a1fa9afd113e8cb1a21",
-      "inputs_sha256": "6e592f9a3025d974feb106cae2c6fd93700489374ed1e712ff48b367ecc71c52"
+      "inputs_sha256": "53d4ca0f43bed35798b2afad1858f732590231a22ed6eb2712b13db2331318ab"
     }
   },
   {
@@ -12323,7 +13340,7 @@
     "rebuilt_symbol": "?GetNumMips@FStaticCubemap@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetNumMips: that of the first side, 1 without one",
     "link_bindings": {
       "??_7FStaticTexture@@6B@": {
         "va": 286002864,
@@ -12344,7 +13361,7 @@
     },
     "match": {
       "bytes_sha256": "b17740c5eaaec362d3851d54f9b9362943fadcd850b9e97f44de4d19fa435b0b",
-      "inputs_sha256": "88aef41a4a4da78469f2d0766eb839823f64de035a31518c156951562cf2a4bc"
+      "inputs_sha256": "6e4d9afd96e9e3600d36c88261cf9e08ead01d960d541abfdf0bc70e59403cdf"
     }
   },
   {
@@ -12386,7 +13403,7 @@
     "rebuilt_symbol": "?GetFirstMip@FStaticCubemap@@UAEHXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetFirstMip: that of the first side",
     "link_bindings": {
       "??_7FStaticTexture@@6B@": {
         "va": 286002864,
@@ -12407,7 +13424,7 @@
     },
     "match": {
       "bytes_sha256": "0b9256172df2f36aa3d724659939b42d0e190af8b54745c9ad0370572845ba58",
-      "inputs_sha256": "1df1ad5a533f50a1b387b11b69ab1440d097a5a5d41bfb1c3f449e616a301b39"
+      "inputs_sha256": "a95ad1cf78fcfc476ad6bcdfc0a7cc9227a315e3adad2bca2a8153958e523989"
     }
   },
   {
@@ -12449,7 +13466,7 @@
     "rebuilt_symbol": "?GetFormat@FStaticCubemap@@UAE?AW4ETextureFormat@@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetFormat: that of the first side, 32 bits without one",
     "link_bindings": {
       "??_7FStaticTexture@@6B@": {
         "va": 286002864,
@@ -12470,7 +13487,7 @@
     },
     "match": {
       "bytes_sha256": "de173eea4ac9f0a38f3d491976ba0fc3bc7bf6a80349855c95d938a18b300251",
-      "inputs_sha256": "f7e9cf742b9d62deecd224419ca796f99e2a53599321c35c72031be45d2d592a"
+      "inputs_sha256": "6f8efc655451ccb7e368a9586b8caea9445c3d443aa9e08b7dd1ad4683ffc98c"
     }
   },
   {
@@ -12512,7 +13529,7 @@
     "rebuilt_symbol": "?GetUClamp@FStaticCubemap@@UAE?AW4ETexClampMode@@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetUClamp: that of the first side",
     "link_bindings": {
       "??_7FStaticTexture@@6B@": {
         "va": 286002864,
@@ -12533,7 +13550,7 @@
     },
     "match": {
       "bytes_sha256": "0f90a798060de767fa6749455150f6b4fe8c5226b7dfb58abf19d46692852b68",
-      "inputs_sha256": "ac203888d678c37d37bbd806a82cd4e972c5b1c459335346139451b35ea48f88"
+      "inputs_sha256": "52807c287d5a5e542f6282ac7eb7fda73680a76d87709620ce2129ad857af9d6"
     }
   },
   {
@@ -12575,7 +13592,7 @@
     "rebuilt_symbol": "?GetVClamp@FStaticCubemap@@UAE?AW4ETexClampMode@@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "FStaticCubemap::GetVClamp: that of the first side",
     "link_bindings": {
       "??_7FStaticTexture@@6B@": {
         "va": 286002864,
@@ -12596,7 +13613,96 @@
     },
     "match": {
       "bytes_sha256": "e934fc7a1f5a9df0e7971d65a8cba983c8851a0ffc6220d970768b84ad4dd5d3",
-      "inputs_sha256": "85cabee2fc60ea0e8c20d82f724784dbc85a859cc821b8fa00daaee6907d399e"
+      "inputs_sha256": "09aedb8b15a0a618829791a09c079ceefd56e51e61430402c13aea0ff11728f9"
+    }
+  },
+  {
+    "id": "u-cubemap-check-textures-77ed0",
+    "offset": 491216,
+    "size": 127,
+    "inputs": [
+      "src/campaign/materials/cubemap_methods.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/feedback_context.h",
+      "src/campaign/engine/editor_globals.h"
+    ],
+    "rebuilt_symbol": "?CheckTextures@UCubemap@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cubemap_methods_71.obj src/campaign/materials/cubemap_methods.cpp",
+    "identification": "UCubemap (table 0x110c13c0), slot 30: the editor's warning L\"Cubemap(%s) is missing some faces\"; name as in material.h",
+    "link_bindings": {
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CheckTextures@UTexture@@UAEXXZ": {
+        "va": 278362752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPathName@UObject@@QBEPBGPAV1@PAG@Z": {
+        "va": 281906976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1EE@KPHANKMP@?$AAC?$AAu?$AAb?$AAe?$AAm?$AAa?$AAp?$AA?$CI?$AA?$CF?$AAs?$AA?$CJ?$AA?5?$AAi?$AAs?$AA?5?$AAm?$AAi?$AAs?$AAs?$AAi@": {
+        "va": 286002936,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Printf@FString@@SA?AV1@PBGZZ": {
+        "va": 281864480,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_11LOCGONAA@?$AA?$AA@": {
+        "va": 285965112,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWarn@@3PAVFFeedbackContext@@A": {
+        "va": 287507800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FString@@QAE@XZ": {
+        "va": 277920368,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "6abf3c3dfffa1b648ed887fb63884ab71afd16e0d73dd00acdc1cff59f48dbc8",
+      "inputs_sha256": "39cd6f614500a5e5a37c24bed808cbbc0924a749cd39d44db100428711ad4f85"
     }
   },
   {
@@ -13094,7 +14200,7 @@
     },
     "match": {
       "bytes_sha256": "b7972b493140916d9da6633bcc36eb19ce3cae7a3527e92c4909909336149752",
-      "inputs_sha256": "9b727f0c685c96f6281cb7a9c9014285c6b1e119bb0fd8c2c6a58865a9edae2c"
+      "inputs_sha256": "32b6052a9002db1fcb8f6598df27c4283281ce5a4f329947070e615d5d1a30f7"
     }
   },
   {
@@ -13247,7 +14353,7 @@
     },
     "match": {
       "bytes_sha256": "4d9b4561c7ff60c243cb292e2e36abec8fedc0b6f1a41d0985b3d31349127910",
-      "inputs_sha256": "2c79461f1e82febf85e06b85d4991fed15252b978176771cb42395595b7327b6"
+      "inputs_sha256": "052b1391fa070de6872c204393a81b2c765c2b831d74e54e15a32b6e19ea5bd9"
     }
   },
   {
@@ -13298,7 +14404,82 @@
     },
     "match": {
       "bytes_sha256": "2aab7e97a2ba9a7a1d41e5863930bca151082a511f4cedc17c5f81e3a28c61e7",
-      "inputs_sha256": "b1a90905dd53b2c2ab989ca0bf5f0d72954bcbec9f2d4722e1a76abead329c43"
+      "inputs_sha256": "b5573517e0994da6f19b0893f66efde2f3a4569383e1d63b3122f208ceb68ead"
+    }
+  },
+  {
+    "id": "store-compressed-mip-78400",
+    "offset": 492544,
+    "size": 139,
+    "inputs": [
+      "src/campaign/materials/texture_compression.cpp",
+      "src/campaign/materials/texel_bytes.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/materials/texture_compression.h",
+      "src/campaign/core/feedback_context.h"
+    ],
+    "rebuilt_symbol": "?StoreCompressedMip@@YAHPAXHK@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/texture_compression_71g.obj src/campaign/materials/texture_compression.cpp",
+    "identification": "StoreCompressedMip: takes one finished size from the compressor and adds it to the texture. The name is invented.",
+    "link_bindings": {
+      "_GCompressedTexture": {
+        "va": 287268832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appCeilLogTwo@@YAEK@Z": {
+        "va": 281852080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$?2UFMipmap@@@@YAPAXIAAV?$TArray@UFMipmap@@@@@Z": {
+        "va": 278295328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FMipmap@@QAE@EEH@Z": {
+        "va": 278295408,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "9a8b9b13c46ff1900394d5b68196321af8d4c6f0344c98f0667c2b3fddbd2c67",
+      "inputs_sha256": "6c4c8f00d4bdbc02996eaa5d1e0c8443688353dab588e40dfb191c81af74448e"
     }
   },
   {
@@ -13399,7 +14580,7 @@
     },
     "match": {
       "bytes_sha256": "176d9b63a93ff6e1f84802d15b5c6519d621ac0488703d492c3e95a6f318ce06",
-      "inputs_sha256": "fa86c57e9f5a3d47178c0294c5b095ce06a1eb56f5b38500e60ebd4236de717d"
+      "inputs_sha256": "e1ead252f574f084e3936ffaa6518fa36fb245ce11c0e046ee9b3ea3870474f8"
     }
   },
   {
@@ -13928,6 +15109,177 @@
     }
   },
   {
+    "id": "serialize-mips-78a20",
+    "offset": 494112,
+    "size": 361,
+    "inputs": [
+      "src/campaign/materials/texture_loading.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/engine_clock.h"
+    ],
+    "rebuilt_symbol": "?SerializeMips@@YAXAAVFArchive@@AAV?$TArray@UFMipmap@@@@H@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_loading_71.obj src/campaign/materials/texture_loading.cpp",
+    "identification": "UTexture slots 8 and 10 (table 0x110c10d8, PostLoad and Serialize of UObject) and the static function that only Serialize calls; member offsets from the script class Engine.Texture; the archive calls are those of FArchive",
+    "link_bindings": {
+      "?GLoadToDevice@@3HA": {
+        "va": 287516708,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAUFCompactIndex@@@Z": {
+        "va": 281903280,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TArray@UFMipmap@@@@QAEXH@Z": {
+        "va": 278296944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GDeviceCanLoad@@3HA": {
+        "va": 287516704,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GLazyLoad@@3HA": {
+        "va": 287516616,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GUglyHackFlags@@3KA": {
+        "va": 287516556,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$?2UFMipmap@@@@YAPAXIAAV?$TArray@UFMipmap@@@@@Z": {
+        "va": 278295328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BK@KKBMCFBO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAB?$AAY?$AAT?$AAE?$AA?$AA@": {
+        "va": 285993384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$TLazyArray@E@@6B@": {
+        "va": 285994088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??6@YAAAVFArchive@@AAV0@AAUFMipmap@@@Z": {
+        "va": 278366352,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "934dba2caed6ad9defc203445ff7c8144fe4a244341e6bfe76fb2a57fadf7748",
+      "inputs_sha256": "e1b277c5418ea41d8bf3aa6cbc22bad9d0e8f201ffbda93c44de4335b36f8a30"
+    }
+  },
+  {
+    "id": "u-texture-init-78b90",
+    "offset": 494480,
+    "size": 406,
+    "inputs": [
+      "src/campaign/materials/texture_sizing.cpp",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h"
+    ],
+    "rebuilt_symbol": "?Init@UTexture@@UAEXHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_sizing_71.obj src/campaign/materials/texture_sizing.cpp",
+    "identification": "UTexture: reached through the table 0x110c10d8 (slot 63) and by member offsets of the script class Engine.Texture; the sizes follow the format names of ETextureFormat",
+    "link_bindings": {
+      "?appCeilLogTwo@@YAEK@Z": {
+        "va": 281852080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TArray@UFMipmap@@@@QAEXH@Z": {
+        "va": 278296944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$?2UFMipmap@@@@YAPAXIAAV?$TArray@UFMipmap@@@@@Z": {
+        "va": 278295328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FMipmap@@QAE@EEH@Z": {
+        "va": 278295408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FMipmap@@QAE@EE@Z": {
+        "va": 278364496,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "735b1d9be02779c948762af56a7548b3df780bbbf3a92e441043ac1763c9b02e",
+      "inputs_sha256": "10372d0b284cbb34c9e43ed56b230b67785e615630d99280d4de7e84bcf5d879"
+    }
+  },
+  {
     "id": "u-texture-collect-streamed-textures-7a230",
     "offset": 500272,
     "size": 235,
@@ -13966,7 +15318,7 @@
     "rebuilt_symbol": "?CollectStreamedTextures@UTexture@@UAEXAAV?$TArray@PAVUTexture@@@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_users_71.obj src/campaign/materials/texture_users.cpp",
-    "identification": "UTexture slots 28 and 29 (table 0x110c10d8), which material.h calls CollectStreamedTextures and CollectMaterials; the walk over AnimNext uses the array at 0x111f5ff0",
+    "identification": "UTexture::CollectStreamedTextures: adds this texture and those of its animation, if they can be streamed",
     "link_bindings": {
       "?AddUniqueItem@?$TArray@PAVUTexture@@@@QAEHABQAVUTexture@@@Z": {
         "va": 278365792,
@@ -13995,7 +15347,98 @@
     },
     "match": {
       "bytes_sha256": "2401f30f11eb13d21556c65e082d0212775c46e2156b3a106c688f785e39581b",
-      "inputs_sha256": "ca160ec86900df302e9f2790821b159c3c917843a63a37f67b12cd268ec48ebd"
+      "inputs_sha256": "bde7b4d6f4b7426decf0e5fbb0f4524ad52f40c9814a1ffefef64ba705c2aeeb"
+    }
+  },
+  {
+    "id": "u-texture-shrink-to-7a320",
+    "offset": 500512,
+    "size": 746,
+    "inputs": [
+      "src/campaign/materials/texture_compression.cpp",
+      "src/campaign/materials/texel_bytes.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/materials/texture_compression.h",
+      "src/campaign/core/feedback_context.h"
+    ],
+    "rebuilt_symbol": "?ShrinkTo@UTexture@@QAEHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/texture_compression_71g.obj src/campaign/materials/texture_compression.cpp",
+    "identification": "UTexture::ShrinkTo: leaves out the largest sizes of a texture until it has been halved Step times. Returns how often it was halved now. The name is invented.",
+    "link_bindings": {
+      "?appCeilLogTwo@@YAEK@Z": {
+        "va": 281852080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0?$TLazyArray@E@@QAE@ABV0@@Z": {
+        "va": 278362864,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArray@UFMipmap@@@@QAEXHH@Z": {
+        "va": 278366592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??4?$TArray@E@@QAEAAV0@ABV0@@Z": {
+        "va": 278361008,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BK@KKBMCFBO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAB?$AAY?$AAT?$AAE?$AA?$AA@": {
+        "va": 285993384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7?$TLazyArray@E@@6B@": {
+        "va": 285994088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@E@@QAEXHHH@Z": {
+        "va": 278290960,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "b6260c3e608a81ca657dcd6bc104c959a0042fdbb9031d053b8c3e6cff5c8278",
+      "inputs_sha256": "67e2546a5fba2cb01161ef2dfd40ef960f249bd7dc12ec0a2424fa9bb10df01d"
     }
   },
   {
@@ -14064,6 +15507,397 @@
     "match": {
       "bytes_sha256": "37eae0482b17d04084a50c7a103cc03272f4cf7f5209b0e9df0450a79f97d1b6",
       "inputs_sha256": "e846831834e679051e6cd8a7da60354db71603fefdc321e12c9da270ddef48ec"
+    }
+  },
+  {
+    "id": "u-texture-compress-7a660",
+    "offset": 501344,
+    "size": 563,
+    "inputs": [
+      "src/campaign/materials/texture_compression.cpp",
+      "src/campaign/materials/texel_bytes.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/materials/texture_compression.h",
+      "src/campaign/core/feedback_context.h"
+    ],
+    "rebuilt_symbol": "?Compress@UTexture@@QAEHW4ETextureFormat@@HPAUFTextureCompressionSettings@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /GS /Gy /c /Folocal/texture_compression_71g.obj src/campaign/materials/texture_compression.cpp",
+    "identification": "UTexture: called by the cube map builder (0xa97e0) and the texture streamer, members from the script class Engine.Texture (runtimeDownsizeStep, bRealtimeChanged); 0x78400 is the callback given to the DXT compressor",
+    "link_bindings": {
+      "___security_cookie": {
+        "va": 287127248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "@__security_check_cookie@4": {
+        "va": 284363865,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 285964460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FStaticTexture@@QAE@PAVUTexture@@@Z": {
+        "va": 278363040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@H@Z": {
+        "va": 278358544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TArray@UFMipmap@@@@QAEXH@Z": {
+        "va": 278296944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?StoreCompressedMip@@YAHPAXHK@Z": {
+        "va": 278365184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_GCompressedTexture": {
+        "va": 287268832,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CompressDXT@@YAHPAEKKKPAUFDXTCompressionOptions@@KP6AHPAXHK@Z@Z": {
+        "va": 284473344,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2",
+        "/GS"
+      ],
+      "basis": "evidence/campaign-vc71-o2-gs.md"
+    },
+    "match": {
+      "bytes_sha256": "59717f2ba87daa4e0d4de184168b9ed6af3138e34b606f17df2fadc785b2602d",
+      "inputs_sha256": "64db0a7f7ebf0e8ee1e2f28f2b2e17ce819fb63422f598614b7dba1c58e6e19a"
+    }
+  },
+  {
+    "id": "u-texture-decompress-7a8a0",
+    "offset": 501920,
+    "size": 813,
+    "inputs": [
+      "src/campaign/materials/texture_decompression.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/materials/dxt_image_views.h",
+      "src/campaign/core/feedback_context.h"
+    ],
+    "rebuilt_symbol": "?Decompress@UTexture@@QAEHW4ETextureFormat@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_decompression_71.obj src/campaign/materials/texture_decompression.cpp",
+    "identification": "the texts \"Decompressing texture\", \"Unable to decompress texture\" and \"Texture is not compressed\" name what it does; members from the script class Engine.Texture",
+    "link_bindings": {
+      "?GetFullName@UObject@@QBEPBGPAG@Z": {
+        "va": 281907088,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GWarn@@3PAVFFeedbackContext@@A": {
+        "va": 287507800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1HC@FCLHNLMI@?$AAU?$AAn?$AAa?$AAb?$AAl?$AAe?$AA?5?$AAt?$AAo?$AA?5?$AAd?$AAe?$AAc?$AAo?$AAm?$AAp?$AAr?$AAe?$AAs?$AAs@": {
+        "va": 286003264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Logf@FOutputDevice@@QAAXPBGZZ": {
+        "va": 281862400,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1EA@EFDJENKN@?$AAT?$AAe?$AAx?$AAt?$AAu?$AAr?$AAe?$AA?5?$AA?$CC?$AA?$CF?$AAs?$AA?$CC?$AA?5?$AAi?$AAs?$AA?5?$AAn?$AAo?$AAt?$AA?5@": {
+        "va": 286003200,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_17PBGNJEND@?$AAn?$AAe?$AAw?$AA?$AA@": {
+        "va": 285964460,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FStaticTexture@@QAE@PAVUTexture@@@Z": {
+        "va": 278363040,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetTextureData@FStaticTexture@@UAEXHPAXHW4ETextureFormat@@H@Z": {
+        "va": 278358544,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Reset@?$TArray@UFMipmap@@@@QAEXXZ": {
+        "va": 278365504,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$?2UFMipmap@@@@YAPAXIAAV?$TArray@UFMipmap@@@@@Z": {
+        "va": 278295328,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FMipmap@@QAE@EE@Z": {
+        "va": 278364496,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BK@KKBMCFBO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAB?$AAY?$AAT?$AAE?$AA?$AA@": {
+        "va": 285993384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Add@?$TArray@E@@QAEHH@Z": {
+        "va": 278294784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?CreateMips@UTexture@@QAEXHH@Z": {
+        "va": 278367536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FDXTImage@@QAE@XZ": {
+        "va": 279624240,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1FDXTImage@@UAE@XZ": {
+        "va": 279624272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AllocatePixels@FDXTImage@@QAEXXZ": {
+        "va": 279624448,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1EO@PLDMABOI@?$AAD?$AAe?$AAc?$AAo?$AAm?$AAp?$AAr?$AAe?$AAs?$AAs?$AAi?$AAn?$AAg?$AA?5?$AAt?$AAe?$AAx?$AAt?$AAu?$AAr@": {
+        "va": 286003120,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Decompress@FDXTImage@@QAEXXZ": {
+        "va": 279625456,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "453e8306e91c5235496424c87a21e88d4b3b05f2d4c7cd24c37573dfe86950fa",
+      "inputs_sha256": "ade907ababd8afafec8a164f9395ad57a67876df9122e0562daa7f1204f39bd0"
+    }
+  },
+  {
+    "id": "u-procedural-texture-collect-streamed-textures-7abd0",
+    "offset": 502736,
+    "size": 37,
+    "inputs": [
+      "src/campaign/materials/procedural_texture_drawing.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h"
+    ],
+    "rebuilt_symbol": "?CollectStreamedTextures@UProceduralTexture@@UAEXAAV?$TArray@PAVUTexture@@@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_texture_drawing_71.obj src/campaign/materials/procedural_texture_drawing.cpp",
+    "identification": "UProceduralTexture: functions of the table 0x110c12b0 by their slot, members from the script class Engine.ProceduralTexture (TexUSize, TexVSize, Shader, ProceduralRenderInterface, bActive)",
+    "link_bindings": {
+      "?CollectStreamedTextures@UTexture@@UAEXAAV?$TArray@PAVUTexture@@@@@Z": {
+        "va": 278372912,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b630455c944e119ff464bd7b0361e9966748233c993ee887ed565f0af16f9933",
+      "inputs_sha256": "887c41ac8d1f42144c7e8801d6ce27b76612f71fb63488b4d04f4a69bf8d209c"
+    }
+  },
+  {
+    "id": "u-procedural-texture-draw-lines-7ac00",
+    "offset": 502784,
+    "size": 400,
+    "inputs": [
+      "src/campaign/materials/procedural_lines.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h"
+    ],
+    "rebuilt_symbol": "?DrawLines@UProceduralTexture@@UAEXPAVFRenderInterface@@AAV?$TArray@UFProceduralLineVertex@@@@HHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_lines_71.obj src/campaign/materials/procedural_lines.cpp",
+    "identification": "UProceduralTexture slot 70 (table 0x110c12b0) and the two static functions that only it calls; members from the script class Engine.ProceduralTexture, the meaning of the lines from the code itself",
+    "link_bindings": {
+      "?$S1@?4??DrawLines@UProceduralTexture@@UAEXPAVFRenderInterface@@AAV?$TArray@UFProceduralLineVertex@@@@HHH@Z@4IA": {
+        "va": 287270924,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_$E2": {
+        "va": 285935424,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Wraps@?4??DrawLines@UProceduralTexture@@UAEXPAVFRenderInterface@@AAV?$TArray@UFProceduralLineVertex@@@@HHH@Z@4V?$TArray@E@@A": {
+        "va": 287270912,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "_atexit": {
+        "va": 284366761,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddZeroed@?$TArrayStorage@E@@QAEHHH@Z": {
+        "va": 278361184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetLineWraps@@YAHAAEMMMM@Z": {
+        "va": 278349872,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 285965064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?WrapProceduralLines@@YAXAAV?$TArray@UFProceduralLineVertex@@@@PAE0@Z": {
+        "va": 278355264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Remove@?$TArrayStorage@UFProceduralLineVertex@@@@QAEXHHH@Z": {
+        "va": 278362032,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "coff_code_labels": true,
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "34c5114038a1cf6380530a3726a2e0e91f85b0f9c7da8747fa2c7e50cb06f03d",
+      "inputs_sha256": "c5d51456dcc2af594e6e6777524defaf6bca0608f1a51e73dabda7e9aa30b2e9"
     }
   },
   {
@@ -14694,7 +16528,7 @@
     "rebuilt_symbol": "??0UTexture@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::UTexture: an empty texture and what a render device sees of it. An object that is read from a package has its values already.",
     "link_bindings": {
       "??0UObject@@QAE@XZ": {
         "va": 278307216,
@@ -14735,7 +16569,7 @@
     },
     "match": {
       "bytes_sha256": "057e509b10be7d92e987098c5e6e1dfeb75358ec3d7da00a278a9f19f5e98d36",
-      "inputs_sha256": "2cb4d1b4de915a4e50b3e1a6fd678a93e596be76f895545785e9bd3555dc8148"
+      "inputs_sha256": "792bee489dac89f8a7024f89546e6452da87d8a40fde3de3f8bd57d15efbe911"
     }
   },
   {
@@ -14890,7 +16724,7 @@
     "rebuilt_symbol": "?Get@UTexture@@UAEPAVUBitmapMaterial@@NPAVUViewport@@H@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_methods_71.obj src/campaign/materials/texture_methods.cpp",
-    "identification": "UTexture: table 0x110c10d8 installed by its constructor; slots and member offsets from the script class Engine.Texture; function names as in texture_object.h, invented where the comment says so",
+    "identification": "UTexture::Get: the texture of the animation that shows at a time",
     "recipe_evidence": {
       "compiler": "Microsoft C/C++ 13.10.3052 for x86",
       "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
@@ -14901,7 +16735,7 @@
     },
     "match": {
       "bytes_sha256": "02d1f942aaee9c9f67360919a5dbe92ba0a1710fc77fd277a7e20cb050345f93",
-      "inputs_sha256": "42648e4c81449d82291e159cbb37c63f7420900c477fc48d6d5a79ccc3e1fe66"
+      "inputs_sha256": "866802506e397ba1136f9134a1241a815882c4beb81fabb8df9dc346287d59f3"
     }
   },
   {
@@ -14943,7 +16777,7 @@
     "rebuilt_symbol": "?CollectMaterials@UTexture@@UAEXAAV?$TArray@PAVUMaterial@@@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_users_71.obj src/campaign/materials/texture_users.cpp",
-    "identification": "UTexture slots 28 and 29 (table 0x110c10d8), which material.h calls CollectStreamedTextures and CollectMaterials; the walk over AnimNext uses the array at 0x111f5ff0",
+    "identification": "UTexture::CollectMaterials: adds this texture and those of its animation",
     "link_bindings": {
       "?AddUniqueItem@?$TArray@PAVUMaterial@@@@QAEHABQAVUMaterial@@@Z": {
         "va": 278327776,
@@ -14972,7 +16806,7 @@
     },
     "match": {
       "bytes_sha256": "cc2ede790eb925b4e28ccd2b0f37291eedfb8e01d5be475a5a50685c01350271",
-      "inputs_sha256": "779a038a679de897b1e6935aca76b9a8f7c6629d1f4141828d639c92297976f5"
+      "inputs_sha256": "aae7dc57990c17ca4f6c1430ce4a946c4929800f934383f3ad1e6f580711edb0"
     }
   },
   {
@@ -15032,6 +16866,66 @@
     "match": {
       "bytes_sha256": "04596989b0a285b010b270a4746393d3ee996a315406fbf312e6ed1c4160ea61",
       "inputs_sha256": "f5d455fb210421fa287585d6f16e7b560b913e285361f0bc5dfa6a81cf1fc9a3"
+    }
+  },
+  {
+    "id": "u-procedural-texture-collect-materials-7b4d0",
+    "offset": 505040,
+    "size": 37,
+    "inputs": [
+      "src/campaign/materials/procedural_texture_drawing.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h"
+    ],
+    "rebuilt_symbol": "?CollectMaterials@UProceduralTexture@@UAEXAAV?$TArray@PAVUMaterial@@@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_texture_drawing_71.obj src/campaign/materials/procedural_texture_drawing.cpp",
+    "identification": "UProceduralTexture: functions of the table 0x110c12b0 by their slot, members from the script class Engine.ProceduralTexture (TexUSize, TexVSize, Shader, ProceduralRenderInterface, bActive)",
+    "link_bindings": {
+      "?CollectMaterials@UTexture@@UAEXAAV?$TArray@PAVUMaterial@@@@@Z": {
+        "va": 278377360,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "77fa842ec38b46f197768c645d521dd5e0f9c765dd984d3456fa5f4446c94177",
+      "inputs_sha256": "893c4085320461245dee918f7e8d67ff89dfedf98d2ce9bb56877c3760f89171"
     }
   },
   {
@@ -15351,7 +17245,7 @@
     "rebuilt_symbol": "?EmptyNames@FStreamDirectory@@UAEXXZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_members_71.obj src/campaign/engine/texture_directory_members.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "FStreamDirectory::EmptyNames: gives the memory of the names back. The name of the function is invented.",
     "link_bindings": {
       "?Empty@?$TArray@G@@QAEXH@Z": {
         "va": 277911008,
@@ -15368,7 +17262,7 @@
     },
     "match": {
       "bytes_sha256": "65d58cbe5c478238d99789af70ac8f0897e0d93da74080c45a7ab7d9cc7da69a",
-      "inputs_sha256": "c4b4cbf86b13f14870610defb462a1adc04102e11bd73999ddcb70b7b0f04416"
+      "inputs_sha256": "87182c5fe00ff27683206e9c5ed9dd2125b77ae66829f1a43b7e870ab89d6431"
     }
   },
   {
@@ -15490,7 +17384,7 @@
     "rebuilt_symbol": "??0UTextureStreamer@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_members_71.obj src/campaign/engine/texture_directory_members.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "UTextureStreamer::UTextureStreamer: an empty directory",
     "link_bindings": {
       "??_7FStreamDirectory@@6B@": {
         "va": 286003716,
@@ -15519,7 +17413,7 @@
     },
     "match": {
       "bytes_sha256": "217089748c593a8ac7a7b5a41e9c896c80d1da7b42050b37a2b1a25d1216effd",
-      "inputs_sha256": "4ab36303e99c4de9074464bcdd972470d38764ce919857f145b2ae617d151f90"
+      "inputs_sha256": "f47de76c7859be76eb9b337d1d818ede044fd65696e4716f8ea2316ea35ec7b0"
     }
   },
   {
@@ -15758,7 +17652,7 @@
     "rebuilt_symbol": "?Serialize@UTextureStreamer@@UAEXAAVFArchive@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_members_71.obj src/campaign/engine/texture_directory_members.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "UTextureStreamer::Serialize: the directory, then the names of the textures and the textures that each zone needs",
     "link_bindings": {
       "?Serialize@FStreamDirectory@@UAEXAAVFArchive@@@Z": {
         "va": 279627840,
@@ -15807,7 +17701,7 @@
     },
     "match": {
       "bytes_sha256": "2f9268c7f3818277e18462e09ff688764992fad1831f56c6b06acd50f48a1643",
-      "inputs_sha256": "eef60b7163d57ff37c6a8832b5af534de40c7bc6f497abbcaa34e3910a0ad1fb"
+      "inputs_sha256": "631ed71d5bf61e8c212bfb8ac061ac0abf9fe09d9622ef23f85467e1205dc49d"
     }
   },
   {
@@ -15844,7 +17738,7 @@
     "rebuilt_symbol": "?Set@?$TMap@UFName@@PAVUTexture@@@@QAEAAPAVUTexture@@ABUFName@@ABQAV2@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_maps_71.obj src/campaign/engine/texture_directory_maps.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "TMap::Set: changes the value of a key, or adds the pair",
     "link_bindings": {
       "?Add@?$TMapBase@UFName@@PAVUTexture@@@@QAEAAPAVUTexture@@ABUFName@@ABQAV2@@Z": {
         "va": 278379312,
@@ -15861,7 +17755,7 @@
     },
     "match": {
       "bytes_sha256": "51788c6a0345a54081f49eac6829ee6c122076d9bd0988dc0a5c231fd9279cb4",
-      "inputs_sha256": "ce20826163d7854a230955d65d31cae710846c02311fe824c9a480a0376a2e2f"
+      "inputs_sha256": "9448f95bc5bbff705883dceff99fffa258facf126ad2c8b3c203d7cbd8692da0"
     }
   },
   {
@@ -15898,7 +17792,7 @@
     "rebuilt_symbol": "?Add@?$TMapBase@UFName@@PAVUTexture@@@@QAEAAPAVUTexture@@ABUFName@@ABQAV2@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_maps_71.obj src/campaign/engine/texture_directory_maps.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "TMapBase::Add: a new pair, without a look for one with the same key",
     "link_bindings": {
       "?Add@?$TArrayStorage@UTPair@?$TMapBase@UFName@@PAVUTexture@@@@@@QAEHHH@Z": {
         "va": 278379424,
@@ -15919,7 +17813,7 @@
     },
     "match": {
       "bytes_sha256": "7b51e0db4eb54a758be64bc1355e32c9077a12832ddef746116cee05a0470f61",
-      "inputs_sha256": "8d233a2ee50fceefd4da03f028439bcab1bd48a850c8426d48a44fdbca52a27c"
+      "inputs_sha256": "e895ee65cfc849d20f406485f3edd974eca1767b0c8ee8bf5066d35d94762384"
     }
   },
   {
@@ -16022,7 +17916,7 @@
     },
     "match": {
       "bytes_sha256": "11e40bbefaa78b129d4b54da87998442333db35ab4d92079302b7e1b8afc9c1b",
-      "inputs_sha256": "ef459d10c294e8bbaf41097f0cd364951532ee9f0f38612086b1d34a4b2a93a3"
+      "inputs_sha256": "9703bfcbf430b4c2b2abb04e0f72a6c122280eb079c07067db5f31227335d5c8"
     }
   },
   {
@@ -16150,6 +18044,106 @@
     "match": {
       "bytes_sha256": "195cd21158d1708c48e105cce214df5081d255e293645c662b7e90309fee97b4",
       "inputs_sha256": "942e7f7330f244efaea5823df4f468a951e03e06d81351b1e2be415f20547a61"
+    }
+  },
+  {
+    "id": "u-texture-post-load-7bdf0",
+    "offset": 507376,
+    "size": 610,
+    "inputs": [
+      "src/campaign/materials/texture_loading.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/engine_clock.h"
+    ],
+    "rebuilt_symbol": "?PostLoad@UTexture@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_loading_71.obj src/campaign/materials/texture_loading.cpp",
+    "identification": "UTexture slots 8 and 10 (table 0x110c10d8, PostLoad and Serialize of UObject) and the static function that only Serialize calls; member offsets from the script class Engine.Texture; the archive calls are those of FArchive",
+    "link_bindings": {
+      "?PostLoad@UObject@@UAEXXZ": {
+        "va": 281901552,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?LoadMips@UTexture@@QAEXXZ": {
+        "va": 278353776,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??2UPalette@@SAPAXIPAVUObject@@UFName@@K@Z": {
+        "va": 278290592,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UObject@@QAE@XZ": {
+        "va": 281901360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7UPalette@@6B@": {
+        "va": 286003024,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@PFKPDBEB@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@": {
+        "va": 285965064,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0UPalette@@QAE@XZ": {
+        "va": 278373904,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??$?2UFColor@@@@YAPAXIAAV?$TArray@UFColor@@@@@Z": {
+        "va": 278295248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?EngineSeconds@@YANXZ": {
+        "va": 279168688,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a6adc059d21f1c3118a1275a3c7da554d5712c4ce870c40fd401a636c8619ee3",
+      "inputs_sha256": "84ab8644becf6e0e02220b1530b6db6a90fe7cd0a70ce2a1de2e607519f56d79"
     }
   },
   {
@@ -16303,6 +18297,78 @@
     }
   },
   {
+    "id": "u-procedural-texture-post-load-7c1b0",
+    "offset": 508336,
+    "size": 179,
+    "inputs": [
+      "src/campaign/materials/procedural_texture_drawing.cpp",
+      "src/campaign/materials/procedural_texture_object.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_interface.h",
+      "src/campaign/core/windows_types.h",
+      "src/campaign/engine/viewport.h",
+      "src/campaign/object/subsystem.h"
+    ],
+    "rebuilt_symbol": "?PostLoad@UProceduralTexture@@UAEXXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/procedural_texture_drawing_71.obj src/campaign/materials/procedural_texture_drawing.cpp",
+    "identification": "UProceduralTexture: functions of the table 0x110c12b0 by their slot, members from the script class Engine.ProceduralTexture (TexUSize, TexVSize, Shader, ProceduralRenderInterface, bActive)",
+    "link_bindings": {
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1CC@JPPCPNBG@?$AAF?$AAA?$AAu?$AAx?$AAR?$AAe?$AAn?$AAd?$AAe?$AAr?$AAT?$AAa?$AAr?$AAg?$AAe?$AAt?$AA?$AA@": {
+        "va": 286003784,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0FAuxRenderTarget@@QAE@HHW4ETextureFormat@@@Z": {
+        "va": 279601136,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?PostLoad@UTexture@@UAEXXZ": {
+        "va": 278380016,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b920f03ec108bbe8448f57f511291dc69c90b15be76d315f13fa83f3ccb55126",
+      "inputs_sha256": "4fee0448551654443378124d94d3078f07daac4c14db98fb60087dc2989694c9"
+    }
+  },
+  {
     "id": "u-cubemap-constructor-7c270",
     "offset": 508528,
     "size": 97,
@@ -16341,7 +18407,7 @@
     "rebuilt_symbol": "??0UCubemap@@QAE@XZ",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/static_textures_71.obj src/campaign/materials/static_textures.cpp",
-    "identification": "FStaticTexture and FStaticCubemap are names of allocation tags (L\"FStaticTexture\", L\"FStaticCubemap\"); tables 0x110c0eb0 and 0x110c0de8; the slots follow render_textures.h",
+    "identification": "UCubemap::UCubemap: a cube map without sides and what the device sees of it",
     "link_bindings": {
       "??0UTexture@@QAE@XZ": {
         "va": 278376976,
@@ -16374,7 +18440,62 @@
     },
     "match": {
       "bytes_sha256": "f82057658e186afb6fc8bcf0636f6f76a6df25d28caa3c8239b8ff84b7ac73a0",
-      "inputs_sha256": "afe991a6936690c21a38ef41bbcab1ecd4ce703baec7b05f96138fe01cb1ff37"
+      "inputs_sha256": "c7a45b5750787cafa757736cf9d3bdb8bad69b5bea980cbb81d8eca37195df3c"
+    }
+  },
+  {
+    "id": "u-cubemap-get-display-color-7c2e0",
+    "offset": 508640,
+    "size": 34,
+    "inputs": [
+      "src/campaign/materials/cubemap_methods.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/feedback_context.h",
+      "src/campaign/engine/editor_globals.h"
+    ],
+    "rebuilt_symbol": "?GetDisplayColor@UCubemap@@UAE_NAAUFColor@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/cubemap_methods_71.obj src/campaign/materials/cubemap_methods.cpp",
+    "identification": "UCubemap::GetDisplayColor: the colour that stands for cube maps in the editor. The name is from material.h.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "a278baef09d1ba396923d80fa48067f5521a0c9d3a2676ef2b77a733db56b68a",
+      "inputs_sha256": "dea6ad085598b8e7af28cceafe2e00c5bb37a488fe7f13b31e22e509cda8b633"
     }
   },
   {
@@ -16823,7 +18944,7 @@
     "rebuilt_symbol": "?FindStreamEntry@@YAPAUFStreamEntry@@PAVUTexture@@@Z",
     "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
     "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_directory_members_71.obj src/campaign/engine/texture_directory_members.cpp",
-    "identification": "the directory with the allocation tag L\"UTextureStreamer\" (table 0x110c121c); layout from its constructor, maps and lists as in map_template.h; the names follow stream_directory.h and texture_stream_views.h",
+    "identification": "FindStreamEntry: what the stream files hold for a texture, 0 without an entry. The name is invented.",
     "link_bindings": {
       "?GTextureStreamer@@3PAVUTextureStreamer@@A": {
         "va": 287287284,
@@ -16856,7 +18977,7 @@
     },
     "match": {
       "bytes_sha256": "0ddb7b772a724e5eb308894b1836ad8ee9013191b93f28a5327fa2e14e0e84db",
-      "inputs_sha256": "bfb0f96a0e45e17a3a38680e07952e40294665b19a94c1082e9a81232c81e258"
+      "inputs_sha256": "087df118e7bebfe1969a2f3abfae35a0ff8e9ef2135fb957ad90d02caac31a6f"
     }
   },
   {
@@ -16942,6 +19063,198 @@
     "match": {
       "bytes_sha256": "c8da636bc9973f31c6f4591c97e2ba4a2b336d023f2f0a096413e06652106ca8",
       "inputs_sha256": "60742af935daca284929adc6c31447ec6ba5d04f67b5956ee1965fe00c7840fa"
+    }
+  },
+  {
+    "id": "u-texture-serialize-7c5d0",
+    "offset": 509392,
+    "size": 671,
+    "inputs": [
+      "src/campaign/materials/texture_loading.cpp",
+      "src/campaign/materials/static_textures.h",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/render/render_textures.h",
+      "src/campaign/core/mem_cache.h",
+      "src/campaign/materials/textures.h",
+      "src/campaign/render/render_device.h",
+      "src/campaign/object/subsystem.h",
+      "src/campaign/render/vertex_streams.h",
+      "src/campaign/engine/client.h",
+      "src/campaign/core/app_text.h",
+      "src/campaign/engine/editor_globals.h",
+      "src/campaign/engine/engine.h",
+      "src/campaign/engine/url.h",
+      "src/campaign/engine/engine_clock.h"
+    ],
+    "rebuilt_symbol": "?Serialize@UTexture@@UAEXAAVFArchive@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/texture_loading_71.obj src/campaign/materials/texture_loading.cpp",
+    "identification": "UTexture slots 8 and 10 (table 0x110c10d8, PostLoad and Serialize of UObject) and the static function that only Serialize calls; member offsets from the script class Engine.Texture; the archive calls are those of FArchive",
+    "link_bindings": {
+      "?GSaveCacheIds@@3HA": {
+        "va": 287516648,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Serialize@UObject@@UAEXAAVFArchive@@@Z": {
+        "va": 278307248,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GIsEditor@@3HA": {
+        "va": 287516564,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BA@HCCFMCMH@?$AAf?$AAi?$AAs?$AAh?$AAe?$AAy?$AAe?$AA?$AA@": {
+        "va": 286004804,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetName@UObject@@QBEPBGXZ": {
+        "va": 277905072,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?appStristr@@YAPBGPBG0@Z": {
+        "va": 281850096,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1BK@KKBMCFBO@?$AAF?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?3?$AA?3?$AAB?$AAY?$AAT?$AAE?$AA?$AA@": {
+        "va": 285993384,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GMalloc@@3PAVFMalloc@@A": {
+        "va": 287082656,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?FindStreamEntry@@YAPAUFStreamEntry@@PAVUTexture@@@Z": {
+        "va": 278381712,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GClient@@3PAVUClient@@A": {
+        "va": 287268820,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?SerializeMips@@YAXAAVFArchive@@AAV?$TArray@UFMipmap@@@@H@Z": {
+        "va": 278366752,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?AddZeroed@?$TArrayStorage@E@@QAEHHH@Z": {
+        "va": 278361184,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?UnloadMips@UTexture@@QAEXXZ": {
+        "va": 278358272,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?Empty@?$TArray@UFMipmap@@@@QAEXH@Z": {
+        "va": 278296944,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8bc761e15963939c0dd76cb1ce5a1532740c3ccd54f7acd04f354561a2fcbec9",
+      "inputs_sha256": "cce486a911b9b4daa7c9699955b3a7c9b01d2f5cfd1d9cc178c8db41f89b5fb9"
+    }
+  },
+  {
+    "id": "u-palette-replace-with-existing-7c870",
+    "offset": 510064,
+    "size": 261,
+    "inputs": [
+      "src/campaign/materials/palette_colors.cpp",
+      "src/campaign/materials/texture_object.h",
+      "src/campaign/core/array_archive.h",
+      "src/campaign/core/archive.h",
+      "src/unreal_types.h",
+      "src/campaign/core/containers.h",
+      "src/campaign/math/core_math.h",
+      "src/campaign/math/asm_transform.h",
+      "src/campaign/core/app_memory.h",
+      "src/campaign/core/app_strings.h",
+      "src/campaign/core/memory_allocator.h",
+      "src/campaign/core/lazy_array.h",
+      "src/campaign/materials/material.h",
+      "src/campaign/object/class.h",
+      "src/campaign/core/guid.h",
+      "src/campaign/object/field.h",
+      "src/campaign/object/object.h",
+      "src/campaign/object/name.h",
+      "src/campaign/object/hardcoded_names.inl",
+      "src/campaign/object/object_flags.h",
+      "src/campaign/core/output_device.h",
+      "src/campaign/object/object_enums.h",
+      "src/campaign/object/object_iterator.h"
+    ],
+    "rebuilt_symbol": "?ReplaceWithExisting@UPalette@@QAEPAV1@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/palette_colors_71.obj src/campaign/materials/palette_colors.cpp",
+    "identification": "UPalette: this is the class of UObject whose colour array stands at 0x28; 0x7c870 walks over TObjectIterator<UPalette> and is called by UTextureFactory; the other two stand beside it in the object file",
+    "link_bindings": {
+      "?PrivateStaticClass@UPalette@@2PAVUClass@@A": {
+        "va": 287268828,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_C@_1O@OIKEGNDA@?$AAE?$AAn?$AAg?$AAi?$AAn?$AAe?$AA?$AA@": {
+        "va": 285964612,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GetPrivateStaticClassUPalette@UPalette@@SAPAVUClass@@PBG@Z": {
+        "va": 278377568,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?InitializePrivateStaticClassUPalette@UPalette@@SAXXZ": {
+        "va": 278353856,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??EFObjectIterator@@QAEXXZ": {
+        "va": 277905488,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?GObjObjects@UObject@@2V?$TArray@PAVUObject@@@@A": {
+        "va": 288432260,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "203c07035d76d78bc15f06c71c3e8140edaf8716a104fe54ed44cf17cea3b90e",
+      "inputs_sha256": "63f1f2a815ea82b128885bd9b7877a436790e7acbfa88c6cab6539e33418cadd"
     }
   },
   {

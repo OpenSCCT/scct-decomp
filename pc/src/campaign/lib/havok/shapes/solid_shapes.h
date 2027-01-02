@@ -46,7 +46,11 @@ struct hkShapeRayCastOutput {
 class hkCollisionBody {
 public:
     hkCollisionBody() {}
-    hkCollisionBody(const hkMotionState* motion, const hkCollisionBody* parent) : m_motion(motion), m_parent(parent) {}
+    hkCollisionBody(const hkCollisionBody* parent, const hkMotionState* motion)
+    {
+        m_parent = parent;
+        m_motion = motion;
+    }
 
     const class hkShape* m_shape;
     hkShapeKey m_shapeKey;

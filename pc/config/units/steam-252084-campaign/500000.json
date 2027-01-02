@@ -4324,6 +4324,68 @@
     }
   },
   {
+    "id": "hk-allocate-aligned-5023f0",
+    "offset": 5252080,
+    "size": 27,
+    "inputs": [
+      "src/campaign/lib/havok/aligned_memory.cpp",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?hkAllocateAligned@@YAPAXHHH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_memory_71.obj src/campaign/lib/havok/aligned_memory.cpp",
+    "identification": "hkAllocateAligned: Gets memory on a boundary from the memory manager.",
+    "link_bindings": {
+      "?hkMemoryInstance@@3PAVhkMemory@@A": {
+        "va": 288469976,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f65a469f55d630a3f2f41b61922799d7c0a79eecd981e6e05a0a9caceafeb03a",
+      "inputs_sha256": "90bb77b67a5fcc79a02fe9813691deaae7a3d97a8229282c18bd67b95bc813ea"
+    }
+  },
+  {
+    "id": "hk-deallocate-aligned-502410",
+    "offset": 5252112,
+    "size": 17,
+    "inputs": [
+      "src/campaign/lib/havok/aligned_memory.cpp",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?hkDeallocateAligned@@YAXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/aligned_memory_71.obj src/campaign/lib/havok/aligned_memory.cpp",
+    "identification": "hkDeallocateAligned: Frees memory that hkAllocateAligned gave out.",
+    "link_bindings": {
+      "?hkMemoryInstance@@3PAVhkMemory@@A": {
+        "va": 288469976,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "51f948cd45fb1364e22dab56caf1b87d46ad670409f2f5b36d8e59cb53e77e1c",
+      "inputs_sha256": "cf77cb8bd089838349e178ca94c14d40978e49058b818d2c4514eef41c96dd77"
+    }
+  },
+  {
     "id": "hk-buffered-reader-destructor-502430",
     "offset": 5252144,
     "size": 56,
@@ -5318,6 +5380,33 @@
     "match": {
       "bytes_sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
       "inputs_sha256": "c657f12f22203d6c6bbaef800eab9f14f81c93e9c5896f419394df84edd96560"
+    }
+  },
+  {
+    "id": "hk-init-class-cinfo-502c30",
+    "offset": 5254192,
+    "size": 34,
+    "inputs": [
+      "src/campaign/lib/havok/class_record.cpp",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h"
+    ],
+    "rebuilt_symbol": "?hkInitClassCinfo@@YAXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/class_record_71.obj src/campaign/lib/havok/class_record.cpp",
+    "identification": "hkInitClassCinfo: Makes an empty construction record at the place given.",
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "33375cb2250dae4f7eac6af68fd64d291b46aab515d76e2638ebf07cf8feaa7f",
+      "inputs_sha256": "a72e75cb694ad8c0af8ed90114db3af9645be7f2234fdf544a127f681768a52a"
     }
   },
   {
@@ -8604,6 +8693,43 @@
     }
   },
   {
+    "id": "hk-packet-constructor-504720",
+    "offset": 5261088,
+    "size": 46,
+    "inputs": [
+      "src/campaign/lib/havok/packet_start.cpp",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/text_string.h"
+    ],
+    "rebuilt_symbol": "??0hkPacket@@QAE@W4Kind@hkPacketKind@@ABVhkString@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/packet_start_71.obj src/campaign/lib/havok/packet_start.cpp",
+    "identification": "hkPacket::hkPacket: Makes a packet of a kind with a name.",
+    "system_headers": {
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23"
+    },
+    "link_bindings": {
+      "??_7hkPacket@@6B@": {
+        "va": 286564644,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c577269a3928cb991faae2b3db4ab9d35297b441f5606131696956f68f8f85df",
+      "inputs_sha256": "214d2feacb441fd53602dff5cafe623eea9c0ba37ffcc518ba8f1c2c09bd7a65"
+    }
+  },
+  {
     "id": "hk-packet-deleting-destructor-504750",
     "offset": 5261136,
     "size": 61,
@@ -10739,6 +10865,60 @@
     "match": {
       "bytes_sha256": "15044395ecb8ef72b82170f8eae46f8d28e36983d8e8d0176197908923e95b1e",
       "inputs_sha256": "91b2825da15ef71a86119448c215c46bbcdc3e463d93e0d99fd873d6f524c176"
+    }
+  },
+  {
+    "id": "hk-binary-packet-writer-destructor-505fa0",
+    "offset": 5267360,
+    "size": 113,
+    "inputs": [
+      "src/campaign/lib/havok/binary_packet_writer_end.cpp",
+      "src/campaign/lib/havok/binary_packets.h",
+      "src/campaign/lib/havok/io/archives.h",
+      "src/campaign/lib/havok/hk_streams.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/singleton_registry.h",
+      "src/campaign/lib/havok/singleton.h",
+      "src/campaign/lib/havok/text_string.h",
+      "src/campaign/lib/havok/object_names.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/pointer_map.h",
+      "src/campaign/lib/havok/string_map.h",
+      "src/campaign/lib/havok/object_packet.h"
+    ],
+    "rebuilt_symbol": "??1hkBinaryPacketWriter@@UAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/binary_packet_writer_end_71.obj src/campaign/lib/havok/binary_packet_writer_end.cpp",
+    "identification": "hkBinaryPacketWriter::~hkBinaryPacketWriter: Frees the table of texts and lets go of the writer and the texts. Invented name.",
+    "system_headers": {
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23"
+    },
+    "link_bindings": {
+      "??_7hkBinaryPacketWriter@@6B@": {
+        "va": 286564740,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hkMemoryInstance@@3PAVhkMemory@@A": {
+        "va": 288469976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7hkBaseObject@@6B@": {
+        "va": 286006624,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "af9047cf351e2e3ec39f2094d46c7585675802d52c54f6bd3c7d6861e134009e",
+      "inputs_sha256": "46dbda954433b3adcd28cc157e7533cd24e4a679966302c3a9610a670f74f563"
     }
   },
   {
@@ -14239,6 +14419,35 @@
     }
   },
   {
+    "id": "hk-swap-real-507410",
+    "offset": 5272592,
+    "size": 39,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_code_start.cpp",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?hkSwapReal@@YAMM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_code_start_71.obj src/campaign/lib/havok/mopp/mopp_code_start.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "3b1491180a82739c445c9c3a1b1b75281dd13a99ffdd2d84addb8d965a3f047d",
+      "inputs_sha256": "35320b9ebc56570fd596fcf3bc21163716de5bb8c19edd0dbdea571e48ca0256"
+    }
+  },
+  {
     "id": "copy-unk-type-10a8a5b0-unk-type-10a8a5b0-507440",
     "offset": 5272640,
     "size": 3,
@@ -14291,6 +14500,64 @@
     "match": {
       "bytes_sha256": "2d3ac380b48ee70aa62a4d49372b2e63af3c3625dae4d0836ca6044060ee9471",
       "inputs_sha256": "455d0213ad71c31c3ae3fc33cd2882fcc184bb3228d41ff3960915d9d1e08124"
+    }
+  },
+  {
+    "id": "hk-mopp-code-start-507470",
+    "offset": 5272688,
+    "size": 204,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_code_start.cpp",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?start@hkMoppCode@@QAEXH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_code_start_71.obj src/campaign/lib/havok/mopp/mopp_code_start.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "c57eb18437df8689461e817b3a67826b96511955f6a36997e2511e1b79c3fa6a",
+      "inputs_sha256": "6bb3bcf36c205078012baeba937dfc89255d0d0667e7d5b70782fc653d3162ce"
+    }
+  },
+  {
+    "id": "hk-mopp-code-constructor-507540",
+    "offset": 5272896,
+    "size": 17,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_code_start.cpp",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "??0hkMoppCode@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_code_start_71.obj src/campaign/lib/havok/mopp/mopp_code_start.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "09a675d353a4f9e854b902bcc929659efc8a7659095e8f598ed6bfe373d016d9",
+      "inputs_sha256": "90eddc888e0f26fff0c4a6f09bef96fa3ba280636a11e0ec3d0c7ac4b57c43e8"
     }
   },
   {
@@ -14503,7 +14770,7 @@
     },
     "match": {
       "bytes_sha256": "031bd74947627f8fbe5d5eabb23f6e7492ae4128dda616b407ca9c263c5da9c2",
-      "inputs_sha256": "1ebd53148819f985bd30d4671fae9f60145af79709d0d5b7ad6816c96bdc8891"
+      "inputs_sha256": "c983959510e09ec2b57f444e7c5ecb94bf0172eab3fa24fd7bb326afefec641e"
     }
   },
   {
@@ -14548,7 +14815,7 @@
     },
     "match": {
       "bytes_sha256": "52fcd90d1f116605858f5f9cc9878e1c00c081926f4291737f417d57a5e408fc",
-      "inputs_sha256": "d89dbaee4eeeae080aeaf8ed89970313eb5c5a96a53422194a74fae150abb5a5"
+      "inputs_sha256": "88cbe8cc43bf1f1feef23235ba107acd97ba291f9c6d84292cf0d25af9c367e6"
     }
   },
   {
@@ -14593,7 +14860,7 @@
     },
     "match": {
       "bytes_sha256": "3f9db2737c8af9fda561a75a3ca5f54e7f9e8b93695c4da7fa8eec46a4440d55",
-      "inputs_sha256": "6c78b882175ace5eb0ada3ef9e549afa0e57cf92d9ebd2a120dbae30315599f9"
+      "inputs_sha256": "43c0782dd8a04e5f27d0d6875ddb0a8a52aec91a07942cc48b566d3625caccab"
     }
   },
   {
@@ -14638,7 +14905,7 @@
     },
     "match": {
       "bytes_sha256": "72305e9f21929229296b7784b43483411dfafa5d070f9cac1db962ab12cfd2cd",
-      "inputs_sha256": "0579ac58d1357261963378177362c96ac1df868dbd9bbc2db5370edcedff0f24"
+      "inputs_sha256": "3488d1b66fbb066fefd76e0ddb03dcf889c9c8170f79b984d3494344a2826572"
     }
   },
   {
@@ -14745,7 +15012,7 @@
     },
     "match": {
       "bytes_sha256": "80a9121ec7bb89a83cd4c596bef583cc683fc51859c249fdcf83882051323a46",
-      "inputs_sha256": "551e96646ed9ec02662751dbb6d0e24d267ace0db492e0918dfc88dc66cae7b9"
+      "inputs_sha256": "a475057b8845397901525020f04d131e7ee153047fc0b1481ffe2f7d181ed016"
     }
   },
   {
@@ -14790,7 +15057,7 @@
     },
     "match": {
       "bytes_sha256": "6b62b84765929172b8e067fa2322476cb453d922afbf066c66e0fbc077517a6d",
-      "inputs_sha256": "7639fcdad0f84d040ad3e55aac51e53f71f7a92c6d857bb9b7e8fdcca56164d0"
+      "inputs_sha256": "e90369923dc4d78aaa02614c7fafbb002d81d0c86592a5045fc9f4221846ff15"
     }
   },
   {
@@ -14835,7 +15102,49 @@
     },
     "match": {
       "bytes_sha256": "983e3bf8c46ab1bcc95cfa18146af8a2ee0831ced45bdb97dcdf3a63540aad24",
-      "inputs_sha256": "b36779ff694c6598ee8880c5156e3985367c4f6b944533626f9c8acad0b40643"
+      "inputs_sha256": "f326d288f74aa579fd99a6c1b8c4d73a9ad7e6a6ac6efb3dd165a8e8d71e687d"
+    }
+  },
+  {
+    "id": "hk-shape-constructor-5077f0",
+    "offset": 5273584,
+    "size": 22,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkShape@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkShape@@6B@": {
+        "va": 286565076,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "68638cd4f57264489dcd0a096bb7d77cc834a439ae0d2b0bf68708005f929eea",
+      "inputs_sha256": "aaa22263c9b41ca48db591ce74c706a247d9342ac2ac8337ae49e55f26cc524f"
     }
   },
   {
@@ -14878,6 +15187,48 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "hk-bv-tree-shape-constructor-507860",
+    "offset": 5273696,
+    "size": 35,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkBvTreeShape@@QAE@PBVhkShapeCollection@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkBvTreeShape@@6B@": {
+        "va": 286564972,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "b0d5894b401f8f7dfc264200389f72cfaa7dc6668663f22d38fec82c2224a937",
+      "inputs_sha256": "eedae9d9dcc45aed7e3fb4718fcf3a44a27b6b29babe436f2ac0a6b33647b8da"
     }
   },
   {
@@ -15010,7 +15361,95 @@
     },
     "match": {
       "bytes_sha256": "905c7f85b944d10c6b90d61ee4532a9ebd2ad1c0f5ee05f6c80d7f588643ee8b",
-      "inputs_sha256": "81bc3fd815669623c57545b5d996a1def3b25785c037de7be1fd28db06569e97"
+      "inputs_sha256": "702b06195112cd9c2fae1db2f4849edfd31f56634795528c3fb2ea272f71a56e"
+    }
+  },
+  {
+    "id": "hk-shape-constructor-507970",
+    "offset": 5273968,
+    "size": 26,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkShape@@QAE@ABUCinfo@0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkShape@@6B@": {
+        "va": 286565076,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "60087568d38a89cfae881a2e0b7852291f1619472775f1848d62ef4cca454e3f",
+      "inputs_sha256": "d26ff8b1b71e8939d20ce41e2808ed7843946bb0be215e0809af2c88a25694c2"
+    }
+  },
+  {
+    "id": "hk-bv-tree-shape-constructor-507990",
+    "offset": 5274000,
+    "size": 42,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkBvTreeShape@@QAE@ABUCinfo@0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkShape@@6B@": {
+        "va": 286565076,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7hkBvTreeShape@@6B@": {
+        "va": 286564972,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "d458ce71212998b82c4fd4ddb8c652f9d52da3cdd75f1f95b1917e1cd45f60d6",
+      "inputs_sha256": "ad15245300bc022b32801b16a5fb5bc40a175e2787bc9938214c0891ed3830d3"
     }
   },
   {
@@ -15067,7 +15506,149 @@
     },
     "match": {
       "bytes_sha256": "5544ea96c1d710eda081d55c47a7ea96b2dc708d40def4abab531d9ea2e8f61f",
-      "inputs_sha256": "767c545deb3839fb24b2751cd096bc85d524a91107ef59746c16fb4a6fe0285f"
+      "inputs_sha256": "de48dde2a62020bddb7e66d5278f705bc1151174ac422e1fce98caa268300c29"
+    }
+  },
+  {
+    "id": "hk-mopp-assembler-settings-constructor-507a00",
+    "offset": 5274112,
+    "size": 51,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_settings.cpp",
+      "src/campaign/lib/havok/mopp/mopp_builder.h",
+      "src/campaign/lib/havok/mopp/mopp_cost_function.h",
+      "src/campaign/lib/havok/mopp/mopp_splitter.h",
+      "src/campaign/lib/havok/block_allocation.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/mopp/mopp_assembler.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/mopp/mopp_code_writer.h",
+      "src/campaign/lib/havok/mopp/mopp_tree.h"
+    ],
+    "rebuilt_symbol": "??0hkMoppAssemblerSettings@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_settings_71.obj src/campaign/lib/havok/mopp/mopp_settings.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "14876259a359f8b94088eb936abc4c2530d917df7d9da9059600e26ff0a12306",
+      "inputs_sha256": "2940ca519f1b4edb4d9036bb013c8e8f192acb34d3619a6f641e593fa8869161"
+    }
+  },
+  {
+    "id": "hk-build-mopp-code-507a40",
+    "offset": 5274176,
+    "size": 392,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_code_building.cpp",
+      "src/campaign/lib/havok/mopp/mopp_builder.h",
+      "src/campaign/lib/havok/mopp/mopp_cost_function.h",
+      "src/campaign/lib/havok/mopp/mopp_splitter.h",
+      "src/campaign/lib/havok/block_allocation.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/mopp/mopp_assembler.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/mopp/mopp_code_writer.h",
+      "src/campaign/lib/havok/mopp/mopp_tree.h"
+    ],
+    "rebuilt_symbol": "?hkBuildMoppCode@@YAPAUhkMoppCode@@PBVhkShapeCollection@@ABVhkMoppSettings@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_code_building_71.obj src/campaign/lib/havok/mopp/mopp_code_building.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??0hkMoppCollectionSource@@QAE@PBVhkShapeCollection@@@Z": {
+        "va": 283184800,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0hkMoppBuilder@@QAE@H@Z": {
+        "va": 283185536,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0hkMoppCostSettings@@QAE@H@Z": {
+        "va": 283186224,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?setCostSettings@hkMoppBuilder@@QAEXABUhkMoppCostSettings@@@Z": {
+        "va": 283185408,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?getUnk20@hkMoppSettings@@QBEMXZ": {
+        "va": 283147264,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?getUnk24@hkMoppSettings@@QBEMXZ": {
+        "va": 283147296,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?getUnk28@hkMoppSettings@@QBEMXZ": {
+        "va": 283147232,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?getTolerance@hkMoppSettings@@QBE?AVhkVector4@@XZ": {
+        "va": 283147456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?setAssemblerSettings@hkMoppBuilder@@QAEXABUhkMoppAssemblerSettings@@@Z": {
+        "va": 283186080,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??0hkMoppSplitterLevel@@QAE@H@Z": {
+        "va": 283186144,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?setSplitterSettings@hkMoppBuilder@@QAEXABUhkMoppSplitterSettings@@@Z": {
+        "va": 283185360,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?getBufferSize@hkMoppBuilder@@QBEHPAVhkMoppPrimitiveSupply@@@Z": {
+        "va": 283185456,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hkMemoryInstance@@3PAVhkMemory@@A": {
+        "va": 288469976,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?build@hkMoppBuilder@@QAEPAUhkMoppCode@@PAVhkMoppPrimitiveSupply@@PAXH@Z": {
+        "va": 283185696,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1hkMoppBuilder@@QAE@XZ": {
+        "va": 283185344,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??1hkMoppCollectionSource@@UAE@XZ": {
+        "va": 283184832,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "91296c10b8b2999b15eb28430e56638373df737fda6d353c069207784af8e7e4",
+      "inputs_sha256": "b818808b284c181c0a571e83372b6c8ec4725d24f3d0cf8456320a67ad265342"
     }
   },
   {
@@ -15215,6 +15796,88 @@
     }
   },
   {
+    "id": "hk-mopp-settings-constructor-507c30",
+    "offset": 5274672,
+    "size": 59,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_settings.cpp",
+      "src/campaign/lib/havok/mopp/mopp_builder.h",
+      "src/campaign/lib/havok/mopp/mopp_cost_function.h",
+      "src/campaign/lib/havok/mopp/mopp_splitter.h",
+      "src/campaign/lib/havok/block_allocation.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/mopp/mopp_assembler.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/mopp/mopp_code_writer.h",
+      "src/campaign/lib/havok/mopp/mopp_tree.h"
+    ],
+    "rebuilt_symbol": "??0hkMoppSettings@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_settings_71.obj src/campaign/lib/havok/mopp/mopp_settings.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkMoppSettings@@6B@": {
+        "va": 286565116,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "29dd6f8a1219170234debb06dba182aadaa1493e8c2845ea7ea7fb9881143e92",
+      "inputs_sha256": "9896abc01715b6395a0c9e65b764547b5c3b62a25b52437650bdbe2badb5d731"
+    }
+  },
+  {
+    "id": "hk-mopp-settings-set-tolerance-507c70",
+    "offset": 5274736,
+    "size": 30,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_settings.cpp",
+      "src/campaign/lib/havok/mopp/mopp_builder.h",
+      "src/campaign/lib/havok/mopp/mopp_cost_function.h",
+      "src/campaign/lib/havok/mopp/mopp_splitter.h",
+      "src/campaign/lib/havok/block_allocation.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/mopp/mopp_assembler.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/mopp/mopp_code_writer.h",
+      "src/campaign/lib/havok/mopp/mopp_tree.h"
+    ],
+    "rebuilt_symbol": "?setTolerance@hkMoppSettings@@QAEXABVhkVector4@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_settings_71.obj src/campaign/lib/havok/mopp/mopp_settings.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "495e698af8893fc9122875f16d5cd2927fd9e358c59cd2c6b0f4a1dab6337194",
+      "inputs_sha256": "ce722fc3103836a3c16eb9ed49ae2d087bd5531dc35d1ed2688a7138bb8849f2"
+    }
+  },
+  {
     "id": "physics-sized-release-507c90",
     "size": 41,
     "offset": 5274768,
@@ -15246,6 +15909,44 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "hk-mopp-settings-get-tolerance-507cc0",
+    "offset": 5274816,
+    "size": 30,
+    "inputs": [
+      "src/campaign/lib/havok/mopp/mopp_settings.cpp",
+      "src/campaign/lib/havok/mopp/mopp_builder.h",
+      "src/campaign/lib/havok/mopp/mopp_cost_function.h",
+      "src/campaign/lib/havok/mopp/mopp_splitter.h",
+      "src/campaign/lib/havok/block_allocation.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/mopp/mopp_assembler.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/mopp/mopp_code_writer.h",
+      "src/campaign/lib/havok/mopp/mopp_tree.h"
+    ],
+    "rebuilt_symbol": "?getTolerance@hkMoppSettings@@QBE?AVhkVector4@@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_settings_71.obj src/campaign/lib/havok/mopp/mopp_settings.cpp",
+    "identification": "Part of the building of the program for a tree of boxes; the names are invented.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "618526dac1da96ed3db8bdc68307a977bfde879193ca5905cbc313cdf417b471",
+      "inputs_sha256": "bf624353462265b35ed1648e9db4ab8b99c86c2ffab646f9fb02e86c0d7770f5"
     }
   },
   {
@@ -16408,6 +17109,42 @@
     }
   },
   {
+    "id": "hk-triangle-shape-set-vertex-508120",
+    "offset": 5275936,
+    "size": 39,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "?setVertex@hkTriangleShape@@QAEXHABVhkVector4@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "7a9746fb54afb93e07dd551234940679ca94e3f903ed3933bf9506d96d35db6d",
+      "inputs_sha256": "9501204584a660ecf4800f6185f26ae672b5dc197f2450766f8c429a421d8ce2"
+    }
+  },
+  {
     "id": "campaign-leaf-508150",
     "offset": 5275984,
     "size": 110,
@@ -16478,7 +17215,7 @@
     },
     "match": {
       "bytes_sha256": "548107b033891f9ec9a5eadae45912f7d79834ee0a9061760f468e1679a5d7ab",
-      "inputs_sha256": "971bca81c8c44aaf8a855173ccb3534bb89c80697b63c962154c8386df78ffa3"
+      "inputs_sha256": "bfd8c3b99e3e8a37ed1150d75fc960f22d377f162290db2181cd6f32815565a5"
     }
   },
   {
@@ -16546,7 +17283,7 @@
     },
     "match": {
       "bytes_sha256": "3ce57bcd94fe112674bf4ceff4ac868749add6a848d563ce5eef3a4b49905ff1",
-      "inputs_sha256": "005c743b7ee70c158f9b72103c8c2e60fa064009ee9712b7f653ab3adabbbb2c"
+      "inputs_sha256": "4e2d3c47fdefb537aa96d86c4624b41fae0b9a42f13f5305e2f05dac212a0ff7"
     }
   },
   {
@@ -16584,7 +17321,7 @@
     },
     "match": {
       "bytes_sha256": "4e9d2465560005feb4da9a58459b7636add44d27d957e118bbc8bdbe966b6ae7",
-      "inputs_sha256": "ed67befb04e86c38f1f3d853e5391b805c868e8e498c36d308940564049e6d76"
+      "inputs_sha256": "19d9c590c30fe641a53365f12592d020bb099419eeda5a2b9f6be01cbb395522"
     }
   },
   {
@@ -16716,6 +17453,48 @@
     }
   },
   {
+    "id": "hk-shape-collection-constructor-508540",
+    "offset": 5276992,
+    "size": 22,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkShapeCollection@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkShapeCollection@@6B@": {
+        "va": 286565124,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "487434ca0dab0f3a5fb97bbb5b6a1624c751515e52d21b0341ffbcb1e50206dd",
+      "inputs_sha256": "4f4f02f327febd0afac059900d7ef5756335b2ede87165bbd74a207b2ac91eaa"
+    }
+  },
+  {
     "id": "copy-a-actor-slot-52-r02b080-508560",
     "offset": 5277024,
     "size": 5,
@@ -16782,6 +17561,48 @@
     }
   },
   {
+    "id": "hk-sphere-rep-shape-constructor-5085c0",
+    "offset": 5277120,
+    "size": 22,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkSphereRepShape@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkSphereRepShape@@6B@": {
+        "va": 286565184,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9b3ab678d1d1e8bcf0ba31c9fb762b7b20b03e26baca9db3bcef65ccc13cdd18",
+      "inputs_sha256": "4355ea70eba6675a741b787a2fa03721aba45bdbbdae7a56a29353659bdfddc7"
+    }
+  },
+  {
     "id": "registered-storage-5085e0",
     "offset": 5277152,
     "size": 73,
@@ -16821,6 +17642,48 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "hk-convex-shape-constructor-508630",
+    "offset": 5277232,
+    "size": 31,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkConvexShape@@QAE@M@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkConvexShape@@6B@": {
+        "va": 286565232,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "bfe09101c4c0dba0d462e37cdd441b5bfee3bd59844c0988d35caa50e92b6f5c",
+      "inputs_sha256": "f93d74479afaad76a48dbdeb08557344673c4f4b1f2b23bb93d0d54487905221"
     }
   },
   {
@@ -16887,6 +17750,48 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "hk-triangle-shape-constructor-5086b0",
+    "offset": 5277360,
+    "size": 31,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkTriangleShape@@QAE@M@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkTriangleShape@@6B@": {
+        "va": 286565296,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "1c1b85b2c75ffc581382ec7c07e731c4e7a6c7aa51675ed23fad6246a697ae37",
+      "inputs_sha256": "76a54287133454d7b27792ceb73ced0af7725c1ae0086d4cc3386f4536de63aa"
     }
   },
   {
@@ -16994,7 +17899,7 @@
     },
     "match": {
       "bytes_sha256": "7817db2621f3893d5ecfd2216bf1eb46dc17ac31dcd45ab0fe7fe79f2fdb7552",
-      "inputs_sha256": "77ba9c2676b09f390cbdda9e96f63a21b6269e9ed2b3d7ef35954e8adb68fd8a"
+      "inputs_sha256": "314d019ecbb605e7d5073d7eed71b3eb139d381980a24e041af5856d7b074891"
     }
   },
   {
@@ -17349,7 +18254,7 @@
     },
     "match": {
       "bytes_sha256": "f29fec089b7f2102f761629994bdc0eb0941ecade3a08b21aeffc3b2ca5b558a",
-      "inputs_sha256": "d876fbf6e036b3ebbf254893a20fcfe3b91c880a8809cd80c13735f65e2e8cb9"
+      "inputs_sha256": "7803d022db4cbaa347652dd62a34d76efe24f294c01d1c3d09ad313a53598747"
     }
   },
   {
@@ -17439,7 +18344,38 @@
     },
     "match": {
       "bytes_sha256": "5086703e565b594027a1d05b805cf66ea0712884de5c151f1cb4ece645686417",
-      "inputs_sha256": "587f294c8d1db02e030ee65be53d245d9ab260bd31ae231369f6d23771598863"
+      "inputs_sha256": "97bbeb0adf38a457c94c71951e7d7b4513c8391ca150ce13ef5fd966e10d0872"
+    }
+  },
+  {
+    "id": "hk-flip-signs-509340",
+    "offset": 5280576,
+    "size": 76,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/vector_functions.cpp",
+      "src/campaign/lib/havok/shapes/box_bounds.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?hkFlipSigns@@YAXAAVhkVector4@@ABV1@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_functions_71.obj src/campaign/lib/havok/shapes/vector_functions.cpp",
+    "identification": "hkFlipSigns: Flips the sign of each number whose partner is negative.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "5d60b7bf9d16d99a2cdd940829510f2bfd3f3d45f21c8f5beac83b4cfc65a818",
+      "inputs_sha256": "f39d9d1011f261c27d9f117b651afed1adc48b122a179759f4bd0af0b0b2455e"
     }
   },
   {
@@ -17560,7 +18496,7 @@
     },
     "match": {
       "bytes_sha256": "2a0cbb2410d6d7d0c017f5b46f16acd87ef116be76fcfa841c18bce74d88de67",
-      "inputs_sha256": "f965b1461cc2c17a14343d9f0742df529827a4c7fca4a26adbf3ec4003c23eb8"
+      "inputs_sha256": "b4c938adc864dc0af15733d4cbdf48733a4d0fc9a75268ddad70d40044be4f77"
     }
   },
   {
@@ -17600,6 +18536,37 @@
     "match": {
       "bytes_sha256": "1707985bde0df61ced361a9efbace1b42a67933ce1f049abe0fbe4747e683da9",
       "inputs_sha256": "732bee5720ea40628dea41c31dd757862308abafeeb722676f9756fe7f3234f2"
+    }
+  },
+  {
+    "id": "hk-vector-functions-set-all-to-5093f0",
+    "offset": 5280752,
+    "size": 20,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/vector_functions.cpp",
+      "src/campaign/lib/havok/shapes/box_bounds.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?setAllTo@hkVectorFunctions@@QAEXM@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_functions_71.obj src/campaign/lib/havok/shapes/vector_functions.cpp",
+    "identification": "hkVectorFunctions::setAllTo: Sets all four numbers to the same value.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "2268c30a4e6d75d78997838c76dedae545d25461905c422384733f1c24745229",
+      "inputs_sha256": "a71c6d487a17c92f0c56f2ebfd5e9d7d6ed8bab6abf94c206e6e4657f10c4010"
     }
   },
   {
@@ -17672,6 +18639,74 @@
     }
   },
   {
+    "id": "hk-vector-functions-get-less-or-equal-mask-509480",
+    "offset": 5280896,
+    "size": 117,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/vector_functions.cpp",
+      "src/campaign/lib/havok/shapes/box_bounds.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?getLessOrEqualMask@hkVectorFunctions@@QBEHABVhkVector4@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_functions_71.obj src/campaign/lib/havok/shapes/vector_functions.cpp",
+    "identification": "hkVectorFunctions::getLessOrEqualMask: A bit for each number that is not larger than its partner: 8 for x, 4 for y, 2 for z and 1 for w.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "966463a49bf1cbe68dc4d575454add80db39be57cbf2fc8e732cd5df87b70df9",
+      "inputs_sha256": "a506eb2d3b876d5291ec39896acec9b4130f9a30a69f8979876f41f2c7400c69"
+    }
+  },
+  {
+    "id": "hk-vector-functions-get-negative-mask-509500",
+    "offset": 5281024,
+    "size": 124,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/vector_functions.cpp",
+      "src/campaign/lib/havok/shapes/box_bounds.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?getNegativeMask@hkVectorFunctions@@QBEHXZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_functions_71.obj src/campaign/lib/havok/shapes/vector_functions.cpp",
+    "identification": "hkVectorFunctions::getNegativeMask: A bit for each number below zero, in the same order.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "__real@00000000": {
+        "va": 285966880,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "722c1a044400d3dda3c3ef9aa1c3f645b4ef765b90cf9ef4f8a19b9ec6683f45",
+      "inputs_sha256": "15047d6660da3ae2de22c3ffb44448be2e34cb9be40d95991ff150d8e01a9720"
+    }
+  },
+  {
     "id": "hk-vector4-set-abs-509580",
     "offset": 5281152,
     "size": 37,
@@ -17707,6 +18742,37 @@
     "match": {
       "bytes_sha256": "16af5e87963f4ea3a459f854ae12000cfffafdaade6d4d8ec0fc92166f07c1e6",
       "inputs_sha256": "97e353b750a7fb2aec279bee521e9d35864be44a0dec5554ecdff12e496927bf"
+    }
+  },
+  {
+    "id": "hk-vector-functions-set-all-to-5095b0",
+    "offset": 5281200,
+    "size": 25,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/vector_functions.cpp",
+      "src/campaign/lib/havok/shapes/box_bounds.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?setAllTo@hkVectorFunctions@@QAEXPBMH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_functions_71.obj src/campaign/lib/havok/shapes/vector_functions.cpp",
+    "identification": "hkVectorFunctions::setAllTo: Sets all four numbers to one of a row of numbers.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f944b936cdafe138aaa064433060654db86448d7c883174135fb716dc16e5773",
+      "inputs_sha256": "fc01fa67cc061225b5975458baccd9d1d69b7bdfc7e26743f1aad65bbfb63c11"
     }
   },
   {
@@ -17749,7 +18815,7 @@
     },
     "match": {
       "bytes_sha256": "4e760cd52dcbe551b1ec82ae4250daa9bf991cccba402930c4ed57455c1ec499",
-      "inputs_sha256": "b5dfe7f0af14801506816552bcf83bf0d564160481aa11f8b21d01a272c87e6e"
+      "inputs_sha256": "3b0b7bc619015615abb2b66afb94b131323b4f833a08fd6d5189d2a5b82ac25d"
     }
   },
   {
@@ -17786,7 +18852,7 @@
     },
     "match": {
       "bytes_sha256": "ce1cb5498f3ba8f17ceb393da47ea1696f1c203b5c811bee2bd9d5e9d17ef503",
-      "inputs_sha256": "eb5d829bfa3c2fefed4e1308dfa2da4b4164bd2ec480b16c5e2bd68a2eff51df"
+      "inputs_sha256": "7f75d64b53c89c564b40ef1fb202953a4021df2728f9c71cf1525d60fe4987df"
     }
   },
   {
@@ -17823,7 +18889,7 @@
     },
     "match": {
       "bytes_sha256": "618526dac1da96ed3db8bdc68307a977bfde879193ca5905cbc313cdf417b471",
-      "inputs_sha256": "00fa7e3c5485597993076f68b55a6cd912abae31370fd0ad422f6508e68e707d"
+      "inputs_sha256": "e3ecd193b42b61e2f9b97799b515680499380b66d95863f87f1d47a682db200c"
     }
   },
   {
@@ -17866,7 +18932,7 @@
     },
     "match": {
       "bytes_sha256": "053383b75f953955741cce2b7d3a845369143ee8eb469a337f2dd1b58b3264be",
-      "inputs_sha256": "0ad2035a930c8a51cec381cb74a40457a2f584353c8e7c583b23c9ed6a714580"
+      "inputs_sha256": "82b756a2ca0f3c76b5c63eed6d63bb9ea25825bbb950c596cc622ea913303d25"
     }
   },
   {
@@ -17909,7 +18975,7 @@
     },
     "match": {
       "bytes_sha256": "9c05dd8ed478902badd29f379ba3710e2015c9fa08d01cc3a20cb6ba1a1b9301",
-      "inputs_sha256": "552c5ca45f4f6c194c17481d0d9f7c528389c1d1a7993f6fd7c4bcbf0d3f4c42"
+      "inputs_sha256": "cf0a1eae438946f5c5471ba7505b6ade986189debe6d7dc7ed20e1e8b7e8e276"
     }
   },
   {
@@ -17952,7 +19018,7 @@
     },
     "match": {
       "bytes_sha256": "7f94188d8404e6b41dee40e2e55cfcfca203c08b4b7e5e772b0d1f228f48a5b6",
-      "inputs_sha256": "968cef4b7677cc9d056485381e1b1b65d157544770de130d43d33a7cb999cc85"
+      "inputs_sha256": "a104a529876fac4913131318b3358d0e9471ceec38e8cc3c4e01dc3a18008bd1"
     }
   },
   {
@@ -17995,7 +19061,7 @@
     },
     "match": {
       "bytes_sha256": "4e883092b1fa1163ad29e9c9163ffedb545089002bd4faa3b5de079e6bb09ccf",
-      "inputs_sha256": "7bde040250fc3d9163d6a42942192ca2863b79e545f878d4804af9626110f4c9"
+      "inputs_sha256": "06270dec329e2fc6a76ff6ecef312687c108faf59f53e761352b6e2795c30b3f"
     }
   },
   {
@@ -18080,6 +19146,52 @@
     }
   },
   {
+    "id": "hk-convex-shape-constructor-50a0e0",
+    "offset": 5284064,
+    "size": 38,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/shape_starts.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkConvexShape@@QAE@ABUCinfo@0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/shape_starts_71.obj src/campaign/lib/havok/shapes/shape_starts.cpp",
+    "identification": "A constructor that stands in the declaration of its shape class; emitted here on its own.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkShape@@6B@": {
+        "va": 286565076,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "??_7hkConvexShape@@6B@": {
+        "va": 286565232,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "070e28b13f5bded6f32faa28b13761f128ea9b209ceeffe871108e3871130602",
+      "inputs_sha256": "2d0294a87636ed3933ba34545a9e1348c14d1cafd16a1ac78a5848faa19fed2c"
+    }
+  },
+  {
     "id": "hk-box-shape-constructor-50a110",
     "offset": 5284112,
     "size": 110,
@@ -18127,7 +19239,7 @@
     },
     "match": {
       "bytes_sha256": "73019902e12ed2a46c0240b464d5f18d3e4e9915ca0c706bcb30e6fa46d1f31f",
-      "inputs_sha256": "f087f25f5f80ddfd0991c5af02d17d68bb4addc44de408de81a0be63a22da308"
+      "inputs_sha256": "160b7b6264e5665d7fd801ef61b2762c30eed26f5f06810a30fb73d59fb9ca00"
     }
   },
   {
@@ -18362,7 +19474,7 @@
     },
     "match": {
       "bytes_sha256": "1b4d420e65527c487fd0cfac95e1c551a9a47990fff7463cbc2fa15fe4e7848e",
-      "inputs_sha256": "082cd7a2ddc378c6664186d8f49946a772ab809c587054f376403afb34bedf78"
+      "inputs_sha256": "427bd2344a6f6312a9ddd2cafb0e3a49192d0ff3f7490e80c3dad016887c3d38"
     }
   },
   {
@@ -18489,7 +19601,7 @@
     },
     "match": {
       "bytes_sha256": "892f7e33fddc77250c0d674b7859d611fdf67c4518f176ecdc7be0cdf42e3045",
-      "inputs_sha256": "3d540f6b2bc1de3847974e9dd333f2c48d87579a8130d1848cfb6db5b93131df"
+      "inputs_sha256": "2557a74fecb8116417c2215d66737509615545c823ef04cedc1be3c298aeeda8"
     }
   },
   {
@@ -18791,6 +19903,37 @@
     }
   },
   {
+    "id": "hk-vector-functions-get-plane-distance-50a520",
+    "offset": 5285152,
+    "size": 30,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/vector_functions.cpp",
+      "src/campaign/lib/havok/shapes/box_bounds.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h"
+    ],
+    "rebuilt_symbol": "?getPlaneDistance@hkVectorFunctions@@QBEMABVhkVector4@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/vector_functions_71.obj src/campaign/lib/havok/shapes/vector_functions.cpp",
+    "identification": "hkVectorFunctions::getPlaneDistance: Returns how far a point lies outside of this plane. The last number of the plane is its distance from the origin.",
+    "system_headers": {
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "68e4fe40f0bbc48b4c6ad46fe884e9c4bcfc2152c279d3e9ac23ce163da3965c",
+      "inputs_sha256": "35959b89d3a661e5f41f003e64ba05c4ab5855e4a2e83eae8d4d474cfbe18e45"
+    }
+  },
+  {
     "id": "copy-hk-matrix3-operator-50a550",
     "offset": 5285200,
     "size": 17,
@@ -18853,7 +19996,7 @@
     },
     "match": {
       "bytes_sha256": "9e2c55a5478ee89d813d564e1e780904e9afb38b24012c670f0dff2c48a799c4",
-      "inputs_sha256": "16225c2409d8f385fce407997ba5f2bd8c1393d4089a9020b5d21420492af2ad"
+      "inputs_sha256": "39e1440088bac5b9430e787f66d8d5660540ecb5d4ece2a295ed73d1ceee929f"
     }
   },
   {
@@ -18890,7 +20033,7 @@
     },
     "match": {
       "bytes_sha256": "ad9227e995ee931edd3764e4be11177cb0e4175731b8a9357cf58f326be07417",
-      "inputs_sha256": "95239ec9084d637e2a240115d059e67e4bc732e33fd55a24db7eb7ed97872a86"
+      "inputs_sha256": "f55577f84e27f959c65f43b429720b825bef47cd403bb33d2e4b3d2ea2c5291f"
     }
   },
   {
@@ -18927,7 +20070,7 @@
     },
     "match": {
       "bytes_sha256": "4e41ed79e15e8ce61292b8b3e0e9978d856bb4372c0e63f8ec935c2daf94fa07",
-      "inputs_sha256": "8b8964d3caa764b758fb7a63bc81314ff15716e84b0d3c2db36a9d4ea4604c73"
+      "inputs_sha256": "e88eaecaa7299e1d52c1f45f5f9cd808fab7bf05e3d1249d884c8a12831e14e8"
     }
   },
   {
@@ -19088,7 +20231,7 @@
     },
     "match": {
       "bytes_sha256": "d4679ef444ba6186f3b4db5a8ed9fe778ad2b03c182067d3ee0a474bb7111f24",
-      "inputs_sha256": "144ca2c9c7a43549afd3503615d474bb6ec6403a751668e9978332dde59471d2"
+      "inputs_sha256": "fe52e37e6c130f6282db5d71fd7af0369af0f8156abf38680056765d36417846"
     }
   },
   {
@@ -19209,7 +20352,7 @@
     },
     "match": {
       "bytes_sha256": "d260f62fd359093d5562f932bd5fd73954897437c9b952098e297f65fb01f357",
-      "inputs_sha256": "8af2b8b40c05c3538ca9ebcc3e4150cf8d16db9cae8690bf79d35ff8ea621d5a"
+      "inputs_sha256": "19eb8acd5d1a7e8b176bc296ec21817ac47236ebc3a28c9ee7a1ebeafa41e086"
     }
   },
   {
@@ -19296,7 +20439,7 @@
     },
     "match": {
       "bytes_sha256": "145cb16689461c15da4fcc84a7979efb1ae88c7a700de2fe1e063be2a0685209",
-      "inputs_sha256": "6f5ed607d55d6135811ecbdc985a74f324c4f43feac8336a1c1a4928c342244e"
+      "inputs_sha256": "d318e565d4d52eca4ae86b2613e4b1fe133d9407fd524078c48c800ab7e3380f"
     }
   },
   {
@@ -19355,7 +20498,7 @@
     },
     "match": {
       "bytes_sha256": "f01267883fde93e88d3a57431071eae4d35c7032dc089de6779d05c75157c4c5",
-      "inputs_sha256": "4bdf9c6eb563a4e40e04d1dc1e3d20173ebcdee8a860313c9a23b1838c39e7c0"
+      "inputs_sha256": "56457e9b6eb95aea71b4590332796a6f7802b5ca4aed3cd323e66eaea8ffb67e"
     }
   },
   {
@@ -19444,7 +20587,7 @@
     },
     "match": {
       "bytes_sha256": "153297aa82fd74509177ddb19d617972e63e793ac3bb6e3d1758013506c70239",
-      "inputs_sha256": "ef93a15a8ae95efc8783ac79416cbff8c90b6fd850c277c8628ea02cf0a6deb3"
+      "inputs_sha256": "6518bf9f38da08753cf0fdbe37d9a4e310f3cb321ab39a64ac0511f471bd2ab6"
     }
   },
   {
@@ -19504,7 +20647,7 @@
     },
     "match": {
       "bytes_sha256": "535dc313db60bad7d773c093e835d1c4f9ffc925ecfca890b206df3ff242d815",
-      "inputs_sha256": "b07990251efdbc5681439e9d778ee185cd97ba111e68568f64cdfed7d1618e1d"
+      "inputs_sha256": "7a30b04b060dbbd5af46c81d30efaa0869ac85e6da648ac7ebcf02d9b9b1a478"
     }
   },
   {
@@ -19744,7 +20887,7 @@
     },
     "match": {
       "bytes_sha256": "64cbb52a6fba8ec2b86e2f393b64fd82eab84e764df324805e32000680448552",
-      "inputs_sha256": "2a34a395de7101eb87a91224c94ad4702597dd1df79626c55727bc2083ae0bc3"
+      "inputs_sha256": "c736f55894eb8faa8c2a7ef651a3641d5e7de1cd2b3849aafdaf1d5b152695f0"
     }
   },
   {
@@ -19786,7 +20929,43 @@
     },
     "match": {
       "bytes_sha256": "53e83b57456e876df13da5ccd3bdbb48d98517667a34cdb7c69c7cc132e64d71",
-      "inputs_sha256": "f142349474df4aaef757a62e46b80ce047f6ac3557077c4c4e31fc7fa95261d4"
+      "inputs_sha256": "f1d0e7e8d4e301292ac4c605832812319fb7a5510a634010d1bb1f41c525ef05"
+    }
+  },
+  {
+    "id": "hk-capsule-shape-get-vertices-50bc40",
+    "offset": 5291072,
+    "size": 314,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/capsule_shape.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "?getVertices@hkCapsuleShape@@UBEXPBGHPAVhkVector4@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/capsule_shape_71.obj src/campaign/lib/havok/shapes/capsule_shape.cpp",
+    "identification": "hkCapsuleShape::getVertices: Copies the vertices that are asked for. The number of a vertex is its distance from the first one in bytes.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "261c91b63c4ac1bb2e0426aa0848102840bc9acd4250d4478d0199e98206a0d8",
+      "inputs_sha256": "f99f3f6e12b129f5c13b6c15ab5352a1242af765f9db4667b456bf719ae0a17c"
     }
   },
   {
@@ -19822,7 +21001,7 @@
     },
     "match": {
       "bytes_sha256": "f65628802312c93e7c00bb4f252c0180949425674e3036ece0091c653b7fee3d",
-      "inputs_sha256": "079dc029d901294de0235bed9e26161eb7748eb996d94712b7196f0a4e4c3420"
+      "inputs_sha256": "e82a49b338e36dde3079f2b13f9363ea6daf438f09a56bf576aef8e02b353128"
     }
   },
   {
@@ -19867,6 +21046,48 @@
     "match": {
       "bytes_sha256": "95899d9bafa895cc1a2645d0014016af8f0b365988d6e2213ab14e95b3e0be36",
       "inputs_sha256": "81d83007602d72b4d174d9de09f895dca41033785df0ab05092a903a30ab907e"
+    }
+  },
+  {
+    "id": "hk-capsule-shape-constructor-50c380",
+    "offset": 5292928,
+    "size": 97,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/capsule_shape.cpp",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkCapsuleShape@@QAE@ABVhkVector4@@0M@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/capsule_shape_71.obj src/campaign/lib/havok/shapes/capsule_shape.cpp",
+    "identification": "hkCapsuleShape::hkCapsuleShape: Makes a capsule from the ends of its line and its radius.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "??_7hkCapsuleShape@@6B@": {
+        "va": 286565824,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "4fb26bb9bd769caa15a9f48fc630ccad2052fccc2aca9c705bcab72a47604e73",
+      "inputs_sha256": "98e351f7fc24202d97ce74f3f1b3a95ffe4b61ee895073ac9edd8510d513ea94"
     }
   },
   {
@@ -19950,7 +21171,7 @@
     },
     "match": {
       "bytes_sha256": "bdc416161dd3d6febe95c4c59d53741f788d7a4d9175396006217fbff8eba782",
-      "inputs_sha256": "18b29610358806b3a8df76fe55227489102ef3109a6ffac6187f3072180867b3"
+      "inputs_sha256": "640b82504762ca1d061b730f39e97af10e3392f465a8b41c9f1d51155ec75194"
     }
   },
   {
@@ -20093,7 +21314,7 @@
     },
     "match": {
       "bytes_sha256": "796952e8ed38504fda6e41ac5ec5e89aae029e12ece79d76200e3917ee54a3e3",
-      "inputs_sha256": "b74002821f373d7dc96dc20c4d8478f5ef5693d0f913160370a2e65221cd353c"
+      "inputs_sha256": "cfe5138336a0f40e9895018f1d45005e90e487c75ee86e73e4160ecbd77ecef2"
     }
   },
   {
@@ -20129,7 +21350,7 @@
     },
     "match": {
       "bytes_sha256": "6f16fe727e1a8d5738e21205caf6517c1d082557d2c1f154d0798ba48c1123bd",
-      "inputs_sha256": "4d512c4fe9f71562cec77be20f667e5ef167716d1eacdd713efbd66228f72c10"
+      "inputs_sha256": "2c7bc06934aab8e91a3146355a5b226f66ded57a2e78a998b317b9fe66a9d31d"
     }
   },
   {
@@ -20165,7 +21386,7 @@
     },
     "match": {
       "bytes_sha256": "74bdd1c1dbb679d98c48d4b307e5ca82aba26f6e5cbb4a0d30a0d023fb5d4496",
-      "inputs_sha256": "64028e2b7a2fc2c97d689a0703bed97010634295243e38bf0bb4a5cdd4f22c73"
+      "inputs_sha256": "db0346841dcb3fe4030b817f0b322ea87b10c1ad8447d942bb267cbd5b3d29b3"
     }
   },
   {
@@ -20201,7 +21422,7 @@
     },
     "match": {
       "bytes_sha256": "9c698d65dc637b2636ca891c5af99d94a9c8047160e889064537ee2afeb331ea",
-      "inputs_sha256": "b48766754a6b8e3fb14cf2c6ea1fbafad73667e7b71c2b2415f0ac680dbfee80"
+      "inputs_sha256": "475c0b4240d0140f3304a6def9dcb6d543ee07641083f8dcf9a35f2e7b0d1e5f"
     }
   },
   {
@@ -20237,7 +21458,7 @@
     },
     "match": {
       "bytes_sha256": "43078212cf9c27857e5882636a67a22b67116017c570d529779c3de2d6a17cc3",
-      "inputs_sha256": "01c2c273839ab7e27f6dab8f00685a718318517dd9de1ff6a0e2f81bbe8941be"
+      "inputs_sha256": "0f908b2fa3ab24c86af5b1b6dbd9391ed97697c1916fcf767b49f9e289dfd72c"
     }
   },
   {
@@ -20273,7 +21494,7 @@
     },
     "match": {
       "bytes_sha256": "1416f9f15dd3d2b25af91a478639e9829c0506285ab75ce779363a39930a3022",
-      "inputs_sha256": "1852990a2a108c0fb4853742ad41ee4f25527d9d28d18269be2908ce28980731"
+      "inputs_sha256": "b25390bc9a31e9930535096b85b2661ee201605f82e5f076dd70e2b6719fd7ef"
     }
   },
   {
@@ -20400,7 +21621,56 @@
     },
     "match": {
       "bytes_sha256": "5a529298928b1a971e164487761faf276e1a35ce66a8750a5b107920b225c474",
-      "inputs_sha256": "6f9fdfb2c069b51a2bb3a25bcb4661eded0c57f963ab53cfa637cc3d2f1f2677"
+      "inputs_sha256": "d7d1098313ff2ed9d22dfe401f18c397db6542241f744f80914a52cd3ee9d168"
+    }
+  },
+  {
+    "id": "cinfo-constructor-50cf70",
+    "offset": 5295984,
+    "size": 40,
+    "inputs": [
+      "src/campaign/lib/havok/group_filter_record.cpp",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/system_group_filter.h",
+      "src/campaign/lib/havok/collision_filters.h",
+      "src/campaign/lib/havok/entity_listener.h",
+      "src/campaign/lib/havok/text_string.h"
+    ],
+    "rebuilt_symbol": "??0Cinfo@hkGroupFilter@@QAE@XZ",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/group_filter_record_71.obj src/campaign/lib/havok/group_filter_record.cpp",
+    "identification": "The constructor of hkGroupFilter::Cinfo and the function that makes one at a place given, slot 0 of the function table of hkGroupFilter at 0x1114a6e4.",
+    "system_headers": {
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23"
+    },
+    "link_bindings": {
+      "??0Cinfo@hkCollisionFilter@@QAE@XZ": {
+        "va": 283143600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hkDefaultLayerTable@@3QBIB": {
+        "va": 286565952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?copyMemory@hkString@@SAXPAXPBXH@Z": {
+        "va": 283115136,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "79456258f35fc2507acff6c2a64ea06165e5b43c1acf72983bccbc8f147c0b91",
+      "inputs_sha256": "56b6f9c6b3bd027e946d341824217a57cb8292d8636a7daa0ac9373a9ad58630"
     }
   },
   {
@@ -20572,6 +21842,55 @@
     }
   },
   {
+    "id": "hk-cinfo-functions-of-init-cinfo-func-50d010",
+    "offset": 5296144,
+    "size": 46,
+    "inputs": [
+      "src/campaign/lib/havok/group_filter_record.cpp",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/system_group_filter.h",
+      "src/campaign/lib/havok/collision_filters.h",
+      "src/campaign/lib/havok/entity_listener.h",
+      "src/campaign/lib/havok/text_string.h"
+    ],
+    "rebuilt_symbol": "?initCinfoFunc@?$hkCinfoFunctionsOf@VhkGroupFilter@@@@SAXPAX@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/group_filter_record_71.obj src/campaign/lib/havok/group_filter_record.cpp",
+    "identification": "The constructor of hkGroupFilter::Cinfo and the function that makes one at a place given, slot 0 of the function table of hkGroupFilter at 0x1114a6e4.",
+    "system_headers": {
+      "stdarg.h": "11b87f5674aa76a03911af441e83fb32c7226bb949761fddfdbd6f6c8f3bdc23"
+    },
+    "link_bindings": {
+      "??0Cinfo@hkCollisionFilter@@QAE@XZ": {
+        "va": 283143600,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?hkDefaultLayerTable@@3QBIB": {
+        "va": 286565952,
+        "basis": "Retail operand at the same position of the complete function."
+      },
+      "?copyMemory@hkString@@SAXPAXPBXH@Z": {
+        "va": 283115136,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "eb3e371971b234be93086ca9a45790cc08ce00781fa69bdc9d6c7044e9559976",
+      "inputs_sha256": "0f5ae61e52fcd3f3eeb90625f890dd6d47e2fd8d344f14e83773b794d34bedd6"
+    }
+  },
+  {
     "id": "copy-field-address-49b250-50d050",
     "offset": 5296208,
     "size": 4,
@@ -20620,6 +21939,44 @@
     }
   },
   {
+    "id": "hk-ray-ends-constructor-50d080",
+    "offset": 5296256,
+    "size": 58,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/ray_records.cpp",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkRayEnds@@QAE@ABVhkVector4@@0@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ray_records_71.obj src/campaign/lib/havok/shapes/ray_records.cpp",
+    "identification": "A function of a record for rays or bodies that stands in its declaration; the names are invented.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "9aa9a90d6f48589cc23e33e7e890787866bcba28129e6a83c0701ab634edadf0",
+      "inputs_sha256": "267e03bc1608183a4f9df3492ed9e97d4f6a9c600079f0de12dbdb87a7304cfc"
+    }
+  },
+  {
     "id": "copy-read-word-497e40-50d0c0",
     "offset": 5296320,
     "size": 4,
@@ -20641,6 +21998,44 @@
     "match": {
       "bytes_sha256": "916ae10aa3fd76a4d5b25b2fb66e9df0fd04957c7ab10930268d1ed7808be689",
       "inputs_sha256": "d42dcfdabd0d32a1274db34a696ed81dcdd8623912535a1291b73351fbadb3a3"
+    }
+  },
+  {
+    "id": "hk-collision-body-constructor-50d0d0",
+    "offset": 5296336,
+    "size": 19,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/ray_records.cpp",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??0hkCollisionBody@@QAE@PBV0@PBVhkMotionState@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ray_records_71.obj src/campaign/lib/havok/shapes/ray_records.cpp",
+    "identification": "A function of a record for rays or bodies that stands in its declaration; the names are invented.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "8ad8a879db7750b383aae0f648bf5778ce1701b95c0cc89d20af68a9ddc809f3",
+      "inputs_sha256": "d85d069f0b9af3dba332c8c5ab0593cc8c75cb9eca29a5e74ca6c9a9183e9bf5"
     }
   },
   {
@@ -20766,7 +22161,7 @@
     },
     "match": {
       "bytes_sha256": "9bc47d8bfe5813b3a7312e1ed85105fe98b6b4e059407ab94b0ab553c933be44",
-      "inputs_sha256": "eaf54a9ebc36974c852cb5ae801298ea31a200d3c68cdcdaf550df959bbb3775"
+      "inputs_sha256": "878f824373ecbb060bd4eada5060d5c53533ce6a093c17b4f3f06d79cfe2a49d"
     }
   },
   {
@@ -20808,7 +22203,7 @@
     },
     "match": {
       "bytes_sha256": "e4693b2c91922430d2160e70035acdf0d161c688c2088d4c2f6d9c93c85359d3",
-      "inputs_sha256": "0cca18290933dfba545e84d7044b656e9c4061b880197635deda71876bdeb51e"
+      "inputs_sha256": "57dea710b388f7c79c953387f7b06e466e4df0ce61755093aeac7ac47500cdf4"
     }
   },
   {
@@ -20920,7 +22315,45 @@
     },
     "match": {
       "bytes_sha256": "82d9e09dd46c263b52fc8d4d00a7087e23a3cfa370b91977e7c87ce29d2bb640",
-      "inputs_sha256": "27ac459cd273497c56d2c991902a748242946549386e26e31190c35dbcbedd8b"
+      "inputs_sha256": "4a1ebca50491ed99bc8d1eaf0aa0b119cf5d55999890f81c548e417d4165f091"
+    }
+  },
+  {
+    "id": "hk-shape-ray-cast-input-operator-assign-50d460",
+    "offset": 5297248,
+    "size": 67,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/ray_records.cpp",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??4hkShapeRayCastInput@@QAEAAU0@ABU0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ray_records_71.obj src/campaign/lib/havok/shapes/ray_records.cpp",
+    "identification": "A function of a record for rays or bodies that stands in its declaration; the names are invented.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f52dd3469b20568f774b0764d95c306c1515dc0994ee8042a208a5c921f30cb6",
+      "inputs_sha256": "335603fcd5185afc5e53632908f57479a7c88cb75a44d8ae8951f2b088bb55da"
     }
   },
   {
@@ -20970,7 +22403,7 @@
     },
     "match": {
       "bytes_sha256": "820250ebd9d4a869d6ad233a0f165e5ba93e666f77517b7fe75135a0f487dca0",
-      "inputs_sha256": "0193bde745c79856621b46a4e64ec423d4bd609d26b8be71b82fadbc7e0fded0"
+      "inputs_sha256": "dc830d5b492f964d57f61f54c8e33528b6bd3b2bdf06cc1ccd7273bfa0598179"
     }
   },
   {
@@ -21012,7 +22445,7 @@
     },
     "match": {
       "bytes_sha256": "e665b8b599ed8c60fc06b132b85df1bf5d531028c0449c54915b89bee208de6f",
-      "inputs_sha256": "40ffa2fce72121e17aa1a84f7f1f310a47f22ff5c6931408743a4eb31a6dc4d7"
+      "inputs_sha256": "ba6b86e7079f22ebea33f1b2e81fb9d780c7e65fe7516af31a8f5f9930ad72d3"
     }
   },
   {
@@ -21532,7 +22965,7 @@
     },
     "match": {
       "bytes_sha256": "78af2103ea14dee42e62e1ba41a5005ab6c017dc6adee86b4b10ade1e3946853",
-      "inputs_sha256": "fd2ca9a848f160ba4727fd686fe0e67b15c5a9a0456c484f69861a431d85ccee"
+      "inputs_sha256": "a24b74f2ba27d1fd579cd5d9ea693b4309577a4178d982857a1b7a89feeb4090"
     }
   },
   {
@@ -21569,7 +23002,7 @@
     },
     "match": {
       "bytes_sha256": "8eec4a16e047f0443a4c9dc78803935d0de277f3da546e22292c7218dedbca94",
-      "inputs_sha256": "a8509d2b307fa68bb1f84fcdc312ca1e3f2f8d87cc2e780a945903bda5a57468"
+      "inputs_sha256": "e3c947147b64116c4aec6f58fde01c02d63ed764d68b284035dddd589984e51f"
     }
   },
   {
@@ -21630,7 +23063,7 @@
     },
     "match": {
       "bytes_sha256": "d7a0f0c36e6a128f70d66fdb6999e221878e76804d99dc79a4a78c998e8e0f90",
-      "inputs_sha256": "2a5e65dd2b7a511fc43c4d89d40173ece81715bf62669ab8ee3d794ffe0a4d32"
+      "inputs_sha256": "907058bd671b71b4e3e9b4514b865758ab62a2f8be508b4e4936bb83e1b04f0d"
     }
   },
   {
@@ -21667,7 +23100,7 @@
     },
     "match": {
       "bytes_sha256": "1f00354116d86db9c97f82889dfa3a4d87a9e5d765f4ee6f27e42e81a3eeeebe",
-      "inputs_sha256": "eba44fd40376d098a4c413e097f091d54c31aeedc0828269293e0cacb31c562b"
+      "inputs_sha256": "6c121df8f389c4301afabe02ddec15679ec08eb0d810382e3ac3081691e7dc14"
     }
   },
   {
@@ -22034,7 +23467,7 @@
     },
     "match": {
       "bytes_sha256": "94ca7e0466249b806f2c5befe3db2c4ef052065b4c8babfb7ccd268a87d8768c",
-      "inputs_sha256": "c7ed5073401ce29915bcd75e9f502ae2be2696555821265eb8b2d6826ac606db"
+      "inputs_sha256": "66c5f3574d563aaadf8062df5d4cad282f231f4cdc4ee66679267f11683ea530"
     }
   },
   {
@@ -22113,7 +23546,7 @@
     },
     "match": {
       "bytes_sha256": "4c8e42db859e3d5feed72573d2748ac07e3c856a686c7f5d349a9c2d1ccd76e2",
-      "inputs_sha256": "aaa846429364c923467ee30b5686c9d9768e6636811d173c33ec023b7da2522b"
+      "inputs_sha256": "d5244d4523e50eff3bb59e434fdfeaffd7a342a6a4f1c01098b617184ca109c0"
     }
   },
   {
@@ -22164,7 +23597,7 @@
     },
     "match": {
       "bytes_sha256": "e5d3bb84838490551120f77cbbc93324c99c422a821de40bca707fa03d2d0838",
-      "inputs_sha256": "f9b153468edcb37b02c8415470a68b5b6427218d7bb8ede4208d580d058e3684"
+      "inputs_sha256": "ed9f4b9fe87e93707d53dd8c6f59eda4acde6d97ce8c447cede9cc6b6487c774"
     }
   },
   {
@@ -22223,7 +23656,7 @@
     },
     "match": {
       "bytes_sha256": "873c32a069a998d40dbcdf4ced1d232965922f623b3b32b54324b52d2c2aa457",
-      "inputs_sha256": "49f395515b8beb184c148972d9bc29900ea6acf467483e006eb9c09ab95a8f18"
+      "inputs_sha256": "abbe57d79815c84442f373183e8f379f66dd637df84b7b7eda5c3e4cd88aa94b"
     }
   },
   {
@@ -22462,6 +23895,182 @@
         "/O2"
       ],
       "basis": "evidence/campaign-vc71-o2.md"
+    }
+  },
+  {
+    "id": "hk-mopp-sphere-machine-add-key-50dff0",
+    "offset": 5300208,
+    "size": 48,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/mopp_queries.cpp",
+      "src/campaign/math/app_round.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/havok/shapes/mopp_box_start.h",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "?addKey@hkMoppSphereMachine@@QAEXIH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_queries_71.obj src/campaign/lib/havok/shapes/mopp_queries.cpp",
+    "identification": "hkMoppSphereMachine::addKey: Takes a shape that was found.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "?reserveMore@hkArrayFunctions@@SAXPAXH@Z": {
+        "va": 283100208,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "e3d12ea17cd261d9aba867940996f2a88d682cc2860ecdc8a1c72149b077a545",
+      "inputs_sha256": "d111f85754db918f1e5bd5b2030ec5df3f56d8adf614dc80ec7b4c16c45856e4"
+    }
+  },
+  {
+    "id": "hk-mopp-box-machine-start-50e740",
+    "offset": 5302080,
+    "size": 271,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/mopp_queries.cpp",
+      "src/campaign/math/app_round.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/havok/shapes/mopp_box_start.h",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "?start@hkMoppBoxMachine@@QAEXABVhkVector4@@0AAUhkMoppBoxQuery@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_queries_71.obj src/campaign/lib/havok/shapes/mopp_queries.cpp",
+    "identification": "hkMoppBoxMachine::start: Begins with a box between two corners.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "0f8cca3f249b42ae76a3eca9a7796953ce08f3ffe465dd6f67f4c1e0c54c5a11",
+      "inputs_sha256": "acfc586e24f7679d3af54f470c78168ea4687fb37e09db886c0084f3887c72cd"
+    }
+  },
+  {
+    "id": "hk-mopp-box-machine-start-50e850",
+    "offset": 5302352,
+    "size": 603,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/mopp_queries.cpp",
+      "src/campaign/math/app_round.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/havok/shapes/mopp_box_start.h",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "?start@hkMoppBoxMachine@@QAEXABVhkVector4@@ABVhkTransform@@MAAUhkMoppBoxQuery@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_queries_71.obj src/campaign/lib/havok/shapes/mopp_queries.cpp",
+    "identification": "hkMoppBoxMachine::start: Begins with a box that is turned: the box along the axes around it.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f31fff698f48a3e51189f73cdf46fed7c8c2432fbb9c552992163015571a82a9",
+      "inputs_sha256": "468fff11750a8605ddac2b841ec86076c03dcbd0a84ac45ebe7a923e845338af"
+    }
+  },
+  {
+    "id": "hk-mopp-box-machine-query-50f420",
+    "offset": 5305376,
+    "size": 307,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/mopp_queries.cpp",
+      "src/campaign/math/app_round.h",
+      "src/unreal_types.h",
+      "src/campaign/lib/havok/shapes/mopp_box_start.h",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "?query@hkMoppBoxMachine@@QAEXPBUhkMoppCode@@ABUhkAabb@@AAV?$hkArray@I@@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_queries_71.obj src/campaign/lib/havok/shapes/mopp_queries.cpp",
+    "identification": "hkMoppBoxMachine::query: Runs the program for a box along the axes.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "link_bindings": {
+      "?run@hkMoppBoxMachine@@QAEXPBUhkMoppBoxQuery@@PBE@Z": {
+        "va": 283175600,
+        "basis": "Retail operand at the same position of the complete function."
+      }
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "25fd4624d1d122745e62bb2fdbf9b0278368b634d50cedaa1605b4b25d72f3d9",
+      "inputs_sha256": "424ae85d55b70fa4af78b029aabc408b2528b551299a1f57b5d5b51125bfb837"
     }
   },
   {
@@ -22928,6 +24537,44 @@
     }
   },
   {
+    "id": "hk-mopp-ray-machine-add-key-50f810",
+    "offset": 5306384,
+    "size": 173,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/mopp_ray_keys.cpp",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "?addKey@hkMoppRayMachine@@QAEXIH@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/mopp_ray_keys_71.obj src/campaign/lib/havok/shapes/mopp_ray_keys.cpp",
+    "identification": "hkMoppRayMachine::addKey: Casts the ray against a shape that was found, unless the filter leaves the shape out.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "45a315bf86a2e9d491b624e21d365967994b6911e9bf5c8c4746e52173ded45c",
+      "inputs_sha256": "156f6a9015f974770e7bc08a66d27093af5c4befa52e1ed0bd182d3dd4e80cfa"
+    }
+  },
+  {
     "id": "copy-unk-type-10a8a5b0-unk-type-10a8a5b0-50f8c0",
     "offset": 5306560,
     "size": 3,
@@ -22997,6 +24644,44 @@
     "match": {
       "bytes_sha256": "0c6907bcc73af545a7f77150b5fdd92b1c8479d50f7962e62e0563fa57ac418f",
       "inputs_sha256": "46e51fcca2f2814c312a683b7a378c06f12adb5064c235e14296df36f3fd5ba1"
+    }
+  },
+  {
+    "id": "hk-shape-ray-cast-input-operator-assign-50f920",
+    "offset": 5306656,
+    "size": 67,
+    "inputs": [
+      "src/campaign/lib/havok/shapes/ray_records.cpp",
+      "src/campaign/lib/havok/shapes/mopp_machines.h",
+      "src/campaign/lib/havok/mopp_code.h",
+      "src/campaign/lib/havok/hk_array.h",
+      "src/campaign/lib/havok/havok_base.h",
+      "src/campaign/lib/havok/hk_math.h",
+      "src/campaign/lib/havok/shapes/solid_shapes.h",
+      "src/campaign/lib/havok/aabb.h",
+      "src/campaign/lib/havok/cinfo_functions.h",
+      "src/campaign/lib/havok/hk_serializable.h",
+      "src/campaign/lib/havok/hk_inline_array.h"
+    ],
+    "rebuilt_symbol": "??4hkShapeRayCastInput@@QAEAAU0@ABU0@@Z",
+    "toolchain": "Microsoft C/C++ 13.10.3052 for x86",
+    "build_command": "cl /nologo /O2 /Gy /c /Folocal/ray_records_71.obj src/campaign/lib/havok/shapes/ray_records.cpp",
+    "identification": "A function of a record for rays or bodies that stands in its declaration; the names are invented.",
+    "system_headers": {
+      "float.h": "9552f9b3500b81c0ae84c5cbf34a4df38380b7def62fea8e5bd4b091f53839b4",
+      "math.h": "2166614bad58c169d8f35c6164e8a45134abd95d9b88dadab00301cd44ad58da"
+    },
+    "recipe_evidence": {
+      "compiler": "Microsoft C/C++ 13.10.3052 for x86",
+      "original_compiler": "Microsoft C/C++ 13.10.3077 for x86",
+      "flags": [
+        "/O2"
+      ],
+      "basis": "evidence/campaign-vc71-o2.md"
+    },
+    "match": {
+      "bytes_sha256": "f52dd3469b20568f774b0764d95c306c1515dc0994ee8042a208a5c921f30cb6",
+      "inputs_sha256": "75c27f4d5edefbdb1d0d58328093d98e27cdfa51cb373e77c83075a60b9caba3"
     }
   }
 ]

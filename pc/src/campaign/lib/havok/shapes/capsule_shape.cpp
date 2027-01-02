@@ -29,6 +29,31 @@ void hkCapsuleShape::updateFromCinfo(const Cinfo& cinfo)
     m_vertexB(3) = cinfo.m_radius;
 }
 
+// Puts the number of a vertex in its place behind the coordinates, as a number close to a half.
+static __forceinline void setVertexId(hkVector4& vertex, int id)
+{
+    *reinterpret_cast<unsigned int*>(&vertex.w) = 0x3f000000 | (unsigned int)id;
+}
+
+// Copies the four numbers one by one.
+static __forceinline void assignVertex(hkVector4& to, const hkVector4& from)
+{
+    to.x = from.x;
+    to.y = from.y;
+    to.z = from.z;
+    to.w = from.w;
+}
+
+// Copies the vertices that are asked for. The number of a vertex is its distance from the first one in bytes.
+void hkCapsuleShape::getVertices(const hkVertexId* ids, int numIds, hkVector4* vertices) const
+{
+    for (int i = numIds - 1; i >= 0; --i, ids++, vertices++) {
+        const hkVector4* from = (const hkVector4*)((const char*)&getVertex(0) + *ids);
+        assignVertex(*vertices, *from);
+        setVertexId(*vertices, *ids);
+    }
+}
+
 // One of the ends.
 void hkCapsuleShape::getFirstVertex(hkVector4& vertex) const
 {
@@ -39,8 +64,8 @@ void hkCapsuleShape::getFirstVertex(hkVector4& vertex) const
 hkCapsuleShape::hkCapsuleShape(const hkVector4& vertexA, const hkVector4& vertexB, hkReal radius) : hkConvexShape(radius)
 {
     m_vertexA = vertexA;
-    m_vertexA(3) = radius;
     m_vertexB = vertexB;
+    m_vertexA(3) = radius;
     m_vertexB(3) = radius;
 }
 
